@@ -31,6 +31,19 @@ function nameOf(bike: IndexedBike): Name {
 /** Una "a" final suele indicar ABS: la CB650RA es una CB650R. */
 const withoutAbs = (name: string) => name.replace(/(\d[a-z]+)a$/, '$1');
 
+const joined = (words: string[]) => atoms(words.join('')).join('');
+
+/** Se llama justo así, sin nada más. */
+const isNamed = (bike: IndexedBike, wanted: string) =>
+  withoutAbs(nameOf(bike).text) === withoutAbs(wanted);
+
+/** Añade un apellido a lo escrito: la R1M para "r1", la GS Adventure para "gs". */
+const isVariant = (bike: IndexedBike, wanted: string) =>
+  /^[a-z]+$/.test(nameOf(bike).text.split(wanted).at(-1) ?? '');
+
+/** "125" o "400" sueltos son una cilindrada; "916" o "748", un modelo. */
+const isRound = (number: string) => Number(number) % 5 === 0;
+
 /** Compara sin espacios ni guiones, pero sin partir números: "z90" no es la Z900. */
 function matches(bike: IndexedBike, wanted: string): boolean {
   const { text, edges } = nameOf(bike);
@@ -78,7 +91,7 @@ export const isFiller = (text: string) =>
   (text.match(/[a-z\d]+/g) ?? []).every((word) => FILLER.has(word));
 
 export interface ModelMatch {
-  /** De la que más se parece al nombre escrito a la que menos. */
+  /** Primero las que se llaman justo así, luego las básicas y las más matriculadas. */
   bikes: IndexedBike[];
   isExact: boolean;
   /** El texto anterior y posterior al nombre encontrado. */
@@ -115,19 +128,17 @@ export function findModel(
       isFiller(span.at(-1) ?? '')
     )
       return [];
-    const wanted = atoms(span.join('')).join('');
+    const wanted = joined(span);
     const isNumber = /^\d+$/.test(wanted);
     if (
       isNumber
-        ? !hasBrand && !isAlone
+        ? !hasBrand && !(isAlone && !isRound(wanted))
         : !/\d/.test(wanted) && !isDistinctive(wanted)
     )
       return [];
-    const isExact = (bike: IndexedBike) =>
-      withoutAbs(nameOf(bike).text) === withoutAbs(wanted);
     return candidates.filter((bike) =>
       isNumber && !(hasBrand && numbers)
-        ? isExact(bike)
+        ? isNamed(bike, wanted)
         : matches(bike, wanted),
     );
   };
@@ -135,18 +146,23 @@ export function findModel(
   for (let length = Math.min(words.length, 6); length > 0; length--)
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
-      const bikes = search(span);
-      if (!bikes.length) continue;
-      const wanted = atoms(span.join('')).join('');
+      let bikes = search(span);
+      // "gs 1200" es la R 1200 GS.
+      if (!bikes.length && length === 2 && /^\d{3,}$/.test(span[1] ?? ''))
+        bikes = search(span.reverse());
+      const [first] = bikes;
+      if (!first) continue;
+      const wanted = joined(span);
+      bikes.sort(
+        (a, b) =>
+          Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)) ||
+          Number(isVariant(a, wanted)) - Number(isVariant(b, wanted)) ||
+          (b.registrations ?? 0) - (a.registrations ?? 0) ||
+          nameOf(a).edges.size - nameOf(b).edges.size,
+      );
       return {
-        bikes: bikes.sort(
-          (a, b) =>
-            nameOf(a).edges.size - nameOf(b).edges.size ||
-            (b.registrations ?? 0) - (a.registrations ?? 0),
-        ),
-        isExact:
-          withoutAbs(nameOf(bikes[0] as IndexedBike).text) ===
-          withoutAbs(wanted),
+        bikes,
+        isExact: bikes.some((bike) => isNamed(bike, wanted)),
         before: words.slice(0, start).join(' '),
         after: words.slice(start + length).join(' '),
       };

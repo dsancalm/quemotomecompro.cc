@@ -1,5 +1,6 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
 import { formatSpec } from '~/catalog/specs';
+import { ESTIMATES } from './estimates';
 import { LICENCES, licenceFor } from './licence';
 
 /** Algo que pide el usuario, listo para puntuar una moto. */
@@ -13,6 +14,8 @@ export interface Criterion {
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
+  /** Puntuación aproximada para ordenar cuando falta el dato, y en qué se basa. */
+  guess?: { basis: string; score: Criterion['score'] };
   /** El dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
 }
@@ -40,13 +43,29 @@ const NOT_ELECTRIC: NumericSpec[] = [
   'consumptionL100Km',
 ];
 
-const scoreWith =
-  (spec: NumericSpec, score: (value: number) => number) =>
-  ({ specs, fuel }: IndexedBike) => {
-    const value = specs[spec];
-    if (value !== undefined) return score(value);
-    return fuel === 'electric' && NOT_ELECTRIC.includes(spec) ? 0 : undefined;
+function scoreWith(
+  spec: NumericSpec,
+  score: (value: number) => number,
+): Pick<Criterion, 'score' | 'guess' | 'fact'> {
+  const estimate = ESTIMATES[spec];
+  return {
+    score: ({ specs, fuel }) => {
+      const value = specs[spec];
+      if (value !== undefined) return score(value);
+      return fuel === 'electric' && NOT_ELECTRIC.includes(spec) ? 0 : undefined;
+    },
+    ...(estimate && {
+      guess: {
+        basis: estimate.basis,
+        score: (bike: IndexedBike) => {
+          const value = estimate.value(bike);
+          return value === undefined ? undefined : score(value);
+        },
+      },
+    }),
+    fact: factOf(spec),
   };
+}
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -66,8 +85,7 @@ export const within = (
   spec,
   required: true,
   weight: 2,
-  score: scoreWith(spec, (value) => closeness(value, min, max)),
-  fact: factOf(spec),
+  ...scoreWith(spec, (value) => closeness(value, min, max)),
 });
 
 /** Preferencia gradual: `best` puntúa 1 y `worst`, 0. */
@@ -81,8 +99,7 @@ export const prefer = (
   label,
   required: false,
   weight,
-  score: scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
-  fact: factOf(spec),
+  ...scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
 });
 
 export const equals = <K extends keyof Specs>(

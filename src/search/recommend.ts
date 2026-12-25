@@ -43,13 +43,16 @@ function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
   let distance = 0;
   let points = 0;
   let weights = 0;
-  for (const { label, required, weight, score } of criteria) {
+  for (const { label, required, weight, score, guess } of criteria) {
     const value = score(bike);
     if (required && value !== 1) {
       misses.push(value === undefined ? `Sin dato: ${label}` : label);
       distance += value === undefined ? 0.5 : 1;
     }
-    points += weight * (value ?? UNKNOWN_SCORE);
+    // Una estimación pesa la mitad que un dato: acerca al centro, no manda.
+    points +=
+      weight *
+      (value ?? ((guess?.score(bike) ?? UNKNOWN_SCORE) + UNKNOWN_SCORE) / 2);
     weights += weight;
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
@@ -142,6 +145,30 @@ const explainNothingUnderstood = ({ unsupported }: Request) =>
     ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Prueba con la cilindrada, el tipo de moto, el uso o tu estatura.`
     : 'No he entendido qué buscas. Prueba con la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
 
+/** Avisa de los datos que faltan y de cuáles se han suplido con una estimación. */
+function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
+  const unknown: string[] = [];
+  const guessed: string[] = [];
+  for (const { label, required, score, guess } of criteria) {
+    const count = candidates.filter(
+      ({ bike }) => score(bike) === undefined,
+    ).length;
+    const gap = `«${label}» en ${count} de ${candidates.length}`;
+    if (count && guess) guessed.push(`${gap} (por ${guess.basis})`);
+    else if (count && !required) unknown.push(gap);
+  }
+  return [
+    ...(guessed.length
+      ? [
+          `El dato no consta para ${joinList(guessed)}: ahí el orden es solo orientativo.`,
+        ]
+      : []),
+    ...(unknown.length
+      ? [`Me faltan datos para valorar ${joinList(unknown)}.`]
+      : []),
+  ];
+}
+
 function summarize(
   { criteria, named, unsupported }: Request,
   candidates: Candidate[],
@@ -173,16 +200,7 @@ function summarize(
     .map(({ bike }) => `la ${fullName(bike)}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
-  const unknown = criteria
-    .filter(({ required }) => !required)
-    .flatMap(({ label, score }) => {
-      const count = candidates.filter(
-        ({ bike }) => score(bike) === undefined,
-      ).length;
-      return count ? [`«${label}» en ${count} de ${candidates.length}`] : [];
-    });
-  if (unknown.length)
-    summary.push(`Me faltan datos para valorar ${joinList(unknown)}.`);
+  summary.push(...explainGaps(criteria, candidates));
   if (unsupported.length)
     summary.push(
       `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,

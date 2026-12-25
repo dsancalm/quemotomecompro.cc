@@ -166,11 +166,16 @@ describe('buscar por descripción', () => {
     ],
     [
       'a2, 2020 y 5000 euros',
-      ['Precio de tarifa: hasta 5000 €', 'Carnet A2', 'Año 2020'],
+      [
+        'Precio de tarifa: hasta 5000 €',
+        'Carnet A2',
+        'Potencia propia del A2',
+        'Año 2020',
+      ],
     ],
     [
       'que gaste poco y sea de 125',
-      ['Consumo bajo', 'Potencia moderada', 'Cilindrada: de 113 a 138 cc'],
+      ['Consumo bajo', 'Cilindrada: de 113 a 138 cc'],
     ],
     ['soy de 1,70 y 75kg', ['Estatura de 1,70 m: asiento hasta 830 mm']],
   ])('no mezcla los datos de «%s»', (query, criteria) => {
@@ -268,6 +273,33 @@ describe('buscar por descripción', () => {
     );
   });
 
+  it.each([
+    ['consumo muy bajo', 'Primavera 50', 'la potencia o la cilindrada'],
+    ['para una persona bajita', 'CMX500 Rebel', 'el tipo de moto'],
+  ])(
+    'sin el dato para «%s», ordena por indicios y lo avisa',
+    (query, model, basis) => {
+      const catalog = testBikes
+        .filter(({ model: name }) => ['Z900', 'MT-07', model].includes(name))
+        .map(({ specs, ...bike }) => {
+          const { consumptionL100Km, seatHeightMm, ...known } = specs;
+          return { ...bike, specs: known };
+        });
+      const { candidates, summary } = recommend(query, catalog);
+      expect(candidates[0]?.bike.model).toBe(model);
+      expect(summary.join(' ')).toContain(
+        `en 3 de 3 (por ${basis}): ahí el orden es solo orientativo`,
+      );
+      expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
+    },
+  );
+
+  it('con el A2 pone delante las que lo aprovechan, no las de 125', () => {
+    expect(recommend('moto para el a2').candidates[0]?.bike.model).toBe(
+      'CB500F',
+    );
+  });
+
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
       'No puedo tener en cuenta la fiabilidad',
@@ -309,12 +341,36 @@ describe('buscar por nombre', () => {
     ['africa twin', 'CRF1100L Africa Twin'],
     ['sh125', 'SH125AD'],
     ['ducati 916', '916'],
+    ['916', '916'],
+    ['gs 1250', 'R 1250 GS'],
   ])('«%s» encuentra la %s', (query, model) => {
     expect(matching(query)).toEqual([model]);
   });
 
   it('pone el nombre exacto antes que sus variantes y muestra las generaciones', () => {
     expect(matching('z900')).toEqual(['Z900', 'Z900', 'Z900 RS']);
+  });
+
+  it('un número redondo es una cilindrada aunque exista un modelo que se llame así', () => {
+    const [bike] = testBikes as [IndexedBike];
+    const catalog = [...testBikes, { ...bike, id: '@125', model: '@125' }];
+    expect(recommend('scooter 125', catalog).criteria).toContain(
+      'Cilindrada: de 113 a 138 cc',
+    );
+  });
+
+  it('entre las que llevan el nombre, prefiere la básica más matriculada', () => {
+    const [bike] = testBikes as [IndexedBike];
+    const catalog = [
+      { model: 'Ninja 650', registrations: 900 },
+      { model: 'Ninja 400', registrations: 200 },
+      { model: 'Ninja Performance', registrations: 5000 },
+    ].map((data) => ({ ...bike, ...data, id: data.model }));
+    expect(
+      recommend('kawasaki ninja', catalog).candidates.map(
+        ({ bike: { model } }) => model,
+      ),
+    ).toEqual(['Ninja 650', 'Ninja 400', 'Ninja Performance']);
   });
 
   it('no parte los números: z90 no es la z900', () => {

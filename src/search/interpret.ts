@@ -238,7 +238,7 @@ const rephrase = (text: string) =>
     .replace(/\buna? mil\b|\bde (?:un|1) litro\b/g, 'de 1000 cc')
     // La moto que ya se tiene o que sirve de referencia no es la que se busca.
     .replace(
-      /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambiar(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo \| con) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet|moto\b)(?:(?!\b(?:y|pero|por|para|quiero|busco|ahora)\b)[^,|])*/g,
+      /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambiar(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet|moto\b)(?:(?!\b(?:y|pero|por|para|quiero|busco|ahora)\b)[^,|])*/g,
       '| ',
     );
 
@@ -251,8 +251,8 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const electric = reader.takeWish('\\belectric[ao]s?\\b');
   if (electric)
     criteria.push(electric === 'wanted' ? isElectric : not(isElectric));
-  for (const [pattern, licence] of LICENCES)
-    if (reader.takeWish(pattern) === 'wanted') criteria.push(licence);
+  for (const [pattern, wanted] of LICENCES)
+    if (reader.takeWish(pattern) === 'wanted') criteria.push(...wanted);
   for (const [pattern, wanted] of RULES) {
     const wish = reader.takeWish(pattern);
     if (wish === 'wanted') criteria.push(...wanted);

@@ -24,30 +24,28 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
-const lowConsumption = (label: string, weight: number) => [
-  prefer('consumptionL100Km', 2, 7, label, weight),
-  // Orienta el orden cuando la ficha no trae el consumo.
-  prefer('powerKw', 8, 90, 'Potencia moderada', 1),
-];
+type Rule = [pattern: string, criteria: Criterion[]];
 
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
-export const LICENCES: [pattern: string, criterion: Criterion][] = [
+export const LICENCES: Rule[] = [
   [
     '\\ba-?2\\b|\\blimitad[ao]s?\\b|\\blimitables?\\b',
-    ridableWith('A2', 'Carnet A2'),
+    [
+      ridableWith('A2', 'Carnet A2'),
+      // Quien tiene el A2 no busca una 125, aunque pueda llevarla.
+      prefer('powerKw', 35, 12, 'Potencia propia del A2', 3),
+    ],
   ],
-  ['\\ba-?1\\b', ridableWith('A1', 'Carnet A1')],
+  ['\\ba-?1\\b', [ridableWith('A1', 'Carnet A1')]],
   [
     '\\b(?:carnet|carne|permiso|licencia) (?:del? )?(?:coche|b)\\b|\\b(?:el|solo) b\\b',
-    ridableWith('A1', 'Carnet de coche con más de 3 años'),
+    [ridableWith('A1', 'Carnet de coche con más de 3 años')],
   ],
   [
     '\\b(?:carnet|carne|permiso|licencia) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
-    ridableWith('AM', 'Carnet AM'),
+    [ridableWith('AM', 'Carnet AM')],
   ],
 ];
-
-type Rule = [pattern: string, criteria: Criterion[]];
 
 export const RULES: Rule[] = [
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
@@ -73,11 +71,11 @@ export const RULES: Rule[] = [
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
     '\\bconsum[a-z]* muy (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\b(?:la )?que menos (?:gast|consum)[a-z]*',
-    lowConsumption('Consumo muy bajo', 5),
+    [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
     '\\bno (?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
-    lowConsumption('Consumo bajo', 3),
+    [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
     '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bno (?:pese mucho|(?:sea )?(?:muy |demasiado )?pesada)\\b',
