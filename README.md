@@ -1,4 +1,9 @@
-<img src=".github/assets/banner.webp" alt="Dos motoristas por una carretera de montaña al atardecer" width="100%">
+<picture>
+  <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset=".github/assets/banner-oscuro.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/banner-claro.webp">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-oscuro.svg">
+  <img src=".github/assets/banner-claro.svg" alt="Logo de quemotomecompro.cc junto a dos motoristas por una carretera de montaña al atardecer" width="100%">
+</picture>
 
 # quemotomecompro.cc
 
