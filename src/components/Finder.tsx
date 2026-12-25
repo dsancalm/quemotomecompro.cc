@@ -19,6 +19,7 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<Answer>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
+  const box = useRef<HTMLTextAreaElement>(null);
   const catalog = useRef<Promise<IndexedBike[]>>(undefined);
 
   function loadCatalog() {
@@ -51,6 +52,7 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   useEffect(() => {
     const shared = new URLSearchParams(location.search).get('q')?.trim();
     if (shared) search(shared.slice(0, MAX_QUERY_LENGTH));
+    else setQuery(box.current?.value ?? ''); // Lo escrito antes de hidratar.
   }, []);
 
   function handleSubmit(event: SubmitEvent) {
@@ -66,6 +68,8 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
         </label>
         <textarea
           id="query"
+          name="q"
+          ref={box}
           required
           rows={3}
           maxLength={MAX_QUERY_LENGTH}

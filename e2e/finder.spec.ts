@@ -33,6 +33,37 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   await expect(results.getByRole('link').first()).toBeVisible();
 });
 
+test.describe('antes de que cargue el JavaScript', () => {
+  let hydrate = () => {};
+
+  test.beforeEach(async ({ page }) => {
+    const ready = new Promise<void>((resolve) => {
+      hydrate = resolve;
+    });
+    await page.route('**/_astro/*.js', async (route) => {
+      await ready;
+      await route.continue();
+    });
+    await page.goto('./', { waitUntil: 'commit' });
+  });
+
+  test('buscar no pierde la consulta', async ({ page }) => {
+    await page.getByRole('textbox').fill('z900 vs cb650r');
+    await page.getByRole('button', { name: 'Buscar' }).click();
+    await page.waitForURL(/q=z900/, { waitUntil: 'commit' });
+    hydrate();
+    await expect(page.getByRole('table')).toBeVisible();
+    await expect(page.getByRole('textbox')).toHaveValue('z900 vs cb650r');
+  });
+
+  test('no se borra lo que ya se ha escrito', async ({ page }) => {
+    await page.getByRole('textbox').fill('naked');
+    hydrate();
+    await expect(page.getByText('5/200')).toBeVisible();
+    await expect(page.getByRole('textbox')).toHaveValue('naked');
+  });
+});
+
 for (const path of [
   './',
   './?q=naked',
