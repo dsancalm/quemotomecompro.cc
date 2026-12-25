@@ -16,27 +16,30 @@ const CATEGORIES = [
 ] as const;
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
-const positive = z.number().positive();
+const between = (min: number, max: number) => z.number().min(min).max(max);
 
 const specsSchema = z.strictObject({
-  displacementCc: positive.optional(),
-  cylinders: z.int().positive().optional(),
-  engineLayout: z.enum(['single', 'inline', 'v', 'boxer']).optional(),
+  displacementCc: between(40, 8500).optional(),
+  cylinders: z.int().min(1).max(8).optional(),
+  engineLayout: z.enum(['inline', 'v', 'boxer']).optional(),
   cooling: z.enum(['air', 'oil', 'liquid']).optional(),
   finalDrive: z.enum(['chain', 'belt', 'shaft']).optional(),
-  powerKw: positive.optional(),
-  torqueNm: positive.optional(),
+  /** Máxima. La nominal continua de las eléctricas no es comparable. */
+  powerKw: between(1, 400).optional(),
+  torqueNm: between(1, 1500).optional(),
   /** En orden de marcha, con los líquidos y el depósito llenos. */
-  weightKg: positive.optional(),
-  dryWeightKg: positive.optional(),
-  seatHeightMm: positive.optional(),
-  wheelbaseMm: positive.optional(),
-  tankL: positive.optional(),
-  consumptionL100Km: positive.optional(),
-  topSpeedKmh: positive.optional(),
+  weightKg: between(30, 700).optional(),
+  dryWeightKg: between(30, 700).optional(),
+  seatHeightMm: between(400, 1200).optional(),
+  wheelbaseMm: between(700, 2600).optional(),
+  tankL: between(1, 60).optional(),
+  consumptionL100Km: between(0.5, 20).optional(),
+  /** Autonomía de las eléctricas. */
+  rangeKm: between(10, 1000).optional(),
+  topSpeedKmh: between(20, 450).optional(),
   abs: z.boolean().optional(),
-  /** Precio de tarifa cuando era nueva. */
-  priceEur: positive.optional(),
+  /** Precio de tarifa en Países Bajos cuando era nueva. */
+  priceEur: between(100, 500_000).optional(),
 });
 
 /** Solo licencias que permiten publicar y adaptar: sin NC ni ND. */
@@ -80,6 +83,26 @@ export const bikeSchema = z
   .refine((bike) => bike.yearFrom <= bike.yearTo, {
     error: 'yearFrom no puede ser posterior a yearTo',
     path: ['yearFrom'],
+  })
+  .refine(
+    ({ fuel, specs }) =>
+      fuel !== 'electric' ||
+      !(
+        specs.displacementCc ||
+        specs.cylinders ||
+        specs.engineLayout ||
+        specs.tankL ||
+        specs.consumptionL100Km
+      ),
+    { error: 'una eléctrica no tiene cilindros, depósito ni litros' },
+  )
+  .refine(
+    ({ specs: { weightKg = Infinity, dryWeightKg = 0 } }) =>
+      dryWeightKg <= weightKg,
+    { error: 'no puede pesar más en seco que en orden de marcha' },
+  )
+  .refine(({ specs }) => specs.cylinders !== 1 || !specs.engineLayout, {
+    error: 'un solo cilindro no tiene disposición',
   });
 
 export type Bike = z.infer<typeof bikeSchema>;

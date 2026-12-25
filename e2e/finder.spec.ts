@@ -1,16 +1,22 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+
+const violations = async (page: Page) =>
+  (await new AxeBuilder({ page }).analyze()).violations;
 
 test('compara dos motos y abre la ficha de una', async ({ page }) => {
   await page.goto('./');
+  expect(await violations(page)).toEqual([]);
   await page.getByRole('textbox').fill('z900 vs cb650r');
   await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByRole('link', { name: 'Honda CB650R' })).toBeVisible();
+  expect(await violations(page)).toEqual([]);
   await page.getByRole('link', { name: 'Kawasaki Z900' }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Kawasaki Z900' }),
   ).toBeVisible();
   await expect(page.getByText('948 cc')).toBeVisible();
+  expect(await violations(page)).toEqual([]);
 });
 
 test('no deja escribir más de 200 caracteres', async ({ page }) => {
@@ -27,6 +33,8 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   await page.getByRole('textbox').fill('naked de 600 cc');
   await page.getByRole('button', { name: 'Buscar' }).click();
   const results = page.getByRole('list', { name: 'Motos recomendadas' });
+  await expect(results).toBeVisible();
+  expect(await violations(page)).toEqual([]);
   await results.getByRole('link').first().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.goBack();
@@ -82,16 +90,3 @@ test.describe('antes de que cargue el JavaScript', () => {
     await expect(page.getByRole('textbox')).toHaveValue('naked');
   });
 });
-
-for (const [path, content] of [
-  ['./', 'form'],
-  ['./?q=naked', 'ol'],
-  ['./?q=z900%20vs%20cb650r', 'table'],
-  ['./motos/kawasaki-z900-2017/', 'dl'],
-] as const)
-  test(`${path} es accesible`, async ({ page }) => {
-    await page.goto(path);
-    await expect(page.locator(content)).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations).toEqual([]);
-  });

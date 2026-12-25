@@ -86,23 +86,32 @@ describe('buscar por descripción', () => {
     ['menos de 200 kilos', 'Peso en orden de marcha: hasta 200 kg'],
     ['que no pese mas de 180 kg', 'Peso en orden de marcha: hasta 180 kg'],
     ['que no gaste mas de 4', 'Consumo: hasta 4 l/100 km'],
-    ['que no me cueste mas de 5000 euros', 'Precio de tarifa: hasta 5000 €'],
-    ['menos de 2,5 mil euros', 'Precio de tarifa: hasta 2500 €'],
+    [
+      'que no me cueste mas de 5000 euros',
+      'Precio de tarifa en Países Bajos: hasta 5000 €',
+    ],
+    [
+      'menos de 2,5 mil euros',
+      'Precio de tarifa en Países Bajos: hasta 2500 €',
+    ],
     ['que gaste menos de 4', 'Consumo: hasta 4 l/100 km'],
     ['consumo de 3,5 litros a los 100', 'Consumo: hasta 3,5 l/100 km'],
     ['deposito de 20 litros', 'Depósito: desde 20 l'],
     ['asiento a 80 cm', 'Altura del asiento: hasta 80 cm'],
-    ['menos de 5 mil euros', 'Precio de tarifa: hasta 5000 €'],
-    ['presupuesto de 6000', 'Precio de tarifa: hasta 6000 €'],
-    ['moto por 7000', 'Precio de tarifa: hasta 7000 €'],
+    ['menos de 5 mil euros', 'Precio de tarifa en Países Bajos: hasta 5000 €'],
+    ['presupuesto de 6000', 'Precio de tarifa en Países Bajos: hasta 6000 €'],
+    ['moto por 7000', 'Precio de tarifa en Países Bajos: hasta 7000 €'],
     ['que no gaste mas de 5 litros', 'Consumo: hasta 5 l/100 km'],
     ['que no pese mas de 180 kilos', 'Peso en orden de marcha: hasta 180 kg'],
     ['no menos de 600cc', 'Cilindrada: desde 600 cc'],
     ['1000 o mas', 'Cilindrada: desde 1000 cc'],
     ['650cc o superior', 'Cilindrada: desde 650 cc'],
-    ['no quiero gastarme mas de 6000', 'Precio de tarifa: hasta 6000 €'],
-    ['por 5k', 'Precio de tarifa: hasta 5000 €'],
-    ['por 2,5k', 'Precio de tarifa: hasta 2500 €'],
+    [
+      'no quiero gastarme mas de 6000',
+      'Precio de tarifa en Países Bajos: hasta 6000 €',
+    ],
+    ['por 5k', 'Precio de tarifa en Países Bajos: hasta 5000 €'],
+    ['por 2,5k', 'Precio de tarifa en Países Bajos: hasta 2500 €'],
     ['mas de 600 cc y menos de 900 cc', 'Cilindrada: de 600 a 900 cc'],
     ['minimo 100 cv y maximo 150 cv', 'Potencia: de 100 a 150 CV'],
     [
@@ -173,7 +182,7 @@ describe('buscar por descripción', () => {
     [
       'a2, 2020 y 5000 euros',
       [
-        'Precio de tarifa: hasta 5000 €',
+        'Precio de tarifa en Países Bajos: hasta 5000 €',
         'Carnet A2',
         'Potencia propia del A2',
         'Año 2020',
@@ -277,7 +286,9 @@ describe('buscar por descripción', () => {
   it('avisa de los datos que faltan en vez de inventarlos', () => {
     const { candidates } = recommend('naked de menos de 5000 euros');
     const mt07 = candidates.find(({ bike }) => bike.model === 'MT-07');
-    expect(mt07?.misses).toEqual(['Sin dato: Precio de tarifa: hasta 5000 €']);
+    expect(mt07?.misses).toEqual([
+      'Sin dato: Precio de tarifa en Países Bajos: hasta 5000 €',
+    ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
       'Me faltan datos para valorar «Precio bajo»',
     );

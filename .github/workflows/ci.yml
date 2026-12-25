@@ -44,6 +44,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # Límites de Workers gratis (20.000 ficheros) y de GitHub Pages (1 GB).
+      - run: test "$(find dist -type f | wc -l)" -le 20000 && test "$(du -sm dist | cut -f1)" -le 950
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         if: github.ref == 'refs/heads/main'
         with:
