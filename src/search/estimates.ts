@@ -29,8 +29,7 @@ interface Estimate {
  * las fichas que sí lo traen (error medio de 0,9 l/100 km).
  */
 function guessConsumption({ specs }: IndexedBike): number | undefined {
-  const { consumptionL100Km, powerKw, displacementCc } = specs;
-  if (consumptionL100Km) return consumptionL100Km;
+  const { powerKw, displacementCc } = specs;
   if (powerKw) return 2.9 + 0.04 * powerKw;
   return displacementCc && 2.6 + 0.0033 * displacementCc;
 }

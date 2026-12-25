@@ -14,6 +14,11 @@ function search(query: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
 }
 
+const start = () => {
+  vi.stubGlobal('fetch', async () => Response.json(catalog));
+  render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+};
+
 afterEach(() => {
   cleanup();
   history.replaceState(null, '', '/');
@@ -99,11 +104,6 @@ describe('Finder', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Z900 vs CB650R' }));
     expect(await screen.findByRole('table')).toBeTruthy();
   });
-
-  const start = () => {
-    vi.stubGlobal('fetch', async () => Response.json(catalog));
-    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
-  };
 
   it('compara en una tabla y señala los datos que faltan', async () => {
     start();

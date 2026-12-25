@@ -46,7 +46,6 @@ const lightweight = prefer('weightKg', 120, 250, 'Peso contenido', 1);
 const forTallRider = (label: string) =>
   prefer('seatHeightMm', 880, 780, label, 3);
 
-/** Lo que pide la estatura del conductor. */
 export function readRider(reader: Reader): Criterion[] {
   const height = readHeight(reader);
   const isSmall = reader.takeWish(SMALL) === 'wanted';

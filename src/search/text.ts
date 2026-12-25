@@ -1,3 +1,6 @@
+/** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
+const THOUSANDS_RANGE = /(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?mil\b/g;
+
 /** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
 export function normalize(text: string): string {
   return text
@@ -6,7 +9,9 @@ export function normalize(text: string): string {
     .toLowerCase()
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
     .replace(/(\d),(\d)/g, '$1.$2')
-    .replace(/(\d) ?(a|y|o|-) ?(\d+) ?mil\b/g, '$1 mil $2 $3 mil')
+    .replace(THOUSANDS_RANGE, (all, from, link, to) =>
+      Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
+    )
     .replace(
       /(\d+(?:\.\d+)?)(?:\s*mil|k)\b/g,
       (_, thousands) => `${thousands * 1000}`,

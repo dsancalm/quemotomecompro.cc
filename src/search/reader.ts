@@ -18,7 +18,7 @@ const MAX_RANGE_RATIO = 4;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b)[a-z\\d]+){0,3} ';
+  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
 
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
@@ -46,9 +46,19 @@ export class Reader {
     exact: (value: number) => Range,
     before = '',
   ): Range | undefined {
-    let range = this.nextQuantity(unit, exact, before);
+    return this.merge(() => this.nextQuantity(unit, exact, before));
+  }
+
+  /** Un año o un periodo: "de 2015", "desde 2010", "de los 90". */
+  years(): Range | undefined {
+    return this.merge(() => this.nextYears());
+  }
+
+  /** Junta los límites que van sueltos. */
+  private merge(read: () => Range | undefined): Range | undefined {
+    let range = read();
     while (range && (range.min === undefined || range.max === undefined)) {
-      const next = this.nextQuantity(unit, exact, before);
+      const next = read();
       if (!next) break;
       const merged = { ...next, ...range };
       if ((merged.min ?? 0) <= (merged.max ?? Number.POSITIVE_INFINITY))
@@ -86,8 +96,7 @@ export class Reader {
     return exact(value);
   }
 
-  /** Un año o un periodo: "de 2015", "desde 2010", "de los 90". */
-  years(): Range | undefined {
+  private nextYears(): Range | undefined {
     const decade = this.take(
       '\\b(?:anos |los )+(?:19)?([789]0|2000)\\b|\\bnoventer[oa]s?\\b',
     );
@@ -106,7 +115,7 @@ export class Reader {
 
     const year = '((?:19|20)\\d\\d)(?!\\d)';
     const between = this.take(
-      `(?<![a-z\\d.])${year} ?(?:y|a|-|al|hasta(?: el)?) ?${year}`,
+      `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta(?: el)?) ?${year}`,
     );
     if (between) {
       const [a, b] = [Number(between[1]), Number(between[2])];

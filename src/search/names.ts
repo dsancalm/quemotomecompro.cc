@@ -141,13 +141,15 @@ const FILLER = new Set(
   `a acabo actual al alcance algo algun alguna alguno altura anos asiento aunque bien buena buenas
   bueno busca busco cada carnet chica chico como comprar comprarme compro con conducir consuma
   cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos dos duda dudo e el
-  ella en entre es esta este estilo esto estoy euros gasta gastar gaste gracias gran grande gusta
-  gustaria hace hacer hasta hija hijo hola hombre kilometros la las le llevar lo los marido mas
-  matriculada mayor me mejor menos mi mide mido mis moto motor motos mujer muy ni no novia novio o otra
-  pa para parezca pequena pero persona peso poco por porque potencia presupuesto pueda puede que
-  quiere quiero quisiera recomiendas sacar saque se sea sean ser si sin sobre solo soy su sus
-  tambien tan tener tenga tengo tiene tia tio tipo todo todos trabajar tu u un una unas uno unos usar
-  uso vale valga velocidad ver wena y ya yo`.split(/\s+/),
+  ella en entre es esta este estilo esto estoy euros favor gasta gastar gaste gracias gran grande
+  gusta gustaria hace hacer hasta hija hijo hola hombre kilometros la las le llevar lo los marido
+  mas matriculada mayor me mejor menos mi mide mido mis moto motor motos mujer muy necesito ni no
+  novia novio o otra pa para parezca pequena pero persona peso poco por porque potencia prefiero
+  presupuesto pueda puede que quiere quiero quisiera recomiendas sacar saque se sea sean ser si
+  sin sobre solo soy su sus tambien tan tener tenga tengo tia tiene tio tipo toda todas todo todos
+  trabajar tu u un una unas uno unos usar uso vale valga velocidad ver wena y ya yo`.split(
+    /\s+/,
+  ),
 );
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
@@ -165,6 +167,8 @@ interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
   isExact: boolean;
+  /** El nombre tal como se ha escrito. */
+  name: string;
   /** El texto anterior y posterior al nombre encontrado. */
   before: string;
   after: string;
@@ -172,7 +176,7 @@ interface ModelMatch {
 
 interface Options {
   brands?: string[];
-  /** Acepta que un número suelto sea parte del nombre: "harley 883". */
+  /** Con marca, acepta que un número suelto sea parte del nombre: "harley 883". */
   numbers?: boolean;
 }
 
@@ -200,9 +204,7 @@ export function findModel(
       : /\d/.test(wanted) || isDistinctive(wanted);
     if (!canBeName || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
-      isNumber && !(hasBrand && numbers)
-        ? isNamed(bike, wanted)
-        : matches(bike, wanted),
+      isNumber && !numbers ? isNamed(bike, wanted) : matches(bike, wanted),
     );
   };
 
@@ -225,6 +227,7 @@ export function findModel(
               Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)),
           ),
           isExact: bikes.slice(0, 1).some((bike) => isNamed(bike, wanted)),
+          name: span.join(' '),
           before: words.slice(0, start).join(' '),
           after: words.slice(start + length).join(' '),
         };

@@ -98,19 +98,16 @@ const METRICS: Metric[] = [
   },
 ];
 
-const measure = ({ spec }: Metric, { specs }: IndexedBike) =>
-  withRange(specs)[spec];
-
 /** Sin los kW entre paréntesis, que en una frase estorban. */
 const textOf = ({ spec }: Metric, bike: IndexedBike | undefined) =>
-  bike && formatSpec(spec, withRange(bike.specs))?.replace(/ \(.*/, '');
+  bike && formatSpec(spec, bike.specs)?.replace(/ \(.*/, '');
 
 /** Por debajo de esta diferencia relativa, dos motos empatan. */
 const TIE = 0.02;
 
 /** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
 function leaders(metric: Metric, bikes: IndexedBike[]): number[] {
-  const values = bikes.map((bike) => measure(metric, bike));
+  const values = bikes.map(({ specs }) => specs[metric.spec]);
   const known = values.filter((value) => value !== undefined);
   const top = metric.higherIsBetter ? Math.max(...known) : Math.min(...known);
   const topText = textOf(metric, bikes[values.indexOf(top)]);
@@ -126,7 +123,7 @@ function leaders(metric: Metric, bikes: IndexedBike[]): number[] {
 
 /** Sin el dato de todas no se puede decir cuál es la mejor. */
 const winners = (metric: Metric, bikes: IndexedBike[]) =>
-  bikes.every((bike) => measure(metric, bike) !== undefined)
+  bikes.every(({ specs }) => specs[metric.spec] !== undefined)
     ? leaders(metric, bikes)
     : [];
 
@@ -141,7 +138,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       const metric = METRICS.find(({ spec }) => spec === key);
       return {
         label: specLabel(key),
-        values: bikes.map(({ specs }) => formatSpec(key, withRange(specs))),
+        values: bikes.map(({ specs }) => formatSpec(key, specs)),
         best: metric ? winners(metric, bikes) : [],
       };
     }),
@@ -210,7 +207,7 @@ function lacks(bike: IndexedBike, metric: Metric): boolean {
   if (metric.spec === 'weightKg' && bike.specs.dryWeightKg) return false;
   if (metric.spec === 'consumptionL100Km' && bike.fuel === 'electric')
     return false;
-  return measure(metric, bike) === undefined;
+  return bike.specs[metric.spec] === undefined;
 }
 
 function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
@@ -243,7 +240,11 @@ function introduce(bike: IndexedBike): string {
   return `la ${fullName(bike)} (${details.join(', ')})`;
 }
 
-export function compare(bikes: IndexedBike[]): Comparison {
+export function compare(cited: IndexedBike[]): Comparison {
+  const bikes = cited.map((bike) => ({
+    ...bike,
+    specs: withRange(bike.specs),
+  }));
   const names = shortNames(bikes);
   const summary: string[] = [];
   if (bikes.length > 1) {
@@ -258,7 +259,7 @@ export function compare(bikes: IndexedBike[]): Comparison {
   }
   return {
     kind: 'comparison',
-    bikes,
+    bikes: cited,
     rows: buildRows(bikes),
     summary,
   };

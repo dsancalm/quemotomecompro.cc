@@ -229,6 +229,14 @@ export const not = (criterion: Criterion): Criterion => ({
   },
 });
 
+export const isNotNamed = (name: string, bikes: IndexedBike[]): Criterion => ({
+  label: `Que no sea «${name}»`,
+  required: true,
+  isFilter: true,
+  weight: 0,
+  score: (bike) => Number(!bikes.includes(bike)),
+});
+
 export const isElectric: Criterion = {
   label: 'Eléctrica',
   required: true,

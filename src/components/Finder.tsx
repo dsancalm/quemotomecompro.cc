@@ -61,8 +61,10 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   async function submit(text: string) {
     if (new URLSearchParams(location.search).get('q') !== text)
       history.pushState(null, '', `?${new URLSearchParams({ q: text })}`);
+    const asked = location.search;
     await search(text);
-    output.current?.scrollIntoView({ block: 'start' });
+    if (location.search === asked)
+      output.current?.scrollIntoView({ block: 'start' });
   }
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `search` solo usa refs y setters.
@@ -93,6 +95,8 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
       removeEventListener('popstate', handlePopState);
     };
   }, []);
+
+  const shown = status === 'idle' ? result : undefined;
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
@@ -166,19 +170,18 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
             la página.
           </p>
         )}
-        {status === 'idle' && result && <p>{result.summary[0]}</p>}
+        {shown && <p>{shown.summary[0]}</p>}
       </div>
-      {status === 'idle' &&
-        result?.summary.slice(1).map((paragraph) => (
-          <p key={paragraph} className="mt-2 wrap-anywhere">
-            {paragraph}
-          </p>
-        ))}
-      {status === 'idle' && result?.kind === 'recommendation' && (
-        <Recommendations result={result} bikesUrl={bikesUrl} />
+      {shown?.summary.slice(1).map((paragraph) => (
+        <p key={paragraph} className="mt-2 wrap-anywhere">
+          {paragraph}
+        </p>
+      ))}
+      {shown?.kind === 'recommendation' && (
+        <Recommendations result={shown} bikesUrl={bikesUrl} />
       )}
-      {status === 'idle' && result?.kind === 'comparison' && (
-        <ComparisonTable result={result} bikesUrl={bikesUrl} />
+      {shown?.kind === 'comparison' && (
+        <ComparisonTable result={shown} bikesUrl={bikesUrl} />
       )}
     </section>
   );

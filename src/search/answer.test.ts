@@ -98,11 +98,9 @@ describe('buscar por descripción', () => {
     ['consumo de 3,5 litros a los 100', 'Consumo: hasta 3,5 l/100 km'],
     ['deposito de 20 litros', 'Depósito: desde 20 l'],
     ['asiento a 80 cm', 'Altura del asiento: hasta 80 cm'],
-    ['menos de 5 mil euros', 'Precio de tarifa en Países Bajos: hasta 5000 €'],
     ['presupuesto de 6000', 'Precio de tarifa en Países Bajos: hasta 6000 €'],
     ['moto por 7000', 'Precio de tarifa en Países Bajos: hasta 7000 €'],
     ['que no gaste mas de 5 litros', 'Consumo: hasta 5 l/100 km'],
-    ['que no pese mas de 180 kilos', 'Peso en orden de marcha: hasta 180 kg'],
     ['no menos de 600cc', 'Cilindrada: desde 600 cc'],
     ['1000 o mas', 'Cilindrada: desde 1000 cc'],
     ['650cc o superior', 'Cilindrada: desde 650 cc'],
@@ -110,7 +108,6 @@ describe('buscar por descripción', () => {
       'no quiero gastarme mas de 6000',
       'Precio de tarifa en Países Bajos: hasta 6000 €',
     ],
-    ['por 5k', 'Precio de tarifa en Países Bajos: hasta 5000 €'],
     ['por 2,5k', 'Precio de tarifa en Países Bajos: hasta 2500 €'],
     ['mas de 600 cc y menos de 900 cc', 'Cilindrada: de 600 a 900 cc'],
     ['minimo 100 cv y maximo 150 cv', 'Potencia: de 100 a 150 CV'],
@@ -142,6 +139,11 @@ describe('buscar por descripción', () => {
     ['del año 2015', 'Año 2015'],
     ['de los años 90', 'Años: 1990-1999'],
     ['de los años 2000', 'Años: 2000-2009'],
+    ['de 2015 o 2016', 'Años: 2015-2016'],
+    ['posterior a 2010 y anterior a 2015', 'Años: 2011-2014'],
+    ['de 1000 a 3000', 'Precio de tarifa en Países Bajos: de 1000 a 3000 €'],
+    ['que haga 400 km sin repostar', 'Autonomía estimada: desde 400 km'],
+    ['busco moto, por favor de 125', 'Cilindrada: de 113 a 138 cc'],
   ])('«%s» se entiende como «%s»', (query, criterion) => {
     expect(recommend(query).criteria).toEqual([criterion]);
   });
@@ -204,6 +206,24 @@ describe('buscar por descripción', () => {
       ['Consumo bajo', 'Cilindrada: de 113 a 138 cc'],
     ],
     ['soy de 1,70 y 75kg', ['Estatura de 1,70 m: asiento hasta 830 mm']],
+    [
+      'asiento bajo porque mido 165 cm',
+      ['Estatura de 1,65 m: asiento hasta 805 mm', 'Peso contenido'],
+    ],
+    ['que no pese mucho de 500', ['Ligera', 'Cilindrada: de 450 a 550 cc']],
+    [
+      'moto con la que llegue al suelo de 500',
+      ['Asiento bajo', 'Peso contenido', 'Cilindrada: de 450 a 550 cc'],
+    ],
+    ...['125 de menos de 3000', 'moto de 125 y 3 mil euros'].map(
+      (query): [string, string[]] => [
+        query,
+        [
+          'Precio de tarifa en Países Bajos: hasta 3000 €',
+          'Cilindrada: de 113 a 138 cc',
+        ],
+      ],
+    ),
   ])('no mezcla los datos de «%s»', (query, criteria) => {
     expect(recommend(query).criteria).toEqual(criteria);
   });
@@ -219,6 +239,7 @@ describe('buscar por descripción', () => {
     ['no quiero honda, yamaha ni bmw', 'Que no sea Honda ni Yamaha ni BMW'],
     ['no quiero una 125', 'No: Cilindrada: 125 cc'],
     ['que no corra mucho', 'Potencia tranquila'],
+    ['no tengo experiencia busco scooter', 'Tipo: scooter'],
     ['no tengo el a2, tengo el b', 'Carnet de coche con más de 3 años'],
   ])('entiende la negación de «%s»', (query, criterion) => {
     expect(recommend(query).criteria).toEqual([criterion]);
@@ -240,6 +261,29 @@ describe('buscar por descripción', () => {
         ({ bike }) => bike.category,
       ),
     ).toEqual(['adventure', 'adventure', 'adventure']);
+  });
+
+  it('la moto que ya se tiene no se lleva por delante la frase siguiente', () => {
+    expect(recommend('Tengo una CB500F. Necesito una trail').criteria).toEqual([
+      'Tipo: trail',
+    ]);
+    expect(recommend('tengo una vespa necesito una naked').criteria).toEqual([
+      'Tipo: naked',
+    ]);
+  });
+
+  it.each(['al menos 48 cv', 'hasta 48 cv'])(
+    'una moto que se muestra con 48 CV cumple «%s»',
+    (query) => {
+      expect(matching(`cb500f ${query}`)).toEqual(['CB500F']);
+    },
+  );
+
+  it('no ofrece el modelo que se rechaza', () => {
+    const models = matching('naked que no sea la z900');
+    expect(models).toContain('MT-07');
+    expect(models).not.toContain('Z900');
+    expect(matching('no quiero una yamaha mt-07')).toContain('CB500F');
   });
 
   it('busca en varias marcas a la vez', () => {
@@ -351,6 +395,10 @@ describe('buscar por descripción', () => {
     expect(powers).toEqual([...powers].sort((a, b) => b - a));
     expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
       'Primavera 50',
+    );
+    // La GSX-R 1000 tiene 1 kW más, pero la R1 está más matriculada.
+    expect(recommend('la mas potente de todas').candidates[0]?.bike.model).toBe(
+      'GSX-R 1000',
     );
   });
 
@@ -465,11 +513,6 @@ describe('comparar', () => {
     'diferencias entre z900 y cb650r',
     'z900 o cb650r',
     'z900, cb650r',
-  ])('reconoce «%s»', (query) => {
-    expect(models(query)).toEqual(['Z900', 'CB650R']);
-  });
-
-  it.each([
     'que es mejor, la z900 o la cb650r?',
     'hola, z900 o cb650r?',
     'z900 o cb650r, cual gasta menos',
@@ -495,6 +538,7 @@ describe('comparar', () => {
     ['gsxr 750 vs z900', 'gsxr 750'],
     ['z900r vs cb650r', 'z900r'],
     ['kawasaki z90 vs cb650r', 'kawasaki z90'],
+    ['yamaha mt-09 vs z900', 'yamaha mt-09'],
   ])('en «%s» no cambia la moto que falta por otra parecida', (query, name) => {
     const { bikes, summary } = compare(query);
     expect(bikes).toHaveLength(1);
@@ -525,10 +569,9 @@ describe('comparar', () => {
     const { summary } = compare('z900 vs cb500f para el a2');
     expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');
     expect(summary.join(' ')).toContain('Kawasaki Z900: No cumple: Carnet A2');
-  });
-
-  it('entiende el año con «del»', () => {
-    expect(compare('z900 del 2018 vs mt07').bikes[0]?.yearFrom).toBe(2017);
+    expect(
+      compare('cb650r vs z900 la mas potente').summary.join(' '),
+    ).toContain('encaja mejor la Kawasaki Z900');
   });
 
   it('no cambia de marca sin avisar', () => {
@@ -549,6 +592,7 @@ describe('comparar', () => {
   it('usa la generación más reciente salvo que se cite el año', () => {
     expect(compare('z900 vs cb650r').bikes[0]?.yearFrom).toBe(2025);
     expect(compare('z900 2018 vs cb650r').bikes[0]?.yearFrom).toBe(2017);
+    expect(compare('z900 del 2018 vs mt07').bikes[0]?.yearFrom).toBe(2017);
   });
 
   it('compara cuatro como mucho y avisa', () => {

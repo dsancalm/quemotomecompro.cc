@@ -32,12 +32,11 @@ function tryCompare(
   if (!isComparison) return undefined;
 
   const distinct = [...new Set(bikes)];
-  const comparison = compare(distinct.slice(0, MAX_COMPARED));
+  const compared = distinct.slice(0, MAX_COMPARED);
+  const comparison = compare(compared);
   const { criteria } = interpret(rest.join(' | '), []);
-  if (criteria.length && distinct.length > 1)
-    comparison.summary.push(
-      chooseFor(criteria, distinct.slice(0, MAX_COMPARED)),
-    );
+  if (criteria.length && compared.length > 1)
+    comparison.summary.push(chooseFor(criteria, compared));
   comparison.summary.push(...new Set(notices));
   if (distinct.length > MAX_COMPARED)
     comparison.summary.push(

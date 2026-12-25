@@ -162,7 +162,9 @@ export function chooseFor(criteria: Criterion[], bikes: IndexedBike[]): string {
   if (!first || !second) return '';
   const wishes = joinList(criteria.map(({ label }) => `«${label}»`));
   const isTie =
-    first.distance === second.distance && first.score === second.score;
+    first.distance === second.distance &&
+    first.extreme === second.extreme &&
+    first.score === second.score;
   const unmet = ranked.flatMap(({ bike, misses }) =>
     misses.length ? [`${fullName(bike)}: ${misses.join('; ')}.`] : [],
   );

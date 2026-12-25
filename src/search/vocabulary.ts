@@ -64,7 +64,8 @@ export const LICENCE_RULES: Rule[] = [
 ];
 
 const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +mas ';
-const NOT_THAN = '\\b(?! (?:que|de)\\b)';
+// "Más económica de consumo" no pide la más barata.
+const NOT_THAN = '\\b(?! (?:que|de (?:consumo|gasolina))\\b)';
 
 export const RULES: Rule[] = [
   [

@@ -43,7 +43,7 @@ const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');
 
 const lastWord = /(?: |^)(\d{3,4})$/;
-const firstWord = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)/;
+const firstWord = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)|^(\d\d?)$/;
 
 function read(text: string, catalog: IndexedBike[], found: Mentions): void {
   const [brand] = findBrands(text, catalog);
@@ -68,7 +68,7 @@ function read(text: string, catalog: IndexedBike[], found: Mentions): void {
     return '|';
   };
   before = before.replace(lastWord, (_, number) => take(number));
-  after = after.replace(firstWord, (_, number) => take(number));
+  after = after.replace(firstWord, (_, number, short) => take(number ?? short));
 
   read(before, catalog, found);
   const inYear = bikes.find(

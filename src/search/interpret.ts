@@ -9,6 +9,7 @@ import {
   type Criterion,
   isElectric,
   isNoneOf,
+  isNotNamed,
   isOneOf,
   madeBetween,
   not,
@@ -49,11 +50,16 @@ const around = (value: number) => ({
 const atMost = (value: number) => ({ max: value });
 const atLeast = (value: number) => ({ min: value });
 
-function describe({ min, max }: Range, unit: string): string {
+function describe(
+  spec: NumericSpec,
+  { min, max }: Range,
+  unit: string,
+): string {
+  const name = specLabel(spec);
   const show = (value: number) => formatNumber(Math.round(value * 10) / 10);
-  if (min === undefined) return `hasta ${show(max ?? 0)} ${unit}`;
-  if (max === undefined) return `desde ${show(min)} ${unit}`;
-  return `de ${show(min)} a ${show(max)} ${unit}`;
+  if (min === undefined) return `${name}: hasta ${show(max ?? 0)} ${unit}`;
+  if (max === undefined) return `${name}: desde ${show(min)} ${unit}`;
+  return `${name}: de ${show(min)} a ${show(max)} ${unit}`;
 }
 
 interface Quantity {
@@ -63,11 +69,19 @@ interface Quantity {
   exact: (value: number) => Range;
   before?: string;
   toSpec?: (value: number) => number;
+  /** Margen, en `unit`, para las cifras que se muestran redondeadas. */
+  slack?: number;
 }
 
 const KM = '(?:km|kms|kilometros)';
-const LITRES = '(?:l|litros?)\\b';
-const PER_100 = `(?:l|litros?) ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?(?:km|kms|kilometros))?\\b|${LITRES}`;
+const LITRES = '(?:l|litros?)';
+const PER_100 = `${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b`;
+/** El número no lleva detrás ninguna unidad. */
+const NO_UNIT = '(?![\\d.]| ?[a-z])';
+/** Lo que puede haber entre la palabra que da sentido al número y el número. */
+const GAP = '[^|\\d,]*?';
+// "Asiento bajo porque mido 165 cm" da la estatura, no el asiento.
+const SEAT = '(?:asiento|sillin)(?:(?!mid[oe]|estatura)[^|\\d,])*?';
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
@@ -82,18 +96,18 @@ const QUANTITIES: Quantity[] = [
     unit: `${KM}\\b`,
     symbol: 'km',
     exact: atLeast,
-    before: 'autonomia[^|\\d,]*?',
+    before: `autonomia${GAP}`,
   },
   {
     spec: 'tankL',
-    unit: LITRES,
+    unit: `${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
     before: 'deposito(?:(?!gast|consum)[^|\\d,])*?',
   },
   {
     spec: 'tankL',
-    unit: '(?:l|litros?) (?:de|en el) deposito\\b',
+    unit: `${LITRES} (?:de|en el) deposito\\b`,
     symbol: 'l',
     exact: atLeast,
   },
@@ -112,10 +126,10 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'consumptionL100Km',
-    unit: '(?<!\\d{3})(?![\\d.]| ?[a-z])',
+    unit: `(?<!\\d{3})${NO_UNIT}`,
     symbol: 'l/100 km',
     exact: atMost,
-    before: '(?:gast|consum)[a-z]*[^|\\d,]*?',
+    before: `(?:gast|consum)${GAP}`,
   },
   {
     spec: 'displacementCc',
@@ -129,6 +143,7 @@ const QUANTITIES: Quantity[] = [
     symbol: 'CV',
     exact: around,
     toSpec: (cv) => cv / CV_PER_KW,
+    slack: 0.5,
   },
   {
     spec: 'powerKw',
@@ -153,22 +168,22 @@ const QUANTITIES: Quantity[] = [
     unit: '(?![\\d.])',
     symbol: 'km/h',
     exact: atLeast,
-    before: '(?:velocidad|llegue a|coja|alcance)[^|\\d,]*?',
+    before: `(?:velocidad|llegue a\\b|coja|alcance)${GAP}`,
   },
   {
     spec: 'seatHeightMm',
     unit: '(?:cm|centimetros)\\b',
     symbol: 'cm',
     exact: atMost,
-    before: '(?:asiento|sillin)[^|\\d,]*?',
+    before: SEAT,
     toSpec: (cm) => cm * 10,
   },
   {
     spec: 'seatHeightMm',
-    unit: '(?<=\\d{3})(?![\\d.]| ?[a-z])',
+    unit: `(?<=\\d{3})${NO_UNIT}`,
     symbol: 'mm',
     exact: atMost,
-    before: '(?:asiento|sillin)[^|\\d,]*?',
+    before: SEAT,
   },
   {
     spec: 'seatHeightMm',
@@ -185,10 +200,10 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'weightKg',
-    unit: '(?<=\\d{3})(?![\\d.]| ?[a-z])',
+    unit: `(?<=\\d{3})${NO_UNIT}`,
     symbol: 'kg',
     exact: atMost,
-    before: '\\bpese[^|\\d,]*?',
+    before: `\\bpese(?! mucho| poco)${GAP}`,
   },
   {
     spec: 'priceEur',
@@ -201,54 +216,43 @@ const QUANTITIES: Quantity[] = [
     unit: '(?<=\\d{3})(?![\\d.])',
     symbol: '€',
     exact: atMost,
-    before:
-      '(?:presupuesto|precio|cueste|gastar(?:me)?|\\bpor(?! lo))[^|\\d,]*?',
+    before: `(?:(?:presupuesto|precio|cueste|gastar)${GAP}|\\bpor (?:unos )?)`,
   },
 ];
 
-function readQuantities(reader: Reader): Criterion[] {
-  return QUANTITIES.flatMap(
-    ({ spec, unit, symbol, exact, before, toSpec = Number }) => {
+/** Un número sin unidad es el precio o, si no es tan alto, la cilindrada. */
+const BARE_NUMBERS: Quantity[] = [
+  {
+    spec: 'priceEur',
+    unit: '(?<=(?<![\\d.])(?:2[6-9]|[3-9]\\d|\\d{3,4})\\d\\d)(?![\\d.])',
+    symbol: '€',
+    exact: atMost,
+  },
+  {
+    spec: 'displacementCc',
+    unit: '(?<=(?<![\\d.])(?:4[5-9]|[5-9]\\d|\\d{3}|1\\d{3}|2[0-5]\\d\\d))(?![\\d.])',
+    symbol: 'cc',
+    exact: around,
+  },
+];
+
+function readQuantities(reader: Reader, quantities: Quantity[]): Criterion[] {
+  return quantities.flatMap(
+    ({ spec, unit, symbol, exact, before, toSpec = Number, slack = 0 }) => {
       const range = reader.quantity(unit, exact, before);
       if (range?.min === undefined && range?.max === undefined) return [];
       const converted: Range = {};
-      if (range.min !== undefined) converted.min = toSpec(range.min);
-      if (range.max !== undefined) converted.max = toSpec(range.max);
-      return [
-        within(
-          spec,
-          converted,
-          `${specLabel(spec)}: ${describe(range, symbol)}`,
-        ),
-      ];
+      if (range.min !== undefined) converted.min = toSpec(range.min - slack);
+      if (range.max !== undefined) converted.max = toSpec(range.max + slack);
+      return [within(spec, converted, describe(spec, range, symbol))];
     },
   );
-}
-
-/** Un número sin unidad es la cilindrada o, si es demasiado alto, el precio. */
-function readBareNumber(reader: Reader): Criterion | undefined {
-  const isPrice = (value: number) => value > 2600;
-  const range = reader.quantity('(?![\\d.])', (value) =>
-    isPrice(value) ? atMost(value) : around(value),
-  );
-  const value = range?.min ?? range?.max;
-  if (!range || value === undefined || value < 45) return undefined;
-  const [spec, symbol] = isPrice(value)
-    ? (['priceEur', '€'] as const)
-    : (['displacementCc', 'cc'] as const);
-  return within(spec, range, `${specLabel(spec)}: ${describe(range, symbol)}`);
 }
 
 function describeYears({ min, max }: Range): string {
   if (min === undefined) return `Hasta ${max}`;
   if (max === undefined) return `Desde ${min}`;
   return min === max ? `Año ${min}` : `Años: ${min}-${max}`;
-}
-
-function readYears(reader: Reader): Criterion | undefined {
-  const range = reader.years();
-  if (!range) return undefined;
-  return madeBetween(range, describeYears(range));
 }
 
 function readCategories(reader: Reader): Criterion[] {
@@ -268,6 +272,10 @@ function readCategories(reader: Reader): Criterion[] {
 /** Deshace las negaciones que cambian el sentido de un límite y quita lo que no describe la moto buscada. */
 const rephrase = (text: string) =>
   text
+    .replace(
+      /\b(?:km|kms|kilometros) sin (?:repostar|parar)\b/g,
+      'km de autonomia',
+    )
     .replace(
       /\b(?:no|nada)((?: [a-z]+){0,3}?) (mas|menos) de\b/g,
       (_, words, limit) => `${words} ${limit === 'mas' ? 'hasta' : 'desde'}`,
@@ -289,7 +297,7 @@ const rephrase = (text: string) =>
     )
     // La moto que ya se tiene o que sirve de referencia no es la que se busca.
     .replace(
-      /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambiar(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet|moto\b)(?:(?!\b(?:y|pero|por|para|quiero|busco|ahora)\b)[^,|])*/g,
+      /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambiar(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet|moto\b)(?:(?!\b(?:y|pero|por|para|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
       '| ',
     );
 
@@ -323,13 +331,17 @@ const meaningful = (rest: string) =>
     )
     .filter(Boolean);
 
+/** Lo que precede al nombre de una moto que no se quiere. */
+const REJECTED_MODEL =
+  /\b(?:no (?:quiero|busco|sea|es|me (?:gustan?|convencen?))|pero no|ni|menos|excepto|salvo|odio)(?: (?:que|sea|nada|ni|una?|las?))*$/;
+
 /** Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer marcas y modelos. */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
   const reader = new Reader(spreadNegation(rephrase(text), catalog));
   const rejected = reader.take(
     '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|de|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))',
   );
-  const criteria = readQuantities(reader);
+  const criteria = readQuantities(reader, QUANTITIES);
   if (rejected)
     criteria.push(
       not(
@@ -366,19 +378,24 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     (isRejected ? excludedBrands : brands).push(brand);
   }
   const model = findModel(reader.rest, catalog, { brands });
+  const isModelRejected =
+    model &&
+    (REJECTED_MODEL.test(model.before) ||
+      model.bikes.some(({ brand }) => excludedBrands.includes(brand)));
   if (model) reader.rest = `${model.before} | ${model.after}`;
+  if (isModelRejected) criteria.push(isNotNamed(model.name, model.bikes));
 
-  const years = readYears(reader);
-  if (years) criteria.push(years);
-  if (!criteria.some(({ spec }) => spec === 'displacementCc')) {
-    const bare = readBareNumber(reader);
-    if (bare) criteria.push(bare);
-  }
+  const years = reader.years();
+  if (years) criteria.push(madeBetween(years, describeYears(years)));
+  const missing = BARE_NUMBERS.filter(
+    ({ spec }) => !criteria.some((criterion) => criterion.spec === spec),
+  );
+  criteria.push(...readQuantities(reader, missing));
   return {
     criteria,
     brands,
     excludedBrands,
-    named: model?.bikes,
+    named: isModelRejected ? undefined : model?.bikes,
     unsupported,
     ignored: meaningful(reader.rest),
   };
