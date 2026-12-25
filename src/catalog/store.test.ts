@@ -99,6 +99,15 @@ describe('readCatalog', () => {
     ],
     ['una altura de asiento en centímetros', { specs: { seatHeightMm: 82 } }],
     ['una eléctrica con cilindrada', { fuel: 'electric' }],
+    [
+      'una eléctrica con cilindros',
+      { fuel: 'electric', specs: { cylinders: 4 } },
+    ],
+    [
+      'más peso en seco que lleno',
+      { specs: { weightKg: 200, dryWeightKg: 250 } },
+    ],
+    ['un monocilíndrico en V', { specs: { cylinders: 1, engineLayout: 'v' } }],
     ['una batalla en centímetros', { specs: { wheelbaseMm: 141 } }],
   ])('rechaza %s', (_, change) => {
     const valid = { ...bike, photo };

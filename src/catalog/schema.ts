@@ -26,7 +26,7 @@ const specsSchema = z.strictObject({
   finalDrive: z.enum(['chain', 'belt', 'shaft']).optional(),
   /** Máxima. La nominal continua de las eléctricas no es comparable. */
   powerKw: between(1, 400).optional(),
-  torqueNm: between(1, 700).optional(),
+  torqueNm: between(1, 1500).optional(),
   /** En orden de marcha, con los líquidos y el depósito llenos. */
   weightKg: between(30, 700).optional(),
   dryWeightKg: between(30, 700).optional(),
@@ -87,9 +87,23 @@ export const bikeSchema = z
   .refine(
     ({ fuel, specs }) =>
       fuel !== 'electric' ||
-      !(specs.displacementCc || specs.tankL || specs.consumptionL100Km),
-    { error: 'una eléctrica no tiene cilindrada, depósito ni litros' },
-  );
+      !(
+        specs.displacementCc ||
+        specs.cylinders ||
+        specs.engineLayout ||
+        specs.tankL ||
+        specs.consumptionL100Km
+      ),
+    { error: 'una eléctrica no tiene cilindros, depósito ni litros' },
+  )
+  .refine(
+    ({ specs: { weightKg = Infinity, dryWeightKg = 0 } }) =>
+      dryWeightKg <= weightKg,
+    { error: 'no puede pesar más en seco que en orden de marcha' },
+  )
+  .refine(({ specs }) => specs.cylinders !== 1 || !specs.engineLayout, {
+    error: 'un solo cilindro no tiene disposición',
+  });
 
 export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];

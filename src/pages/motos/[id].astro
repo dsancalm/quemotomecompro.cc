@@ -31,7 +31,7 @@ const specs = SPEC_KEYS.flatMap((key) => {
   {
     bike.photo && (
       <figure class="mb-8">
-        <img src={photoUrl} alt={name}>
+        <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400">
           Foto de {bike.photo.author}, <a href={bike.photo.sourceUrl} class="underline">{bike.photo.license}</a>
         </figcaption>
