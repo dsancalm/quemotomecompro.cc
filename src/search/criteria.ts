@@ -1,7 +1,8 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
-import { formatSpec } from '~/catalog/specs';
+import { CATEGORY_NAMES, formatSpec, type NumericSpec } from '~/catalog/specs';
 import { ESTIMATES } from './estimates';
-import { LICENCES, licenceFor } from './licence';
+import { LICENCES, type Licence, licenceFor } from './licence';
+import type { Range } from './reader';
 
 /** Algo que pide el usuario, listo para puntuar una moto. */
 export interface Criterion {
@@ -19,10 +20,6 @@ export interface Criterion {
   /** El dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
 }
-
-export type NumericSpec = {
-  [K in keyof Specs]-?: NonNullable<Specs[K]> extends number ? K : never;
-}[keyof Specs];
 
 const FACTS: Partial<Record<NumericSpec, string>> = {
   seatHeightMm: 'asiento a ',
@@ -78,7 +75,7 @@ const closeness = (value: number, min: number, max: number) => {
 
 export const within = (
   spec: NumericSpec,
-  { min = 0, max = Number.POSITIVE_INFINITY }: { min?: number; max?: number },
+  { min = 0, max = Number.POSITIVE_INFINITY }: Range,
   label: string,
 ): Criterion => ({
   label,
@@ -115,8 +112,7 @@ export const equals = <K extends keyof Specs>(
 });
 
 export const madeBetween = (
-  min: number,
-  max: number,
+  { min = 0, max = Number.POSITIVE_INFINITY }: Range,
   label: string,
 ): Criterion => ({
   label,
@@ -124,21 +120,6 @@ export const madeBetween = (
   weight: 1,
   score: ({ yearFrom, yearTo }) => Number(yearFrom <= max && yearTo >= min),
 });
-
-export const CATEGORY_NAMES: Record<Category, string> = {
-  naked: 'naked',
-  sport: 'deportiva',
-  'sport-touring': 'sport-turismo',
-  touring: 'touring',
-  adventure: 'trail',
-  custom: 'custom',
-  classic: 'clásica',
-  scooter: 'scooter',
-  enduro: 'enduro',
-  cross: 'cross',
-  trial: 'trial',
-  supermoto: 'supermoto',
-};
 
 const describeCategory = ({ category }: IndexedBike) =>
   category && `tipo ${CATEGORY_NAMES[category]}`;
@@ -173,7 +154,7 @@ export const suits = (
 });
 
 export const ridableWith = (
-  licence: 'AM' | 'A1' | 'A2',
+  licence: Exclude<Licence, 'A'>,
   label: string,
 ): Criterion => ({
   label,
@@ -200,6 +181,7 @@ const canBeRestricted = ({ specs }: IndexedBike) =>
 export const not = (criterion: Criterion): Criterion => ({
   label: `No: ${criterion.label}`,
   required: true,
+  ...(criterion.isFilter && { isFilter: true }),
   weight: criterion.weight,
   score: (bike) => {
     const score = criterion.score(bike);

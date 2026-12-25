@@ -33,6 +33,16 @@ const withoutAbs = (name: string) => name.replace(/(\d[a-z]+)a$/, '$1');
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
+/** Las formas de leer un nombre: tal cual, sin el ABS y, para "gs 1200", del revés. */
+function spellings(words: string[]): string[] {
+  const name = joined(words);
+  const isSwapped = words.length === 2 && /^\d{3,}$/.test(words[1] ?? '');
+  return [
+    ...new Set([name, withoutAbs(name)]),
+    ...(isSwapped ? [joined(words.toReversed())] : []),
+  ];
+}
+
 /** Se llama justo así, sin nada más. */
 const isNamed = (bike: IndexedBike, wanted: string) =>
   withoutAbs(nameOf(bike).text) === withoutAbs(wanted);
@@ -67,10 +77,31 @@ export function brandPattern(brand: string): string {
   return `\\b(?:${[parts.join('[ -]?'), ...short].join('|')})\\b`;
 }
 
+interface CatalogNames {
+  brands: [brand: string, pattern: RegExp][];
+  /** Todos los modelos seguidos: descarta de una vez lo que no está en ninguno. */
+  models: string;
+}
+
+const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
+
+function namesIn(catalog: IndexedBike[]): CatalogNames {
+  const cached = catalogNames.get(catalog);
+  if (cached) return cached;
+  const brands = [...new Set(catalog.map(({ brand }) => brand))];
+  const models = new Set(catalog.map((bike) => nameOf(bike).text));
+  const result: CatalogNames = {
+    brands: brands.map((brand) => [brand, new RegExp(brandPattern(brand))]),
+    models: [...models].join(' '),
+  };
+  catalogNames.set(catalog, result);
+  return result;
+}
+
 export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
-  [...new Set(catalog.map((bike) => bike.brand))].filter((brand) =>
-    new RegExp(brandPattern(brand)).test(text),
-  );
+  namesIn(catalog)
+    .brands.filter(([, pattern]) => pattern.test(text))
+    .map(([brand]) => brand);
 
 const FILLER = new Set(
   `a al algo alguna alguno algun aunque bien buena buenas bueno busco cada como compro con cual cualquier
@@ -90,7 +121,7 @@ const COMMON_WORDS = new Set(
 export const isFiller = (text: string) =>
   (text.match(/[a-z\d]+/g) ?? []).every((word) => FILLER.has(word));
 
-export interface ModelMatch {
+interface ModelMatch {
   /** Primero las que se llaman justo así, luego las básicas y las más matriculadas. */
   bikes: IndexedBike[];
   isExact: boolean;
@@ -111,6 +142,7 @@ export function findModel(
   catalog: IndexedBike[],
   { brands = [], numbers = false }: Options = {},
 ): ModelMatch | undefined {
+  const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand
     ? catalog.filter((bike) => brands.includes(bike.brand))
@@ -121,21 +153,12 @@ export function findModel(
   const isDistinctive = (word: string) =>
     hasBrand ? word.length > 1 : word.length > 3 && !COMMON_WORDS.has(word);
 
-  const search = (span: string[]): IndexedBike[] => {
-    if (
-      span.includes('|') ||
-      isFiller(span[0] ?? '') ||
-      isFiller(span.at(-1) ?? '')
-    )
-      return [];
-    const wanted = joined(span);
+  const search = (wanted: string): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
-    if (
-      isNumber
-        ? !hasBrand && !(isAlone && !isRound(wanted))
-        : !/\d/.test(wanted) && !isDistinctive(wanted)
-    )
-      return [];
+    const canBeName = isNumber
+      ? hasBrand || (isAlone && !isRound(wanted))
+      : /\d/.test(wanted) || isDistinctive(wanted);
+    if (!canBeName || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
       isNumber && !(hasBrand && numbers)
         ? isNamed(bike, wanted)
@@ -146,26 +169,27 @@ export function findModel(
   for (let length = Math.min(words.length, 6); length > 0; length--)
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
-      let bikes = search(span);
-      // "gs 1200" es la R 1200 GS.
-      if (!bikes.length && length === 2 && /^\d{3,}$/.test(span[1] ?? ''))
-        bikes = search(span.reverse());
-      const [first] = bikes;
-      if (!first) continue;
-      const wanted = joined(span);
-      bikes.sort(
-        (a, b) =>
-          Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)) ||
-          Number(isVariant(a, wanted)) - Number(isVariant(b, wanted)) ||
-          (b.registrations ?? 0) - (a.registrations ?? 0) ||
-          nameOf(a).edges.size - nameOf(b).edges.size,
-      );
-      return {
-        bikes,
-        isExact: bikes.some((bike) => isNamed(bike, wanted)),
-        before: words.slice(0, start).join(' '),
-        after: words.slice(start + length).join(' '),
-      };
+      if (
+        span.includes('|') ||
+        isFiller(span[0] ?? '') ||
+        isFiller(span.at(-1) ?? '')
+      )
+        continue;
+      for (const wanted of spellings(span)) {
+        const bikes = search(wanted);
+        if (!bikes.length) continue;
+        return {
+          bikes: bikes.sort(
+            (a, b) =>
+              Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)) ||
+              Number(isVariant(a, wanted)) - Number(isVariant(b, wanted)) ||
+              (b.registrations ?? 0) - (a.registrations ?? 0),
+          ),
+          isExact: bikes.some((bike) => isNamed(bike, wanted)),
+          before: words.slice(0, start).join(' '),
+          after: words.slice(start + length).join(' '),
+        };
+      }
     }
   return undefined;
 }

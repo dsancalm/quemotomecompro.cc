@@ -83,15 +83,15 @@ test.describe('antes de que cargue el JavaScript', () => {
   });
 });
 
-for (const path of [
-  './',
-  './?q=naked',
-  './?q=z900%20vs%20cb650r',
-  './motos/kawasaki-z900-2017/',
-])
+for (const [path, content] of [
+  ['./', 'form'],
+  ['./?q=naked', 'ol'],
+  ['./?q=z900%20vs%20cb650r', 'table'],
+  ['./motos/kawasaki-z900-2017/', 'dl'],
+] as const)
   test(`${path} es accesible`, async ({ page }) => {
     await page.goto(path);
-    await page.waitForLoadState('networkidle');
+    await expect(page.locator(content)).toBeVisible();
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
   });

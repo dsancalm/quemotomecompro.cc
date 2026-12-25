@@ -1,5 +1,5 @@
 import type { Category, IndexedBike } from '~/catalog/schema';
-import type { NumericSpec } from './criteria';
+import type { NumericSpec } from '~/catalog/specs';
 
 /** Asiento medio de cada tipo en las fichas del catálogo que lo traen. */
 const TYPICAL_SEAT_MM: Record<Category, number> = {

@@ -11,7 +11,7 @@ import {
 } from './names';
 import { atoms, joinList } from './text';
 
-export interface Mentions {
+interface Mentions {
   /** Las motos citadas, en el orden del texto y con repetidas. */
   bikes: IndexedBike[];
   /** Lo que se ha supuesto o no se ha encontrado, para decírselo al usuario. */

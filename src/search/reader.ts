@@ -4,7 +4,7 @@ export interface Range {
 }
 
 const MAX =
-  'menos de|menor(?:es)? (?:de|a)|no mas de|como mucho|maximo(?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
+  'menos de|menor(?:es)? (?:de|a)|como mucho|maximo(?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
 const MIN =
   'mas de|mayor(?:es)? (?:de|a)|minimo(?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de';
 const AFTER_MAX =
@@ -40,11 +40,27 @@ export class Reader {
     return this.take(pattern) && 'wanted';
   }
 
-  /** Una cantidad con su unidad y su comparador: "menos de 200 kg", "entre 500 y 700 cc". */
+  /** Una cantidad con su unidad, aunque sus límites vayan sueltos: "más de 600 cc y menos de 900 cc". */
   quantity(
     unit: string,
-    exact: (value: number) => Range | undefined,
+    exact: (value: number) => Range,
     before = '',
+  ): Range | undefined {
+    let range = this.nextQuantity(unit, exact, before);
+    while (range && (range.min === undefined || range.max === undefined)) {
+      const next = this.nextQuantity(unit, exact, before);
+      if (!next) break;
+      const merged = { ...next, ...range };
+      if ((merged.min ?? 0) <= (merged.max ?? Number.POSITIVE_INFINITY))
+        range = merged;
+    }
+    return range;
+  }
+
+  private nextQuantity(
+    unit: string,
+    exact: (value: number) => Range,
+    before: string,
   ): Range | undefined {
     const between = new RegExp(
       `${before}(\\b(?:entre|de|desde) (?:los |las )?)?${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta) ?(?:los |las )?(\\d+(?:\\.\\d+)?) ?(?:${unit})`,
@@ -77,8 +93,10 @@ export class Reader {
         ? { min: 2000, max: 2009 }
         : { min: 1990, max: 1999 };
     const short = this.take("\\bdel (?:ano )?'?(9\\d)(?![\\d.])");
-    if (short)
-      return { min: 1900 + Number(short[1]), max: 1900 + Number(short[1]) };
+    if (short) {
+      const year = 1900 + Number(short[1]);
+      return { min: year, max: year };
+    }
 
     const year = '((?:19|20)\\d\\d)(?!\\d)';
     const between = this.take(

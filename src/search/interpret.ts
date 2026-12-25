@@ -1,19 +1,28 @@
 import type { Category, IndexedBike } from '~/catalog/schema';
-import { CV_PER_KW, formatNumber, specLabel } from '~/catalog/specs';
+import {
+  CV_PER_KW,
+  formatNumber,
+  type NumericSpec,
+  specLabel,
+} from '~/catalog/specs';
 import {
   type Criterion,
   isElectric,
   isNoneOf,
   isOneOf,
   madeBetween,
-  type NumericSpec,
   not,
   within,
 } from './criteria';
 import { brandPattern, findBrands, findModel } from './names';
 import { type Range, Reader } from './reader';
 import { readRider } from './rider';
-import { CATEGORY_WORDS, LICENCES, RULES, UNSUPPORTED } from './vocabulary';
+import {
+  CATEGORY_WORDS,
+  LICENCE_RULES,
+  RULES,
+  UNSUPPORTED,
+} from './vocabulary';
 
 export interface Request {
   criteria: Criterion[];
@@ -43,7 +52,7 @@ interface Quantity {
   spec: NumericSpec;
   unit: string;
   symbol: string;
-  exact: (value: number) => Range | undefined;
+  exact: (value: number) => Range;
   before?: string;
   toSpec?: (value: number) => number;
 }
@@ -151,7 +160,7 @@ const QUANTITIES: Quantity[] = [
     unit: '(?:kg|kilos|kilogramos)\\b',
     symbol: 'kg',
     // Un peso exacto tan bajo es el del conductor: "peso 80 kg".
-    exact: (kg) => (kg > 130 ? around(kg) : undefined),
+    exact: (kg) => (kg > 130 ? around(kg) : {}),
   },
   {
     spec: 'weightKg',
@@ -166,7 +175,7 @@ function readQuantities(reader: Reader): Criterion[] {
   return QUANTITIES.flatMap(
     ({ spec, unit, symbol, exact, before, toSpec = Number }) => {
       const range = reader.quantity(unit, exact, before);
-      if (!range) return [];
+      if (range?.min === undefined && range?.max === undefined) return [];
       const converted: Range = {};
       if (range.min !== undefined) converted.min = toSpec(range.min);
       if (range.max !== undefined) converted.max = toSpec(range.max);
@@ -195,18 +204,16 @@ function readBareNumber(reader: Reader): Criterion | undefined {
   return within(spec, range, `${specLabel(spec)}: ${describe(range, symbol)}`);
 }
 
+function describeYears({ min, max }: Range): string {
+  if (min === undefined) return `Hasta ${max}`;
+  if (max === undefined) return `Desde ${min}`;
+  return min === max ? `Año ${min}` : `Años: ${min}-${max}`;
+}
+
 function readYears(reader: Reader): Criterion | undefined {
   const range = reader.years();
   if (!range) return undefined;
-  const { min = 0, max = 9999 } = range;
-  const label = !min
-    ? `Hasta ${max}`
-    : max === 9999
-      ? `Desde ${min}`
-      : min === max
-        ? `Año ${min}`
-        : `Años: ${min}-${max}`;
-  return madeBetween(min, max, label);
+  return madeBetween(range, describeYears(range));
 }
 
 function readCategories(reader: Reader): Criterion[] {
@@ -251,7 +258,7 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const electric = reader.takeWish('\\belectric[ao]s?\\b');
   if (electric)
     criteria.push(electric === 'wanted' ? isElectric : not(isElectric));
-  for (const [pattern, wanted] of LICENCES)
+  for (const [pattern, wanted] of LICENCE_RULES)
     if (reader.takeWish(pattern) === 'wanted') criteria.push(...wanted);
   for (const [pattern, wanted] of RULES) {
     const wish = reader.takeWish(pattern);

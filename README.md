@@ -33,6 +33,13 @@ npx playwright install chromium
 
 Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa marca cuya primera fecha cae en esa década. El formato está en `src/catalog/schema.ts`, y los tests rechazan datos no válidos, sin fuente o con fotos que no se puedan reutilizar.
 
+### Buscador
+
+`answer()`, en `src/search/answer.ts`, recibe el texto y el catálogo y decide qué responder:
+
+- **Comparativa:** `mentions.ts` localiza las motos citadas y `compare.ts` monta la tabla y el resumen.
+- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. Las palabras que se reconocen están en `vocabulary.ts`; las cantidades, en `interpret.ts`; y la estatura, en `rider.ts`.
+
 ### Publicación
 
 Cada cambio en `main` que pasa los tests se publica en GitHub Pages. Para Cloudflare Workers:

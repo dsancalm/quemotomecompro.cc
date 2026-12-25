@@ -27,7 +27,7 @@ export const CATEGORY_WORDS: [Category, string][] = [
 type Rule = [pattern: string, criteria: Criterion[]];
 
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
-export const LICENCES: Rule[] = [
+export const LICENCE_RULES: Rule[] = [
   [
     '\\ba-?2\\b|\\blimitad[ao]s?\\b|\\blimitables?\\b',
     [

@@ -7,10 +7,9 @@ export function normalize(text: string): string {
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
     .replace(/(\d),(\d)/g, '$1.$2')
     .replace(
-      /(\d+(?:\.\d+)?)\s*mil\b/g,
+      /(\d+(?:\.\d+)?)(?:\s*mil|k)\b/g,
       (_, thousands) => `${thousands * 1000}`,
     )
-    .replace(/(\d)k\b/g, '$1000')
     .replace(/\s+/g, ' ')
     .trim();
 }

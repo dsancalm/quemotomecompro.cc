@@ -69,6 +69,7 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
       if (searchFromUrl()) return;
       setQuery('');
       setResult(undefined);
+      setStatus('idle');
     }
     // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
     if (!searchFromUrl()) setQuery(box.current?.value ?? '');

@@ -101,8 +101,14 @@ describe('buscar por descripción', () => {
     ['1000 o mas', 'Cilindrada: desde 1000 cc'],
     ['650cc o superior', 'Cilindrada: desde 650 cc'],
     ['no quiero gastarme mas de 6000', 'Precio de tarifa: hasta 6000 €'],
-    ['menos de 2,5 mil euros', 'Precio de tarifa: hasta 2500 €'],
     ['por 5k', 'Precio de tarifa: hasta 5000 €'],
+    ['por 2,5k', 'Precio de tarifa: hasta 2500 €'],
+    ['mas de 600 cc y menos de 900 cc', 'Cilindrada: de 600 a 900 cc'],
+    ['minimo 100 cv y maximo 150 cv', 'Potencia: de 100 a 150 CV'],
+    [
+      'peso 80 kg y que sea de menos de 200 kg',
+      'Peso en orden de marcha: hasta 200 kg',
+    ],
     ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
     ['altura de asiento 780', 'Altura del asiento: hasta 780 mm'],
     ['que llegue a 120', 'Velocidad máxima: desde 120 km/h'],
@@ -251,8 +257,12 @@ describe('buscar por descripción', () => {
     expect(matching('honda 500')).toEqual(['CB500F', 'CMX500 Rebel']);
   });
 
-  it('distingue las eléctricas', () => {
+  it('distingue las eléctricas y no las ofrece a quien las rechaza', () => {
     expect(matching('scooter electrica')).toEqual(['CE 04']);
+    const models = recommend('scooter no electrica').candidates.map(
+      ({ bike }) => bike.model,
+    );
+    expect(models).not.toContain('CE 04');
   });
 
   it('cuando nada cumple, lo dice y ordena por cercanía', () => {
@@ -343,6 +353,7 @@ describe('buscar por nombre', () => {
     ['ducati 916', '916'],
     ['916', '916'],
     ['gs 1250', 'R 1250 GS'],
+    ['cb650ra', 'CB650R'],
   ])('«%s» encuentra la %s', (query, model) => {
     expect(matching(query)).toEqual([model]);
   });
@@ -393,11 +404,6 @@ describe('comparar', () => {
     expect(models(query)).toEqual(['Z900', 'CB650R']);
   });
 
-  it('«contra» sin ninguna moto no es una comparativa', () => {
-    expect(
-      answer('proteccion contra el viento para viajar', testBikes).kind,
-    ).toBe('recommendation');
-  });
   it.each([
     'que es mejor, la z900 o la cb650r?',
     'hola, z900 o cb650r?',

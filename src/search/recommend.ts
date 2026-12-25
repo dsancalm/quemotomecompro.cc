@@ -9,7 +9,7 @@ const MAX_RESULTS = 12;
 /** Con menos resultados exactos que estos, se completa con los que se acercan. */
 const ENOUGH = 6;
 
-export interface Candidate {
+interface Candidate {
   bike: IndexedBike;
   /** Datos de la moto que responden a lo pedido. */
   facts: string[];

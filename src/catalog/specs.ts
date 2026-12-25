@@ -1,4 +1,4 @@
-import type { Specs } from './schema';
+import type { Category, Specs } from './schema';
 
 export const CV_PER_KW = 1.35962;
 export const { format: formatNumber } = new Intl.NumberFormat('es-ES', {
@@ -53,6 +53,25 @@ const SPECS: SpecFormat = {
   topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
   abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
   priceEur: { label: 'Precio de tarifa', format: withUnit('€') },
+};
+
+export type NumericSpec = {
+  [K in keyof Specs]-?: NonNullable<Specs[K]> extends number ? K : never;
+}[keyof Specs];
+
+export const CATEGORY_NAMES: Record<Category, string> = {
+  naked: 'naked',
+  sport: 'deportiva',
+  'sport-touring': 'sport-turismo',
+  touring: 'touring',
+  adventure: 'trail',
+  custom: 'custom',
+  classic: 'clásica',
+  scooter: 'scooter',
+  enduro: 'enduro',
+  cross: 'cross',
+  trial: 'trial',
+  supermoto: 'supermoto',
 };
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];

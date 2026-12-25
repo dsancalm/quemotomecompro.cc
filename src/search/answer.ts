@@ -7,7 +7,7 @@ import { type Recommendation, recommend } from './recommend';
 import { normalize } from './text';
 
 export const MAX_QUERY_LENGTH = 200;
-export const MAX_COMPARED = 4;
+const MAX_COMPARED = 4;
 
 export type Answer = Recommendation | Comparison;
 

@@ -47,6 +47,16 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
+  it('al volver a la portada quita el aviso de fallo', async () => {
+    vi.stubGlobal('fetch', async () => new Response(null, { status: 503 }));
+    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    search('z900');
+    await screen.findByText(/No se ha podido cargar/);
+    history.replaceState(null, '', '/');
+    fireEvent.popState(window);
+    expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
+  });
+
   it('si falla la descarga anticipada, la búsqueda la repite', async () => {
     const fetch = vi
       .fn<() => Promise<Response>>()

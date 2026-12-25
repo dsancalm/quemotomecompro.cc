@@ -1,16 +1,17 @@
 import type { IndexedBike } from '~/catalog/schema';
 import {
+  CATEGORY_NAMES,
   formatNumber,
   formatSpec,
+  type NumericSpec,
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
-import { CATEGORY_NAMES, type NumericSpec } from './criteria';
 import { licenceFor } from './licence';
 import { fullName, yearRange } from './names';
 import { joinList } from './text';
 
-export interface Row {
+interface Row {
   label: string;
   /** Un valor por moto, en el mismo orden; `undefined` si falta el dato. */
   values: (string | undefined)[];
@@ -208,16 +209,13 @@ function describeMetric(
 }
 
 function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
-  const reasons = bikes.map((_, index) =>
-    METRICS.filter((metric) => {
+  const choices = names.flatMap((name, index) => {
+    const reasons = METRICS.filter((metric) => {
       const best = winners(metric, bikes);
       return best.length === 1 && best[0] === index;
-    }).map(({ reason }) => reason),
-  );
-  const choices = names.flatMap((name, index) => {
-    const own = reasons[index] ?? [];
-    return own.length
-      ? [`${name} si buscas ${joinList([...new Set(own)])}`]
+    }).map(({ reason }) => reason);
+    return reasons.length
+      ? [`${name} si buscas ${joinList([...new Set(reasons)])}`]
       : [];
   });
   return choices.length ? `Elige ${choices.join('; ')}.` : undefined;
@@ -233,26 +231,23 @@ function lacks(bike: IndexedBike, metric: Metric): boolean {
 }
 
 function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
-  const missing = METRICS.map((metric) => ({
-    name: metric.name,
-    from: names.filter(
-      (_, index) => bikes[index] && lacks(bikes[index], metric),
+  const isMissingInAll = (metric: Metric) =>
+    bikes.every((bike) => lacks(bike, metric));
+  const describe = (whose: string, metrics: Metric[]) =>
+    metrics.length
+      ? [`Sin datos de ${whose}: ${joinList(metrics.map(({ name }) => name))}.`]
+      : [];
+  return [
+    ...describe('ninguna', METRICS.filter(isMissingInAll)),
+    ...bikes.flatMap((bike, index) =>
+      describe(
+        names[index] ?? '',
+        METRICS.filter(
+          (metric) => lacks(bike, metric) && !isMissingInAll(metric),
+        ),
+      ),
     ),
-  }));
-  const everywhere = missing.filter(({ from }) => from.length === names.length);
-  const gaps = everywhere.length
-    ? [`Sin datos de ninguna: ${joinList(everywhere.map(({ name }) => name))}.`]
-    : [];
-  for (const name of names) {
-    const own = missing.filter(
-      ({ from }) => from.length < names.length && from.includes(name),
-    );
-    if (own.length)
-      gaps.push(
-        `Sin datos de ${name}: ${joinList(own.map((gap) => gap.name))}.`,
-      );
-  }
-  return gaps;
+  ];
 }
 
 function introduce(bike: IndexedBike): string {
