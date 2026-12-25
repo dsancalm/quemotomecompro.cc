@@ -1,0 +1,26 @@
+[
+  {
+    "id": "bmw-r-1250-gs-2018",
+    "brand": "BMW",
+    "model": "R 1250 GS",
+    "yearFrom": 2018,
+    "yearTo": 2024,
+    "category": "adventure",
+    "fuel": "gasoline",
+    "specs": {
+      "displacementCc": 1254,
+      "cylinders": 2,
+      "weightKg": 249,
+      "wheelbaseMm": 1510,
+      "topSpeedKmh": 219
+    },
+    "registrations": 3116,
+    "sources": [
+      {
+        "name": "RDW Open Data (Gekentekende voertuigen)",
+        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+        "license": "PDM-1.0"
+      }
+    ]
+  }
+]

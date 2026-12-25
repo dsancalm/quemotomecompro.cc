@@ -1,0 +1,27 @@
+[
+  {
+    "id": "kawasaki-z900-2017",
+    "brand": "Kawasaki",
+    "model": "Z900",
+    "yearFrom": 2017,
+    "yearTo": 2026,
+    "category": "naked",
+    "fuel": "gasoline",
+    "specs": {
+      "displacementCc": 948,
+      "cylinders": 4,
+      "powerKw": 91,
+      "weightKg": 212,
+      "wheelbaseMm": 1460,
+      "topSpeedKmh": 240
+    },
+    "registrations": 6341,
+    "sources": [
+      {
+        "name": "RDW Open Data (Gekentekende voertuigen)",
+        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+        "license": "PDM-1.0"
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "honda-cb650r-2019",
+    "brand": "Honda",
+    "model": "CB650R",
+    "yearFrom": 2019,
+    "yearTo": 2026,
+    "category": "naked",
+    "fuel": "gasoline",
+    "specs": {
+      "displacementCc": 649,
+      "cylinders": 4,
+      "powerKw": 70,
+      "weightKg": 203,
+      "wheelbaseMm": 1450,
+      "topSpeedKmh": 192
+    },
+    "registrations": 1650,
+    "sources": [
+      {
+        "name": "RDW Open Data (Gekentekende voertuigen)",
+        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+        "license": "PDM-1.0"
+      }
+    ]
+  },
+  {
+    "id": "honda-sh125ad-2012",
+    "brand": "Honda",
+    "model": "SH125AD",
+    "yearFrom": 2012,
+    "yearTo": 2026,
+    "category": "scooter",
+    "fuel": "gasoline",
+    "specs": {
+      "displacementCc": 125,
+      "cylinders": 1,
+      "weightKg": 137,
+      "wheelbaseMm": 1340,
+      "topSpeedKmh": 98
+    },
+    "registrations": 56,
+    "sources": [
+      {
+        "name": "RDW Open Data (Gekentekende voertuigen)",
+        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+        "license": "PDM-1.0"
+      }
+    ]
+  }
+]
