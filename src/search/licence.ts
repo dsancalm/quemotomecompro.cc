@@ -1,21 +1,27 @@
 import type { IndexedBike } from '~/catalog/schema';
 
-export type Licence = 'AM' | 'A1' | 'A2' | 'A';
+export const LICENCES = ['AM', 'A1', 'A2', 'A'] as const;
+export type Licence = (typeof LICENCES)[number];
 
 /**
  * Carnet mínimo en España. Devuelve `undefined` si falta el dato que lo decide.
  */
 export function licenceFor({ specs, fuel }: IndexedBike): Licence | undefined {
-  const { displacementCc, powerKw, topSpeedKmh } = specs;
-  const weight = specs.weightKg ?? specs.dryWeightKg;
-  const small =
+  const { displacementCc, powerKw, topSpeedKmh, weightKg, dryWeightKg } = specs;
+  if (powerKw !== undefined && powerKw > 35) return 'A';
+  const isSmall =
     fuel === 'electric' ||
     (displacementCc !== undefined && displacementCc <= 50);
-  if (small && topSpeedKmh !== undefined && topSpeedKmh <= 45) return 'AM';
+  if (isSmall && (powerKw === undefined || powerKw <= 4)) {
+    if (topSpeedKmh === undefined) return undefined;
+    if (topSpeedKmh <= 45) return 'AM';
+  }
   if (powerKw === undefined) return undefined;
-  if (powerKw > 35) return 'A';
-  if (weight === undefined) return undefined;
-  const ratio = powerKw / weight;
+
+  // El peso en seco exagera la relación: sirve para cumplir un límite, no para superarlo.
+  const ratio = powerKw / (weightKg ?? dryWeightKg ?? 0);
+  if (weightKg === undefined && ratio > 0.1 && (ratio > 0.2 || powerKw <= 11))
+    return undefined;
   if (ratio > 0.2) return 'A';
   if (powerKw > 11 || ratio > 0.1) return 'A2';
   if (fuel === 'electric') return 'A1';

@@ -1,29 +1,12 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { IndexedBike } from '~/catalog/schema';
+import { testBikes } from '~/search/testBikes';
 import Finder from './Finder';
 
-const catalog: IndexedBike[] = [
-  {
-    id: 'kawasaki-z900-2017',
-    brand: 'Kawasaki',
-    model: 'Z900',
-    yearFrom: 2017,
-    yearTo: 2026,
-    fuel: 'gasoline',
-    specs: { displacementCc: 948, powerKw: 91 },
-  },
-  {
-    id: 'honda-cb650r-2019',
-    brand: 'Honda',
-    model: 'CB650R',
-    yearFrom: 2019,
-    yearTo: 2026,
-    fuel: 'gasoline',
-    specs: { displacementCc: 649 },
-  },
-];
+const catalog = testBikes.filter(({ id }) =>
+  ['kawasaki-z900-2025', 'honda-cb650r-2019'].includes(id),
+);
 
 function search(query: string) {
   fireEvent.focus(screen.getByRole('textbox'));
@@ -44,7 +27,7 @@ describe('Finder', () => {
     render(<Finder indexUrl="/c.json" bikesUrl="/base/motos/" />);
     search('z900');
     const link = await screen.findByRole('link', { name: 'Kawasaki Z900' });
-    expect(link.getAttribute('href')).toBe('/base/motos/kawasaki-z900-2017/');
+    expect(link.getAttribute('href')).toBe('/base/motos/kawasaki-z900-2025/');
     search('kawasaki');
     await screen.findByRole('link');
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -64,6 +47,19 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
+  it('si falla la descarga anticipada, la búsqueda la repite', async () => {
+    const fetch = vi
+      .fn<() => Promise<Response>>()
+      .mockRejectedValueOnce(new Error('sin red'))
+      .mockResolvedValue(Response.json(catalog));
+    vi.stubGlobal('fetch', fetch);
+    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    fireEvent.focus(screen.getByRole('textbox'));
+    await new Promise((resolve) => setTimeout(resolve));
+    fireEvent.click(screen.getByRole('button', { name: 'Z900 vs CB650R' }));
+    expect(await screen.findByRole('table')).toBeTruthy();
+  });
+
   const start = () => {
     vi.stubGlobal('fetch', async () => Response.json(catalog));
     render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
@@ -74,6 +70,7 @@ describe('Finder', () => {
     search('z900 vs cb650r');
     const table = await screen.findByRole('table');
     expect(table.textContent).toContain('124 CV');
+    expect(table.textContent).toContain('(la mejor)');
     expect(table.textContent).toContain('Sin dato');
     expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
   });
@@ -100,7 +97,7 @@ describe('Finder', () => {
     start();
     search('z900 vs cb650r');
     await screen.findByRole('table');
-    expect(location.search).toBe('?q=z900%20vs%20cb650r');
+    expect(location.search).toBe('?q=z900+vs+cb650r');
     cleanup();
     start();
     await screen.findByRole('table');

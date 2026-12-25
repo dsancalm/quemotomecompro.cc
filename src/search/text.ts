@@ -1,7 +1,3 @@
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
-
-export const formatNumber = (value: number) => number.format(value);
-
 /** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
 export function normalize(text: string): string {
   return text
@@ -10,7 +6,11 @@ export function normalize(text: string): string {
     .toLowerCase()
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
     .replace(/(\d),(\d)/g, '$1.$2')
-    .replace(/(\d)\s*mil\b/g, '$1000')
+    .replace(
+      /(\d+(?:\.\d+)?)\s*mil\b/g,
+      (_, thousands) => `${thousands * 1000}`,
+    )
+    .replace(/(\d)k\b/g, '$1000')
     .replace(/\s+/g, ' ')
     .trim();
 }

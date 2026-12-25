@@ -39,4 +39,16 @@ describe('licenceFor', () => {
     expect(licence({ displacementCc: 125, powerKw: 11 })).toBeUndefined();
     expect(licence({ powerKw: 10, weightKg: 140 })).toBeUndefined();
   });
+
+  it('con el peso en seco solo afirma lo que seguiría siendo cierto en marcha', () => {
+    const bike = { displacementCc: 471, powerKw: 32 };
+    expect(licence({ ...bike, dryWeightKg: 170 })).toBe('A2');
+    expect(licence({ ...bike, dryWeightKg: 149 })).toBeUndefined();
+  });
+
+  it('no da por A1 un 50 del que no consta la velocidad', () => {
+    expect(
+      licence({ displacementCc: 50, powerKw: 2, weightKg: 90 }),
+    ).toBeUndefined();
+  });
 });

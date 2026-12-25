@@ -1,9 +1,11 @@
 import type { Specs } from './schema';
 
 export const CV_PER_KW = 1.35962;
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+export const { format: formatNumber } = new Intl.NumberFormat('es-ES', {
+  maximumFractionDigits: 1,
+});
 const withUnit = (unit: string) => (value: number) =>
-  `${number.format(value)} ${unit}`;
+  `${formatNumber(value)} ${unit}`;
 
 const named =
   <K extends string>(names: Record<K, string>) =>
@@ -39,8 +41,7 @@ const SPECS: SpecFormat = {
   },
   powerKw: {
     label: 'Potencia',
-    format: (kw) =>
-      `${Math.round(kw * CV_PER_KW)} CV (${number.format(kw)} kW)`,
+    format: (kw) => `${Math.round(kw * CV_PER_KW)} CV (${formatNumber(kw)} kW)`,
   },
   torqueNm: { label: 'Par motor', format: withUnit('Nm') },
   weightKg: { label: 'Peso en orden de marcha', format: withUnit('kg') },

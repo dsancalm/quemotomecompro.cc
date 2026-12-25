@@ -20,39 +20,60 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   const [result, setResult] = useState<Answer>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
+  const output = useRef<HTMLDivElement>(null);
   const catalog = useRef<Promise<IndexedBike[]>>(undefined);
 
   function loadCatalog() {
-    catalog.current ??= fetch(indexUrl).then((response) => {
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    });
+    catalog.current ??= fetch(indexUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .catch((error) => {
+        catalog.current = undefined;
+        throw error;
+      });
     return catalog.current;
   }
 
   async function search(text: string) {
     setQuery(text);
     setStatus('loading');
+    let bikes: IndexedBike[];
     try {
-      setResult(answer(text, await loadCatalog()));
-      setStatus('idle');
+      bikes = await loadCatalog();
     } catch {
-      catalog.current = undefined;
       setStatus('failed');
+      return;
     }
+    setResult(answer(text, bikes));
+    setStatus('idle');
   }
 
-  function submit(text: string) {
-    // La búsqueda va en la URL para compartirla y no perderla al volver de una ficha.
-    history.replaceState(null, '', `?q=${encodeURIComponent(text)}`);
-    search(text);
+  /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
+  async function submit(text: string) {
+    const url = `?${new URLSearchParams({ q: text })}`;
+    if (url !== location.search) history.pushState(null, '', url);
+    await search(text);
+    output.current?.scrollIntoView({ block: 'nearest' });
   }
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: solo se lee la URL al cargar.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `search` solo usa refs y setters.
   useEffect(() => {
-    const shared = new URLSearchParams(location.search).get('q')?.trim();
-    if (shared) search(shared.slice(0, MAX_QUERY_LENGTH));
-    else setQuery(box.current?.value ?? ''); // Lo escrito antes de hidratar.
+    function searchFromUrl() {
+      const shared = new URLSearchParams(location.search).get('q')?.trim();
+      if (shared) search(shared.slice(0, MAX_QUERY_LENGTH));
+      return Boolean(shared);
+    }
+    function handlePopState() {
+      if (searchFromUrl()) return;
+      setQuery('');
+      setResult(undefined);
+    }
+    // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
+    if (!searchFromUrl()) setQuery(box.current?.value ?? '');
+    addEventListener('popstate', handlePopState);
+    return () => removeEventListener('popstate', handlePopState);
   }, []);
 
   function handleSubmit(event: SubmitEvent) {
@@ -83,7 +104,7 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
             event.preventDefault();
             event.currentTarget.form?.requestSubmit();
           }}
-          className="rounded-lg border border-zinc-600 bg-zinc-900 p-3"
+          className="rounded-lg border border-zinc-500 bg-zinc-900 p-3"
         />
         <div className="flex items-center justify-between">
           <span id="query-length" className="text-sm text-zinc-400">
@@ -103,14 +124,14 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
             <button
               type="button"
               onClick={() => submit(example)}
-              className="rounded-full border border-zinc-600 px-3 py-1 text-sm"
+              className="rounded-full border border-zinc-500 px-3 py-1 text-sm"
             >
               {example}
             </button>
           </li>
         ))}
       </ul>
-      <div aria-live="polite" className="mt-8">
+      <div ref={output} aria-live="polite" className="mt-8 wrap-anywhere">
         {status === 'loading' && <p>Buscando…</p>}
         {status === 'failed' && (
           <p>No se ha podido cargar el catálogo. Prueba otra vez.</p>

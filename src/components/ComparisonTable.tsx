@@ -16,7 +16,11 @@ export default function ComparisonTable({ result, bikesUrl }: Props) {
             <td />
             {result.bikes.map((bike) => (
               <th key={bike.id} scope="col" className="p-2 align-bottom">
-                <a className="underline" href={`${bikesUrl}${bike.id}/`}>
+                <a
+                  data-astro-prefetch="viewport"
+                  className="underline"
+                  href={`${bikesUrl}${bike.id}/`}
+                >
                   {fullName(bike)}
                 </a>
                 <span className="block font-normal text-zinc-400">

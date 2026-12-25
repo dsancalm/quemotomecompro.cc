@@ -7,6 +7,7 @@ interface Props {
 }
 
 export default function Recommendations({ result, bikesUrl }: Props) {
+  if (!result.candidates.length) return null;
   return (
     <>
       {result.criteria.length > 0 && (
@@ -28,6 +29,7 @@ export default function Recommendations({ result, bikesUrl }: Props) {
         {result.candidates.map(({ bike, facts, misses }) => (
           <li key={bike.id} className="rounded-lg border border-zinc-700 p-4">
             <a
+              data-astro-prefetch="viewport"
               className="font-semibold underline"
               href={`${bikesUrl}${bike.id}/`}
             >

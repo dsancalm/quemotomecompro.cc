@@ -1,8 +1,9 @@
 import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
 import type { Criterion } from './criteria';
 import type { Request } from './interpret';
 import { fullName, yearRange } from './names';
-import { formatNumber, joinList } from './text';
+import { joinList } from './text';
 
 const MAX_RESULTS = 12;
 /** Con menos resultados exactos que estos, se completa con los que se acercan. */
@@ -29,38 +30,63 @@ export interface Recommendation {
 interface Ranked {
   bike: IndexedBike;
   misses: string[];
+  /** Un dato que falta pesa la mitad que un requisito incumplido. */
+  distance: number;
   score: number;
 }
 
-function rank(bike: IndexedBike, { criteria }: Request): Ranked {
+/** Lo que vale un dato que falta: ni bueno ni malo. */
+const UNKNOWN_SCORE = 0.4;
+
+function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
   const misses: string[] = [];
+  let distance = 0;
   let points = 0;
   let weights = 0;
   for (const { label, required, weight, score } of criteria) {
     const value = score(bike);
-    if (required && value !== 1)
+    if (required && value !== 1) {
       misses.push(value === undefined ? `Sin dato: ${label}` : label);
-    points += weight * (value ?? 0);
+      distance += value === undefined ? 0.5 : 1;
+    }
+    points += weight * (value ?? UNKNOWN_SCORE);
     weights += weight;
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
   const score = weights ? Math.round((points / weights) * 20) : 0;
-  return { bike, misses, score };
+  return { bike, misses, distance, score };
 }
 
 const byFit = (a: Ranked, b: Ranked) =>
-  a.misses.length - b.misses.length ||
+  a.distance - b.distance ||
   b.score - a.score ||
   (b.bike.registrations ?? 0) - (a.bike.registrations ?? 0) ||
   b.bike.yearTo - a.bike.yearTo;
+
+/** Las motos entre las que elegir: las citadas o las de la marca, y solo del tipo pedido. */
+function choosePool(
+  { criteria, brands, excludedBrands, named }: Request,
+  catalog: IndexedBike[],
+): IndexedBike[] {
+  const filters = criteria.filter(({ isFilter }) => isFilter);
+  return (named ?? catalog).filter(
+    (bike) =>
+      (named || !brands.length || brands.includes(bike.brand)) &&
+      !excludedBrands.includes(bike.brand) &&
+      filters.every(({ score }) => score(bike) === 1),
+  );
+}
 
 export function recommend(
   request: Request,
   catalog: IndexedBike[],
 ): Recommendation {
-  const { criteria, brand, named } = request;
+  const { criteria, brands, excludedBrands, named } = request;
   const labels = [
-    ...(brand ? [`Marca: ${brand}`] : []),
+    ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
+    ...(excludedBrands.length
+      ? [`Que no sea ${excludedBrands.join(' ni ')}`]
+      : []),
     ...criteria.map(({ label }) => label),
   ];
   if (!labels.length && !named)
@@ -72,17 +98,17 @@ export function recommend(
       summary: [explainNothingUnderstood(request)],
     };
 
-  const pool =
-    named ?? catalog.filter((bike) => !brand || bike.brand === brand);
-  const ranked = pool.map((bike) => rank(bike, request));
+  const ranked = choosePool(request, catalog).map((bike) =>
+    rank(bike, criteria),
+  );
   // Con nombre propio, el orden de coincidencia del nombre ya es el bueno.
   if (criteria.length || !named) ranked.sort(byFit);
   const distinct = named ? ranked : onePerModel(ranked);
-  const total = distinct.filter(({ misses }) => !misses.length).length;
+  const total = distinct.filter(({ distance }) => !distance).length;
   const isEnough = total >= ENOUGH;
-  const tolerated = isEnough ? 0 : Math.max(1, distinct[0]?.misses.length ?? 0);
+  const tolerated = isEnough ? 0 : Math.max(1, distinct[0]?.distance ?? 0);
   const candidates = distinct
-    .filter(({ misses }) => misses.length <= tolerated)
+    .filter(({ distance }) => distance <= tolerated)
     .slice(0, isEnough || !total ? MAX_RESULTS : ENOUGH)
     .map(({ bike, misses }) => ({
       bike,
@@ -99,7 +125,7 @@ export function recommend(
 }
 
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [
-  ...new Set(criteria.flatMap(({ fact }) => fact(bike) ?? [])),
+  ...new Set(criteria.flatMap(({ fact }) => fact?.(bike) ?? [])),
 ];
 
 /** Deja solo la generación que mejor encaja de cada modelo. */
@@ -122,12 +148,14 @@ function summarize(
   total: number,
 ): string[] {
   const [first, ...others] = candidates;
-  if (!first) return ['No hay ninguna moto que encaje.'];
+  if (!first)
+    return ['No hay en el catálogo ninguna moto de esa marca o de ese tipo.'];
   const summary: string[] = [];
+  const noun = named ? 'moto' : 'modelo';
   if (criteria.some(({ required }) => required))
     summary.push(
       total
-        ? `${formatNumber(total)} ${total === 1 ? 'modelo cumple' : 'modelos cumplen'} todo lo que pides.`
+        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} todo lo que pides.`
         : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
     );
   else if (named)

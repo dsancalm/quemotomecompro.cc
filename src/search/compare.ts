@@ -1,9 +1,14 @@
-import type { IndexedBike, Specs } from '~/catalog/schema';
-import { CV_PER_KW, formatSpec, SPEC_KEYS, specLabel } from '~/catalog/specs';
-import { CATEGORY_NAMES } from './criteria';
+import type { IndexedBike } from '~/catalog/schema';
+import {
+  formatNumber,
+  formatSpec,
+  SPEC_KEYS,
+  specLabel,
+} from '~/catalog/specs';
+import { CATEGORY_NAMES, type NumericSpec } from './criteria';
 import { licenceFor } from './licence';
 import { fullName, yearRange } from './names';
-import { formatNumber, joinList } from './text';
+import { joinList } from './text';
 
 export interface Row {
   label: string;
@@ -17,38 +22,26 @@ export interface Comparison {
   kind: 'comparison';
   bikes: IndexedBike[];
   rows: Row[];
-  /** Nombres que no corresponden a ninguna moto del catálogo. */
-  notFound: string[];
   summary: string[];
 }
 
 interface Metric {
-  /** Fila de la tabla en la que se marca el ganador. */
-  spec?: keyof Specs;
+  /** Sin `spec`, la métrica es la autonomía, que se calcula. */
+  spec?: NumericSpec;
   /** Nombre con artículo: "la potencia". */
   name: string;
   /** Completa "es la ...": "más potente". */
   best: string;
   /** Completa "si buscas ...": "más potencia". */
   reason: string;
-  higherIsBetter: boolean;
-  value: (bike: IndexedBike) => number | undefined;
-  format: (value: number) => string;
+  higherIsBetter?: true;
 }
 
-const unit = (symbol: string) => (value: number) =>
-  `${formatNumber(value)} ${symbol}`;
-const rounded = (symbol: string) => (value: number) =>
-  `${formatNumber(Math.round(value))} ${symbol}`;
-
 const RANGE: Metric = {
-  name: 'la autonomía',
-  best: 'que más autonomía tiene',
+  name: 'la autonomía estimada',
+  best: 'que más autonomía estimada tiene',
   reason: 'más autonomía',
   higherIsBetter: true,
-  value: ({ specs: { tankL, consumptionL100Km } }) =>
-    tankL && consumptionL100Km ? (tankL / consumptionL100Km) * 100 : undefined,
-  format: rounded('km'),
 };
 
 const METRICS: Metric[] = [
@@ -58,8 +51,6 @@ const METRICS: Metric[] = [
     best: 'más potente',
     reason: 'más potencia',
     higherIsBetter: true,
-    value: ({ specs }) => specs.powerKw && specs.powerKw * CV_PER_KW,
-    format: rounded('CV'),
   },
   {
     spec: 'torqueNm',
@@ -67,8 +58,6 @@ const METRICS: Metric[] = [
     best: 'que más par tiene',
     reason: 'más par motor',
     higherIsBetter: true,
-    value: ({ specs }) => specs.torqueNm,
-    format: unit('Nm'),
   },
   {
     spec: 'topSpeedKmh',
@@ -76,62 +65,81 @@ const METRICS: Metric[] = [
     best: 'más rápida',
     reason: 'más velocidad punta',
     higherIsBetter: true,
-    value: ({ specs }) => specs.topSpeedKmh,
-    format: unit('km/h'),
   },
   {
     spec: 'weightKg',
-    name: 'el peso',
+    name: 'el peso en orden de marcha',
     best: 'más ligera',
     reason: 'menos peso',
-    higherIsBetter: false,
-    value: ({ specs }) => specs.weightKg,
-    format: unit('kg'),
+  },
+  {
+    spec: 'dryWeightKg',
+    name: 'el peso en seco',
+    best: 'más ligera en seco',
+    reason: 'menos peso',
   },
   {
     spec: 'seatHeightMm',
     name: 'la altura del asiento',
     best: 'de asiento más bajo',
     reason: 'llegar mejor al suelo',
-    higherIsBetter: false,
-    value: ({ specs }) => specs.seatHeightMm,
-    format: unit('mm'),
   },
   {
     spec: 'consumptionL100Km',
     name: 'el consumo',
     best: 'que menos gasta',
     reason: 'gastar menos gasolina',
-    higherIsBetter: false,
-    value: ({ specs }) => specs.consumptionL100Km,
-    format: unit('l/100 km'),
   },
   RANGE,
   {
     spec: 'priceEur',
-    name: 'el precio',
-    best: 'más barata',
-    reason: 'pagar menos',
-    higherIsBetter: false,
-    value: ({ specs }) => specs.priceEur,
-    format: unit('€'),
+    name: 'el precio de tarifa',
+    best: 'que menos costaba nueva',
+    reason: 'una tarifa más baja',
   },
 ];
+
+function measure({ spec }: Metric, { specs }: IndexedBike) {
+  if (spec) return specs[spec];
+  const { tankL, consumptionL100Km } = specs;
+  return tankL && consumptionL100Km
+    ? (tankL / consumptionL100Km) * 100
+    : undefined;
+}
+
+/** Sin los kW entre paréntesis, que en una frase estorban. */
+function textOf(metric: Metric, bike: IndexedBike | undefined) {
+  if (!bike) return undefined;
+  if (metric.spec)
+    return formatSpec(metric.spec, bike.specs)?.replace(/ \(.*/, '');
+  const km = measure(metric, bike);
+  return km === undefined ? undefined : `${formatNumber(Math.round(km))} km`;
+}
 
 /** Por debajo de esta diferencia relativa, dos motos empatan. */
 const TIE = 0.02;
 
-/** Posiciones de las motos que ganan; vacío si empatan todas o no hay con qué comparar. */
-function winners(metric: Metric, bikes: IndexedBike[]): number[] {
-  const values = bikes.map(metric.value);
+/** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
+function leaders(metric: Metric, bikes: IndexedBike[]): number[] {
+  const values = bikes.map((bike) => measure(metric, bike));
   const known = values.filter((value) => value !== undefined);
-  if (known.length < 2) return [];
   const top = metric.higherIsBetter ? Math.max(...known) : Math.min(...known);
-  const best = values.flatMap((value, index) =>
-    value !== undefined && Math.abs(value - top) <= top * TIE ? [index] : [],
-  );
+  const topText = textOf(metric, bikes[values.indexOf(top)]);
+  const best = bikes.flatMap((bike, index) => {
+    const value = values[index];
+    const isTied =
+      value !== undefined &&
+      (Math.abs(value - top) <= top * TIE || textOf(metric, bike) === topText);
+    return isTied ? [index] : [];
+  });
   return best.length < known.length ? best : [];
 }
+
+/** Sin el dato de todas no se puede decir cuál es la mejor. */
+const winners = (metric: Metric, bikes: IndexedBike[]) =>
+  bikes.every((bike) => measure(metric, bike) !== undefined)
+    ? leaders(metric, bikes)
+    : [];
 
 function buildRows(bikes: IndexedBike[]): Row[] {
   const rows: Row[] = [
@@ -150,10 +158,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
     }),
     {
       label: 'Autonomía estimada',
-      values: bikes.map((bike) => {
-        const km = RANGE.value(bike);
-        return km === undefined ? undefined : RANGE.format(km);
-      }),
+      values: bikes.map((bike) => textOf(RANGE, bike)),
       best: winners(RANGE, bikes),
     },
     { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },
@@ -179,23 +184,27 @@ function describeMetric(
   names: string[],
 ): string | undefined {
   const known = bikes.flatMap((bike, index) => {
-    const value = metric.value(bike);
-    return value === undefined
+    const text = textOf(metric, bike);
+    return text === undefined
       ? []
-      : [{ index, name: names[index] ?? '', text: metric.format(value) }];
+      : [{ index, name: names[index] ?? '', text }];
   });
   if (known.length < 2) return undefined;
-  const best = winners(metric, bikes);
+  const best = leaders(metric, bikes);
   const list = (items: typeof known) =>
     joinList(items.map(({ name, text }) => `${text} de ${name}`));
-  if (!best.length)
-    return `En ${metric.name.replace(/^(la|el) /, '')} están a la par: ${list(known)}.`;
+  const topic = metric.name.replace(/^(la|el) /, '');
+  if (!best.length) return `En ${topic} están a la par: ${list(known)}.`;
   const won = known.filter(({ index }) => best.includes(index));
   const lost = known.filter(({ index }) => !best.includes(index));
   const [only] = won;
-  return won.length === 1 && only
-    ? `${capitalize(only.name)} es la ${metric.best}, con ${only.text}, frente a ${list(lost)}.`
-    : `En ${metric.name.replace(/^(la|el) /, '')} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}, frente a ${list(lost)}.`;
+  const scope =
+    known.length < bikes.length ? 'De las que tienen el dato, ' : '';
+  const sentence =
+    won.length === 1 && only
+      ? `${only.name} es la ${metric.best}, con ${only.text}, frente a ${list(lost)}.`
+      : `en ${topic} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}, frente a ${list(lost)}.`;
+  return capitalize(scope + sentence);
 }
 
 function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
@@ -207,16 +216,27 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
   );
   const choices = names.flatMap((name, index) => {
     const own = reasons[index] ?? [];
-    return own.length ? [`${name} si buscas ${joinList(own)}`] : [];
+    return own.length
+      ? [`${name} si buscas ${joinList([...new Set(own)])}`]
+      : [];
   });
   return choices.length ? `Elige ${choices.join('; ')}.` : undefined;
+}
+
+/** No cuenta lo que no aplica: gasolina en una eléctrica o el peso en seco si ya hay otro. */
+function lacks(bike: IndexedBike, metric: Metric): boolean {
+  if (metric.spec === 'dryWeightKg') return false;
+  if (metric.spec === 'weightKg' && bike.specs.dryWeightKg) return false;
+  if (metric.spec === 'consumptionL100Km' && bike.fuel === 'electric')
+    return false;
+  return measure(metric, bike) === undefined;
 }
 
 function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   const missing = METRICS.map((metric) => ({
     name: metric.name,
     from: names.filter(
-      (_, index) => bikes[index] && metric.value(bikes[index]) === undefined,
+      (_, index) => bikes[index] && lacks(bikes[index], metric),
     ),
   }));
   const everywhere = missing.filter(({ from }) => from.length === names.length);
@@ -238,13 +258,14 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
 function introduce(bike: IndexedBike): string {
   const details = [
     bike.category && CATEGORY_NAMES[bike.category],
+    bike.fuel === 'electric' && 'eléctrica',
     formatSpec('displacementCc', bike.specs),
     yearRange(bike),
   ].filter(Boolean);
   return `la ${fullName(bike)} (${details.join(', ')})`;
 }
 
-export function compare(bikes: IndexedBike[], notFound: string[]): Comparison {
+export function compare(bikes: IndexedBike[]): Comparison {
   const names = shortNames(bikes);
   const summary: string[] = [];
   if (bikes.length > 1) {
@@ -257,17 +278,10 @@ export function compare(bikes: IndexedBike[], notFound: string[]): Comparison {
     if (choice) summary.push(choice);
     summary.push(...describeGaps(bikes, names));
   }
-  if (notFound.length)
-    summary.push(
-      `No encuentro ${joinList(notFound.map((name) => `«${name}»`))} en el catálogo. Revisa el nombre o escribe también la marca.`,
-    );
-  if (bikes.length === 1)
-    summary.push('Hacen falta al menos dos motos para comparar.');
   return {
     kind: 'comparison',
     bikes,
     rows: buildRows(bikes),
-    notFound,
     summary,
   };
 }

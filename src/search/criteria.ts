@@ -1,17 +1,20 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
 import { formatSpec } from '~/catalog/specs';
-import { licenceFor } from './licence';
+import { LICENCES, licenceFor } from './licence';
 
 /** Algo que pide el usuario, listo para puntuar una moto. */
 export interface Criterion {
   label: string;
+  spec?: NumericSpec;
   /** Si es obligatorio, una puntuación menor que 1 es un incumplimiento. */
   required: boolean;
+  /** Las motos que no lo cumplen no se ofrecen ni como alternativa. */
+  isFilter?: true;
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
   /** El dato de la moto que responde al criterio. */
-  fact: (bike: IndexedBike) => string | undefined;
+  fact?: (bike: IndexedBike) => string | undefined;
 }
 
 export type NumericSpec = {
@@ -30,6 +33,21 @@ const factOf =
     return value && `${FACTS[spec] ?? ''}${value}`;
   };
 
+/** Lo que una eléctrica no tiene no es un dato que falte: no cumple el requisito. */
+const NOT_ELECTRIC: NumericSpec[] = [
+  'displacementCc',
+  'tankL',
+  'consumptionL100Km',
+];
+
+const scoreWith =
+  (spec: NumericSpec, score: (value: number) => number) =>
+  ({ specs, fuel }: IndexedBike) => {
+    const value = specs[spec];
+    if (value !== undefined) return score(value);
+    return fuel === 'electric' && NOT_ELECTRIC.includes(spec) ? 0 : undefined;
+  };
+
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Fuera del rango puntúa menos cuanto más lejos, para ordenar las que se acercan. */
@@ -45,12 +63,10 @@ export const within = (
   label: string,
 ): Criterion => ({
   label,
+  spec,
   required: true,
   weight: 2,
-  score: ({ specs }) => {
-    const value = specs[spec];
-    return value === undefined ? undefined : closeness(value, min, max);
-  },
+  score: scoreWith(spec, (value) => closeness(value, min, max)),
   fact: factOf(spec),
 });
 
@@ -65,12 +81,7 @@ export const prefer = (
   label,
   required: false,
   weight,
-  score: ({ specs }) => {
-    const value = specs[spec];
-    return value === undefined
-      ? undefined
-      : clamp((value - worst) / (best - worst));
-  },
+  score: scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
   fact: factOf(spec),
 });
 
@@ -84,7 +95,6 @@ export const equals = <K extends keyof Specs>(
   weight: 2,
   score: ({ specs }) =>
     specs[spec] === undefined ? undefined : Number(specs[spec] === value),
-  fact: () => undefined,
 });
 
 export const madeBetween = (
@@ -96,7 +106,6 @@ export const madeBetween = (
   required: true,
   weight: 1,
   score: ({ yearFrom, yearTo }) => Number(yearFrom <= max && yearTo >= min),
-  fact: () => undefined,
 });
 
 export const CATEGORY_NAMES: Record<Category, string> = {
@@ -120,6 +129,7 @@ const describeCategory = ({ category }: IndexedBike) =>
 export const isOneOf = (categories: Category[]): Criterion => ({
   label: `Tipo: ${categories.map((item) => CATEGORY_NAMES[item]).join(' o ')}`,
   required: true,
+  isFilter: true,
   weight: 3,
   score: ({ category }) => category && Number(categories.includes(category)),
   fact: describeCategory,
@@ -128,9 +138,9 @@ export const isOneOf = (categories: Category[]): Criterion => ({
 export const isNoneOf = (categories: Category[]): Criterion => ({
   label: `Que no sea ${categories.map((item) => CATEGORY_NAMES[item]).join(' ni ')}`,
   required: true,
+  isFilter: true,
   weight: 0,
   score: ({ category }) => category && Number(!categories.includes(category)),
-  fact: () => undefined,
 });
 
 /** Lo adecuado que es cada tipo de moto para un uso; los que no aparecen puntúan 0. */
@@ -144,8 +154,6 @@ export const suits = (
   score: ({ category }) => category && (fitness[category] ?? 0),
   fact: describeCategory,
 });
-
-const LICENCES = ['AM', 'A1', 'A2', 'A'] as const;
 
 export const ridableWith = (
   licence: 'AM' | 'A1' | 'A2',
@@ -163,7 +171,7 @@ export const ridableWith = (
   fact: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) return undefined;
-    return licence === 'A2' && needed === 'A' && canBeRestricted(bike)
+    return licence === 'A2' && canBeRestricted(bike)
       ? 'carnet A (por potencia se podría limitar a A2)'
       : `carnet ${needed}`;
   },
@@ -171,3 +179,21 @@ export const ridableWith = (
 
 const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
+
+export const not = (criterion: Criterion): Criterion => ({
+  label: `No: ${criterion.label}`,
+  required: true,
+  weight: criterion.weight,
+  score: (bike) => {
+    const score = criterion.score(bike);
+    return score === undefined ? undefined : Number(score < 1);
+  },
+});
+
+export const isElectric: Criterion = {
+  label: 'Eléctrica',
+  required: true,
+  isFilter: true,
+  weight: 2,
+  score: ({ fuel }) => Number(fuel === 'electric'),
+};

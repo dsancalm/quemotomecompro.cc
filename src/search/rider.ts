@@ -1,0 +1,71 @@
+import { type Criterion, prefer, within } from './criteria';
+import type { Reader } from './reader';
+
+const TENS: Record<string, number> = {
+  cuarenta: 40,
+  cincuenta: 50,
+  sesenta: 60,
+  setenta: 70,
+  ochenta: 80,
+  noventa: 90,
+};
+const UNITS = ' uno dos tres cuatro cinco seis siete ocho nueve'.split(' ');
+
+const PERSON =
+  '\\b(?:persona|mujer|chic[ao]|hombre|ti[oa]|gente|alguien|conductora?|piloto|soy|es|estatura|novi[oa]|marido|hij[oa]) (?:de estatura )?(?:muy |bastante |algo |mas bien |un poco )?';
+const SMALL = `${PERSON}(?:pequen[oa]|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy )?baj[oa]\\b|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b`;
+const TALL = `${PERSON}alt[oa]s?\\b`;
+
+function readHeight(reader: Reader): number | undefined {
+  const spoken = reader.take(
+    `\\b(?:un )?(?:metro|uno) (?:y |con )?(${Object.keys(TENS).join('|')})(?: y (${UNITS.slice(1).join('|')}))?\\b`,
+  );
+  if (spoken)
+    return 100 + (TENS[spoken[1] ?? ''] ?? 0) + UNITS.indexOf(spoken[2] ?? '');
+  const metres = reader.take(
+    "(?<![a-z\\d.])([12])(?:\\.| ?m(?:etros?)?(?: y)? ?|')(\\d{1,2})(?![\\d.]) ?(?:m\\b|metros?\\b|cm\\b)?",
+  );
+  if (metres)
+    return Number(metres[1]) * 100 + Number((metres[2] ?? '').padEnd(2, '0'));
+  if (reader.take('\\b(?:2|dos) metros\\b')) return 200;
+  const centimetres = reader.take(
+    '(?<![a-z\\d.])(1[3-9]\\d|20\\d) ?(?:cm|centimetros)\\b|\\b(?:mido|mide|altura|estatura)(?: de)? (1[3-9]\\d|20\\d)(?!\\d)',
+  );
+  return centimetres && Number(centimetres[1] ?? centimetres[2]);
+}
+
+/**
+ * Asiento al que se llega bien, en milímetros. Regla orientativa propia: la
+ * entrepierna ronda el 47 % de la estatura y la bota suma unos 3 cm.
+ */
+const reachableSeat = (heightCm: number) =>
+  Math.round((heightCm * 4.7 + 30) / 5) * 5;
+
+const lightweight = prefer('weightKg', 120, 250, 'Peso contenido', 1);
+
+const forTallRider = (label: string) =>
+  prefer('seatHeightMm', 880, 780, label, 3);
+
+/** Lo que pide la estatura del conductor. */
+export function readRider(reader: Reader): Criterion[] {
+  const height = readHeight(reader);
+  const isSmall = reader.takeWish(SMALL) === 'wanted';
+  const isTall = reader.takeWish(TALL) === 'wanted';
+  if (height) {
+    const label = `Estatura de ${(height / 100).toFixed(2).replace('.', ',')} m`;
+    // A partir de aquí se llega a casi cualquier moto: importa más ir holgado.
+    if (height >= 180) return [forTallRider(`${label}: asiento alto`)];
+    const seat = reachableSeat(height);
+    return [
+      within(
+        'seatHeightMm',
+        { max: seat },
+        `${label}: asiento hasta ${seat} mm`,
+      ),
+      ...(height < 170 ? [lightweight] : []),
+    ];
+  }
+  if (isSmall)
+    return [prefer('seatHeightMm', 740, 860, 'Asiento bajo', 3), lightweight];
+  return isTall ? [forTallRider('Asiento alto')] : [];
+}

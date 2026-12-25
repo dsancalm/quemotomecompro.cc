@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { IndexedBike } from '~/catalog/schema';
 import { answer } from './answer';
 import type { Comparison } from './compare';
 import type { Recommendation } from './recommend';
@@ -64,8 +65,9 @@ describe('buscar por descripción', () => {
 
   it('a una persona alta le pide un asiento alto, no bajo', () => {
     expect(matching('mido 1,90 y quiero una trail')).toEqual([
-      'R 1250 GS',
       'CRF1100L Africa Twin',
+      'R 1250 GS',
+      'V-Strom 650',
     ]);
     expect(recommend('soy muy alto').candidates[0]?.bike.model).toBe(
       '690 SMC R',
@@ -81,17 +83,34 @@ describe('buscar por descripción', () => {
     ['una moto de 600', 'Cilindrada: de 540 a 660 cc'],
     ['mas de 100 caballos', 'Potencia: desde 100 CV'],
     ['maximo 35 kW', 'Potencia: hasta 35 kW'],
-    ['menos de 200 kilos', 'Peso: hasta 200 kg'],
+    ['menos de 200 kilos', 'Peso en orden de marcha: hasta 200 kg'],
+    ['que no pese mas de 180 kg', 'Peso en orden de marcha: hasta 180 kg'],
+    ['que no gaste mas de 4', 'Consumo: hasta 4 l/100 km'],
+    ['que no me cueste mas de 5000 euros', 'Precio de tarifa: hasta 5000 €'],
+    ['menos de 2,5 mil euros', 'Precio de tarifa: hasta 2500 €'],
     ['que gaste menos de 4', 'Consumo: hasta 4 l/100 km'],
     ['consumo de 3,5 litros a los 100', 'Consumo: hasta 3,5 l/100 km'],
     ['deposito de 20 litros', 'Depósito: desde 20 l'],
     ['asiento a 80 cm', 'Altura del asiento: hasta 80 cm'],
-    ['menos de 5 mil euros', 'Precio: hasta 5000 €'],
-    ['presupuesto de 6000', 'Precio: hasta 6000 €'],
-    ['moto por 7000', 'Precio: hasta 7000 €'],
+    ['menos de 5 mil euros', 'Precio de tarifa: hasta 5000 €'],
+    ['presupuesto de 6000', 'Precio de tarifa: hasta 6000 €'],
+    ['moto por 7000', 'Precio de tarifa: hasta 7000 €'],
+    ['que no gaste mas de 5 litros', 'Consumo: hasta 5 l/100 km'],
+    ['que no pese mas de 180 kilos', 'Peso en orden de marcha: hasta 180 kg'],
+    ['no menos de 600cc', 'Cilindrada: desde 600 cc'],
+    ['1000 o mas', 'Cilindrada: desde 1000 cc'],
+    ['650cc o superior', 'Cilindrada: desde 650 cc'],
+    ['no quiero gastarme mas de 6000', 'Precio de tarifa: hasta 6000 €'],
+    ['menos de 2,5 mil euros', 'Precio de tarifa: hasta 2500 €'],
+    ['por 5k', 'Precio de tarifa: hasta 5000 €'],
+    ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
+    ['altura de asiento 780', 'Altura del asiento: hasta 780 mm'],
+    ['que llegue a 120', 'Velocidad máxima: desde 120 km/h'],
+    ['moto del 98', 'Año 1998'],
+    ['moto de 2008 en adelante', 'Desde 2008'],
     ['de 2010 a 2015', 'Años: 2010-2015'],
-    ['antes de 2000', 'Anterior a 2000'],
-    ['posterior a 2015', 'Posterior a 2015'],
+    ['antes de 2000', 'Hasta 1999'],
+    ['posterior a 2015', 'Desde 2016'],
     ['hasta 2010', 'Hasta 2010'],
     ['a partir de 2020', 'Desde 2020'],
     ['del año 2015', 'Año 2015'],
@@ -136,6 +155,72 @@ describe('buscar por descripción', () => {
     expect(recommend(query).candidates[0]?.bike.model).toBe(model);
   });
 
+  it.each([
+    [
+      'minimo 100cv maximo 200 kg',
+      ['Potencia: desde 100 CV', 'Peso en orden de marcha: hasta 200 kg'],
+    ],
+    [
+      'una 125 y 15 cv',
+      ['Potencia: de 14 a 17 CV', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    [
+      'a2, 2020 y 5000 euros',
+      ['Precio de tarifa: hasta 5000 €', 'Carnet A2', 'Año 2020'],
+    ],
+    [
+      'que gaste poco y sea de 125',
+      ['Consumo bajo', 'Potencia moderada', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    ['soy de 1,70 y 75kg', ['Estatura de 1,70 m: asiento hasta 830 mm']],
+  ])('no mezcla los datos de «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    ['no quiero cardan', 'No: Transmisión por cardán'],
+    ['que no sea de 4 cilindros', 'No: Cuatro cilindros'],
+    ['no electrica', 'No: Eléctrica'],
+    ['odio las scooter', 'Que no sea scooter'],
+    ['que no sea bmw', 'Que no sea BMW'],
+    ['que no corra mucho', 'Potencia tranquila'],
+    ['no tengo el a2, tengo el b', 'Carnet de coche con más de 3 años'],
+  ])('entiende la negación de «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toEqual([criterion]);
+  });
+
+  it.each([
+    'no es para ciudad',
+    'no soy muy alto',
+    'tengo 50 años y vuelvo a las motos',
+    'hago 50 km diarios',
+    'de 0 a 100 en 3 segundos',
+  ])('no convierte «%s» en un requisito', (query) => {
+    expect(recommend(query).criteria).toEqual([]);
+  });
+
+  it('no busca la moto que el usuario ya tiene', () => {
+    expect(
+      recommend('vendo mi mt07 y busco una trail').candidates.map(
+        ({ bike }) => bike.category,
+      ),
+    ).toEqual(['adventure', 'adventure', 'adventure']);
+  });
+
+  it('busca en varias marcas a la vez', () => {
+    const brands = recommend('honda o yamaha').candidates.map(
+      ({ bike }) => bike.brand,
+    );
+    expect(new Set(brands)).toEqual(new Set(['Honda', 'Yamaha']));
+  });
+
+  it('no ofrece otro tipo de moto en lugar del pedido', () => {
+    expect(recommend('moto de trial')).toMatchObject({
+      candidates: [],
+      summary: [expect.stringContaining('ninguna moto de esa marca')],
+    });
+  });
+
   it('no confunde el peso del conductor con el de la moto', () => {
     expect(recommend('peso 90 kg y quiero una naked').criteria).toEqual([
       'Tipo: naked',
@@ -177,7 +262,7 @@ describe('buscar por descripción', () => {
   it('avisa de los datos que faltan en vez de inventarlos', () => {
     const { candidates } = recommend('naked de menos de 5000 euros');
     const mt07 = candidates.find(({ bike }) => bike.model === 'MT-07');
-    expect(mt07?.misses).toEqual(['Sin dato: Precio: hasta 5000 €']);
+    expect(mt07?.misses).toEqual(['Sin dato: Precio de tarifa: hasta 5000 €']);
     expect(recommend('moto barata').summary.join(' ')).toContain(
       'Me faltan datos para valorar «Precio bajo»',
     );
@@ -202,7 +287,7 @@ describe('buscar por descripción', () => {
 
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
-      'No hay ninguna moto que encaje.',
+      'No hay en el catálogo ninguna moto de esa marca o de ese tipo.',
     ]);
   });
 
@@ -252,8 +337,70 @@ describe('comparar', () => {
     expect(models(query)).toEqual(['Z900', 'CB650R']);
   });
 
-  it('«naked o trail» no es una comparativa', () => {
-    expect(answer('naked o trail', testBikes).kind).toBe('recommendation');
+  it('«contra» sin ninguna moto no es una comparativa', () => {
+    expect(
+      answer('proteccion contra el viento para viajar', testBikes).kind,
+    ).toBe('recommendation');
+  });
+  it.each([
+    'que es mejor, la z900 o la cb650r?',
+    'hola, z900 o cb650r?',
+    'z900 o cb650r, cual gasta menos',
+    'compara z900 cb650r',
+    'comparar la z900 a la cb650r',
+    'z900 - cb650r',
+  ])('reconoce «%s» sin confundirse con el resto de la frase', (query) => {
+    expect(compare(query).summary.join(' ')).not.toContain('No encuentro');
+    expect(models(query)).toEqual(['Z900', 'CB650R']);
+  });
+
+  it.each([
+    'naked o trail',
+    'naked vs trail',
+    'proteccion contra el viento para viajar',
+    'comparto la moto con mi mujer, una vstrom',
+  ])('«%s» no es una comparativa de modelos', (query) => {
+    expect(answer(query, testBikes).kind).toBe('recommendation');
+  });
+
+  it.each([
+    ['tiger 900 vs z900', 'tiger 900'],
+    ['gsxr 750 vs z900', 'gsxr 750'],
+    ['z900r vs cb650r', 'z900r'],
+    ['kawasaki z90 vs cb650r', 'kawasaki z90'],
+  ])('en «%s» no cambia la moto que falta por otra parecida', (query, name) => {
+    const { bikes, summary } = compare(query);
+    expect(bikes).toHaveLength(1);
+    expect(summary.join(' ')).toContain(`«${name}»`);
+  });
+
+  it('elige por la cifra que acompaña al nombre', () => {
+    expect(models('duke 390 vs monster 821')).toEqual([
+      '390 Duke',
+      'Monster 821',
+    ]);
+    expect(models('la 916 vs harley 883')).toEqual(['916', 'Sportster 883']);
+  });
+
+  it('avisa si el nombre vale para varios modelos', () => {
+    expect(compare('r1250 vs z900').summary.join(' ')).toContain(
+      'Hay varios modelos con ese nombre: uso la BMW R 1250 GS',
+    );
+  });
+
+  it('avisa si no tiene la generación del año pedido', () => {
+    expect(compare('z900 2010 vs cb650r').summary.join(' ')).toContain(
+      'No tengo la Kawasaki Z900 de 2010: uso la de 2025-2026.',
+    );
+  });
+
+  it('explica por qué no puede comparar', () => {
+    expect(compare('z900 vs z900').summary.join(' ')).toContain(
+      'Has escrito la misma moto más de una vez',
+    );
+    expect(compare('harley vs honda').summary.join(' ')).toContain(
+      'necesito el modelo, además de la marca',
+    );
   });
 
   it('usa la generación más reciente salvo que se cite el año', () => {
@@ -270,10 +417,9 @@ describe('comparar', () => {
   });
 
   it('dice qué moto no encuentra', () => {
-    const { bikes, notFound, summary } = compare('z900 vs sv650');
+    const { bikes, summary } = compare('z900 vs sv650');
     expect(bikes).toHaveLength(1);
-    expect(notFound).toEqual(['sv650']);
-    expect(summary.join(' ')).toContain('No encuentro «sv650»');
+    expect(summary.join(' ')).toContain('No encuentro en el catálogo: «sv650»');
     expect(compare('foo vs bar').bikes).toEqual([]);
   });
 
@@ -295,6 +441,33 @@ describe('comparar', () => {
       values: [undefined, '4,9 l/100 km'],
       best: [],
     });
+  });
+
+  it('no corona a ninguna si falta el dato de alguna', () => {
+    const { rows, summary } = compare('z900 vs cb650r vs r1250gs');
+    const speed = rows.find(({ label }) => label === 'Velocidad máxima');
+    expect(speed?.best).toEqual([]);
+    expect(summary.join(' ')).toContain(
+      'De las que tienen el dato, la Z900 es la más rápida',
+    );
+    expect(summary.join(' ')).not.toContain('más velocidad punta');
+  });
+
+  it('no declara ganadora si las dos cifras se muestran iguales', () => {
+    const [first, second] = [11, 10.7].map((powerKw, index) => ({
+      ...(testBikes[0] as IndexedBike),
+      id: `${index}`,
+      model: `Prueba ${index + 1}`,
+      specs: { powerKw },
+    })) as [IndexedBike, IndexedBike];
+    const { rows } = compare('prueba 1 vs prueba 2', [first, second]);
+    expect(rows.find(({ label }) => label === 'Potencia')?.best).toEqual([]);
+  });
+
+  it('no echa en falta el consumo de gasolina de una eléctrica', () => {
+    const summary = compare('z900 2018 vs ce 04').summary.join(' ');
+    expect(summary).toContain('BMW CE 04 (scooter, eléctrica');
+    expect(summary).not.toMatch(/Sin datos de la CE 04:[^.]*consumo/);
   });
 
   it('no declara ganadora por una diferencia mínima', () => {

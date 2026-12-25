@@ -1,0 +1,229 @@
+import type { Category } from '~/catalog/schema';
+import {
+  type Criterion,
+  equals,
+  prefer,
+  ridableWith,
+  suits,
+  within,
+} from './criteria';
+
+// 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre.
+export const CATEGORY_WORDS: [Category, string][] = [
+  ['sport-touring', 'sport[ -]?(?:touring|turismo)|turismo deportiv[oa]'],
+  ['naked', 'na[kq]u?eds?|desnudas?|roadsters?'],
+  ['sport', 'deporti[vb]as?|superbikes?|supersport|carenadas?'],
+  ['touring', '(?:gran )?touring|gran turismo|turisticas?'],
+  ['adventure', '(?:maxi ?)?trail(?:era)?s?|adventure|aventureras?'],
+  ['custom', 'custo[mn]s?|cruisers?|choppers?|bobbers?'],
+  ['classic', 'clasicas?|retro|neo-?retro|cafe racers?|scramblers?|vintage'],
+  ['scooter', '(?:maxi ?)?e?sc(?:oo|o|u)t+ers?'],
+  ['enduro', 'enduros?'],
+  ['supermoto', 'supermotos?|super motos?|supermotards?|motards?'],
+  ['cross', '(?:moto ?)?cross'],
+  ['trial', 'trial'],
+];
+
+const lowConsumption = (label: string, weight: number) => [
+  prefer('consumptionL100Km', 2, 7, label, weight),
+  // Orienta el orden cuando la ficha no trae el consumo.
+  prefer('powerKw', 8, 90, 'Potencia moderada', 1),
+];
+
+/** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
+export const LICENCES: [pattern: string, criterion: Criterion][] = [
+  [
+    '\\ba-?2\\b|\\blimitad[ao]s?\\b|\\blimitables?\\b',
+    ridableWith('A2', 'Carnet A2'),
+  ],
+  ['\\ba-?1\\b', ridableWith('A1', 'Carnet A1')],
+  [
+    '\\b(?:carnet|carne|permiso|licencia) (?:del? )?(?:coche|b)\\b|\\b(?:el|solo) b\\b',
+    ridableWith('A1', 'Carnet de coche con más de 3 años'),
+  ],
+  [
+    '\\b(?:carnet|carne|permiso|licencia) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
+    ridableWith('AM', 'Carnet AM'),
+  ],
+];
+
+type Rule = [pattern: string, criteria: Criterion[]];
+
+export const RULES: Rule[] = [
+  ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
+  [
+    '\\b(?:monocilindric[ao]s?|(?:un|1) (?:solo )?cilindro)\\b',
+    [equals('cylinders', 1, 'Un cilindro')],
+  ],
+  [
+    '\\b(?:bicilindric[ao]s?|(?<!mas de )(?:dos|2) cilindros)\\b',
+    [equals('cylinders', 2, 'Dos cilindros')],
+  ],
+  [
+    '\\b(?:tricilindric[ao]s?|(?:tres|3) cilindros)\\b',
+    [equals('cylinders', 3, 'Tres cilindros')],
+  ],
+  [
+    '\\b(?:tetracilindric[ao]s?|(?:cuatro|4) cilindros)\\b',
+    [equals('cylinders', 4, 'Cuatro cilindros')],
+  ],
+  ['\\bboxer\\b', [equals('engineLayout', 'boxer', 'Motor bóxer')]],
+  ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
+  ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
+  ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
+  [
+    '\\bconsum[a-z]* muy (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\b(?:la )?que menos (?:gast|consum)[a-z]*',
+    lowConsumption('Consumo muy bajo', 5),
+  ],
+  [
+    '\\bno (?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
+    lowConsumption('Consumo bajo', 3),
+  ],
+  [
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bno (?:pese mucho|(?:sea )?(?:muy |demasiado )?pesada)\\b',
+    [prefer('weightKg', 110, 260, 'Ligera')],
+  ],
+  [
+    '\\b(?:no (?:sea )?(?:muy|demasiado|tan)|poco) (?:potente|rapida)s?\\b|\\bpoca potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
+    [prefer('powerKw', 15, 90, 'Potencia tranquila')],
+  ],
+  [
+    '\\b(?:muy |mas )?(?:potentes?|rapidas?|veloz|veloces)\\b|\\bmucha potencia\\b|\\bcorra mucho\\b',
+    [prefer('powerKw', 150, 30, 'Potente')],
+  ],
+  [
+    '\\bautonomia\\b|\\b(?:gran )?deposito(?: grande)?\\b',
+    [
+      prefer('tankL', 22, 10, 'Depósito grande'),
+      prefer('consumptionL100Km', 3, 7, 'Consumo bajo', 1),
+    ],
+  ],
+  [
+    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\b(?:mi |de )?primera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b',
+    [
+      prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
+      prefer('weightKg', 130, 240, 'Peso contenido', 1),
+    ],
+  ],
+  [
+    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    [prefer('priceEur', 2000, 15000, 'Precio bajo')],
+  ],
+  [
+    '\\bgran(?:des?)? cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmucha cilindrada\\b',
+    [within('displacementCc', { min: 750 }, 'Gran cilindrada: desde 750 cc')],
+  ],
+  [
+    '\\bmedia cilindrada\\b|\\bcilindrada media\\b',
+    [
+      within(
+        'displacementCc',
+        { min: 400, max: 800 },
+        'Cilindrada media: de 400 a 800 cc',
+      ),
+    ],
+  ],
+  [
+    '\\b(?:poca|baja|pequena) cilindrada\\b|\\bcilindrada (?:baja|pequena)\\b',
+    [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
+  ],
+  [
+    '\\bciudad(?:es)?\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al (?:trabajo|curro)\\b|\\brecados\\b|\\b(?:a )?diario\\b',
+    [
+      suits('Ciudad', {
+        scooter: 1,
+        naked: 0.8,
+        supermoto: 0.6,
+        classic: 0.6,
+        adventure: 0.3,
+        custom: 0.3,
+        enduro: 0.2,
+        sport: 0.1,
+        'sport-touring': 0.1,
+      }),
+      prefer('weightKg', 110, 240, 'Ágil entre el tráfico', 1),
+    ],
+  ],
+  [
+    '\\bviaj[a-z]*\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\bautopistas?\\b|\\bautovias?\\b|\\blargas? distancias?\\b|\\bvacaciones\\b',
+    [
+      suits('Viajes', {
+        touring: 1,
+        'sport-touring': 1,
+        adventure: 0.9,
+        custom: 0.4,
+        naked: 0.3,
+        sport: 0.2,
+        classic: 0.2,
+        scooter: 0.1,
+      }),
+      prefer('tankL', 25, 10, 'Depósito grande', 1),
+    ],
+  ],
+  [
+    '\\bcampo\\b|\\bmonte\\b|\\boff ?-?road\\b|\\b(?:pistas? (?:de )?)?tierra\\b|\\bpistas? forestal(?:es)?\\b|\\bcaminos\\b|\\bbarro\\b',
+    [
+      suits('Campo', {
+        enduro: 1,
+        adventure: 0.8,
+        cross: 0.8,
+        trial: 0.6,
+        supermoto: 0.1,
+      }),
+    ],
+  ],
+  [
+    '\\bcircuitos?\\b|\\bpista\\b|\\btandas\\b',
+    [
+      suits('Circuito', {
+        sport: 1,
+        supermoto: 0.6,
+        naked: 0.4,
+        'sport-touring': 0.2,
+      }),
+    ],
+  ],
+  [
+    '\\bcurvas\\b|\\bpuertos?(?: de montana)?\\b|\\bcarreteras? de montana\\b',
+    [
+      suits('Curvas', {
+        naked: 1,
+        sport: 0.9,
+        supermoto: 0.8,
+        'sport-touring': 0.7,
+        adventure: 0.6,
+        classic: 0.4,
+      }),
+    ],
+  ],
+  [
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b',
+    [
+      suits('Llevar pasajero', {
+        touring: 1,
+        'sport-touring': 0.9,
+        adventure: 0.9,
+        scooter: 0.7,
+        custom: 0.6,
+        naked: 0.5,
+        classic: 0.5,
+        sport: 0.2,
+      }),
+    ],
+  ],
+];
+
+export const UNSUPPORTED: [string, string][] = [
+  ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
+  ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
+  [
+    '\\bmantenimiento\\b|\\brevisiones\\b|\\bseguro\\b',
+    'el coste de mantenimiento o del seguro',
+  ],
+  ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
+  ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
+  [
+    '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
+    'el precio de segunda mano',
+  ],
+];

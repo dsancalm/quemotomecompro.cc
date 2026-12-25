@@ -33,6 +33,25 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   await expect(results.getByRole('link').first()).toBeVisible();
 });
 
+test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
+  await page.goto('./?q=naked');
+  await expect(page.getByText('Tipo: naked')).toBeVisible();
+  await page.getByRole('button', { name: 'Z900 vs CB650R' }).click();
+  await expect(page.getByRole('table')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByText('Tipo: naked')).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveValue('naked');
+});
+
+test('un texto larguísimo no desborda la página', async ({ page }) => {
+  await page.goto(`./?q=z900 vs ${'x'.repeat(180)}`);
+  await expect(page.getByText(/No encuentro/)).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test.describe('antes de que cargue el JavaScript', () => {
   let hydrate = () => {};
 

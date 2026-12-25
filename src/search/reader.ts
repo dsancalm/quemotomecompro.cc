@@ -1,0 +1,102 @@
+export interface Range {
+  min?: number;
+  max?: number;
+}
+
+const MAX =
+  'menos de|menor(?:es)? (?:de|a)|no mas de|como mucho|maximo(?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
+const MIN =
+  'mas de|mayor(?:es)? (?:de|a)|minimo(?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de';
+const AFTER_MAX =
+  'como mucho|como maximo|de maximo|maximo|max|o menos|o inferior|para abajo';
+const AFTER_MIN =
+  'como minimo|de minimo|minimo|min|al menos|por lo menos|o mas|o superior|en adelante|para arriba';
+const NUMBER = '(?<![a-z\\d.])(\\d+(?:\\.\\d+)?)';
+
+/** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
+const MAX_RANGE_RATIO = 4;
+
+/** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
+const NOT =
+  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|pero|sino|solo|si|para|por|con)\\b)[a-z\\d]+){0,3} ';
+
+/** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
+export class Reader {
+  constructor(public rest: string) {}
+
+  take(pattern: string): RegExpExecArray | undefined {
+    const match = new RegExp(pattern).exec(this.rest);
+    if (match) this.cut(match);
+    return match ?? undefined;
+  }
+
+  private cut({ index, 0: text }: RegExpExecArray) {
+    this.rest = `${this.rest.slice(0, index)} | ${this.rest.slice(index + text.length)}`;
+  }
+
+  /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
+  takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
+    if (this.take(`${NOT}(?:${pattern})`)) return 'rejected';
+    return this.take(pattern) && 'wanted';
+  }
+
+  /** Una cantidad con su unidad y su comparador: "menos de 200 kg", "entre 500 y 700 cc". */
+  quantity(
+    unit: string,
+    exact: (value: number) => Range | undefined,
+    before = '',
+  ): Range | undefined {
+    const between = new RegExp(
+      `${before}(\\b(?:entre|de|desde) (?:los |las )?)?${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta) ?(?:los |las )?(\\d+(?:\\.\\d+)?) ?(?:${unit})`,
+    ).exec(this.rest);
+    if (between) {
+      const [a, b] = [Number(between[2]), Number(between[3])];
+      const [min, max] = [Math.min(a, b), Math.max(a, b)];
+      if (between[1] || max <= min * MAX_RANGE_RATIO) {
+        this.cut(between);
+        return { min, max };
+      }
+    }
+    const single = this.take(
+      `${before}(?:(?<![a-z-])(?:(${MAX})|(${MIN})) ?(?:los |las |unos )?)?${NUMBER} ?(?:${unit})(?: ?(?:(${AFTER_MAX})|(${AFTER_MIN}))\\b(?! ?(?:de )?\\d))?`,
+    );
+    if (!single) return undefined;
+    const value = Number(single[3]);
+    if (single[1] || single[4]) return { max: value };
+    if (single[2] || single[5]) return { min: value };
+    return exact(value);
+  }
+
+  /** Un año o un periodo: "de 2015", "desde 2010", "de los 90". */
+  years(): Range | undefined {
+    const decade = this.take(
+      '\\b(?:anos |los )+(?:19)?(90|2000)\\b|\\bnoventer[oa]s?\\b',
+    );
+    if (decade)
+      return decade[1] === '2000'
+        ? { min: 2000, max: 2009 }
+        : { min: 1990, max: 1999 };
+    const short = this.take("\\bdel (?:ano )?'?(9\\d)(?![\\d.])");
+    if (short)
+      return { min: 1900 + Number(short[1]), max: 1900 + Number(short[1]) };
+
+    const year = '((?:19|20)\\d\\d)(?!\\d)';
+    const between = this.take(
+      `(?<![a-z\\d.])${year} ?(?:y|a|-|al|hasta(?: el)?) ?${year}`,
+    );
+    if (between) {
+      const [a, b] = [Number(between[1]), Number(between[2])];
+      return { min: Math.min(a, b), max: Math.max(a, b) };
+    }
+    const single = this.take(
+      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:el |la |ano |l )*)?(?<![a-z\\d.])${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
+    );
+    if (!single) return undefined;
+    const value = Number(single[5]);
+    if (single[1]) return { max: value - 1 };
+    if (single[2]) return { min: value + 1 };
+    if (single[3] || single[6]) return { max: value };
+    if (single[4] || single[7]) return { min: value };
+    return { min: value, max: value };
+  }
+}
