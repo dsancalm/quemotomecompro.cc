@@ -1,0 +1,1097 @@
+[
+ {
+  "id": "indian-101-scout-2024",
+  "brand": "Indian",
+  "model": "101 Scout",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "cylinders": 2,
+   "powerKw": 82,
+   "weightKg": 249,
+   "wheelbaseMm": 1562,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 193,
+   "priceEur": 22090
+  },
+  "registrations": 87,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-challenger-2020",
+  "brand": "Indian",
+  "model": "Challenger",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1768,
+   "cylinders": 2,
+   "powerKw": 90.1,
+   "weightKg": 377,
+   "wheelbaseMm": 1668,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 177,
+   "priceEur": 36290
+  },
+  "registrations": 87,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-challenger-2025",
+  "brand": "Indian",
+  "model": "Challenger",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1834,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 388,
+   "wheelbaseMm": 1670,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 177,
+   "priceEur": 41290
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-2021",
+  "brand": "Indian",
+  "model": "Chief",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 66.5,
+   "weightKg": 304,
+   "wheelbaseMm": 1626,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 177,
+   "priceEur": 22490
+  },
+  "registrations": 138,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Chief (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-bobber-2021",
+  "brand": "Indian",
+  "model": "Chief Bobber",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 66.5,
+   "weightKg": 315,
+   "wheelbaseMm": 1630,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 177,
+   "priceEur": 24890
+  },
+  "registrations": 189,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-vintage-2021",
+  "brand": "Indian",
+  "model": "Chief Vintage",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 377,
+   "wheelbaseMm": 1701,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 174,
+   "priceEur": 32590
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-vintage-2026",
+  "brand": "Indian",
+  "model": "Chief Vintage",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 62.4,
+   "weightKg": 327,
+   "wheelbaseMm": 1630,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 177,
+   "priceEur": 24990
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chieftain-2020",
+  "brand": "Indian",
+  "model": "Chieftain",
+  "yearFrom": 2020,
+  "yearTo": 2020,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1811,
+   "cylinders": 2,
+   "powerKw": 67.7,
+   "weightKg": 375,
+   "wheelbaseMm": 1670,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 34590
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chieftain-2021",
+  "brand": "Indian",
+  "model": "Chieftain",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 373,
+   "wheelbaseMm": 1670,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 193,
+   "priceEur": 36490
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chieftain-powerplus-2025",
+  "brand": "Indian",
+  "model": "Chieftain PowerPlus",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1834,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 382,
+   "wheelbaseMm": 1668,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 169,
+   "priceEur": 39990
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-ftr-r-carbon-2021",
+  "brand": "Indian",
+  "model": "FTR R Carbon",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1203,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 235,
+   "wheelbaseMm": 1525,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 209,
+   "priceEur": 21990
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-ftr-rally-2020",
+  "brand": "Indian",
+  "model": "FTR Rally",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1203,
+   "cylinders": 2,
+   "powerKw": 93,
+   "weightKg": 240,
+   "wheelbaseMm": 1524,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 193,
+   "priceEur": 17490
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-ftr-sport-2023",
+  "brand": "Indian",
+  "model": "FTR Sport",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1203,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 237,
+   "wheelbaseMm": 1525,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 209,
+   "priceEur": 20290
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-pursuit-2022",
+  "brand": "Indian",
+  "model": "Pursuit",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1768,
+   "cylinders": 2,
+   "powerKw": 90.1,
+   "weightKg": 416,
+   "wheelbaseMm": 1668,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 177,
+   "priceEur": 41390
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-pursuit-2024",
+  "brand": "Indian",
+  "model": "Pursuit",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1768,
+   "cylinders": 2,
+   "powerKw": 90.1,
+   "weightKg": 491,
+   "wheelbaseMm": 1668,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 177,
+   "priceEur": 41690
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-pursuit-2025",
+  "brand": "Indian",
+  "model": "Pursuit",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1834,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 425,
+   "wheelbaseMm": 1670,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 177,
+   "priceEur": 43390
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-pursuit-2026",
+  "brand": "Indian",
+  "model": "Pursuit",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1768,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 425,
+   "wheelbaseMm": 1670,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 177,
+   "priceEur": 41690
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-roadmaster-2020",
+  "brand": "Indian",
+  "model": "Roadmaster",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 412,
+   "wheelbaseMm": 1668,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 38990
+  },
+  "registrations": 106,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-roadmaster-powerplus-2025",
+  "brand": "Indian",
+  "model": "Roadmaster PowerPlus",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1834,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 423,
+   "wheelbaseMm": 1670,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 169,
+   "priceEur": 43225
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-bobber-2024",
+  "brand": "Indian",
+  "model": "Scout Bobber",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "cylinders": 2,
+   "powerKw": 79,
+   "weightKg": 246,
+   "wheelbaseMm": 1562,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 193,
+   "priceEur": 20190
+  },
+  "registrations": 201,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-bobber-twenty-2020",
+  "brand": "Indian",
+  "model": "Scout Bobber Twenty",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1133,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 260,
+   "wheelbaseMm": 1562,
+   "co2GKm": 138,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 193,
+   "priceEur": 17690
+  },
+  "registrations": 149,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-classic-2024",
+  "brand": "Indian",
+  "model": "Scout Classic",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "cylinders": 2,
+   "powerKw": 79,
+   "weightKg": 252,
+   "wheelbaseMm": 1562,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 193,
+   "priceEur": 20890
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-rogue-2022",
+  "brand": "Indian",
+  "model": "Scout Rogue",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1133,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 250,
+   "wheelbaseMm": 1580,
+   "co2GKm": 138,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 193,
+   "priceEur": 18790
+  },
+  "registrations": 126,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-sixty-bobber-2020",
+  "brand": "Indian",
+  "model": "Scout Sixty Bobber",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 2,
+   "powerKw": 57,
+   "weightKg": 250,
+   "wheelbaseMm": 1562,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 193,
+   "priceEur": 14590
+  },
+  "registrations": 57,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-sixty-bobber-2025",
+  "brand": "Indian",
+  "model": "Scout Sixty Bobber",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 2,
+   "powerKw": 63.5,
+   "weightKg": 246,
+   "wheelbaseMm": 1562,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 193,
+   "priceEur": 16690
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-sixty-classic-2025",
+  "brand": "Indian",
+  "model": "Scout Sixty Classic",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 2,
+   "powerKw": 63.5,
+   "weightKg": 250,
+   "wheelbaseMm": 1562,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 193,
+   "priceEur": 15990
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-sport-chief-2023",
+  "brand": "Indian",
+  "model": "Sport Chief",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 66.5,
+   "weightKg": 311,
+   "wheelbaseMm": 1640,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 177,
+   "priceEur": 26090
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-sport-scout-2024",
+  "brand": "Indian",
+  "model": "Sport Scout",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "cylinders": 2,
+   "powerKw": 79,
+   "weightKg": 248,
+   "wheelbaseMm": 1562,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 193,
+   "priceEur": 19690
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-springfield-2020",
+  "brand": "Indian",
+  "model": "Springfield",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1811,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 364,
+   "wheelbaseMm": 1700,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 32990
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-springfield-2022",
+  "brand": "Indian",
+  "model": "Springfield",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 375,
+   "wheelbaseMm": 1700,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 174,
+   "priceEur": 34190
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-springfield-2025",
+  "brand": "Indian",
+  "model": "Springfield",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 68.4,
+   "weightKg": 352,
+   "wheelbaseMm": 1700,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 174,
+   "priceEur": 35690
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-super-chief-2021",
+  "brand": "Indian",
+  "model": "Super Chief",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 66.5,
+   "weightKg": 335,
+   "wheelbaseMm": 1626,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 177,
+   "priceEur": 26890
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-super-scout-2024",
+  "brand": "Indian",
+  "model": "Super Scout",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "cylinders": 2,
+   "powerKw": 79,
+   "weightKg": 267,
+   "wheelbaseMm": 1562,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 193,
+   "priceEur": 22090
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

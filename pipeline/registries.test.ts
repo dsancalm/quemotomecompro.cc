@@ -1,0 +1,97 @@
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { toTsv } from './observations.ts';
+import { updateRegistries } from './registries.ts';
+import { mockFetch } from './testing.ts';
+
+let dir: string;
+beforeEach(() => {
+  dir = mkdtempSync(join(tmpdir(), 'registries-'));
+  vi.spyOn(console, 'log').mockReturnValue();
+  vi.spyOn(console, 'warn').mockReturnValue();
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+const row = {
+  kenteken: 'AA01',
+  merk: 'HONDA',
+  handelsbenaming: 'CBR 600 F',
+  datum_eerste_toelating: '19910409',
+};
+const network = {
+  'matriculaciones-automoviles-mensual': () =>
+    new Response('"https://x.es/export_mensual_mat_199106.zip"'),
+  'm9d7-ebf2': () => Response.json([row]),
+  '8ys7-d773': () => Response.json([]),
+};
+
+function closedYear(year: number) {
+  mkdirSync(join(dir, 'rdw'), { recursive: true });
+  writeFileSync(join(dir, `rdw/${year}.tsv`), 'intacto');
+}
+
+describe('updateRegistries', () => {
+  it('no toca los años cerrados y renueva los dos últimos', async () => {
+    for (const year of [1990, 1991, 1992]) closedYear(year);
+    const fetch = mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1992 });
+
+    const read = (year: number) =>
+      readFileSync(join(dir, `rdw/${year}.tsv`), 'utf8');
+    expect(read(1990)).toBe('intacto');
+    expect(read(1991)).toContain('CBR 600 F');
+    expect(read(1992)).toContain('CBR 600 F');
+    const asked = fetch.mock.calls.map(([url]) => String(url));
+    expect(asked.some((url) => url.includes('19900101'))).toBe(false);
+  });
+
+  it('completa un año cerrado que falta', async () => {
+    mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1993 });
+    expect(existsSync(join(dir, 'rdw/1990.tsv'))).toBe(true);
+  });
+
+  it('vuelve a pedir un año cerrado si se le indica', async () => {
+    for (const year of [1990, 1991, 1992]) closedYear(year);
+    mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1992, force: [1990] });
+    expect(readFileSync(join(dir, 'rdw/1990.tsv'), 'utf8')).toContain(
+      'CBR 600 F',
+    );
+  });
+
+  it('sigue si la DGT enlaza un mes sin publicar y no deja un fichero vacío', async () => {
+    mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1991 });
+    expect(console.warn).toHaveBeenCalledWith(
+      expect.stringContaining('199106.zip'),
+    );
+    expect(existsSync(join(dir, 'dgt/1991.tsv'))).toBe(false);
+  });
+
+  it('no cambia un año por una respuesta con menos motos', async () => {
+    mkdirSync(join(dir, 'rdw'), { recursive: true });
+    const saved = toTsv([
+      { brand: 'HONDA', model: 'CBR 600 F', year: 1991, units: 500 },
+    ]);
+    writeFileSync(join(dir, 'rdw/1991.tsv'), saved);
+    mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1991 });
+    const read = () => readFileSync(join(dir, 'rdw/1991.tsv'), 'utf8');
+    expect(read()).toBe(saved);
+    // Al pedirlo a propósito sí: puede ser para quitar un dato personal.
+    await updateRegistries({ dir, currentYear: 1991, force: [1991] });
+    expect(read()).not.toBe(saved);
+  });
+});

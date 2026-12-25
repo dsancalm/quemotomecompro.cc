@@ -1,0 +1,50 @@
+[
+ {
+  "id": "can-am-canyon-2025",
+  "brand": "Can-Am",
+  "model": "Canyon",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1330,
+   "powerKw": 85,
+   "weightKg": 455,
+   "wheelbaseMm": 1717,
+   "co2GKm": 161,
+   "consumptionL100Km": 7
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "can-am-ryker-sport-2022",
+  "brand": "Can-Am",
+  "model": "Ryker Sport",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "powerKw": 61.1,
+   "weightKg": 300,
+   "wheelbaseMm": 1709,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "livewire-livewire-2019",
+  "brand": "LiveWire",
+  "model": "LiveWire",
+  "yearFrom": 2019,
+  "yearTo": 2019,
+  "fuel": "electric",
+  "specs": {
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "torqueNm": 116.6,
+   "dryWeightKg": 255
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): LiveWire (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/LiveWire_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,141 @@
+[
+ {
+  "id": "lambretta-ln-125-2011",
+  "brand": "Lambretta",
+  "model": "LN 125",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 114,
+   "wheelbaseMm": 1390,
+   "priceEur": 3416
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-ln-125-2015",
+  "brand": "Lambretta",
+  "model": "LN 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.5,
+   "weightKg": 114,
+   "wheelbaseMm": 1385,
+   "priceEur": 3386
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-v-special-2017",
+  "brand": "Lambretta",
+  "model": "V-Special",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.5,
+   "finalDrive": "belt",
+   "seatHeightMm": 770
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Lambretta V-Special",
+    "url": "https://en.wikipedia.org/wiki/Lambretta_V-Special",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-v125-special-2018",
+  "brand": "Lambretta",
+  "model": "V125 Special",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.5,
+   "weightKg": 134,
+   "wheelbaseMm": 1340,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 371,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-v200-special-2018",
+  "brand": "Lambretta",
+  "model": "V200 Special",
+  "yearFrom": 2018,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 169,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 134,
+   "wheelbaseMm": 1340,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 100,
+   "priceEur": 3899
+  },
+  "registrations": 65,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

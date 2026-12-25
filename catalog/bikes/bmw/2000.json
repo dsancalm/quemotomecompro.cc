@@ -1,0 +1,1797 @@
+[
+ {
+  "id": "bmw-c1-125-2000",
+  "brand": "BMW",
+  "model": "C1 125",
+  "yearFrom": 2000,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 11,
+   "weightKg": 186,
+   "dryWeightKg": 185,
+   "seatHeightMm": 701,
+   "wheelbaseMm": 1480,
+   "tankL": 10,
+   "topSpeedKmh": 120
+  },
+  "registrations": 208,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW C1",
+    "url": "https://fr.wikipedia.org/wiki/BMW_C1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW C1",
+    "url": "https://de.wikipedia.org/wiki/BMW_C1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c1-125-2000-176cc",
+  "brand": "BMW",
+  "model": "C1 125",
+  "yearFrom": 2000,
+  "yearTo": 2001,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 193,
+   "dryWeightKg": 185,
+   "wheelbaseMm": 1500,
+   "tankL": 9.7,
+   "topSpeedKmh": 120
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW C1",
+    "url": "https://en.wikipedia.org/wiki/BMW_C1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c1-200-2001",
+  "brand": "BMW",
+  "model": "C1 200",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 192,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 112
+  },
+  "registrations": 197,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-650-cs-scarver-2001",
+  "brand": "BMW",
+  "model": "F 650 CS Scarver",
+  "yearFrom": 2001,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 37,
+   "weightKg": 183,
+   "dryWeightKg": 170,
+   "wheelbaseMm": 1480,
+   "tankL": 15,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 178,
+   "priceEur": 8628
+  },
+  "registrations": 491,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F650CS",
+    "url": "https://en.wikipedia.org/wiki/BMW_F650CS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 650 CS Scarver",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_650_CS_Scarver",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 650 CS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_650_CS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-650-gs-2000",
+  "brand": "BMW",
+  "model": "F 650 GS",
+  "yearFrom": 2000,
+  "yearTo": 2008,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "torqueNm": 59.7,
+   "weightKg": 192,
+   "dryWeightKg": 176,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1490,
+   "tankL": 17.3,
+   "topSpeedKmh": 170
+  },
+  "registrations": 1188,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F series single-cylinder",
+    "url": "https://en.wikipedia.org/wiki/BMW_F_series_single-cylinder",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 650 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_650_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 650 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_650_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-650-gs-2008",
+  "brand": "BMW",
+  "model": "F 650 GS",
+  "yearFrom": 2008,
+  "yearTo": 2013,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "weightKg": 199,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1580,
+   "topSpeedKmh": 189,
+   "priceEur": 10273
+  },
+  "registrations": 1112,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 650 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_650_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-650-gs-dakar-2000",
+  "brand": "BMW",
+  "model": "F 650 GS Dakar",
+  "yearFrom": 2000,
+  "yearTo": 2007,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "torqueNm": 59.7,
+   "weightKg": 193,
+   "dryWeightKg": 177,
+   "seatHeightMm": 871,
+   "wheelbaseMm": 1480,
+   "tankL": 17.3,
+   "topSpeedKmh": 170
+  },
+  "registrations": 265,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F series single-cylinder",
+    "url": "https://en.wikipedia.org/wiki/BMW_F_series_single-cylinder",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-gs-2008",
+  "brand": "BMW",
+  "model": "F 800 GS",
+  "yearFrom": 2008,
+  "yearTo": 2018,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 63,
+   "weightKg": 214,
+   "dryWeightKg": 182,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1590,
+   "tankL": 16,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 204,
+   "priceEur": 12733
+  },
+  "registrations": 3730,
+  "photo": {
+   "file": "bmw-f800gs.webp",
+   "author": "Pervasivelight",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_BMW_F_800_GS.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 800 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_800_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 800 GS K72",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_GS_K72",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW F800 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_F800_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-r-2009",
+  "brand": "BMW",
+  "model": "F 800 R",
+  "yearFrom": 2009,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 66,
+   "torqueNm": 86,
+   "weightKg": 203,
+   "dryWeightKg": 177,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1540,
+   "tankL": 16,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 218,
+   "priceEur": 10586
+  },
+  "registrations": 5254,
+  "photo": {
+   "file": "bmw-f800r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_F_800_R_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F800R",
+    "url": "https://en.wikipedia.org/wiki/BMW_F800R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 800 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_800_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 800 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW F800R",
+    "url": "https://es.wikipedia.org/wiki/BMW_F800R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-s-2006",
+  "brand": "BMW",
+  "model": "F 800 S",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 63,
+   "torqueNm": 86,
+   "weightKg": 204,
+   "dryWeightKg": 182,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1470,
+   "tankL": 16,
+   "topSpeedKmh": 221,
+   "priceEur": 11570
+  },
+  "registrations": 255,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F800S",
+    "url": "https://en.wikipedia.org/wiki/BMW_F800S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 800 S/ST",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_800_S%2FST",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 800 S/ST",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_S%2FST",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-st-2006",
+  "brand": "BMW",
+  "model": "F 800 ST",
+  "yearFrom": 2006,
+  "yearTo": 2014,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 63,
+   "torqueNm": 86,
+   "weightKg": 209,
+   "dryWeightKg": 182,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1460,
+   "tankL": 16,
+   "topSpeedKmh": 221,
+   "priceEur": 11798
+  },
+  "registrations": 555,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F800ST",
+    "url": "https://en.wikipedia.org/wiki/BMW_F800ST",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/f-800-st",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-450-x-2008",
+  "brand": "BMW",
+  "model": "G 450 X",
+  "yearFrom": 2008,
+  "yearTo": 2013,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 30,
+   "torqueNm": 43,
+   "weightKg": 121,
+   "dryWeightKg": 111,
+   "seatHeightMm": 955,
+   "wheelbaseMm": 1480,
+   "tankL": 8,
+   "topSpeedKmh": 145,
+   "priceEur": 9689
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW G450X",
+    "url": "https://en.wikipedia.org/wiki/BMW_G450X",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW G 450 X",
+    "url": "https://fr.wikipedia.org/wiki/BMW_G_450_X",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW G 450 X",
+    "url": "https://de.wikipedia.org/wiki/BMW_G_450_X",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-650-xchallenge-2007",
+  "brand": "BMW",
+  "model": "G 650 Xchallenge",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 156,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 170
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-650-xcountry-2007",
+  "brand": "BMW",
+  "model": "G 650 Xcountry",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 160,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 170,
+   "priceEur": 8725
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-650-xmoto-2007",
+  "brand": "BMW",
+  "model": "G 650 Xmoto",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 161,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 170,
+   "priceEur": 9999
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-hp2-enduro-2005",
+  "brand": "BMW",
+  "model": "HP2 Enduro",
+  "yearFrom": 2005,
+  "yearTo": 2009,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 77,
+   "torqueNm": 101.7,
+   "weightKg": 195,
+   "dryWeightKg": 175,
+   "seatHeightMm": 920,
+   "wheelbaseMm": 1620,
+   "tankL": 13,
+   "topSpeedKmh": 200
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW HP2 Enduro",
+    "url": "https://en.wikipedia.org/wiki/BMW_HP2_Enduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW HP2 Enduro",
+    "url": "https://fr.wikipedia.org/wiki/BMW_HP2_Enduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW HP2 Enduro",
+    "url": "https://de.wikipedia.org/wiki/BMW_HP2_Enduro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-hp2-megamoto-2007",
+  "brand": "BMW",
+  "model": "HP2 Megamoto",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 83,
+   "weightKg": 199,
+   "wheelbaseMm": 1610,
+   "topSpeedKmh": 215,
+   "priceEur": 20599
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW HP2 Megamoto",
+    "url": "https://de.wikipedia.org/wiki/BMW_HP2_Megamoto",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-hp2-sport-2008",
+  "brand": "BMW",
+  "model": "HP2 Sport",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 98,
+   "torqueNm": 115,
+   "weightKg": 199,
+   "dryWeightKg": 181,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1500,
+   "tankL": 15.9,
+   "topSpeedKmh": 260,
+   "priceEur": 24964
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW HP2 Sport",
+    "url": "https://en.wikipedia.org/wiki/BMW_HP2_Sport",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW HP2 Sport",
+    "url": "https://de.wikipedia.org/wiki/BMW_HP2_Sport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-gt-2002",
+  "brand": "BMW",
+  "model": "K 1200 GT",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1171,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 96,
+   "weightKg": 309,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1540,
+   "tankL": 24,
+   "topSpeedKmh": 245,
+   "priceEur": 18588
+  },
+  "registrations": 324,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200GT",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-gt-2006",
+  "brand": "BMW",
+  "model": "K 1200 GT",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 112,
+   "weightKg": 282,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1570,
+   "tankL": 24,
+   "topSpeedKmh": 252,
+   "priceEur": 20377
+  },
+  "registrations": 502,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200GT",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-lt-2004",
+  "brand": "BMW",
+  "model": "K 1200 LT",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1171,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 85,
+   "weightKg": 387,
+   "dryWeightKg": 387,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1640,
+   "tankL": 24,
+   "topSpeedKmh": 210,
+   "priceEur": 23521
+  },
+  "registrations": 221,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1200 LT",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1200_LT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 LT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_LT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-r-2005",
+  "brand": "BMW",
+  "model": "K 1200 R",
+  "yearFrom": 2005,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 120,
+   "torqueNm": 127,
+   "weightKg": 237,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1580,
+   "topSpeedKmh": 262,
+   "priceEur": 15599
+  },
+  "registrations": 354,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200R",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-r-sport-2006",
+  "brand": "BMW",
+  "model": "K 1200 R Sport",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 120,
+   "torqueNm": 127,
+   "weightKg": 241,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1580,
+   "topSpeedKmh": 264,
+   "priceEur": 15999
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200R",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 R Sport",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_R_Sport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-rs-2001",
+  "brand": "BMW",
+  "model": "K 1200 RS",
+  "yearFrom": 2001,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1171,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 96,
+   "torqueNm": 117,
+   "weightKg": 285,
+   "dryWeightKg": 266,
+   "wheelbaseMm": 1540,
+   "tankL": 20.5,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 245
+  },
+  "registrations": 618,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200RS",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1200 RS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1200_RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-s-2004",
+  "brand": "BMW",
+  "model": "K 1200 S",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 123,
+   "weightKg": 248,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1570,
+   "topSpeedKmh": 280,
+   "priceEur": 18477
+  },
+  "registrations": 620,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 S",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1300-gt-2009",
+  "brand": "BMW",
+  "model": "K 1300 GT",
+  "yearFrom": 2009,
+  "yearTo": 2011,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1293,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 118,
+   "weightKg": 288,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1570,
+   "topSpeedKmh": 260,
+   "priceEur": 20400
+  },
+  "registrations": 331,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1300 GT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1300_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1300-r-2009",
+  "brand": "BMW",
+  "model": "K 1300 R",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1293,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 127,
+   "torqueNm": 140,
+   "weightKg": 243,
+   "dryWeightKg": 217,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1590,
+   "tankL": 19,
+   "co2GKm": 147,
+   "consumptionL100Km": 6.4,
+   "topSpeedKmh": 270,
+   "priceEur": 19152
+  },
+  "registrations": 255,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1300R",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1300R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1300 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1300_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1300-s-2009",
+  "brand": "BMW",
+  "model": "K 1300 S",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1293,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 129,
+   "weightKg": 254,
+   "dryWeightKg": 228,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1590,
+   "co2GKm": 149,
+   "consumptionL100Km": 6.5,
+   "topSpeedKmh": 285,
+   "priceEur": 20679
+  },
+  "registrations": 454,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1300S",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1300S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1300 S",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1300_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-s-2002",
+  "brand": "BMW",
+  "model": "R 1100 S",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 72,
+   "torqueNm": 97.6,
+   "weightKg": 229,
+   "dryWeightKg": 208,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1480,
+   "tankL": 18,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 226,
+   "priceEur": 13771
+  },
+  "registrations": 467,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100S",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 S",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-gs-adventure-2002",
+  "brand": "BMW",
+  "model": "R 1150 GS Adventure",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 62,
+   "torqueNm": 101.7,
+   "weightKg": 253,
+   "dryWeightKg": 229,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 192,
+   "priceEur": 14167
+  },
+  "registrations": 701,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1150GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1150GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 GS Adventure",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_GS_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1150 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1150_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-r-2001",
+  "brand": "BMW",
+  "model": "R 1150 R",
+  "yearFrom": 2001,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 62,
+   "weightKg": 237,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1480,
+   "tankL": 21,
+   "topSpeedKmh": 205,
+   "priceEur": 12596
+  },
+  "registrations": 988,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1150R",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1150R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-r-rockster-2003",
+  "brand": "BMW",
+  "model": "R 1150 R Rockster",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 62,
+   "weightKg": 238,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 195,
+   "priceEur": 12868
+  },
+  "registrations": 247,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 R Rockster",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_R_Rockster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-rs-2001",
+  "brand": "BMW",
+  "model": "R 1150 RS",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 70,
+   "weightKg": 238,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 218
+  },
+  "registrations": 230,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-rt-2001",
+  "brand": "BMW",
+  "model": "R 1150 RT",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 70,
+   "torqueNm": 98,
+   "weightKg": 279,
+   "dryWeightKg": 255,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1480,
+   "tankL": 25.2,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 202,
+   "priceEur": 16550
+  },
+  "registrations": 2776,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1150RT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1150RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 RT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_RT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-c-montauk-2003",
+  "brand": "BMW",
+  "model": "R 1200 C Montauk",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 263,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 168
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-cl-2002",
+  "brand": "BMW",
+  "model": "R 1200 CL",
+  "yearFrom": 2002,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 308,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 165,
+   "priceEur": 18948
+  },
+  "registrations": 95,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-2004",
+  "brand": "BMW",
+  "model": "R 1200 GS",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 77,
+   "weightKg": 225,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 212,
+   "priceEur": 16466
+  },
+  "registrations": 4646,
+  "photo": {
+   "file": "bmw-r1200gs.webp",
+   "author": "Michael Kramer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS K25",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_K25",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-adventure-2006",
+  "brand": "BMW",
+  "model": "R 1200 GS Adventure",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 77,
+   "weightKg": 256,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 203,
+   "priceEur": 16971
+  },
+  "registrations": 2162,
+  "photo": {
+   "file": "bmw-r1200gsadventure.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS Adventure K255",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_Adventure_K255",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-r-2006",
+  "brand": "BMW",
+  "model": "R 1200 R",
+  "yearFrom": 2006,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "torqueNm": 124.7,
+   "weightKg": 223,
+   "dryWeightKg": 198,
+   "wheelbaseMm": 1500,
+   "tankL": 18,
+   "co2GKm": 116,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 220,
+   "priceEur": 15587
+  },
+  "registrations": 1060,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200R",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-rt-2005",
+  "brand": "BMW",
+  "model": "R 1200 RT",
+  "yearFrom": 2005,
+  "yearTo": 2013,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "torqueNm": 120,
+   "weightKg": 259,
+   "dryWeightKg": 229,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1480,
+   "tankL": 25,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 223,
+   "priceEur": 18160
+  },
+  "registrations": 4081,
+  "photo": {
+   "file": "bmw-r1200rt.webp",
+   "author": "Sebastian Koppehel",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:German_Red_Cross_BMW_R_1200_RT_(K52)_at_Hamburg_Marathon_2019_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200RT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 RT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 RT",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_RT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-s-2006",
+  "brand": "BMW",
+  "model": "R 1200 S",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 90,
+   "torqueNm": 107.1,
+   "weightKg": 213,
+   "dryWeightKg": 181,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1510,
+   "tankL": 15.9,
+   "topSpeedKmh": 243,
+   "priceEur": 15409
+  },
+  "registrations": 229,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200S",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 S",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-st-2005",
+  "brand": "BMW",
+  "model": "R 1200 ST",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "torqueNm": 115,
+   "weightKg": 222,
+   "dryWeightKg": 205,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1500,
+   "tankL": 21,
+   "topSpeedKmh": 230
+  },
+  "registrations": 235,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200ST",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200ST",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 ST",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_ST",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-gs-2001",
+  "brand": "BMW",
+  "model": "R 850 GS",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 57,
+   "weightKg": 240,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1100-2000",
+  "brand": "BMW",
+  "model": "R 850 / R 1100",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 277,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r21-2000",
+  "brand": "BMW",
+  "model": "R21",
+  "yearFrom": 2000,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "powerKw": 62,
+   "weightKg": 249,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

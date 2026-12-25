@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ossa-tr-280i-2011",
+  "brand": "Ossa",
+  "model": "TR 280i",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "cylinders": 1,
+   "weightKg": 69,
+   "wheelbaseMm": 1310,
+   "priceEur": 7512
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ossa-tr-280i-2015",
+  "brand": "Ossa",
+  "model": "TR 280i",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "weightKg": 69,
+   "wheelbaseMm": 1313,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

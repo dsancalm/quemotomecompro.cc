@@ -1,0 +1,256 @@
+[
+ {
+  "id": "kymco-agility-125-2006",
+  "brand": "Kymco",
+  "model": "Agility 125",
+  "yearFrom": 2006,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 109,
+   "wheelbaseMm": 1315,
+   "topSpeedKmh": 85,
+   "priceEur": 1899
+  },
+  "registrations": 237,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-150-2008",
+  "brand": "Kymco",
+  "model": "Agility City 150",
+  "yearFrom": 2008,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 123,
+   "wheelbaseMm": 1340,
+   "priceEur": 1999
+  },
+  "registrations": 179,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dink-150-2000",
+  "brand": "Kymco",
+  "model": "Dink 150",
+  "yearFrom": 2000,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 145,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dink-2008",
+  "brand": "Kymco",
+  "model": "Dink",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 156,
+   "wheelbaseMm": 1400,
+   "priceEur": 2999
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-2008",
+  "brand": "Kymco",
+  "model": "People S",
+  "yearFrom": 2008,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 126,
+   "wheelbaseMm": 1330,
+   "priceEur": 2749
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-2008-270cc",
+  "brand": "Kymco",
+  "model": "People S",
+  "yearFrom": 2008,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 270,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 172,
+   "wheelbaseMm": 1490,
+   "priceEur": 3999
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-s4-2002",
+  "brand": "Kymco",
+  "model": "S4",
+  "yearFrom": 2002,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 251,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 170,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-2008",
+  "brand": "Kymco",
+  "model": "Xciting",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 270,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 198,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 109,
+   "priceEur": 4634
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-250-2007",
+  "brand": "Kymco",
+  "model": "Xciting 250",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 251,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 198,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-500-2005",
+  "brand": "Kymco",
+  "model": "Xciting 500",
+  "yearFrom": 2005,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "powerKw": 28.2,
+   "weightKg": 230,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 147,
+   "priceEur": 6299
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

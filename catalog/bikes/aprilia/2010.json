@@ -1,0 +1,1208 @@
+[
+ {
+  "id": "aprilia-atlantic-125-2015",
+  "brand": "Aprilia",
+  "model": "Atlantic 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 162,
+   "wheelbaseMm": 1460,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-2011",
+  "brand": "Aprilia",
+  "model": "Atlantic",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 170,
+   "wheelbaseMm": 1480,
+   "priceEur": 4990
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-300-2015",
+  "brand": "Aprilia",
+  "model": "Atlantic 300",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.5,
+   "weightKg": 170,
+   "wheelbaseMm": 1480,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-caponord-1200-2013",
+  "brand": "Aprilia",
+  "model": "Caponord 1200",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1197,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 287,
+   "wheelbaseMm": 1570,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "priceEur": 14989
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-caponord-1200-2015",
+  "brand": "Aprilia",
+  "model": "Caponord 1200",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1197,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 265,
+   "wheelbaseMm": 1555,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "priceEur": 15219
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-caponord-1200-rally-2015",
+  "brand": "Aprilia",
+  "model": "Caponord 1200 Rally",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1197,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 275,
+   "wheelbaseMm": 1575,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 240,
+   "priceEur": 18264
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-dorsoduro-1200-2010",
+  "brand": "Aprilia",
+  "model": "Dorsoduro 1200",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1197,
+   "cylinders": 2,
+   "powerKw": 96,
+   "weightKg": 223,
+   "wheelbaseMm": 1530,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 230,
+   "priceEur": 13990
+  },
+  "registrations": 116,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-dorsoduro-900-2017",
+  "brand": "Aprilia",
+  "model": "Dorsoduro 900",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 896,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 212,
+   "wheelbaseMm": 1515,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 200,
+   "priceEur": 10645
+  },
+  "registrations": 248,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-pegaso-650-2015",
+  "brand": "Aprilia",
+  "model": "Pegaso 650",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "powerKw": 36,
+   "weightKg": 195,
+   "wheelbaseMm": 1490,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs-125-2010",
+  "brand": "Aprilia",
+  "model": "RS 125",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 18,
+   "weightKg": 137,
+   "dryWeightKg": 129,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1350,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 120,
+   "priceEur": 5790
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RS4",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS 125",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs4-125-2012",
+  "brand": "Aprilia",
+  "model": "RS4 125",
+  "yearFrom": 2012,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 144,
+   "dryWeightKg": 129,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1353,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 110,
+   "priceEur": 2788
+  },
+  "registrations": 239,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS4 125",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS4_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RS4",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-2015",
+  "brand": "Aprilia",
+  "model": "RSV4",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 148,
+   "torqueNm": 96,
+   "weightKg": 204,
+   "dryWeightKg": 180,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1435,
+   "tankL": 18.5,
+   "co2GKm": 156,
+   "consumptionL100Km": 6.8,
+   "priceEur": 18659
+  },
+  "registrations": 117,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV4",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): アプリリア・RSV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%83%AA%E3%82%A2%E3%83%BBRSV4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-factory-2015",
+  "brand": "Aprilia",
+  "model": "RSV4 Factory",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "powerKw": 132.4,
+   "weightKg": 200,
+   "wheelbaseMm": 1420,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-factory-2019",
+  "brand": "Aprilia",
+  "model": "RSV4 Factory",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1077,
+   "cylinders": 4,
+   "powerKw": 159.5,
+   "weightKg": 199,
+   "wheelbaseMm": 1435,
+   "co2GKm": 155,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 305,
+   "priceEur": 27795
+  },
+  "registrations": 110,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-rf-2015",
+  "brand": "Aprilia",
+  "model": "RSV4 RF",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 148,
+   "weightKg": 204,
+   "wheelbaseMm": 1435,
+   "co2GKm": 156,
+   "consumptionL100Km": 6.8
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-rr-2015",
+  "brand": "Aprilia",
+  "model": "RSV4 RR",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 148,
+   "weightKg": 204,
+   "wheelbaseMm": 1435,
+   "co2GKm": 156,
+   "consumptionL100Km": 6.8,
+   "topSpeedKmh": 305,
+   "priceEur": 20185
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-tuono-v4-r-2011",
+  "brand": "Aprilia",
+  "model": "RSV4 / Tuono V4 R",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 132,
+   "weightKg": 205,
+   "wheelbaseMm": 1420,
+   "priceEur": 17990
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rx-125-2018",
+  "brand": "Aprilia",
+  "model": "RX 125",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 134,
+   "seatHeightMm": 905,
+   "wheelbaseMm": 1430,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 105,
+   "priceEur": 4398
+  },
+  "registrations": 1820,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/rx-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-450-2016",
+  "brand": "Aprilia",
+  "model": "RXV 450",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "weightKg": 126,
+   "wheelbaseMm": 1485,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-550-2015",
+  "brand": "Aprilia",
+  "model": "RXV 550",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "weightKg": 126,
+   "wheelbaseMm": 1485,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-125-2014",
+  "brand": "Aprilia",
+  "model": "Scarabeo 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 157,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-2010",
+  "brand": "Aprilia",
+  "model": "Scarabeo",
+  "yearFrom": 2010,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 206,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 160,
+   "priceEur": 4991
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-500-2014",
+  "brand": "Aprilia",
+  "model": "Scarabeo 500",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 206,
+   "wheelbaseMm": 1540,
+   "co2GKm": 70,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 160,
+   "priceEur": 7039
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-shiver-900-2017",
+  "brand": "Aprilia",
+  "model": "Shiver 900",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 896,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 218,
+   "dryWeightKg": 199,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1465,
+   "tankL": 15,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 215,
+   "priceEur": 9445
+  },
+  "registrations": 766,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Aprilia SL 750 Shiver",
+    "url": "https://fr.wikipedia.org/wiki/Aprilia_SL_750_Shiver",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Shiver 900",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Shiver_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-125-2014",
+  "brand": "Aprilia",
+  "model": "Sportcity 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 148,
+   "wheelbaseMm": 1375,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-one-125-2015",
+  "brand": "Aprilia",
+  "model": "Sportcity One 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7,
+   "weightKg": 122,
+   "wheelbaseMm": 1355
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-max-125-2014",
+  "brand": "Aprilia",
+  "model": "SR Max 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 183,
+   "wheelbaseMm": 1515,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 520,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-max-300-2014",
+  "brand": "Aprilia",
+  "model": "SR Max 300",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.1,
+   "weightKg": 188,
+   "wheelbaseMm": 1515,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 117,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-motard-125-2014",
+  "brand": "Aprilia",
+  "model": "SR Motard 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6.8,
+   "weightKg": 122,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 94,
+   "priceEur": 2808
+  },
+  "registrations": 863,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-srv-850-2012",
+  "brand": "Aprilia",
+  "model": "SRV 850",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 839,
+   "cylinders": 2,
+   "powerKw": 56,
+   "weightKg": 276,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1585,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 194,
+   "priceEur": 10298
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia SRV 850",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_SRV_850",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sx-125-2018",
+  "brand": "Aprilia",
+  "model": "SX 125",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 134,
+   "seatHeightMm": 880,
+   "wheelbaseMm": 1425,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 110,
+   "priceEur": 4499
+  },
+  "registrations": 1139,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia SX",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_SX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/sx-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sxv-450-2015",
+  "brand": "Aprilia",
+  "model": "SXV 450",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "weightKg": 131,
+   "wheelbaseMm": 1470,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sxv-550-2014",
+  "brand": "Aprilia",
+  "model": "SXV 550",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "weightKg": 131,
+   "wheelbaseMm": 1470,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-125-2017",
+  "brand": "Aprilia",
+  "model": "Tuono 125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 144,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1353,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 125,
+   "priceEur": 5399
+  },
+  "registrations": 625,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/tuono-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-v4-2011",
+  "brand": "Aprilia",
+  "model": "Tuono V4",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 125,
+   "weightKg": 204,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 270,
+   "priceEur": 16949
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-v4-2015",
+  "brand": "Aprilia",
+  "model": "Tuono V4",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1077,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 129,
+   "weightKg": 209,
+   "dryWeightKg": 184,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1450,
+   "tankL": 18.5,
+   "co2GKm": 170,
+   "consumptionL100Km": 7.4,
+   "topSpeedKmh": 270,
+   "priceEur": 18695
+  },
+  "registrations": 250,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Aprilia Tuono V4",
+    "url": "https://fr.wikipedia.org/wiki/Aprilia_Tuono_V4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-v4-factory-2017",
+  "brand": "Aprilia",
+  "model": "Tuono V4 Factory",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1077,
+   "cylinders": 4,
+   "powerKw": 132.4,
+   "weightKg": 209,
+   "seatHeightMm": 836,
+   "wheelbaseMm": 1450,
+   "co2GKm": 183,
+   "consumptionL100Km": 7.9,
+   "topSpeedKmh": 270,
+   "priceEur": 21699
+  },
+  "registrations": 627,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/tuono-v4-factory",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-x-evo-125-2015",
+  "brand": "Aprilia",
+  "model": "X Evo 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 173,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

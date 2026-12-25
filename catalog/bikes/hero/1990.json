@@ -1,0 +1,47 @@
+[
+ {
+  "id": "hero-honda-cbz-1999",
+  "brand": "Hero",
+  "model": "Honda CBZ",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 156.8,
+   "finalDrive": "chain",
+   "torqueNm": 12.5,
+   "dryWeightKg": 138,
+   "seatHeightMm": 805
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda CBZ Series",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_CBZ_Series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-splendor-1994",
+  "brand": "Hero",
+  "model": "Splendor",
+  "yearFrom": 1994,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 97.2,
+   "cooling": "air",
+   "torqueNm": 8.1,
+   "weightKg": 110,
+   "seatHeightMm": 785
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Splendor (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Splendor_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

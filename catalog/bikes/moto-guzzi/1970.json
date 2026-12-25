@@ -1,0 +1,25 @@
+[
+ {
+  "id": "moto-guzzi-le-mans-1976",
+  "brand": "Moto Guzzi",
+  "model": "Le Mans",
+  "yearFrom": 1976,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 844,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "seatHeightMm": 775,
+   "tankL": 22.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Moto Guzzi Le Mans",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Le_Mans",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

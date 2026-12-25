@@ -1,0 +1,401 @@
+[
+ {
+  "id": "derbi-boulevard-125-2015",
+  "brand": "Derbi",
+  "model": "Boulevard 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 115,
+   "wheelbaseMm": 1340,
+   "priceEur": 1749
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-gp1-125-2015",
+  "brand": "Derbi",
+  "model": "GP1 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 144,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-gpr-125-2015",
+  "brand": "Derbi",
+  "model": "GPR 125",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 145,
+   "wheelbaseMm": 1353,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-rambla-125-2015",
+  "brand": "Derbi",
+  "model": "Rambla 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 148,
+   "wheelbaseMm": 1375
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-cross-city-125-2014",
+  "brand": "Derbi",
+  "model": "Senda Cross City 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1375
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-drd-125-2014",
+  "brand": "Derbi",
+  "model": "Senda DRD 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 123,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi Senda",
+    "url": "https://en.wikipedia.org/wiki/Derbi_Senda",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-drd-125-2018",
+  "brand": "Derbi",
+  "model": "Senda DRD 125",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 135,
+   "wheelbaseMm": 1425
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi Senda",
+    "url": "https://en.wikipedia.org/wiki/Derbi_Senda",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-drd-125-sm-2014",
+  "brand": "Derbi",
+  "model": "Senda DRD 125 SM",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 129,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-r-125-2014",
+  "brand": "Derbi",
+  "model": "Senda R 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-r-125-2016",
+  "brand": "Derbi",
+  "model": "Senda R 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-sm-125-2015",
+  "brand": "Derbi",
+  "model": "Senda SM 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 8.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi Senda",
+    "url": "https://en.wikipedia.org/wiki/Derbi_Senda",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-sonar-125-2014",
+  "brand": "Derbi",
+  "model": "Sonar 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.4,
+   "weightKg": 123,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-terra-125-2015",
+  "brand": "Derbi",
+  "model": "Terra 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-terra-adventure-125-2011",
+  "brand": "Derbi",
+  "model": "Terra Adventure 125",
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1454,
+   "topSpeedKmh": 110,
+   "priceEur": 4798
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-variant-sport-125-2014",
+  "brand": "Derbi",
+  "model": "Variant Sport 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7,
+   "weightKg": 122,
+   "wheelbaseMm": 1355,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 437,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

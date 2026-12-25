@@ -1,0 +1,196 @@
+[
+ {
+  "id": "velca-calima-2021",
+  "brand": "Velca",
+  "model": "Calima",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1325,
+   "rangeKm": 75
+  },
+  "registrations": 116,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-calima-s-2022",
+  "brand": "Velca",
+  "model": "Calima S",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1325,
+   "rangeKm": 86
+  },
+  "registrations": 184,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-dp03-2026",
+  "brand": "Velca",
+  "model": "DP03",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1400,
+   "rangeKm": 135
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-eon-2026",
+  "brand": "Velca",
+  "model": "Eon",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1580,
+   "rangeKm": 125
+  },
+  "registrations": 159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-jsq1-2024",
+  "brand": "Velca",
+  "model": "JSQ1",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 145
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-one-2023",
+  "brand": "Velca",
+  "model": "One",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1430,
+   "rangeKm": 135
+  },
+  "registrations": 486,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-tramontana-s-2021",
+  "brand": "Velca",
+  "model": "Tramontana S",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1390,
+   "rangeKm": 103,
+   "topSpeedKmh": 85,
+   "priceEur": 6292
+  },
+  "registrations": 273,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-tramontana-s-2026",
+  "brand": "Velca",
+  "model": "Tramontana S",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1420,
+   "rangeKm": 120
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-vortex-2025",
+  "brand": "Velca",
+  "model": "Vortex",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 145
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

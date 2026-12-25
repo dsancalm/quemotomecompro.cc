@@ -1,0 +1,26 @@
+[
+ {
+  "id": "hyosung-ez-100-1998",
+  "brand": "Hyosung",
+  "model": "EZ 100",
+  "yearFrom": 1998,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 103,
+   "wheelbaseMm": 1240
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

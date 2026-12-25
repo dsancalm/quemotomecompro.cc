@@ -1,0 +1,267 @@
+[
+ {
+  "id": "moto-morini-alltrhike-2026",
+  "brand": "Moto Morini",
+  "model": "Alltrhike",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 33,
+   "weightKg": 208,
+   "wheelbaseMm": 1525,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 150,
+   "priceEur": 5341
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-calibro-2024",
+  "brand": "Moto Morini",
+  "model": "Calibro",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 50.84,
+   "weightKg": 214,
+   "wheelbaseMm": 1490,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 175,
+   "priceEur": 8474
+  },
+  "registrations": 158,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-seiemmezzo-2026",
+  "brand": "Moto Morini",
+  "model": "Seiemmezzo",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "powerKw": 44.5,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2
+  },
+  "registrations": 65,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-seiemmezzo-scr-2023",
+  "brand": "Moto Morini",
+  "model": "Seiemmezzo SCR",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 44.5,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 170,
+   "priceEur": 7999
+  },
+  "registrations": 169,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-seiemmezzo-str-2022",
+  "brand": "Moto Morini",
+  "model": "Seiemmezzo STR",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 44.5,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 170,
+   "priceEur": 6674
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-x-cape-1200-2026",
+  "brand": "Moto Morini",
+  "model": "X-Cape 1200",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1187,
+   "cylinders": 2,
+   "powerKw": 95,
+   "weightKg": 283,
+   "wheelbaseMm": 1550,
+   "co2GKm": 152,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 220,
+   "priceEur": 11610
+  },
+  "registrations": 192,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-x-cape-650-2022",
+  "brand": "Moto Morini",
+  "model": "X-Cape 650",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 44,
+   "torqueNm": 54,
+   "weightKg": 233,
+   "dryWeightKg": 213,
+   "wheelbaseMm": 1490,
+   "tankL": 18,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 170,
+   "priceEur": 8958
+  },
+  "registrations": 846,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Morini X-Cape",
+    "url": "https://en.wikipedia.org/wiki/Moto_Morini_X-Cape",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-x-cape-700-2025",
+  "brand": "Moto Morini",
+  "model": "X-Cape 700",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 51.5,
+   "weightKg": 233,
+   "wheelbaseMm": 1490,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 170,
+   "priceEur": 7774
+  },
+  "registrations": 118,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

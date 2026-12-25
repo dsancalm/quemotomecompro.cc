@@ -1,0 +1,21 @@
+[
+ {
+  "id": "going-green-the-core-2015",
+  "brand": "Going Green",
+  "model": "The Core",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1320
+  },
+  "registrations": 276,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

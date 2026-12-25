@@ -1,0 +1,155 @@
+[
+ {
+  "id": "yamaha-dt50-1981",
+  "brand": "Yamaha",
+  "model": "DT50",
+  "yearFrom": 1981,
+  "yearTo": 1996,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "seatHeightMm": 820,
+   "tankL": 8.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha DT50MX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DT50MX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-jog-1983",
+  "brand": "Yamaha",
+  "model": "Jog",
+  "yearFrom": 1983,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha Jog",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Jog",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-pw50-1980",
+  "brand": "Yamaha",
+  "model": "PW50",
+  "yearFrom": 1980,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "finalDrive": "shaft",
+   "dryWeightKg": 37,
+   "tankL": 1.9
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha PW50",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_PW50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-rx-100-1981",
+  "brand": "Yamaha",
+  "model": "RX 100",
+  "yearFrom": 1981,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 98.2,
+   "cooling": "air",
+   "torqueNm": 10.4,
+   "dryWeightKg": 103,
+   "seatHeightMm": 765,
+   "tankL": 10.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha RX 100",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_RX_100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-rx-king-135-1980",
+  "brand": "Yamaha",
+  "model": "RX-King 135",
+  "yearFrom": 1980,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 132,
+   "cooling": "air",
+   "seatHeightMm": 770,
+   "tankL": 9.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha RX-King 135",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_RX-King_135",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt225-1986",
+  "brand": "Yamaha",
+  "model": "XT225",
+  "yearFrom": 1986,
+  "yearTo": 2007,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cooling": "air",
+   "torqueNm": 19,
+   "dryWeightKg": 108,
+   "seatHeightMm": 810,
+   "tankL": 8.7
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha XT225",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XT225",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ysr50-1986",
+  "brand": "Yamaha",
+  "model": "YSR50",
+  "yearFrom": 1986,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.3,
+   "cooling": "air",
+   "dryWeightKg": 75,
+   "seatHeightMm": 650
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YSR50",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YSR50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

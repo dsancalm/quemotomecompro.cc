@@ -1,0 +1,61 @@
+[
+ {
+  "id": "jawa-300-cl-2022",
+  "brand": "Jawa",
+  "model": "300 CL",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 295,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 185,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 125,
+   "priceEur": 4655
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "jawa-perak-2022",
+  "brand": "Jawa",
+  "model": "Perak",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 334,
+   "cylinders": 1,
+   "powerKw": 22.54,
+   "weightKg": 185,
+   "wheelbaseMm": 1490,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1,
+   "topSpeedKmh": 125,
+   "priceEur": 7850
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

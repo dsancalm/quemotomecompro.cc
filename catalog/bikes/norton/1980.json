@@ -1,0 +1,26 @@
+[
+ {
+  "id": "norton-commander-1988",
+  "brand": "Norton",
+  "model": "Commander",
+  "yearFrom": 1988,
+  "yearTo": 1992,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 588,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 75.4,
+   "seatHeightMm": 830,
+   "tankL": 3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Norton Commander (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Norton_Commander_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,1622 @@
+[
+ {
+  "id": "ducati-desertx-2022",
+  "brand": "Ducati",
+  "model": "DesertX",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 80.8,
+   "weightKg": 225,
+   "wheelbaseMm": 1615,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 214,
+   "priceEur": 19260
+  },
+  "registrations": 722,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati DesertX",
+    "url": "https://en.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati DesertX",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati DesertX",
+    "url": "https://de.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-desertx-2026",
+  "brand": "Ducati",
+  "model": "DesertX",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81.1,
+   "weightKg": 220,
+   "wheelbaseMm": 1610,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 214,
+   "priceEur": 19540
+  },
+  "registrations": 134,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati DesertX",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-desertx-rally-2024",
+  "brand": "Ducati",
+  "model": "DesertX Rally",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 80.8,
+   "weightKg": 225,
+   "wheelbaseMm": 1615,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 214,
+   "priceEur": 25060
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-desmo450-2025",
+  "brand": "Ducati",
+  "model": "Desmo450",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 53.6,
+   "dryWeightKg": 105
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Ducati Desmo450",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Desmo450",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-desmo450-eds-2026",
+  "brand": "Ducati",
+  "model": "Desmo450 EDS",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1490,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 110,
+   "priceEur": 14140
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-v4-2023",
+  "brand": "Ducati",
+  "model": "Diavel V4",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 123.6,
+   "weightKg": 237,
+   "wheelbaseMm": 1596,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 252,
+   "priceEur": 31860
+  },
+  "registrations": 234,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-v4-rs-2026",
+  "brand": "Ducati",
+  "model": "Diavel V4 RS",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 133.8,
+   "weightKg": 235,
+   "wheelbaseMm": 1595,
+   "co2GKm": 173,
+   "consumptionL100Km": 7.5,
+   "topSpeedKmh": 265,
+   "priceEur": 45840
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-formula-73-2026",
+  "brand": "Ducati",
+  "model": "Formula 73",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 53.8,
+   "weightKg": 192,
+   "wheelbaseMm": 1435,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 18740
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-698-mono-2024",
+  "brand": "Ducati",
+  "model": "Hypermotard 698 Mono",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 659,
+   "cylinders": 1,
+   "powerKw": 57,
+   "weightKg": 160,
+   "wheelbaseMm": 1440,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 205,
+   "priceEur": 15560
+  },
+  "registrations": 292,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-v2-2026",
+  "brand": "Ducati",
+  "model": "Hypermotard V2",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 88.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1515,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 230,
+   "priceEur": 17840
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-v2-sp-2026",
+  "brand": "Ducati",
+  "model": "Hypermotard V2 SP",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 88.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1515,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 230,
+   "priceEur": 22940
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-2021",
+  "brand": "Ducati",
+  "model": "Monster",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 81.8,
+   "weightKg": 189,
+   "wheelbaseMm": 1474,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 226,
+   "priceEur": 13890
+  },
+  "registrations": 1803,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Monster",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-2022",
+  "brand": "Ducati",
+  "model": "Monster",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 468,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 81.8,
+   "weightKg": 189,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 226,
+   "priceEur": 13864
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Monster",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-2026",
+  "brand": "Ducati",
+  "model": "Monster",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 81.6,
+   "weightKg": 185,
+   "wheelbaseMm": 1490,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 232,
+   "priceEur": 14740
+  },
+  "registrations": 217,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Monster",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-sp-2023",
+  "brand": "Ducati",
+  "model": "Monster SP",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81.8,
+   "weightKg": 189,
+   "wheelbaseMm": 1474,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 226,
+   "priceEur": 17560
+  },
+  "registrations": 100,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v2-2021",
+  "brand": "Ducati",
+  "model": "Multistrada V2",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 83,
+   "weightKg": 236,
+   "wheelbaseMm": 1595,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 215,
+   "priceEur": 19764
+  },
+  "registrations": 255,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v2-2025",
+  "brand": "Ducati",
+  "model": "Multistrada V2",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 216,
+   "wheelbaseMm": 1570,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 220,
+   "priceEur": 18260
+  },
+  "registrations": 246,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v2-s-2021",
+  "brand": "Ducati",
+  "model": "Multistrada V2 S",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 83,
+   "weightKg": 236,
+   "wheelbaseMm": 1595,
+   "co2GKm": 134,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 215,
+   "priceEur": 20860
+  },
+  "registrations": 340,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v2-s-2025",
+  "brand": "Ducati",
+  "model": "Multistrada V2 S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 216,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1570,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 220,
+   "priceEur": 21460
+  },
+  "registrations": 465,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-v2-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-2020",
+  "brand": "Ducati",
+  "model": "Multistrada V4",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 125,
+   "weightKg": 244,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1570,
+   "co2GKm": 162,
+   "consumptionL100Km": 7,
+   "topSpeedKmh": 250,
+   "priceEur": 28534
+  },
+  "registrations": 647,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-pikes-peak-2022",
+  "brand": "Ducati",
+  "model": "Multistrada V4 Pikes Peak",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 125,
+   "weightKg": 244,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1595,
+   "co2GKm": 162,
+   "consumptionL100Km": 7,
+   "topSpeedKmh": 250,
+   "priceEur": 34160
+  },
+  "registrations": 588,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4-pikes-peak",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-rally-2023",
+  "brand": "Ducati",
+  "model": "Multistrada V4 Rally",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 125,
+   "weightKg": 260,
+   "wheelbaseMm": 1570,
+   "co2GKm": 152,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 250,
+   "priceEur": 34660
+  },
+  "registrations": 341,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-rs-2024",
+  "brand": "Ducati",
+  "model": "Multistrada V4 RS",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 132.4,
+   "weightKg": 242,
+   "wheelbaseMm": 1590,
+   "co2GKm": 170,
+   "consumptionL100Km": 7.4,
+   "topSpeedKmh": 250,
+   "priceEur": 43560
+  },
+  "registrations": 186,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-s-2021",
+  "brand": "Ducati",
+  "model": "Multistrada V4 S",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 125,
+   "weightKg": 244,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1565,
+   "co2GKm": 162,
+   "consumptionL100Km": 7,
+   "topSpeedKmh": 250,
+   "priceEur": 29440
+  },
+  "registrations": 1330,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-v4-s-2025",
+  "brand": "Ducati",
+  "model": "Multistrada V4 S",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "powerKw": 85,
+   "weightKg": 216,
+   "wheelbaseMm": 1570,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v2-2025",
+  "brand": "Ducati",
+  "model": "Panigale V2",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 88.5,
+   "weightKg": 191,
+   "seatHeightMm": 837,
+   "wheelbaseMm": 1460,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 270,
+   "priceEur": 20440
+  },
+  "registrations": 214,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V2",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V2",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Panigale V2",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v2-s-2025",
+  "brand": "Ducati",
+  "model": "Panigale V2 S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 88.5,
+   "weightKg": 191,
+   "wheelbaseMm": 1460,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 252,
+   "priceEur": 22360
+  },
+  "registrations": 162,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-2025",
+  "brand": "Ducati",
+  "model": "Panigale V4",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 158.9,
+   "weightKg": 199,
+   "wheelbaseMm": 1500,
+   "co2GKm": 151,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 299,
+   "priceEur": 32060
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-r-2026",
+  "brand": "Ducati",
+  "model": "Panigale V4 R",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 160.3,
+   "weightKg": 199,
+   "wheelbaseMm": 1500,
+   "co2GKm": 167,
+   "consumptionL100Km": 7.2,
+   "topSpeedKmh": 299,
+   "priceEur": 49540
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-s-2025",
+  "brand": "Ducati",
+  "model": "Panigale V4 S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 160.7,
+   "weightKg": 199,
+   "wheelbaseMm": 1500,
+   "co2GKm": 151,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 299,
+   "priceEur": 39560
+  },
+  "registrations": 95,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-sp-2021",
+  "brand": "Ducati",
+  "model": "Panigale V4 SP",
+  "yearFrom": 2021,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 157.5,
+   "weightKg": 200,
+   "wheelbaseMm": 1465,
+   "co2GKm": 175,
+   "consumptionL100Km": 7.6,
+   "topSpeedKmh": 299,
+   "priceEur": 42584
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-sp2-2022",
+  "brand": "Ducati",
+  "model": "Panigale V4 SP2",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 158.5,
+   "weightKg": 200,
+   "wheelbaseMm": 1470,
+   "co2GKm": 175,
+   "consumptionL100Km": 7.6,
+   "topSpeedKmh": 299,
+   "priceEur": 45560
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v2-2021",
+  "brand": "Ducati",
+  "model": "Streetfighter V2",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 2,
+   "powerKw": 112.3,
+   "weightKg": 205,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1470,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 265,
+   "priceEur": 19860
+  },
+  "registrations": 412,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/streetfighter-v2-2022",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v2-2025",
+  "brand": "Ducati",
+  "model": "Streetfighter V2",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 112.3,
+   "weightKg": 190,
+   "wheelbaseMm": 1490,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 265,
+   "priceEur": 18889
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v2-2026",
+  "brand": "Ducati",
+  "model": "Streetfighter V2",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 88.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1490,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 246,
+   "priceEur": 18740
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v2-s-2025",
+  "brand": "Ducati",
+  "model": "Streetfighter V2 S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 2,
+   "powerKw": 88.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1490,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 246,
+   "priceEur": 20760
+  },
+  "registrations": 161,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v4-2020",
+  "brand": "Ducati",
+  "model": "Streetfighter V4",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 157.4,
+   "weightKg": 205,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1490,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 270,
+   "priceEur": 26184
+  },
+  "registrations": 436,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/streetfighter-v4",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v4-s-2020",
+  "brand": "Ducati",
+  "model": "Streetfighter V4 S",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 157.4,
+   "weightKg": 205,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1490,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 270,
+   "priceEur": 26764
+  },
+  "registrations": 525,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/streetfighter-v4-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v4-sp-2022",
+  "brand": "Ducati",
+  "model": "Streetfighter V4 SP",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 153.2,
+   "weightKg": 205,
+   "wheelbaseMm": 1490,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 270,
+   "priceEur": 36584
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-v4-sp2-2023",
+  "brand": "Ducati",
+  "model": "Streetfighter V4 SP2",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 153.2,
+   "weightKg": 205,
+   "wheelbaseMm": 1490,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 270,
+   "priceEur": 39360
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-superleggera-v4-2020",
+  "brand": "Ducati",
+  "model": "Superleggera V4",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 165,
+   "weightKg": 188,
+   "wheelbaseMm": 1479,
+   "co2GKm": 185,
+   "consumptionL100Km": 8,
+   "topSpeedKmh": 299,
+   "priceEur": 114594
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-supersport-950-s-2021",
+  "brand": "Ducati",
+  "model": "SuperSport 950 S",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 218,
+   "wheelbaseMm": 1480,
+   "co2GKm": 134,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 240,
+   "priceEur": 18189
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-2020",
+  "brand": "Ducati",
+  "model": "XDiavel",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 118,
+   "weightKg": 246,
+   "wheelbaseMm": 1630,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 252,
+   "priceEur": 24490
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-s-2021",
+  "brand": "Ducati",
+  "model": "XDiavel S",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 118,
+   "weightKg": 246,
+   "wheelbaseMm": 1630,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 252,
+   "priceEur": 28834
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-s-2021-631cc",
+  "brand": "Ducati",
+  "model": "XDiavel S",
+  "yearFrom": 2021,
+  "yearTo": 2022,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 631,
+   "cylinders": 2,
+   "powerKw": 118,
+   "weightKg": 246,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 252,
+   "priceEur": 27265
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-v4-2025",
+  "brand": "Ducati",
+  "model": "XDiavel V4",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1158,
+   "cylinders": 4,
+   "powerKw": 123.6,
+   "weightKg": 244,
+   "wheelbaseMm": 1620,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 252,
+   "priceEur": 34560
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

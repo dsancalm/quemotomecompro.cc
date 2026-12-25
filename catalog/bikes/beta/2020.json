@@ -1,0 +1,149 @@
+[
+ {
+  "id": "beta-evo-2t-300-2021",
+  "brand": "Beta",
+  "model": "Evo 2T 300",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "weightKg": 77,
+   "wheelbaseMm": 1300,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 158,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-300-factory-2020",
+  "brand": "Beta",
+  "model": "Evo 2T 300 Factory",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "weightKg": 77,
+   "wheelbaseMm": 1300,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-2021",
+  "brand": "Beta",
+  "model": "RR 125 LC",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 190,
+   "wheelbaseMm": 1435,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 184,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-motard-2023",
+  "brand": "Beta",
+  "model": "RR 125 LC Motard",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 190,
+   "wheelbaseMm": 1425,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-200-racing-2021",
+  "brand": "Beta",
+  "model": "RR 2T 200 Racing",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 190,
+   "powerKw": 8.1,
+   "weightKg": 110,
+   "wheelbaseMm": 1490,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-xtrainer-300-2021",
+  "brand": "Beta",
+  "model": "Xtrainer 300",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "weightKg": 115,
+   "wheelbaseMm": 1490,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 390,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

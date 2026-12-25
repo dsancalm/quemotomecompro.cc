@@ -33,11 +33,24 @@ npx playwright install chromium
 | `npm run typecheck` | Comprueba los tipos                                   |
 | `npm test`          | Tests unitarios, con un 90 % de cobertura mínima      |
 | `npm run test:e2e`  | Compila y prueba la web en Chromium                   |
+| `npm run catalog`   | Actualiza el catálogo y las fotos                     |
 | `npm run notices`   | Regenera `THIRD-PARTY-NOTICES.md`                     |
 
 ### Catálogo
 
 Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa marca cuya primera fecha cae en esa década. El formato está en `src/catalog/schema.ts`, y los tests rechazan datos no válidos, sin fuente o con fotos que no se puedan reutilizar.
+
+`npm run catalog` lo actualiza. Solo pide lo que falta: los años cerrados, las fotos y las alturas ya buscadas no se vuelven a descargar, y una moto publicada conserva su dirección. La primera vez tarda unas dos horas; después, unos minutos. Las reglas que convierten «WW125A» en «PCX125» están en `pipeline/names/`, y `node pipeline/names/report.ts <marca>` mide cuántas matriculaciones reconocen.
+
+| Fuente                                                                                                                        | Qué aporta                                                         | Licencia        |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------- |
+| [DGT](https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual), desde diciembre de 2014 | Matriculaciones en España, potencia, peso, CO₂                     | CC BY 4.0       |
+| [RDW](https://opendata.rdw.nl/d/m9d7-ebf2), desde 1990                                                                        | Matriculaciones en Países Bajos, cilindros, velocidad y precio     | Dominio público |
+| Wikipedia en inglés, alemán, francés, español y japonés                                                                       | Asiento, depósito, par, refrigeración y tipo de moto               | CC BY-SA 4.0    |
+| [Wikimedia Commons](https://commons.wikimedia.org/)                                                                           | Fotos, con autor y licencia en cada una                            | La de cada foto |
+| [Motofichas](https://www.motofichas.com/aviso-legal)                                                                          | Altura del asiento de las más matriculadas, enlazada en cada ficha | Cita con enlace |
+
+El consumo se calcula a partir del CO₂ homologado. Lo que no publica ninguna fuente queda vacío.
 
 ### Publicación
 
@@ -50,4 +63,4 @@ npx wrangler deploy
 
 ## Licencia
 
-Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos y las fotos de `catalog/` y `public/photos/` conservan la licencia de su fuente, anotada en cada ficha.

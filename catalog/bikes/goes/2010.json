@@ -1,0 +1,316 @@
+[
+ {
+  "id": "goes-bm125-2019",
+  "brand": "Goes",
+  "model": "BM125",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.4,
+   "weightKg": 141,
+   "wheelbaseMm": 1340,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-funrider-125-2018",
+  "brand": "Goes",
+  "model": "Funrider 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.43,
+   "weightKg": 165,
+   "wheelbaseMm": 1460,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 347,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-gp-2017",
+  "brand": "Goes",
+  "model": "G 125 GP",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.45,
+   "weightKg": 167,
+   "wheelbaseMm": 1420,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 343,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-gt-2016",
+  "brand": "Goes",
+  "model": "G 125 GT",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.63,
+   "weightKg": 146,
+   "wheelbaseMm": 1560,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 1259,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-max-2014",
+  "brand": "Goes",
+  "model": "G 125 Max",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.6,
+   "weightKg": 168,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-nk-2017",
+  "brand": "Goes",
+  "model": "G 125 NK",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 144,
+   "wheelbaseMm": 1380,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 170,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-vintage-2017",
+  "brand": "Goes",
+  "model": "G 125 Vintage",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.4,
+   "weightKg": 102,
+   "wheelbaseMm": 1305,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-z-2016",
+  "brand": "Goes",
+  "model": "G 125 Z",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.5,
+   "weightKg": 105,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-g-125-zr-2017",
+  "brand": "Goes",
+  "model": "G 125 ZR",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.6,
+   "weightKg": 142,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-mitt125-2-2018",
+  "brand": "Goes",
+  "model": "MITT125-2",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 165,
+   "wheelbaseMm": 1460,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-monster-125-2018",
+  "brand": "Goes",
+  "model": "Monster 125",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1245,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 85,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-sk125-22-2017",
+  "brand": "Goes",
+  "model": "SK125-22",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 144,
+   "wheelbaseMm": 1380,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "goes-tekken-125-2018",
+  "brand": "Goes",
+  "model": "Tekken 125",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.1,
+   "weightKg": 152,
+   "wheelbaseMm": 1350,
+   "co2GKm": 34,
+   "consumptionL100Km": 1.5
+  },
+  "registrations": 279,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

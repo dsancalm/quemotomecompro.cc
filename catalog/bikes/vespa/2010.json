@@ -1,0 +1,579 @@
+[
+ {
+  "id": "vespa-946-2013",
+  "brand": "Vespa",
+  "model": "946",
+  "yearFrom": 2013,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 153,
+   "wheelbaseMm": 1405,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 93,
+   "priceEur": 10800
+  },
+  "registrations": 154,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-elettrica-2018",
+  "brand": "Vespa",
+  "model": "Elettrica",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1350,
+   "rangeKm": 80,
+   "topSpeedKmh": 70,
+   "priceEur": 6689
+  },
+  "registrations": 156,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gts-125-2014",
+  "brand": "Vespa",
+  "model": "GTS 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 158,
+   "wheelbaseMm": 1370,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 699,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gts-125-2017",
+  "brand": "Vespa",
+  "model": "GTS 125",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 147,
+   "wheelbaseMm": 1380,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 95,
+   "priceEur": 5339
+  },
+  "registrations": 528,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gts-125-2018",
+  "brand": "Vespa",
+  "model": "GTS 125",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 147,
+   "wheelbaseMm": 1380,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 95,
+   "priceEur": 5169
+  },
+  "registrations": 1913,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gts-300-2019",
+  "brand": "Vespa",
+  "model": "GTS 300",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 17.5,
+   "weightKg": 160,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1380,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 123,
+   "priceEur": 6669
+  },
+  "registrations": 4811,
+  "photo": {
+   "file": "vespa-gts300.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS_300_in_Athens_on_9-8-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/vespa/gts-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "vespa-lx-125-2014",
+  "brand": "Vespa",
+  "model": "LX 125",
+  "yearFrom": 2014,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 125,
+   "wheelbaseMm": 1280,
+   "priceEur": 3859
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-lxv-125-2013",
+  "brand": "Vespa",
+  "model": "LXV 125",
+  "yearFrom": 2013,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 128,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-primavera-125-2014",
+  "brand": "Vespa",
+  "model": "Primavera 125",
+  "yearFrom": 2014,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.1,
+   "weightKg": 126,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1340,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 91,
+   "priceEur": 4719
+  },
+  "registrations": 16753,
+  "photo": {
+   "file": "vespa-primavera125.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-12_(108)_Vespa_Primavera_125_at_Bahnhof_St._P%C3%B6lten,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/vespa/primavera-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "vespa-primavera-150-2016",
+  "brand": "Vespa",
+  "model": "Primavera 150",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cylinders": 1,
+   "powerKw": 9.5,
+   "weightKg": 126,
+   "wheelbaseMm": 1340,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 95,
+   "priceEur": 3636
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-125-2014",
+  "brand": "Vespa",
+  "model": "PX 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 4.8,
+   "weightKg": 120,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 449,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-150-2014",
+  "brand": "Vespa",
+  "model": "PX 150",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 113,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-150-2015",
+  "brand": "Vespa",
+  "model": "PX 150",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "powerKw": 5.8,
+   "weightKg": 120,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-s-125-2015",
+  "brand": "Vespa",
+  "model": "S 125",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 125,
+   "wheelbaseMm": 1280,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-sei-giorni-2017",
+  "brand": "Vespa",
+  "model": "Sei Giorni",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 15.6,
+   "weightKg": 160,
+   "wheelbaseMm": 1375,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 118,
+   "priceEur": 6189
+  },
+  "registrations": 222,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-sei-giorni-2019",
+  "brand": "Vespa",
+  "model": "Sei Giorni",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 17.5,
+   "weightKg": 160,
+   "wheelbaseMm": 1375,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 120,
+   "priceEur": 6439
+  },
+  "registrations": 269,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-sprint-125-2014",
+  "brand": "Vespa",
+  "model": "Sprint 125",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.1,
+   "weightKg": 126,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1340,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 91,
+   "priceEur": 5199
+  },
+  "registrations": 1734,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/vespa/sprint-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "vespa-sprint-150-2015",
+  "brand": "Vespa",
+  "model": "Sprint 150",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cylinders": 1,
+   "powerKw": 9.5,
+   "weightKg": 132,
+   "wheelbaseMm": 1340,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8,
+   "priceEur": 5406
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

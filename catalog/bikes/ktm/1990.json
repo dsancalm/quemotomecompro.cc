@@ -1,0 +1,539 @@
+[
+ {
+  "id": "ktm-125-exc-1998",
+  "brand": "KTM",
+  "model": "125 EXC",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 117,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-125-lc2-1999",
+  "brand": "KTM",
+  "model": "125 LC2",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 128,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-200-exc-1998",
+  "brand": "KTM",
+  "model": "200 EXC",
+  "yearFrom": 1998,
+  "yearTo": 2009,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 193,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 8,
+   "weightKg": 110,
+   "dryWeightKg": 100,
+   "seatHeightMm": 960,
+   "wheelbaseMm": 1470,
+   "tankL": 10,
+   "topSpeedKmh": 80
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 200",
+    "url": "https://en.wikipedia.org/wiki/KTM_200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-250-exc-1999",
+  "brand": "KTM",
+  "model": "250 EXC",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-360-exc-1996",
+  "brand": "KTM",
+  "model": "360 EXC",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 353,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 119,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-380-exc-1998",
+  "brand": "KTM",
+  "model": "380 EXC",
+  "yearFrom": 1998,
+  "yearTo": 2004,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-400-lc4-1993",
+  "brand": "KTM",
+  "model": "400 LC4",
+  "yearFrom": 1993,
+  "yearTo": 2002,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "weightKg": 151,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-600-lc4-1990",
+  "brand": "KTM",
+  "model": "600 LC4",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-600-lc4-1991",
+  "brand": "KTM",
+  "model": "600 LC4",
+  "yearFrom": 1991,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-600-lc4-1993",
+  "brand": "KTM",
+  "model": "600 LC4",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-duke-1994",
+  "brand": "KTM",
+  "model": "620 Duke",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "weightKg": 147,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-duke-1995",
+  "brand": "KTM",
+  "model": "620 Duke",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "powerKw": 37,
+   "weightKg": 147,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-duke-1996",
+  "brand": "KTM",
+  "model": "620 Duke",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "weightKg": 147,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-duke-1997",
+  "brand": "KTM",
+  "model": "620 Duke",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "weightKg": 147,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-lc4-1994",
+  "brand": "KTM",
+  "model": "620 LC4",
+  "yearFrom": 1994,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "weightKg": 148,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 282,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-620-super-competition-1999",
+  "brand": "KTM",
+  "model": "620 Super Competition",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-640-adventure-1999",
+  "brand": "KTM",
+  "model": "640 Adventure",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 625,
+   "cylinders": 1,
+   "powerKw": 36,
+   "weightKg": 185,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-640-duke-ii-1999",
+  "brand": "KTM",
+  "model": "640 Duke II",
+  "yearFrom": 1999,
+  "yearTo": 2009,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 625,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 161,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 164
+  },
+  "registrations": 152,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-640-lc4-1998",
+  "brand": "KTM",
+  "model": "640 LC4",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 625,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 157,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 152
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 640 LC4 Enduro",
+    "url": "https://fr.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 640 LC4 Enduro",
+    "url": "https://de.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-gs-350-lc4-1993",
+  "brand": "KTM",
+  "model": "GS 350 LC4",
+  "yearFrom": 1993,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 151,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-gs350-1990",
+  "brand": "KTM",
+  "model": "GS350",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 345,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 114,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-gs495pl-1990",
+  "brand": "KTM",
+  "model": "GS495PL",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 485,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 115,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

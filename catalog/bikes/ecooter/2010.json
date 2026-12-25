@@ -1,0 +1,44 @@
+[
+ {
+  "id": "ecooter-e1r-2019",
+  "brand": "Ecooter",
+  "model": "E1R",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1260,
+   "rangeKm": 80
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ecooter-e2r-2019",
+  "brand": "Ecooter",
+  "model": "E2R",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1300,
+   "rangeKm": 78
+  },
+  "registrations": 110,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

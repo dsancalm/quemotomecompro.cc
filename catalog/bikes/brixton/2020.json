@@ -1,0 +1,458 @@
+[
+ {
+  "id": "brixton-cromwell-1200-2022",
+  "brand": "Brixton",
+  "model": "Cromwell 1200",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1222,
+   "cylinders": 2,
+   "powerKw": 61,
+   "weightKg": 235,
+   "wheelbaseMm": 1450,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 198,
+   "priceEur": 11249
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-cromwell-125-2020",
+  "brand": "Brixton",
+  "model": "Cromwell 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.3,
+   "weightKg": 134,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1320,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 99,
+   "priceEur": 3195
+  },
+  "registrations": 630,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/brixton/cromwell-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "brixton-cromwell-250-2022",
+  "brand": "Brixton",
+  "model": "Cromwell 250",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 12.6,
+   "weightKg": 145,
+   "wheelbaseMm": 1320,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-125-2022",
+  "brand": "Brixton",
+  "model": "Crossfire 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 149,
+   "wheelbaseMm": 1385,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 97,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-125-xs-2020",
+  "brand": "Brixton",
+  "model": "Crossfire 125 XS",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.2,
+   "weightKg": 111,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1200,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 480,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/brixton/crossfire-125-xs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-500-2020",
+  "brand": "Brixton",
+  "model": "Crossfire 500",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 486,
+   "powerKw": 35,
+   "weightKg": 190,
+   "wheelbaseMm": 1416,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 171,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-500-x-2020",
+  "brand": "Brixton",
+  "model": "Crossfire 500 X",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 486,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 190,
+   "wheelbaseMm": 1416,
+   "co2GKm": 92,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 160,
+   "priceEur": 5495
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-500-xc-2022",
+  "brand": "Brixton",
+  "model": "Crossfire 500 XC",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 486,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 195,
+   "wheelbaseMm": 1441,
+   "co2GKm": 92,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 160,
+   "priceEur": 8798
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-felsberg-125-2020",
+  "brand": "Brixton",
+  "model": "Felsberg 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.2,
+   "weightKg": 134,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1320,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 467,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/brixton/felsberg-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "brixton-felsberg-125-xc-2020",
+  "brand": "Brixton",
+  "model": "Felsberg 125 XC",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 134,
+   "wheelbaseMm": 1320,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 80,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-felsberg-250-2023",
+  "brand": "Brixton",
+  "model": "Felsberg 250",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 12.6,
+   "weightKg": 155,
+   "wheelbaseMm": 1345,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-glanville-250-2021",
+  "brand": "Brixton",
+  "model": "Glanville 250",
+  "yearFrom": 2021,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 12.6,
+   "weightKg": 155,
+   "wheelbaseMm": 1345,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-quip-125-2020",
+  "brand": "Brixton",
+  "model": "Quip 125",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.4,
+   "weightKg": 107,
+   "wheelbaseMm": 1300,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 63,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-rayburn-125-2020",
+  "brand": "Brixton",
+  "model": "Rayburn 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 134,
+   "wheelbaseMm": 1320,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 96,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-sunray-125-2020",
+  "brand": "Brixton",
+  "model": "Sunray 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 134,
+   "wheelbaseMm": 1320,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-tr-125-2020",
+  "brand": "Brixton",
+  "model": "TR 125",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 140,
+   "wheelbaseMm": 1395,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 99,
+   "priceEur": 3804
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

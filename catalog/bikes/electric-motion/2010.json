@@ -1,0 +1,48 @@
+[
+ {
+  "id": "electric-motion-em-5-7-2016",
+  "brand": "Electric Motion",
+  "model": "EM 5.7",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1338
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "electric-motion-tem-2019",
+  "brand": "Electric Motion",
+  "model": "TEM",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1320,
+   "rangeKm": 43,
+   "topSpeedKmh": 85,
+   "priceEur": 10950
+  },
+  "registrations": 226,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

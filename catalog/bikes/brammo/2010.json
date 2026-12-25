@@ -1,0 +1,55 @@
+[
+ {
+  "id": "brammo-empulse-2014",
+  "brand": "Brammo",
+  "model": "Empulse",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 177,
+   "priceEur": 15367
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "brammo-empulse-r-2014",
+  "brand": "Brammo",
+  "model": "Empulse R",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1470,
+   "priceEur": 17787
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

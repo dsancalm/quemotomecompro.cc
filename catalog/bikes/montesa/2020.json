@@ -1,0 +1,46 @@
+[
+ {
+  "id": "montesa-cota-310-2021",
+  "brand": "Montesa",
+  "model": "Cota 310",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 258,
+   "weightKg": 90,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "montesa-cota-348-2020",
+  "brand": "Montesa",
+  "model": "Cota 348",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 305,
+   "weightKg": 95,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

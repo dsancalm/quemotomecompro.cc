@@ -1,0 +1,107 @@
+[
+ {
+  "id": "skyteam-dax-2010",
+  "brand": "Skyteam",
+  "model": "Dax",
+  "yearFrom": 2010,
+  "yearTo": 2011,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 160,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 76,
+   "wheelbaseMm": 1080
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-skymax-125-2017",
+  "brand": "Skyteam",
+  "model": "Skymax 125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6.2,
+   "weightKg": 84,
+   "wheelbaseMm": 1060,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1,
+   "topSpeedKmh": 90,
+   "priceEur": 1500
+  },
+  "registrations": 120,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-skymini-125-2018",
+  "brand": "Skyteam",
+  "model": "Skymini 125",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 5.8,
+   "weightKg": 81,
+   "wheelbaseMm": 970,
+   "topSpeedKmh": 90,
+   "priceEur": 1427
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-st125sm-2015",
+  "brand": "Skyteam",
+  "model": "ST125SM",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 125,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,238 @@
+[
+ {
+  "id": "husaberg-400-2003",
+  "brand": "Husaberg",
+  "model": "400",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 132,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-501-2001",
+  "brand": "Husaberg",
+  "model": "501",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 132,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-390-2009",
+  "brand": "Husaberg",
+  "model": "FE 390",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 393,
+   "cylinders": 1,
+   "weightKg": 122,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 90,
+   "priceEur": 10150
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-450-2007",
+  "brand": "Husaberg",
+  "model": "FE 450",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 128,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-450-2008",
+  "brand": "Husaberg",
+  "model": "FE 450",
+  "yearFrom": 2008,
+  "yearTo": 2008,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 128,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-450-2009",
+  "brand": "Husaberg",
+  "model": "FE 450",
+  "yearFrom": 2009,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 122,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 90,
+   "priceEur": 10450
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-550-2007",
+  "brand": "Husaberg",
+  "model": "FE 550",
+  "yearFrom": 2007,
+  "yearTo": 2008,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "cylinders": 1,
+   "weightKg": 128,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-570-2009",
+  "brand": "Husaberg",
+  "model": "FE 570",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 565,
+   "cylinders": 1,
+   "weightKg": 122,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 95,
+   "priceEur": 10500
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-650-2002",
+  "brand": "Husaberg",
+  "model": "FE 650",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-650-2007",
+  "brand": "Husaberg",
+  "model": "FE 650",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 628,
+   "cylinders": 1,
+   "weightKg": 128,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

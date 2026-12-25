@@ -1,0 +1,23 @@
+[
+ {
+  "id": "mondial-piega-1000-2002",
+  "brand": "Mondial",
+  "model": "Piega 1000",
+  "yearFrom": 2002,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "engineLayout": "v",
+   "cooling": "liquid"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Mondial Piega 1000",
+    "url": "https://en.wikipedia.org/wiki/Mondial_Piega_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

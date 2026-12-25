@@ -1,0 +1,27 @@
+[
+ {
+  "id": "montesa-cota-4rt-2004",
+  "brand": "Montesa",
+  "model": "Cota 4RT",
+  "yearFrom": 2004,
+  "yearTo": 2012,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 80,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 80,
+   "priceEur": 8650
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

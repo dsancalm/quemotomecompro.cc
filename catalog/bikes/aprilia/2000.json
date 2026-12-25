@@ -1,0 +1,1349 @@
+[
+ {
+  "id": "aprilia-atlantic-2008",
+  "brand": "Aprilia",
+  "model": "Atlantic",
+  "yearFrom": 2008,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 170,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-2008-399cc",
+  "brand": "Aprilia",
+  "model": "Atlantic",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 25,
+   "weightKg": 210,
+   "wheelbaseMm": 1550,
+   "priceEur": 4490
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-500-2002",
+  "brand": "Aprilia",
+  "model": "Atlantic 500",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 212,
+   "wheelbaseMm": 1580,
+   "topSpeedKmh": 148
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-500-2003",
+  "brand": "Aprilia",
+  "model": "Atlantic 500",
+  "yearFrom": 2003,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 237,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-atlantic-500-2005",
+  "brand": "Aprilia",
+  "model": "Atlantic 500",
+  "yearFrom": 2005,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 210,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 150,
+   "priceEur": 4991
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-compay-125-2005",
+  "brand": "Aprilia",
+  "model": "Compay 125",
+  "yearFrom": 2005,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.2,
+   "weightKg": 120,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 90
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-dorsoduro-750-2008",
+  "brand": "Aprilia",
+  "model": "Dorsoduro 750",
+  "yearFrom": 2008,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 67.3,
+   "weightKg": 206,
+   "dryWeightKg": 186,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1510,
+   "tankL": 12,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 200,
+   "priceEur": 8990
+  },
+  "registrations": 455,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia Dorsoduro",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Dorsoduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/dorsoduro-750",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-etv-1000-caponord-2001",
+  "brand": "Aprilia",
+  "model": "ETV 1000 Caponord",
+  "yearFrom": 2001,
+  "yearTo": 2009,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 72,
+   "weightKg": 255,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 220,
+   "priceEur": 13385
+  },
+  "registrations": 314,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-leonardo-300-2005",
+  "brand": "Aprilia",
+  "model": "Leonardo 300",
+  "yearFrom": 2005,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 264,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 153,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 125
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-mana-850-2007",
+  "brand": "Aprilia",
+  "model": "Mana 850",
+  "yearFrom": 2007,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 839,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 56,
+   "torqueNm": 76.5,
+   "weightKg": 230,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1470,
+   "tankL": 16,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 215,
+   "priceEur": 9990
+  },
+  "registrations": 109,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia Mana 850",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Mana_850",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Aprilia NA 850 Mana",
+    "url": "https://fr.wikipedia.org/wiki/Aprilia_NA_850_Mana",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Aprilia Mana 850",
+    "url": "https://es.wikipedia.org/wiki/Aprilia_Mana_850",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-pegaso-650-strada-2005",
+  "brand": "Aprilia",
+  "model": "Pegaso 650 Strada",
+  "yearFrom": 2005,
+  "yearTo": 2015,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 191,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 165,
+   "priceEur": 7729
+  },
+  "registrations": 237,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs-125-2006",
+  "brand": "Aprilia",
+  "model": "RS 125",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 21,
+   "weightKg": 137,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 155
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS 125",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rst-1000-futura-2001",
+  "brand": "Aprilia",
+  "model": "RST 1000 Futura",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84,
+   "weightKg": 222,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 250
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RST1000 Futura",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RST1000_Futura",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RST 1000 Futura",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RST_1000_Futura",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rst-1000-futura-2002",
+  "brand": "Aprilia",
+  "model": "RST 1000 Futura",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84,
+   "torqueNm": 96,
+   "weightKg": 235,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 250
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RST1000 Futura",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RST1000_Futura",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RST 1000 Futura",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RST_1000_Futura",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-1000-r-2003",
+  "brand": "Aprilia",
+  "model": "RSV 1000 R",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 102,
+   "torqueNm": 107.1,
+   "weightKg": 214,
+   "dryWeightKg": 185,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 287,
+   "priceEur": 19210
+  },
+  "registrations": 408,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV 1000 R",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV 1000 R",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-1000-r-factory-2003",
+  "brand": "Aprilia",
+  "model": "RSV 1000 R Factory",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 105,
+   "weightKg": 210,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-1000-r-tuono-1000-r-2006",
+  "brand": "Aprilia",
+  "model": "RSV 1000 R / Tuono 1000 R",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 105,
+   "weightKg": 209,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 287,
+   "priceEur": 13732
+  },
+  "registrations": 818,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-2001",
+  "brand": "Aprilia",
+  "model": "RSV Mille",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 221,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 283
+  },
+  "registrations": 555,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV Mille",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV Mille",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-2003",
+  "brand": "Aprilia",
+  "model": "RSV Mille",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 102,
+   "weightKg": 215,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 283
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV Mille",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV Mille",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-r-2000",
+  "brand": "Aprilia",
+  "model": "RSV Mille R",
+  "yearFrom": 2000,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 87,
+   "weightKg": 228,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-r-2004",
+  "brand": "Aprilia",
+  "model": "RSV Mille R",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 104,
+   "weightKg": 212,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-tuono-1000-2003",
+  "brand": "Aprilia",
+  "model": "RSV Mille / Tuono 1000",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 92,
+   "weightKg": 217,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 245,
+   "priceEur": 14573
+  },
+  "registrations": 377,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv4-2009",
+  "brand": "Aprilia",
+  "model": "RSV4",
+  "yearFrom": 2009,
+  "yearTo": 2014,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 132,
+   "torqueNm": 96,
+   "weightKg": 205,
+   "dryWeightKg": 180,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1420,
+   "tankL": 18.5,
+   "topSpeedKmh": 295,
+   "priceEur": 17990
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV4",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Aprilia RSV4",
+    "url": "https://es.wikipedia.org/wiki/Aprilia_RSV4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): アプリリア・RSV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%A2%E3%83%97%E3%83%AA%E3%83%AA%E3%82%A2%E3%83%BBRSV4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rx-2006",
+  "brand": "Aprilia",
+  "model": "RX",
+  "yearFrom": 2006,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cooling": "liquid"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Aprilia RX",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-2006",
+  "brand": "Aprilia",
+  "model": "RXV",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "weightKg": 126,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-2006-553cc",
+  "brand": "Aprilia",
+  "model": "RXV",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 2,
+   "weightKg": 126,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-2008",
+  "brand": "Aprilia",
+  "model": "RXV",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "weightKg": 126,
+   "wheelbaseMm": 1490,
+   "priceEur": 10306
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rxv-sxv-2006",
+  "brand": "Aprilia",
+  "model": "RXV/SXV",
+  "yearFrom": 2006,
+  "yearTo": 2014,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "dryWeightKg": 142,
+   "seatHeightMm": 918
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Aprilia RXV/SXV",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RXV%2FSXV",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-125-2008",
+  "brand": "Aprilia",
+  "model": "Scarabeo 125",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 157,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-2001",
+  "brand": "Aprilia",
+  "model": "Scarabeo",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 148,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-250-2007",
+  "brand": "Aprilia",
+  "model": "Scarabeo 250",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 181,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 125,
+   "priceEur": 4460
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-300-2009",
+  "brand": "Aprilia",
+  "model": "Scarabeo 300",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16.1,
+   "weightKg": 181,
+   "wheelbaseMm": 1530,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 125,
+   "priceEur": 4490
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-500-2003",
+  "brand": "Aprilia",
+  "model": "Scarabeo 500",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 234,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-500-2007",
+  "brand": "Aprilia",
+  "model": "Scarabeo 500",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 206,
+   "wheelbaseMm": 1540,
+   "priceEur": 4991
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-shiver-750-2007",
+  "brand": "Aprilia",
+  "model": "Shiver 750",
+  "yearFrom": 2007,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "torqueNm": 81.3,
+   "weightKg": 210,
+   "dryWeightKg": 189,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1440,
+   "tankL": 16,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 210,
+   "priceEur": 8690
+  },
+  "registrations": 703,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia SL750 Shiver",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_SL750_Shiver",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Aprilia SL 750 Shiver",
+    "url": "https://fr.wikipedia.org/wiki/Aprilia_SL_750_Shiver",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia SL 750 Shiver",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_SL_750_Shiver",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-125-2006",
+  "brand": "Aprilia",
+  "model": "Sportcity 125",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 148,
+   "wheelbaseMm": 1360,
+   "topSpeedKmh": 100
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-200-2005",
+  "brand": "Aprilia",
+  "model": "Sportcity 200",
+  "yearFrom": 2005,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 148,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-200-2007",
+  "brand": "Aprilia",
+  "model": "Sportcity 200",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 148,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-2007",
+  "brand": "Aprilia",
+  "model": "Sportcity",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 159,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sportcity-300-2008",
+  "brand": "Aprilia",
+  "model": "Sportcity 300",
+  "yearFrom": 2008,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 159,
+   "wheelbaseMm": 1380,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 125,
+   "priceEur": 3990
+  },
+  "registrations": 80,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-125-2001",
+  "brand": "Aprilia",
+  "model": "SR 125",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 112,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 101
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sxv-2006",
+  "brand": "Aprilia",
+  "model": "SXV",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "weightKg": 131,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sxv-550-2006",
+  "brand": "Aprilia",
+  "model": "SXV 550",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 2,
+   "weightKg": 131,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 104
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-1000-2003",
+  "brand": "Aprilia",
+  "model": "Tuono 1000",
+  "yearFrom": 2003,
+  "yearTo": 2005,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "torqueNm": 101,
+   "weightKg": 210,
+   "dryWeightKg": 203,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "topSpeedKmh": 273,
+   "priceEur": 13846
+  },
+  "registrations": 281,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia Tuono",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Tuono",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Tuono",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Tuono",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-tuono-1000-2006",
+  "brand": "Aprilia",
+  "model": "Tuono 1000",
+  "yearFrom": 2006,
+  "yearTo": 2012,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 98,
+   "torqueNm": 101,
+   "weightKg": 210,
+   "dryWeightKg": 203,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1410,
+   "tankL": 18,
+   "topSpeedKmh": 245,
+   "priceEur": 12990
+  },
+  "registrations": 145,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia Tuono",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Tuono",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Tuono",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Tuono",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

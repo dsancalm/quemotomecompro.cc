@@ -1,0 +1,454 @@
+[
+ {
+  "id": "hyosung-aquila-125-2014",
+  "brand": "Hyosung",
+  "model": "Aquila 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "powerKw": 9.88,
+   "weightKg": 172,
+   "wheelbaseMm": 1515,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "priceEur": 3300
+  },
+  "registrations": 350,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-aquila-125-2018",
+  "brand": "Hyosung",
+  "model": "Aquila 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "powerKw": 10.3,
+   "weightKg": 165,
+   "wheelbaseMm": 1428,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 98,
+   "priceEur": 4649
+  },
+  "registrations": 541,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-aquila-250-2014",
+  "brand": "Hyosung",
+  "model": "Aquila 250",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "powerKw": 19,
+   "weightKg": 176,
+   "wheelbaseMm": 1515,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "priceEur": 4347
+  },
+  "registrations": 136,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-aquila-650-2015",
+  "brand": "Hyosung",
+  "model": "Aquila 650",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 54.5,
+   "weightKg": 239,
+   "wheelbaseMm": 1670,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "priceEur": 7499
+  },
+  "registrations": 172,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GV650",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GV650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-125-2013",
+  "brand": "Hyosung",
+  "model": "Comet 125",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 10.92,
+   "weightKg": 167,
+   "wheelbaseMm": 1435,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
+   "priceEur": 2286
+  },
+  "registrations": 229,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GT125",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GT125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Hyosung Comet 125",
+    "url": "https://fr.wikipedia.org/wiki/Hyosung_Comet_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-250-2014",
+  "brand": "Hyosung",
+  "model": "Comet 250",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 21.5,
+   "weightKg": 170,
+   "wheelbaseMm": 1435
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-650-2015",
+  "brand": "Hyosung",
+  "model": "Comet 650",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "powerKw": 54.7,
+   "weightKg": 208,
+   "wheelbaseMm": 1435,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 210,
+   "priceEur": 5898
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-exiv-250-2014",
+  "brand": "Hyosung",
+  "model": "Exiv 250",
+  "yearFrom": 2014,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 20.59,
+   "weightKg": 154,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 132,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-gt125r-2014",
+  "brand": "Hyosung",
+  "model": "GT125R",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.92,
+   "weightKg": 182,
+   "wheelbaseMm": 1435
+  },
+  "registrations": 244,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-gt250r-2015",
+  "brand": "Hyosung",
+  "model": "GT250R",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "powerKw": 21.5,
+   "weightKg": 188,
+   "wheelbaseMm": 1435,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GT250",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GT250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-gt650r-2014",
+  "brand": "Hyosung",
+  "model": "GT650R",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "powerKw": 60,
+   "weightKg": 215,
+   "wheelbaseMm": 1435,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-gt650r-2016",
+  "brand": "Hyosung",
+  "model": "GT650R",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "powerKw": 54.7,
+   "weightKg": 215,
+   "wheelbaseMm": 1435,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-karion-125-2014",
+  "brand": "Hyosung",
+  "model": "Karion 125",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.6,
+   "weightKg": 135,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-karion-125-2015",
+  "brand": "Hyosung",
+  "model": "Karion 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.06,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "priceEur": 2999
+  },
+  "registrations": 206,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-st7-2012",
+  "brand": "Hyosung",
+  "model": "ST7",
+  "yearFrom": 2012,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 678,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 244,
+   "wheelbaseMm": 1690,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "priceEur": 5802
+  },
+  "registrations": 139,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

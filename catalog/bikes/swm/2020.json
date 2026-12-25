@@ -1,0 +1,256 @@
+[
+ {
+  "id": "swm-gran-milano-500-2025",
+  "brand": "SWM",
+  "model": "Gran Milano 500",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 494,
+   "powerKw": 35,
+   "weightKg": 182,
+   "wheelbaseMm": 1410,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-hoku-125-2023",
+  "brand": "SWM",
+  "model": "Hoku 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 146,
+   "wheelbaseMm": 1360,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-hoku-400-2025",
+  "brand": "SWM",
+  "model": "Hoku 400",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 401,
+   "powerKw": 31,
+   "weightKg": 167,
+   "wheelbaseMm": 1360,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-300-r-2025",
+  "brand": "SWM",
+  "model": "RS 300 R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "weightKg": 135,
+   "wheelbaseMm": 1510,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-silver-vase-2025",
+  "brand": "SWM",
+  "model": "Silver Vase",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "powerKw": 29,
+   "weightKg": 180,
+   "wheelbaseMm": 1510,
+   "co2GKm": 93,
+   "consumptionL100Km": 4
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-six-days-440-2023",
+  "brand": "SWM",
+  "model": "Six Days 440",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "powerKw": 20,
+   "weightKg": 169,
+   "wheelbaseMm": 1460,
+   "co2GKm": 93,
+   "consumptionL100Km": 4
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-sm-125-r-2021",
+  "brand": "SWM",
+  "model": "SM 125 R",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 132,
+   "wheelbaseMm": 1465,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 105,
+   "priceEur": 4633
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-superdual-x-2025",
+  "brand": "SWM",
+  "model": "Superdual X",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "powerKw": 40,
+   "weightKg": 185,
+   "wheelbaseMm": 1495,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-urban-525-2025",
+  "brand": "SWM",
+  "model": "Urban 525",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 494,
+   "powerKw": 39.6,
+   "weightKg": 375,
+   "wheelbaseMm": 1520,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-venturo-125-2026",
+  "brand": "SWM",
+  "model": "Venturo 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9,
+   "weightKg": 152,
+   "wheelbaseMm": 1325,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

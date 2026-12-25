@@ -1,0 +1,31 @@
+[
+ {
+  "id": "cagiva-mito-125-2015",
+  "brand": "Cagiva",
+  "model": "Mito 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 140,
+   "wheelbaseMm": 1365
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

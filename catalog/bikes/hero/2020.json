@@ -1,0 +1,79 @@
+[
+ {
+  "id": "hero-hunk-440-2025",
+  "brand": "Hero",
+  "model": "Hunk 440",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 440,
+   "powerKw": 20.13,
+   "weightKg": 188,
+   "wheelbaseMm": 1388,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-karizma-xmr-2023",
+  "brand": "Hero",
+  "model": "Karizma XMR",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 210,
+   "tankL": 11
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Karizma XMR",
+    "url": "https://en.wikipedia.org/wiki/Hero_Karizma_XMR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-xpulse-200-4v-2025",
+  "brand": "Hero",
+  "model": "XPulse 200 4V",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 200,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 13.75,
+   "weightKg": 159,
+   "wheelbaseMm": 1410,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Hero XPulse 200",
+    "url": "https://en.wikipedia.org/wiki/Hero_XPulse_200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

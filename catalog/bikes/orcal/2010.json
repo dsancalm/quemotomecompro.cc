@@ -1,0 +1,56 @@
+[
+ {
+  "id": "orcal-or125-25-2016",
+  "brand": "Orcal",
+  "model": "OR125-25",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 7.1,
+   "weightKg": 124,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "orcal-street-classic-125-2017",
+  "brand": "Orcal",
+  "model": "Street Classic 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.1,
+   "weightKg": 126,
+   "wheelbaseMm": 1330,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9,
+   "topSpeedKmh": 90,
+   "priceEur": 4139
+  },
+  "registrations": 353,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

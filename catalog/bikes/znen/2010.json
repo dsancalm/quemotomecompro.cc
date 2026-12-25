@@ -1,0 +1,100 @@
+[
+ {
+  "id": "znen-premiere-125-2015",
+  "brand": "Znen",
+  "model": "Premiere 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.7,
+   "weightKg": 110,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "znen-zn125t-2015",
+  "brand": "Znen",
+  "model": "ZN125T-",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.44,
+   "weightKg": 100,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "znen-zn125t-22-2014",
+  "brand": "Znen",
+  "model": "ZN125T-22",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.6,
+   "weightKg": 105,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "znen-zn125t-y-2018",
+  "brand": "Znen",
+  "model": "ZN125T-Y",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 5.4,
+   "weightKg": 112,
+   "wheelbaseMm": 1335,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 80
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

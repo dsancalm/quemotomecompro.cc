@@ -1,0 +1,522 @@
+[
+ {
+  "id": "swm-gran-milano-440-2016",
+  "brand": "SWM",
+  "model": "Gran Milano 440",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "cylinders": 1,
+   "powerKw": 22,
+   "weightKg": 169,
+   "wheelbaseMm": 1416,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 165,
+   "priceEur": 6641
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-gran-turismo-440-2017",
+  "brand": "SWM",
+  "model": "Gran Turismo 440",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "powerKw": 22,
+   "weightKg": 168,
+   "wheelbaseMm": 1441,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-outlaw-125-2019",
+  "brand": "SWM",
+  "model": "Outlaw 125",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 150,
+   "wheelbaseMm": 1386,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 400,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-125-r-2017",
+  "brand": "SWM",
+  "model": "RS 125 R",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 122,
+   "wheelbaseMm": 1465,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "priceEur": 4541
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-300-r-2016",
+  "brand": "SWM",
+  "model": "RS 300 R",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "cylinders": 1,
+   "weightKg": 126,
+   "wheelbaseMm": 1485,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "priceEur": 6990
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-300-r-2018",
+  "brand": "SWM",
+  "model": "RS 300 R",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "cylinders": 1,
+   "weightKg": 126,
+   "wheelbaseMm": 1485,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 75,
+   "priceEur": 7350
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-500-r-2016",
+  "brand": "SWM",
+  "model": "RS 500 R",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1485,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "priceEur": 7541
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-rs-650-r-2015",
+  "brand": "SWM",
+  "model": "RS 650 R",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 158,
+   "wheelbaseMm": 1510,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 160,
+   "priceEur": 7690
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-silver-vase-2016",
+  "brand": "SWM",
+  "model": "Silver Vase",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "cylinders": 1,
+   "powerKw": 22,
+   "weightKg": 168,
+   "wheelbaseMm": 1441,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
+   "priceEur": 5641
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-six-days-440-2018",
+  "brand": "SWM",
+  "model": "Six Days 440",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "cylinders": 1,
+   "powerKw": 22,
+   "weightKg": 169,
+   "wheelbaseMm": 1452,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "priceEur": 6141
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-sm-125-r-2017",
+  "brand": "SWM",
+  "model": "SM 125 R",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 128,
+   "wheelbaseMm": 1500,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "priceEur": 4641
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-sm-500-r-2016",
+  "brand": "SWM",
+  "model": "SM 500 R",
+  "yearFrom": 2016,
+  "yearTo": 2025,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 140,
+   "wheelbaseMm": 1465,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 135,
+   "priceEur": 7434
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-sm-650-r-2015",
+  "brand": "SWM",
+  "model": "SM 650 R",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 158,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 150,
+   "priceEur": 7688
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-superdual-2017",
+  "brand": "SWM",
+  "model": "Superdual",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 187,
+   "wheelbaseMm": 1510,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 170,
+   "priceEur": 6810
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-superdual-t-2017",
+  "brand": "SWM",
+  "model": "Superdual T",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 187,
+   "wheelbaseMm": 1510,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 170,
+   "priceEur": 8441
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-superdual-x-2017",
+  "brand": "SWM",
+  "model": "Superdual X",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 187,
+   "wheelbaseMm": 1510,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 170,
+   "priceEur": 8441
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "swm-varez-125-2019",
+  "brand": "SWM",
+  "model": "Varez 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 149,
+   "wheelbaseMm": 1350,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

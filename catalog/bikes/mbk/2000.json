@@ -1,0 +1,100 @@
+[
+ {
+  "id": "mbk-nitro-100-2000",
+  "brand": "MBK",
+  "model": "Nitro 100",
+  "yearFrom": 2000,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 101,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 170,
+   "wheelbaseMm": 1260,
+   "topSpeedKmh": 83
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mbk-ovetto-100-2002",
+  "brand": "MBK",
+  "model": "Ovetto 100",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 101,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 92,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mbk-xt660-2004",
+  "brand": "MBK",
+  "model": "XT660",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35.3,
+   "weightKg": 186,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 167
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mbk-xt660x-2004",
+  "brand": "MBK",
+  "model": "XT660X",
+  "yearFrom": 2004,
+  "yearTo": 2008,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 189,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 160
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

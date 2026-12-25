@@ -1,0 +1,52 @@
+[
+ {
+  "id": "ariic-108-2023",
+  "brand": "Ariic",
+  "model": "108",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 117,
+   "powerKw": 6.2,
+   "weightKg": 102,
+   "wheelbaseMm": 1270,
+   "co2GKm": 35,
+   "consumptionL100Km": 1.5
+  },
+  "registrations": 566,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ariic-318-2020",
+  "brand": "Ariic",
+  "model": "318",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "powerKw": 16.5,
+   "weightKg": 195,
+   "wheelbaseMm": 1540,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 130,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

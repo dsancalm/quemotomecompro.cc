@@ -1,0 +1,23 @@
+[
+ {
+  "id": "bimota-db1-1985",
+  "brand": "Bimota",
+  "model": "DB1",
+  "yearFrom": 1985,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "engineLayout": "v",
+   "dryWeightKg": 161
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota DB1",
+    "url": "https://en.wikipedia.org/wiki/Bimota_DB1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,173 @@
+[
+ {
+  "id": "leonart-bobber-2015",
+  "brand": "Leonart",
+  "model": "Bobber",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.8,
+   "weightKg": 166,
+   "wheelbaseMm": 1670
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-bobber-2015-320cc",
+  "brand": "Leonart",
+  "model": "Bobber",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 320,
+   "powerKw": 16,
+   "weightKg": 166,
+   "wheelbaseMm": 1670,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-daytona-2014",
+  "brand": "Leonart",
+  "model": "Daytona",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 164,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-daytona-350-2015",
+  "brand": "Leonart",
+  "model": "Daytona 350",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 320,
+   "powerKw": 17,
+   "weightKg": 190,
+   "wheelbaseMm": 1650,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-m11-125-2017",
+  "brand": "Leonart",
+  "model": "M11 125",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 150,
+   "wheelbaseMm": 1510,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-m16-125-2017",
+  "brand": "Leonart",
+  "model": "M16 125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 185,
+   "wheelbaseMm": 1660,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 630,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-spyder-125-2015",
+  "brand": "Leonart",
+  "model": "Spyder 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 191,
+   "wheelbaseMm": 1850,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

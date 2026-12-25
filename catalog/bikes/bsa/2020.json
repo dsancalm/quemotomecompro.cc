@@ -1,0 +1,101 @@
+[
+ {
+  "id": "bsa-bantam-350-2025",
+  "brand": "BSA",
+  "model": "Bantam 350",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 334,
+   "cylinders": 1,
+   "powerKw": 21.4,
+   "weightKg": 185,
+   "wheelbaseMm": 1440,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 126,
+   "priceEur": 4598
+  },
+  "registrations": 123,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bsa-gold-star-650-2023",
+  "brand": "BSA",
+  "model": "Gold Star 650",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 33.6,
+   "weightKg": 214,
+   "wheelbaseMm": 1425,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 161,
+   "priceEur": 8348
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bsa-scrambler-650-2025",
+  "brand": "BSA",
+  "model": "Scrambler 650",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 33.6,
+   "weightKg": 216,
+   "wheelbaseMm": 1464,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 161,
+   "priceEur": 7698
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

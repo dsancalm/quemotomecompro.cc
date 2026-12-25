@@ -1,0 +1,176 @@
+[
+ {
+  "id": "mondial-flat-track-125-2020",
+  "brand": "Mondial",
+  "model": "Flat Track 125",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 133,
+   "wheelbaseMm": 1360,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-flex-300-2025",
+  "brand": "Mondial",
+  "model": "Flex 300",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 18.4,
+   "weightKg": 169,
+   "wheelbaseMm": 1431,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-imola-125-2022",
+  "brand": "Mondial",
+  "model": "Imola 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.6,
+   "weightKg": 121,
+   "wheelbaseMm": 1340,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-piega-125-2023",
+  "brand": "Mondial",
+  "model": "Piega 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.5,
+   "weightKg": 133,
+   "wheelbaseMm": 1340,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-piega-452-2024",
+  "brand": "Mondial",
+  "model": "Piega 452",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "powerKw": 34.2,
+   "weightKg": 177,
+   "wheelbaseMm": 1355,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-smx-125-2024",
+  "brand": "Mondial",
+  "model": "SMX 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-spartan-125-2024",
+  "brand": "Mondial",
+  "model": "Spartan 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.2,
+   "weightKg": 127,
+   "wheelbaseMm": 1350,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

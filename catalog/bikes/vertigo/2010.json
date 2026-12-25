@@ -1,0 +1,74 @@
+[
+ {
+  "id": "vertigo-combat-250-2019",
+  "brand": "Vertigo",
+  "model": "Combat 250",
+  "yearFrom": 2019,
+  "yearTo": 2019,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 247,
+   "weightKg": 74,
+   "wheelbaseMm": 1310,
+   "co2GKm": 69,
+   "consumptionL100Km": 3
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "vertigo-combat-300-2016",
+  "brand": "Vertigo",
+  "model": "Combat 300",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 72,
+   "wheelbaseMm": 1320,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 151,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "vertigo-combat-300-2019",
+  "brand": "Vertigo",
+  "model": "Combat 300",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 74,
+   "wheelbaseMm": 1310,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 339,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

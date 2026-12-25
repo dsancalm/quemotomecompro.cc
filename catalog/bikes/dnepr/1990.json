@@ -1,0 +1,74 @@
+[
+ {
+  "id": "dnepr-mt-11-1990",
+  "brand": "Dnepr",
+  "model": "MT 11",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 242,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "dnepr-mt-11-1996",
+  "brand": "Dnepr",
+  "model": "MT 11",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 24,
+   "weightKg": 242,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "dnepr-mt-16-1991",
+  "brand": "Dnepr",
+  "model": "MT 16",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 362,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

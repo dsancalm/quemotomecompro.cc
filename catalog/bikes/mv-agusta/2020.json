@@ -1,0 +1,682 @@
+[
+ {
+  "id": "mv-agusta-brutale-1000-rr-2020",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RR",
+  "yearFrom": 2020,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1420,
+   "co2GKm": 153,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 305,
+   "priceEur": 34388
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1000-rr-2021",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RR",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1380,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 30799
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1000-rr-2024",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RR",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1415,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 27870
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1000-rs-2021",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RS",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1415,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 30759
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-800-r-2023",
+  "brand": "MV Agusta",
+  "model": "Brutale 800 R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 82,
+   "weightKg": 199,
+   "wheelbaseMm": 1400,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 237,
+   "priceEur": 12800
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-rosso-2021",
+  "brand": "MV Agusta",
+  "model": "Brutale Rosso",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 82,
+   "weightKg": 199,
+   "wheelbaseMm": 1400,
+   "co2GKm": 113,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 237,
+   "priceEur": 15200
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-800-2020",
+  "brand": "MV Agusta",
+  "model": "Dragster 800",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 81,
+   "weightKg": 199,
+   "wheelbaseMm": 1400,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 237,
+   "priceEur": 14899
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-r-2023",
+  "brand": "MV Agusta",
+  "model": "Dragster R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 82,
+   "weightKg": 199,
+   "wheelbaseMm": 1400,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 237,
+   "priceEur": 17400
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-rosso-2021",
+  "brand": "MV Agusta",
+  "model": "Dragster Rosso",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 82,
+   "weightKg": 199,
+   "wheelbaseMm": 1400,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 237,
+   "priceEur": 17400
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-enduro-veloce-2024",
+  "brand": "MV Agusta",
+  "model": "Enduro Veloce",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 931,
+   "cylinders": 3,
+   "powerKw": 91,
+   "weightKg": 245,
+   "wheelbaseMm": 1610,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 240,
+   "priceEur": 19611
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f3-r-2023",
+  "brand": "MV Agusta",
+  "model": "F3 R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 108,
+   "weightKg": 199,
+   "wheelbaseMm": 1380,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 240,
+   "priceEur": 17134
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f3-rosso-2021",
+  "brand": "MV Agusta",
+  "model": "F3 Rosso",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 108,
+   "weightKg": 199,
+   "wheelbaseMm": 1380,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 240,
+   "priceEur": 19457
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f3-rr-2021",
+  "brand": "MV Agusta",
+  "model": "F3 RR",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 108,
+   "weightKg": 199,
+   "wheelbaseMm": 1380,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 240,
+   "priceEur": 17959
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-lxp-orioli-2024",
+  "brand": "MV Agusta",
+  "model": "LXP Orioli",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 931,
+   "cylinders": 3,
+   "powerKw": 91,
+   "weightKg": 251,
+   "wheelbaseMm": 1610,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 240,
+   "priceEur": 31097
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-rush-2020",
+  "brand": "MV Agusta",
+  "model": "Rush",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "finalDrive": "chain",
+   "powerKw": 153,
+   "weightKg": 208,
+   "dryWeightKg": 184,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1420,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 40456
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Rush 1000",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Rush_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-superveloce-1000-2024",
+  "brand": "MV Agusta",
+  "model": "Superveloce 1000",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 219,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 305,
+   "priceEur": 33333
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-superveloce-2020",
+  "brand": "MV Agusta",
+  "model": "Superveloce",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "finalDrive": "chain",
+   "powerKw": 108,
+   "weightKg": 199,
+   "wheelbaseMm": 1380,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 240,
+   "priceEur": 20699
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Superveloce",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Superveloce",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-turismo-veloce-2025",
+  "brand": "MV Agusta",
+  "model": "Turismo Veloce",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 228,
+   "wheelbaseMm": 1450,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 230,
+   "priceEur": 8235
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Turismo Veloce",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): MV Agusta Turismo Veloce 800",
+    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-turismo-veloce-r-2023",
+  "brand": "MV Agusta",
+  "model": "Turismo Veloce R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 81,
+   "weightKg": 228,
+   "wheelbaseMm": 1450,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 230,
+   "priceEur": 11352
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-turismo-veloce-rosso-2021",
+  "brand": "MV Agusta",
+  "model": "Turismo Veloce Rosso",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 81,
+   "weightKg": 228,
+   "wheelbaseMm": 1445,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 230,
+   "priceEur": 18259
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

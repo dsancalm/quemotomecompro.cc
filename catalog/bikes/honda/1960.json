@@ -1,0 +1,21 @@
+[
+ {
+  "id": "honda-z-series-1961",
+  "brand": "Honda",
+  "model": "Z series",
+  "yearFrom": 1961,
+  "yearTo": 1999,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Z series",
+    "url": "https://en.wikipedia.org/wiki/Honda_Z_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

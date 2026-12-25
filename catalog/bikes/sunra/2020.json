@@ -1,0 +1,78 @@
+[
+ {
+  "id": "sunra-anger-s-2020",
+  "brand": "Sunra",
+  "model": "Anger-S",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1340,
+   "rangeKm": 90
+  },
+  "registrations": 172,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sunra-miku-super-2021",
+  "brand": "Sunra",
+  "model": "Miku Super",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1280,
+   "rangeKm": 105,
+   "topSpeedKmh": 80,
+   "priceEur": 5263
+  },
+  "registrations": 118,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sunra-robo-s-2020",
+  "brand": "Sunra",
+  "model": "Robo-S",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1230,
+   "rangeKm": 40,
+   "topSpeedKmh": 80,
+   "priceEur": 3599
+  },
+  "registrations": 213,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

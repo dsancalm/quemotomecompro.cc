@@ -1,0 +1,133 @@
+[
+ {
+  "id": "tvs-apache-rr-310-2026",
+  "brand": "TVS",
+  "model": "Apache RR 310",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 312,
+   "cooling": "liquid",
+   "powerKw": 28,
+   "weightKg": 174,
+   "wheelbaseMm": 1365,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): TVS Apache RR 310",
+    "url": "https://en.wikipedia.org/wiki/TVS_Apache_RR_310",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-apache-rtr-310-2026",
+  "brand": "TVS",
+  "model": "Apache RTR 310",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 312,
+   "powerKw": 26,
+   "weightKg": 170,
+   "wheelbaseMm": 1358,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-iqube-electric-2020",
+  "brand": "TVS",
+  "model": "iQube Electric",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "torqueNm": 140
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS iQube Electric",
+    "url": "https://en.wikipedia.org/wiki/TVS_iQube_Electric",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-ntorq-125-2026",
+  "brand": "TVS",
+  "model": "NTORQ 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cooling": "air",
+   "powerKw": 7,
+   "weightKg": 111,
+   "wheelbaseMm": 1285,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): TVS Ntorq 125",
+    "url": "https://en.wikipedia.org/wiki/TVS_Ntorq_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-ronin-2026",
+  "brand": "TVS",
+  "model": "Ronin",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 226,
+   "powerKw": 15.01,
+   "weightKg": 161,
+   "wheelbaseMm": 1357,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

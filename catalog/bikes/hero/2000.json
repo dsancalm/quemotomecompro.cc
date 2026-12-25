@@ -1,0 +1,246 @@
+[
+ {
+  "id": "hero-honda-achiever-2006",
+  "brand": "Hero",
+  "model": "Honda Achiever",
+  "yearFrom": 2006,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.2,
+   "finalDrive": "chain",
+   "torqueNm": 12.8,
+   "dryWeightKg": 138,
+   "seatHeightMm": 805
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Achiever Series",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Achiever_Series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-ambition-2002",
+  "brand": "Hero",
+  "model": "Honda Ambition",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 133.3,
+   "finalDrive": "chain",
+   "torqueNm": 10.5,
+   "dryWeightKg": 136,
+   "seatHeightMm": 798
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Ambition",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Ambition",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-cbz-star-2004",
+  "brand": "Hero",
+  "model": "Honda CBZ Star",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 156.8,
+   "finalDrive": "chain",
+   "torqueNm": 12.4,
+   "dryWeightKg": 142,
+   "seatHeightMm": 805
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda CBZ Series",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_CBZ_Series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-cbz-xtreme-2006",
+  "brand": "Hero",
+  "model": "Honda CBZ Xtreme",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.2,
+   "finalDrive": "chain",
+   "torqueNm": 12.8,
+   "dryWeightKg": 141,
+   "seatHeightMm": 795
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda CBZ Series",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_CBZ_Series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-hunk-2007",
+  "brand": "Hero",
+  "model": "Honda Hunk",
+  "yearFrom": 2007,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.2,
+   "cooling": "air",
+   "seatHeightMm": 795,
+   "tankL": 12.4
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Hunk",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Hunk",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-karizma-2003",
+  "brand": "Hero",
+  "model": "Honda Karizma",
+  "yearFrom": 2003,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cooling": "air",
+   "torqueNm": 19.7,
+   "dryWeightKg": 150,
+   "seatHeightMm": 795
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Karizma",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Karizma",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-karizma-r-2007",
+  "brand": "Hero",
+  "model": "Honda Karizma R",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cooling": "air",
+   "torqueNm": 19.7,
+   "tankL": 15,
+   "consumptionL100Km": 2.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Karizma R",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Karizma_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-karizma-zmr-2009",
+  "brand": "Hero",
+  "model": "Honda Karizma ZMR",
+  "yearFrom": 2009,
+  "yearTo": 2020,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cooling": "oil",
+   "tankL": 15.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Karizma ZMR",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Karizma_ZMR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-honda-pleasure-2005",
+  "brand": "Hero",
+  "model": "Honda Pleasure",
+  "yearFrom": 2005,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 102,
+   "cooling": "air",
+   "torqueNm": 8.1,
+   "dryWeightKg": 101,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Pleasure",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Pleasure",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-karizma-zmr-2009",
+  "brand": "Hero",
+  "model": "Karizma ZMR",
+  "yearFrom": 2009,
+  "yearTo": 2020,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cooling": "oil",
+   "tankL": 15.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Karizma ZMR",
+    "url": "https://en.wikipedia.org/wiki/Hero_Karizma_ZMR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-passion-2001",
+  "brand": "Hero",
+  "model": "Passion",
+  "yearFrom": 2001,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "cooling": "air",
+   "torqueNm": 8.1,
+   "tankL": 12.8
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Passion",
+    "url": "https://en.wikipedia.org/wiki/Hero_Passion",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

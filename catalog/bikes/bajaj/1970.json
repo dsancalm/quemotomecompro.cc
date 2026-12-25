@@ -1,0 +1,23 @@
+[
+ {
+  "id": "bajaj-super-1976",
+  "brand": "Bajaj",
+  "model": "Super",
+  "yearFrom": 1976,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "torqueNm": 9.9,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Super",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Super",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

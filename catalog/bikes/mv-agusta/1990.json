@@ -1,0 +1,36 @@
+[
+ {
+  "id": "mv-agusta-f4-750-1999",
+  "brand": "MV Agusta",
+  "model": "F4 750",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 95,
+   "weightKg": 212,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 281
+  },
+  "registrations": 111,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta F4 750 S",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_750_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

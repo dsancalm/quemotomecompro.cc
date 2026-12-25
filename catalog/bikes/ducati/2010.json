@@ -1,0 +1,2572 @@
+[
+ {
+  "id": "ducati-1199-panigale-2012",
+  "brand": "Ducati",
+  "model": "1199 Panigale",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 135,
+   "torqueNm": 117.1,
+   "weightKg": 192,
+   "dryWeightKg": 164,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1440,
+   "tankL": 17,
+   "topSpeedKmh": 296,
+   "priceEur": 22490
+  },
+  "registrations": 152,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 1199",
+    "url": "https://en.wikipedia.org/wiki/Ducati_1199",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 1199 Panigale",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_1199_Panigale",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1199 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1199_Panigale",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・1199",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB1199",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1199-panigale-r-2013",
+  "brand": "Ducati",
+  "model": "1199 Panigale R",
+  "yearFrom": 2013,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 135,
+   "weightKg": 192,
+   "wheelbaseMm": 1440,
+   "co2GKm": 205,
+   "consumptionL100Km": 8.9,
+   "topSpeedKmh": 296,
+   "priceEur": 35790
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 1199",
+    "url": "https://en.wikipedia.org/wiki/Ducati_1199",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1199-panigale-s-2012",
+  "brand": "Ducati",
+  "model": "1199 Panigale S",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 135,
+   "weightKg": 192,
+   "wheelbaseMm": 1440,
+   "co2GKm": 210,
+   "consumptionL100Km": 9.1,
+   "topSpeedKmh": 296,
+   "priceEur": 27790
+  },
+  "registrations": 136,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1199-superleggera-2014",
+  "brand": "Ducati",
+  "model": "1199 Superleggera",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 144,
+   "weightKg": 177,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 299,
+   "priceEur": 75798
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1299-panigale-2014",
+  "brand": "Ducati",
+  "model": "1299 Panigale",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1285,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 145,
+   "weightKg": 192,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1450,
+   "co2GKm": 149,
+   "consumptionL100Km": 6.5,
+   "topSpeedKmh": 299,
+   "priceEur": 24290
+  },
+  "registrations": 91,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1299 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1299_Panigale",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1299-panigale-r-final-edition-2017",
+  "brand": "Ducati",
+  "model": "1299 Panigale R Final Edition",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1285,
+   "cylinders": 2,
+   "powerKw": 154,
+   "weightKg": 191,
+   "wheelbaseMm": 1440,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 299,
+   "priceEur": 44790
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1299-panigale-s-2015",
+  "brand": "Ducati",
+  "model": "1299 Panigale S",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1285,
+   "cylinders": 2,
+   "powerKw": 145,
+   "weightKg": 192,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 299,
+   "priceEur": 29290
+  },
+  "registrations": 90,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1299-superleggera-2017",
+  "brand": "Ducati",
+  "model": "1299 Superleggera",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1285,
+   "cylinders": 2,
+   "powerKw": 154,
+   "weightKg": 180,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 299,
+   "priceEur": 87798
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-848-evo-2010",
+  "brand": "Ducati",
+  "model": "848 Evo",
+  "yearFrom": 2010,
+  "yearTo": 2014,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 849,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 96,
+   "weightKg": 193,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 271,
+   "priceEur": 16090
+  },
+  "registrations": 167,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 848 evo",
+    "url": "https://de.wikipedia.org/wiki/Ducati_848_evo",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-899-panigale-2013",
+  "brand": "Ducati",
+  "model": "899 Panigale",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 898,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 103,
+   "weightKg": 192,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1430,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 270,
+   "priceEur": 17550
+  },
+  "registrations": 260,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 899 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_899_Panigale",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-959-panigale-2015",
+  "brand": "Ducati",
+  "model": "959 Panigale",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 110,
+   "weightKg": 205,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1435,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 270,
+   "priceEur": 18790
+  },
+  "registrations": 398,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 959 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_959_Panigale",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-1260-2014",
+  "brand": "Ducati",
+  "model": "Diavel 1260",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 114,
+   "torqueNm": 130.5,
+   "weightKg": 245,
+   "dryWeightKg": 210,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1590,
+   "tankL": 17,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 255,
+   "priceEur": 25491
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Diavel",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Diavel",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ディアベル",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%A3%E3%82%A2%E3%83%99%E3%83%AB",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-1260-2019",
+  "brand": "Ducati",
+  "model": "Diavel 1260",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 119.3,
+   "torqueNm": 130.5,
+   "weightKg": 247,
+   "dryWeightKg": 210,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1600,
+   "tankL": 17,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 252,
+   "priceEur": 26590
+  },
+  "registrations": 143,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Diavel",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Diavel",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ディアベル",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%A3%E3%82%A2%E3%83%99%E3%83%AB",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-1260-s-2019",
+  "brand": "Ducati",
+  "model": "Diavel 1260 S",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 119.3,
+   "weightKg": 247,
+   "wheelbaseMm": 1600,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 252,
+   "priceEur": 26589
+  },
+  "registrations": 210,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-2011",
+  "brand": "Ducati",
+  "model": "Diavel",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 113,
+   "torqueNm": 130.5,
+   "weightKg": 233,
+   "dryWeightKg": 210,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1580,
+   "tankL": 17,
+   "topSpeedKmh": 255,
+   "priceEur": 19890
+  },
+  "registrations": 347,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Diavel",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Diavel",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ディアベル",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%A3%E3%82%A2%E3%83%99%E3%83%AB",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-diavel-2014",
+  "brand": "Ducati",
+  "model": "Diavel",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 114,
+   "torqueNm": 130.5,
+   "weightKg": 245,
+   "dryWeightKg": 210,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1590,
+   "tankL": 17,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 255,
+   "priceEur": 20990
+  },
+  "registrations": 261,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Diavel",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Diavel",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Diavel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ディアベル",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%A3%E3%82%A2%E3%83%99%E3%83%AB",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-1100-evo-2010",
+  "brand": "Ducati",
+  "model": "Hypermotard 1100 Evo",
+  "yearFrom": 2010,
+  "yearTo": 2013,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 193,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 220,
+   "priceEur": 13290
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-1100-evo-sp-2010",
+  "brand": "Ducati",
+  "model": "Hypermotard 1100 Evo SP",
+  "yearFrom": 2010,
+  "yearTo": 2013,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 193,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 220,
+   "priceEur": 15790
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-2013",
+  "brand": "Ducati",
+  "model": "Hypermotard",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 821,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 204,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1510,
+   "tankL": 16,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 220,
+   "priceEur": 12990
+  },
+  "registrations": 213,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ハイパーモタード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%A2%E3%82%BF%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-939-2016",
+  "brand": "Ducati",
+  "model": "Hypermotard 939",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 210,
+   "wheelbaseMm": 1510,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 222,
+   "priceEur": 13690
+  },
+  "registrations": 265,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-939-sp-2016",
+  "brand": "Ducati",
+  "model": "Hypermotard 939 SP",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 210,
+   "wheelbaseMm": 1510,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 222,
+   "priceEur": 17289
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-950-2019",
+  "brand": "Ducati",
+  "model": "Hypermotard 950",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 84,
+   "weightKg": 205,
+   "wheelbaseMm": 1510,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 223,
+   "priceEur": 15584
+  },
+  "registrations": 758,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-950-sp-2019",
+  "brand": "Ducati",
+  "model": "Hypermotard 950 SP",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 84,
+   "torqueNm": 96.3,
+   "weightKg": 205,
+   "dryWeightKg": 176,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1510,
+   "tankL": 14.5,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 223,
+   "priceEur": 19084
+  },
+  "registrations": 340,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Hypermotard",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Hypermotard",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-sp-2013",
+  "brand": "Ducati",
+  "model": "Hypermotard SP",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 821,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 204,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1510,
+   "tankL": 16,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 220,
+   "priceEur": 16390
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ハイパーモタード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%A2%E3%82%BF%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hyperstrada-2013",
+  "brand": "Ducati",
+  "model": "Hyperstrada",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 821,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 204,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1510,
+   "tankL": 16,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 220,
+   "priceEur": 14290
+  },
+  "registrations": 145,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ハイパーモタード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%A2%E3%82%BF%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hyperstrada-939-2016",
+  "brand": "Ducati",
+  "model": "Hyperstrada 939",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 210,
+   "wheelbaseMm": 1510,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 222,
+   "priceEur": 14788
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1100-evo-2011",
+  "brand": "Ducati",
+  "model": "Monster 1100 Evo",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 186,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 225,
+   "priceEur": 13390
+  },
+  "registrations": 232,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster 1100 Evo",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster_1100_Evo",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1200-2014",
+  "brand": "Ducati",
+  "model": "Monster 1200",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 94,
+   "weightKg": 211,
+   "wheelbaseMm": 1510,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 250,
+   "priceEur": 15289
+  },
+  "registrations": 186,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster_1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1200-2017",
+  "brand": "Ducati",
+  "model": "Monster 1200",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 108,
+   "weightKg": 218,
+   "wheelbaseMm": 1485,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 250,
+   "priceEur": 18900
+  },
+  "registrations": 206,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster_1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1200-r-2016",
+  "brand": "Ducati",
+  "model": "Monster 1200 R",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 212,
+   "wheelbaseMm": 1510,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 255,
+   "priceEur": 20990
+  },
+  "registrations": 140,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1200-s-2013",
+  "brand": "Ducati",
+  "model": "Monster 1200 S",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 101,
+   "torqueNm": 124,
+   "weightKg": 211,
+   "dryWeightKg": 187,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1510,
+   "tankL": 16.5,
+   "co2GKm": 113,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 255,
+   "priceEur": 17790
+  },
+  "registrations": 219,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster 1200S",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster_1200S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/monster-1200-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1200-s-2017",
+  "brand": "Ducati",
+  "model": "Monster 1200 S",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 108,
+   "torqueNm": 124,
+   "weightKg": 218,
+   "dryWeightKg": 187,
+   "wheelbaseMm": 1485,
+   "tankL": 16.5,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 250,
+   "priceEur": 19390
+  },
+  "registrations": 190,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster 1200S",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster_1200S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-796-2010",
+  "brand": "Ducati",
+  "model": "Monster 796",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 60,
+   "weightKg": 186,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1450,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 215,
+   "priceEur": 10580
+  },
+  "registrations": 456,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/monster-796",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-797-2017",
+  "brand": "Ducati",
+  "model": "Monster 797",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 195,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1435,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 10290
+  },
+  "registrations": 1189,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/monster-797",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-821-2014",
+  "brand": "Ducati",
+  "model": "Monster 821",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 821,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 212,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1480,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 225,
+   "priceEur": 12790
+  },
+  "registrations": 2978,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/monster-821",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-2010",
+  "brand": "Ducati",
+  "model": "Multistrada 1200",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 109,
+   "torqueNm": 118.6,
+   "weightKg": 221,
+   "dryWeightKg": 189,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1530,
+   "tankL": 20,
+   "topSpeedKmh": 245,
+   "priceEur": 17790
+  },
+  "registrations": 227,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Multistrada",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Multistrada",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-2013",
+  "brand": "Ducati",
+  "model": "Multistrada 1200",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 112,
+   "torqueNm": 118.6,
+   "weightKg": 245,
+   "dryWeightKg": 189,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1530,
+   "tankL": 20,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 250,
+   "priceEur": 19990
+  },
+  "registrations": 578,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Multistrada",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Multistrada",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-enduro-2016",
+  "brand": "Ducati",
+  "model": "Multistrada 1200 Enduro",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 112,
+   "weightKg": 264,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1595,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 240,
+   "priceEur": 24189
+  },
+  "registrations": 371,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200 Enduro",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200_Enduro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-pikes-peak-2011",
+  "brand": "Ducati",
+  "model": "Multistrada 1200 Pikes Peak",
+  "yearFrom": 2011,
+  "yearTo": 2012,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 109,
+   "weightKg": 221,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 245,
+   "priceEur": 24790
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-pikes-peak-2013",
+  "brand": "Ducati",
+  "model": "Multistrada 1200 Pikes Peak",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 245,
+   "wheelbaseMm": 1530,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 250,
+   "priceEur": 26089
+  },
+  "registrations": 175,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-s-2010",
+  "brand": "Ducati",
+  "model": "Multistrada 1200 S",
+  "yearFrom": 2010,
+  "yearTo": 2014,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 109,
+   "weightKg": 233,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1530,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 245,
+   "priceEur": 21690
+  },
+  "registrations": 634,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-1200-s-gran-turismo",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1200-s-2015",
+  "brand": "Ducati",
+  "model": "Multistrada 1200 S",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 245,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1530,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 250,
+   "priceEur": 22790
+  },
+  "registrations": 867,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-1200-s-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1260-2017",
+  "brand": "Ducati",
+  "model": "Multistrada 1260",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 116.4,
+   "weightKg": 247,
+   "wheelbaseMm": 1585,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 250,
+   "priceEur": 20790
+  },
+  "registrations": 173,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Multistrada",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Multistrada",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1260-enduro-2018",
+  "brand": "Ducati",
+  "model": "Multistrada 1260 Enduro",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 116.4,
+   "weightKg": 265,
+   "wheelbaseMm": 1600,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 240,
+   "priceEur": 24990
+  },
+  "registrations": 227,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1260-pikes-peak-2017",
+  "brand": "Ducati",
+  "model": "Multistrada 1260 Pikes Peak",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 116.4,
+   "weightKg": 247,
+   "wheelbaseMm": 1585,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 250,
+   "priceEur": 29090
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1260-s-2017",
+  "brand": "Ducati",
+  "model": "Multistrada 1260 S",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 116.4,
+   "weightKg": 247,
+   "wheelbaseMm": 1585,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 250,
+   "priceEur": 23790
+  },
+  "registrations": 1064,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-950-2016",
+  "brand": "Ducati",
+  "model": "Multistrada 950",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 83,
+   "weightKg": 236,
+   "wheelbaseMm": 1594,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 215,
+   "priceEur": 15490
+  },
+  "registrations": 1052,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Multistrada",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Multistrada",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-950-s-2019",
+  "brand": "Ducati",
+  "model": "Multistrada 950 S",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 83,
+   "weightKg": 236,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1595,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 215,
+   "priceEur": 18584
+  },
+  "registrations": 890,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-950-s-2019",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-r-2013",
+  "brand": "Ducati",
+  "model": "Panigale R",
+  "yearFrom": 2013,
+  "yearTo": 2013,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 135,
+   "weightKg": 192,
+   "wheelbaseMm": 1440,
+   "priceEur": 35790
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-r-2015",
+  "brand": "Ducati",
+  "model": "Panigale R",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 145,
+   "weightKg": 186,
+   "wheelbaseMm": 1450,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 299,
+   "priceEur": 36290
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v2-2019",
+  "brand": "Ducati",
+  "model": "Panigale V2",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 113.7,
+   "weightKg": 205,
+   "dryWeightKg": 176,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1436,
+   "tankL": 17,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 270,
+   "priceEur": 23160
+  },
+  "registrations": 614,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V2",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V2",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Panigale V2",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-2018",
+  "brand": "Ducati",
+  "model": "Panigale V4",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 158.9,
+   "torqueNm": 124,
+   "weightKg": 200,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1465,
+   "tankL": 16,
+   "co2GKm": 165,
+   "consumptionL100Km": 7.2,
+   "topSpeedKmh": 299,
+   "priceEur": 26090
+  },
+  "registrations": 299,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-r-2019",
+  "brand": "Ducati",
+  "model": "Panigale V4 R",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 162.3,
+   "weightKg": 200,
+   "wheelbaseMm": 1470,
+   "co2GKm": 182,
+   "consumptionL100Km": 7.9,
+   "topSpeedKmh": 299,
+   "priceEur": 49360
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-s-2017",
+  "brand": "Ducati",
+  "model": "Panigale V4 S",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 158.5,
+   "weightKg": 200,
+   "wheelbaseMm": 1470,
+   "co2GKm": 165,
+   "consumptionL100Km": 7.2,
+   "topSpeedKmh": 299,
+   "priceEur": 32784
+  },
+  "registrations": 365,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-s-2019",
+  "brand": "Ducati",
+  "model": "Panigale V4 S",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "powerKw": 162.3,
+   "weightKg": 200,
+   "wheelbaseMm": 1470,
+   "co2GKm": 175,
+   "consumptionL100Km": 7.6
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-panigale-v4-speciale-2018",
+  "brand": "Ducati",
+  "model": "Panigale V4 Speciale",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1103,
+   "cylinders": 4,
+   "powerKw": 157.5,
+   "weightKg": 200,
+   "wheelbaseMm": 1470,
+   "co2GKm": 165,
+   "consumptionL100Km": 7.2,
+   "topSpeedKmh": 299,
+   "priceEur": 44790
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-scrambler-1100-2018",
+  "brand": "Ducati",
+  "model": "Scrambler 1100",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "powerKw": 63.6,
+   "weightKg": 212,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1515,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 204,
+   "priceEur": 14996
+  },
+  "registrations": 400,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Scrambler (2015)",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Scrambler_(2015)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-scrambler-2015",
+  "brand": "Ducati",
+  "model": "Scrambler",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 192,
+   "seatHeightMm": 798,
+   "wheelbaseMm": 1450,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 195,
+   "priceEur": 10789
+  },
+  "registrations": 4061,
+  "photo": {
+   "file": "ducati-scrambler.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/scrambler-2019",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-scrambler-2016",
+  "brand": "Ducati",
+  "model": "Scrambler",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 2,
+   "powerKw": 29.5,
+   "weightKg": 185,
+   "wheelbaseMm": 1460,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 155,
+   "priceEur": 8790
+  },
+  "registrations": 242,
+  "photo": {
+   "file": "ducati-scrambler.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-scrambler-cafe-racer-2017",
+  "brand": "Ducati",
+  "model": "Scrambler Café Racer",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 192,
+   "wheelbaseMm": 1450,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 195,
+   "priceEur": 12488
+  },
+  "registrations": 178,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-scrambler-desert-sled-2017",
+  "brand": "Ducati",
+  "model": "Scrambler Desert Sled",
+  "yearFrom": 2017,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 205,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1520,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 12690
+  },
+  "registrations": 473,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/scrambler-desert-sled",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-848-2012",
+  "brand": "Ducati",
+  "model": "Streetfighter 848",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 849,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 198,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1470,
+   "tankL": 16.5,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 240,
+   "priceEur": 14389
+  },
+  "registrations": 349,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ストリートファイター",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%82%BF%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-supersport-2017",
+  "brand": "Ducati",
+  "model": "SuperSport",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 218,
+   "wheelbaseMm": 1480,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 240,
+   "priceEur": 16490
+  },
+  "registrations": 157,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-supersport-950-2018",
+  "brand": "Ducati",
+  "model": "SuperSport 950",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 81,
+   "torqueNm": 93,
+   "weightKg": 218,
+   "dryWeightKg": 184,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1480,
+   "tankL": 16,
+   "co2GKm": 134,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 240,
+   "priceEur": 18584
+  },
+  "registrations": 394,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Supersport",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Supersport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-supersport-s-2017",
+  "brand": "Ducati",
+  "model": "SuperSport S",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 218,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1480,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 240,
+   "priceEur": 16790
+  },
+  "registrations": 405,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/supersport-s-2019",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-2016",
+  "brand": "Ducati",
+  "model": "XDiavel",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 246,
+   "wheelbaseMm": 1630,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 252,
+   "priceEur": 24090
+  },
+  "registrations": 208,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-s-2016",
+  "brand": "Ducati",
+  "model": "XDiavel S",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 246,
+   "wheelbaseMm": 1630,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 252,
+   "priceEur": 26690
+  },
+  "registrations": 286,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

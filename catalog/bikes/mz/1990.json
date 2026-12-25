@@ -1,0 +1,180 @@
+[
+ {
+  "id": "mz-500-r-1993",
+  "brand": "MZ",
+  "model": "500 R",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 494,
+   "cylinders": 1,
+   "powerKw": 25,
+   "weightKg": 165,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-baghira-1998",
+  "brand": "MZ",
+  "model": "Baghira",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 176,
+   "dryWeightKg": 158,
+   "seatHeightMm": 930,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): MZ Baghira/Mastiff",
+    "url": "https://fr.wikipedia.org/wiki/MZ_Baghira%2FMastiff",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-150-1990",
+  "brand": "MZ",
+  "model": "ETZ 150",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 143,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 121,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 105
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-251-1990",
+  "brand": "MZ",
+  "model": "ETZ 251",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 243,
+   "cylinders": 1,
+   "powerKw": 15.4,
+   "weightKg": 150,
+   "wheelbaseMm": 1340
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-301-1992",
+  "brand": "MZ",
+  "model": "ETZ 301",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 291,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 132,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-skorpion-sport-1994",
+  "brand": "MZ",
+  "model": "Skorpion Sport",
+  "yearFrom": 1994,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 196,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-skorpion-tour-1994",
+  "brand": "MZ",
+  "model": "Skorpion Tour",
+  "yearFrom": 1994,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 196,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

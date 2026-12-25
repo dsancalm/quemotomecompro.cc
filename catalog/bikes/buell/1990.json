@@ -1,0 +1,202 @@
+[
+ {
+  "id": "buell-eb1-1998",
+  "brand": "Buell",
+  "model": "EB1",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 214,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-lightning-1996",
+  "brand": "Buell",
+  "model": "Lightning",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 212,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 200
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-m2-cyclone-1997",
+  "brand": "Buell",
+  "model": "M2 Cyclone",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 60,
+   "weightKg": 222,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-m2-cyclone-1999",
+  "brand": "Buell",
+  "model": "M2 Cyclone",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 229,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-s1-lightning-1996",
+  "brand": "Buell",
+  "model": "S1 Lightning",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "finalDrive": "belt",
+   "powerKw": 60,
+   "weightKg": 219,
+   "dryWeightKg": 195,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Buell S1 Lightning",
+    "url": "https://fr.wikipedia.org/wiki/Buell_S1_Lightning",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-s1-white-lightning-1998",
+  "brand": "Buell",
+  "model": "S1 White Lightning",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 224,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-s3t-thunderbolt-1997",
+  "brand": "Buell",
+  "model": "S3T Thunderbolt",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 60,
+   "weightKg": 239,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "buell-x1-lightning-1999",
+  "brand": "Buell",
+  "model": "X1 Lightning",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 224,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 210
+  },
+  "registrations": 226,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

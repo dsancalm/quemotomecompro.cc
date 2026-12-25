@@ -1,0 +1,110 @@
+[
+ {
+  "id": "bimota-db6-delirio-2006",
+  "brand": "Bimota",
+  "model": "DB6 Delirio",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 65,
+   "weightKg": 177,
+   "dryWeightKg": 177,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1430,
+   "tankL": 16
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota DB6",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_DB6",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-db6-delirio-2007",
+  "brand": "Bimota",
+  "model": "DB6 Delirio",
+  "yearFrom": 2007,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1078,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 177,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 228,
+   "priceEur": 13630
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-tesi-2-d-2006",
+  "brand": "Bimota",
+  "model": "Tesi 2/D",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "dryWeightKg": 150,
+   "seatHeightMm": 785,
+   "tankL": 16
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota Tesi",
+    "url": "https://en.wikipedia.org/wiki/Bimota_Tesi",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-tesi-3-d-2007",
+  "brand": "Bimota",
+  "model": "Tesi 3/D",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "dryWeightKg": 168,
+   "seatHeightMm": 850,
+   "tankL": 16
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota Tesi",
+    "url": "https://en.wikipedia.org/wiki/Bimota_Tesi",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

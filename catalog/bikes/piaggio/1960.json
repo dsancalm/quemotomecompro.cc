@@ -1,0 +1,25 @@
+[
+ {
+  "id": "piaggio-ciao-1967",
+  "brand": "Piaggio",
+  "model": "Ciao",
+  "yearFrom": 1967,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "dryWeightKg": 40,
+   "tankL": 2.8,
+   "consumptionL100Km": 2.1
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio Ciao",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Ciao",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

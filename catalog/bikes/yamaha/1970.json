@@ -1,0 +1,88 @@
+[
+ {
+  "id": "yamaha-rs-100t-1977",
+  "brand": "Yamaha",
+  "model": "RS-100T",
+  "yearFrom": 1977,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 97,
+   "dryWeightKg": 96,
+   "seatHeightMm": 780,
+   "tankL": 7.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha RS-100T",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_RS-100T",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sr400-1978",
+  "brand": "Yamaha",
+  "model": "SR400",
+  "yearFrom": 1978,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cooling": "air",
+   "torqueNm": 36.3,
+   "dryWeightKg": 158,
+   "seatHeightMm": 810,
+   "consumptionL100Km": 4.8
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha SR400 & SR500",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_SR400_%26_SR500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz125-1974",
+  "brand": "Yamaha",
+  "model": "YZ125",
+  "yearFrom": 1974,
+  "yearTo": 2026,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 94,
+   "dryWeightKg": 86,
+   "seatHeightMm": 998,
+   "tankL": 7.9
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZ125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzr500-1973",
+  "brand": "Yamaha",
+  "model": "YZR500",
+  "yearFrom": 1973,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 494.7
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZR500",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZR500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

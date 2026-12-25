@@ -1,0 +1,1368 @@
+[
+ {
+  "id": "qjmotor-atr-125-2024",
+  "brand": "QJMotor",
+  "model": "ATR 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10.8,
+   "weightKg": 140,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1345,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 105,
+   "priceEur": 4324
+  },
+  "registrations": 1789,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/atr-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-cov-125-2026",
+  "brand": "QJMotor",
+  "model": "COV 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 129,
+   "wheelbaseMm": 1430,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-cov-125-x-2026",
+  "brand": "QJMotor",
+  "model": "COV 125 X",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 129,
+   "wheelbaseMm": 1300,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-fort-125-2025",
+  "brand": "QJMotor",
+  "model": "Fort 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 160,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1450,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 734,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/fort-125n",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-fort-350-2024",
+  "brand": "QJMotor",
+  "model": "Fort 350",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "powerKw": 24.4,
+   "weightKg": 213,
+   "wheelbaseMm": 1565,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 316,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-fort-350-evo-2026",
+  "brand": "QJMotor",
+  "model": "Fort 350 Evo",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "powerKw": 22,
+   "weightKg": 187,
+   "wheelbaseMm": 1510,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-fort-4-2-2026",
+  "brand": "QJMotor",
+  "model": "Fort 4.2",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 394,
+   "powerKw": 31,
+   "weightKg": 208,
+   "wheelbaseMm": 1570,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-ltr-125-2024",
+  "brand": "QJMotor",
+  "model": "LTR 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1300,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 104,
+   "priceEur": 3299
+  },
+  "registrations": 339,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-mtx-125-2024",
+  "brand": "QJMotor",
+  "model": "MTX 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10.8,
+   "weightKg": 138,
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1335,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 105,
+   "priceEur": 3271
+  },
+  "registrations": 2594,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/mtx-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-sq-16-2025",
+  "brand": "QJMotor",
+  "model": "SQ 16",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 136,
+   "seatHeightMm": 799,
+   "wheelbaseMm": 1350,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 575,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/sq-16",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-sq-350-2026",
+  "brand": "QJMotor",
+  "model": "SQ 350",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "powerKw": 22,
+   "weightKg": 175,
+   "wheelbaseMm": 1495,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-125-j-2026",
+  "brand": "QJMotor",
+  "model": "SRK 125 J",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 141,
+   "wheelbaseMm": 1370,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-125-r-2024",
+  "brand": "QJMotor",
+  "model": "SRK 125 R",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 153,
+   "dryWeightKg": 153,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1360,
+   "tankL": 12.5,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 99,
+   "priceEur": 4674
+  },
+  "registrations": 262,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRK 125 R",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRK_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-125-s-2023",
+  "brand": "QJMotor",
+  "model": "SRK 125 S",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 143,
+   "dryWeightKg": 143,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1345,
+   "tankL": 10,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 105,
+   "priceEur": 3924
+  },
+  "registrations": 1537,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRK 125 S",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRK_125_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-400-2022",
+  "brand": "QJMotor",
+  "model": "SRK 400",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "powerKw": 30.5,
+   "weightKg": 186,
+   "wheelbaseMm": 1425,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-421-rr-2026",
+  "brand": "QJMotor",
+  "model": "SRK 421 RR",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 421,
+   "cylinders": 4,
+   "powerKw": 57,
+   "weightKg": 185,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 210,
+   "priceEur": 7074
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-550-2024",
+  "brand": "QJMotor",
+  "model": "SRK 550",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "cylinders": 2,
+   "powerKw": 41.2,
+   "weightKg": 190,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 180,
+   "priceEur": 6674
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-600-2025",
+  "brand": "QJMotor",
+  "model": "SRK 600",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "cylinders": 2,
+   "powerKw": 41.2,
+   "weightKg": 190,
+   "wheelbaseMm": 1420,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 180,
+   "priceEur": 7174
+  },
+  "registrations": 87,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-600-rs-2025",
+  "brand": "QJMotor",
+  "model": "SRK 600 RS",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "cylinders": 2,
+   "powerKw": 41.2,
+   "weightKg": 194,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 178,
+   "priceEur": 7674
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-700-2022",
+  "brand": "QJMotor",
+  "model": "SRK 700",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 196,
+   "wheelbaseMm": 1410,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 190,
+   "priceEur": 6699
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-800-2025",
+  "brand": "QJMotor",
+  "model": "SRK 800",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 778,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 207,
+   "wheelbaseMm": 1450,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 215,
+   "priceEur": 10174
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-800-rr-2024",
+  "brand": "QJMotor",
+  "model": "SRK 800 RR",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 778,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 211,
+   "wheelbaseMm": 1450,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 215,
+   "priceEur": 10174
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-921-2026",
+  "brand": "QJMotor",
+  "model": "SRK 921",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 921,
+   "cylinders": 4,
+   "powerKw": 94,
+   "weightKg": 223,
+   "wheelbaseMm": 1430,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 233,
+   "priceEur": 12374
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srk-921-rr-2025",
+  "brand": "QJMotor",
+  "model": "SRK 921 RR",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 921,
+   "cylinders": 4,
+   "powerKw": 94,
+   "weightKg": 225,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 235,
+   "priceEur": 15174
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-125-dx-2026",
+  "brand": "QJMotor",
+  "model": "SRT 125 DX",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 143,
+   "wheelbaseMm": 1440,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 99,
+   "priceEur": 4674
+  },
+  "registrations": 210,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-300-dx-2026",
+  "brand": "QJMotor",
+  "model": "SRT 300 DX",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 21,
+   "weightKg": 154,
+   "wheelbaseMm": 1440,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-450-rx-2026",
+  "brand": "QJMotor",
+  "model": "SRT 450 RX",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 196,
+   "wheelbaseMm": 1525,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 163,
+   "priceEur": 7074
+  },
+  "registrations": 167,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-500-x-2023",
+  "brand": "QJMotor",
+  "model": "SRT 500 X",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "powerKw": 35,
+   "weightKg": 235,
+   "wheelbaseMm": 1505,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 180,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-550-2023",
+  "brand": "QJMotor",
+  "model": "SRT 550",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "powerKw": 35,
+   "weightKg": 235,
+   "wheelbaseMm": 1505,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 150,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-600-sx-2025",
+  "brand": "QJMotor",
+  "model": "SRT 600 SX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "cylinders": 2,
+   "powerKw": 41.2,
+   "weightKg": 220,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1500,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 172,
+   "priceEur": 8174
+  },
+  "registrations": 628,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/srt-600-sx",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-700-2023",
+  "brand": "QJMotor",
+  "model": "SRT 700",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "powerKw": 54,
+   "weightKg": 235,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1505,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1
+  },
+  "registrations": 361,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/srt-700",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-700-sx-2025",
+  "brand": "QJMotor",
+  "model": "SRT 700 SX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 2,
+   "powerKw": 51.5,
+   "weightKg": 243,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 180,
+   "priceEur": 9674
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-700-x-2023",
+  "brand": "QJMotor",
+  "model": "SRT 700 X",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 240,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1505,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 190,
+   "priceEur": 9299
+  },
+  "registrations": 855,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/srt-700x",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-800-2022",
+  "brand": "QJMotor",
+  "model": "SRT 800",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 754,
+   "powerKw": 56,
+   "weightKg": 254,
+   "wheelbaseMm": 1540,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7
+  },
+  "registrations": 57,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-800-sx-2024",
+  "brand": "QJMotor",
+  "model": "SRT 800 SX",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 68,
+   "weightKg": 263,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 200,
+   "priceEur": 11399
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-800-x-2023",
+  "brand": "QJMotor",
+  "model": "SRT 800 X",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 754,
+   "powerKw": 56,
+   "weightKg": 260,
+   "wheelbaseMm": 1540,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7
+  },
+  "registrations": 93,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-900-s-2025",
+  "brand": "QJMotor",
+  "model": "SRT 900 S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "powerKw": 70,
+   "weightKg": 257,
+   "wheelbaseMm": 1540,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1
+  },
+  "registrations": 323,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srt-900-sx-2025",
+  "brand": "QJMotor",
+  "model": "SRT 900 SX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 264,
+   "wheelbaseMm": 1420,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 211,
+   "priceEur": 12474
+  },
+  "registrations": 329,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-12-2025",
+  "brand": "QJMotor",
+  "model": "SRV 12",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 10,
+   "weightKg": 166,
+   "dryWeightKg": 163,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1400,
+   "tankL": 13.5,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 153,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRV 12",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRV_12",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-125-2023",
+  "brand": "QJMotor",
+  "model": "SRV 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 150,
+   "dryWeightKg": 150,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1440,
+   "tankL": 14.7,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 105,
+   "priceEur": 3799
+  },
+  "registrations": 1443,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRV 125",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRV_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-300-2023",
+  "brand": "QJMotor",
+  "model": "SRV 300",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "powerKw": 22.6,
+   "weightKg": 164,
+   "wheelbaseMm": 1400,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-550-2022",
+  "brand": "QJMotor",
+  "model": "SRV 550",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 206,
+   "wheelbaseMm": 1440,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 165,
+   "priceEur": 6199
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-600-v-2024",
+  "brand": "QJMotor",
+  "model": "SRV 600 V",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 561,
+   "cylinders": 4,
+   "powerKw": 51,
+   "weightKg": 228,
+   "wheelbaseMm": 1580,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 180,
+   "priceEur": 9274
+  },
+  "registrations": 65,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-srv-600-v2-2026",
+  "brand": "QJMotor",
+  "model": "SRV 600 V2",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 35,
+   "weightKg": 201,
+   "dryWeightKg": 196,
+   "seatHeightMm": 705,
+   "wheelbaseMm": 1550,
+   "tankL": 16,
+   "topSpeedKmh": 160,
+   "priceEur": 7474
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRV 600 V2",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRV_600_V2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "qjmotor-trx-125-2023",
+  "brand": "QJMotor",
+  "model": "TRX 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.2,
+   "weightKg": 142,
+   "wheelbaseMm": 1360,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 314,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

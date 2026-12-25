@@ -1,0 +1,139 @@
+[
+ {
+  "id": "wottan-bot-125-2017",
+  "brand": "Wottan",
+  "model": "Bot 125",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.4,
+   "weightKg": 102,
+   "wheelbaseMm": 1305,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "wottan-gp1-125-2019",
+  "brand": "Wottan",
+  "model": "GP1 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.3,
+   "weightKg": 167,
+   "wheelbaseMm": 1420,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 100,
+   "priceEur": 4260
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "wottan-storm-125-2016",
+  "brand": "Wottan",
+  "model": "Storm 125",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.63,
+   "weightKg": 146,
+   "wheelbaseMm": 1560,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 4997,
+  "photo": {
+   "file": "wottan-storm125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wottan_Tato_Storm-X_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "wottan-storm-s-300-2019",
+  "brand": "Wottan",
+  "model": "Storm-S 300",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "powerKw": 19.5,
+   "weightKg": 177,
+   "wheelbaseMm": 1617,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 850,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "wottan-zn125t-y-2018",
+  "brand": "Wottan",
+  "model": "ZN125T-Y",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.4,
+   "weightKg": 112,
+   "wheelbaseMm": 1335,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 273,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

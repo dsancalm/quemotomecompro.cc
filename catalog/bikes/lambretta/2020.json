@@ -1,0 +1,165 @@
+[
+ {
+  "id": "lambretta-g350-special-2024",
+  "brand": "Lambretta",
+  "model": "G350 Special",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 173,
+   "wheelbaseMm": 1400,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 128,
+   "priceEur": 6817
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-j125-2026",
+  "brand": "Lambretta",
+  "model": "J125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9.6,
+   "weightKg": 139,
+   "wheelbaseMm": 1340,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-v125-special-2021",
+  "brand": "Lambretta",
+  "model": "V125 Special",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.4,
+   "weightKg": 134,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1340,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 99,
+   "priceEur": 3973
+  },
+  "registrations": 1016,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/lambretta/v125-special",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-x125-2024",
+  "brand": "Lambretta",
+  "model": "X125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.5,
+   "weightKg": 174,
+   "wheelbaseMm": 1370,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 95,
+   "priceEur": 5524
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lambretta-x300-2024",
+  "brand": "Lambretta",
+  "model": "X300",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 275,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 174,
+   "wheelbaseMm": 1370,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 128,
+   "priceEur": 6300
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

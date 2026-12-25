@@ -1,0 +1,27 @@
+[
+ {
+  "id": "royal-alloy-gp-125-2018",
+  "brand": "Royal Alloy",
+  "model": "GP 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.5,
+   "weightKg": 130,
+   "wheelbaseMm": 1390,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

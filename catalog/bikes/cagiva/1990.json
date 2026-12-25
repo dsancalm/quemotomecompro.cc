@@ -1,0 +1,564 @@
+[
+ {
+  "id": "cagiva-alazzurra-650-1990",
+  "brand": "Cagiva",
+  "model": "Alazzurra 650",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 202,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-canyon-500-1999",
+  "brand": "Cagiva",
+  "model": "Canyon 500",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 192,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-350-1990",
+  "brand": "Cagiva",
+  "model": "Elefant 350",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 197,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-650-1990",
+  "brand": "Cagiva",
+  "model": "Elefant 650",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 202,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-750-1990",
+  "brand": "Cagiva",
+  "model": "Elefant 750",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 50,
+   "weightKg": 207,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 750 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_750_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-750-1994",
+  "brand": "Cagiva",
+  "model": "Elefant 750",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 195,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 750 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_750_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-750-1995",
+  "brand": "Cagiva",
+  "model": "Elefant 750",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 50,
+   "weightKg": 195,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 750 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_750_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-750-1996",
+  "brand": "Cagiva",
+  "model": "Elefant 750",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 47,
+   "weightKg": 195,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 750 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_750_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-750-1997",
+  "brand": "Cagiva",
+  "model": "Elefant 750",
+  "yearFrom": 1997,
+  "yearTo": 2003,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 195,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 750 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_750_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-900-1990",
+  "brand": "Cagiva",
+  "model": "Elefant 900",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "weightKg": 227,
+   "dryWeightKg": 188,
+   "seatHeightMm": 896,
+   "wheelbaseMm": 1570,
+   "tankL": 24,
+   "topSpeedKmh": 185
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 900 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_900_Elefant",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Cagiva Elefant 900",
+    "url": "https://de.wikipedia.org/wiki/Cagiva_Elefant_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-elefant-900-1994",
+  "brand": "Cagiva",
+  "model": "Elefant 900",
+  "yearFrom": 1994,
+  "yearTo": 1998,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 50,
+   "weightKg": 231,
+   "dryWeightKg": 188,
+   "seatHeightMm": 896,
+   "wheelbaseMm": 1560,
+   "tankL": 24
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva 900 Elefant",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_900_Elefant",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-freccia-c12-1990",
+  "brand": "Cagiva",
+  "model": "Freccia C12",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 18,
+   "weightKg": 130,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Cagiva Freccia",
+    "url": "https://fr.wikipedia.org/wiki/Cagiva_Freccia",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-gran-canyon-900-1998",
+  "brand": "Cagiva",
+  "model": "Gran Canyon 900",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 237,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 83,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-mito-125-1990",
+  "brand": "Cagiva",
+  "model": "Mito 125",
+  "yearFrom": 1990,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 17,
+   "weightKg": 128,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1380,
+   "tankL": 14,
+   "topSpeedKmh": 164
+  },
+  "registrations": 139,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Cagiva Mito",
+    "url": "https://en.wikipedia.org/wiki/Cagiva_Mito",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Cagiva Mito",
+    "url": "https://de.wikipedia.org/wiki/Cagiva_Mito",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-mito-125-1992",
+  "brand": "Cagiva",
+  "model": "Mito 125",
+  "yearFrom": 1992,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 128,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-planet-125-1999",
+  "brand": "Cagiva",
+  "model": "Planet 125",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 135,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 115
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-river-600-1995",
+  "brand": "Cagiva",
+  "model": "River 600",
+  "yearFrom": 1995,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 601,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 162,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-t4-350-1992",
+  "brand": "Cagiva",
+  "model": "T4 350",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 147,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-w12-350-1992",
+  "brand": "Cagiva",
+  "model": "W12 350",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 343,
+   "cylinders": 1,
+   "powerKw": 23,
+   "weightKg": 167,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-w16-600-1995",
+  "brand": "Cagiva",
+  "model": "W16 600",
+  "yearFrom": 1995,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 601,
+   "cylinders": 1,
+   "weightKg": 162,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

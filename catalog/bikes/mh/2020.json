@@ -1,0 +1,265 @@
+[
+ {
+  "id": "mh-bogga-125-2022",
+  "brand": "MH",
+  "model": "Bogga 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 136,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 233,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-fasty-125-2021",
+  "brand": "MH",
+  "model": "Fasty 125",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.2,
+   "weightKg": 161,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-ryx-125-2020",
+  "brand": "MH",
+  "model": "RYX 125",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 141,
+   "wheelbaseMm": 1435
+  },
+  "registrations": 159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-ryx-125-sm-2021",
+  "brand": "MH",
+  "model": "RYX 125 SM",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 141,
+   "wheelbaseMm": 1435
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-tray-125-2023",
+  "brand": "MH",
+  "model": "Tray 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.3,
+   "weightKg": 160,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 1927,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mh-motorcycles/tray-125-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mh-vince-125-2022",
+  "brand": "MH",
+  "model": "Vince 125",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.4,
+   "weightKg": 110,
+   "wheelbaseMm": 1305
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-viro-350-2023",
+  "brand": "MH",
+  "model": "Viro 350",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 333,
+   "powerKw": 20,
+   "weightKg": 208,
+   "wheelbaseMm": 1548,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 139,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-vr10-125-2022",
+  "brand": "MH",
+  "model": "VR10 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.7,
+   "weightKg": 155,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1343
+  },
+  "registrations": 1607,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mh-motorcycles/vr10",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mh-vrs-125-2025",
+  "brand": "MH",
+  "model": "VRS 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.7,
+   "weightKg": 158,
+   "wheelbaseMm": 1322
+  },
+  "registrations": 116,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-vrt-125-2024",
+  "brand": "MH",
+  "model": "VRT 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.7,
+   "weightKg": 138,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 403,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-xrt-125-2023",
+  "brand": "MH",
+  "model": "XRT 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.3,
+   "weightKg": 160,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 114,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "livewire-one-2023",
+  "brand": "LiveWire",
+  "model": "One",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1490,
+   "rangeKm": 158,
+   "topSpeedKmh": 177,
+   "priceEur": 25389
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "livewire-s2-alpinista-2025",
+  "brand": "LiveWire",
+  "model": "S2 Alpinista",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1450,
+   "rangeKm": 122,
+   "topSpeedKmh": 159,
+   "priceEur": 19148
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "livewire-s2-del-mar-2024",
+  "brand": "LiveWire",
+  "model": "S2 Del Mar",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1470,
+   "rangeKm": 111,
+   "topSpeedKmh": 163,
+   "priceEur": 18790
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "livewire-s2-mulholland-2025",
+  "brand": "LiveWire",
+  "model": "S2 Mulholland",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1480,
+   "rangeKm": 122,
+   "topSpeedKmh": 159,
+   "priceEur": 19753
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,209 @@
+[
+ {
+  "id": "cfmoto-250nk-2018",
+  "brand": "CFMoto",
+  "model": "250NK",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 19.5,
+   "weightKg": 151,
+   "wheelbaseMm": 1360,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-400nk-2017",
+  "brand": "CFMoto",
+  "model": "400NK",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 2,
+   "powerKw": 29.5,
+   "weightKg": 206,
+   "wheelbaseMm": 1415,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 155,
+   "priceEur": 5349
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650gt-2019",
+  "brand": "CFMoto",
+  "model": "650GT",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 226,
+   "wheelbaseMm": 1415,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 170,
+   "priceEur": 7650
+  },
+  "registrations": 125,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650mt-2018",
+  "brand": "CFMoto",
+  "model": "650MT",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 218,
+   "wheelbaseMm": 1425,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 170,
+   "priceEur": 7250
+  },
+  "registrations": 226,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650nk-2018",
+  "brand": "CFMoto",
+  "model": "650NK",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 206,
+   "wheelbaseMm": 1415,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 170,
+   "priceEur": 6750
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650tk-2016",
+  "brand": "CFMoto",
+  "model": "650TK",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "powerKw": 45,
+   "weightKg": 229,
+   "wheelbaseMm": 1415,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650tr-2015",
+  "brand": "CFMoto",
+  "model": "650TR",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "powerKw": 45,
+   "weightKg": 229,
+   "wheelbaseMm": 1415,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

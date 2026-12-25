@@ -1,0 +1,77 @@
+[
+ {
+  "id": "hyosung-gv125s-2021",
+  "brand": "Hyosung",
+  "model": "GV125S",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 9.9,
+   "weightKg": 165,
+   "dryWeightKg": 165,
+   "seatHeightMm": 710,
+   "wheelbaseMm": 1425,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 98,
+   "priceEur": 5299
+  },
+  "registrations": 696,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Hyosung GV125S Bobber",
+    "url": "https://fr.wikipedia.org/wiki/Hyosung_GV125S_Bobber",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-gv300s-2020",
+  "brand": "Hyosung",
+  "model": "GV300S",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "cylinders": 2,
+   "powerKw": 22,
+   "weightKg": 172,
+   "wheelbaseMm": 1425,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 135,
+   "priceEur": 5999
+  },
+  "registrations": 202,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

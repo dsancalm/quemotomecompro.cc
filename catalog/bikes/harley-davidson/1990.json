@@ -1,0 +1,2577 @@
+[
+ {
+  "id": "harley-davidson-bad-boy-1994",
+  "brand": "Harley-Davidson",
+  "model": "Bad Boy",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 287,
+   "wheelbaseMm": 1690
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-bad-boy-1997",
+  "brand": "Harley-Davidson",
+  "model": "Bad Boy",
+  "yearFrom": 1997,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 300,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 150
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-1999",
+  "brand": "Harley-Davidson",
+  "model": "Dyna",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 307,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-convertible-1994",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Convertible",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 289,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-convertible-1995",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Convertible",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 289,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-convertible-1996",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Convertible",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 295,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-daytona-1991",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Daytona",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 279,
+   "wheelbaseMm": 1670
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-sturgis-1990",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Sturgis",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 278,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-super-glide-1995",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Super Glide",
+  "yearFrom": 1995,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 278,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 160
+  },
+  "registrations": 335,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-super-glide-1998",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Super Glide",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1448,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 299,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-super-glide-custom-1992",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Super Glide Custom",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 279,
+   "wheelbaseMm": 1670
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-dyna-super-glide-sport-1998",
+  "brand": "Harley-Davidson",
+  "model": "Dyna Super Glide Sport",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 299,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 170
+  },
+  "registrations": 552,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 65.7,
+   "weightKg": 343,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 337,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1994",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 51,
+   "weightKg": 343,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1994-1449cc",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 349,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1995",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 343,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1996",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1996,
+  "yearTo": 2004,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 355,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-classic-1999",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Classic",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1450,
+   "cylinders": 2,
+   "powerKw": 53,
+   "weightKg": 365,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-police-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Police",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 48.8,
+   "weightKg": 337,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 145
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-sport-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Sport",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 337,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-sport-1991",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Sport",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 337,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-standard-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Standard",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 340,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-standard-1996",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Standard",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 335,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 145
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-standard-1998",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Standard",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1448,
+   "cylinders": 2,
+   "powerKw": 59,
+   "weightKg": 353,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-ultra-classic-1990",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Ultra Classic",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 337,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-ultra-classic-1992",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Ultra Classic",
+  "yearFrom": 1992,
+  "yearTo": 1993,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 337,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-ultra-classic-1994",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Ultra Classic",
+  "yearFrom": 1994,
+  "yearTo": 2001,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 367,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 121,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-ultra-classic-1999",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Ultra Classic",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 379,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 180
+  },
+  "registrations": 391,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-1990",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "finalDrive": "belt",
+   "powerKw": 35,
+   "weightKg": 245,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 190
+  },
+  "registrations": 518,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Harley-Davidson Fat Boy",
+    "url": "https://fr.wikipedia.org/wiki/Harley-Davidson_Fat_Boy",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-1994",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 1994,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 302,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 130
+  },
+  "registrations": 780,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-1999",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 48,
+   "weightKg": 320,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 180
+  },
+  "registrations": 1795,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1990",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 302,
+   "wheelbaseMm": 1620
+  },
+  "registrations": 181,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1991",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1991,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 302,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 148
+  },
+  "registrations": 642,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1994",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1994,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 329,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 190
+  },
+  "registrations": 777,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1998",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 309,
+   "wheelbaseMm": 1620
+  },
+  "registrations": 131,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1999",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 307,
+   "wheelbaseMm": 1620
+  },
+  "registrations": 165,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-classic-1999-1449cc",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Classic",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 329,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 160
+  },
+  "registrations": 1551,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-special-1992",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Special",
+  "yearFrom": 1992,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 367,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-special-1993",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Special",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 367,
+   "wheelbaseMm": 1640,
+   "topSpeedKmh": 190
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-softail-special-1994",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Softail Special",
+  "yearFrom": 1994,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 329,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 302,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-springer-1996",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Springer",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 330,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-springer-1997",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Springer",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 330,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 190
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-springer-1997-1449cc",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Springer",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 334,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 190
+  },
+  "registrations": 150,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-springer-1998",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Springer",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 48.9,
+   "weightKg": 330,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 155
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-springer-1999",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Springer",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 330,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-1990",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 272,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 145
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-1992",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 272,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-1995",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 278,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-1999",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 300,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 170
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-custom-1990",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider Custom",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 272,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-custom-1991",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider Custom",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 268,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-mt350-1993",
+  "brand": "Harley-Davidson",
+  "model": "MT350",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "cooling": "air",
+   "powerKw": 22,
+   "weightKg": 177,
+   "dryWeightKg": 160,
+   "wheelbaseMm": 1450,
+   "tankL": 13,
+   "topSpeedKmh": 127
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Harley-Davidson MT350E",
+    "url": "https://fr.wikipedia.org/wiki/Harley-Davidson_MT350E",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-night-train-1998",
+  "brand": "Harley-Davidson",
+  "model": "Night Train",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 300,
+   "wheelbaseMm": 1690
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-night-train-1999",
+  "brand": "Harley-Davidson",
+  "model": "Night Train",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 299,
+   "wheelbaseMm": 1700,
+   "topSpeedKmh": 170,
+   "priceEur": 20310
+  },
+  "registrations": 546,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-1998",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 356,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-1994",
+  "brand": "Harley-Davidson",
+  "model": "Road King",
+  "yearFrom": 1994,
+  "yearTo": 2006,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 321,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 150
+  },
+  "registrations": 536,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-1998",
+  "brand": "Harley-Davidson",
+  "model": "Road King",
+  "yearFrom": 1998,
+  "yearTo": 2007,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 345,
+   "wheelbaseMm": 1610,
+   "topSpeedKmh": 171,
+   "priceEur": 21950
+  },
+  "registrations": 706,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-classic-1997",
+  "brand": "Harley-Davidson",
+  "model": "Road King Classic",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 342,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 150
+  },
+  "registrations": 190,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-classic-1998",
+  "brand": "Harley-Davidson",
+  "model": "Road King Classic",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 340,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 170
+  },
+  "registrations": 1375,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-police-1996",
+  "brand": "Harley-Davidson",
+  "model": "Road King Police",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 337,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-police-1997",
+  "brand": "Harley-Davidson",
+  "model": "Road King Police",
+  "yearFrom": 1997,
+  "yearTo": 1999,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 340,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-1991",
+  "brand": "Harley-Davidson",
+  "model": "Softail",
+  "yearFrom": 1991,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 290,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-1999",
+  "brand": "Harley-Davidson",
+  "model": "Softail",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 327,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 158
+  },
+  "registrations": 147,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-custom-1990",
+  "brand": "Harley-Davidson",
+  "model": "Softail Custom",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 287,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 145
+  },
+  "registrations": 318,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-custom-1994",
+  "brand": "Harley-Davidson",
+  "model": "Softail Custom",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 287,
+   "wheelbaseMm": 1690
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-custom-1995",
+  "brand": "Harley-Davidson",
+  "model": "Softail Custom",
+  "yearFrom": 1995,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 287,
+   "wheelbaseMm": 1690
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-custom-1997",
+  "brand": "Harley-Davidson",
+  "model": "Softail Custom",
+  "yearFrom": 1997,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 287,
+   "wheelbaseMm": 1690,
+   "priceEur": 17068
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-slim-1993",
+  "brand": "Harley-Davidson",
+  "model": "Softail Slim",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 58,
+   "weightKg": 290,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-1990",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 287,
+   "wheelbaseMm": 1670,
+   "topSpeedKmh": 160
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-1992",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 1992,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 288,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 125
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-1993",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 305,
+   "wheelbaseMm": 1640,
+   "topSpeedKmh": 145
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-1994",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 305,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-1996",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 308,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 153
+  },
+  "registrations": 139,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sport-glide-1990",
+  "brand": "Harley-Davidson",
+  "model": "Sport Glide",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 283,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1990",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1179,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 214,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1991",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1991,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1179,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 220,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 102,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1993",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1179,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 220,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1994",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 229,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1997",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 242,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-custom-1995",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200 Custom",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 235,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 160
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-sport-1995",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200 Sport",
+  "yearFrom": 1995,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 242,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 189,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-1990",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 883,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 221,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 156
+  },
+  "registrations": 466,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-1998",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 883,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 237,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 190
+  },
+  "registrations": 193,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-custom-1998",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883 Custom",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 883,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 242,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-hugger-1990",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883 Hugger",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 869,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 217,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-hugger-1991",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883 Hugger",
+  "yearFrom": 1991,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 883,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 227,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 145
+  },
+  "registrations": 361,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-883-hugger-1998",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 883 Hugger",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 883,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 237,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-springer-softail-1990",
+  "brand": "Harley-Davidson",
+  "model": "Springer Softail",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 294,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 145
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-springer-softail-1991",
+  "brand": "Harley-Davidson",
+  "model": "Springer Softail",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 294,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 140,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-springer-softail-1995",
+  "brand": "Harley-Davidson",
+  "model": "Springer Softail",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 290,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-super-glide-1990",
+  "brand": "Harley-Davidson",
+  "model": "Super Glide",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 268,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-super-glide-1991",
+  "brand": "Harley-Davidson",
+  "model": "Super Glide",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 268,
+   "wheelbaseMm": 1610,
+   "topSpeedKmh": 168
+  },
+  "registrations": 118,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-tour-glide-1990",
+  "brand": "Harley-Davidson",
+  "model": "Tour Glide",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 336,
+   "wheelbaseMm": 1540
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-touring-1990",
+  "brand": "Harley-Davidson",
+  "model": "Touring",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 268,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 145
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-touring-1994",
+  "brand": "Harley-Davidson",
+  "model": "Touring",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 329,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-touring-1997",
+  "brand": "Harley-Davidson",
+  "model": "Touring",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 342,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-touring-1998",
+  "brand": "Harley-Davidson",
+  "model": "Touring",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 337,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-touring-1999",
+  "brand": "Harley-Davidson",
+  "model": "Touring",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1449,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 352,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1992",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 281,
+   "wheelbaseMm": 1690,
+   "topSpeedKmh": 145
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1995",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 281,
+   "wheelbaseMm": 1680
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1996",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1340,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 281,
+   "wheelbaseMm": 1680
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1997",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 302,
+   "wheelbaseMm": 1680
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1998",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1338,
+   "cylinders": 2,
+   "powerKw": 48,
+   "weightKg": 295,
+   "wheelbaseMm": 1680,
+   "topSpeedKmh": 160
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-wide-glide-1999",
+  "brand": "Harley-Davidson",
+  "model": "Wide Glide",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1448,
+   "cylinders": 2,
+   "powerKw": 62,
+   "weightKg": 309,
+   "wheelbaseMm": 1680
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

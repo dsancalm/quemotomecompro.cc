@@ -1,0 +1,163 @@
+[
+ {
+  "id": "victory-hammer-2007",
+  "brand": "Victory",
+  "model": "Hammer",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1634,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 311,
+   "wheelbaseMm": 1690,
+   "topSpeedKmh": 193,
+   "priceEur": 16998
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-jackpot-2007",
+  "brand": "Victory",
+  "model": "Jackpot",
+  "yearFrom": 2007,
+  "yearTo": 2008,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1634,
+   "cylinders": 2,
+   "powerKw": 62,
+   "weightKg": 315,
+   "wheelbaseMm": 1690
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-kingpin-2002",
+  "brand": "Victory",
+  "model": "Kingpin",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1507,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 312,
+   "wheelbaseMm": 1670
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-vegas-2006",
+  "brand": "Victory",
+  "model": "Vegas",
+  "yearFrom": 2006,
+  "yearTo": 2015,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 70.4,
+   "weightKg": 296,
+   "wheelbaseMm": 1710,
+   "topSpeedKmh": 193,
+   "priceEur": 14997
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-vegas-8-ball-2006",
+  "brand": "Victory",
+  "model": "Vegas 8-Ball",
+  "yearFrom": 2006,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1634,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 298,
+   "wheelbaseMm": 1710
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-vision-2008",
+  "brand": "Victory",
+  "model": "Vision",
+  "yearFrom": 2008,
+  "yearTo": 2018,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 61,
+   "weightKg": 404,
+   "wheelbaseMm": 1670,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "priceEur": 27499
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

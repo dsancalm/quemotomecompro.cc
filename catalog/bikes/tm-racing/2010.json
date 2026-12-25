@@ -1,0 +1,181 @@
+[
+ {
+  "id": "tm-racing-125-2t-2015",
+  "brand": "TM Racing",
+  "model": "125 2T",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 5.5,
+   "weightKg": 185,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 97,
+   "priceEur": 9743
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-144-2t-2015",
+  "brand": "TM Racing",
+  "model": "144 2T",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 143,
+   "powerKw": 7,
+   "weightKg": 185,
+   "wheelbaseMm": 1495
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-250-2t-2015",
+  "brand": "TM Racing",
+  "model": "250 2T",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 8.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1495
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-250-4t-2015",
+  "brand": "TM Racing",
+  "model": "250 4T",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "powerKw": 19,
+   "weightKg": 205,
+   "wheelbaseMm": 1495
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-300-2t-2016",
+  "brand": "TM Racing",
+  "model": "300 2T",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 190,
+   "wheelbaseMm": 1495,
+   "priceEur": 7202
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-300-2t-2018",
+  "brand": "TM Racing",
+  "model": "300 2T",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 115,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 104,
+   "priceEur": 6197
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "tm-racing-450-4t-2015",
+  "brand": "TM Racing",
+  "model": "450 4T",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "powerKw": 22,
+   "weightKg": 205,
+   "wheelbaseMm": 1495,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

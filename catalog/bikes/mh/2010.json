@@ -1,0 +1,398 @@
+[
+ {
+  "id": "mh-bogga-125-2017",
+  "brand": "MH",
+  "model": "Bogga 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 136,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 584,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mh-motorcycles/bogga-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mh-duna-125-2015",
+  "brand": "MH",
+  "model": "Duna 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 6,
+   "weightKg": 108,
+   "wheelbaseMm": 1345
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-evo-4-125-2017",
+  "brand": "MH",
+  "model": "Evo 4 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-mh7-naked-125-2014",
+  "brand": "MH",
+  "model": "MH7 Naked 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 7.5,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-mh7-naked-125-2016",
+  "brand": "MH",
+  "model": "MH7 Naked 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 6,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-mhx-125-2018",
+  "brand": "MH",
+  "model": "MHX 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 132,
+   "wheelbaseMm": 1405
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-nk3-125-2016",
+  "brand": "MH",
+  "model": "NK3 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.1,
+   "weightKg": 134,
+   "wheelbaseMm": 1355
+  },
+  "registrations": 101,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-nkr-125-2019",
+  "brand": "MH",
+  "model": "NKR 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-nkz-125-2017",
+  "brand": "MH",
+  "model": "NKZ 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 151,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-ranger-125-2015",
+  "brand": "MH",
+  "model": "Ranger 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.6,
+   "weightKg": 125,
+   "wheelbaseMm": 1425
+  },
+  "registrations": 132,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-revenge-125-2019",
+  "brand": "MH",
+  "model": "Revenge 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 220,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-rx1-125-2017",
+  "brand": "MH",
+  "model": "RX1 125",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.6,
+   "weightKg": 162,
+   "wheelbaseMm": 1370,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-street-125-2015",
+  "brand": "MH",
+  "model": "Street 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.35,
+   "weightKg": 126,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-vince-125-2018",
+  "brand": "MH",
+  "model": "Vince 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.5,
+   "weightKg": 118,
+   "wheelbaseMm": 1305
+  },
+  "registrations": 228,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-wyn-125-2017",
+  "brand": "MH",
+  "model": "Wyn 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-wyn-cross-125-2017",
+  "brand": "MH",
+  "model": "Wyn Cross 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 93,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mh-zii-125-2017",
+  "brand": "MH",
+  "model": "ZII 125",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 141,
+   "wheelbaseMm": 1330,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

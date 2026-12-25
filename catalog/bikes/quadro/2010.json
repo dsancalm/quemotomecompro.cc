@@ -1,0 +1,173 @@
+[
+ {
+  "id": "quadro-oxygen-2019",
+  "brand": "Quadro",
+  "model": "Oxygen",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1289,
+   "rangeKm": 81
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-quadro3-2016",
+  "brand": "Quadro",
+  "model": "Quadro3",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "powerKw": 19.8,
+   "weightKg": 208,
+   "wheelbaseMm": 1560,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-quadro3-2017",
+  "brand": "Quadro",
+  "model": "Quadro3",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "powerKw": 21.2,
+   "weightKg": 220,
+   "wheelbaseMm": 1560,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-quadro4-2016",
+  "brand": "Quadro",
+  "model": "Quadro4",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "powerKw": 21.2,
+   "weightKg": 279,
+   "wheelbaseMm": 1580,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-quadro4-2017",
+  "brand": "Quadro",
+  "model": "Quadro4",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "powerKw": 22.9,
+   "weightKg": 281,
+   "wheelbaseMm": 1580,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-qv3-2018",
+  "brand": "Quadro",
+  "model": "QV3",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "powerKw": 21.2,
+   "weightKg": 220,
+   "wheelbaseMm": 1560,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 461,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "quadro-qv4-2018",
+  "brand": "Quadro",
+  "model": "QV4",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "powerKw": 23.8,
+   "weightKg": 281,
+   "wheelbaseMm": 1580,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

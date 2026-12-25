@@ -1,0 +1,64 @@
+[
+ {
+  "id": "jawa-350-1990",
+  "brand": "Jawa",
+  "model": "350",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 343,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 19,
+   "weightKg": 161,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 235,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Jawa 350",
+    "url": "https://es.wikipedia.org/wiki/Jawa_350",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "jawa-350-1998",
+  "brand": "Jawa",
+  "model": "350",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 343,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 19,
+   "weightKg": 152,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Jawa 350",
+    "url": "https://es.wikipedia.org/wiki/Jawa_350",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

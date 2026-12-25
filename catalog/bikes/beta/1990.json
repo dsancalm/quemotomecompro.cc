@@ -1,0 +1,71 @@
+[
+ {
+  "id": "beta-techno-1994",
+  "brand": "Beta",
+  "model": "Techno",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 1,
+   "weightKg": 91,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-techno-1996",
+  "brand": "Beta",
+  "model": "Techno",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 1,
+   "weightKg": 91,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-zero-1991",
+  "brand": "Beta",
+  "model": "Zero",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 261,
+   "cylinders": 1,
+   "weightKg": 100,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

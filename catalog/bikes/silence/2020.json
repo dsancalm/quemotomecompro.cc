@@ -1,0 +1,111 @@
+[
+ {
+  "id": "silence-s02-2020",
+  "brand": "Silence",
+  "model": "S02",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1435,
+   "rangeKm": 127,
+   "topSpeedKmh": 90,
+   "priceEur": 5793
+  },
+  "registrations": 5690,
+  "photo": {
+   "file": "silence-s02.webp",
+   "author": "Matti Blume",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02,_Barcelona_(P1170638).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/silence/s02",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "silence-s02-2026",
+  "brand": "Silence",
+  "model": "S02",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1470,
+   "rangeKm": 138
+  },
+  "registrations": 453,
+  "photo": {
+   "file": "silence-s02.webp",
+   "author": "Matti Blume",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02,_Barcelona_(P1170638).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "silence-seat-mo-125-2020",
+  "brand": "Silence",
+  "model": "SEAT MÓ 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1427,
+   "rangeKm": 133
+  },
+  "registrations": 2359,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "silence-seat-mo-125-performance-2023",
+  "brand": "Silence",
+  "model": "SEAT MÓ 125 Performance",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1427,
+   "rangeKm": 133
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

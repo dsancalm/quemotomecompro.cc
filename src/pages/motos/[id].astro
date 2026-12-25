@@ -46,6 +46,13 @@ const specs = SPEC_KEYS.flatMap((key) => {
       ))
     }
   </dl>
+  {
+    bike.specs.co2GKm && (
+      <p class="mt-2 text-sm text-zinc-400">
+        El consumo está calculado a partir del CO₂ homologado.
+      </p>
+    )
+  }
   <h2 class="mt-8 font-semibold">Fuentes</h2>
   <ul>
     {

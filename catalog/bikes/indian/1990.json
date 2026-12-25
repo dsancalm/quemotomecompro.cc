@@ -1,0 +1,32 @@
+[
+ {
+  "id": "indian-chief-1999",
+  "brand": "Indian",
+  "model": "Chief",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1442,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 65,
+   "weightKg": 301,
+   "wheelbaseMm": 1720
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Chief (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

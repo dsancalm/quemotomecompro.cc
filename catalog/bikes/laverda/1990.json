@@ -1,0 +1,195 @@
+[
+ {
+  "id": "laverda-650-1993",
+  "brand": "Laverda",
+  "model": "650",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 668,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 197,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-650-formula-1996",
+  "brand": "Laverda",
+  "model": "650 Formula",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 668,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 197,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-668-1996",
+  "brand": "Laverda",
+  "model": "668",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 668,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 197,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-750-1997",
+  "brand": "Laverda",
+  "model": "750",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 2,
+   "powerKw": 56,
+   "weightKg": 207,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-750-s-1998",
+  "brand": "Laverda",
+  "model": "750 S",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 2,
+   "powerKw": 56,
+   "weightKg": 207,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 213
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-750-s-formula-1998",
+  "brand": "Laverda",
+  "model": "750 S Formula",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 207,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-750-s-formula-1999",
+  "brand": "Laverda",
+  "model": "750 S Formula",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 192,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "laverda-or-600-atlas-1990",
+  "brand": "Laverda",
+  "model": "OR 600 Atlas",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 572,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 207,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

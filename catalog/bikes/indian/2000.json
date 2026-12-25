@@ -1,0 +1,179 @@
+[
+ {
+  "id": "indian-chief-2002",
+  "brand": "Indian",
+  "model": "Chief",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1639,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 63,
+   "weightKg": 325,
+   "wheelbaseMm": 1740,
+   "topSpeedKmh": 172
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Chief (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-2003",
+  "brand": "Indian",
+  "model": "Chief",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1639,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 63,
+   "weightKg": 347,
+   "wheelbaseMm": 1730
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Chief (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-2004",
+  "brand": "Indian",
+  "model": "Chief",
+  "yearFrom": 2004,
+  "yearTo": 2015,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1643,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 25,
+   "weightKg": 337,
+   "wheelbaseMm": 1730,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Chief (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Chief_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chief-vintage-2003",
+  "brand": "Indian",
+  "model": "Chief Vintage",
+  "yearFrom": 2003,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1639,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 337,
+   "wheelbaseMm": 1740
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-scout-2001",
+  "brand": "Indian",
+  "model": "Scout",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1442,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 56,
+   "weightKg": 287,
+   "seatHeightMm": 673,
+   "wheelbaseMm": 1700
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian Scout (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Indian_Scout_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-spirit-2001",
+  "brand": "Indian",
+  "model": "Spirit",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1442,
+   "cylinders": 2,
+   "powerKw": 63,
+   "weightKg": 290,
+   "wheelbaseMm": 1700
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

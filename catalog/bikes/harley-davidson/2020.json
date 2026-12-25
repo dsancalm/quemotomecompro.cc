@@ -1,0 +1,1670 @@
+[
+ {
+  "id": "harley-davidson-breakout-2023",
+  "brand": "Harley-Davidson",
+  "model": "Breakout",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 310,
+   "wheelbaseMm": 1695,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 34815
+  },
+  "registrations": 225,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-pan-america-2024",
+  "brand": "Harley-Davidson",
+  "model": "CVO Pan America",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 299,
+   "wheelbaseMm": 1590,
+   "co2GKm": 134,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 220,
+   "priceEur": 33995
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-road-glide-2023",
+  "brand": "Harley-Davidson",
+  "model": "CVO Road Glide",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 86,
+   "weightKg": 393,
+   "wheelbaseMm": 1630,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 175,
+   "priceEur": 54995
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-road-glide-limited-2022",
+  "brand": "Harley-Davidson",
+  "model": "CVO Road Glide Limited",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 78,
+   "weightKg": 437,
+   "wheelbaseMm": 1630,
+   "co2GKm": 146,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 175,
+   "priceEur": 56495
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-road-glide-st-2024",
+  "brand": "Harley-Davidson",
+  "model": "CVO Road Glide ST",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 94,
+   "weightKg": 380,
+   "wheelbaseMm": 1630,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 190,
+   "priceEur": 57795
+  },
+  "registrations": 128,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-street-glide-2023",
+  "brand": "Harley-Davidson",
+  "model": "CVO Street Glide",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 86,
+   "weightKg": 380,
+   "wheelbaseMm": 1630,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 175,
+   "priceEur": 54995
+  },
+  "registrations": 157,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-street-glide-limited-2026",
+  "brand": "Harley-Davidson",
+  "model": "CVO Street Glide Limited",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 86,
+   "weightKg": 418,
+   "wheelbaseMm": 1630,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 175,
+   "priceEur": 66195
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-street-glide-st-2026",
+  "brand": "Harley-Davidson",
+  "model": "CVO Street Glide ST",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 94,
+   "weightKg": 370,
+   "wheelbaseMm": 1630,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 175,
+   "priceEur": 57895
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-highway-king-2023",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Highway King",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 385,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 46495
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-police-2024",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Police",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 383,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 175,
+   "priceEur": 35315
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-electra-glide-revival-2021",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Revival",
+  "yearFrom": 2021,
+  "yearTo": 2022,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 391,
+   "wheelbaseMm": 1625,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 35995
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-2023",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 317,
+   "wheelbaseMm": 1665,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 38495
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-2025",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 315,
+   "wheelbaseMm": 1650,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 33695
+  },
+  "registrations": 138,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-classic-2023",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Classic",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 330,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 175,
+   "priceEur": 38495
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-heritage-classic-2025",
+  "brand": "Harley-Davidson",
+  "model": "Heritage Classic",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 68,
+   "weightKg": 326,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 175,
+   "priceEur": 34445
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-hydra-glide-revival-2024",
+  "brand": "Harley-Davidson",
+  "model": "Hydra-Glide Revival",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 332,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 175,
+   "priceEur": 39995
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-2021",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider",
+  "yearFrom": 2021,
+  "yearTo": 2022,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 315,
+   "wheelbaseMm": 1620,
+   "priceEur": 22987
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-s-2022",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider S",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 308,
+   "wheelbaseMm": 1620,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 26895
+  },
+  "registrations": 225,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-s-2025",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 304,
+   "wheelbaseMm": 1620,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 27795
+  },
+  "registrations": 112,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-st-2022",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider ST",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 327,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1620,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 28495
+  },
+  "registrations": 419,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/low-rider-st-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-low-rider-st-2025",
+  "brand": "Harley-Davidson",
+  "model": "Low Rider ST",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 323,
+   "wheelbaseMm": 1620,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 32795
+  },
+  "registrations": 258,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-nightster-2022",
+  "brand": "Harley-Davidson",
+  "model": "Nightster",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 975,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 221,
+   "wheelbaseMm": 1545,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 180,
+   "priceEur": 18163
+  },
+  "registrations": 211,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-nightster-special-2023",
+  "brand": "Harley-Davidson",
+  "model": "Nightster Special",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 975,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 225,
+   "wheelbaseMm": 1545,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 180,
+   "priceEur": 19695
+  },
+  "registrations": 219,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-pan-america-1250-2020",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250",
+  "yearFrom": 2020,
+  "yearTo": 2020,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1250,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "torqueNm": 127.4,
+   "weightKg": 245,
+   "dryWeightKg": 229,
+   "seatHeightMm": 813
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Harley-Davidson Pan America",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-pan-america-1250-2021",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 245,
+   "wheelbaseMm": 1590,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 220,
+   "priceEur": 19327
+  },
+  "registrations": 230,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-pan-america-1250-limited-2026",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250 Limited",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 299,
+   "wheelbaseMm": 1590,
+   "co2GKm": 125,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 220,
+   "priceEur": 32495
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-pan-america-1250-special-2021",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250 Special",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 258,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1590,
+   "co2GKm": 129,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 220,
+   "priceEur": 24445
+  },
+  "registrations": 883,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/pan-america-1250-special",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-pan-america-1250-st-2025",
+  "brand": "Harley-Davidson",
+  "model": "Pan America 1250 ST",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 112,
+   "weightKg": 246,
+   "wheelbaseMm": 1580,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
+   "topSpeedKmh": 225,
+   "priceEur": 24095
+  },
+  "registrations": 96,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-2023",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide",
+  "yearFrom": 2023,
+  "yearTo": 2023,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 73,
+   "weightKg": 387,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 45495
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-2024",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 380,
+   "wheelbaseMm": 1630,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 40295
+  },
+  "registrations": 285,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-3-2026",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide 3",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "powerKw": 78,
+   "weightKg": 537,
+   "wheelbaseMm": 1720,
+   "co2GKm": 164,
+   "consumptionL100Km": 7.1
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-limited-2020",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide Limited",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 78,
+   "weightKg": 423,
+   "wheelbaseMm": 1625,
+   "co2GKm": 146,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 175,
+   "priceEur": 38110
+  },
+  "registrations": 57,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-limited-2024",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide Limited",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 423,
+   "wheelbaseMm": 1625,
+   "co2GKm": 146,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 175,
+   "priceEur": 41115
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-limited-2026",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide Limited",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 417,
+   "wheelbaseMm": 1630,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 44145
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-special-2023",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide Special",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 387,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 39744
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-st-2022",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide ST",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 382,
+   "wheelbaseMm": 1630,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 40495
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-king-special-2021",
+  "brand": "Harley-Davidson",
+  "model": "Road King Special",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 366,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 34595
+  },
+  "registrations": 300,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-2020",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 2020,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1745,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 297,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 15592
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-standard-2021",
+  "brand": "Harley-Davidson",
+  "model": "Softail Standard",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1745,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 297,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 16995
+  },
+  "registrations": 218,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-s-2021",
+  "brand": "Harley-Davidson",
+  "model": "Sportster S",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1252,
+   "cylinders": 2,
+   "powerKw": 90,
+   "weightKg": 228,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1520,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 225,
+   "priceEur": 20095
+  },
+  "registrations": 784,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sprint-2026",
+  "brand": "Harley-Davidson",
+  "model": "Sprint",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 440,
+   "cylinders": 1,
+   "powerKw": 20.3,
+   "weightKg": 189,
+   "wheelbaseMm": 1450,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 129,
+   "priceEur": 7175
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-bob-114-2021",
+  "brand": "Harley-Davidson",
+  "model": "Street Bob 114",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 297,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 19615
+  },
+  "registrations": 636,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-bob-2025",
+  "brand": "Harley-Davidson",
+  "model": "Street Bob",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 68,
+   "weightKg": 293,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 19845
+  },
+  "registrations": 237,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-2023",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide",
+  "yearFrom": 2023,
+  "yearTo": 2023,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 375,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 45295
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-2024",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 368,
+   "seatHeightMm": 715,
+   "wheelbaseMm": 1630,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 40295
+  },
+  "registrations": 370,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/street-glide",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-limited-2026",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide Limited",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 405,
+   "wheelbaseMm": 1630,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 44245
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-special-2021",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide Special",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 375,
+   "seatHeightMm": 690,
+   "wheelbaseMm": 1630,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 36140
+  },
+  "registrations": 461,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/street-glide-special",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-st-2022",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide ST",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 369,
+   "wheelbaseMm": 1630,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 40495
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-glide-ultra-2025",
+  "brand": "Harley-Davidson",
+  "model": "Street Glide Ultra",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1923,
+   "cylinders": 2,
+   "powerKw": 80,
+   "weightKg": 393,
+   "wheelbaseMm": 1630,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 175,
+   "priceEur": 42145
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-tri-glide-ultra-2023",
+  "brand": "Harley-Davidson",
+  "model": "Tri Glide Ultra",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "engineLayout": "v",
+   "powerKw": 65,
+   "weightKg": 561,
+   "wheelbaseMm": 1670,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Harley-Davidson Tri Glide Ultra Classic",
+    "url": "https://fr.wikipedia.org/wiki/Harley-Davidson_Tri_Glide_Ultra_Classic",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-x440-2023",
+  "brand": "Harley-Davidson",
+  "model": "X440",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 440,
+   "cooling": "oil",
+   "torqueNm": 38,
+   "tankL": 13.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Harley-Davidson X440",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_X440",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

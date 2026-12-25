@@ -15,6 +15,7 @@
     "typecheck": "astro check",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "catalog": "node pipeline/fetch.ts && node pipeline/build.ts && node pipeline/fetch-photos.ts && node pipeline/fetch-seats.ts && node pipeline/build.ts",
     "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react;react;react-dom;scheduler;tailwindcss' --json | node scripts/notices.ts"
   },
   "dependencies": {
@@ -35,6 +36,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "astro": "^7.5.3",
     "happy-dom": "^21.0.4",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2",

@@ -1,0 +1,347 @@
+[
+ {
+  "id": "skyteam-03-2003",
+  "brand": "Skyteam",
+  "model": "03",
+  "yearFrom": 2003,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 85,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 79,
+   "wheelbaseMm": 1070
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-03-2006",
+  "brand": "Skyteam",
+  "model": "03",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 79,
+   "wheelbaseMm": 1060
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-03-2008",
+  "brand": "Skyteam",
+  "model": "03",
+  "yearFrom": 2008,
+  "yearTo": 2014,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 79,
+   "wheelbaseMm": 1090,
+   "topSpeedKmh": 85,
+   "priceEur": 1200
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-07-2007",
+  "brand": "Skyteam",
+  "model": "07",
+  "yearFrom": 2007,
+  "yearTo": 2015,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 64,
+   "wheelbaseMm": 900,
+   "topSpeedKmh": 82,
+   "priceEur": 896
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-16-2009",
+  "brand": "Skyteam",
+  "model": "16",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 97,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 82,
+   "priceEur": 1375
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-dax-2005",
+  "brand": "Skyteam",
+  "model": "Dax",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 76,
+   "wheelbaseMm": 1080
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-dax-2005-107cc",
+  "brand": "Skyteam",
+  "model": "Dax",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 76,
+   "wheelbaseMm": 1080
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-dax-2009",
+  "brand": "Skyteam",
+  "model": "Dax",
+  "yearFrom": 2009,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 76,
+   "wheelbaseMm": 1080,
+   "topSpeedKmh": 89,
+   "priceEur": 1286
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-gorilla-2005",
+  "brand": "Skyteam",
+  "model": "Gorilla",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 69,
+   "wheelbaseMm": 900
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-gorilla-2005-123cc",
+  "brand": "Skyteam",
+  "model": "Gorilla",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 69,
+   "wheelbaseMm": 900
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-gorilla-2006",
+  "brand": "Skyteam",
+  "model": "Gorilla",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5.7,
+   "weightKg": 69,
+   "wheelbaseMm": 900,
+   "priceEur": 1286
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-monkey-2005",
+  "brand": "Skyteam",
+  "model": "Monkey",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 71,
+   "wheelbaseMm": 900
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-monkey-2006",
+  "brand": "Skyteam",
+  "model": "Monkey",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 64,
+   "wheelbaseMm": 900
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "skyteam-monkey-2006-107cc",
+  "brand": "Skyteam",
+  "model": "Monkey",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 64,
+   "wheelbaseMm": 900
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

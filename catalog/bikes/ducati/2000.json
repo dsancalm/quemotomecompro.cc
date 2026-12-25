@@ -1,0 +1,2176 @@
+[
+ {
+  "id": "ducati-1000-ss-2003",
+  "brand": "Ducati",
+  "model": "1000 SS",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 207,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 230
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1098-2007",
+  "brand": "Ducati",
+  "model": "1098",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 113,
+   "torqueNm": 120,
+   "weightKg": 196,
+   "dryWeightKg": 173,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1430,
+   "tankL": 15.5,
+   "topSpeedKmh": 275
+  },
+  "registrations": 263,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1098",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1098",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・1098",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB1098",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1098-r-2007",
+  "brand": "Ducati",
+  "model": "1098 R",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 125,
+   "weightKg": 191,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 290,
+   "priceEur": 40000
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1098-s-2007",
+  "brand": "Ducati",
+  "model": "1098 S",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 113,
+   "weightKg": 196,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 275
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1198-2009",
+  "brand": "Ducati",
+  "model": "1198",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 120,
+   "weightKg": 196,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 288,
+   "priceEur": 20300
+  },
+  "registrations": 75,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 1198",
+    "url": "https://en.wikipedia.org/wiki/Ducati_1198",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1198",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1198",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-1198-s-2009",
+  "brand": "Ducati",
+  "model": "1198 S",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 2,
+   "powerKw": 120,
+   "weightKg": 196,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 288,
+   "priceEur": 28290
+  },
+  "registrations": 103,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-620-sport-2003",
+  "brand": "Ducati",
+  "model": "620 Sport",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 618,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 195,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-620-ss-2004",
+  "brand": "Ducati",
+  "model": "620 SS",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 618,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 195,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-748-2001",
+  "brand": "Ducati",
+  "model": "748",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 213,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 250
+  },
+  "registrations": 168,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 748",
+    "url": "https://en.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 748",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-748-2002",
+  "brand": "Ducati",
+  "model": "748",
+  "yearFrom": 2002,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 227,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 250
+  },
+  "registrations": 191,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 748",
+    "url": "https://en.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 748",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-748-r-2000",
+  "brand": "Ducati",
+  "model": "748 R",
+  "yearFrom": 2000,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "powerKw": 78,
+   "weightKg": 210,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-749-2003",
+  "brand": "Ducati",
+  "model": "749",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 76,
+   "weightKg": 217,
+   "dryWeightKg": 199,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "tankL": 15.5,
+   "topSpeedKmh": 240
+  },
+  "registrations": 340,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 749",
+    "url": "https://en.wikipedia.org/wiki/Ducati_749",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 749",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_749",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-749-r-2004",
+  "brand": "Ducati",
+  "model": "749 R",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 87,
+   "weightKg": 213,
+   "dryWeightKg": 199,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 255
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 749",
+    "url": "https://en.wikipedia.org/wiki/Ducati_749",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-749-s-2003",
+  "brand": "Ducati",
+  "model": "749 S",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 210,
+   "dryWeightKg": 199,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 250
+  },
+  "registrations": 82,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 749",
+    "url": "https://en.wikipedia.org/wiki/Ducati_749",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-750-sport-2001",
+  "brand": "Ducati",
+  "model": "750 Sport",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "powerKw": 53,
+   "weightKg": 187,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-750-ss-2000",
+  "brand": "Ducati",
+  "model": "750 SS",
+  "yearFrom": 2000,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 207,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 171,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 750 Supersport",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_750_Supersport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-800-ss-2002",
+  "brand": "Ducati",
+  "model": "800 SS",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 202,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-848-2007",
+  "brand": "Ducati",
+  "model": "848",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 849,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 193,
+   "dryWeightKg": 168,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1430,
+   "tankL": 15,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 270,
+   "priceEur": 15790
+  },
+  "registrations": 482,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 848",
+    "url": "https://en.wikipedia.org/wiki/Ducati_848",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 848",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_848",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 848",
+    "url": "https://de.wikipedia.org/wiki/Ducati_848",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-900-ss-2000",
+  "brand": "Ducati",
+  "model": "900 SS",
+  "yearFrom": 2000,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "powerKw": 58,
+   "weightKg": 213,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 230
+  },
+  "registrations": 174,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-996-2000",
+  "brand": "Ducati",
+  "model": "996",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 83,
+   "weightKg": 225,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 103,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 996",
+    "url": "https://en.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 996",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-996-2001",
+  "brand": "Ducati",
+  "model": "996",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "torqueNm": 93,
+   "weightKg": 225,
+   "dryWeightKg": 198,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 260
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 996",
+    "url": "https://en.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 996",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-996-r-2001",
+  "brand": "Ducati",
+  "model": "996 R",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 101,
+   "weightKg": 185,
+   "seatHeightMm": 790
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Ducati 996R",
+    "url": "https://en.wikipedia.org/wiki/Ducati_996R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-996-s-2001",
+  "brand": "Ducati",
+  "model": "996 S",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 95,
+   "weightKg": 210,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-996-sps-2001",
+  "brand": "Ducati",
+  "model": "996 SPS",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 94,
+   "weightKg": 217,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 270
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-998-2002",
+  "brand": "Ducati",
+  "model": "998",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 119,
+   "weightKg": 207,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 998",
+    "url": "https://en.wikipedia.org/wiki/Ducati_998",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 998",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_998",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-998-2003",
+  "brand": "Ducati",
+  "model": "998",
+  "yearFrom": 2003,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "weightKg": 225,
+   "dryWeightKg": 198,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1410,
+   "tankL": 17,
+   "topSpeedKmh": 260
+  },
+  "registrations": 88,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 998",
+    "url": "https://en.wikipedia.org/wiki/Ducati_998",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 998",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_998",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-998-s-2002",
+  "brand": "Ducati",
+  "model": "998 S",
+  "yearFrom": 2002,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 101,
+   "weightKg": 195,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 275
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-999-2002",
+  "brand": "Ducati",
+  "model": "999",
+  "yearFrom": 2002,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 91,
+   "weightKg": 213,
+   "dryWeightKg": 199,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 265
+  },
+  "registrations": 235,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 999",
+    "url": "https://en.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 999",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 999",
+    "url": "https://de.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-999-2005",
+  "brand": "Ducati",
+  "model": "999",
+  "yearFrom": 2005,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "weightKg": 213,
+   "dryWeightKg": 199,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 270
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 999",
+    "url": "https://en.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 999",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 999",
+    "url": "https://de.wikipedia.org/wiki/Ducati_999",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-999-r-2003",
+  "brand": "Ducati",
+  "model": "999 R",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 2,
+   "powerKw": 106,
+   "weightKg": 206,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 270
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-999-s-2003",
+  "brand": "Ducati",
+  "model": "999 S",
+  "yearFrom": 2003,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 100,
+   "weightKg": 210,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 270
+  },
+  "registrations": 113,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-desmosedici-rr-2008",
+  "brand": "Ducati",
+  "model": "Desmosedici RR",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 990,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 133,
+   "weightKg": 201,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 297,
+   "priceEur": 71000
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Desmosedici RR",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Desmosedici_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Desmosedici GP",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Desmosedici_GP",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Desmosedici RR",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Desmosedici_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Desmosedici",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Desmosedici",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・デスモセディチ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%B9%E3%83%A2%E3%82%BB%E3%83%87%E3%82%A3%E3%83%81",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-gt-1000-2006",
+  "brand": "Ducati",
+  "model": "GT 1000",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 61,
+   "torqueNm": 91.2,
+   "weightKg": 205,
+   "dryWeightKg": 179,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1420,
+   "priceEur": 11700
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati SportClassic",
+    "url": "https://en.wikipedia.org/wiki/Ducati_SportClassic",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-1100-2007",
+  "brand": "Ducati",
+  "model": "Hypermotard 1100",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 62,
+   "weightKg": 200,
+   "dryWeightKg": 179,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1460,
+   "tankL": 12.4,
+   "topSpeedKmh": 215,
+   "priceEur": 13000
+  },
+  "registrations": 158,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Hypermotard",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Hypermotard",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Hypermotard",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Hypermotard",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-1100-s-2007",
+  "brand": "Ducati",
+  "model": "Hypermotard 1100 S",
+  "yearFrom": 2007,
+  "yearTo": 2011,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 62,
+   "weightKg": 200,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 215,
+   "priceEur": 15118
+  },
+  "registrations": 157,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-hypermotard-796-2009",
+  "brand": "Ducati",
+  "model": "Hypermotard 796",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "weightKg": 188,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1460,
+   "tankL": 16,
+   "topSpeedKmh": 205,
+   "priceEur": 10050
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ハイパーモタード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%A2%E3%82%BF%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-mh900e-2001",
+  "brand": "Ducati",
+  "model": "MH900e",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 55,
+   "torqueNm": 76.5,
+   "weightKg": 190,
+   "dryWeightKg": 186,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1410,
+   "tankL": 8.5
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati MH900e",
+    "url": "https://en.wikipedia.org/wiki/Ducati_MH900e",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati MH900e",
+    "url": "https://de.wikipedia.org/wiki/Ducati_MH900e",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1000-2003",
+  "brand": "Ducati",
+  "model": "Monster 1000",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 83,
+   "weightKg": 209,
+   "dryWeightKg": 180,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 240
+  },
+  "registrations": 471,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 1000 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_1000_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1100-2008",
+  "brand": "Ducati",
+  "model": "Monster 1100",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 186,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 220,
+   "priceEur": 12500
+  },
+  "registrations": 196,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-1100-s-2008",
+  "brand": "Ducati",
+  "model": "Monster 1100 S",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 186,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 220,
+   "priceEur": 14789
+  },
+  "registrations": 102,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-2001",
+  "brand": "Ducati",
+  "model": "Monster",
+  "yearFrom": 2001,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 916,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 217,
+   "dryWeightKg": 206,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 225
+  },
+  "registrations": 269,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Monster",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-620-2002",
+  "brand": "Ducati",
+  "model": "Monster 620",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 618,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 197,
+   "dryWeightKg": 168,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1440,
+   "tankL": 14,
+   "topSpeedKmh": 187
+  },
+  "registrations": 683,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 620 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_620_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-695-2006",
+  "brand": "Ducati",
+  "model": "Monster 695",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 695,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "weightKg": 190,
+   "dryWeightKg": 168,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 185
+  },
+  "registrations": 206,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 695 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_695_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-696-2008",
+  "brand": "Ducati",
+  "model": "Monster 696",
+  "yearFrom": 2008,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 696,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 55,
+   "torqueNm": 69,
+   "weightKg": 183,
+   "dryWeightKg": 161,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1450,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 210
+  },
+  "registrations": 925,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Monster 696",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Monster_696",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster 696",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster_696",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-750-2002",
+  "brand": "Ducati",
+  "model": "Monster 750",
+  "yearFrom": 2002,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 47,
+   "weightKg": 200,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 750 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_750_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-800-2003",
+  "brand": "Ducati",
+  "model": "Monster 800",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 55,
+   "weightKg": 200,
+   "dryWeightKg": 173,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 132,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 800 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_800_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-900-2002",
+  "brand": "Ducati",
+  "model": "Monster 900",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "weightKg": 202,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 200,
+   "priceEur": 11651
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 900 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_900_Monster",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s2r-1000-2005",
+  "brand": "Ducati",
+  "model": "Monster S2R 1000",
+  "yearFrom": 2005,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 196,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 210
+  },
+  "registrations": 143,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s2r-800-2005",
+  "brand": "Ducati",
+  "model": "Monster S2R 800",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 803,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 193,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 200,
+   "priceEur": 10060
+  },
+  "registrations": 231,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s4-2001",
+  "brand": "Ducati",
+  "model": "Monster S4",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 916,
+   "cylinders": 2,
+   "powerKw": 95,
+   "weightKg": 207,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s4-2002",
+  "brand": "Ducati",
+  "model": "Monster S4",
+  "yearFrom": 2002,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 916,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 207,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s4r-2003",
+  "brand": "Ducati",
+  "model": "Monster S4R",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 95,
+   "weightKg": 207,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s4r-2004",
+  "brand": "Ducati",
+  "model": "Monster S4R",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 89,
+   "weightKg": 206,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 245
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-monster-s4rs-2006",
+  "brand": "Ducati",
+  "model": "Monster S4RS",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 89,
+   "weightKg": 206,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 245
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1000-2003",
+  "brand": "Ducati",
+  "model": "Multistrada 1000",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 62,
+   "weightKg": 220,
+   "dryWeightKg": 200,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1460,
+   "tankL": 20,
+   "topSpeedKmh": 210
+  },
+  "registrations": 412,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Multistrada",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Multistrada",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-1100-2006",
+  "brand": "Ducati",
+  "model": "Multistrada 1100",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1079,
+   "cylinders": 2,
+   "powerKw": 63,
+   "weightKg": 223,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 210,
+   "priceEur": 13500
+  },
+  "registrations": 171,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-multistrada-620-2005",
+  "brand": "Ducati",
+  "model": "Multistrada 620",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 618,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 208,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 185
+  },
+  "registrations": 103,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-paul-smart-1000-2005",
+  "brand": "Ducati",
+  "model": "Paul Smart 1000",
+  "yearFrom": 2005,
+  "yearTo": 2011,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 61,
+   "torqueNm": 91.2,
+   "weightKg": 201,
+   "dryWeightKg": 179,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 215,
+   "priceEur": 16300
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati SportClassic",
+    "url": "https://en.wikipedia.org/wiki/Ducati_SportClassic",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-sport-1000-2005",
+  "brand": "Ducati",
+  "model": "Sport 1000",
+  "yearFrom": 2005,
+  "yearTo": 2014,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 61,
+   "torqueNm": 91.2,
+   "weightKg": 198,
+   "dryWeightKg": 179,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 210,
+   "priceEur": 13600
+  },
+  "registrations": 90,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati SportClassic",
+    "url": "https://en.wikipedia.org/wiki/Ducati_SportClassic",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-sportclassic-2006",
+  "brand": "Ducati",
+  "model": "SportClassic",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "torqueNm": 91.2,
+   "dryWeightKg": 179,
+   "seatHeightMm": 825
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Ducati SportClassic",
+    "url": "https://en.wikipedia.org/wiki/Ducati_SportClassic",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-st2-2002",
+  "brand": "Ducati",
+  "model": "ST2",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 944,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 61,
+   "weightKg": 237,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 215
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati ST 2",
+    "url": "https://de.wikipedia.org/wiki/Ducati_ST_2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-st3-2003",
+  "brand": "Ducati",
+  "model": "ST3",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 75,
+   "weightKg": 235,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 230
+  },
+  "registrations": 119,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati ST3",
+    "url": "https://de.wikipedia.org/wiki/Ducati_ST3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-st4-2000",
+  "brand": "Ducati",
+  "model": "ST4",
+  "yearFrom": 2000,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 916,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 80,
+   "weightKg": 230,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 87,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati ST4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_ST4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-st4-2001",
+  "brand": "Ducati",
+  "model": "ST4",
+  "yearFrom": 2001,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 240,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 250
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-st4s-2001",
+  "brand": "Ducati",
+  "model": "ST4S",
+  "yearFrom": 2001,
+  "yearTo": 2007,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 235,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-2009",
+  "brand": "Ducati",
+  "model": "Streetfighter",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 109,
+   "weightKg": 198,
+   "dryWeightKg": 167,
+   "seatHeightMm": 838,
+   "wheelbaseMm": 1470,
+   "tankL": 16.7,
+   "topSpeedKmh": 250,
+   "priceEur": 16800
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Streetfighter",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Streetfighter",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati Streetfighter",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Streetfighter",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Streetfighter",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Streetfighter",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-streetfighter-s-2009",
+  "brand": "Ducati",
+  "model": "Streetfighter S",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 109,
+   "weightKg": 198,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1470,
+   "tankL": 16.5,
+   "topSpeedKmh": 250,
+   "priceEur": 21000
+  },
+  "registrations": 120,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・ストリートファイター",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%82%BF%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-superbike-996-998-2002",
+  "brand": "Ducati",
+  "model": "Superbike 996 / 998",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "powerKw": 100,
+   "weightKg": 218,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 150,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

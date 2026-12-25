@@ -1,0 +1,1000 @@
+[
+ {
+  "id": "moto-guzzi-1200-sport-2013",
+  "brand": "Moto Guzzi",
+  "model": "1200 Sport",
+  "yearFrom": 2013,
+  "yearTo": 2018,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 78,
+   "weightKg": 248,
+   "wheelbaseMm": 1495,
+   "co2GKm": 121,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 220,
+   "priceEur": 16638
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi 1200 Sport",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_1200_Sport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-audace-2015",
+  "brand": "Moto Guzzi",
+  "model": "Audace",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 314,
+   "wheelbaseMm": 1695,
+   "co2GKm": 222,
+   "consumptionL100Km": 9.6,
+   "topSpeedKmh": 195,
+   "priceEur": 22851
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-norge-1200-sport-2010",
+  "brand": "Moto Guzzi",
+  "model": "Breva / Norge / 1200 Sport",
+  "yearFrom": 2010,
+  "yearTo": 2014,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "powerKw": 78,
+   "weightKg": 261,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 220,
+   "priceEur": 15490
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1400-2013",
+  "brand": "Moto Guzzi",
+  "model": "California 1400",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 71,
+   "weightKg": 337,
+   "wheelbaseMm": 1690,
+   "priceEur": 15795
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California 1400",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_1400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1400-2015",
+  "brand": "Moto Guzzi",
+  "model": "California 1400",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 71,
+   "weightKg": 318,
+   "wheelbaseMm": 1695,
+   "co2GKm": 163,
+   "consumptionL100Km": 7.1,
+   "priceEur": 19689
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California 1400",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_1400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1400-custom-2015",
+  "brand": "Moto Guzzi",
+  "model": "California 1400 Custom",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "powerKw": 71,
+   "weightKg": 318,
+   "wheelbaseMm": 1685,
+   "co2GKm": 163,
+   "consumptionL100Km": 7.1
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1400-touring-2015",
+  "brand": "Moto Guzzi",
+  "model": "California 1400 Touring",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 346,
+   "wheelbaseMm": 1685,
+   "co2GKm": 191,
+   "consumptionL100Km": 8.3,
+   "topSpeedKmh": 190,
+   "priceEur": 23063
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-eldorado-2015",
+  "brand": "Moto Guzzi",
+  "model": "Eldorado",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 330,
+   "wheelbaseMm": 1695,
+   "co2GKm": 191,
+   "consumptionL100Km": 8.3,
+   "topSpeedKmh": 200,
+   "priceEur": 21244
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-mgx-21-2017",
+  "brand": "Moto Guzzi",
+  "model": "MGX-21",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1380,
+   "cylinders": 2,
+   "powerKw": 71,
+   "weightKg": 356,
+   "wheelbaseMm": 1700,
+   "co2GKm": 148,
+   "consumptionL100Km": 6.4,
+   "topSpeedKmh": 180,
+   "priceEur": 26295
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-norge-2015",
+  "brand": "Moto Guzzi",
+  "model": "Norge",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 75,
+   "weightKg": 274,
+   "wheelbaseMm": 1495,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
+   "priceEur": 18195
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Norge",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Norge",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Moto Guzzi Norge",
+    "url": "https://es.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-stelvio-1200-2010",
+  "brand": "Moto Guzzi",
+  "model": "Stelvio 1200",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 77.3,
+   "torqueNm": 113,
+   "weightKg": 292,
+   "dryWeightKg": 251,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1540,
+   "tankL": 32,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 220,
+   "priceEur": 15988
+  },
+  "registrations": 109,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Stelvio",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Stelvio",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi Stelvio",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-ii-racer-2016",
+  "brand": "Moto Guzzi",
+  "model": "V7 II Racer",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 198,
+   "wheelbaseMm": 1435,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "priceEur": 10895
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-ii-stornello-2016",
+  "brand": "Moto Guzzi",
+  "model": "V7 II Stornello",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 198,
+   "wheelbaseMm": 1450,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "priceEur": 11393
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-iii-2017",
+  "brand": "Moto Guzzi",
+  "model": "V7 III",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 38,
+   "weightKg": 209,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1445,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 170,
+   "priceEur": 10545
+  },
+  "registrations": 364,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_III",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-iii-racer-2017",
+  "brand": "Moto Guzzi",
+  "model": "V7 III Racer",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 209,
+   "wheelbaseMm": 1445,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 170,
+   "priceEur": 10699
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-iii-special-2017",
+  "brand": "Moto Guzzi",
+  "model": "V7 III Special",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 213,
+   "wheelbaseMm": 1445,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 170,
+   "priceEur": 10345
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-iii-stone-2017",
+  "brand": "Moto Guzzi",
+  "model": "V7 III Stone",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 34,
+   "weightKg": 209,
+   "wheelbaseMm": 1445,
+   "co2GKm": 113,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 140,
+   "priceEur": 9743
+  },
+  "registrations": 258,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-iii-stone-2019",
+  "brand": "Moto Guzzi",
+  "model": "V7 III Stone",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 209,
+   "wheelbaseMm": 1445,
+   "co2GKm": 113,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 170,
+   "priceEur": 10245
+  },
+  "registrations": 476,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-racer-2011",
+  "brand": "Moto Guzzi",
+  "model": "V7 Racer",
+  "yearFrom": 2011,
+  "yearTo": 2019,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 198,
+   "wheelbaseMm": 1435,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 165,
+   "priceEur": 10698
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-special-2015",
+  "brand": "Moto Guzzi",
+  "model": "V7 Special",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 198,
+   "wheelbaseMm": 1435,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 175,
+   "priceEur": 9888
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-stone-2014",
+  "brand": "Moto Guzzi",
+  "model": "V7 Stone",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 198,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1435,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 170,
+   "priceEur": 13120
+  },
+  "registrations": 596,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/moto-guzzi/v7-stone-2014",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v85-tt-2019",
+  "brand": "Moto Guzzi",
+  "model": "V85 TT",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 59,
+   "weightKg": 229,
+   "dryWeightKg": 208,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1530,
+   "tankL": 23,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 195,
+   "priceEur": 13295
+  },
+  "registrations": 1475,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V85 TT",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V85_TT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V85 TT",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V85_TT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v9-2016",
+  "brand": "Moto Guzzi",
+  "model": "V9",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 40.4,
+   "torqueNm": 62,
+   "weightKg": 210,
+   "dryWeightKg": 194,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1465,
+   "tankL": 15,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9
+  },
+  "registrations": 122,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi V9",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V9",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V9",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v9-bobber-2016",
+  "brand": "Moto Guzzi",
+  "model": "V9 Bobber",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 40.4,
+   "weightKg": 210,
+   "wheelbaseMm": 1465,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 175,
+   "priceEur": 12555
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v9-roamer-2016",
+  "brand": "Moto Guzzi",
+  "model": "V9 Roamer",
+  "yearFrom": 2016,
+  "yearTo": 2023,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 47.8,
+   "weightKg": 210,
+   "dryWeightKg": 194,
+   "wheelbaseMm": 1465,
+   "tankL": 15,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 175,
+   "priceEur": 11245
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V9",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-wr-2016",
+  "brand": "Moto Guzzi",
+  "model": "WR",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 8.1,
+   "weightKg": 123,
+   "wheelbaseMm": 1480,
+   "priceEur": 10899
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-wr250f-2016",
+  "brand": "Moto Guzzi",
+  "model": "WR250F",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 10.01,
+   "weightKg": 119,
+   "wheelbaseMm": 1480,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "priceEur": 10199
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-wr450f-2016",
+  "brand": "Moto Guzzi",
+  "model": "WR450F",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 11.3,
+   "weightKg": 123,
+   "wheelbaseMm": 1480,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "priceEur": 10899
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

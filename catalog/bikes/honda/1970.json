@@ -1,0 +1,175 @@
+[
+ {
+  "id": "honda-cd70-1970",
+  "brand": "Honda",
+  "model": "CD70",
+  "yearFrom": 1970,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 72,
+   "cooling": "air",
+   "dryWeightKg": 82,
+   "consumptionL100Km": 1.4
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CD70",
+    "url": "https://en.wikipedia.org/wiki/Honda_CD70",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cg125-1976",
+  "brand": "Honda",
+  "model": "CG125",
+  "yearFrom": 1976,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "air",
+   "torqueNm": 9.5,
+   "weightKg": 105,
+   "dryWeightKg": 95,
+   "seatHeightMm": 764,
+   "consumptionL100Km": 2.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CG125",
+    "url": "https://en.wikipedia.org/wiki/Honda_CG125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cm125-1978",
+  "brand": "Honda",
+  "model": "CM125",
+  "yearFrom": 1978,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "dryWeightKg": 139,
+   "tankL": 13
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CM125",
+    "url": "https://en.wikipedia.org/wiki/Honda_CM125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-mt50-1979",
+  "brand": "Honda",
+  "model": "MT50",
+  "yearFrom": 1979,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.6,
+   "finalDrive": "chain",
+   "dryWeightKg": 82,
+   "tankL": 6.8
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda MT50",
+    "url": "https://en.wikipedia.org/wiki/Honda_MT50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-pa50-1976",
+  "brand": "Honda",
+  "model": "PA50",
+  "yearFrom": 1976,
+  "yearTo": 1991,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "dryWeightKg": 45
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda PA50",
+    "url": "https://en.wikipedia.org/wiki/Honda_PA50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-tmx-1976",
+  "brand": "Honda",
+  "model": "TMX",
+  "yearFrom": 1976,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda TMX",
+    "url": "https://en.wikipedia.org/wiki/Honda_TMX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xl185-1979",
+  "brand": "Honda",
+  "model": "XL185",
+  "yearFrom": 1979,
+  "yearTo": 1999,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 180,
+   "cooling": "air",
+   "tankL": 7
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda XL185",
+    "url": "https://en.wikipedia.org/wiki/Honda_XL185",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-z50r-1979",
+  "brand": "Honda",
+  "model": "Z50R",
+  "yearFrom": 1979,
+  "yearTo": 1999,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Z50R",
+    "url": "https://en.wikipedia.org/wiki/Honda_Z50R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

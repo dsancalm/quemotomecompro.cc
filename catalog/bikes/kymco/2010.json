@@ -1,0 +1,1274 @@
+[
+ {
+  "id": "kymco-agility-carry-125-2018",
+  "brand": "Kymco",
+  "model": "Agility Carry 125",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.2,
+   "weightKg": 123,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1310,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 85,
+   "priceEur": 2399
+  },
+  "registrations": 701,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-carry-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-125-2014",
+  "brand": "Kymco",
+  "model": "Agility City 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 123,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 85,
+   "priceEur": 2199
+  },
+  "registrations": 13083,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-city-125-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-125-2017",
+  "brand": "Kymco",
+  "model": "Agility City 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.6,
+   "weightKg": 131,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1340,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 85,
+   "priceEur": 2299
+  },
+  "registrations": 30309,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-city-125-2020",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-150-2017",
+  "brand": "Kymco",
+  "model": "Agility City 150",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149,
+   "cylinders": 1,
+   "powerKw": 7.5,
+   "weightKg": 131,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 95,
+   "priceEur": 2899
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-200-2013",
+  "brand": "Kymco",
+  "model": "Agility City 200",
+  "yearFrom": 2013,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 131,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 95,
+   "priceEur": 2499
+  },
+  "registrations": 161,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-ak-550-2017",
+  "brand": "Kymco",
+  "model": "AK 550",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "cylinders": 2,
+   "powerKw": 39.5,
+   "weightKg": 230,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1580,
+   "co2GKm": 116,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 160,
+   "priceEur": 9999
+  },
+  "registrations": 3478,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/ak-550",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dink-2013",
+  "brand": "Kymco",
+  "model": "Dink",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 153,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 108,
+   "priceEur": 2699
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-filly-125-2018",
+  "brand": "Kymco",
+  "model": "Filly 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 115,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1240,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 950,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/filly-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-125-2014",
+  "brand": "Kymco",
+  "model": "Grand Dink 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.8,
+   "weightKg": 155,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 636,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-125-2016",
+  "brand": "Kymco",
+  "model": "Grand Dink 125",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9.5,
+   "weightKg": 155,
+   "wheelbaseMm": 1440,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "priceEur": 3699
+  },
+  "registrations": 969,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-125-2017",
+  "brand": "Kymco",
+  "model": "Grand Dink 125",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9.5,
+   "weightKg": 183,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1545,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 3304,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/grand-dink-125-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-2014",
+  "brand": "Kymco",
+  "model": "Grand Dink",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 271,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 173,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 109,
+   "priceEur": 4249
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-300-2016",
+  "brand": "Kymco",
+  "model": "Grand Dink 300",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 200,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1545,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 115,
+   "priceEur": 4999
+  },
+  "registrations": 5662,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/grand-dink-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-k-pipe-125-2013",
+  "brand": "Kymco",
+  "model": "K-Pipe 125",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 107,
+   "wheelbaseMm": 1300,
+   "topSpeedKmh": 90,
+   "priceEur": 1799
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-k-xct-125-2014",
+  "brand": "Kymco",
+  "model": "K-XCT 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.93,
+   "weightKg": 172,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 5015,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-k-xct-300-2014",
+  "brand": "Kymco",
+  "model": "K-XCT 300",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "cylinders": 1,
+   "powerKw": 20.63,
+   "weightKg": 184,
+   "wheelbaseMm": 1450,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 130,
+   "priceEur": 6810
+  },
+  "registrations": 1740,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-like-125-2014",
+  "brand": "Kymco",
+  "model": "Like 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 121,
+   "wheelbaseMm": 1325,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 95,
+   "priceEur": 2199
+  },
+  "registrations": 1589,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-like-125-2018",
+  "brand": "Kymco",
+  "model": "Like 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 128,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1315,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 95,
+   "priceEur": 2899
+  },
+  "registrations": 2370,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/like-125-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-like-150-2018",
+  "brand": "Kymco",
+  "model": "Like 150",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 10.2,
+   "weightKg": 128,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 98,
+   "priceEur": 2999
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-like-200-2010",
+  "brand": "Kymco",
+  "model": "Like 200",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 126,
+   "wheelbaseMm": 1330,
+   "priceEur": 2499
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-like-200-2016",
+  "brand": "Kymco",
+  "model": "Like 200",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 121,
+   "wheelbaseMm": 1330,
+   "priceEur": 2749
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-miler-125-2017",
+  "brand": "Kymco",
+  "model": "Miler 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 124,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1345,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 85,
+   "priceEur": 2653
+  },
+  "registrations": 4575,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/miler-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-myroad-700-2012",
+  "brand": "Kymco",
+  "model": "MyRoad 700",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 700,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 292,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 170,
+   "priceEur": 9997
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-gti-125-2014",
+  "brand": "Kymco",
+  "model": "People GTi 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.9,
+   "weightKg": 162,
+   "wheelbaseMm": 1450,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 988,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-gti-2011",
+  "brand": "Kymco",
+  "model": "People GTi",
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "powerKw": 21,
+   "weightKg": 183,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 130,
+   "priceEur": 3799
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-one-125-2013",
+  "brand": "Kymco",
+  "model": "People One 125",
+  "yearFrom": 2013,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 124,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 90,
+   "priceEur": 2499
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-125-2018",
+  "brand": "Kymco",
+  "model": "People S 125",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.3,
+   "weightKg": 130,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1390,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 95,
+   "priceEur": 3300
+  },
+  "registrations": 7083,
+  "photo": {
+   "file": "kymco-peoples125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_125_2025_EICMA_2024.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/people-s-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-2018",
+  "brand": "Kymco",
+  "model": "People S",
+  "yearFrom": 2018,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 10.3,
+   "weightKg": 130,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 95,
+   "priceEur": 3499
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-125-2014",
+  "brand": "Kymco",
+  "model": "Super Dink 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 176,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1553,
+   "priceEur": 4099
+  },
+  "registrations": 12396,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-125-2018",
+  "brand": "Kymco",
+  "model": "Super Dink 125",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.8,
+   "weightKg": 176,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1553,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 99,
+   "priceEur": 4599
+  },
+  "registrations": 10174,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-2015",
+  "brand": "Kymco",
+  "model": "Super Dink",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "cylinders": 1,
+   "powerKw": 22.1,
+   "weightKg": 192,
+   "wheelbaseMm": 1550,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 130,
+   "priceEur": 5999
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-300-2011",
+  "brand": "Kymco",
+  "model": "Super Dink 300",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 188,
+   "wheelbaseMm": 1550,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 130,
+   "priceEur": 4499
+  },
+  "registrations": 143,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-300-2015",
+  "brand": "Kymco",
+  "model": "Super Dink 300",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "cylinders": 1,
+   "powerKw": 21.9,
+   "weightKg": 188,
+   "wheelbaseMm": 1553,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 130,
+   "priceEur": 4949
+  },
+  "registrations": 3159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-350-2017",
+  "brand": "Kymco",
+  "model": "Super Dink 350",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "powerKw": 21.2,
+   "weightKg": 192,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1553,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 4931,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-400-2014",
+  "brand": "Kymco",
+  "model": "Xciting 400",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "powerKw": 26.5,
+   "weightKg": 209,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1570,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 140,
+   "priceEur": 6999
+  },
+  "registrations": 4048,
+  "photo": {
+   "file": "kymco-xciting400.webp",
+   "author": "宇弘 曾",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Xciting_400.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/xciting-400-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-s-400-2019",
+  "brand": "Kymco",
+  "model": "Xciting S 400",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "powerKw": 26.5,
+   "weightKg": 213,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1570,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 140,
+   "priceEur": 7999
+  },
+  "registrations": 2600,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/xciting-s-400",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-yager-gt-125-2014",
+  "brand": "Kymco",
+  "model": "Yager GT 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.7,
+   "weightKg": 164,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 571,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-yager-gt-300-2014",
+  "brand": "Kymco",
+  "model": "Yager GT 300",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 270,
+   "powerKw": 16,
+   "weightKg": 173,
+   "wheelbaseMm": 1470,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 225,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-yager-gt-300-2016",
+  "brand": "Kymco",
+  "model": "Yager GT 300",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 270,
+   "powerKw": 16.8,
+   "weightKg": 173,
+   "wheelbaseMm": 1470,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 202,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-yager-gt-300-2016-298cc",
+  "brand": "Kymco",
+  "model": "Yager GT 300",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "powerKw": 16,
+   "weightKg": 173,
+   "wheelbaseMm": 1470,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-zing-125-2014",
+  "brand": "Kymco",
+  "model": "Zing 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.6,
+   "weightKg": 152,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 228,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "id": "mz-1000s-2004",
+  "brand": "MZ",
+  "model": "1000S",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "torqueNm": 97.6,
+   "weightKg": 233,
+   "seatHeightMm": 820,
+   "consumptionL100Km": 5.9
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): MZ 1000S",
+    "url": "https://en.wikipedia.org/wiki/MZ_1000S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "id": "hm-cre-125-2t-six-competition-2015",
+  "brand": "HM",
+  "model": "CRE 125 2T Six Competition",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.25,
+   "weightKg": 117,
+   "wheelbaseMm": 1465
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-cre-f125x-2015",
+  "brand": "HM",
+  "model": "CRE F125X",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 112,
+   "wheelbaseMm": 1425
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-cre-f450r-2014",
+  "brand": "HM",
+  "model": "CRE F450R",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "weightKg": 115,
+   "wheelbaseMm": 1492,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-locusta-125-2015",
+  "brand": "HM",
+  "model": "Locusta 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.8,
+   "weightKg": 112,
+   "wheelbaseMm": 1405
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-wr250f-2016",
+  "brand": "HM",
+  "model": "WR250F",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 119,
+   "wheelbaseMm": 1480,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-wr450f-2016",
+  "brand": "HM",
+  "model": "WR450F",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "weightKg": 123,
+   "wheelbaseMm": 1480,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

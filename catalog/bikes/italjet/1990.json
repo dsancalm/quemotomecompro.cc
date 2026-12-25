@@ -1,0 +1,102 @@
+[
+ {
+  "id": "italjet-dragster-125-1999",
+  "brand": "Italjet",
+  "model": "Dragster 125",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 112,
+   "wheelbaseMm": 1310,
+   "topSpeedKmh": 103
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "italjet-dragster-180-1999",
+  "brand": "Italjet",
+  "model": "Dragster 180",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 119,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 140
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "italjet-formula-125-1997",
+  "brand": "Italjet",
+  "model": "Formula 125",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 114,
+   "cylinders": 2,
+   "powerKw": 10,
+   "weightKg": 115,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 100
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "italjet-formula-125-1998",
+  "brand": "Italjet",
+  "model": "Formula 125",
+  "yearFrom": 1998,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 114,
+   "cylinders": 2,
+   "powerKw": 10,
+   "weightKg": 122,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 114
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,817 @@
+[
+ {
+  "id": "kymco-agility-carry-125-2021",
+  "brand": "Kymco",
+  "model": "Agility Carry 125",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 123,
+   "wheelbaseMm": 1310,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 556,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-125-2023",
+  "brand": "Kymco",
+  "model": "Agility City 125",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 131,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1340,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 85,
+   "priceEur": 2899
+  },
+  "registrations": 11849,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-city-s-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-city-300-2020",
+  "brand": "Kymco",
+  "model": "Agility City 300",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 191,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 125,
+   "priceEur": 5299
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-nx-125-2026",
+  "brand": "Kymco",
+  "model": "Agility NX 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.1,
+   "weightKg": 132,
+   "seatHeightMm": 813,
+   "wheelbaseMm": 1390,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 822,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-nx-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-s-125-2023",
+  "brand": "Kymco",
+  "model": "Agility S 125",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 134,
+   "wheelbaseMm": 1340,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 4549,
+  "photo": {
+   "file": "kymco-agilitys125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-agility-s-125-2025",
+  "brand": "Kymco",
+  "model": "Agility S 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 133,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1390,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 95,
+   "priceEur": 3299
+  },
+  "registrations": 4911,
+  "photo": {
+   "file": "kymco-agilitys125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-s-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-ak-550-2023",
+  "brand": "Kymco",
+  "model": "AK 550",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "cylinders": 2,
+   "powerKw": 37.5,
+   "weightKg": 238,
+   "wheelbaseMm": 1580,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 160,
+   "priceEur": 13999
+  },
+  "registrations": 204,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-cv3-2025",
+  "brand": "Kymco",
+  "model": "CV3",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 574,
+   "powerKw": 37.6,
+   "weightKg": 282,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1580,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 735,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/cv3-575",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dtx-125-2022",
+  "brand": "Kymco",
+  "model": "DTX 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.6,
+   "weightKg": 179,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1545,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 93,
+   "priceEur": 7298
+  },
+  "registrations": 6726,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/dtx-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dtx-2025",
+  "brand": "Kymco",
+  "model": "DTX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "cylinders": 1,
+   "powerKw": 20.4,
+   "weightKg": 194,
+   "wheelbaseMm": 1550,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 130,
+   "priceEur": 5199
+  },
+  "registrations": 925,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-dtx-350-2022",
+  "brand": "Kymco",
+  "model": "DTX 350",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "powerKw": 21,
+   "weightKg": 194,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1550,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 2466,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/dtx-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-grand-dink-300-2022",
+  "brand": "Kymco",
+  "model": "Grand Dink 300",
+  "yearFrom": 2022,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "powerKw": 16.8,
+   "weightKg": 200,
+   "wheelbaseMm": 1545,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 254,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-micare-125-2024",
+  "brand": "Kymco",
+  "model": "Micare 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6.5,
+   "weightKg": 110,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 90,
+   "priceEur": 2299
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-125-2026",
+  "brand": "Kymco",
+  "model": "People S 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 130,
+   "wheelbaseMm": 1390,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 412,
+  "photo": {
+   "file": "kymco-peoples125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_125_2025_EICMA_2024.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-200-2022",
+  "brand": "Kymco",
+  "model": "People S 200",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 10.8,
+   "weightKg": 135,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 105,
+   "priceEur": 4299
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-2020",
+  "brand": "Kymco",
+  "model": "People S",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "powerKw": 20.1,
+   "weightKg": 188,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 125,
+   "priceEur": 5999
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-skytown-125-2024",
+  "brand": "Kymco",
+  "model": "Skytown 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 126,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1320,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 95,
+   "priceEur": 3249
+  },
+  "registrations": 4518,
+  "photo": {
+   "file": "kymco-skytown125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Skytown_125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/sky-town-125-abs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-skytown-150-2025",
+  "brand": "Kymco",
+  "model": "Skytown 150",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 8.4,
+   "weightKg": 126,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 95,
+   "priceEur": 3749
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-gt-125-2025",
+  "brand": "Kymco",
+  "model": "Super Dink GT 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.5,
+   "weightKg": 172,
+   "seatHeightMm": 838,
+   "wheelbaseMm": 1555,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 1894,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-gt-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-super-dink-gt-350-2025",
+  "brand": "Kymco",
+  "model": "Super Dink GT 350",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "cylinders": 1,
+   "powerKw": 21,
+   "weightKg": 185,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1555,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 130,
+   "priceEur": 7199
+  },
+  "registrations": 1053,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-gt-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-x-town-ct-125-2022",
+  "brand": "Kymco",
+  "model": "X-Town CT 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9.5,
+   "weightKg": 179,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1500,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 98,
+   "priceEur": 4998
+  },
+  "registrations": 1910,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/x-town-ct-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-x-town-ct-300-2022",
+  "brand": "Kymco",
+  "model": "X-Town CT 300",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "cylinders": 1,
+   "powerKw": 16.8,
+   "weightKg": 198,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1500,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 117,
+   "priceEur": 4999
+  },
+  "registrations": 1057,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/x-town-ct-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kymco-x-town-st-250-2025",
+  "brand": "Kymco",
+  "model": "X-Town ST 250",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 246,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 184,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 120,
+   "priceEur": 5699
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-s-400-2022",
+  "brand": "Kymco",
+  "model": "Xciting S 400",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "powerKw": 24.9,
+   "weightKg": 213,
+   "wheelbaseMm": 1570,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 140,
+   "priceEur": 7999
+  },
+  "registrations": 280,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-xciting-vs-400-2023",
+  "brand": "Kymco",
+  "model": "Xciting VS 400",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "powerKw": 24.9,
+   "weightKg": 213,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1570,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 140,
+   "priceEur": 8999
+  },
+  "registrations": 845,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/xciting-vs-400",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

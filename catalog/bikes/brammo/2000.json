@@ -1,0 +1,24 @@
+[
+ {
+  "id": "brammo-enertia-2009",
+  "brand": "Brammo",
+  "model": "Enertia",
+  "yearFrom": 2009,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "finalDrive": "chain",
+   "weightKg": 177,
+   "dryWeightKg": 147,
+   "seatHeightMm": 813
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Brammo Enertia",
+    "url": "https://en.wikipedia.org/wiki/Brammo_Enertia",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

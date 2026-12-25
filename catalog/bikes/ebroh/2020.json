@@ -1,0 +1,180 @@
+[
+ {
+  "id": "ebroh-alex-2021",
+  "brand": "Ebroh",
+  "model": "Alex",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1560,
+   "rangeKm": 76
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-bravo-125-2020",
+  "brand": "Ebroh",
+  "model": "Bravo 125",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.7,
+   "weightKg": 137,
+   "wheelbaseMm": 1340,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-bravo-cr-2022",
+  "brand": "Ebroh",
+  "model": "Bravo CR",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 123
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-bravo-gle-2020",
+  "brand": "Ebroh",
+  "model": "Bravo GLE",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 123,
+   "topSpeedKmh": 100,
+   "priceEur": 4990
+  },
+  "registrations": 239,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-bravo-gls-2021",
+  "brand": "Ebroh",
+  "model": "Bravo GLS",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 123
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-smart-2023",
+  "brand": "Ebroh",
+  "model": "Smart",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1390,
+   "rangeKm": 100
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-strada-2023",
+  "brand": "Ebroh",
+  "model": "Strada",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1560,
+   "rangeKm": 76,
+   "topSpeedKmh": 100,
+   "priceEur": 9005
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ebroh-veracruz-2020",
+  "brand": "Ebroh",
+  "model": "Veracruz",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1345,
+   "rangeKm": 117
+  },
+  "registrations": 127,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

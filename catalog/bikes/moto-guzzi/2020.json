@@ -1,0 +1,457 @@
+[
+ {
+  "id": "moto-guzzi-stelvio-2024",
+  "brand": "Moto Guzzi",
+  "model": "Stelvio",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1042,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 84.6,
+   "torqueNm": 105,
+   "weightKg": 246,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1520,
+   "tankL": 21,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 220,
+   "priceEur": 18799
+  },
+  "registrations": 443,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Stelvio (2024)",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Stelvio_(2024)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Stelvio (2024)",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Stelvio_(2024)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v100-mandello-2022",
+  "brand": "Moto Guzzi",
+  "model": "V100 Mandello",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1042,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 84.6,
+   "torqueNm": 105,
+   "weightKg": 233,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1475,
+   "tankL": 17,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 230,
+   "priceEur": 16999
+  },
+  "registrations": 226,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi V100 Mandello",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_V100_Mandello",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V100 Mandello",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V100_Mandello",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V100 Mandello",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V100_Mandello",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v100-mandello-s-2023",
+  "brand": "Moto Guzzi",
+  "model": "V100 Mandello S",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1042,
+   "cylinders": 2,
+   "powerKw": 84.6,
+   "weightKg": 233,
+   "wheelbaseMm": 1475,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 230,
+   "priceEur": 19999
+  },
+  "registrations": 224,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-special-2021",
+  "brand": "Moto Guzzi",
+  "model": "V7 Special",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 49.5,
+   "weightKg": 223,
+   "wheelbaseMm": 1450,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 180,
+   "priceEur": 11399
+  },
+  "registrations": 187,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-sport-2025",
+  "brand": "Moto Guzzi",
+  "model": "V7 Sport",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 49.5,
+   "weightKg": 220,
+   "wheelbaseMm": 1450,
+   "co2GKm": 116,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 180,
+   "priceEur": 12550
+  },
+  "registrations": 114,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-stone-2021",
+  "brand": "Moto Guzzi",
+  "model": "V7 Stone",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 49.5,
+   "weightKg": 218,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1450,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 180,
+   "priceEur": 10799
+  },
+  "registrations": 981,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/moto-guzzi/v7-stone",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v85-strada-2024",
+  "brand": "Moto Guzzi",
+  "model": "V85 Strada",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 58.9,
+   "weightKg": 226,
+   "wheelbaseMm": 1525,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 13999
+  },
+  "registrations": 130,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v85-tt-2022",
+  "brand": "Moto Guzzi",
+  "model": "V85 TT",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 56,
+   "weightKg": 230,
+   "dryWeightKg": 208,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1530,
+   "tankL": 23,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 13799
+  },
+  "registrations": 789,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V85 TT",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V85_TT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v85-tt-2024",
+  "brand": "Moto Guzzi",
+  "model": "V85 TT",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 58.9,
+   "weightKg": 230,
+   "wheelbaseMm": 1530,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 14999
+  },
+  "registrations": 480,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V85 TT",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V85_TT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v85-tt-travel-2024",
+  "brand": "Moto Guzzi",
+  "model": "V85 TT Travel",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 58.9,
+   "weightKg": 243,
+   "wheelbaseMm": 1530,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 15999
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v9-bobber-2021",
+  "brand": "Moto Guzzi",
+  "model": "V9 Bobber",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 47.8,
+   "weightKg": 210,
+   "wheelbaseMm": 1465,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 175,
+   "priceEur": 12999
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v9-roamer-2024",
+  "brand": "Moto Guzzi",
+  "model": "V9 Roamer",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 47.8,
+   "weightKg": 210,
+   "wheelbaseMm": 1465,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V9",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

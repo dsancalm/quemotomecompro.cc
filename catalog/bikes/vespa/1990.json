@@ -1,0 +1,173 @@
+[
+ {
+  "id": "vespa-cosa-200-1990",
+  "brand": "Vespa",
+  "model": "Cosa 200",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 127,
+   "wheelbaseMm": 1270,
+   "topSpeedKmh": 100
+  },
+  "registrations": 63,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-et4-125-1996",
+  "brand": "Vespa",
+  "model": "ET4 125",
+  "yearFrom": 1996,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 112,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 90
+  },
+  "registrations": 177,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-et4-150-1999",
+  "brand": "Vespa",
+  "model": "ET4 150",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 115,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-iris-200-1996",
+  "brand": "Vespa",
+  "model": "Iris 200",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 8.8,
+   "weightKg": 107,
+   "wheelbaseMm": 1240
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-pk-125-1990",
+  "brand": "Vespa",
+  "model": "PK 125",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 121,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 94,
+   "wheelbaseMm": 1220
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-200-1990",
+  "brand": "Vespa",
+  "model": "PX 200",
+  "yearFrom": 1990,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 115,
+   "wheelbaseMm": 1240,
+   "topSpeedKmh": 105
+  },
+  "registrations": 127,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-80-1990",
+  "brand": "Vespa",
+  "model": "PX 80",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 80,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 116,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

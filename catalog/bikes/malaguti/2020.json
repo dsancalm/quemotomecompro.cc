@@ -1,0 +1,182 @@
+[
+ {
+  "id": "malaguti-drakon-125-2023",
+  "brand": "Malaguti",
+  "model": "Drakon 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 145,
+   "wheelbaseMm": 1370,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-dune-125-2022",
+  "brand": "Malaguti",
+  "model": "Dune 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 133,
+   "wheelbaseMm": 1425,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 99,
+   "priceEur": 3721
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-dune-x-125-2022",
+  "brand": "Malaguti",
+  "model": "Dune X 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 136,
+   "wheelbaseMm": 1435,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-madison-125-2024",
+  "brand": "Malaguti",
+  "model": "Madison 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9,
+   "weightKg": 147,
+   "wheelbaseMm": 1355,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-mission-125-2021",
+  "brand": "Malaguti",
+  "model": "Mission 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9,
+   "weightKg": 154,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-monte-125-2020",
+  "brand": "Malaguti",
+  "model": "Monte 125",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1335,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-spectre-125-2023",
+  "brand": "Malaguti",
+  "model": "Spectre 125",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 123,
+   "wheelbaseMm": 1280,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

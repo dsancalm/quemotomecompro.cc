@@ -1,0 +1,50 @@
+[
+ {
+  "id": "scorpa-250-cc-2015",
+  "brand": "Scorpa",
+  "model": "250 cc",
+  "yearFrom": 2015,
+  "yearTo": 2023,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 78,
+   "wheelbaseMm": 1325,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "scorpa-300-cc-2015",
+  "brand": "Scorpa",
+  "model": "300 cc",
+  "yearFrom": 2015,
+  "yearTo": 2022,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 295,
+   "weightKg": 78,
+   "wheelbaseMm": 1325,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

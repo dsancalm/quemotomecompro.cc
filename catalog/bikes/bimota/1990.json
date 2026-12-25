@@ -1,0 +1,453 @@
+[
+ {
+  "id": "bimota-bb1-supermono-1995",
+  "brand": "Bimota",
+  "model": "BB1 Supermono",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 41,
+   "weightKg": 175,
+   "dryWeightKg": 145,
+   "wheelbaseMm": 1330,
+   "tankL": 16
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota BB1 Supermono",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_BB1_Supermono",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Bimota BB1",
+    "url": "https://es.wikipedia.org/wiki/Bimota_BB1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-db2-1993",
+  "brand": "Bimota",
+  "model": "DB2",
+  "yearFrom": 1993,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 66,
+   "weightKg": 171,
+   "dryWeightKg": 168,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota DB2",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_DB2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-db3-mantra-1996",
+  "brand": "Bimota",
+  "model": "DB3 Mantra",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 59,
+   "weightKg": 197,
+   "dryWeightKg": 172,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1370,
+   "tankL": 24
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota DB3 Mantra",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_DB3_Mantra",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-db4-1999",
+  "brand": "Bimota",
+  "model": "DB4",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 56,
+   "weightKg": 200,
+   "dryWeightKg": 170,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1370,
+   "tankL": 20
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota DB4",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_DB4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-sb6-1994",
+  "brand": "Bimota",
+  "model": "SB6",
+  "yearFrom": 1994,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1074,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 115,
+   "weightKg": 197,
+   "dryWeightKg": 190,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 265
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota SB6",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_SB6",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-sb8k-1998",
+  "brand": "Bimota",
+  "model": "SB8K",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "dryWeightKg": 182,
+   "seatHeightMm": 810,
+   "tankL": 21
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota SB8K",
+    "url": "https://en.wikipedia.org/wiki/Bimota_SB8K",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-sb8r-1999",
+  "brand": "Bimota",
+  "model": "SB8R",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 98,
+   "weightKg": 185,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-tesi-1d-1992",
+  "brand": "Bimota",
+  "model": "Tesi 1D",
+  "yearFrom": 1992,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 82,
+   "weightKg": 195,
+   "dryWeightKg": 188,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1410,
+   "tankL": 20
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Bimota Tesi",
+    "url": "https://en.wikipedia.org/wiki/Bimota_Tesi",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota Tesi",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_Tesi",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-v-due-1997",
+  "brand": "Bimota",
+  "model": "V Due",
+  "yearFrom": 1997,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "torqueNm": 90,
+   "weightKg": 171,
+   "seatHeightMm": 818,
+   "tankL": 20
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota V Due",
+    "url": "https://en.wikipedia.org/wiki/Bimota_V_Due",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb11-1996",
+  "brand": "Bimota",
+  "model": "YB11",
+  "yearFrom": 1996,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 109,
+   "weightKg": 190,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 270
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB11",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB11",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb6-1990",
+  "brand": "Bimota",
+  "model": "YB6",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 989,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 107,
+   "weightKg": 187,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB6",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB6",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb8-1990",
+  "brand": "Bimota",
+  "model": "YB8",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 113,
+   "weightKg": 192,
+   "dryWeightKg": 185,
+   "wheelbaseMm": 1420,
+   "tankL": 20,
+   "topSpeedKmh": 255
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB8",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB8",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb8-1994",
+  "brand": "Bimota",
+  "model": "YB8",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 113,
+   "weightKg": 202,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB8",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB8",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb9-1992",
+  "brand": "Bimota",
+  "model": "YB9",
+  "yearFrom": 1992,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 182,
+   "wheelbaseMm": 1370,
+   "tankL": 22
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB9",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

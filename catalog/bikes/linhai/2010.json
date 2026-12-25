@@ -1,0 +1,27 @@
+[
+ {
+  "id": "linhai-mainstreet-300-2014",
+  "brand": "Linhai",
+  "model": "Mainstreet 300",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 275,
+   "powerKw": 13,
+   "weightKg": 174,
+   "wheelbaseMm": 1535,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

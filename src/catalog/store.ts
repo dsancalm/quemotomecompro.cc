@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { type Bike, bikeSchema, type IndexedBike } from './schema';
+import { type Bike, bikeSchema, type IndexedBike } from './schema.ts';
 
 /** Marca y década acotan cada fichero muy por debajo del límite de GitHub. */
 export function chunkPath(bike: Bike): string {

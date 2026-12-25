@@ -1,0 +1,1154 @@
+[
+ {
+  "id": "suzuki-address-110-2015",
+  "brand": "Suzuki",
+  "model": "Address 110",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 113,
+   "cylinders": 1,
+   "powerKw": 6.7,
+   "weightKg": 97,
+   "wheelbaseMm": 1260,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 95,
+   "priceEur": 2199
+  },
+  "registrations": 5080,
+  "photo": {
+   "file": "suzuki-address110.webp",
+   "author": "Aprilia rs125r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Address_110_20160704.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-125-2014",
+  "brand": "Suzuki",
+  "model": "Burgman 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 9.1,
+   "weightKg": 159,
+   "wheelbaseMm": 1465,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 105,
+   "priceEur": 3999
+  },
+  "registrations": 6209,
+  "photo": {
+   "file": "suzuki-burgman125.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki 125 Burgman",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-125-2018",
+  "brand": "Suzuki",
+  "model": "Burgman 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 8,
+   "weightKg": 162,
+   "wheelbaseMm": 1465,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 3079,
+  "photo": {
+   "file": "suzuki-burgman125.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki 125 Burgman",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-200-2017",
+  "brand": "Suzuki",
+  "model": "Burgman 200",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 200,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 13,
+   "torqueNm": 17,
+   "weightKg": 164,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1465,
+   "tankL": 10,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 115,
+   "priceEur": 4999
+  },
+  "registrations": 1601,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・バーグマン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B0%E3%83%9E%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-250-2014",
+  "brand": "Suzuki",
+  "model": "Burgman 250",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-400-2018",
+  "brand": "Suzuki",
+  "model": "Burgman 400",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 23,
+   "torqueNm": 35,
+   "weightKg": 215,
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1580,
+   "tankL": 13,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 135,
+   "priceEur": 8299
+  },
+  "registrations": 1483,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・バーグマン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B0%E3%83%9E%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gixxer-2014",
+  "brand": "Suzuki",
+  "model": "Gixxer",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 154.9,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "torqueNm": 13.8,
+   "weightKg": 135,
+   "seatHeightMm": 780,
+   "tankL": 12
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki Gixxer",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Gixxer",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsr750-2011",
+  "brand": "Suzuki",
+  "model": "GSR750",
+  "yearFrom": 2011,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "torqueNm": 80,
+   "weightKg": 213,
+   "dryWeightKg": 191,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1450,
+   "tankL": 17.5,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 225,
+   "priceEur": 8999
+  },
+  "registrations": 1440,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSR750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSR750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSR 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSR_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSR 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSR_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r1000-2017",
+  "brand": "Suzuki",
+  "model": "GSX-R1000",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 148.5,
+   "weightKg": 203,
+   "wheelbaseMm": 1420,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 295,
+   "priceEur": 19999
+  },
+  "registrations": 377,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R1000",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r125-2017",
+  "brand": "Suzuki",
+  "model": "GSX-R125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 134,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1300,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 112,
+   "priceEur": 5199
+  },
+  "registrations": 774,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R125",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-r125-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s1000-2015",
+  "brand": "Suzuki",
+  "model": "GSX-S1000",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 112,
+   "torqueNm": 107.9,
+   "weightKg": 210,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1460,
+   "tankL": 17,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 240,
+   "priceEur": 14299
+  },
+  "registrations": 2159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-S1000",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-S1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-S 1000 F",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-S_1000_F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-S",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s125-2017",
+  "brand": "Suzuki",
+  "model": "GSX-S125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "torqueNm": 11,
+   "weightKg": 133,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1300,
+   "tankL": 11,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 107,
+   "priceEur": 4699
+  },
+  "registrations": 1490,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-S",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s750-2017",
+  "brand": "Suzuki",
+  "model": "GSX-S750",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84,
+   "torqueNm": 81,
+   "weightKg": 213,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1455,
+   "tankL": 16,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 225,
+   "priceEur": 8699
+  },
+  "registrations": 3554,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-S750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-S750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-S 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-S_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-S750",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-S750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx1250fa-2010",
+  "brand": "Suzuki",
+  "model": "GSX1250FA",
+  "yearFrom": 2010,
+  "yearTo": 2017,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1255,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 257,
+   "wheelbaseMm": 1490,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 230,
+   "priceEur": 10999
+  },
+  "registrations": 244,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx150-2018",
+  "brand": "Suzuki",
+  "model": "GSX150",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 147.3,
+   "cooling": "liquid",
+   "dryWeightKg": 135,
+   "seatHeightMm": 790,
+   "tankL": 11
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki Bandit series",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Bandit_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx250r-2017",
+  "brand": "Suzuki",
+  "model": "GSX250R",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 18.4,
+   "torqueNm": 22,
+   "weightKg": 181,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1430,
+   "tankL": 15,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1,
+   "topSpeedKmh": 125,
+   "priceEur": 5499
+  },
+  "registrations": 182,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX250R",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX250R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX250R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX250R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-inazuma-250-2013",
+  "brand": "Suzuki",
+  "model": "Inazuma 250",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 18,
+   "torqueNm": 20.1,
+   "weightKg": 182,
+   "dryWeightKg": 170,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1430,
+   "tankL": 13.3,
+   "topSpeedKmh": 182,
+   "priceEur": 4699
+  },
+  "registrations": 567,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GW250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GW250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-c1500t-2013",
+  "brand": "Suzuki",
+  "model": "Intruder C1500T",
+  "yearFrom": 2013,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1462,
+   "cylinders": 2,
+   "powerKw": 58,
+   "weightKg": 363,
+   "wheelbaseMm": 1680,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 155,
+   "priceEur": 13999
+  },
+  "registrations": 187,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-c1800rt-2010",
+  "brand": "Suzuki",
+  "model": "Intruder C1800RT",
+  "yearFrom": 2010,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1783,
+   "cylinders": 2,
+   "powerKw": 84,
+   "weightKg": 383,
+   "wheelbaseMm": 1760,
+   "topSpeedKmh": 205,
+   "priceEur": 17399
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-katana-2019",
+  "brand": "Suzuki",
+  "model": "Katana",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 110,
+   "torqueNm": 107,
+   "weightKg": 215,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1460,
+   "tankL": 12,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 240,
+   "priceEur": 14599
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・カタナ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%AB%E3%82%BF%E3%83%8A",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rgv250-gamma-2017",
+  "brand": "Suzuki",
+  "model": "RGV250 Gamma",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 45.6,
+   "weightKg": 151,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rmx450z-2010",
+  "brand": "Suzuki",
+  "model": "RMX450Z",
+  "yearFrom": 2010,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 42,
+   "weightKg": 124,
+   "wheelbaseMm": 1500,
+   "priceEur": 8693
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rmx450z-2014",
+  "brand": "Suzuki",
+  "model": "RMX450Z",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 126,
+   "wheelbaseMm": 1485,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 98,
+   "priceEur": 10497
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-sv650-2016",
+  "brand": "Suzuki",
+  "model": "SV650",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 56,
+   "torqueNm": 64,
+   "weightKg": 198,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1445,
+   "tankL": 13,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 205,
+   "priceEur": 7299
+  },
+  "registrations": 3792,
+  "photo": {
+   "file": "suzuki-sv650.webp",
+   "author": "Arnaullv",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_SV650_(K2_2002).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki SV 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_SV_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・SV",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBSV",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-1000-2013",
+  "brand": "Suzuki",
+  "model": "V-Strom 1000",
+  "yearFrom": 2013,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1037,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 232,
+   "dryWeightKg": 207,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1560,
+   "tankL": 22,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 205,
+   "priceEur": 12999
+  },
+  "registrations": 2927,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 1000",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki DL 1000 V-Strom - Kawasaki 1000 KLV",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_DL_1000_V-Strom_-_Kawasaki_1000_KLV",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 1000",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-250-2017",
+  "brand": "Suzuki",
+  "model": "V-Strom 250",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 18.4,
+   "torqueNm": 22,
+   "weightKg": 188,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1425,
+   "tankL": 17.3,
+   "co2GKm": 72,
+   "consumptionL100Km": 3.1,
+   "topSpeedKmh": 125,
+   "priceEur": 4699
+  },
+  "registrations": 263,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-650-2017",
+  "brand": "Suzuki",
+  "model": "V-Strom 650",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "torqueNm": 60.3,
+   "weightKg": 216,
+   "dryWeightKg": 189,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1560,
+   "tankL": 22,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 185,
+   "priceEur": 9099
+  },
+  "registrations": 9387,
+  "photo": {
+   "file": "suzuki-vstrom650.webp",
+   "author": "Anubis85 KH",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_650_XT_MY2018.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 650",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki DL 650 V-Strom",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_DL_650_V-Strom",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-vanvan-125-2013",
+  "brand": "Suzuki",
+  "model": "VanVan 125",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 8.5,
+   "weightKg": 128,
+   "wheelbaseMm": 1385,
+   "topSpeedKmh": 100,
+   "priceEur": 3699
+  },
+  "registrations": 923,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki RV125",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_RV125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-vanvan-200-2016",
+  "brand": "Suzuki",
+  "model": "VanVan 200",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 199,
+   "cylinders": 1,
+   "powerKw": 10.5,
+   "weightKg": 128,
+   "wheelbaseMm": 1385,
+   "topSpeedKmh": 110,
+   "priceEur": 4661
+  },
+  "registrations": 242,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

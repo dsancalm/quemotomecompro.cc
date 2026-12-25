@@ -1,0 +1,26 @@
+[
+ {
+  "id": "norton-961-commando-2006",
+  "brand": "Norton",
+  "model": "961 Commando",
+  "yearFrom": 2006,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 961,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "torqueNm": 88.1,
+   "dryWeightKg": 188,
+   "seatHeightMm": 813,
+   "tankL": 17
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Norton 961 Commando",
+    "url": "https://en.wikipedia.org/wiki/Norton_961_Commando",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "askoll-ngs3-2020",
+  "brand": "Askoll",
+  "model": "NGS3",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1245,
+   "rangeKm": 87
+  },
+  "registrations": 216,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

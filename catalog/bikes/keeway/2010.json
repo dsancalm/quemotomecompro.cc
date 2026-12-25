@@ -1,0 +1,619 @@
+[
+ {
+  "id": "keeway-arn-125-2015",
+  "brand": "Keeway",
+  "model": "ARN 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.05,
+   "weightKg": 110,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-benelli-bn-302-2015",
+  "brand": "Keeway",
+  "model": "Benelli BN 302",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 300,
+   "powerKw": 28,
+   "weightKg": 196,
+   "wheelbaseMm": 1410,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-blade-125-2016",
+  "brand": "Keeway",
+  "model": "Blade 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 108,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-city-blade-125-2015",
+  "brand": "Keeway",
+  "model": "City Blade 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.9,
+   "weightKg": 128,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 941,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/cityblade-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "keeway-cruiser-250-2015",
+  "brand": "Keeway",
+  "model": "Cruiser 250",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 13.5,
+   "weightKg": 179,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-k-light-125-2018",
+  "brand": "Keeway",
+  "model": "K-Light 125",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.8,
+   "weightKg": 151,
+   "seatHeightMm": 715,
+   "wheelbaseMm": 1440,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 1669,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/k-light-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "keeway-logik-125-2014",
+  "brand": "Keeway",
+  "model": "Logik 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.9,
+   "weightKg": 130,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 102,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-matrix-125-2017",
+  "brand": "Keeway",
+  "model": "Matrix 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.7,
+   "weightKg": 128,
+   "wheelbaseMm": 1330,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 522,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-mini-rks-125-2015",
+  "brand": "Keeway",
+  "model": "Mini RKS 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 125,
+   "wheelbaseMm": 1245
+  },
+  "registrations": 174,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-outlook-2015",
+  "brand": "Keeway",
+  "model": "Outlook",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.9,
+   "weightKg": 130,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 554,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-outlook-2017",
+  "brand": "Keeway",
+  "model": "Outlook",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.8,
+   "weightKg": 139,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 531,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-rkf-125-2018",
+  "brand": "Keeway",
+  "model": "RKF 125",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 9.4,
+   "weightKg": 147,
+   "dryWeightKg": 147,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1345,
+   "tankL": 10,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 99,
+   "priceEur": 3017
+  },
+  "registrations": 3505,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Keeway RKF",
+    "url": "https://en.wikipedia.org/wiki/Keeway_RKF",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-rkr-125-2018",
+  "brand": "Keeway",
+  "model": "RKR 125",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9.4,
+   "weightKg": 153,
+   "wheelbaseMm": 1310,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 136,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-rks-125-2014",
+  "brand": "Keeway",
+  "model": "RKS 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.4,
+   "weightKg": 132,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 799,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-rks-125-2017",
+  "brand": "Keeway",
+  "model": "RKS 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 132,
+   "wheelbaseMm": 1290,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 1752,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-rkv-125-2014",
+  "brand": "Keeway",
+  "model": "RKV 125",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 135,
+   "wheelbaseMm": 1330,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1,
+   "topSpeedKmh": 95
+  },
+  "registrations": 2990,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-silverblade-125-2014",
+  "brand": "Keeway",
+  "model": "Silverblade 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.9,
+   "weightKg": 172,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 357,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-silverblade-250-2014",
+  "brand": "Keeway",
+  "model": "Silverblade 250",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 15.5,
+   "weightKg": 194,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-speed-125-2015",
+  "brand": "Keeway",
+  "model": "Speed 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.19,
+   "weightKg": 131,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-superlight-125-2014",
+  "brand": "Keeway",
+  "model": "Superlight 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.8,
+   "weightKg": 145,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 1863,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-superlight-125-2017",
+  "brand": "Keeway",
+  "model": "Superlight 125",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.8,
+   "weightKg": 162,
+   "seatHeightMm": 730,
+   "wheelbaseMm": 1440,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 3010,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/superlight-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "keeway-tx-125-2014",
+  "brand": "Keeway",
+  "model": "TX 125",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.2,
+   "weightKg": 147,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1350,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 1283,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/tx-125-e4-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "keeway-zahara-125-2014",
+  "brand": "Keeway",
+  "model": "Zahara 125",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.3,
+   "weightKg": 112,
+   "seatHeightMm": 725,
+   "wheelbaseMm": 1250,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 95,
+   "priceEur": 2310
+  },
+  "registrations": 2349,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/zahara-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

@@ -1,0 +1,181 @@
+[
+ {
+  "id": "kawasaki-454-ltd-1985",
+  "brand": "Kawasaki",
+  "model": "454 LTD",
+  "yearFrom": 1985,
+  "yearTo": 1990,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 454.1,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "weightKg": 202,
+   "dryWeightKg": 180,
+   "seatHeightMm": 745
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki 454 LTD",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_454_LTD",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ar50-1981",
+  "brand": "Kawasaki",
+  "model": "AR50",
+  "yearFrom": 1981,
+  "yearTo": 1994,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "dryWeightKg": 78
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki AR50",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_AR50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-1985",
+  "brand": "Kawasaki",
+  "model": "Eliminator",
+  "yearFrom": 1985,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 900,
+   "engineLayout": "inline"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki Eliminator",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Eliminator",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz305-1983",
+  "brand": "Kawasaki",
+  "model": "GPZ305",
+  "yearFrom": 1983,
+  "yearTo": 1994,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 306,
+   "engineLayout": "inline",
+   "finalDrive": "belt",
+   "torqueNm": 25.5,
+   "weightKg": 161,
+   "seatHeightMm": 782,
+   "tankL": 16.5,
+   "consumptionL100Km": 3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki GPZ305",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_GPZ305",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kmx200-1988",
+  "brand": "Kawasaki",
+  "model": "KMX200",
+  "yearFrom": 1988,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 191,
+   "cooling": "liquid",
+   "torqueNm": 27.1,
+   "dryWeightKg": 100,
+   "tankL": 9.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KMX",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KMX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kx500-1983",
+  "brand": "Kawasaki",
+  "model": "KX500",
+  "yearFrom": 1983,
+  "yearTo": 2004,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cooling": "liquid",
+   "dryWeightKg": 100,
+   "seatHeightMm": 940
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KX500",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KX500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-500-1987",
+  "brand": "Kawasaki",
+  "model": "Ninja 500",
+  "yearFrom": 1987,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cooling": "liquid",
+   "torqueNm": 41.9,
+   "seatHeightMm": 770,
+   "tankL": 15.9,
+   "consumptionL100Km": 3.7
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 500R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_500R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vulcan-1984",
+  "brand": "Kawasaki",
+  "model": "Vulcan",
+  "yearFrom": 1984,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2000
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki Vulcan",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Vulcan",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

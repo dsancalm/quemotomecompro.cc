@@ -1,0 +1,1012 @@
+[
+ {
+  "id": "triumph-adventurer-1996",
+  "brand": "Triumph",
+  "model": "Adventurer",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "weightKg": 230,
+   "dryWeightKg": 220,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1520,
+   "tankL": 15,
+   "topSpeedKmh": 179
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Adventurer 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Adventurer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Adventurer",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Adventurer",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-1000-1992",
+  "brand": "Triumph",
+  "model": "Daytona 1000",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 86,
+   "weightKg": 267,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-1200-1993",
+  "brand": "Triumph",
+  "model": "Daytona 1200",
+  "yearFrom": 1993,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1180,
+   "cylinders": 4,
+   "powerKw": 108,
+   "weightKg": 245,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 260
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-900-1993",
+  "brand": "Triumph",
+  "model": "Daytona 900",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 74,
+   "torqueNm": 83,
+   "weightKg": 233,
+   "dryWeightKg": 213,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 225
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona T300",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_T300",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-955i-1997",
+  "brand": "Triumph",
+  "model": "Daytona 955i",
+  "yearFrom": 1997,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 94,
+   "weightKg": 205,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 245
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-super-iii-1994",
+  "brand": "Triumph",
+  "model": "Daytona Super III",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 85,
+   "weightKg": 244,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-t595-1997",
+  "brand": "Triumph",
+  "model": "Daytona T595",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 96,
+   "weightKg": 205,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 259
+  },
+  "registrations": 255,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-t595-1999",
+  "brand": "Triumph",
+  "model": "Daytona T595",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 956,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 96,
+   "weightKg": 227,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-legend-tt-1998",
+  "brand": "Triumph",
+  "model": "Legend TT",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 51,
+   "torqueNm": 68,
+   "weightKg": 237,
+   "dryWeightKg": 215,
+   "seatHeightMm": 725,
+   "wheelbaseMm": 1580,
+   "tankL": 15,
+   "topSpeedKmh": 175
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Legend TT",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Legend_TT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Legend TT",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Legend_TT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1994",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 233,
+   "dryWeightKg": 209,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1510,
+   "tankL": 25,
+   "topSpeedKmh": 211
+  },
+  "registrations": 112,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Speed Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Speed_Triple",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1997",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 78,
+   "weightKg": 217,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1997-749cc",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 3,
+   "powerKw": 57,
+   "weightKg": 233,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1998",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 78,
+   "weightKg": 205,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 240
+  },
+  "registrations": 73,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1999",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 80,
+   "weightKg": 205,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 222
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-900-1993",
+  "brand": "Triumph",
+  "model": "Sprint 900",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "torqueNm": 80,
+   "weightKg": 232,
+   "dryWeightKg": 215,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 222
+  },
+  "registrations": 156,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Sprint 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Sprint_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Sprint",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Sprint",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-900-1998",
+  "brand": "Triumph",
+  "model": "Sprint 900",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 252,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Sprint 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Sprint_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Sprint",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Sprint",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-st-1999",
+  "brand": "Triumph",
+  "model": "Sprint ST",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 80,
+   "torqueNm": 103,
+   "weightKg": 242,
+   "dryWeightKg": 210,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1480,
+   "tankL": 20,
+   "topSpeedKmh": 230
+  },
+  "registrations": 116,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Sprint ST",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Sprint_ST",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-st-rs-1999",
+  "brand": "Triumph",
+  "model": "Sprint ST / RS",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 956,
+   "cylinders": 3,
+   "powerKw": 76,
+   "weightKg": 237,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-900-1995",
+  "brand": "Triumph",
+  "model": "Thunderbird 900",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "torqueNm": 70,
+   "weightKg": 232,
+   "dryWeightKg": 220,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1520,
+   "tankL": 15,
+   "topSpeedKmh": 186
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-900-1999",
+  "brand": "Triumph",
+  "model": "Thunderbird 900",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "torqueNm": 70,
+   "weightKg": 237,
+   "dryWeightKg": 220,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1580,
+   "tankL": 15,
+   "topSpeedKmh": 195
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-900-adventurer-legend-tt-1995",
+  "brand": "Triumph",
+  "model": "Thunderbird 900 / Adventurer / Legend TT",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 53,
+   "weightKg": 243,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 190
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-900-adventurer-legend-tt-1999",
+  "brand": "Triumph",
+  "model": "Thunderbird 900 / Adventurer / Legend TT",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 57,
+   "weightKg": 240,
+   "wheelbaseMm": 1540
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-sport-1997",
+  "brand": "Triumph",
+  "model": "Thunderbird Sport",
+  "yearFrom": 1997,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 60,
+   "weightKg": 239,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 205
+  },
+  "registrations": 82,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-1993",
+  "brand": "Triumph",
+  "model": "Tiger 900",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 63,
+   "torqueNm": 82,
+   "weightKg": 226,
+   "dryWeightKg": 209,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1550,
+   "tankL": 25,
+   "topSpeedKmh": 203
+  },
+  "registrations": 180,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 900 (T400)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(T400)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-1999",
+  "brand": "Triumph",
+  "model": "Tiger 900",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 64,
+   "weightKg": 252,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 200
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trident-750-1992",
+  "brand": "Triumph",
+  "model": "Trident 750",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 3,
+   "powerKw": 71,
+   "weightKg": 242,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trident-900-1991",
+  "brand": "Triumph",
+  "model": "Trident 900",
+  "yearFrom": 1991,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 72,
+   "weightKg": 239,
+   "dryWeightKg": 212,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Trident",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Trident",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-1200-1991",
+  "brand": "Triumph",
+  "model": "Trophy 1200",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1180,
+   "cylinders": 4,
+   "powerKw": 100,
+   "weightKg": 277,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-1200-1996",
+  "brand": "Triumph",
+  "model": "Trophy 1200",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1180,
+   "cylinders": 4,
+   "powerKw": 78.8,
+   "weightKg": 280,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 213
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-1200-1996-885cc",
+  "brand": "Triumph",
+  "model": "Trophy 1200",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 72,
+   "weightKg": 267,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Trophy (T300)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Trophy_(T300)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-1200-1998",
+  "brand": "Triumph",
+  "model": "Trophy 1200",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1180,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 280,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 209
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-900-1991",
+  "brand": "Triumph",
+  "model": "Trophy 900",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 72,
+   "weightKg": 242,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trophy-900-1996",
+  "brand": "Triumph",
+  "model": "Trophy 900",
+  "yearFrom": 1996,
+  "yearTo": 2002,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 885,
+   "cylinders": 3,
+   "powerKw": 72,
+   "weightKg": 261,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 208
+  },
+  "registrations": 129,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Trophy (T300)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Trophy_(T300)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

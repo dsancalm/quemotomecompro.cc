@@ -1,0 +1,181 @@
+[
+ {
+  "id": "bajaj-dominar-400-2024",
+  "brand": "Bajaj",
+  "model": "Dominar 400",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "powerKw": 29.4,
+   "weightKg": 192,
+   "wheelbaseMm": 1453,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 185,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-freedom-125-ng04-2024",
+  "brand": "Bajaj",
+  "model": "Freedom 125 NG04",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Freedom 125 NG04",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Freedom_125_NG04",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-n125-2026",
+  "brand": "Bajaj",
+  "model": "Pulsar N125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.82,
+   "weightKg": 126,
+   "wheelbaseMm": 1290,
+   "co2GKm": 43,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-n250-2021",
+  "brand": "Bajaj",
+  "model": "Pulsar N250",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249.5,
+   "cooling": "oil",
+   "torqueNm": 21.5,
+   "seatHeightMm": 795,
+   "tankL": 14,
+   "consumptionL100Km": 2.4
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Pulsar N250",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Pulsar_N250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns125-2024",
+  "brand": "Bajaj",
+  "model": "Pulsar NS125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 148,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1363,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 642,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns200-2026",
+  "brand": "Bajaj",
+  "model": "Pulsar NS200",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 200,
+   "cooling": "liquid",
+   "powerKw": 18,
+   "weightKg": 160,
+   "wheelbaseMm": 1363,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Bajaj Pulsar NS200",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Pulsar_NS200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns400z-2025",
+  "brand": "Bajaj",
+  "model": "Pulsar NS400Z",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "powerKw": 29.4,
+   "weightKg": 249,
+   "wheelbaseMm": 1344,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 220,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

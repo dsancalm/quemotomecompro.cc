@@ -1,0 +1,41 @@
+[
+ {
+  "id": "norton-f1-1990",
+  "brand": "Norton",
+  "model": "F1",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 588,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 199,
+   "dryWeightKg": 192,
+   "wheelbaseMm": 1470,
+   "tankL": 20,
+   "topSpeedKmh": 250
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Norton F1",
+    "url": "https://en.wikipedia.org/wiki/Norton_F1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Norton F1",
+    "url": "https://fr.wikipedia.org/wiki/Norton_F1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

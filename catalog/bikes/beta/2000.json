@@ -1,0 +1,165 @@
+[
+ {
+  "id": "beta-alp-200-2008",
+  "brand": "Beta",
+  "model": "Alp 200",
+  "yearFrom": 2008,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 199,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 115,
+   "wheelbaseMm": 1370,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 115,
+   "priceEur": 4979
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-alp-4-0-2008",
+  "brand": "Beta",
+  "model": "Alp 4.0",
+  "yearFrom": 2008,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 20.8,
+   "weightKg": 145,
+   "wheelbaseMm": 1400,
+   "co2GKm": 70,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 129,
+   "priceEur": 6050
+  },
+  "registrations": 75,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-2009",
+  "brand": "Beta",
+  "model": "RR 4T",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 104,
+   "priceEur": 9895
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-2009-398cc",
+  "brand": "Beta",
+  "model": "RR 4T",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "priceEur": 10499
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-525-2008",
+  "brand": "Beta",
+  "model": "RR 4T 525",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 510,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 106
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-urban-200-2008",
+  "brand": "Beta",
+  "model": "Urban 200",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 199,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 118,
+   "wheelbaseMm": 1350,
+   "priceEur": 5149
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

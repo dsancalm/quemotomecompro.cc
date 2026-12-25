@@ -1,0 +1,269 @@
+[
+ {
+  "id": "peugeot-django-2026",
+  "brand": "Peugeot",
+  "model": "Django",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9.3,
+   "weightKg": 135,
+   "wheelbaseMm": 1360,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 90,
+   "priceEur": 3541
+  },
+  "registrations": 221,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-kisbee-m-125-2025",
+  "brand": "Peugeot",
+  "model": "Kisbee M 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.4,
+   "weightKg": 120,
+   "wheelbaseMm": 1330,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 1241,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-metropolis-400-2021",
+  "brand": "Peugeot",
+  "model": "Metropolis 400",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cooling": "liquid",
+   "powerKw": 26.2,
+   "weightKg": 280,
+   "wheelbaseMm": 1500,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 874,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Peugeot Metropolis 400",
+    "url": "https://de.wikipedia.org/wiki/Peugeot_Metropolis_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-metropolis-400-2025",
+  "brand": "Peugeot",
+  "model": "Metropolis 400",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "powerKw": 26.2,
+   "weightKg": 280,
+   "wheelbaseMm": 1540,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-pm-01-2023",
+  "brand": "Peugeot",
+  "model": "PM-01",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 144,
+   "wheelbaseMm": 1370,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 256,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-pm-03-2024",
+  "brand": "Peugeot",
+  "model": "PM-03",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 21.5,
+   "weightKg": 163,
+   "wheelbaseMm": 1380,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-pulsion-evo-125-2026",
+  "brand": "Peugeot",
+  "model": "Pulsion Evo 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9.9,
+   "weightKg": 165,
+   "wheelbaseMm": 1465,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 287,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-tweet-125-2021",
+  "brand": "Peugeot",
+  "model": "Tweet 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.4,
+   "weightKg": 120,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1330,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 99,
+   "priceEur": 3198
+  },
+  "registrations": 9037,
+  "photo": {
+   "file": "peugeot-tweet125.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Tweet_Evo_125_2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/tweet-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-xp400-2023",
+  "brand": "Peugeot",
+  "model": "XP400",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 26.5,
+   "weightKg": 231,
+   "wheelbaseMm": 1545,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 137,
+   "priceEur": 8541
+  },
+  "registrations": 277,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

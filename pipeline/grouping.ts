@@ -1,0 +1,136 @@
+import type { Bike } from '../src/catalog/schema.ts';
+import { canonicalBrand } from './names/brands.ts';
+import { familyName, modelKey, resolveModel } from './names/models.ts';
+import type { Observation } from './observations.ts';
+import { dropRowTypos } from './plausible.ts';
+
+/** Lo que escriben los registros cuando no consta el modelo. */
+const NAMELESS = /^(\W*|N\W?[AD]\W?|NOT APPLICABLE|ONBEKEND|DESCONOCIDO)$/i;
+
+/** Quads, triciclos y coches que el registro anota en la categoría L. */
+const NOT_A_MOTORCYCLE =
+  /^(Can-Am (?!Pulse|Origin|Spyder|Ryker|Canyon)|\S+ (CFORCE|SPORTSMAN|SLINGSHOT|QUARGO|(APE )?CALESSINO)|Silence S04)/i;
+
+export type Registry = 'dgt' | 'rdw';
+
+export interface Model {
+  brand: string;
+  name: string;
+  category?: Bike['category'];
+  known: boolean;
+  rows: (Observation & { registry: Registry })[];
+}
+
+/** El grupo Piaggio matricula con su nombre motos de sus otras marcas. */
+const GROUP_BRAND = /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi) (?=.)/i;
+
+function resolve({ brand: raw, model, year }: Observation) {
+  const brand = canonicalBrand(raw);
+  if (!brand) return undefined;
+  const resolved = resolveModel(brand, model, year);
+  const { name: found, known } = resolved;
+  if (!known && (NAMELESS.test(found) || canonicalBrand(found)))
+    return undefined;
+  if (NOT_A_MOTORCYCLE.test(`${brand} ${found}`)) return undefined;
+  const [prefix, member] =
+    (brand === 'Piaggio' && resolved.name.match(GROUP_BRAND)) || [];
+  if (!prefix || !member) return { brand, ...resolved };
+  const name = resolved.name.slice(prefix.length);
+  return { ...resolved, brand: canonicalBrand(member) ?? brand, name };
+}
+
+/** Reúne las filas de los registros por marca y modelo comercial. */
+export function groupModels(
+  registries: Record<Registry, Observation[]>,
+): Model[] {
+  const models = new Map<string, Model>();
+  const rows = Object.entries(registries)
+    .flatMap(([registry, observations]) =>
+      observations.map((row) => ({
+        ...dropRowTypos(row),
+        registry: registry as Registry,
+      })),
+    )
+    .sort((a, b) => b.units - a.units);
+  for (const row of rows) {
+    const resolved = resolve(row);
+    if (!resolved) continue;
+    const key = modelKey(resolved.brand, resolved.name);
+    const model = models.get(key) ?? { ...resolved, rows: [] };
+    // La grafía de una regla gana a la del registro.
+    if (resolved.known && !model.known) Object.assign(model, resolved);
+    model.rows.push(row);
+    models.set(key, model);
+  }
+  moveToSized(models);
+  moveToFullName(models);
+  return [...models.values()];
+}
+
+/** Los nombres comerciales redondean hacia arriba: 278 cc son «300» y 124 son «125». */
+export const isNominal = (nominal: number, cc: number) =>
+  nominal >= cc * 0.985 && nominal <= cc * 1.09;
+
+/** Pasa a otro modelo las filas que le corresponden y quita los que quedan vacíos. */
+function moveRows(
+  models: Map<string, Model>,
+  findTarget: (
+    key: string,
+    model: Model,
+    row: Observation,
+  ) => Model | undefined,
+): void {
+  for (const [key, model] of models) {
+    model.rows = model.rows.filter((row) => {
+      const target = findTarget(key, model, row);
+      target?.rows.push(row);
+      return !target;
+    });
+    if (!model.rows.length) models.delete(key);
+  }
+}
+
+const isSoldIn = ({ rows }: Model, year: number) =>
+  rows.some((row) => Math.abs(row.year - year) <= 1);
+
+/** «Vespa GTS» con 278 cc es la «Vespa GTS 300» que otras filas sí nombran entera. */
+function moveToSized(models: Map<string, Model>): void {
+  const sized = Map.groupBy(
+    [...models.values()].filter(({ name }) => familyName(name) !== name),
+    ({ brand, name }) => modelKey(brand, familyName(name)),
+  );
+  const nominal = ({ name }: Model) => Number(name.match(/\d+/g)?.at(-1));
+  moveRows(models, (key, model, { year, displacementCc: cc = 0 }) =>
+    (sized.get(key) ?? [])
+      .filter(
+        (sibling) =>
+          sibling !== model &&
+          isNominal(nominal(sibling), cc) &&
+          isSoldIn(sibling, year),
+      )
+      .sort((a, b) => Math.abs(nominal(a) - cc) - Math.abs(nominal(b) - cc))
+      .at(0),
+  );
+}
+
+/** «Hornet» con 600 cc es la «CB600F Hornet». Un nombre con regla ya está completo. */
+function moveToFullName(models: Map<string, Model>): void {
+  const byLastWord = Map.groupBy(
+    [...models.values()].filter(({ known }) => known),
+    ({ brand, name }) => modelKey(brand, name.split(' ').at(-1) ?? ''),
+  );
+  moveRows(models, (key, model, { year, displacementCc }) =>
+    model.known
+      ? undefined
+      : byLastWord
+          .get(key)
+          ?.find(({ rows }) =>
+            rows.some(
+              (row) =>
+                row.year === year &&
+                displacementCc &&
+                row.displacementCc === displacementCc,
+            ),
+          ),
+  );
+}

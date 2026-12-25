@@ -1,0 +1,250 @@
+[
+ {
+  "id": "gilera-600-fast-bike-1992",
+  "brand": "Gilera",
+  "model": "600 Fast Bike",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 558,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 177,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-dna-1996",
+  "brand": "Gilera",
+  "model": "DNA",
+  "yearFrom": 1996,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "cooling": "liquid"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Gilera DNA",
+    "url": "https://en.wikipedia.org/wiki/Gilera_DNA",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-mxr-125-1991",
+  "brand": "Gilera",
+  "model": "MXR 125",
+  "yearFrom": 1991,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 146,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nordwest-600-1991",
+  "brand": "Gilera",
+  "model": "Nordwest 600",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 558,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 148,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-125-1997",
+  "brand": "Gilera",
+  "model": "Runner 125",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 116,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 103
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-125-1998",
+  "brand": "Gilera",
+  "model": "Runner 125",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.3,
+   "weightKg": 116,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 103
+  },
+  "registrations": 879,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-125-1998-176cc",
+  "brand": "Gilera",
+  "model": "Runner 125",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 15.3,
+   "weightKg": 118,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 118
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-180-1998",
+  "brand": "Gilera",
+  "model": "Runner 180",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 117,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 120
+  },
+  "registrations": 1448,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-1998",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 14.5,
+   "weightKg": 116,
+   "wheelbaseMm": 1300,
+   "topSpeedKmh": 118
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Gilera Runner",
+    "url": "https://en.wikipedia.org/wiki/Gilera_Runner",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-saturno-500-1991",
+  "brand": "Gilera",
+  "model": "Saturno 500",
+  "yearFrom": 1991,
+  "yearTo": 1993,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "cylinders": 1,
+   "finalDrive": "chain"
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Gilera Saturno 500",
+    "url": "https://de.wikipedia.org/wiki/Gilera_Saturno_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

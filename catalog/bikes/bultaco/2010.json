@@ -1,0 +1,25 @@
+[
+ {
+  "id": "bultaco-sherpa-t-350-2015",
+  "brand": "Bultaco",
+  "model": "Sherpa T 350",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 326,
+   "powerKw": 22.22,
+   "weightKg": 92,
+   "wheelbaseMm": 1315
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

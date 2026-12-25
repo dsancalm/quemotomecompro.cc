@@ -1,0 +1,1604 @@
+[
+ {
+  "id": "triumph-america-2001",
+  "brand": "Triumph",
+  "model": "America",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 233,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-america-2002",
+  "brand": "Triumph",
+  "model": "America",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 246,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-america-2003",
+  "brand": "Triumph",
+  "model": "America",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 249,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 195
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-america-2007",
+  "brand": "Triumph",
+  "model": "America",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 41,
+   "weightKg": 250,
+   "topSpeedKmh": 172
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville America",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_America",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-america-2008",
+  "brand": "Triumph",
+  "model": "America",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 250,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 172,
+   "priceEur": 10340
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville America",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_America",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-2001",
+  "brand": "Triumph",
+  "model": "Bonneville",
+  "yearFrom": 2001,
+  "yearTo": 2007,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 230,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1500,
+   "tankL": 17,
+   "topSpeedKmh": 185
+  },
+  "registrations": 286,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Bonneville 790",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Bonneville_790",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-2007",
+  "brand": "Triumph",
+  "model": "Bonneville",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 50.1,
+   "weightKg": 225,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1490,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 200,
+   "priceEur": 9490
+  },
+  "registrations": 519,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/bonneville",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-t100-2001",
+  "brand": "Triumph",
+  "model": "Bonneville T100",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 212,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-t100-2003",
+  "brand": "Triumph",
+  "model": "Bonneville T100",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "powerKw": 60,
+   "weightKg": 227,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 185
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-t100-2005",
+  "brand": "Triumph",
+  "model": "Bonneville T100",
+  "yearFrom": 2005,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 50.1,
+   "torqueNm": 80,
+   "weightKg": 225,
+   "dryWeightKg": 205,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1500,
+   "tankL": 15.9,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 200,
+   "priceEur": 10590
+  },
+  "registrations": 728,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville T100",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_T100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Bonneville T100",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Bonneville_T100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Bonneville T100",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Bonneville_T100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-600-2003",
+  "brand": "Triumph",
+  "model": "Daytona 600",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 195,
+   "dryWeightKg": 165,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1410,
+   "tankL": 18
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 600",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-650-2005",
+  "brand": "Triumph",
+  "model": "Daytona 650",
+  "yearFrom": 2005,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 646,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84,
+   "weightKg": 189,
+   "dryWeightKg": 165,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1410,
+   "tankL": 16.6
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 650",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-675-2006",
+  "brand": "Triumph",
+  "model": "Daytona 675",
+  "yearFrom": 2006,
+  "yearTo": 2012,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 675,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 186,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1420,
+   "consumptionL100Km": 7,
+   "topSpeedKmh": 263,
+   "priceEur": 11890
+  },
+  "registrations": 393,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 675",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Daytona 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 675",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-955i-2000",
+  "brand": "Triumph",
+  "model": "Daytona 955i",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 94,
+   "weightKg": 232,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-955i-2001",
+  "brand": "Triumph",
+  "model": "Daytona 955i",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 108,
+   "weightKg": 222,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 260
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-955i-2003",
+  "brand": "Triumph",
+  "model": "Daytona 955i",
+  "yearFrom": 2003,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 108,
+   "torqueNm": 89.5,
+   "weightKg": 219,
+   "dryWeightKg": 205,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1440,
+   "tankL": 21,
+   "topSpeedKmh": 260
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 955i",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-iii-2004",
+  "brand": "Triumph",
+  "model": "Rocket III",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2294,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 103,
+   "weightKg": 327,
+   "wheelbaseMm": 1690,
+   "topSpeedKmh": 216
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-iii-2006",
+  "brand": "Triumph",
+  "model": "Rocket III",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2294,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 103,
+   "weightKg": 350,
+   "wheelbaseMm": 1700,
+   "topSpeedKmh": 216,
+   "priceEur": 21500
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-iii-classic-2006",
+  "brand": "Triumph",
+  "model": "Rocket III Classic",
+  "yearFrom": 2006,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2294,
+   "cylinders": 3,
+   "powerKw": 103,
+   "weightKg": 350,
+   "wheelbaseMm": 1700,
+   "co2GKm": 141,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 216,
+   "priceEur": 22190
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-iii-touring-2007",
+  "brand": "Triumph",
+  "model": "Rocket III Touring",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2294,
+   "cylinders": 3,
+   "powerKw": 78,
+   "weightKg": 395,
+   "wheelbaseMm": 1710,
+   "co2GKm": 153,
+   "consumptionL100Km": 6.6,
+   "topSpeedKmh": 185,
+   "priceEur": 23190
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-2006",
+  "brand": "Triumph",
+  "model": "Scrambler",
+  "yearFrom": 2006,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 42,
+   "weightKg": 230,
+   "dryWeightKg": 205,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Scrambler",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Scrambler",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Scrambler",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-900-2006",
+  "brand": "Triumph",
+  "model": "Scrambler 900",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 230,
+   "dryWeightKg": 206,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1500,
+   "tankL": 16,
+   "topSpeedKmh": 168
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Scrambler",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Scrambler",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Scrambler",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-four-2001",
+  "brand": "Triumph",
+  "model": "Speed Four",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 79,
+   "weightKg": 207,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Four",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Four",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-four-2003",
+  "brand": "Triumph",
+  "model": "Speed Four",
+  "yearFrom": 2003,
+  "yearTo": 2010,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "torqueNm": 55.6,
+   "weightKg": 204,
+   "dryWeightKg": 170,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 235
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Four",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Four",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Speed Four",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Speed_Four",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-2000",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 2000,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 80,
+   "weightKg": 222,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 224
+  },
+  "registrations": 103,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-2002",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 210,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 240,
+   "priceEur": 12998
+  },
+  "registrations": 181,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-2005",
+  "brand": "Triumph",
+  "model": "Speed Triple",
+  "yearFrom": 2005,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1050,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 99.3,
+   "weightKg": 217,
+   "seatHeightMm": 826,
+   "wheelbaseMm": 1430,
+   "tankL": 15.5,
+   "co2GKm": 132,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 248,
+   "priceEur": 13787
+  },
+  "registrations": 1624,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Triple",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Triple",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speedmaster-2003",
+  "brand": "Triumph",
+  "model": "Speedmaster",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 790,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 263,
+   "seatHeightMm": 719,
+   "wheelbaseMm": 1650,
+   "tankL": 19.5
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speedmaster",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speedmaster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speedmaster-2005",
+  "brand": "Triumph",
+  "model": "Speedmaster",
+  "yearFrom": 2005,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "powerKw": 41,
+   "weightKg": 246,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speedmaster-2007",
+  "brand": "Triumph",
+  "model": "Speedmaster",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 250,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 180,
+   "priceEur": 10540
+  },
+  "registrations": 113,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-rs-2000",
+  "brand": "Triumph",
+  "model": "Sprint RS",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 79,
+   "weightKg": 237,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 230
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-rs-2001",
+  "brand": "Triumph",
+  "model": "Sprint RS",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 237,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-rs-2004",
+  "brand": "Triumph",
+  "model": "Sprint RS",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 223,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-st-2002",
+  "brand": "Triumph",
+  "model": "Sprint ST",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 242,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-st-2003",
+  "brand": "Triumph",
+  "model": "Sprint ST",
+  "yearFrom": 2003,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 228,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-sprint-st-2005",
+  "brand": "Triumph",
+  "model": "Sprint ST",
+  "yearFrom": 2005,
+  "yearTo": 2012,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1050,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 93,
+   "weightKg": 241,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 260,
+   "priceEur": 14990
+  },
+  "registrations": 298,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Sprint",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-2007",
+  "brand": "Triumph",
+  "model": "Street Triple",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 675,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78.1,
+   "weightKg": 182,
+   "dryWeightKg": 167,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1410,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 226,
+   "priceEur": 8790
+  },
+  "registrations": 1871,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Street Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Triple 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Triple_675",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-r-2008",
+  "brand": "Triumph",
+  "model": "Street Triple R",
+  "yearFrom": 2008,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 675,
+   "cylinders": 3,
+   "powerKw": 78.1,
+   "weightKg": 182,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1410,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 226,
+   "priceEur": 10390
+  },
+  "registrations": 1197,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/street-triple-r",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thruxton-2004",
+  "brand": "Triumph",
+  "model": "Thruxton",
+  "yearFrom": 2004,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 865,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 51,
+   "torqueNm": 72,
+   "weightKg": 230,
+   "dryWeightKg": 205,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1490,
+   "tankL": 16,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 200,
+   "priceEur": 10590
+  },
+  "registrations": 615,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thruxton",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thruxton",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Thruxton",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Thruxton",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Thruxton 900",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Thruxton_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thunderbird-2009",
+  "brand": "Triumph",
+  "model": "Thunderbird",
+  "yearFrom": 2009,
+  "yearTo": 2009,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1600,
+   "cylinders": 2,
+   "finalDrive": "belt",
+   "powerKw": 63,
+   "weightKg": 339,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 185
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird (2009)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_(2009)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1050-2006",
+  "brand": "Triumph",
+  "model": "Tiger 1050",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1050,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 85,
+   "torqueNm": 100,
+   "weightKg": 228,
+   "dryWeightKg": 198,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1510,
+   "tankL": 20,
+   "topSpeedKmh": 220,
+   "priceEur": 11890
+  },
+  "registrations": 784,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 1050",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_1050",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 1050",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_1050",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1050-2007",
+  "brand": "Triumph",
+  "model": "Tiger 1050",
+  "yearFrom": 2007,
+  "yearTo": 2008,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "powerKw": 78,
+   "weightKg": 245,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-955i-2001",
+  "brand": "Triumph",
+  "model": "Tiger 955i",
+  "yearFrom": 2001,
+  "yearTo": 2002,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 252,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 215
+  },
+  "registrations": 97,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 955i",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-955i-2003",
+  "brand": "Triumph",
+  "model": "Tiger 955i",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84,
+   "weightKg": 245,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 205
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 955i",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-955i-2004",
+  "brand": "Triumph",
+  "model": "Tiger 955i",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 955,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "torqueNm": 92,
+   "weightKg": 245,
+   "dryWeightKg": 215,
+   "seatHeightMm": 875,
+   "wheelbaseMm": 1510,
+   "tankL": 24,
+   "topSpeedKmh": 215
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 955i",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 955i",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_955i",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tt600-2000",
+  "brand": "Triumph",
+  "model": "TT600",
+  "yearFrom": 2000,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 80,
+   "torqueNm": 68,
+   "weightKg": 188,
+   "dryWeightKg": 170,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 233
+  },
+  "registrations": 57,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph TT600",
+    "url": "https://en.wikipedia.org/wiki/Triumph_TT600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph TT600",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_TT600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

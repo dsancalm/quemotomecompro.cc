@@ -1,0 +1,190 @@
+[
+ {
+  "id": "hyosung-aquila-2008",
+  "brand": "Hyosung",
+  "model": "Aquila",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "powerKw": 21,
+   "weightKg": 176,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-aquila-650-2006",
+  "brand": "Hyosung",
+  "model": "Aquila 650",
+  "yearFrom": 2006,
+  "yearTo": 2006,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 52,
+   "torqueNm": 61.2,
+   "weightKg": 230,
+   "dryWeightKg": 218,
+   "seatHeightMm": 675,
+   "wheelbaseMm": 1700,
+   "tankL": 16
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GV650",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GV650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-aquila-650-2007",
+  "brand": "Hyosung",
+  "model": "Aquila 650",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 60,
+   "torqueNm": 61.2,
+   "weightKg": 230,
+   "dryWeightKg": 218,
+   "seatHeightMm": 675,
+   "wheelbaseMm": 1700,
+   "tankL": 16,
+   "topSpeedKmh": 195,
+   "priceEur": 5856
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GV650",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GV650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-2004",
+  "brand": "Hyosung",
+  "model": "Comet",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "powerKw": 57,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 220
+  },
+  "registrations": 101,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-2007",
+  "brand": "Hyosung",
+  "model": "Comet",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 182,
+   "dryWeightKg": 150,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Hyosung GT125",
+    "url": "https://en.wikipedia.org/wiki/Hyosung_GT125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Hyosung Comet 125",
+    "url": "https://fr.wikipedia.org/wiki/Hyosung_Comet_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hyosung-comet-2008",
+  "brand": "Hyosung",
+  "model": "Comet",
+  "yearFrom": 2008,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "powerKw": 60,
+   "weightKg": 208,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 210,
+   "priceEur": 4254
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "scutum-s02-2015",
+  "brand": "Scutum",
+  "model": "S02",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1476,
+   "rangeKm": 141
+  },
+  "registrations": 2036,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "scutum-s03-2016",
+  "brand": "Scutum",
+  "model": "S03",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1482,
+   "rangeKm": 100
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

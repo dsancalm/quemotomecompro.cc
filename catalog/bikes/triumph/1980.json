@@ -1,0 +1,21 @@
+[
+ {
+  "id": "triumph-legend-tt-1983",
+  "brand": "Triumph",
+  "model": "Legend TT",
+  "yearFrom": 1983,
+  "yearTo": 1992,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 964
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Triumph Legend 964cc",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Legend_964cc",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

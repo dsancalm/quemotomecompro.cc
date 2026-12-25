@@ -1,0 +1,246 @@
+[
+ {
+  "id": "ajp-pr4-125-2021",
+  "brand": "AJP",
+  "model": "PR4 125",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.3,
+   "weightKg": 105,
+   "wheelbaseMm": 1360,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr7-2022",
+  "brand": "AJP",
+  "model": "PR7",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 16.5,
+   "weightKg": 140,
+   "wheelbaseMm": 1540,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 120,
+   "priceEur": 13435
+  },
+  "registrations": 322,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr7-2025",
+  "brand": "AJP",
+  "model": "PR7",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 19.5,
+   "weightKg": 140,
+   "wheelbaseMm": 1540,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 128,
+   "priceEur": 13800
+  },
+  "registrations": 168,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-spr-125-2023",
+  "brand": "AJP",
+  "model": "SPR 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 4.15,
+   "weightKg": 115,
+   "wheelbaseMm": 1360,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-spr-240-2022",
+  "brand": "AJP",
+  "model": "SPR 240",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1360,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 90,
+   "priceEur": 5725
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-spr-250-2020",
+  "brand": "AJP",
+  "model": "SPR 250",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1460,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 90,
+   "priceEur": 7585
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-spr-310-2021",
+  "brand": "AJP",
+  "model": "SPR 310",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1460,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 95,
+   "priceEur": 10505
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-spr-510-2021",
+  "brand": "AJP",
+  "model": "SPR 510",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 130,
+   "wheelbaseMm": 1460,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 95,
+   "priceEur": 11060
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

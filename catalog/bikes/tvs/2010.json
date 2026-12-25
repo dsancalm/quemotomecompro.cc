@@ -1,0 +1,45 @@
+[
+ {
+  "id": "tvs-jupiter-2013",
+  "brand": "TVS",
+  "model": "Jupiter",
+  "yearFrom": 2013,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 113,
+   "cooling": "air",
+   "torqueNm": 8,
+   "dryWeightKg": 104
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS Jupiter",
+    "url": "https://en.wikipedia.org/wiki/TVS_Jupiter",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-wego-2010",
+  "brand": "TVS",
+  "model": "Wego",
+  "yearFrom": 2010,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 110,
+   "cooling": "air",
+   "torqueNm": 8.4,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS Wego",
+    "url": "https://en.wikipedia.org/wiki/TVS_Wego",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

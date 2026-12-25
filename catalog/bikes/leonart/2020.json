@@ -1,0 +1,119 @@
+[
+ {
+  "id": "leonart-kp450r-b-2024",
+  "brand": "Leonart",
+  "model": "KP450R-B",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 446,
+   "powerKw": 27,
+   "weightKg": 196,
+   "wheelbaseMm": 1465,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-pilder-125-2024",
+  "brand": "Leonart",
+  "model": "Pilder 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 188,
+   "wheelbaseMm": 1686,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 118,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-rigger-2023",
+  "brand": "Leonart",
+  "model": "Rigger",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1360,
+   "rangeKm": 92
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-tracker-125-2022",
+  "brand": "Leonart",
+  "model": "Tracker 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.34,
+   "weightKg": 120,
+   "wheelbaseMm": 1420,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-ut3-5-2026",
+  "brand": "Leonart",
+  "model": "UT3.5",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 17.8,
+   "weightKg": 170,
+   "wheelbaseMm": 1410,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

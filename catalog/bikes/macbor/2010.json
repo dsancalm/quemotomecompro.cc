@@ -1,0 +1,268 @@
+[
+ {
+  "id": "macbor-eight-mile-125-2019",
+  "brand": "Macbor",
+  "model": "Eight Mile 125",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.1,
+   "weightKg": 126,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1330,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 600,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/eight-mile",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "macbor-fun-125-2019",
+  "brand": "Macbor",
+  "model": "Fun 125",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1220,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 345,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-johnny-be-good-125-2018",
+  "brand": "Macbor",
+  "model": "Johnny Be Good 125",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.33,
+   "weightKg": 126,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1330,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 420,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/johnny-be-good",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "macbor-lord-martin-125-2018",
+  "brand": "Macbor",
+  "model": "Lord Martin 125",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.21,
+   "weightKg": 126,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1330,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 495,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/lord-martin",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "macbor-montana-xr3-2018",
+  "brand": "Macbor",
+  "model": "Montana XR3",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "powerKw": 17.4,
+   "weightKg": 188,
+   "wheelbaseMm": 1400,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 198,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-rockster-125-2019",
+  "brand": "Macbor",
+  "model": "Rockster 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 143,
+   "wheelbaseMm": 1475,
+   "co2GKm": 37,
+   "consumptionL100Km": 1.6
+  },
+  "registrations": 735,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-rockster-flat-125-2019",
+  "brand": "Macbor",
+  "model": "Rockster Flat 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 140,
+   "wheelbaseMm": 1475,
+   "co2GKm": 37,
+   "consumptionL100Km": 1.6
+  },
+  "registrations": 712,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-rx1-125-2017",
+  "brand": "Macbor",
+  "model": "RX1 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.6,
+   "weightKg": 162,
+   "wheelbaseMm": 1370,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 2297,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-stormer-r-125-2019",
+  "brand": "Macbor",
+  "model": "Stormer R 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 143,
+   "wheelbaseMm": 1375,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 361,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "macbor-zii-125-2017",
+  "brand": "Macbor",
+  "model": "ZII 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 141,
+   "wheelbaseMm": 1330,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 959,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "lexmoto-milano-125-2018",
+  "brand": "Lexmoto",
+  "model": "MILANO 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.2,
+   "weightKg": 99,
+   "wheelbaseMm": 1360,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lexmoto-tempest-2018",
+  "brand": "Lexmoto",
+  "model": "TEMPEST",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 126,
+   "wheelbaseMm": 1350,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lexmoto-vienna-2018",
+  "brand": "Lexmoto",
+  "model": "VIENNA",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.5,
+   "weightKg": 102,
+   "wheelbaseMm": 1320,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

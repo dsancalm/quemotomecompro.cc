@@ -1,0 +1,828 @@
+[
+ {
+  "id": "kawasaki-eliminator-500-2024",
+  "brand": "Kawasaki",
+  "model": "Eliminator 500",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "powerKw": 33.4,
+   "weightKg": 176,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1520,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 169,
+   "priceEur": 7699
+  },
+  "registrations": 1366,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/eliminator-500-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kle500-2026",
+  "brand": "Kawasaki",
+  "model": "KLE500",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "powerKw": 33.4,
+   "weightKg": 195,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1555,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 158,
+   "priceEur": 8199
+  },
+  "registrations": 538,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/kle500",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr650-2022",
+  "brand": "Kawasaki",
+  "model": "KLR650",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cooling": "liquid",
+   "torqueNm": 53,
+   "weightKg": 207,
+   "seatHeightMm": 889
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KLR650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-1000sx-2020",
+  "brand": "Kawasaki",
+  "model": "Ninja 1000SX",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1043,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 104.5,
+   "torqueNm": 98.5,
+   "weightKg": 235,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1440,
+   "tankL": 18.9,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 249,
+   "priceEur": 15799
+  },
+  "registrations": 1469,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 1000",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Ninja 1000 SX",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_1000_SX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-1100sx-2025",
+  "brand": "Kawasaki",
+  "model": "Ninja 1100SX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 4,
+   "powerKw": 100,
+   "weightKg": 234,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1440,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 251,
+   "priceEur": 18449
+  },
+  "registrations": 366,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-1100sx",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-125-2026",
+  "brand": "Kawasaki",
+  "model": "Ninja 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 10.4,
+   "weightKg": 149,
+   "wheelbaseMm": 1330,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 113,
+   "priceEur": 5999
+  },
+  "registrations": 136,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 125",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-500-2024",
+  "brand": "Kawasaki",
+  "model": "Ninja 500",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 33.4,
+   "weightKg": 172,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1375,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 179,
+   "priceEur": 7449
+  },
+  "registrations": 898,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja 500 SE",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_500_SE",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-500",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-7-hybrid-2024",
+  "brand": "Kawasaki",
+  "model": "Ninja 7 Hybrid",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 43.5,
+   "weightKg": 214,
+   "wheelbaseMm": 1535,
+   "co2GKm": 92,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 193,
+   "priceEur": 13995
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja 7 Hybrid",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_7_Hybrid",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-e-1-2023",
+  "brand": "Kawasaki",
+  "model": "Ninja e-1",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "electric",
+  "specs": {
+   "cooling": "air",
+   "wheelbaseMm": 1370,
+   "rangeKm": 72,
+   "topSpeedKmh": 99,
+   "priceEur": 9768
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja e-1",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_e-1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-25r-2020",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-25R",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 21.2
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-25R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-25R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-4r-2023",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-4R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "torqueNm": 37.6,
+   "weightKg": 189,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1380,
+   "tankL": 15,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 228,
+   "priceEur": 10399
+  },
+  "registrations": 902,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-4R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-4R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-4R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-4R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-4 R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-4_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ニンジャZX-4R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-4R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-6r-2023",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-6R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 636,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 91,
+   "weightKg": 198,
+   "wheelbaseMm": 1400,
+   "co2GKm": 145,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 234,
+   "priceEur": 13399
+  },
+  "registrations": 1442,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-6R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-versys-1100-2025",
+  "brand": "Kawasaki",
+  "model": "Versys 1100",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 4,
+   "powerKw": 99,
+   "weightKg": 259,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1520,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 234,
+   "priceEur": 18149
+  },
+  "registrations": 995,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/versys-1100",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-w230-2024",
+  "brand": "Kawasaki",
+  "model": "W230",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 12.9,
+   "torqueNm": 19,
+   "weightKg": 143,
+   "dryWeightKg": 133,
+   "seatHeightMm": 745,
+   "wheelbaseMm": 1420,
+   "tankL": 12,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 113,
+   "priceEur": 5999
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki W230",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_W230",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・W",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBW",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z-e-1-2023",
+  "brand": "Kawasaki",
+  "model": "Z e-1",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "cooling": "air",
+   "wheelbaseMm": 1370,
+   "rangeKm": 72,
+   "topSpeedKmh": 99,
+   "priceEur": 9071
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Z e-1",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_e-1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z-h2-2020",
+  "brand": "Kawasaki",
+  "model": "Z H2",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 147.1,
+   "weightKg": 239,
+   "wheelbaseMm": 1460,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 267,
+   "priceEur": 20248
+  },
+  "registrations": 443,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z1100-2025",
+  "brand": "Kawasaki",
+  "model": "Z1100",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 4,
+   "powerKw": 100,
+   "weightKg": 221,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1440,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 247,
+   "priceEur": 12899
+  },
+  "registrations": 478,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z1100-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z125-2026",
+  "brand": "Kawasaki",
+  "model": "Z125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 10.4,
+   "weightKg": 147,
+   "wheelbaseMm": 1330,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 113,
+   "priceEur": 5499
+  },
+  "registrations": 147,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 125",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・Z125",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZ125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z500-2024",
+  "brand": "Kawasaki",
+  "model": "Z500",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 33.4,
+   "weightKg": 168,
+   "wheelbaseMm": 1375,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 175,
+   "priceEur": 6849
+  },
+  "registrations": 1173,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Z 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z650rs-2021",
+  "brand": "Kawasaki",
+  "model": "Z650RS",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 50.2,
+   "weightKg": 187,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1405,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 191,
+   "priceEur": 8947
+  },
+  "registrations": 1474,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z650rs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z7-hybrid-2024",
+  "brand": "Kawasaki",
+  "model": "Z7 Hybrid",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 451,
+   "cylinders": 2,
+   "powerKw": 44.4,
+   "weightKg": 212,
+   "wheelbaseMm": 1540,
+   "co2GKm": 92,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 185,
+   "priceEur": 11995
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,471 @@
+[
+ {
+  "id": "victory-boardwalk-2013",
+  "brand": "Victory",
+  "model": "Boardwalk",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 320,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 193,
+   "priceEur": 19499
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-boardwalk-2015",
+  "brand": "Victory",
+  "model": "Boardwalk",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 320,
+   "wheelbaseMm": 1647,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 19489
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-cross-country-2010",
+  "brand": "Victory",
+  "model": "Cross Country",
+  "yearFrom": 2010,
+  "yearTo": 2017,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 72,
+   "weightKg": 361,
+   "wheelbaseMm": 1670,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 180,
+   "priceEur": 23499
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-cross-country-tour-2012",
+  "brand": "Victory",
+  "model": "Cross Country Tour",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 399,
+   "wheelbaseMm": 1670,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 26699
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-gunner-2014",
+  "brand": "Victory",
+  "model": "Gunner",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 310,
+   "wheelbaseMm": 1647,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 15998
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-gunner-2017",
+  "brand": "Victory",
+  "model": "Gunner",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 310,
+   "wheelbaseMm": 1647,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 15998
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-hammer-2016",
+  "brand": "Victory",
+  "model": "Hammer",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "powerKw": 65,
+   "weightKg": 319,
+   "wheelbaseMm": 1689,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-hammer-s-2015",
+  "brand": "Victory",
+  "model": "Hammer S",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "powerKw": 70,
+   "weightKg": 319,
+   "wheelbaseMm": 1689,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-hammer-s-2016",
+  "brand": "Victory",
+  "model": "Hammer S",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 319,
+   "wheelbaseMm": 1689,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "priceEur": 19899
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-high-ball-2012",
+  "brand": "Victory",
+  "model": "High-Ball",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 318,
+   "wheelbaseMm": 1647,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 17389
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-judge-2012",
+  "brand": "Victory",
+  "model": "Judge",
+  "yearFrom": 2012,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 314,
+   "wheelbaseMm": 1647,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 17199
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-magnum-2015",
+  "brand": "Victory",
+  "model": "Magnum",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 365,
+   "wheelbaseMm": 1670,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 25790
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-octane-2016",
+  "brand": "Victory",
+  "model": "Octane",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1179,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 252,
+   "wheelbaseMm": 1578,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "priceEur": 14999
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-vegas-2016",
+  "brand": "Victory",
+  "model": "Vegas",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 307,
+   "wheelbaseMm": 1705,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "priceEur": 14999
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "victory-vegas-8-ball-2015",
+  "brand": "Victory",
+  "model": "Vegas 8-Ball",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 303,
+   "wheelbaseMm": 1710,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 193,
+   "priceEur": 14999
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

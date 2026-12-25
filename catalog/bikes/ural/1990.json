@@ -1,0 +1,74 @@
+[
+ {
+  "id": "ural-dnepr-11-1990",
+  "brand": "Ural",
+  "model": "Dnepr 11",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 197,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ural-imz-8-103-1991",
+  "brand": "Ural",
+  "model": "IMZ-8.103",
+  "yearFrom": 1991,
+  "yearTo": 2002,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 322,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 125
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ural-imz-8-123-1990",
+  "brand": "Ural",
+  "model": "IMZ-8.123",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 222,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]
