@@ -1,0 +1,55 @@
+import type { Comparison } from '~/search/compare';
+import { fullName, yearRange } from '~/search/names';
+
+interface Props {
+  result: Comparison;
+  bikesUrl: string;
+}
+
+export default function ComparisonTable({ result, bikesUrl }: Props) {
+  if (!result.bikes.length) return null;
+  return (
+    <section className="mt-6 overflow-x-auto" aria-label="Tabla comparativa">
+      <table className="w-full text-left text-sm">
+        <thead>
+          <tr>
+            <td />
+            {result.bikes.map((bike) => (
+              <th key={bike.id} scope="col" className="p-2 align-bottom">
+                <a className="underline" href={`${bikesUrl}${bike.id}/`}>
+                  {fullName(bike)}
+                </a>
+                <span className="block font-normal text-zinc-400">
+                  {yearRange(bike)}
+                </span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {result.rows.map(({ label, values, best }) => (
+            <tr key={label} className="border-t border-zinc-800">
+              <th scope="row" className="p-2 font-normal text-zinc-400">
+                {label}
+              </th>
+              {result.bikes.map((bike, index) => (
+                <td key={bike.id} className="p-2">
+                  {best.includes(index) ? (
+                    <strong className="text-orange-300">
+                      {values[index]}{' '}
+                      <span className="sr-only">(la mejor)</span>
+                    </strong>
+                  ) : (
+                    (values[index] ?? (
+                      <span className="text-zinc-400">Sin dato</span>
+                    ))
+                  )}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}

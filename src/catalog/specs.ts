@@ -1,6 +1,6 @@
 import type { Specs } from './schema';
 
-const CV_PER_KW = 1.35962;
+export const CV_PER_KW = 1.35962;
 const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 const withUnit = (unit: string) => (value: number) =>
   `${number.format(value)} ${unit}`;

@@ -12,7 +12,16 @@ const catalog: IndexedBike[] = [
     yearFrom: 2017,
     yearTo: 2026,
     fuel: 'gasoline',
-    specs: {},
+    specs: { displacementCc: 948, powerKw: 91 },
+  },
+  {
+    id: 'honda-cb650r-2019',
+    brand: 'Honda',
+    model: 'CB650R',
+    yearFrom: 2019,
+    yearTo: 2026,
+    fuel: 'gasoline',
+    specs: { displacementCc: 649 },
   },
 ];
 
@@ -24,6 +33,7 @@ function search(query: string) {
 
 afterEach(() => {
   cleanup();
+  history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
 });
 
@@ -52,5 +62,53 @@ describe('Finder', () => {
     search('z900');
     expect(await screen.findByRole('link')).toBeTruthy();
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
+  });
+
+  const start = () => {
+    vi.stubGlobal('fetch', async () => Response.json(catalog));
+    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+  };
+
+  it('compara en una tabla y señala los datos que faltan', async () => {
+    start();
+    search('z900 vs cb650r');
+    const table = await screen.findByRole('table');
+    expect(table.textContent).toContain('124 CV');
+    expect(table.textContent).toContain('Sin dato');
+    expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
+  });
+
+  it('dice qué requisito no cumple cada moto', async () => {
+    start();
+    search('moto de 600');
+    expect(
+      await screen.findByText(/No cumple o no consta: Cilindrada/),
+    ).toBeTruthy();
+  });
+
+  it('busca con un ejemplo y con la tecla Intro', async () => {
+    start();
+    fireEvent.click(screen.getByRole('button', { name: 'Z900 vs CB650R' }));
+    await screen.findByRole('table');
+    const box = screen.getByRole('textbox');
+    fireEvent.change(box, { target: { value: 'honda' } });
+    fireEvent.keyDown(box, { key: 'Enter' });
+    await screen.findByRole('list', { name: 'Motos recomendadas' });
+  });
+
+  it('guarda la búsqueda en la URL y la repite al abrirla', async () => {
+    start();
+    search('z900 vs cb650r');
+    await screen.findByRole('table');
+    expect(location.search).toBe('?q=z900%20vs%20cb650r');
+    cleanup();
+    start();
+    await screen.findByRole('table');
+  });
+
+  it('no busca si solo hay espacios', () => {
+    start();
+    search('   ');
+    expect(screen.queryByText('Buscando…')).toBeNull();
   });
 });
