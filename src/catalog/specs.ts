@@ -51,7 +51,10 @@ const SPECS: SpecFormat = {
   rangeKm: { label: 'Autonomía', format: withUnit('km') },
   topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
   abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
-  priceEur: { label: 'Precio de tarifa', format: withUnit('€') },
+  priceEur: {
+    label: 'Precio de tarifa en Países Bajos',
+    format: withUnit('€'),
+  },
 };
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];

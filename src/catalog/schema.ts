@@ -38,7 +38,7 @@ const specsSchema = z.strictObject({
   rangeKm: between(10, 1000).optional(),
   topSpeedKmh: between(20, 450).optional(),
   abs: z.boolean().optional(),
-  /** Precio de tarifa cuando era nueva. */
+  /** Precio de tarifa en Países Bajos cuando era nueva. */
   priceEur: between(100, 500_000).optional(),
 });
 
