@@ -1,5 +1,10 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
-import { CATEGORY_NAMES, formatSpec, type NumericSpec } from '~/catalog/specs';
+import {
+  CATEGORY_NAMES,
+  formatSpec,
+  type NumericSpec,
+  withRange,
+} from '~/catalog/specs';
 import { ESTIMATES } from './estimates';
 import { LICENCES, type Licence, licenceFor } from './licence';
 import type { Range } from './reader';
@@ -26,12 +31,13 @@ export interface Criterion {
 const FACTS: Partial<Record<NumericSpec, string>> = {
   seatHeightMm: 'asiento a ',
   tankL: 'depósito de ',
+  rangeKm: 'autonomía estimada de ',
 };
 
 const factOf =
   (spec: NumericSpec) =>
   ({ specs }: IndexedBike) => {
-    const value = formatSpec(spec, specs);
+    const value = formatSpec(spec, withRange(specs));
     return value && `${FACTS[spec] ?? ''}${value}`;
   };
 
@@ -49,7 +55,7 @@ function scoreWith(
   const estimate = ESTIMATES[spec];
   return {
     score: ({ specs, fuel }) => {
-      const value = specs[spec];
+      const value = withRange(specs)[spec];
       if (value !== undefined) return score(value);
       return fuel === 'electric' && NOT_ELECTRIC.includes(spec) ? 0 : undefined;
     },

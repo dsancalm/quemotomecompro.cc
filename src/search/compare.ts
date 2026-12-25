@@ -1,11 +1,11 @@
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
-  formatNumber,
   formatSpec,
   type NumericSpec,
   SPEC_KEYS,
   specLabel,
+  withRange,
 } from '~/catalog/specs';
 import { licenceFor } from './licence';
 import { fullName, yearRange } from './names';
@@ -27,8 +27,7 @@ export interface Comparison {
 }
 
 interface Metric {
-  /** Sin `spec`, la métrica es la autonomía, que se calcula. */
-  spec?: NumericSpec;
+  spec: NumericSpec;
   /** Nombre con artículo: "la potencia". */
   name: string;
   /** Completa "es la ...": "más potente". */
@@ -37,13 +36,6 @@ interface Metric {
   reason: string;
   higherIsBetter?: true;
 }
-
-const RANGE: Metric = {
-  name: 'la autonomía estimada',
-  best: 'que más autonomía estimada tiene',
-  reason: 'más autonomía',
-  higherIsBetter: true,
-};
 
 const METRICS: Metric[] = [
   {
@@ -91,7 +83,13 @@ const METRICS: Metric[] = [
     best: 'que menos gasta',
     reason: 'gastar menos gasolina',
   },
-  RANGE,
+  {
+    spec: 'rangeKm',
+    name: 'la autonomía',
+    best: 'que más autonomía tiene',
+    reason: 'más autonomía',
+    higherIsBetter: true,
+  },
   {
     spec: 'priceEur',
     name: 'el precio de tarifa',
@@ -100,22 +98,12 @@ const METRICS: Metric[] = [
   },
 ];
 
-function measure({ spec }: Metric, { specs }: IndexedBike) {
-  if (spec) return specs[spec];
-  const { tankL, consumptionL100Km } = specs;
-  return tankL && consumptionL100Km
-    ? (tankL / consumptionL100Km) * 100
-    : undefined;
-}
+const measure = ({ spec }: Metric, { specs }: IndexedBike) =>
+  withRange(specs)[spec];
 
 /** Sin los kW entre paréntesis, que en una frase estorban. */
-function textOf(metric: Metric, bike: IndexedBike | undefined) {
-  if (!bike) return undefined;
-  if (metric.spec)
-    return formatSpec(metric.spec, bike.specs)?.replace(/ \(.*/, '');
-  const km = measure(metric, bike);
-  return km === undefined ? undefined : `${formatNumber(Math.round(km))} km`;
-}
+const textOf = ({ spec }: Metric, bike: IndexedBike | undefined) =>
+  bike && formatSpec(spec, withRange(bike.specs))?.replace(/ \(.*/, '');
 
 /** Por debajo de esta diferencia relativa, dos motos empatan. */
 const TIE = 0.02;
@@ -153,15 +141,10 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       const metric = METRICS.find(({ spec }) => spec === key);
       return {
         label: specLabel(key),
-        values: bikes.map(({ specs }) => formatSpec(key, specs)),
+        values: bikes.map(({ specs }) => formatSpec(key, withRange(specs))),
         best: metric ? winners(metric, bikes) : [],
       };
     }),
-    {
-      label: 'Autonomía estimada',
-      values: bikes.map((bike) => textOf(RANGE, bike)),
-      best: winners(RANGE, bikes),
-    },
     { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },
   ];
   return rows.filter(({ values }) => values.some(Boolean));

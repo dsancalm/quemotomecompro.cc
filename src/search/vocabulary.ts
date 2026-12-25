@@ -3,6 +3,7 @@ import {
   type Criterion,
   equals,
   limitable,
+  madeBetween,
   most,
   prefer,
   ridableWith,
@@ -16,7 +17,10 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['naked', 'na[kq]u?eds?|desnudas?|roadsters?'],
   ['sport', 'deporti[vb]as?|superbikes?|supersport|carenadas?'],
   ['touring', '(?:gran )?touring|gran turismo|turisticas?'],
-  ['adventure', '(?:maxi ?)?trail(?:era)?s?|adventure|aventureras?'],
+  [
+    'adventure',
+    '(?:maxi ?)?trail(?:era)?s?|todoterrenos?|adventure|aventureras?',
+  ],
   ['custom', 'custo[mn]s?|cruisers?|choppers?|bobbers?'],
   ['classic', 'clasicas?|retro|neo-?retro|cafe racers?|scramblers?|vintage'],
   ['scooter', '(?:maxi ?)?e?sc(?:oo|o|u)t+ers?'],
@@ -53,7 +57,9 @@ export const LICENCE_RULES: Rule[] = [
   ],
 ];
 
-const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: (?!mas\\b)[a-z|]+){0,4} mas ';
+const LAST_YEAR = new Date().getFullYear() - 1;
+
+const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +mas ';
 const NOT_THAN = '\\b(?! (?:que|de)\\b)';
 
 export const RULES: Rule[] = [
@@ -94,6 +100,7 @@ export const RULES: Rule[] = [
   ['\\bboxer\\b', [equals('engineLayout', 'boxer', 'Motor bóxer')]],
   ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
   ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
+  ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
     '\\bconsum[a-z]* muy (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\b(?:la )?que menos (?:gast|consum)[a-z]*',
@@ -104,7 +111,7 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bno (?:pese mucho|(?:sea )?(?:muy |demasiado )?pesada)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:pese mucho|(?:(?:quiero|sea|una?|moto|muy|demasiado) )*pesada)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
@@ -115,12 +122,10 @@ export const RULES: Rule[] = [
     '\\b(?:muy |mas )?(?:potentes?|rapidas?|veloz|veloces)\\b|\\bmucha potencia\\b|\\bcorra mucho\\b',
     [prefer('powerKw', 150, 30, 'Potente')],
   ],
+  ['\\bautonomia\\b', [prefer('rangeKm', 450, 150, 'Mucha autonomía', 3)]],
   [
-    '\\bautonomia\\b|\\b(?:gran )?deposito(?: grande)?\\b',
-    [
-      prefer('tankL', 22, 10, 'Depósito grande'),
-      prefer('consumptionL100Km', 3, 7, 'Consumo bajo', 1),
-    ],
+    '\\b(?:gran )?deposito(?: grande)?\\b',
+    [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
     '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\b(?:mi |de )?primera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b',
@@ -132,6 +137,10 @@ export const RULES: Rule[] = [
   [
     '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
+  ],
+  [
+    '\\bnuev[ao]s?\\b|\\bmodern[ao]s?\\b|\\bactual(?:es)?\\b',
+    [madeBetween({ min: LAST_YEAR }, `Modelo actual: desde ${LAST_YEAR}`)],
   ],
   [
     '\\bgran(?:des?)? cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmucha cilindrada\\b',
@@ -152,7 +161,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al (?:trabajo|curro)\\b|\\brecados\\b|\\b(?:a )?diario\\b',
+    '\\bciudad(?:es)?\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a )?diario\\b',
     [
       suits('Ciudad', {
         scooter: 1,
@@ -247,6 +256,15 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
+  [
+    '\\b(?:cambio |embrague )?automatic[ao]s?\\b(?: dct)?|\\bdct\\b|\\bsin marchas\\b',
+    'el cambio automático',
+  ],
+  ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
+  [
+    '\\bmaletas?\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de crucero\\b',
+    'el equipamiento',
+  ],
   [
     '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
     'el precio de segunda mano',

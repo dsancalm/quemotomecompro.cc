@@ -14,7 +14,13 @@ import {
   not,
   within,
 } from './criteria';
-import { brandPattern, findBrands, findModel, isFiller } from './names';
+import {
+  brandPattern,
+  brandsIn,
+  findBrands,
+  findModel,
+  isFiller,
+} from './names';
 import { type Range, Reader } from './reader';
 import { readRider } from './rider';
 import {
@@ -59,11 +65,25 @@ interface Quantity {
   toSpec?: (value: number) => number;
 }
 
+const KM = '(?:km|kms|kilometros)';
 const LITRES = '(?:l|litros?)\\b';
 const PER_100 = `(?:l|litros?) ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?(?:km|kms|kilometros))?\\b|${LITRES}`;
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
+  {
+    spec: 'rangeKm',
+    unit: `${KM} de autonomia\\b`,
+    symbol: 'km',
+    exact: atLeast,
+  },
+  {
+    spec: 'rangeKm',
+    unit: `${KM}\\b`,
+    symbol: 'km',
+    exact: atLeast,
+    before: 'autonomia[^|\\d,]*?',
+  },
   {
     spec: 'tankL',
     unit: LITRES,
@@ -253,17 +273,38 @@ const rephrase = (text: string) =>
       (_, words, limit) => `${words} ${limit === 'mas' ? 'hasta' : 'desde'}`,
     )
     .replace(
-      /\bde 0 a 100\b|\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora)/g,
+      /\bde 0 a 100\b|(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
       '|',
     )
     .replace(/\b\d{1,2} anos\b/g, '|')
     .replace(/\b(?:mas de|superior a) 125(?!\d)/g, 'desde 126')
-    .replace(/\buna? mil\b|\bde (?:un|1) litro\b/g, 'de 1000 cc')
+    .replace(
+      /\b(?:una?|de) mil\b(?! euros)|\bde (?:un|1) litro\b/g,
+      'de 1000 cc',
+    )
     // La moto que ya se tiene o que sirve de referencia no es la que se busca.
     .replace(
       /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambiar(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet|moto\b)(?:(?!\b(?:y|pero|por|para|quiero|busco|ahora)\b)[^,|])*/g,
       '| ',
     );
+
+/** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
+function spreadNegation(text: string, catalog: IndexedBike[]): string {
+  const names = [
+    ...CATEGORY_WORDS.map(([, words]) => words),
+    ...brandsIn(catalog).map(brandPattern),
+  ].join('|');
+  const list = new RegExp(
+    `\\b(?:no|sin|ni|odio)\\b[^|,\\d]*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:las? |los |una? )?(?:${names}))+\\b`,
+    'g',
+  );
+  return text.replace(list, (items) =>
+    // Sin conjunción final no es una lista: "no quiero scooter, custom".
+    / (?:ni|y|o) /.test(items)
+      ? items.replace(/, ?| (?:y|o) /g, ' ni ')
+      : items,
+  );
+}
 
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
 const meaningful = (rest: string) =>
@@ -279,7 +320,7 @@ const meaningful = (rest: string) =>
 
 /** Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer marcas y modelos. */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
-  const reader = new Reader(rephrase(text));
+  const reader = new Reader(spreadNegation(rephrase(text), catalog));
   const rejected = reader.take(
     '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|de|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))',
   );

@@ -49,7 +49,7 @@ const SPECS: SpecFormat = {
   wheelbaseMm: { label: 'Distancia entre ejes', format: withUnit('mm') },
   tankL: { label: 'Depósito', format: withUnit('l') },
   consumptionL100Km: { label: 'Consumo', format: withUnit('l/100 km') },
-  rangeKm: { label: 'Autonomía', format: withUnit('km') },
+  rangeKm: { label: 'Autonomía estimada', format: withUnit('km') },
   topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
   abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
   priceEur: {
@@ -88,4 +88,11 @@ export function formatSpec<K extends keyof Specs>(
   const value = specs[key];
   if (value === undefined) return undefined;
   return (SPECS[key].format as (value: Specs[K]) => string)(value);
+}
+
+/** Añade la autonomía que sale del depósito y el consumo si la ficha no la trae. */
+export function withRange(specs: Specs): Specs {
+  const { rangeKm, tankL, consumptionL100Km } = specs;
+  if (rangeKm || !tankL || !consumptionL100Km) return specs;
+  return { ...specs, rangeKm: Math.round((tankL / consumptionL100Km) * 100) };
 }

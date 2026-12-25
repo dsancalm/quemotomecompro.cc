@@ -98,24 +98,33 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
   return result;
 }
 
+export const brandsIn = (catalog: IndexedBike[]) =>
+  namesIn(catalog).brands.map(([brand]) => brand);
+
 export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
   namesIn(catalog)
     .brands.filter(([, pattern]) => pattern.test(text))
     .map(([brand]) => brand);
 
 const FILLER = new Set(
-  `a al algo alguna alguno algun aunque bien buena buenas bueno busco cada como compro con cual cualquier
-  da de del desde dos dudo duda e el ella en entre es esta este esto estoy gasta gracias gran grande gusta
-  gustaria hacer hasta hola la las le lo los mas me mejor menos mi mis moto motos muy ni no o otra para
-  pero persona poco por porque puede pueda que quiero quisiera recomiendas se sea sean ser si sin sobre
-  solo soy su sus tan tambien tenga tener tengo tipo todo todos tu u un una unas uno unos usar uso ver y
-  ya yo`.split(/\s+/),
+  `a acabo actual al alcance algo algun alguna alguno altura anos asiento aunque bien buena buenas
+  bueno busca busco cada carnet chica chico como comprar comprarme compro con conducir consuma
+  cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos dos duda dudo e el
+  ella en entre es esta este estilo esto estoy euros gasta gastar gaste gracias gran grande gusta
+  gustaria hace hacer hasta hija hijo hola hombre kilometros la las le llevar lo los marido mas
+  matriculada mayor me mejor menos mi mido mis moto motor motos mujer muy ni no novia novio o otra
+  para parezca pequena pero persona peso poco por porque potencia presupuesto pueda puede que
+  quiere quiero quisiera recomiendas sacar saque se sea sean ser si sin sobre solo soy su sus
+  tambien tan tener tenga tengo tia tio tipo todo todos trabajar tu u un una unas uno unos usar
+  uso vale valga velocidad ver wena y ya yo`.split(/\s+/),
 );
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure california city classic cross custom enduro liberty montana naked retro scooter sport
-  street terra touring trail trial vision`.split(/\s+/),
+  `abs adventure alto california chopper city classic cross custom enduro gran largo liberty
+  montana naked retro rider scooter sport street terra touring trail trial vision`.split(
+    /\s+/,
+  ),
 );
 
 export const isFiller = (text: string) =>

@@ -9,7 +9,10 @@ interface Props {
 export default function ComparisonTable({ result, bikesUrl }: Props) {
   if (!result.bikes.length) return null;
   return (
-    <section className="mt-6 overflow-x-auto" aria-label="Tabla comparativa">
+    <section
+      className="relative mt-6 overflow-x-auto"
+      aria-label="Tabla comparativa"
+    >
       <table className="w-full text-left text-sm">
         <thead>
           <tr>

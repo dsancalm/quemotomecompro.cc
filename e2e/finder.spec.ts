@@ -35,30 +35,40 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   const results = page.getByRole('list', { name: 'Motos recomendadas' });
   await expect(results).toBeVisible();
   expect(await violations(page)).toEqual([]);
-  await results.getByRole('link').first().click();
+  await page.setViewportSize({ width: 360, height: 300 });
+  await results.getByRole('link').last().scrollIntoViewIfNeeded();
+  const scrolled = await page.evaluate(() => scrollY);
+  expect(scrolled).toBeGreaterThan(0);
+  await results.getByRole('link').last().click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await page.goBack();
   await expect(results.getByRole('link').first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
 });
 
 test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await page.goto('./?q=naked');
   await expect(page.getByText('Tipo: naked')).toBeVisible();
-  await page.getByRole('button', { name: 'Z900 vs CB650R' }).click();
+  await page.getByRole('link', { name: 'Z900 vs CB650R' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await page.goBack();
   await expect(page.getByText('Tipo: naked')).toBeVisible();
   await expect(page.getByRole('textbox')).toHaveValue('naked');
 });
 
-test('un texto larguísimo no desborda la página', async ({ page }) => {
-  await page.goto(`./?q=z900 vs ${'x'.repeat(180)}`);
-  await expect(page.getByText(/No encuentro/)).toBeVisible();
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - innerWidth,
-  );
-  expect(overflow).toBeLessThanOrEqual(0);
-});
+for (const [name, query, content] of [
+  ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No encuentro/],
+  ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparo/],
+] as const)
+  test(`${name} no desborda la página`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(`./?q=${query}`);
+    await expect(page.getByText(content)).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
 
 test.describe('antes de que cargue el JavaScript', () => {
   let hydrate = () => {};

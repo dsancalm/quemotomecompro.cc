@@ -29,7 +29,7 @@ describe('Finder', () => {
     const link = await screen.findByRole('link', { name: 'Kawasaki Z900' });
     expect(link.getAttribute('href')).toBe('/base/motos/kawasaki-z900-2025/');
     search('kawasaki');
-    await screen.findByRole('link');
+    await screen.findByRole('list', { name: 'Motos recomendadas' });
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 
@@ -43,7 +43,9 @@ describe('Finder', () => {
     search('z900');
     await screen.findByText(/No se ha podido cargar/);
     search('z900');
-    expect(await screen.findByRole('link')).toBeTruthy();
+    expect(
+      await screen.findByRole('link', { name: 'Kawasaki Z900' }),
+    ).toBeTruthy();
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
@@ -57,6 +59,34 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
+  it('no muestra los resultados de una búsqueda ya abandonada', async () => {
+    let respond = (_: Response) => {};
+    vi.stubGlobal(
+      'fetch',
+      () =>
+        new Promise<Response>((resolve) => {
+          respond = resolve;
+        }),
+    );
+    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    search('naked');
+    history.replaceState(null, '', '/');
+    fireEvent.popState(window);
+    respond(Response.json(testBikes));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(
+      screen.queryByRole('list', { name: 'Motos recomendadas' }),
+    ).toBeNull();
+  });
+
+  it('Intro no busca mientras se compone una palabra', () => {
+    start();
+    const box = screen.getByRole('textbox');
+    fireEvent.change(box, { target: { value: 'nake' } });
+    fireEvent.keyDown(box, { key: 'Enter', isComposing: true });
+    expect(location.search).toBe('');
+  });
+
   it('si falla la descarga anticipada, la búsqueda la repite', async () => {
     const fetch = vi
       .fn<() => Promise<Response>>()
@@ -66,7 +96,7 @@ describe('Finder', () => {
     render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
     fireEvent.focus(screen.getByRole('textbox'));
     await new Promise((resolve) => setTimeout(resolve));
-    fireEvent.click(screen.getByRole('button', { name: 'Z900 vs CB650R' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Z900 vs CB650R' }));
     expect(await screen.findByRole('table')).toBeTruthy();
   });
 
@@ -88,14 +118,12 @@ describe('Finder', () => {
   it('dice qué requisito no cumple cada moto', async () => {
     start();
     search('moto de 600');
-    expect(
-      await screen.findByText(/No cumple o no consta: Cilindrada/),
-    ).toBeTruthy();
+    expect(await screen.findByText(/No cumple: Cilindrada/)).toBeTruthy();
   });
 
   it('busca con un ejemplo y con la tecla Intro', async () => {
     start();
-    fireEvent.click(screen.getByRole('button', { name: 'Z900 vs CB650R' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Z900 vs CB650R' }));
     await screen.findByRole('table');
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'honda' } });

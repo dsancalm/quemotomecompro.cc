@@ -49,10 +49,9 @@ function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
     const { label, required, weight, score, guess } = criterion;
     const value = score(bike);
     if (criterion.extreme) extreme = criterion.extreme(bike);
-    if (required && value !== 1) {
-      misses.push(value === undefined ? `Sin dato: ${label}` : label);
-      distance += value === undefined ? 0.5 : 1;
-    }
+    if (value === undefined) misses.push(`Sin dato: ${label}`);
+    else if (required && value !== 1) misses.push(`No cumple: ${label}`);
+    if (required && value !== 1) distance += value === undefined ? 0.5 : 1;
     // Una estimación pesa la mitad que un dato: acerca al centro, no manda.
     points +=
       weight *
@@ -144,9 +143,7 @@ export function chooseFor(criteria: Criterion[], bikes: IndexedBike[]): string {
   const isTie =
     first.distance === second.distance && first.score === second.score;
   const unmet = ranked.flatMap(({ bike, misses }) =>
-    misses.length
-      ? [`La ${fullName(bike)} no cumple o no consta: ${joinList(misses)}.`]
-      : [],
+    misses.length ? [`${fullName(bike)}: ${misses.join('; ')}.`] : [],
   );
   return [
     isTie
@@ -219,13 +216,18 @@ function summarize(
       `${formatNumber(total)} ${total === 1 ? 'moto coincide' : 'motos coinciden'} con ese nombre.`,
     );
 
+  if (total > candidates.length)
+    summary.push(
+      `Muestro ${candidates.length} de ${formatNumber(total)}, por orden de encaje.`,
+    );
+
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';
   summary.push(
     `La que mejor encaja es la ${fullName(first.bike)} (${yearRange(first.bike)})${facts}.`,
   );
+  // Las que cumplen todo van delante: si las hay, solo se citan esas.
   const next = others
-    .filter(({ misses }) => misses.length === first.misses.length)
-    .slice(0, 2)
+    .slice(0, total ? Math.min(2, total - 1) : 2)
     .map(({ bike }) => `la ${fullName(bike)}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 

@@ -118,6 +118,17 @@ describe('buscar por descripción', () => {
       'peso 80 kg y que sea de menos de 200 kg',
       'Peso en orden de marcha: hasta 200 kg',
     ],
+    [
+      'de 5 a 7 mil euros',
+      'Precio de tarifa en Países Bajos: de 5000 a 7000 €',
+    ],
+    ['por menos de 200 kg', 'Peso en orden de marcha: hasta 200 kg'],
+    ['mas de 20 litros de deposito', 'Depósito: desde 20 l'],
+    ['no supere los 80 cm de asiento', 'Altura del asiento: hasta 80 cm'],
+    ['mas de 300 km de autonomia', 'Autonomía estimada: desde 300 km'],
+    ['autonomia de 400 km', 'Autonomía estimada: desde 400 km'],
+    ['potencia maxima 48 cv', 'Potencia: hasta 48 CV'],
+    ['125 o 250', 'Cilindrada: de 113 a 275 cc'],
     ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
     ['altura de asiento 780', 'Altura del asiento: hasta 780 mm'],
     ['que llegue a 120', 'Velocidad máxima: desde 120 km/h'],
@@ -203,6 +214,10 @@ describe('buscar por descripción', () => {
     ['no electrica', 'No: Eléctrica'],
     ['odio las scooter', 'Que no sea scooter'],
     ['que no sea bmw', 'Que no sea BMW'],
+    ['no quiero scooter ni custom', 'Que no sea custom ni scooter'],
+    ['no me gustan las custom y las scooter', 'Que no sea custom ni scooter'],
+    ['no quiero honda, yamaha ni bmw', 'Que no sea Honda ni Yamaha ni BMW'],
+    ['no quiero una 125', 'No: Cilindrada: 125 cc'],
     ['que no corra mucho', 'Potencia tranquila'],
     ['no tengo el a2, tengo el b', 'Carnet de coche con más de 3 años'],
   ])('entiende la negación de «%s»', (query, criterion) => {
@@ -257,7 +272,7 @@ describe('buscar por descripción', () => {
   it('con el A2 ofrece como alternativa las que se pueden limitar', () => {
     const { candidates } = recommend('naked a2');
     const mt07 = candidates.find(({ bike }) => bike.model === 'MT-07');
-    expect(mt07?.misses).toEqual(['Carnet A2']);
+    expect(mt07?.misses).toEqual(['No cumple: Carnet A2']);
     expect(mt07?.facts.join()).toContain('se podría limitar a A2');
   });
 
@@ -319,6 +334,45 @@ describe('buscar por descripción', () => {
     expect(recommend('moto para el a2').candidates[0]?.bike.model).toBe(
       'CB500F',
     );
+  });
+
+  it('dice lo que no ha entendido', () => {
+    expect(recommend('naked amarilla').summary.at(-1)).toBe(
+      'No he entendido «amarilla».',
+    );
+    expect(recommend('quiero una naked, gracias').summary.join()).not.toContain(
+      'No he entendido',
+    );
+  });
+
+  it('«la más potente» ordena por la cifra, no por popularidad', () => {
+    const { candidates } = recommend('cual es la naked mas potente');
+    const powers = candidates.flatMap(({ bike }) => bike.specs.powerKw ?? []);
+    expect(powers).toEqual([...powers].sort((a, b) => b - a));
+    expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
+      'Primavera 50',
+    );
+  });
+
+  it('«limitable» son las que se pueden limitar, no las que ya son de A2', () => {
+    expect(matching('naked limitable a a2')).toEqual(['MT-07', 'CB650R']);
+  });
+
+  it('una de más de 600 incluye las de 599 y una de más de 125 excluye las de 125', () => {
+    const [bike] = testBikes as [IndexedBike];
+    const models = (query: string) =>
+      recommend(
+        query,
+        [125, 599].map((displacementCc) => ({
+          ...bike,
+          model: `CC${displacementCc}`,
+          specs: { displacementCc },
+        })),
+      )
+        .candidates.filter(({ misses }) => !misses.length)
+        .map(({ bike: { model } }) => model);
+    expect(models('mas de 600 cc')).toEqual(['CC599']);
+    expect(models('mas de 125 cc')).toEqual(['CC599']);
   });
 
   it('dice lo que el catálogo no puede responder', () => {
@@ -467,6 +521,22 @@ describe('comparar', () => {
     );
   });
 
+  it('dice cuál encaja mejor con lo que además se pide', () => {
+    const { summary } = compare('z900 vs cb500f para el a2');
+    expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');
+    expect(summary.join(' ')).toContain('Kawasaki Z900: No cumple: Carnet A2');
+  });
+
+  it('entiende el año con «del»', () => {
+    expect(compare('z900 del 2018 vs mt07').bikes[0]?.yearFrom).toBe(2017);
+  });
+
+  it('no cambia de marca sin avisar', () => {
+    expect(compare('honda monster vs z900').summary.join(' ')).toContain(
+      '«honda monster»',
+    );
+  });
+
   it('explica por qué no puede comparar', () => {
     expect(compare('z900 vs z900').summary.join(' ')).toContain(
       'Has escrito la misma moto más de una vez',
@@ -554,6 +624,17 @@ describe('comparar', () => {
     expect(rows.find(({ label }) => label === 'Potencia')?.best).toEqual([
       0, 1,
     ]);
+  });
+
+  it('compara la autonomía de una eléctrica con la estimada de una de gasolina', () => {
+    const catalog = testBikes.map((bike) =>
+      bike.model === 'CE 04'
+        ? { ...bike, specs: { ...bike.specs, rangeKm: 130 } }
+        : bike,
+    );
+    expect(compare('cb500f vs ce 04', catalog).summary.join(' ')).toContain(
+      'La CB500F es la que más autonomía tiene, con 489 km, frente a 130 km de la CE 04.',
+    );
   });
 
   it('calcula la autonomía con el depósito y el consumo', () => {

@@ -1,4 +1,5 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import ComparisonTable from './ComparisonTable';
@@ -37,33 +38,38 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   }
 
   async function search(text: string) {
+    const asked = location.search;
     setQuery(text);
     setStatus('loading');
     let bikes: IndexedBike[];
     try {
       bikes = await loadCatalog();
     } catch {
-      setStatus('failed');
+      if (location.search === asked) setStatus('failed');
       return;
     }
-    setResult(answer(text, bikes));
-    setStatus('idle');
+    // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
+    if (location.search !== asked) return;
+    // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
+    flushSync(() => {
+      setResult(answer(text, bikes));
+      setStatus('idle');
+    });
   }
 
   /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
   async function submit(text: string) {
-    const url = `?${new URLSearchParams({ q: text })}`;
-    if (url !== location.search) history.pushState(null, '', url);
+    if (new URLSearchParams(location.search).get('q') !== text)
+      history.pushState(null, '', `?${new URLSearchParams({ q: text })}`);
     await search(text);
-    output.current?.scrollIntoView({ block: 'nearest' });
+    output.current?.scrollIntoView({ block: 'start' });
   }
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `search` solo usa refs y setters.
   useEffect(() => {
     function searchFromUrl() {
       const shared = new URLSearchParams(location.search).get('q')?.trim();
-      if (shared) search(shared.slice(0, MAX_QUERY_LENGTH));
-      return Boolean(shared);
+      return shared && search(shared.slice(0, MAX_QUERY_LENGTH));
     }
     function handlePopState() {
       if (searchFromUrl()) return;
@@ -71,10 +77,21 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
       setResult(undefined);
       setStatus('idle');
     }
+    /** El navegador restaura el desplazamiento antes de que haya resultados. */
+    function saveScroll() {
+      history.replaceState({ scrollY }, '');
+    }
     // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
-    if (!searchFromUrl()) setQuery(box.current?.value ?? '');
+    const scrolled = history.state?.scrollY;
+    const restored = searchFromUrl();
+    if (!restored) setQuery(box.current?.value ?? '');
+    else if (scrolled) restored.then(() => scrollTo(0, scrolled));
+    addEventListener('pagehide', saveScroll);
     addEventListener('popstate', handlePopState);
-    return () => removeEventListener('popstate', handlePopState);
+    return () => {
+      removeEventListener('pagehide', saveScroll);
+      removeEventListener('popstate', handlePopState);
+    };
   }, []);
 
   function handleSubmit(event: SubmitEvent) {
@@ -101,7 +118,12 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
           onFocus={() => loadCatalog().catch(() => {})}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
-            if (event.key !== 'Enter' || event.shiftKey) return;
+            if (
+              event.key !== 'Enter' ||
+              event.shiftKey ||
+              event.nativeEvent.isComposing
+            )
+              return;
             event.preventDefault();
             event.currentTarget.form?.requestSubmit();
           }}
@@ -122,28 +144,36 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
       <ul aria-label="Ejemplos" className="mt-4 flex flex-wrap gap-2">
         {EXAMPLES.map((example) => (
           <li key={example}>
-            <button
-              type="button"
-              onClick={() => submit(example)}
-              className="rounded-full border border-zinc-500 px-3 py-1 text-sm"
+            <a
+              href={`?${new URLSearchParams({ q: example })}`}
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                event.preventDefault();
+                submit(example);
+              }}
+              className="inline-block rounded-full border border-zinc-500 px-3 py-1 text-sm"
             >
               {example}
-            </button>
+            </a>
           </li>
         ))}
       </ul>
       <div ref={output} aria-live="polite" className="mt-8 wrap-anywhere">
         {status === 'loading' && <p>Buscando…</p>}
         {status === 'failed' && (
-          <p>No se ha podido cargar el catálogo. Prueba otra vez.</p>
+          <p>
+            No se ha podido cargar el catálogo. Comprueba la conexión y recarga
+            la página.
+          </p>
         )}
-        {status === 'idle' &&
-          result?.summary.map((paragraph) => (
-            <p key={paragraph} className="mb-2">
-              {paragraph}
-            </p>
-          ))}
+        {status === 'idle' && result && <p>{result.summary[0]}</p>}
       </div>
+      {status === 'idle' &&
+        result?.summary.slice(1).map((paragraph) => (
+          <p key={paragraph} className="mt-2 wrap-anywhere">
+            {paragraph}
+          </p>
+        ))}
       {status === 'idle' && result?.kind === 'recommendation' && (
         <Recommendations result={result} bikesUrl={bikesUrl} />
       )}
