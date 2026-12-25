@@ -2,7 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import type { Criterion } from './criteria';
 import type { Request } from './interpret';
-import { fullName, yearRange } from './names';
+import { fullName, modelKey, yearRange } from './names';
 import { joinList } from './text';
 
 const MAX_RESULTS = 12;
@@ -33,6 +33,7 @@ interface Ranked {
   /** Un dato que falta pesa la mitad que un requisito incumplido. */
   distance: number;
   score: number;
+  extreme: number;
 }
 
 /** Lo que vale un dato que falta: ni bueno ni malo. */
@@ -43,8 +44,11 @@ function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
   let distance = 0;
   let points = 0;
   let weights = 0;
-  for (const { label, required, weight, score, guess } of criteria) {
+  let extreme = 0;
+  for (const criterion of criteria) {
+    const { label, required, weight, score, guess } = criterion;
     const value = score(bike);
+    if (criterion.extreme) extreme = criterion.extreme(bike);
     if (required && value !== 1) {
       misses.push(value === undefined ? `Sin dato: ${label}` : label);
       distance += value === undefined ? 0.5 : 1;
@@ -57,11 +61,15 @@ function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
   const score = weights ? Math.round((points / weights) * 20) : 0;
-  return { bike, misses, distance, score };
+  return { bike, misses, distance, score, extreme };
 }
+
+/** Restar daría NaN con dos infinitos. */
+const compareNumbers = (a: number, b: number) => Number(a > b) - Number(a < b);
 
 const byFit = (a: Ranked, b: Ranked) =>
   a.distance - b.distance ||
+  compareNumbers(b.extreme, a.extreme) ||
   b.score - a.score ||
   (b.bike.registrations ?? 0) - (a.bike.registrations ?? 0) ||
   b.bike.yearTo - a.bike.yearTo;
@@ -127,6 +135,27 @@ export function recommend(
   };
 }
 
+/** Cuál de las motos comparadas responde mejor a lo que además se pide. */
+export function chooseFor(criteria: Criterion[], bikes: IndexedBike[]): string {
+  const ranked = bikes.map((bike) => rank(bike, criteria)).sort(byFit);
+  const [first, second] = ranked;
+  if (!first || !second) return '';
+  const wishes = joinList(criteria.map(({ label }) => `«${label}»`));
+  const isTie =
+    first.distance === second.distance && first.score === second.score;
+  const unmet = ranked.flatMap(({ bike, misses }) =>
+    misses.length
+      ? [`La ${fullName(bike)} no cumple o no consta: ${joinList(misses)}.`]
+      : [],
+  );
+  return [
+    isTie
+      ? `Para ${wishes} no hay una que destaque.`
+      : `Para ${wishes} encaja mejor la ${fullName(first.bike)}.`,
+    ...unmet,
+  ].join(' ');
+}
+
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [
   ...new Set(criteria.flatMap(({ fact }) => fact?.(bike) ?? [])),
 ];
@@ -135,8 +164,8 @@ const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [
 function onePerModel(ranked: Ranked[]): Ranked[] {
   const seen = new Set<string>();
   return ranked.filter(({ bike }) => {
-    const name = fullName(bike);
-    return !seen.has(name) && seen.add(name);
+    const key = modelKey(bike);
+    return !seen.has(key) && seen.add(key);
   });
 }
 
@@ -170,7 +199,7 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
 }
 
 function summarize(
-  { criteria, named, unsupported }: Request,
+  { criteria, named, unsupported, ignored }: Request,
   candidates: Candidate[],
   total: number,
 ): string[] {
@@ -204,6 +233,10 @@ function summarize(
   if (unsupported.length)
     summary.push(
       `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
+    );
+  if (ignored.length)
+    summary.push(
+      `No he entendido ${joinList(ignored.map((words) => `«${words}»`))}.`,
     );
   return summary;
 }

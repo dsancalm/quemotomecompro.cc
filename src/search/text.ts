@@ -6,6 +6,7 @@ export function normalize(text: string): string {
     .toLowerCase()
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
     .replace(/(\d),(\d)/g, '$1.$2')
+    .replace(/(\d) ?(a|y|o|-) ?(\d+) ?mil\b/g, '$1 mil $2 $3 mil')
     .replace(
       /(\d+(?:\.\d+)?)(?:\s*mil|k)\b/g,
       (_, thousands) => `${thousands * 1000}`,

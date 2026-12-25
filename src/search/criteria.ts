@@ -15,6 +15,8 @@ export interface Criterion {
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
+  /** Para "la más potente": ordena por la cifra, por delante de la puntuación. */
+  extreme?: (bike: IndexedBike) => number;
   /** Puntuación aproximada para ordenar cuando falta el dato, y en qué se basa. */
   guess?: { basis: string; score: Criterion['score'] };
   /** El dato de la moto que responde al criterio. */
@@ -77,13 +79,18 @@ export const within = (
   spec: NumericSpec,
   { min = 0, max = Number.POSITIVE_INFINITY }: Range,
   label: string,
-): Criterion => ({
-  label,
-  spec,
-  required: true,
-  weight: 2,
-  ...scoreWith(spec, (value) => closeness(value, min, max)),
-});
+): Criterion => {
+  // Una 600 suele tener 599 cc.
+  const isNominal = spec === 'displacementCc' && min >= 250;
+  const lowest = isNominal ? min * 0.98 : min;
+  return {
+    label,
+    spec,
+    required: true,
+    weight: 2,
+    ...scoreWith(spec, (value) => closeness(value, lowest, max)),
+  };
+};
 
 /** Preferencia gradual: `best` puntúa 1 y `worst`, 0. */
 export const prefer = (
@@ -97,6 +104,24 @@ export const prefer = (
   required: false,
   weight,
   ...scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
+});
+
+/** La que más o la que menos tenga de algo. */
+export const most = (
+  spec: NumericSpec,
+  direction: 'max' | 'min',
+  label: string,
+): Criterion => ({
+  label,
+  required: false,
+  weight: 0,
+  score: ({ specs }) => (specs[spec] === undefined ? undefined : 1),
+  extreme: ({ specs }) => {
+    const value = specs[spec];
+    if (value === undefined) return Number.NEGATIVE_INFINITY;
+    return direction === 'max' ? value : -value;
+  },
+  fact: factOf(spec),
 });
 
 export const equals = <K extends keyof Specs>(
@@ -177,6 +202,12 @@ export const ridableWith = (
 
 const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
+
+export const limitable: Criterion = {
+  ...ridableWith('A2', 'Limitable a A2'),
+  score: (bike) =>
+    licenceFor(bike) === undefined ? undefined : Number(canBeRestricted(bike)),
+};
 
 export const not = (criterion: Criterion): Criterion => ({
   label: `No: ${criterion.label}`,

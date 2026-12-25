@@ -6,7 +6,7 @@ import {
   fullName,
   generationsOf,
   isFiller,
-  isSameModel,
+  modelKey,
   yearRange,
 } from './names';
 import { atoms, joinList } from './text';
@@ -18,6 +18,8 @@ interface Mentions {
   notices: string[];
   /** Nombres que no están en el catálogo. */
   unknown: string[];
+  /** El texto que no es el nombre de ninguna moto. */
+  rest: string[];
 }
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
@@ -41,18 +43,20 @@ const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');
 
 const lastWord = /(?: |^)(\d{3,4})$/;
-const firstWord = /^(\d{3,4})(?: |$)/;
+const firstWord = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)/;
 
 function read(text: string, catalog: IndexedBike[], found: Mentions): void {
   const [brand] = findBrands(text, catalog);
-  const match =
-    (brand &&
-      findModel(withoutBrand(text, brand), catalog, {
+  const match = brand
+    ? findModel(withoutBrand(text, brand), catalog, {
         brands: [brand],
         numbers: true,
-      })) ||
-    findModel(text, catalog);
-  if (!match) return;
+      })
+    : findModel(text, catalog);
+  if (!match) {
+    found.rest.push(text);
+    return;
+  }
 
   let { bikes, before, after } = match;
   let year: number | undefined;
@@ -80,7 +84,10 @@ function read(text: string, catalog: IndexedBike[], found: Mentions): void {
       found.notices.push(
         `No tengo ${name} de ${year}: uso la de ${yearRange(bike)}.`,
       );
-    if (!match.isExact && bikes.some((other) => !isSameModel(other, bike)))
+    if (
+      !match.isExact &&
+      bikes.some((other) => modelKey(other) !== modelKey(bike))
+    )
       found.notices.push(
         `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
       );
@@ -94,11 +101,14 @@ const clean = (text: string) =>
     .join(' ');
 
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
-  const found: Mentions = { bikes: [], notices: [], unknown: [] };
+  const found: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
   const names = text
     .replace(/\b(?:compar[a-z]*|diferencias?)\b/g, '|')
     .replace(/(\d) ?cc\b/g, '$1')
-    .replace(/\b\d+ ?(?:cv|kw|kg|caballos|kilos)\b|\ba[12]\b/g, '|');
+    .replace(/\b\d+ ?(?:cv|kw|kg|caballos|kilos)\b|\ba[12]\b/g, (words) => {
+      found.rest.push(words);
+      return '|';
+    });
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
     for (const part of side.split(PARTS)) read(part, catalog, found);

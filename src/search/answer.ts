@@ -3,7 +3,7 @@ import { type Comparison, compare } from './compare';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
 import { fullName, yearRange } from './names';
-import { type Recommendation, recommend } from './recommend';
+import { chooseFor, type Recommendation, recommend } from './recommend';
 import { normalize } from './text';
 
 export const MAX_QUERY_LENGTH = 200;
@@ -15,7 +15,7 @@ function tryCompare(
   text: string,
   catalog: IndexedBike[],
 ): Comparison | undefined {
-  const { bikes, notices, unknown } = findMentions(text, catalog);
+  const { bikes, notices, unknown, rest } = findMentions(text, catalog);
   const isAsked = /\b(?:contra|frente al?|compar[a-z]*|diferencias?)\b/.test(
     text,
   );
@@ -27,6 +27,11 @@ function tryCompare(
 
   const distinct = [...new Set(bikes)];
   const comparison = compare(distinct.slice(0, MAX_COMPARED));
+  const { criteria } = interpret(rest.join(' | '), []);
+  if (criteria.length && distinct.length > 1)
+    comparison.summary.push(
+      chooseFor(criteria, distinct.slice(0, MAX_COMPARED)),
+    );
   comparison.summary.push(...new Set(notices));
   if (distinct.length > MAX_COMPARED)
     comparison.summary.push(

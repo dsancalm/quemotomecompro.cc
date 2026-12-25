@@ -14,7 +14,7 @@ import {
   not,
   within,
 } from './criteria';
-import { brandPattern, findBrands, findModel } from './names';
+import { brandPattern, findBrands, findModel, isFiller } from './names';
 import { type Range, Reader } from './reader';
 import { readRider } from './rider';
 import {
@@ -32,6 +32,8 @@ export interface Request {
   named: IndexedBike[] | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
+  /** Lo que no se ha entendido. */
+  ignored: string[];
 }
 
 const around = (value: number) => ({
@@ -68,6 +70,19 @@ const QUANTITIES: Quantity[] = [
     symbol: 'l',
     exact: atLeast,
     before: 'deposito(?:(?!gast|consum)[^|\\d,])*?',
+  },
+  {
+    spec: 'tankL',
+    unit: '(?:l|litros?) (?:de|en el) deposito\\b',
+    symbol: 'l',
+    exact: atLeast,
+  },
+  {
+    spec: 'seatHeightMm',
+    unit: '(?:cm|centimetros) de (?:altura de )?(?:asiento|sillin)\\b',
+    symbol: 'cm',
+    exact: atMost,
+    toSpec: (cm) => cm * 10,
   },
   {
     spec: 'consumptionL100Km',
@@ -142,20 +157,6 @@ const QUANTITIES: Quantity[] = [
     exact: atMost,
   },
   {
-    spec: 'priceEur',
-    unit: '(?:€|euros?\\b|eur\\b|pavos\\b)',
-    symbol: '€',
-    exact: atMost,
-  },
-  {
-    spec: 'priceEur',
-    unit: '(?<=\\d{3})(?![\\d.])',
-    symbol: '€',
-    exact: atMost,
-    before:
-      '(?:presupuesto|precio|cueste|gastar(?:me)?|\\bpor(?! lo))[^|\\d,]*?',
-  },
-  {
     spec: 'weightKg',
     unit: '(?:kg|kilos|kilogramos)\\b',
     symbol: 'kg',
@@ -168,6 +169,20 @@ const QUANTITIES: Quantity[] = [
     symbol: 'kg',
     exact: atMost,
     before: '\\bpese[^|\\d,]*?',
+  },
+  {
+    spec: 'priceEur',
+    unit: '(?:€|euros?\\b|eur\\b|pavos\\b)',
+    symbol: '€',
+    exact: atMost,
+  },
+  {
+    spec: 'priceEur',
+    unit: '(?<=\\d{3})(?![\\d.])',
+    symbol: '€',
+    exact: atMost,
+    before:
+      '(?:presupuesto|precio|cueste|gastar(?:me)?|\\bpor(?! lo))[^|\\d,]*?',
   },
 ];
 
@@ -242,6 +257,7 @@ const rephrase = (text: string) =>
       '|',
     )
     .replace(/\b\d{1,2} anos\b/g, '|')
+    .replace(/\b(?:mas de|superior a) 125(?!\d)/g, 'desde 126')
     .replace(/\buna? mil\b|\bde (?:un|1) litro\b/g, 'de 1000 cc')
     // La moto que ya se tiene o que sirve de referencia no es la que se busca.
     .replace(
@@ -249,10 +265,35 @@ const rephrase = (text: string) =>
       '| ',
     );
 
+/** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
+const meaningful = (rest: string) =>
+  rest
+    .split(/[^a-z\d ]+/)
+    .map((part) =>
+      part
+        .split(' ')
+        .filter((word) => word.length > 2 && !isFiller(word))
+        .join(' '),
+    )
+    .filter(Boolean);
+
 /** Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer marcas y modelos. */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
   const reader = new Reader(rephrase(text));
+  const rejected = reader.take(
+    '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|de|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))',
+  );
   const criteria = readQuantities(reader);
+  if (rejected)
+    criteria.push(
+      not(
+        within(
+          'displacementCc',
+          around(Number(rejected[1])),
+          `Cilindrada: ${rejected[1]} cc`,
+        ),
+      ),
+    );
   criteria.push(...readCategories(reader));
 
   const electric = reader.takeWish('\\belectric[ao]s?\\b');
@@ -287,5 +328,12 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     const bare = readBareNumber(reader);
     if (bare) criteria.push(bare);
   }
-  return { criteria, brands, excludedBrands, named: model?.bikes, unsupported };
+  return {
+    criteria,
+    brands,
+    excludedBrands,
+    named: model?.bikes,
+    unsupported,
+    ignored: meaningful(reader.rest),
+  };
 }

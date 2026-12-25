@@ -2,6 +2,8 @@ import type { Category } from '~/catalog/schema';
 import {
   type Criterion,
   equals,
+  limitable,
+  most,
   prefer,
   ridableWith,
   suits,
@@ -29,7 +31,11 @@ type Rule = [pattern: string, criteria: Criterion[]];
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
 export const LICENCE_RULES: Rule[] = [
   [
-    '\\ba-?2\\b|\\blimitad[ao]s?\\b|\\blimitables?\\b',
+    '\\blimitables?\\b(?: (?:a|al|para) a-?2\\b)?|\\ba-?2 limitables?\\b',
+    [limitable],
+  ],
+  [
+    '\\ba-?2\\b|\\blimitad[ao]s?\\b',
     [
       ridableWith('A2', 'Carnet A2'),
       // Quien tiene el A2 no busca una 125, aunque pueda llevarla.
@@ -47,7 +53,27 @@ export const LICENCE_RULES: Rule[] = [
   ],
 ];
 
+const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: (?!mas\\b)[a-z|]+){0,4} mas ';
+const NOT_THAN = '\\b(?! (?:que|de)\\b)';
+
 export const RULES: Rule[] = [
+  [
+    `${THE_MOST}potentes?${NOT_THAN}`,
+    [most('powerKw', 'max', 'La más potente')],
+  ],
+  [
+    `${THE_MOST}(?:rapid|veloz|veloc)[a-z]*${NOT_THAN}`,
+    [most('topSpeedKmh', 'max', 'La más rápida')],
+  ],
+  [
+    `${THE_MOST}liger[ao]s?${NOT_THAN}`,
+    [most('weightKg', 'min', 'La más ligera')],
+  ],
+  [
+    `${THE_MOST}(?:barat|economic)[ao]s?${NOT_THAN}`,
+    [most('priceEur', 'min', 'La más barata')],
+  ],
+  [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
     '\\b(?:monocilindric[ao]s?|(?:un|1) (?:solo )?cilindro)\\b',
@@ -74,7 +100,7 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
-    '\\bno (?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
+    '\\b(?:no|sin) (?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
@@ -195,7 +221,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -220,6 +246,7 @@ export const UNSUPPORTED: [string, string][] = [
   ],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
+  ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   [
     '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
     'el precio de segunda mano',

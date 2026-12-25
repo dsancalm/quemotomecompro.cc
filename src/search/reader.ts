@@ -4,9 +4,9 @@ export interface Range {
 }
 
 const MAX =
-  'menos de|menor(?:es)? (?:de|a)|como mucho|maximo(?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
+  'menos de|menor(?:es)? (?:de|a)|como mucho|(?<!velocidad )maxim[oa](?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
 const MIN =
-  'mas de|mayor(?:es)? (?:de|a)|minimo(?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de';
+  'mas de|mayor(?:es)? (?:de|a)|minim[oa](?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de';
 const AFTER_MAX =
   'como mucho|como maximo|de maximo|maximo|max|o menos|o inferior|para abajo';
 const AFTER_MIN =
@@ -18,7 +18,7 @@ const MAX_RANGE_RATIO = 4;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|pero|sino|solo|si|para|por|con)\\b)[a-z\\d]+){0,3} ';
+  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b)[a-z\\d]+){0,3} ';
 
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
@@ -63,14 +63,17 @@ export class Reader {
     before: string,
   ): Range | undefined {
     const between = new RegExp(
-      `${before}(\\b(?:entre|de|desde) (?:los |las )?)?${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta) ?(?:los |las )?(\\d+(?:\\.\\d+)?) ?(?:${unit})`,
+      `${before}(\\b(?:entre|de|desde) (?:los |las )?)?${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(o)) ?(?:los |las )?(\\d+(?:\\.\\d+)?) ?(?:${unit})`,
     ).exec(this.rest);
     if (between) {
-      const [a, b] = [Number(between[2]), Number(between[3])];
+      const [a, b] = [Number(between[2]), Number(between[4])];
       const [min, max] = [Math.min(a, b), Math.max(a, b)];
       if (between[1] || max <= min * MAX_RANGE_RATIO) {
         this.cut(between);
-        return { min, max };
+        // "300 o 400" son dos cifras aproximadas, no los extremos de un rango.
+        return between[3]
+          ? { ...exact(min), max: exact(max).max ?? max }
+          : { min, max };
       }
     }
     const single = this.take(

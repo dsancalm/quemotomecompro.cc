@@ -29,7 +29,7 @@ function nameOf(bike: IndexedBike): Name {
 }
 
 /** Una "a" final suele indicar ABS: la CB650RA es una CB650R. */
-const withoutAbs = (name: string) => name.replace(/(\d[a-z]+)a$/, '$1');
+const withoutAbs = (name: string) => name.replace(/(\d[a-z]*)a$/, '$1');
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
@@ -114,7 +114,7 @@ const FILLER = new Set(
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `adventure california city classic cross custom enduro liberty montana naked retro scooter sport
+  `abs adventure california city classic cross custom enduro liberty montana naked retro scooter sport
   street terra touring trail trial vision`.split(/\s+/),
 );
 
@@ -151,7 +151,7 @@ export function findModel(
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const isDistinctive = (word: string) =>
-    hasBrand ? word.length > 1 : word.length > 3 && !COMMON_WORDS.has(word);
+    hasBrand ? word.length > 1 : word.length > 2 && !COMMON_WORDS.has(word);
 
   const search = (wanted: string): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
@@ -194,13 +194,12 @@ export function findModel(
   return undefined;
 }
 
-/** El mismo modelo, aunque cambie la generación o lleve ABS. */
-export const isSameModel = (a: IndexedBike, b: IndexedBike) =>
-  a.brand === b.brand &&
-  withoutAbs(nameOf(a).text) === withoutAbs(nameOf(b).text);
+/** Igual para el mismo modelo aunque cambie la generación o lleve ABS. */
+export const modelKey = (bike: IndexedBike) =>
+  `${bike.brand} ${withoutAbs(nameOf(bike).text)}`;
 
 /** De la más reciente a la más antigua. */
 export const generationsOf = (bike: IndexedBike, bikes: IndexedBike[]) =>
   bikes
-    .filter((other) => isSameModel(bike, other))
+    .filter((other) => modelKey(bike) === modelKey(other))
     .sort((a, b) => b.yearTo - a.yearTo);
