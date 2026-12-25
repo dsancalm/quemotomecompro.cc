@@ -1,0 +1,57 @@
+---
+import { catalog } from '~/catalog';
+import type { Bike } from '~/catalog/schema';
+import { formatSpec, SPEC_KEYS, specLabel } from '~/catalog/specs';
+import Base from '~/layouts/Base.astro';
+
+export const getStaticPaths = () =>
+  catalog.map((bike) => ({ params: { id: bike.id }, props: { bike } }));
+
+interface Props {
+  bike: Bike;
+}
+
+const { bike } = Astro.props;
+const name = `${bike.brand} ${bike.model}`;
+const base = import.meta.env.BASE_URL;
+const specs = SPEC_KEYS.flatMap((key) => {
+  const value = formatSpec(key, bike.specs);
+  return value ? [{ label: specLabel(key), value }] : [];
+});
+---
+
+<Base
+  title={`${name} (${bike.yearFrom}-${bike.yearTo}): ficha técnica`}
+  description={`Ficha técnica de la ${name}, de ${bike.yearFrom} a ${bike.yearTo}.`}
+>
+  <h1 class="text-4xl font-bold">{name}</h1>
+  <p class="mb-8 text-zinc-400">{bike.yearFrom}-{bike.yearTo}</p>
+  {
+    bike.photo && (
+      <figure class="mb-8">
+        <img src={`${base}photos/${bike.photo.file}`} alt={name}>
+        <figcaption class="text-sm text-zinc-400">
+          Foto de {bike.photo.author}, <a href={bike.photo.sourceUrl} class="underline">{bike.photo.license}</a>
+        </figcaption>
+      </figure>
+    )
+  }
+  <dl class="grid grid-cols-2 gap-2">
+    {
+      specs.map(({ label, value }) => (
+        <dt class="text-zinc-400">{label}</dt>
+        <dd>{value}</dd>
+      ))
+    }
+  </dl>
+  <h2 class="mt-8 font-semibold">Fuentes</h2>
+  <ul>
+    {
+      bike.sources.map((source) => (
+        <li>
+          <a href={source.url} class="underline">{source.name}</a> ({source.license})
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,68 @@
+import type { Specs } from './schema';
+
+const CV_PER_KW = 1.35962;
+const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+const withUnit = (unit: string) => (value: number) =>
+  `${number.format(value)} ${unit}`;
+
+const named =
+  <K extends string>(names: Record<K, string>) =>
+  (value: K) =>
+    names[value];
+
+type SpecFormat = {
+  [K in keyof Specs]-?: {
+    label: string;
+    format: (value: NonNullable<Specs[K]>) => string;
+  };
+};
+
+const SPECS: SpecFormat = {
+  displacementCc: { label: 'Cilindrada', format: withUnit('cc') },
+  cylinders: { label: 'Cilindros', format: String },
+  engineLayout: {
+    label: 'Disposición',
+    format: named({
+      single: 'Monocilíndrico',
+      inline: 'En línea',
+      v: 'En V',
+      boxer: 'Bóxer',
+    }),
+  },
+  cooling: {
+    label: 'Refrigeración',
+    format: named({ air: 'Aire', oil: 'Aire y aceite', liquid: 'Líquida' }),
+  },
+  finalDrive: {
+    label: 'Transmisión final',
+    format: named({ chain: 'Cadena', belt: 'Correa', shaft: 'Cardán' }),
+  },
+  powerKw: {
+    label: 'Potencia',
+    format: (kw) =>
+      `${Math.round(kw * CV_PER_KW)} CV (${number.format(kw)} kW)`,
+  },
+  torqueNm: { label: 'Par motor', format: withUnit('Nm') },
+  weightKg: { label: 'Peso en orden de marcha', format: withUnit('kg') },
+  dryWeightKg: { label: 'Peso en seco', format: withUnit('kg') },
+  seatHeightMm: { label: 'Altura del asiento', format: withUnit('mm') },
+  wheelbaseMm: { label: 'Distancia entre ejes', format: withUnit('mm') },
+  tankL: { label: 'Depósito', format: withUnit('l') },
+  consumptionL100Km: { label: 'Consumo', format: withUnit('l/100 km') },
+  topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
+  abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
+  priceEur: { label: 'Precio de tarifa', format: withUnit('€') },
+};
+
+export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];
+
+export const specLabel = (key: keyof Specs) => SPECS[key].label;
+
+export function formatSpec<K extends keyof Specs>(
+  key: K,
+  specs: Specs,
+): string | undefined {
+  const value = specs[key];
+  if (value === undefined) return undefined;
+  return (SPECS[key].format as (value: Specs[K]) => string)(value);
+}

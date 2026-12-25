@@ -1,1 +1,47 @@
+<img src=".github/assets/banner.webp" alt="Dos motoristas por una carretera de montaña al atardecer" width="100%">
+
 # quemotomecompro.cc
+
+Encuentra la moto que te encaja entre los modelos de 1990 a 2026, o compara hasta cuatro.
+
+Sin ánimo de lucro, sin publicidad y sin servicios externos: la búsqueda se hace en tu navegador.
+
+**Web:** <https://dsancalm.github.io/quemotomecompro.cc/>
+
+## Instalación
+
+Hace falta Node.js 22.23.4 o posterior.
+
+```bash
+npm install
+npx playwright install chromium
+```
+
+## Uso
+
+| Orden               | Qué hace                                              |
+| ------------------- | ----------------------------------------------------- |
+| `npm run dev`       | Abre la web en local                                  |
+| `npm run build`     | Genera la web en `dist/`                              |
+| `npm run lint`      | Revisa formato y estilo (`npm run format` lo corrige) |
+| `npm run typecheck` | Comprueba los tipos                                   |
+| `npm test`          | Tests unitarios, con un 90 % de cobertura mínima      |
+| `npm run test:e2e`  | Compila y prueba la web en Chromium                   |
+| `npm run notices`   | Regenera `THIRD-PARTY-NOTICES.md`                     |
+
+### Catálogo
+
+Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa marca cuya primera fecha cae en esa década. El formato está en `src/catalog/schema.ts`, y los tests rechazan datos no válidos, sin fuente o con fotos que no se puedan reutilizar.
+
+### Publicación
+
+Cada cambio en `main` que pasa los tests se publica en GitHub Pages. Para Cloudflare Workers:
+
+```bash
+SITE_URL=https://quemotomecompro.cc/ npm run build
+npx wrangler deploy
+```
+
+## Licencia
+
+Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

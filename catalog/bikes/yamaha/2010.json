@@ -1,0 +1,27 @@
+[
+  {
+    "id": "yamaha-mt-07-2014",
+    "brand": "Yamaha",
+    "model": "MT-07",
+    "yearFrom": 2014,
+    "yearTo": 2023,
+    "category": "naked",
+    "fuel": "gasoline",
+    "specs": {
+      "displacementCc": 689,
+      "cylinders": 2,
+      "powerKw": 55,
+      "weightKg": 182,
+      "wheelbaseMm": 1400,
+      "topSpeedKmh": 207
+    },
+    "registrations": 2580,
+    "sources": [
+      {
+        "name": "RDW Open Data (Gekentekende voertuigen)",
+        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+        "license": "PDM-1.0"
+      }
+    ]
+  }
+]
