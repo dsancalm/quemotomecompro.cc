@@ -89,12 +89,15 @@ export class Reader {
   /** Un año o un periodo: "de 2015", "desde 2010", "de los 90". */
   years(): Range | undefined {
     const decade = this.take(
-      '\\b(?:anos |los )+(?:19)?(90|2000)\\b|\\bnoventer[oa]s?\\b',
+      '\\b(?:anos |los )+(?:19)?([789]0|2000)\\b|\\bnoventer[oa]s?\\b',
     );
     if (decade)
       return decade[1] === '2000'
         ? { min: 2000, max: 2009 }
-        : { min: 1990, max: 1999 };
+        : {
+            min: 1900 + Number(decade[1] ?? 90),
+            max: 1909 + Number(decade[1] ?? 90),
+          };
     const short = this.take("\\bdel (?:ano )?'?(9\\d)(?![\\d.])");
     if (short) {
       const year = 1900 + Number(short[1]);

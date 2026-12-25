@@ -13,7 +13,7 @@ const UNITS = ' uno dos tres cuatro cinco seis siete ocho nueve'.split(' ');
 
 const PERSON =
   '\\b(?:persona|mujer|chic[ao]|hombre|ti[oa]|gente|alguien|conductora?|piloto|soy|es|estatura|novi[oa]|marido|hij[oa]) (?:de estatura )?(?:muy |bastante |algo |mas bien |un poco )?';
-const SMALL = `${PERSON}(?:pequen[oa]|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy )?baj[oa]\\b|\\b(?:no (?:sea )?(?:muy |demasiado |tan )?|poco )alt[oa]s?\\b|\\bbaj(?:it)?[oa]s? de asiento\\b|\\b(?:para |trail |moto )bajit[oa]s?\\b|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b`;
+const SMALL = `${PERSON}(?:pequen[oa]|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy )?baj[oa]\\b|\\b(?:no (?:sea )?(?:muy |demasiado |tan )?|poco )alt[oa]s?\\b|\\bbaj(?:it)?[oa]s? de asiento\\b|\\bbajit[oa]s?\\b|\\bmotos? bajas?\\b|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b`;
 const TALL = `${PERSON}alt[oa]s?\\b`;
 
 function readHeight(reader: Reader): number | undefined {

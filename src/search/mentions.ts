@@ -71,13 +71,19 @@ function read(text: string, catalog: IndexedBike[], found: Mentions): void {
   after = after.replace(firstWord, (_, number) => take(number));
 
   read(before, catalog, found);
-  const [closest] = bikes;
-  if (closest) {
+  const inYear = bikes.find(
+    ({ yearFrom, yearTo }) => year && yearFrom <= year && year <= yearTo,
+  );
+  const [likeliest] = bikes;
+  const closest = inYear ?? likeliest;
+  if (likeliest && closest) {
     const generations = generationsOf(closest, bikes);
-    const inYear = generations.find(
-      ({ yearFrom, yearTo }) => year && yearFrom <= year && year <= yearTo,
+    // Una generación con cuatro matrículas sueltas suele ser un error de fechas.
+    const latest = generations.find(
+      ({ registrations = 0 }) =>
+        registrations >= (closest.registrations ?? 0) * 0.02,
     );
-    const bike = inYear ?? generations[0] ?? closest;
+    const bike = inYear ?? latest ?? closest;
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
     if (year && !inYear)
@@ -85,7 +91,7 @@ function read(text: string, catalog: IndexedBike[], found: Mentions): void {
         `No tengo ${name} de ${year}: uso la de ${yearRange(bike)}.`,
       );
     if (
-      !match.isExact &&
+      !(match.isExact && modelKey(bike) === modelKey(likeliest)) &&
       bikes.some((other) => modelKey(other) !== modelKey(bike))
     )
       found.notices.push(

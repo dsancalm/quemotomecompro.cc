@@ -2,7 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import type { Criterion } from './criteria';
 import type { Request } from './interpret';
-import { fullName, modelKey, yearRange } from './names';
+import { demandFor, fullName, isOfBrands, modelKey, yearRange } from './names';
 import { joinList } from './text';
 
 const MAX_RESULTS = 12;
@@ -34,16 +34,31 @@ interface Ranked {
   distance: number;
   score: number;
   extreme: number;
+  demand: number;
 }
 
 /** Lo que vale un dato que falta: ni bueno ni malo. */
 const UNKNOWN_SCORE = 0.4;
 
-function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
+/** A partir de aquí una moto se encuentra sin problema y solo decide el encaje. */
+const EASY_TO_FIND = 500;
+const DEMAND_WEIGHT = 2;
+
+/** Con `demand`, las motos difíciles de encontrar bajan aunque encajen. */
+function rank(
+  bike: IndexedBike,
+  criteria: Criterion[],
+  demand?: number,
+): Ranked {
   const misses: string[] = [];
   let distance = 0;
   let points = 0;
   let weights = 0;
+  if (demand !== undefined) {
+    const ease = Math.log(1 + demand) / Math.log(1 + EASY_TO_FIND);
+    points = DEMAND_WEIGHT * Math.min(1, ease);
+    weights = DEMAND_WEIGHT;
+  }
   let extreme = 0;
   for (const criterion of criteria) {
     const { label, required, weight, score, guess } = criterion;
@@ -60,7 +75,7 @@ function rank(bike: IndexedBike, criteria: Criterion[]): Ranked {
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
   const score = weights ? Math.round((points / weights) * 20) : 0;
-  return { bike, misses, distance, score, extreme };
+  return { bike, misses, distance, score, extreme, demand: demand ?? 0 };
 }
 
 /** Restar daría NaN con dos infinitos. */
@@ -70,7 +85,9 @@ const byFit = (a: Ranked, b: Ranked) =>
   a.distance - b.distance ||
   compareNumbers(b.extreme, a.extreme) ||
   b.score - a.score ||
-  (b.bike.registrations ?? 0) - (a.bike.registrations ?? 0) ||
+  // A igual encaje, mejor la que tiene los datos que lo demuestran.
+  a.misses.length - b.misses.length ||
+  b.demand - a.demand ||
   b.bike.yearTo - a.bike.yearTo;
 
 /** Las motos entre las que elegir: las citadas o las de la marca, y solo del tipo pedido. */
@@ -79,10 +96,12 @@ function choosePool(
   catalog: IndexedBike[],
 ): IndexedBike[] {
   const filters = criteria.filter(({ isFilter }) => isFilter);
+  const isWanted = isOfBrands(brands);
+  const isExcluded = isOfBrands(excludedBrands);
   return (named ?? catalog).filter(
     (bike) =>
-      (named || !brands.length || brands.includes(bike.brand)) &&
-      !excludedBrands.includes(bike.brand) &&
+      (named || !brands.length || isWanted(bike)) &&
+      !isExcluded(bike) &&
       filters.every(({ score }) => score(bike) === 1),
   );
 }
@@ -108,8 +127,10 @@ export function recommend(
       summary: [explainNothingUnderstood(request)],
     };
 
+  // Quien pide una época ya cuenta con que la moto sea antigua.
+  const isDated = criteria.some(({ isPeriod }) => isPeriod);
   const ranked = choosePool(request, catalog).map((bike) =>
-    rank(bike, criteria),
+    rank(bike, criteria, isDated ? (bike.registrations ?? 0) : demandFor(bike)),
   );
   // Con nombre propio, el orden de coincidencia del nombre ya es el bueno.
   if (criteria.length || !named) ranked.sort(byFit);
@@ -218,7 +239,7 @@ function summarize(
 
   if (total > candidates.length)
     summary.push(
-      `Muestro ${candidates.length} de ${formatNumber(total)}, por orden de encaje.`,
+      `Muestro ${candidates.length} de ${formatNumber(total)}: primero, las que mejor encajan y más fáciles son de encontrar.`,
     );
 
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';

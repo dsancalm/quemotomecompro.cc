@@ -6,6 +6,12 @@ export const fullName = (bike: IndexedBike) => `${bike.brand} ${bike.model}`;
 export const yearRange = ({ yearFrom, yearTo }: IndexedBike) =>
   yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
 
+export const THIS_YEAR = new Date().getFullYear();
+
+/** Matriculaciones, que cuentan la mitad a los 7 años de dejar de venderse: una de 1995 ya casi no se encuentra. */
+export const demandFor = ({ registrations = 0, yearTo }: IndexedBike) =>
+  registrations / (1 + ((THIS_YEAR - yearTo) / 7) ** 2);
+
 interface Name {
   text: string;
   /** Posiciones de `text` donde empieza o acaba un átomo. */
@@ -43,13 +49,26 @@ function spellings(words: string[]): string[] {
   ];
 }
 
-/** Se llama justo así, sin nada más. */
+/** Se llama justo así, sin nada más. Nadie escribe el "YZF" de la R1. */
 const isNamed = (bike: IndexedBike, wanted: string) =>
-  withoutAbs(nameOf(bike).text) === withoutAbs(wanted);
+  [wanted, `yzf${wanted}`]
+    .map(withoutAbs)
+    .includes(withoutAbs(nameOf(bike).text));
 
 /** Añade un apellido a lo escrito: la R1M para "r1", la GS Adventure para "gs". */
 const isVariant = (bike: IndexedBike, wanted: string) =>
+  !/^\d+$/.test(wanted) &&
   /^[a-z]+$/.test(nameOf(bike).text.split(wanted).at(-1) ?? '');
+
+/**
+ * Lo probable que es que se refieran a esta. Llamarse justo así pesa, pero no
+ * basta: "multistrada" es la V4 y no la de 2013 con 6 matriculaciones.
+ */
+function likelihood(bike: IndexedBike, wanted: string): number {
+  const demand = demandFor(bike);
+  if (isNamed(bike, wanted)) return demand * 20;
+  return isVariant(bike, wanted) ? demand / 30 : demand;
+}
 
 /** "125" o "400" sueltos son una cilindrada; "916" o "748", un modelo. */
 const isRound = (number: string) => Number(number) % 5 === 0;
@@ -75,6 +94,18 @@ export function brandPattern(brand: string): string {
   const parts = atoms(brand);
   const short = parts.filter((part) => SHORT_BRANDS.includes(part));
   return `\\b(?:${[parts.join('[ -]?'), ...short].join('|')})\\b`;
+}
+
+/** También cuenta la marca que va dentro del modelo: "Piaggio Vespa Primavera" es una Vespa. */
+export function isOfBrands(brands: string[]): (bike: IndexedBike) => boolean {
+  const prefixes = brands.map((brand) => atoms(brand).join(''));
+  return (bike) => {
+    const { text, edges } = nameOf(bike);
+    return (
+      brands.includes(bike.brand) ||
+      prefixes.some((name) => text.startsWith(name) && edges.has(name.length))
+    );
+  };
 }
 
 interface CatalogNames {
@@ -112,26 +143,26 @@ const FILLER = new Set(
   cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos dos duda dudo e el
   ella en entre es esta este estilo esto estoy euros gasta gastar gaste gracias gran grande gusta
   gustaria hace hacer hasta hija hijo hola hombre kilometros la las le llevar lo los marido mas
-  matriculada mayor me mejor menos mi mido mis moto motor motos mujer muy ni no novia novio o otra
-  para parezca pequena pero persona peso poco por porque potencia presupuesto pueda puede que
+  matriculada mayor me mejor menos mi mide mido mis moto motor motos mujer muy ni no novia novio o otra
+  pa para parezca pequena pero persona peso poco por porque potencia presupuesto pueda puede que
   quiere quiero quisiera recomiendas sacar saque se sea sean ser si sin sobre solo soy su sus
-  tambien tan tener tenga tengo tia tio tipo todo todos trabajar tu u un una unas uno unos usar
+  tambien tan tener tenga tengo tiene tia tio tipo todo todos trabajar tu u un una unas uno unos usar
   uso vale valga velocidad ver wena y ya yo`.split(/\s+/),
 );
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure alto california chopper city classic cross custom enduro gran largo liberty
-  montana naked retro rider scooter sport street terra touring trail trial vision`.split(
-    /\s+/,
-  ),
+  `abs adventure alto aventura base bike black california centro chopper city classic cosa cross
+  custom dark enduro evo free fun gran india largo light limited mar max montana naked
+  new one pan paso plus pro race racing red retro rider road scooter speed sport star street super
+  terra tour touring track trail trial two white`.split(/\s+/),
 );
 
 export const isFiller = (text: string) =>
   (text.match(/[a-z\d]+/g) ?? []).every((word) => FILLER.has(word));
 
 interface ModelMatch {
-  /** Primero las que se llaman justo así, luego las básicas y las más matriculadas. */
+  /** De la más a la menos probable. */
   bikes: IndexedBike[];
   isExact: boolean;
   /** El texto anterior y posterior al nombre encontrado. */
@@ -153,19 +184,19 @@ export function findModel(
 ): ModelMatch | undefined {
   const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
-  const candidates = hasBrand
-    ? catalog.filter((bike) => brands.includes(bike.brand))
-    : catalog;
+  const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
   const words = text.match(/[a-z\d]+|\|/g) ?? [];
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const isDistinctive = (word: string) =>
-    hasBrand ? word.length > 1 : word.length > 2 && !COMMON_WORDS.has(word);
+    hasBrand
+      ? word.length > 1
+      : word.length > (isAlone ? 1 : 2) && !COMMON_WORDS.has(word);
 
   const search = (wanted: string): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
     const canBeName = isNumber
-      ? hasBrand || (isAlone && !isRound(wanted))
+      ? numbers || ((hasBrand || isAlone) && !isRound(wanted))
       : /\d/.test(wanted) || isDistinctive(wanted);
     if (!canBeName || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
@@ -190,11 +221,10 @@ export function findModel(
         return {
           bikes: bikes.sort(
             (a, b) =>
-              Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)) ||
-              Number(isVariant(a, wanted)) - Number(isVariant(b, wanted)) ||
-              (b.registrations ?? 0) - (a.registrations ?? 0),
+              likelihood(b, wanted) - likelihood(a, wanted) ||
+              Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)),
           ),
-          isExact: bikes.some((bike) => isNamed(bike, wanted)),
+          isExact: bikes.slice(0, 1).some((bike) => isNamed(bike, wanted)),
           before: words.slice(0, start).join(' '),
           after: words.slice(start + length).join(' '),
         };

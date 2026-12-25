@@ -2,6 +2,7 @@ import type { Category } from '~/catalog/schema';
 import {
   type Criterion,
   equals,
+  isNoneOf,
   limitable,
   madeBetween,
   most,
@@ -10,20 +11,25 @@ import {
   suits,
   within,
 } from './criteria';
+import { THIS_YEAR } from './names';
 
-// 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre.
+// 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre,
+// y 'classic' antes que 'naked' porque una "naked retro" es una clásica.
 export const CATEGORY_WORDS: [Category, string][] = [
   ['sport-touring', 'sport[ -]?(?:touring|turismo)|turismo deportiv[oa]'],
-  ['naked', 'na[kq]u?eds?|desnudas?|roadsters?'],
+  [
+    'classic',
+    '(?:nakeds? )?(?:clasicas?|(?:neo-?)?retro|cafe racers?|scramblers?|vintage)(?: nakeds?)?',
+  ],
+  ['naked', 'na[kq]u?(?:eds?|es)|desnudas?|roadsters?'],
   ['sport', 'deporti[vb]as?|superbikes?|supersport|carenadas?'],
   ['touring', '(?:gran )?touring|gran turismo|turisticas?'],
   [
     'adventure',
-    '(?:maxi ?)?trail(?:era)?s?|todoterrenos?|adventure|aventureras?',
+    '(?:maxi ?)?trail(?:era)?s?|todoterrenos?|adventure|aventur(?:as?|eras?)',
   ],
   ['custom', 'custo[mn]s?|cruisers?|choppers?|bobbers?'],
-  ['classic', 'clasicas?|retro|neo-?retro|cafe racers?|scramblers?|vintage'],
-  ['scooter', '(?:maxi ?)?e?sc(?:oo|o|u)t+ers?'],
+  ['scooter', '(?:maxi ?)?e?s[ckq](?:oo|o|u)t+ers?'],
   ['enduro', 'enduros?'],
   ['supermoto', 'supermotos?|super motos?|supermotards?|motards?'],
   ['cross', '(?:moto ?)?cross'],
@@ -35,7 +41,7 @@ type Rule = [pattern: string, criteria: Criterion[]];
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
 export const LICENCE_RULES: Rule[] = [
   [
-    '\\blimitables?\\b(?: (?:a|al|para) a-?2\\b)?|\\ba-?2 limitables?\\b',
+    '\\blimitables?\\b(?: (?:(?:a|al|para)(?: el)? )?(?:carnet )?a-?2\\b)?|\\ba-?2 limitables?\\b',
     [limitable],
   ],
   [
@@ -56,8 +62,6 @@ export const LICENCE_RULES: Rule[] = [
     [ridableWith('AM', 'Carnet AM')],
   ],
 ];
-
-const LAST_YEAR = new Date().getFullYear() - 1;
 
 const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +mas ';
 const NOT_THAN = '\\b(?! (?:que|de)\\b)';
@@ -80,6 +84,11 @@ export const RULES: Rule[] = [
     [most('priceEur', 'min', 'La más barata')],
   ],
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
+  // La única pista del catálogo: los scooters no llevan marchas.
+  [
+    '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|\\bcambio manual\\b',
+    [isNoneOf(['scooter'])],
+  ],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
     '\\b(?:monocilindric[ao]s?|(?:un|1) (?:solo )?cilindro)\\b',
@@ -140,7 +149,12 @@ export const RULES: Rule[] = [
   ],
   [
     '\\bnuev[ao]s?\\b|\\bmodern[ao]s?\\b|\\bactual(?:es)?\\b',
-    [madeBetween({ min: LAST_YEAR }, `Modelo actual: desde ${LAST_YEAR}`)],
+    [
+      madeBetween(
+        { min: THIS_YEAR - 1 },
+        `Modelo actual: desde ${THIS_YEAR - 1}`,
+      ),
+    ],
   ],
   [
     '\\bgran(?:des?)? cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmucha cilindrada\\b',
@@ -161,7 +175,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a )?diario\\b',
+    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a )?diario\\b',
     [
       suits('Ciudad', {
         scooter: 1,
@@ -214,6 +228,7 @@ export const RULES: Rule[] = [
         naked: 0.4,
         'sport-touring': 0.2,
       }),
+      prefer('powerKw', 110, 40, 'Potencia para circuito'),
     ],
   ],
   [
@@ -230,7 +245,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:dos|2)\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,

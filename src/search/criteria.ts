@@ -17,6 +17,8 @@ export interface Criterion {
   required: boolean;
   /** Las motos que no lo cumplen no se ofrecen ni como alternativa. */
   isFilter?: true;
+  /** Pide motos de unos años concretos. */
+  isPeriod?: true;
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
@@ -148,6 +150,7 @@ export const madeBetween = (
 ): Criterion => ({
   label,
   required: true,
+  isPeriod: true,
   weight: 1,
   score: ({ yearFrom, yearTo }) => Number(yearFrom <= max && yearTo >= min),
 });

@@ -276,7 +276,12 @@ const rephrase = (text: string) =>
       /\bde 0 a 100\b|(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
       '|',
     )
-    .replace(/\b\d{1,2} anos\b/g, '|')
+    .replace(/\b(?:\d{1,2} anos\b|\d+ ?%)/g, '|')
+    .replace(
+      /(?<!\b(?:no|sin|ni|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b(?!(?: de)? \d)/g,
+      (words) =>
+        words.includes('trail') ? 'trail desde 900 cc' : 'scooter desde 250 cc',
+    )
     .replace(/\b(?:mas de|superior a) 125(?!\d)/g, 'desde 126')
     .replace(
       /\b(?:una?|de) mil\b(?! euros)|\bde (?:un|1) litro\b/g,

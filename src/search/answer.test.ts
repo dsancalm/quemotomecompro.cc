@@ -646,3 +646,209 @@ describe('comparar', () => {
     });
   });
 });
+
+describe('con un catálogo como el real', () => {
+  const like = (brand: string, model: string, data: Partial<IndexedBike>) => ({
+    ...(testBikes[0] as IndexedBike),
+    id: `${brand}-${model}-${data.yearTo}`,
+    brand,
+    model,
+    ...data,
+  });
+  const names = (query: string, catalog: IndexedBike[]) => {
+    const result = answer(query, catalog);
+    const bikes =
+      result.kind === 'comparison'
+        ? result.bikes
+        : result.candidates.map(({ bike }) => bike);
+    return bikes.map(({ model }) => model);
+  };
+
+  it('una moto difícil de encontrar no va por delante aunque encaje algo mejor', () => {
+    const seat = (seatHeightMm: number) => ({
+      specs: { seatHeightMm, weightKg: 110 },
+    });
+    const catalog = [
+      like('Honda', 'CT110', { yearTo: 1993, registrations: 8, ...seat(737) }),
+      like('Honda', 'Vision', {
+        yearTo: 2026,
+        registrations: 23610,
+        ...seat(760),
+      }),
+    ];
+    expect(names('moto para mujer bajita', catalog)[0]).toBe('Vision');
+  });
+
+  it('a igualdad de encaje, la actual va antes que la muy vendida en los 90', () => {
+    const catalog = [
+      like('Honda', 'CBR600F', {
+        yearFrom: 1991,
+        yearTo: 1998,
+        registrations: 3933,
+      }),
+      like('Honda', 'CBR500R', { yearTo: 2026, registrations: 3580 }),
+      like('Honda', 'VFR800F', {
+        yearFrom: 1999,
+        yearTo: 2018,
+        registrations: 3000,
+      }),
+    ];
+    expect(names('honda', catalog)[0]).toBe('CBR500R');
+    // Quien pide una época no quiere que se penalice por antigua.
+    expect(names('honda de los 90', catalog)[0]).toBe('CBR600F');
+  });
+
+  it('un nombre a secas es el modelo que se vende, no una ficha suelta que se llame igual', () => {
+    const catalog = [
+      like('Ducati', 'Multistrada', { yearTo: 2018, registrations: 6 }),
+      like('Ducati', 'Multistrada V4', { yearTo: 2026, registrations: 647 }),
+      like('Honda', 'CB500', {
+        yearFrom: 1993,
+        yearTo: 1997,
+        registrations: 833,
+      }),
+      like('Honda', 'CB500', {
+        yearFrom: 2015,
+        yearTo: 2015,
+        registrations: 7,
+      }),
+    ];
+    expect(names('multistrada', catalog)[0]).toBe('Multistrada V4');
+    const { bikes, summary } = compare('multistrada vs cb500', catalog);
+    expect(bikes.map(({ model, yearTo }) => [model, yearTo])).toEqual([
+      ['Multistrada V4', 2026],
+      ['CB500', 1997],
+    ]);
+    // Se ha elegido una entre varias: hay que decirlo.
+    expect(summary.join(' ')).toContain('uso la Ducati Multistrada V4.');
+  });
+
+  it('con el año, busca entre todas las que llevan el nombre', () => {
+    const catalog = [
+      like('Honda', 'CB750 Hornet', {
+        yearFrom: 2023,
+        yearTo: 2026,
+        registrations: 5393,
+      }),
+      like('Honda', 'CB600F Hornet', {
+        yearFrom: 2000,
+        yearTo: 2010,
+        registrations: 3286,
+      }),
+      ...testBikes,
+    ];
+    expect(names('hornet vs z900', catalog)[0]).toBe('CB750 Hornet');
+    expect(names('hornet 2005 vs z900', catalog)[0]).toBe('CB600F Hornet');
+  });
+
+  it('avisa si por el año elige un modelo que no se llama justo así', () => {
+    const catalog = [
+      like('Triumph', 'Street Triple', {
+        yearFrom: 2007,
+        yearTo: 2017,
+        registrations: 1871,
+      }),
+      like('Triumph', 'Street Triple RS', {
+        yearFrom: 2018,
+        yearTo: 2026,
+        registrations: 1937,
+      }),
+      ...testBikes,
+    ];
+    expect(
+      compare('street triple 2020 vs z900', catalog).summary.join(' '),
+    ).toContain(
+      'Hay varios modelos con ese nombre: uso la Triumph Street Triple RS.',
+    );
+  });
+
+  it('«r125» es la YZF-R125 y no la de otra marca que se vende menos', () => {
+    const catalog = [
+      ...testBikes,
+      like('Voge', 'R125', { yearTo: 2026, registrations: 600 }),
+    ];
+    expect(names('r125 vs z900', catalog)[0]).toBe('YZF-R125');
+  });
+
+  it('encuentra las Vespa aunque la marca de la ficha sea Piaggio', () => {
+    const catalog = [
+      like('Vespa', 'PX 200', { yearTo: 2002, registrations: 122 }),
+      like('Piaggio', 'Vespa GTS 300', { yearTo: 2026, registrations: 592 }),
+      like('Piaggio', 'Liberty 125', { yearTo: 2026, registrations: 40000 }),
+      like('Kawasaki', 'Z900', {}),
+    ];
+    expect(names('vespa', catalog)).toEqual(['Vespa GTS 300', 'PX 200']);
+    expect(names('vespa gts 300 vs z900', catalog)[0]).toBe('Vespa GTS 300');
+    expect(names('no quiero vespa', catalog)).not.toContain('Vespa GTS 300');
+  });
+
+  it('con la marca, un número redondo sigue siendo la cilindrada', () => {
+    const catalog = [
+      ...testBikes,
+      like('Honda', '@125', { yearTo: 2002, registrations: 5 }),
+    ];
+    expect(recommend('honda 125', catalog).criteria).toEqual([
+      'Marca: Honda',
+      'Cilindrada: de 113 a 138 cc',
+    ]);
+  });
+
+  it.each(['super', 'centro', 'aventura', 'cosa', 'pro', 'light', 'pa'])(
+    '«%s» en una frase no es el nombre de un modelo',
+    (word) => {
+      const catalog = [...testBikes, like('Rieju', `${word} 50`, {})];
+      expect(
+        recommend(`moto ${word} para ciudad`, catalog).total,
+      ).toBeGreaterThan(1);
+    },
+  );
+
+  it.each([
+    ['gs', 'R 1250 GS'],
+    ['la gs', 'R 1250 GS'],
+    ['scoopy', 'SH125AD'],
+    ['honda scoopy 125', 'SH125AD'],
+    ['husky', 'TE 300'],
+  ])('entiende el apodo «%s»', (query, model) => {
+    expect(names(query, testBikes)).toEqual([model]);
+  });
+
+  it.each([
+    ['maxitrail', ['Cilindrada: desde 900 cc', 'Tipo: trail']],
+    ['scooter grande', ['Cilindrada: desde 250 cc', 'Tipo: scooter']],
+    ['maxiscooter de 500', ['Tipo: scooter', 'Cilindrada: de 450 a 550 cc']],
+    ['no quiero maxiscooter', ['Que no sea scooter']],
+    ['con marchas', ['Que no sea scooter']],
+    ['cambio automatico de marchas', []],
+    ['para dos', ['Llevar pasajero']],
+    ['limitable a2', ['Limitable a A2']],
+    ['limitable para el carnet a2', ['Limitable a A2']],
+    ['de los 80', ['Años: 1980-1989']],
+    ['80% campo', ['Campo']],
+    ['naked retro', ['Tipo: clásica']],
+    ['naked o retro', ['Tipo: clásica o naked']],
+    ['esquter', ['Tipo: scooter']],
+    ['nakes', ['Tipo: naked']],
+    ['moto de aventura', ['Tipo: trail']],
+    ['moto para el centro', ['Ciudad', 'Ágil entre el tráfico']],
+    ['custom bajita', ['Tipo: custom', 'Asiento bajo', 'Peso contenido']],
+  ])('«%s» se entiende como %j', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it('para circuito no pone una 125 por delante de una deportiva de verdad', () => {
+    const catalog = [
+      like('Yamaha', 'YZF-R125', {
+        category: 'sport',
+        registrations: 9000,
+        specs: { powerKw: 11 },
+      }),
+      like('Yamaha', 'YZF-R1', {
+        category: 'sport',
+        registrations: 1362,
+        specs: { powerKw: 147 },
+      }),
+    ];
+    expect(names('moto para tandas', catalog)[0]).toBe('YZF-R1');
+  });
+});

@@ -9,6 +9,12 @@ import { normalize } from './text';
 export const MAX_QUERY_LENGTH = 200;
 const MAX_COMPARED = 4;
 
+/** Motes que no están en el nombre del modelo. */
+const withoutNicknames = (text: string) =>
+  text
+    .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
+    .replace(/\bhusky\b/g, 'husqvarna');
+
 export type Answer = Recommendation | Comparison;
 
 function tryCompare(
@@ -48,7 +54,7 @@ function tryCompare(
 }
 
 export function answer(query: string, catalog: IndexedBike[]): Answer {
-  const text = normalize(query.slice(0, MAX_QUERY_LENGTH));
+  const text = withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH)));
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
   const request = interpret(text, catalog);
