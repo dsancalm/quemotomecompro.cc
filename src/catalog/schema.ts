@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CATEGORIES = [
+const CATEGORIES = [
   'naked',
   'sport',
   'sport-touring',
@@ -39,8 +39,8 @@ const specsSchema = z.strictObject({
   priceEur: positive.optional(),
 });
 
-/** Solo licencias que permiten publicar y adaptar la foto: sin NC ni ND. */
-const photoLicense = z
+/** Solo licencias que permiten publicar y adaptar: sin NC ni ND. */
+const reusableLicense = z
   .string()
   .regex(/^(CC0-1\.0|PDM-1\.0|CC-BY(-SA)?-\d\.\d(-[A-Z]{2,3})?)$/);
 
@@ -48,14 +48,14 @@ const photoSchema = z.strictObject({
   /** Nombre del fichero dentro de `public/photos/`. */
   file: z.string().regex(/^[a-z0-9-]+\.(avif|webp|jpg)$/),
   author: z.string().min(1),
-  license: photoLicense,
+  license: reusableLicense,
   sourceUrl: z.url({ protocol: /^https$/ }),
 });
 
 const sourceSchema = z.strictObject({
   name: z.string().min(1),
   url: z.url({ protocol: /^https$/ }),
-  license: z.string().min(1),
+  license: reusableLicense,
 });
 
 /**
@@ -84,7 +84,6 @@ export const bikeSchema = z
 
 export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
-export type Category = (typeof CATEGORIES)[number];
 
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & { photo?: string };

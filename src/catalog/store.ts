@@ -16,7 +16,7 @@ export function chunkPath(bike: Bike): string {
 
 export function readCatalog(dir = 'catalog/bikes'): Bike[] {
   const ids = new Set<string>();
-  return globSync('*/*.json', { cwd: dir })
+  return globSync('**/*.json', { cwd: dir })
     .sort()
     .flatMap((path) =>
       bikeSchema

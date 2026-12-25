@@ -11,7 +11,7 @@ interface Package {
 const packages = (await json(process.stdin)) as Record<string, Package>;
 const sections = Object.entries(packages).map(
   ([name, { licenses, repository, licenseFile }]) =>
-    `## ${name}\n\n- Licencia: ${licenses}\n- Origen: <${repository}>\n\n~~~text\n${readFileSync(licenseFile, 'utf8').trim()}\n~~~\n`,
+    `## ${name}\n\n- Licencia: ${licenses}\n- Origen: <${repository}>\n\n\`\`\`text\n${readFileSync(licenseFile, 'utf8').trim()}\n\`\`\`\n`,
 );
 writeFileSync(
   'THIRD-PARTY-NOTICES.md',

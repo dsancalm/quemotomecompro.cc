@@ -57,6 +57,11 @@ describe('readCatalog', () => {
     expect(() => readCatalog(dir)).toThrow('husqvarna/2010.json');
   });
 
+  it('rechaza un trozo suelto fuera de la carpeta de su marca', () => {
+    const dir = catalogDir({ 'husqvarna.json': [bike] });
+    expect(() => readCatalog(dir)).toThrow('husqvarna/2010.json');
+  });
+
   it('rechaza ids repetidos, que compartirían página', () => {
     const dir = catalogDir({ 'husqvarna/2010.json': [bike, bike] });
     expect(() => readCatalog(dir)).toThrow('Id repetido');
@@ -68,6 +73,18 @@ describe('readCatalog', () => {
       { photo: { ...photo, license: 'CC-BY-NC-4.0' } },
     ],
     ['una moto sin fuente', { sources: [] }],
+    [
+      'datos que no se pueden reutilizar',
+      {
+        sources: [
+          {
+            name: 'Fuente',
+            url: 'https://example.org/',
+            license: 'Todos los derechos reservados',
+          },
+        ],
+      },
+    ],
     ['una moto anterior a 1990', { yearFrom: 1980, yearTo: 1989 }],
     ['años invertidos', { yearFrom: 2020, yearTo: 2019 }],
     [
