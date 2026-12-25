@@ -1,13 +1,17 @@
 ---
+import banner from '../../.github/assets/banner.webp';
 import './global.css';
 
 interface Props {
   title: string;
   description: string;
+  /** Ruta desde la raíz del sitio. */
+  image?: string | undefined;
 }
 
-const { title, description } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const { title, description, image = banner.src } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -19,7 +23,13 @@ const base = import.meta.env.BASE_URL;
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
     <title>{title}</title>
     <meta name="description" content={description}>
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+    <link rel="canonical" href={url}>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={url}>
+    <meta property="og:image" content={new URL(image, Astro.site)}>
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body class="bg-zinc-950 text-zinc-100">
     <header class="mx-auto max-w-3xl px-4 pt-6">

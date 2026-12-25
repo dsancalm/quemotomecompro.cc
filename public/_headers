@@ -6,5 +6,5 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/catalogo/*
+/catalogo.json
   Cache-Control: public, max-age=31536000, immutable
