@@ -1,8 +1,14 @@
-import { mkdirSync, mkdtempSync, statSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import type { Bike } from './schema';
+import { type Bike, bikeSchema } from './schema';
 import { chunkPath, readCatalog, toIndexed } from './store';
 
 const bike: Bike = {
@@ -91,9 +97,27 @@ describe('readCatalog', () => {
       'un enlace que ejecuta código',
       { photo: { ...photo, sourceUrl: 'javascript:alert(1)' } },
     ],
+    ['una altura de asiento en centímetros', { specs: { seatHeightMm: 82 } }],
+    ['una eléctrica con cilindrada', { fuel: 'electric' }],
+    [
+      'una eléctrica con cilindros',
+      { fuel: 'electric', specs: { cylinders: 4 } },
+    ],
+    [
+      'más peso en seco que lleno',
+      { specs: { weightKg: 200, dryWeightKg: 250 } },
+    ],
+    ['un monocilíndrico en V', { specs: { cylinders: 1, engineLayout: 'v' } }],
+    ['una batalla en centímetros', { specs: { wheelbaseMm: 141 } }],
   ])('rechaza %s', (_, change) => {
-    const dir = catalogDir({ 'husqvarna/2010.json': [{ ...bike, ...change }] });
-    expect(() => readCatalog(dir)).toThrow();
+    const valid = { ...bike, photo };
+    expect(bikeSchema.safeParse(valid).success).toBe(true);
+    expect(bikeSchema.safeParse({ ...valid, ...change }).success).toBe(false);
+  });
+
+  it('acepta una eléctrica, que no tiene cilindrada', () => {
+    const electric = { ...bike, fuel: 'electric', specs: { rangeKm: 172 } };
+    expect(bikeSchema.safeParse(electric).success).toBe(true);
   });
 
   it('el catálogo publicado es válido y cada trozo cabe en GitHub', () => {
@@ -101,6 +125,9 @@ describe('readCatalog', () => {
     expect(bikes.length).toBeGreaterThan(0);
     for (const path of new Set(bikes.map(chunkPath)))
       expect(statSync(join('catalog/bikes', path)).size).toBeLessThan(5e6);
+    for (const { photo } of bikes)
+      if (photo)
+        expect(existsSync(join('public/photos', photo.file))).toBe(true);
   });
 });
 

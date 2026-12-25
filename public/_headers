@@ -6,5 +6,8 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-/catalogo/*
-  Cache-Control: public, max-age=31536000, immutable
+/motos/*
+  Cache-Control: public, max-age=600
+
+/photos/*
+  Cache-Control: public, max-age=604800

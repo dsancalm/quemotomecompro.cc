@@ -13,7 +13,8 @@ interface Props {
 
 const { bike } = Astro.props;
 const name = `${bike.brand} ${bike.model}`;
-const base = import.meta.env.BASE_URL;
+const photoUrl =
+  bike.photo && `${import.meta.env.BASE_URL}photos/${bike.photo.file}`;
 const specs = SPEC_KEYS.flatMap((key) => {
   const value = formatSpec(key, bike.specs);
   return value ? [{ label: specLabel(key), value }] : [];
@@ -22,6 +23,7 @@ const specs = SPEC_KEYS.flatMap((key) => {
 
 <Base
   title={`${name} (${bike.yearFrom}-${bike.yearTo}): ficha técnica`}
+  image={photoUrl}
   description={`Ficha técnica de la ${name}, de ${bike.yearFrom} a ${bike.yearTo}.`}
 >
   <h1 class="text-4xl font-bold">{name}</h1>
@@ -29,7 +31,7 @@ const specs = SPEC_KEYS.flatMap((key) => {
   {
     bike.photo && (
       <figure class="mb-8">
-        <img src={`${base}photos/${bike.photo.file}`} alt={name}>
+        <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400">
           Foto de {bike.photo.author}, <a href={bike.photo.sourceUrl} class="underline">{bike.photo.license}</a>
         </figcaption>
