@@ -17,6 +17,8 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build && npm run preview',
+    // Con agentes de IA, Astro deja la vista previa en segundo plano y sale.
+    env: { ASTRO_PREVIEW_BACKGROUND: '1' },
     url: baseURL,
     reuseExistingServer: !process.env.CI,
   },

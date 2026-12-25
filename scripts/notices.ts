@@ -1,0 +1,19 @@
+// Uso: npm run notices. Recibe por la entrada el JSON de license-checker.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { json } from 'node:stream/consumers';
+
+interface Package {
+  licenses: string;
+  repository: string;
+  licenseFile: string;
+}
+
+const packages = (await json(process.stdin)) as Record<string, Package>;
+const sections = Object.entries(packages).map(
+  ([name, { licenses, repository, licenseFile }]) =>
+    `## ${name}\n\n- Licencia: ${licenses}\n- Origen: <${repository}>\n\n~~~text\n${readFileSync(licenseFile, 'utf8').trim()}\n~~~\n`,
+);
+writeFileSync(
+  'THIRD-PARTY-NOTICES.md',
+  `# Avisos de terceros\n\nCódigo de terceros que se envía al navegador. Generado con \`npm run notices\`.\nLas fuentes de datos y los autores de las fotos figuran en cada ficha.\n\n${sections.join('\n')}`,
+);

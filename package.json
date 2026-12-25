@@ -14,7 +14,8 @@
     "format": "biome check --write .",
     "typecheck": "astro check",
     "test": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react;react;react-dom;scheduler;tailwindcss' --json | node scripts/notices.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

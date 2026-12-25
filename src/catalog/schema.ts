@@ -58,7 +58,10 @@ const sourceSchema = z.strictObject({
   license: z.string().min(1),
 });
 
-/** Una generación de un modelo: los años en que se vendió con la misma ficha. */
+/**
+ * Una generación de un modelo: los años con la misma ficha según la fuente,
+ * que pueden ser de matriculación y no de fabricación.
+ */
 export const bikeSchema = z
   .strictObject({
     id: slug,
