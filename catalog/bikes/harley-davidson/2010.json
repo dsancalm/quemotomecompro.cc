@@ -3158,39 +3158,6 @@
   ]
  },
  {
-  "id": "harley-davidson-street-bob-114-2017",
-  "brand": "Harley-Davidson",
-  "model": "Street Bob 114",
-  "yearFrom": 2017,
-  "yearTo": 2020,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1745,
-   "cylinders": 2,
-   "powerKw": 64,
-   "weightKg": 297,
-   "wheelbaseMm": 1630,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 190,
-   "priceEur": 17350
-  },
-  "registrations": 67,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-street-bob-2014",
   "brand": "Harley-Davidson",
   "model": "Street Bob",
@@ -3236,10 +3203,10 @@
   ]
  },
  {
-  "id": "harley-davidson-street-bob-2018",
+  "id": "harley-davidson-street-bob-2017",
   "brand": "Harley-Davidson",
   "model": "Street Bob",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2020,
   "category": "custom",
   "fuel": "gasoline",
@@ -3255,7 +3222,7 @@
    "topSpeedKmh": 190,
    "priceEur": 17350
   },
-  "registrations": 713,
+  "registrations": 779,
   "photo": {
    "file": "harleydavidson-streetbob.webp",
    "author": "GunnerVV",

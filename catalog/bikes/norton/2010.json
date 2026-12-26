@@ -10,6 +10,9 @@
   "specs": {
    "displacementCc": 961,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 52.9,
    "weightKg": 218,
    "wheelbaseMm": 1430,
@@ -29,6 +32,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Norton Commando",
+    "url": "https://fr.wikipedia.org/wiki/Norton_Commando",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -43,6 +51,9 @@
   "specs": {
    "displacementCc": 961,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 202,
    "wheelbaseMm": 1430,
@@ -60,6 +71,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Norton Commando",
+    "url": "https://fr.wikipedia.org/wiki/Norton_Commando",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -74,6 +90,9 @@
   "specs": {
    "displacementCc": 961,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 218,
    "wheelbaseMm": 1423,
@@ -99,6 +118,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Norton Commando",
+    "url": "https://fr.wikipedia.org/wiki/Norton_Commando",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

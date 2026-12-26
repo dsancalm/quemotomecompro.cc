@@ -474,7 +474,6 @@
    "finalDrive": "shaft",
    "powerKw": 68,
    "weightKg": 261,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 220,
    "priceEur": 11057
@@ -649,6 +648,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 36,
    "weightKg": 198,
    "wheelbaseMm": 1440,
@@ -667,6 +668,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V7",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 (2008)",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_(2008)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

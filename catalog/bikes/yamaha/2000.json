@@ -232,7 +232,10 @@
    "finalDrive": "chain",
    "powerKw": 11,
    "weightKg": 126,
+   "dryWeightKg": 116,
+   "seatHeightMm": 885,
    "wheelbaseMm": 1400,
+   "tankL": 10,
    "topSpeedKmh": 108
   },
   "registrations": 20,
@@ -247,6 +250,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha DT125RE",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DT125RE",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (fr): Yamaha 125 DT",
@@ -307,8 +315,6 @@
    "finalDrive": "shaft",
    "powerKw": 106,
    "torqueNm": 134.4,
-   "weightKg": 291,
-   "dryWeightKg": 264,
    "seatHeightMm": 805,
    "wheelbaseMm": 1520,
    "tankL": 25,
@@ -365,8 +371,6 @@
    "finalDrive": "shaft",
    "powerKw": 106,
    "torqueNm": 134.4,
-   "weightKg": 291,
-   "dryWeightKg": 264,
    "seatHeightMm": 805,
    "wheelbaseMm": 1520,
    "tankL": 25,
@@ -394,6 +398,11 @@
    {
     "name": "Wikipedia (fr): Yamaha FJR 1300",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_FJR_1300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FJR 1300",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FJR_1300",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -454,6 +463,11 @@
    {
     "name": "Wikipedia (fr): Yamaha FJR 1300",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_FJR_1300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FJR 1300",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FJR_1300",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -818,7 +832,6 @@
    "cylinders": 1,
    "cooling": "liquid",
    "powerKw": 16,
-   "torqueNm": 23,
    "weightKg": 168,
    "dryWeightKg": 156,
    "seatHeightMm": 700,
@@ -860,7 +873,6 @@
    "cooling": "liquid",
    "finalDrive": "belt",
    "powerKw": 25,
-   "torqueNm": 34,
    "weightKg": 219,
    "dryWeightKg": 203,
    "seatHeightMm": 762,
@@ -1035,7 +1047,6 @@
    "powerKw": 66,
    "torqueNm": 150.3,
    "weightKg": 259,
-   "dryWeightKg": 245,
    "seatHeightMm": 825,
    "wheelbaseMm": 1530,
    "tankL": 15,
@@ -1139,7 +1150,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 35,
-   "torqueNm": 56.2,
    "weightKg": 192,
    "dryWeightKg": 174,
    "seatHeightMm": 805,
@@ -1390,7 +1400,6 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "finalDrive": "belt",
    "powerKw": 29,
    "weightKg": 212,
    "seatHeightMm": 795,
@@ -1435,7 +1444,6 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "finalDrive": "belt",
    "powerKw": 32,
    "weightKg": 225,
    "seatHeightMm": 795,
@@ -1459,6 +1467,11 @@
    {
     "name": "Wikipedia (fr): Yamaha TMAX",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_TMAX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha TMAX",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_TMAX",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1722,7 +1735,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 21,
-   "torqueNm": 24,
    "weightKg": 116,
    "seatHeightMm": 980,
    "wheelbaseMm": 1480,
@@ -1775,7 +1787,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 22.6,
-   "torqueNm": 24,
    "weightKg": 134,
    "dryWeightKg": 123,
    "seatHeightMm": 895,
@@ -2046,6 +2057,9 @@
   "specs": {
    "displacementCc": 599,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 211,
    "wheelbaseMm": 1440,
@@ -2057,6 +2071,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XJ6",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XJ6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XJ 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XJ_6",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2838,7 +2862,6 @@
    "dryWeightKg": 106,
    "seatHeightMm": 780,
    "wheelbaseMm": 1290,
-   "tankL": 13,
    "topSpeedKmh": 97,
    "priceEur": 2599
   },
@@ -2888,8 +2911,7 @@
    "powerKw": 16,
    "weightKg": 154,
    "wheelbaseMm": 1360,
-   "topSpeedKmh": 120,
-   "priceEur": 1929
+   "topSpeedKmh": 120
   },
   "registrations": 3,
   "sources": [
@@ -3059,7 +3081,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 112,
-   "torqueNm": 113,
    "weightKg": 203,
    "dryWeightKg": 179,
    "seatHeightMm": 856,
@@ -3329,6 +3350,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Yamaha YZF-R 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R_6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Yamaha YZF-R6",
     "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R6",
     "license": "CC-BY-SA-4.0"
@@ -3388,6 +3414,11 @@
    {
     "name": "Wikipedia (fr): Yamaha YZF-R6",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF-R 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R_6",
     "license": "CC-BY-SA-4.0"
    },
    {

@@ -231,6 +231,8 @@
   "specs": {
    "displacementCc": 659,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 77.2,
    "weightKg": 183,
    "wheelbaseMm": 1370,
@@ -250,6 +252,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RS660",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS660",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Aprilia RS 660",
+    "url": "https://fr.wikipedia.org/wiki/Aprilia_RS_660",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS 660",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS_660",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -264,6 +281,8 @@
   "specs": {
    "displacementCc": 1099,
    "cylinders": 4,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 159.5,
    "weightKg": 202,
    "wheelbaseMm": 1435,
@@ -289,6 +308,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV4",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -509,7 +533,6 @@
    "torqueNm": 70,
    "weightKg": 204,
    "dryWeightKg": 187,
-   "seatHeightMm": 860,
    "wheelbaseMm": 1525,
    "tankL": 18,
    "co2GKm": 99,
@@ -558,6 +581,9 @@
   "specs": {
    "displacementCc": 659,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 199,
    "wheelbaseMm": 1525,
@@ -583,6 +609,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia Tuareg",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Tuareg",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Tuareg 660",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Tuareg_660",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -677,6 +713,8 @@
   "specs": {
    "displacementCc": 659,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 73.5,
    "weightKg": 181,
    "wheelbaseMm": 1370,
@@ -702,6 +740,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Tuono 660",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Tuono_660",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -716,6 +759,8 @@
   "specs": {
    "displacementCc": 659,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 77.2,
    "weightKg": 181,
    "wheelbaseMm": 1370,
@@ -741,6 +786,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Tuono 660",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Tuono_660",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

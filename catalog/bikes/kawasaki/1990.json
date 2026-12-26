@@ -468,7 +468,6 @@
    "torqueNm": 45.2,
    "weightKg": 200,
    "dryWeightKg": 174,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1430,
    "tankL": 16,
    "topSpeedKmh": 180
@@ -654,7 +653,6 @@
    "engineLayout": "inline",
    "finalDrive": "chain",
    "powerKw": 78,
-   "torqueNm": 68.6,
    "weightKg": 220,
    "seatHeightMm": 775,
    "wheelbaseMm": 1460,
@@ -699,7 +697,6 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "powerKw": 95,
-   "torqueNm": 88.3,
    "weightKg": 274,
    "dryWeightKg": 242,
    "wheelbaseMm": 1510,
@@ -755,6 +752,8 @@
   "specs": {
    "displacementCc": 399,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 40,
    "weightKg": 207,
    "wheelbaseMm": 1440
@@ -771,6 +770,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・GPz400",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBGPz400",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1119,8 +1123,7 @@
    "cylinders": 1,
    "powerKw": 18,
    "weightKg": 127,
-   "wheelbaseMm": 1400,
-   "topSpeedKmh": 80
+   "wheelbaseMm": 1400
   },
   "registrations": 9,
   "sources": [
@@ -1199,8 +1202,7 @@
    "dryWeightKg": 181,
    "seatHeightMm": 850,
    "wheelbaseMm": 1510,
-   "tankL": 15,
-   "topSpeedKmh": 190
+   "tankL": 15
   },
   "registrations": 263,
   "photo": {
@@ -1277,6 +1279,11 @@
    {
     "name": "Wikipedia (fr): Kawasaki KLE 500",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki KLE 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_KLE_500",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1387,6 +1394,16 @@
     "name": "Wikipedia (fr): Kawasaki KLR650",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLR650",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・KLR650",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBKLR650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1430,6 +1447,16 @@
     "name": "Wikipedia (fr): Kawasaki KLR650",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLR650",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・KLR650",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBKLR650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1444,6 +1471,8 @@
   "specs": {
    "displacementCc": 651,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 191,
    "wheelbaseMm": 1480,
@@ -1455,6 +1484,26 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KLR650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki KLR650",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLR650",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・KLR650",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBKLR650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1472,7 +1521,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 18,
-   "torqueNm": 21,
    "weightKg": 136,
    "seatHeightMm": 890,
    "wheelbaseMm": 1440,
@@ -1845,7 +1893,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 79,
-   "torqueNm": 66,
    "weightKg": 200,
    "dryWeightKg": 167,
    "seatHeightMm": 820,
@@ -1903,7 +1950,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 90,
-   "torqueNm": 78.5,
    "weightKg": 233,
    "dryWeightKg": 203,
    "seatHeightMm": 790,
@@ -2270,6 +2316,8 @@
   "specs": {
    "displacementCc": 1470,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 47,
    "weightKg": 357,
    "wheelbaseMm": 1660,
@@ -2281,6 +2329,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・VN1500バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBVN1500%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2295,6 +2348,8 @@
   "specs": {
    "displacementCc": 1470,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 47,
    "weightKg": 325,
    "wheelbaseMm": 1650,
@@ -2312,6 +2367,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・VN1500バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBVN1500%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2542,6 +2602,30 @@
   ]
  },
  {
+  "id": "kawasaki-w400-1999",
+  "brand": "Kawasaki",
+  "model": "W400",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "weightKg": 216,
+   "dryWeightKg": 195,
+   "tankL": 15
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki W650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_W650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "kawasaki-w650-1999",
   "brand": "Kawasaki",
   "model": "W650",
@@ -2556,7 +2640,6 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 37,
-   "torqueNm": 54,
    "weightKg": 212,
    "seatHeightMm": 800,
    "wheelbaseMm": 1450,
@@ -2589,36 +2672,6 @@
    {
     "name": "Wikipedia (ja): カワサキ・W",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBW",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-w650-1999-399cc",
-  "brand": "Kawasaki",
-  "model": "W650",
-  "yearFrom": 1999,
-  "yearTo": 2007,
-  "category": "classic",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 399,
-   "cooling": "air",
-   "finalDrive": "chain",
-   "weightKg": 216,
-   "dryWeightKg": 195,
-   "tankL": 15
-  },
-  "photo": {
-   "file": "kawasaki-w650-1999.webp",
-   "author": "Khaosaming",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_2000_Left.JPG"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Kawasaki W650",
-    "url": "https://en.wikipedia.org/wiki/Kawasaki_W650",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -2808,7 +2861,6 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 56,
-   "torqueNm": 62,
    "weightKg": 202,
    "seatHeightMm": 800,
    "wheelbaseMm": 1460,
@@ -2930,6 +2982,7 @@
    "finalDrive": "chain",
    "powerKw": 36,
    "weightKg": 189,
+   "dryWeightKg": 160,
    "seatHeightMm": 765,
    "wheelbaseMm": 1390,
    "tankL": 16
@@ -3270,7 +3323,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 74,
-   "torqueNm": 64,
    "weightKg": 220,
    "seatHeightMm": 780,
    "wheelbaseMm": 1430,

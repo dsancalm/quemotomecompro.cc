@@ -31,10 +31,10 @@ const GROUP_BRAND =
 const REREGISTERED =
   /^(Bultaco |Montesa Cota (247|315|348|349)$|Yamaha RD500)/i;
 
-function resolve({ brand: raw, model, year }: Observation) {
+function resolve({ brand: raw, model, year, displacementCc }: Observation) {
   const brand = canonicalBrand(raw);
   if (!brand) return undefined;
-  const resolved = resolveModel(brand, model, year);
+  const resolved = resolveModel(brand, model, year, displacementCc);
   const { name: found, known } = resolved;
   if (!known && (NAMELESS.test(found) || canonicalBrand(found)))
     return undefined;

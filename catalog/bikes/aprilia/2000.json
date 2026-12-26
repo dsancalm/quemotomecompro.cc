@@ -323,7 +323,6 @@
    "powerKw": 56,
    "torqueNm": 76.5,
    "weightKg": 230,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1470,
    "tankL": 16,
    "co2GKm": 96,
@@ -623,6 +622,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 104,
    "weightKg": 210,
    "wheelbaseMm": 1410
@@ -639,6 +641,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV 1000 R",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV 1000 R",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -648,10 +660,14 @@
   "model": "RSV 1000 R / Tuono 1000 R",
   "yearFrom": 2006,
   "yearTo": 2011,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 998,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 105,
    "weightKg": 209,
    "wheelbaseMm": 1410,
@@ -664,6 +680,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV 1000 R",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV 1000 R",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_1000_R",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -725,6 +751,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 87,
    "weightKg": 228,
    "wheelbaseMm": 1420
@@ -735,6 +764,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV Mille",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV Mille",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -803,7 +842,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 132,
-   "torqueNm": 96,
    "weightKg": 205,
    "dryWeightKg": 180,
    "seatHeightMm": 845,
@@ -1174,9 +1212,6 @@
    "dryWeightKg": 189,
    "seatHeightMm": 810,
    "wheelbaseMm": 1440,
-   "tankL": 16,
-   "co2GKm": 84,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 210,
    "priceEur": 8690
   },
@@ -1444,7 +1479,6 @@
    "powerKw": 92,
    "torqueNm": 101,
    "weightKg": 210,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1420,
    "tankL": 18,
    "topSpeedKmh": 273,
@@ -1491,6 +1525,7 @@
    "finalDrive": "chain",
    "powerKw": 98,
    "weightKg": 209,
+   "dryWeightKg": 185,
    "wheelbaseMm": 1410,
    "priceEur": 12990
   },

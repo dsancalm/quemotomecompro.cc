@@ -195,6 +195,8 @@
   "specs": {
    "displacementCc": 776,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 61,
    "weightKg": 202,
    "wheelbaseMm": 1465,
@@ -214,6 +216,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-8",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-8",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
