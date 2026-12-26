@@ -59,6 +59,10 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\b(?:gorda(?: de)? bmw|bmw gorda)\b(?!.*\bgs\b)/g, 'bmw gs')
+    .replace(
+      /\bla gorda\b(?= (?:o|vs|contra|frente a)\b)|(?<=\b(?:o|vs|contra) )la gorda\b/g,
+      'la bmw gs',
+    )
     .replace(/(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?\d)/g, 'bmw gs')
     .replace(/\bkawa\b/g, 'kawasaki')
     // Kawasaki llama VN a casi todas las Vulcan.

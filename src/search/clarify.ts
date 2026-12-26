@@ -120,6 +120,25 @@ const MEASURED: Record<string, string> = {
 };
 const QUALITY =
   '(?:liger|potent|barat|rapid|comod|pequen|grand|nuev|modern|baj|alt|fiabl|agil|tranquil|manejabl)[aeo]?';
+/** Cómo sería sin lo que no gusta de ella. */
+const WITHOUT: Record<string, string> = {
+  peso: 'mas ligera',
+  'pesa mucho': 'mas ligera',
+  precio: 'mas barata',
+  consumo: 'que gaste menos',
+  'gasta mucho': 'que gaste menos',
+  altura: 'mas baja',
+  potencia: 'mas potente',
+};
+const UNIT_OF: Record<string, string> = {
+  peso: 'kg',
+  altura: 'mm',
+  asiento: 'mm',
+  par: 'nm',
+  autonomia: 'km de autonomia',
+  potencia: 'cv',
+  velocidad: 'km/h',
+};
 /** Lo que cambia al subir o bajar. */
 const STEPS: Record<string, [up: string, down: string]> = {
   peso: ['mas pesada', 'mas ligera'],
@@ -160,7 +179,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `${no} ${{ bajo: 'baje', subo: 'suba' }[verb] ?? 'pase'} de `,
   ],
   [
-    /\b(?:la que (?:tengo|llevo|conduzco)(?: ahora| actualmente)? es|mi moto(?: actual| de ahora)? es|(?:ahora |actualmente )(?:conduzco|monto|voy con|uso)) (?=(?:una?|la) )/g,
+    /\b(?:la que (?:tengo|llevo|conduzco)(?: ahora| actualmente)? es|mi (?:actual )?moto(?: actual| de ahora)? es|(?:ahora |actualmente )(?:conduzco|monto|voy con|uso)) (?=(?:una?|la) )/g,
     'tengo ',
   ],
   [
@@ -273,6 +292,57 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /^[¿ ]*(?:la|el|una) ([^,.;|]*\d[^,.;|]*?) (es|pesa|gasta|consume|corre|cuesta|tiene) (mas|menos)( [a-z]+)? que (?:la|el|una) (\d{2,4})[ ?]*$/g,
     '$1 vs $5, la que $3 $2$4',
   ],
+  // "220 de peso", "800 de altura", "peso 200".
+  [
+    /(?<![\d.])(\d{2,4}) de (peso|altura|asiento|par|autonomia|potencia|velocidad)(?: (?:de(?:l)? asiento|punta|maxima|motor))?\b/g,
+    (all, value = '', quality = '') => {
+      if (UNIT_OF[quality] !== 'mm') return `${value} ${UNIT_OF[quality]}`;
+      if (/^[6-9]\d$/.test(value)) return `${value} cm de asiento`;
+      return /^[6-9]\d\d$/.test(value) ? `${value} mm` : all;
+    },
+  ],
+  [
+    /\bpeso (?:de )?(?:unos )?(1[4-9]\d|[23]\d\d)\b(?! ?(?:kg|kilos|cm))/g,
+    'de $1 kg',
+  ],
+  // Una eléctrica que "haga 150" los hace con una carga.
+  [
+    /(?<=\belectric[ao]s?\b.*)\b(haga|haya|tenga) ((?:mas de |minimo |al menos |unos )?\d{2,3})\b(?! ?(?:km|kms|kilometros|cv|kw|kg|kilos|anos|euros|€|\d))/g,
+    '$1 $2 km de autonomia',
+  ],
+  [
+    /\b(?:que )?llegue bien con los pies\b(?: al suelo)?/g,
+    'que llegue bien al suelo',
+  ],
+  [
+    /\b(?:de|a) (?:mi|la) ([^,.;|]*?) me (?:gusta|encanta) todo,? (?:menos|salvo|excepto) (?:el|la|que) (peso|precio|consumo|altura|potencia|gasta mucho|pesa mucho)\b/g,
+    (_, name, flaw = '') =>
+      `tengo una ${name}, quiero algo parecido pero ${WITHOUT[flaw]}`,
+  ],
+  [
+    /(?<=\b(?:touring|turistica|sport turismo|naked|deportiva|custom|trail)\b.*)\b(mas de|minimo|al menos|desde) ([7-9]0|1[0-4]0)\b(?! ?(?:[a-z€]+\b(?<!\b(?:y|pero|para|con|que|hasta|de))|\d))/g,
+    '$1 $2 cv',
+  ],
+  // "Me da pánico que se me caiga".
+  [
+    /\b(?:(?:me da|tengo|con|y|un poco de|mucho) )*(?:miedo|panico|terror|respeto) (?:a|de|a que|de que|que) (?:se )?(?:me )?(?:cai|caer)[a-z]*(?: (?:la moto|encima|con ella))?\b/g,
+    ', ligera',
+  ],
+  [
+    /\b(algo|moto|sea|quiere|y) (?:muy )?baj(?:it)?[oa]\b(?! (?:consumo|precio|mantenimiento|coste|cilindrada|potencia|peso|de)\b)/g,
+    '$1 con asiento bajo',
+  ],
+  [
+    /\bprefiero (?:de )?(\d|un|dos|tres|cuatro|seis) cilindros (?:antes que|a|que) (?:de )?(?:\d|un|dos|tres|cuatro|seis)\b(?: cilindros)?/g,
+    'si puede ser $1 cilindros',
+  ],
+  [/\b(?:ahora mismo|actualmente|en la actualidad|hoy por hoy)\b,?/g, ''],
+  [
+    /\b(?:soy (?:usuari[oa]|duen[oa]|propietari[oa]) de|poseo|estoy con|voy con|uso|monto|conduzco) (?=(?:una?|la) [^,.;|]*\d)/g,
+    'tengo ',
+  ],
+  [/\bla ([a-z-]*(?: ?[a-z-]*)? ?\d[a-z\d]*) que tengo(?: ahora)?\b/g, 'mi $1'],
+  [/\b(?:aparte de|evita(?:ndo|r)?) (?=[a-z])/g, 'que no sea '],
   // La moto que se tiene: "llevo años con una 883", "de la Vespa 300 quiero pasar a...".
   [
     /\bllevo (?:ya )?(?:(?:casi|unos|varios|muchos|bastantes|un|una|dos|tres|cuatro|cinco|media|toda la|\d+) )*(?:anos?|mes(?:es)?|semanas?|vida|temporadas?|(?:mucho |bastante )?tiempo)(?: ya)? con (?:(?:el|la|mi) )?(?=(?:carnet|a-?[12]?|una?)\b)/g,
@@ -1461,7 +1531,10 @@ const isFarFrom = (a: string, b: string) =>
 const repeatUnits = (text: string) =>
   text
     .replace(FIRST_LIMIT, (all, first, value, rest, limit, unit) =>
-      isFarFrom(limit, value) ? all : `${first} ${unit}${rest}`,
+      // "Velocidad de más de 280 y menos de 200 kilos" no habla de lo mismo.
+      isFarFrom(limit, value) || Number(value) >= Number(limit)
+        ? all
+        : `${first} ${unit}${rest}`,
     )
     .replace(LAST_LIMIT, (all, value, unit, link, limit, offset, whole) => {
       const isPrice = Number(limit) > 1500 && !/€|euros/.test(unit);
@@ -1502,6 +1575,8 @@ export const clarify = (text: string) =>
         withoutAndSome(
           text
             .replace(/\b(?:q|ke)\b/g, 'que')
+            .replace(/\be (?=h?i)/g, 'y ')
+            .replace(/\bmil y pico\b/g, '1000 y pico')
             // Medir "1,70 y pico" es medir 1,70.
             .replace(
               /(?<=\.\d+ ?(?:m|metros)?|\b(?:mid[oe]|altura|estatura)(?: [a-z]+)? \d+ ?(?:cm)?) y (?:pico|algo)\b/g,

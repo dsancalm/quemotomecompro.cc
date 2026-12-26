@@ -43,7 +43,40 @@ const GROUPS = [
   // Circular a 120 es una velocidad, no una cilindrada.
   ['para ir por autopista', 'que pueda ir por autopista a 120'],
   ['electrica', 'que no tenga que echarle gasolina'],
+  // La unidad la da la palabra que acompaña a la cifra.
+  [
+    'trail de 100 cv y 220 kg',
+    'trail de 100 cv y 220 de peso',
+    'trail, potencia 100, peso 220',
+  ],
+  ['trail con asiento de menos de 830 mm', 'trail con menos de 830 de asiento'],
+  [
+    'naked que corra mas de 200 km/h y pese menos de 200 kg',
+    'naked con velocidad punta de mas de 200 y menos de 200 kilos',
+  ],
+  ['electrica con 150 km de autonomia', 'electrica que haga 150'],
+  ['naked de mas de 100 cv', 'naked de mas de 100'],
+  [
+    'custom que no sea harley ni bmw',
+    'custom de cualquier marca menos harley y bmw',
+    'custom aparte de harley y bmw',
+  ],
+  ['scooter de 350', 'scooter de tres cientos cincuenta'],
+  [
+    'algo parecido a la tmax pero mas ligero',
+    'de mi tmax me gusta todo menos el peso',
+  ],
   // La que ya se tiene, y lo que se cuenta de ella, no se pide.
+  [
+    'tengo una mt07 y quiero mas potencia',
+    'mi actual moto es una mt07 y quiero mas potencia',
+    'conduzco una mt07 y quiero mas potencia',
+    'ahora mismo tengo una mt07, quiero mas potencia',
+  ],
+  [
+    'tengo una z900 y quiero una trail',
+    'la z900 me vibra mucho, quiero una trail',
+  ],
   [
     'tengo una z900 y quiero una trail con cardan',
     'mi z900 tiene cadena, quiero una trail con cardan',

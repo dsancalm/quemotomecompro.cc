@@ -75,7 +75,7 @@ const SPOKEN_NUMBER = new RegExp(
   `(?<!\\b(?:metro|uno)(?: y| con)? )\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
     `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
     `(?<=\\b(?:los|anos) )(?:setenta|ochenta|noventa)\\b|` +
-    `\\bciento veinticinco\\b|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
+    `\\bciento ${BELOW_100}|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
   'g',
 );
 /** "Del dos mil diez en adelante". */
@@ -104,6 +104,10 @@ export function normalize(text: string): string {
       // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
       .replaceAll(':', ' ')
       .replace(/\b([a-z]+cient)as\b/g, '$1os')
+      .replace(
+        /\b(dos|tres|cuatro|seis|sete|ocho|nove) cientos\b/g,
+        '$1cientos',
+      )
       .replace(/\bc\. ?v\b\.?/g, 'cv')
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
       .replace(YEAR_IN_WORDS, (_, words = '') => `${2000 + toNumber(words)}`)

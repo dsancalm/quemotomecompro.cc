@@ -82,7 +82,7 @@ export const LICENCE_RULES: Rule[] = [
   // Con esas edades no se puede llevar nada más grande.
   ['\\b15 anos\\b', [ridableWith('AM', 'Carnet AM, por la edad'), isMoped]],
   [
-    '\\b(?:carnet|carne|permiso|licencia|el|saque el|saco el) a\\b(?= *(?:[,.;|]|$|(?:y|pero|para|que|desde|hace|quiero|busco|con|sin|de|hasta)\\b))',
+    '\\b(?:carnet|carne|permiso|licencia|el|saque el|saco el) a\\b(?= *(?:[,.;|?]|$|(?:y|pero|para|que|desde|hace|quiero|busco|con|sin|de|hasta)\\b))',
     [anyLicence],
   ],
   ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],

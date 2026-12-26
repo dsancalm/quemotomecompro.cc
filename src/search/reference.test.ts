@@ -349,4 +349,16 @@ describe('con otra moto como medida', () => {
         .map(({ bike }) => bike.model),
     ).toEqual(['SV-7GX']);
   });
+
+  it('«de la misma marca» es la marca de la que se tiene', () => {
+    expect(
+      criteriaFor(
+        'me aburre la mt07, quiero algo mas picante de la misma marca',
+      ),
+    ).toEqual([
+      'Más potente que la Yamaha MT-07: más de 75 CV (55 kW)',
+      'Marca: Yamaha',
+      'Que no sea «mt07»',
+    ]);
+  });
 });

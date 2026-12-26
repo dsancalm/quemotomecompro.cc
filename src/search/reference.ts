@@ -12,6 +12,7 @@ import {
   isNoneOf,
   isNotNamed,
   isNotOfBrand,
+  isOfBrand,
   isOneOf,
   madeBetween,
   preferModel,
@@ -43,7 +44,7 @@ const CHANGES: Change[] = [
     'powerKw',
     1,
     'Más potente',
-    'mas (?:potente|potencia|caballos|cv|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch)|dar (?:el|un) salto',
+    'mas (?:potente|potencia|caballos|cv|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch|picante|alegre|marchos[ao]|brut[ao]|salvaje|guerrer[ao])|dar (?:el|un) salto',
     'cort[ao](?: de (?:motor|potencia))?|(?:se )?queda corta|(?:me |le )?falta (?:motor|potencia|chispa|punch)|(?:me )?sabe a poco',
   ],
   [
@@ -108,7 +109,7 @@ const CHANGES: Change[] = [
     'displacementCc',
     1,
     'De más cilindrada',
-    'mas (?:grande|gord[ao]|cilindrada)',
+    'mas (?:grande|gord[ao]|cilindrada|cc)',
     '(?:muy )?pequen[ao]',
   ],
   [
@@ -168,7 +169,7 @@ const PREVIOUS_REFERENCE = new RegExp(
 
 /** Lo bueno de la que se tiene no quita la queja que sigue. */
 const PRAISE =
-  / (?:me )?(?:va|esta|es|funciona) (?:muy |de )?(?:genial|bien|perfecta|lujo|maravilla|estupenda|buena|fenomenal)(?=,? pero\b)| estoy (?:muy )?content[ao](?: con ella)?(?=,? pero\b)/;
+  / (?:y )?(?:me )?(?:va|esta|es|funciona) (?:muy |de )?(?:genial|bien|perfecta|lujo|maravilla|estupenda|buena|fenomenal)(?=,? pero\b)| estoy (?:muy )?content[ao](?: con ella)?(?=,? pero\b)/;
 
 const PERCEIVED =
   '(?:es|me(?= pesa)|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
@@ -176,6 +177,8 @@ const PERCEIVED =
 const IS_NEGATED =
   /\b(?:no|ni|nada|sin|odio)\b(?: (?:quiero|busco))?(?:(?! (?:pero|y|quiero|busco|prefiero)\b)[^,.;|])*$/;
 
+const SAME_BRAND =
+  /\b(?:que )?(?:sea )?de la misma marca\b(?<!\bno (?:sea )?de la misma marca)/;
 const OTHER_BRAND =
   /\b(?:(?:que )?(?:sea )?de otras? marcas?|(?:que )?no (?:sea )?de (?:la misma|esa) marca)\b/;
 
@@ -214,7 +217,10 @@ export interface Reference {
 const isAbout = (value: number | undefined, wanted: number, margin = 0.1) =>
   value !== undefined && Math.abs(value - wanted) <= wanted * margin;
 
-const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?mi $/;
+const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?(mi|la) $/;
+/** "La Duke 390 me vibra mucho": quien se queja de ella la tiene. */
+const ANNOYS =
+  /^ (?:ya )?(?:se )?me (?!gusta|encanta|mola|flipa|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
 const WISH =
   /(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\b/;
 
@@ -222,10 +228,12 @@ const WISH =
 export function introduceOwn(text: string, catalog: IndexedBike[]): string {
   const model = findModel(text, catalog);
   if (!model) return text;
-  const [, before] = OWN_THEN_WISH.exec(text.slice(0, model.start)) ?? [];
+  const [, before, article] =
+    OWN_THEN_WISH.exec(text.slice(0, model.start)) ?? [];
   const after = text.slice(model.end);
   const wish = after.search(WISH);
   if (before === undefined || wish < 0) return text;
+  if (article === 'la' && !ANNOYS.test(after)) return text;
   const told = after
     .slice(0, wish)
     .replace(
@@ -365,7 +373,15 @@ export function readReference(
   const criteria: Criterion[] = [];
   const inherited: Criterion[] = [];
   const unknown: string[] = [];
-  const { specs } = withEstimates(bike);
+  // Lo que no trae la ficha de una generación puede traerlo la de otra.
+  const specs = Object.assign(
+    {},
+    ...named
+      .filter((one) => modelKey(one) === modelKey(bike))
+      .toReversed()
+      .map((one) => withEstimates(one).specs),
+    withEstimates(bike).specs,
+  ) as IndexedBike['specs'];
   const name = `la ${fullName(bike)}`;
   const changed = new Set<NumericSpec>();
   /** Con más motor cabe esperar más cilindrada, pero no el triple. */
@@ -478,6 +494,14 @@ export function readReference(
     before = before.replace(OTHER_BRAND, ' | ');
     after = after.replace(OTHER_BRAND, ' | ');
     inherited.push(isNotOfBrand(bike.brand));
+  }
+  if (SAME_BRAND.test(`${before} | ${after}`)) {
+    before = before.replace(SAME_BRAND, ' | ');
+    after = after.replace(SAME_BRAND, ' | ');
+    criteria.push({
+      ...isOfBrand(bike.brand),
+      label: `Marca: ${bike.brand}`,
+    });
   }
   const newer =
     /(?<!\bo )\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
