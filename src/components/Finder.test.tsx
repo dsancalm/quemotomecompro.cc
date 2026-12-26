@@ -161,6 +161,20 @@ describe('Finder', () => {
     );
   });
 
+  it('abre la comparativa que pide la barra sin salir de la página', async () => {
+    start();
+    const isFree = dispatchEvent(
+      new CustomEvent('versus', {
+        detail: '/?q=z900 vs cb650r&id=kawasaki-z900-2025&id=honda-cb650r-2019',
+        cancelable: true,
+      }),
+    );
+    // Si no lo atiende, la barra navega como un enlace normal.
+    expect(isFree).toBe(false);
+    await screen.findByRole('list', { name: 'Motos comparadas' });
+    expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
+  });
+
   it('ordena por consumo y deja al final las que no tienen el dato', async () => {
     start(async () => Response.json(testBikes));
     search('naked');

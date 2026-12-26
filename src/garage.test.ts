@@ -92,3 +92,42 @@ it('si el navegador no deja guardar, junta motos igualmente', () => {
   setItem.mockRestore();
   getItem.mockRestore();
 });
+
+it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
+  button('MT-07').click();
+  button('Z650').click();
+  const click = () => {
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    go().dispatchEvent(event);
+    return event.defaultPrevented;
+  };
+  // En una ficha no hay buscador: el enlace tiene que navegar.
+  expect(click()).toBe(false);
+  let detail: unknown;
+  const attend = (event: Event) => {
+    event.preventDefault();
+    detail = (event as CustomEvent).detail;
+  };
+  addEventListener('versus', attend, { once: true });
+  expect(click()).toBe(true);
+  expect(detail).toBe(go().href);
+});
+
+it('la moto que vuela a la barra no se queda encima de la página', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel() {} }));
+  Object.assign(Element.prototype, { animate });
+  const bay = document.createElement('div');
+  bay.className = 'bay';
+  bay.innerHTML =
+    '<span class="shot"><img alt="R7"></span><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button>';
+  document.body.append(bay);
+  Object.defineProperty(bay.querySelector('img'), 'naturalWidth', {
+    value: 640,
+  });
+  button('R7').click();
+  expect(document.querySelector('.ghost')).toBeTruthy();
+  await vi.waitFor(() => expect(document.querySelector('.ghost')).toBeNull());
+  bay.remove();
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+});
