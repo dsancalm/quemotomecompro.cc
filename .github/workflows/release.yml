@@ -58,7 +58,8 @@ jobs:
           changes=$(git log --format=%s "${last:+$last..}HEAD")
           if [ -z "$changes" ]; then echo 'Sin cambios desde la última release'; exit 0; fi
           next=$(node scripts/next-version.ts "$last" <<< "$changes")
-          tar -czf "catalogo-$next.tar.gz" catalog
+          # Los asientos citados ya van en cada ficha, con su enlace.
+          tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json catalog
           tar -czf "web-$next.tar.gz" -C dist .
           gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
             --generate-notes --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
