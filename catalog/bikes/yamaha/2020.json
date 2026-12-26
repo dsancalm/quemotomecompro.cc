@@ -67,7 +67,6 @@
    "powerKw": 87.5,
    "torqueNm": 87,
    "weightKg": 189,
-   "dryWeightKg": 177,
    "seatHeightMm": 820,
    "wheelbaseMm": 1430,
    "tankL": 14,
@@ -331,7 +330,7 @@
    "cooling": "liquid",
    "powerKw": 54,
    "weightKg": 196,
-   "seatHeightMm": 835,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1460,
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
@@ -354,11 +353,6 @@
     "name": "Wikipedia (de): Yamaha Tracer 7",
     "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_7",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/yamaha/tracer-7-2023",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -373,6 +367,8 @@
   "specs": {
    "displacementCc": 689,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
    "powerKw": 54,
    "weightKg": 203,
    "seatHeightMm": 830,
@@ -393,6 +389,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 7",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_7",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -456,10 +457,8 @@
    "finalDrive": "chain",
    "powerKw": 87.5,
    "weightKg": 213,
-   "dryWeightKg": 190,
    "seatHeightMm": 845,
    "wheelbaseMm": 1500,
-   "tankL": 18,
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 218,
@@ -489,14 +488,19 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (de): Yamaha Tracer 900",
-    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "name": "Wikipedia (de): Yamaha Tracer 9",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_9",
     "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (es): Yamaha MT-09 Tracer",
     "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09_Tracer",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tracer-9",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -757,7 +761,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 87.5,
-   "torqueNm": 93.6,
+   "torqueNm": 93,
    "weightKg": 193,
    "seatHeightMm": 810,
    "wheelbaseMm": 1495,

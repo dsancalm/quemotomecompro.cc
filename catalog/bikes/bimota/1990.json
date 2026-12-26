@@ -277,7 +277,6 @@
    "finalDrive": "chain",
    "powerKw": 82,
    "weightKg": 195,
-   "dryWeightKg": 188,
    "seatHeightMm": 785,
    "wheelbaseMm": 1410,
    "tankL": 20
@@ -432,7 +431,6 @@
    "finalDrive": "chain",
    "powerKw": 113,
    "weightKg": 187,
-   "dryWeightKg": 185,
    "wheelbaseMm": 1430,
    "tankL": 20,
    "topSpeedKmh": 255

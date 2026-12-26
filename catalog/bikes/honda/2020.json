@@ -82,11 +82,6 @@
     "name": "Wikipedia (de): Honda ADV 350",
     "url": "https://de.wikipedia.org/wiki/Honda_ADV_350",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/adv350",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -266,12 +261,9 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 8,
-   "torqueNm": 10,
    "weightKg": 117,
-   "dryWeightKg": 115,
-   "seatHeightMm": 775,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1280,
-   "tankL": 13,
    "co2GKm": 34,
    "consumptionL100Km": 1.5,
    "topSpeedKmh": 95,
@@ -303,6 +295,11 @@
     "name": "Wikipedia (ja): ホンダ・CB125F",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCB125F",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/cb125f",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -317,6 +314,8 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 11,
    "torqueNm": 11.6,
    "weightKg": 130,
@@ -349,6 +348,11 @@
    {
     "name": "Wikipedia (en): Honda CB125R",
     "url": "https://en.wikipedia.org/wiki/Honda_CB125R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 125 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_125_R",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -465,11 +469,6 @@
     "name": "Wikipedia (de): Honda CB 750 Hornet",
     "url": "https://de.wikipedia.org/wiki/Honda_CB_750_Hornet",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/cb750-hornet",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -627,6 +626,7 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 34.3,
    "torqueNm": 43.4,
    "weightKg": 192,
@@ -660,6 +660,11 @@
     "name": "Wikipedia (en): Honda CL500",
     "url": "https://en.wikipedia.org/wiki/Honda_CL500",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CL 500",
+    "url": "https://de.wikipedia.org/wiki/Honda_CL_500",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -668,7 +673,7 @@
   "brand": "Honda",
   "model": "CMX1100 Rebel",
   "yearFrom": 2021,
-  "yearTo": 2026,
+  "yearTo": 2025,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -686,7 +691,58 @@
    "topSpeedKmh": 160,
    "priceEur": 12650
   },
-  "registrations": 2307,
+  "registrations": 2048,
+  "photo": {
+   "file": "honda-cmx1100rebel.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_CMX_1100_Rebel_black,_Aug_2026_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CMX1100 Rebel",
+    "url": "https://en.wikipedia.org/wiki/Honda_CMX1100_Rebel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CMX 1100 Rebel",
+    "url": "https://de.wikipedia.org/wiki/Honda_CMX_1100_Rebel",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cmx1100-rebel-2026",
+  "brand": "Honda",
+  "model": "CMX1100 Rebel",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1084,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 65,
+   "weightKg": 237,
+   "wheelbaseMm": 1520,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 160,
+   "priceEur": 14869
+  },
+  "registrations": 259,
   "photo": {
    "file": "honda-cmx1100rebel.webp",
    "author": "Retired electrician",
@@ -838,11 +894,6 @@
     "name": "Wikipedia (de): Honda CRF 300 L",
     "url": "https://de.wikipedia.org/wiki/Honda_CRF_300_L",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/crf300l",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -957,7 +1008,7 @@
   "yearFrom": 2023,
   "yearTo": 2026,
   "category": "scooter",
-  "fuel": "gasoline",
+  "fuel": "electric",
   "specs": {
    "torqueNm": 90,
    "dryWeightKg": 95,
@@ -1080,6 +1131,7 @@
   "specs": {
    "displacementCc": 348,
    "cylinders": 1,
+   "finalDrive": "chain",
    "powerKw": 15.5,
    "weightKg": 178,
    "seatHeightMm": 800,
@@ -1106,6 +1158,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda GB 350",
+    "url": "https://de.wikipedia.org/wiki/Honda_GB_350",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1607,11 +1664,6 @@
     "name": "Wikipedia (de): Honda XL 750 Transalp",
     "url": "https://de.wikipedia.org/wiki/Honda_XL_750_Transalp",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/xl750-transalp",
-    "license": "Cita con enlace"
    }
   ]
  }

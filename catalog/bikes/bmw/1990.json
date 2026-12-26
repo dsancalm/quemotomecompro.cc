@@ -147,7 +147,6 @@
    "displacementCc": 987,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 66,
    "weightKg": 266,
@@ -608,7 +607,6 @@
    "powerKw": 74,
    "torqueNm": 100.3,
    "weightKg": 241,
-   "dryWeightKg": 234,
    "seatHeightMm": 780,
    "wheelbaseMm": 1570,
    "tankL": 22
@@ -730,7 +728,6 @@
    "finalDrive": "shaft",
    "powerKw": 44,
    "weightKg": 217,
-   "dryWeightKg": 210,
    "wheelbaseMm": 1520,
    "tankL": 24,
    "topSpeedKmh": 181
@@ -880,7 +877,6 @@
    "displacementCc": 1085,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 59,
    "torqueNm": 97,
@@ -933,7 +929,6 @@
    "displacementCc": 1085,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 59,
    "torqueNm": 93.4,
@@ -944,7 +939,7 @@
    "topSpeedKmh": 197,
    "priceEur": 12164
   },
-  "registrations": 836,
+  "registrations": 837,
   "photo": {
    "file": "bmw-r1100r.webp",
    "author": "Martin1833",
@@ -1127,7 +1122,6 @@
    "displacementCc": 1130,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 62,
    "torqueNm": 101.7,
@@ -1377,7 +1371,6 @@
    "finalDrive": "shaft",
    "powerKw": 37,
    "weightKg": 217,
-   "dryWeightKg": 210,
    "wheelbaseMm": 1520,
    "tankL": 24,
    "topSpeedKmh": 168
@@ -1579,7 +1572,30 @@
   "brand": "BMW",
   "model": "R 850 / R 1100",
   "yearFrom": 1994,
-  "yearTo": 2004,
+  "yearTo": 1995,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "powerKw": 57,
+   "weightKg": 250,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1100-1994-848cc",
+  "brand": "BMW",
+  "model": "R 850 / R 1100",
+  "yearFrom": 1994,
+  "yearTo": 2002,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 848,
@@ -1587,12 +1603,12 @@
    "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
-   "weightKg": 246,
+   "weightKg": 247,
+   "dryWeightKg": 192,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 187,
-   "priceEur": 12964
+   "tankL": 24
   },
-  "registrations": 977,
+  "registrations": 124,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1621,12 +1637,51 @@
    "wheelbaseMm": 1500,
    "topSpeedKmh": 197
   },
-  "registrations": 628,
+  "registrations": 627,
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1994",
+  "brand": "BMW",
+  "model": "R 850 R",
+  "yearFrom": 1994,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 246,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 187,
+   "priceEur": 12964
+  },
+  "registrations": 893,
+  "photo": {
+   "file": "bmw-r850r.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850R.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_R",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

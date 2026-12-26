@@ -1347,12 +1347,10 @@
    "displacementCc": 904,
    "cylinders": 2,
    "engineLayout": "v",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 55,
    "torqueNm": 76.5,
    "weightKg": 190,
-   "dryWeightKg": 186,
    "seatHeightMm": 825,
    "wheelbaseMm": 1410,
    "tankL": 8.5
@@ -1516,36 +1514,11 @@
   ]
  },
  {
-  "id": "ducati-monster-600-2002",
-  "brand": "Ducati",
-  "model": "Monster 600",
-  "yearFrom": 2002,
-  "yearTo": 2006,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 618,
-   "cylinders": 2,
-   "powerKw": 44,
-   "weightKg": 197,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 187
-  },
-  "registrations": 643,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "ducati-monster-620-2002",
   "brand": "Ducati",
   "model": "Monster 620",
   "yearFrom": 2002,
-  "yearTo": 2008,
+  "yearTo": 2006,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1554,14 +1527,14 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 44,
-   "weightKg": 190,
+   "weightKg": 197,
    "dryWeightKg": 168,
    "seatHeightMm": 770,
    "wheelbaseMm": 1440,
    "tankL": 14,
-   "topSpeedKmh": 180
+   "topSpeedKmh": 187
   },
-  "registrations": 106,
+  "registrations": 683,
   "photo": {
    "file": "ducati-monster620.webp",
    "author": "Mick from Northamptonshire, England",
@@ -1601,7 +1574,7 @@
    "wheelbaseMm": 1440,
    "topSpeedKmh": 185
   },
-  "registrations": 201,
+  "registrations": 205,
   "photo": {
    "file": "ducati-monster695.webp",
    "author": "TheBoh at Italian Wikipedia",
@@ -1715,7 +1688,7 @@
   "brand": "Ducati",
   "model": "Monster 800",
   "yearFrom": 2003,
-  "yearTo": 2006,
+  "yearTo": 2007,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1729,7 +1702,7 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1440
   },
-  "registrations": 129,
+  "registrations": 132,
   "photo": {
    "file": "ducati-monster800.webp",
    "author": "kishjar? from Moscow, Russia",

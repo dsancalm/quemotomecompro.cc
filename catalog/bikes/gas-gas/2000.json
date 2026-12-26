@@ -32,26 +32,26 @@
   ]
  },
  {
-  "id": "gas-gas-ec-2007",
+  "id": "gas-gas-ec-300-2002",
   "brand": "Gas Gas",
-  "model": "EC",
-  "yearFrom": 2007,
-  "yearTo": 2012,
+  "model": "EC 300",
+  "yearFrom": 2002,
+  "yearTo": 2006,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 299,
    "cylinders": 1,
-   "weightKg": 120,
-   "wheelbaseMm": 1460,
-   "priceEur": 7795
+   "powerKw": 18,
+   "weightKg": 127,
+   "wheelbaseMm": 1480
   },
-  "registrations": 13,
+  "registrations": 11,
   "photo": {
-   "file": "gasgas-ec.webp",
-   "author": "MC250 at English Wikipedia",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
   },
   "sources": [
    {

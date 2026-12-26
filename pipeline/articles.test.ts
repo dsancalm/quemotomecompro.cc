@@ -59,4 +59,12 @@ describe('dataFor', () => {
     expect(found).toHaveLength(1);
     expect(found[0]?.article.yearFrom).toBe(1998);
   });
+
+  it('un artículo sin año final no describe la moto de años después', () => {
+    const { yearTo: _, ...open } = article({ yearFrom: 1993 });
+    expect(specsFrom(open)).toEqual({ cooling: 'liquid' });
+    expect(specsFrom({ ...open, yearFrom: 1996 })).toHaveProperty(
+      'seatHeightMm',
+    );
+  });
 });

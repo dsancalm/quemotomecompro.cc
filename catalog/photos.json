@@ -442,6 +442,21 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Super.jpg"
  },
  "BAJAJ/XCD": null,
+ "BENDA/CHINCHILLA": null,
+ "BENDA/CHINCHILLA500": {
+  "file": "benda-chinchilla500.webp",
+  "author": "AVMOTO",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benda_Chinchilla_500_2025.jpg"
+ },
+ "BENDA/LFC700": null,
+ "BENDA/NAPOLEON500": null,
+ "BENDA/V302C": {
+  "file": "benda-v302c.webp",
+  "author": "AVMOTO",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway-Benda_V302C_2025.jpg"
+ },
  "BENELLI/302R": {
   "file": "benelli-302r.webp",
   "author": "RL GNZLZ",
@@ -1732,6 +1747,9 @@
  "CFMOTO/ECHARM": null,
  "CFMOTO/V3": null,
  "CFMOTO/V5": null,
+ "CYCLONE/LSZ": null,
+ "CYCLONE/RX1": null,
+ "CYCLONE/RX401": null,
  "DAELIM/AROMA125": null,
  "DAELIM/BBONE125": null,
  "DAELIM/BESBI125": null,
@@ -2048,12 +2066,6 @@
   "author": "802xr",
   "license": "CC-BY-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_DesertX_Rally_2027.jpg"
- },
- "DUCATI/DESMO450": {
-  "file": "ducati-desmo450.webp",
-  "author": "MotorideSA",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Desmo_450_MX.jpg"
  },
  "DUCATI/DESMO450EDS": {
   "file": "ducati-desmo450eds.webp",
@@ -2587,6 +2599,7 @@
  "GASGAS/RD": null,
  "GASGAS/RX450FREPLICA": null,
  "GASGAS/SM700": null,
+ "GASGAS/TXT": null,
  "GASGAS/TXT125": null,
  "GASGAS/TXT250": null,
  "GASGAS/TXT280": null,
@@ -2942,6 +2955,12 @@
  "HARLEYDAVIDSON/SOFTAILSLIMS": null,
  "HARLEYDAVIDSON/SOFTAILSTANDARD": null,
  "HARLEYDAVIDSON/SPORTGLIDE": null,
+ "HARLEYDAVIDSON/SPORTSTER": {
+  "file": "harleydavidson-sportster.webp",
+  "author": "Yolanl",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Banjer_(Yorkshire_Terrier)_op_een_Harley_Davidson_Sportster.jpg"
+ },
  "HARLEYDAVIDSON/SPORTSTER1200": null,
  "HARLEYDAVIDSON/SPORTSTER1200CUSTOM": null,
  "HARLEYDAVIDSON/SPORTSTER1200LOW": null,
@@ -3373,6 +3392,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBF_600S.JPG"
  },
+ "HONDA/CBR": null,
  "HONDA/CBR1000F": {
   "file": "honda-cbr1000f.webp",
   "author": "Mr.choppers",
@@ -4153,12 +4173,6 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Honda_VT750S.JPG"
  },
  "HONDA/VT800CSHADOW": null,
- "HONDA/VTR1000": {
-  "file": "honda-vtr1000.webp",
-  "author": "Mike Schinkel",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Honda_VTR1000.jpg"
- },
  "HONDA/VTR1000FFIRESTORM": {
   "file": "honda-vtr1000ffirestorm.webp",
   "author": "Vauxford",
@@ -6011,6 +6025,24 @@
  "LEONART/SPYDER125": null,
  "LEONART/TRACKER125": null,
  "LEONART/UT35": null,
+ "LETBE/ISLAND": {
+  "file": "letbe-island.webp",
+  "author": "802xr",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Island.jpg"
+ },
+ "LETBE/MECHA": {
+  "file": "letbe-mecha.webp",
+  "author": "Cimapowert1991",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Mecha.jpg"
+ },
+ "LETBE/VELOCITY": {
+  "file": "letbe-velocity.webp",
+  "author": "802xr",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Velocity.jpg"
+ },
  "LEXMOTO/MILANO125": null,
  "LEXMOTO/TEMPEST": null,
  "LEXMOTO/VIENNA": {
@@ -6018,6 +6050,12 @@
   "author": "Ben Salter",
   "license": "CC-BY-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lexmoto_Vienna.jpg"
+ },
+ "LIFAN/E4": {
+  "file": "lifan-e4.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lifan_E4.jpg"
  },
  "LIFAN/HL110GYE": null,
  "LIFAN/LF100C": null,
@@ -6033,12 +6071,6 @@
  "LIFAN/LF250GY7": null,
  "LINHAI/BUCKADV125": null,
  "LINHAI/MAINSTREET300": null,
- "LIVEWIRE/LIVEWIRE": {
-  "file": "livewire-livewire.webp",
-  "author": "Ride Local Dream Global - Mike Mekinda",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Panamerica_and_Livewire.jpg"
- },
  "LIVEWIRE/ONE": null,
  "LIVEWIRE/S2ALPINISTA": null,
  "LIVEWIRE/S2DELMAR": {
@@ -6058,6 +6090,9 @@
  "LML/STARDELUXE150": null,
  "LML/STARDELUXE151": null,
  "LML/STARLITE125": null,
+ "LVNENG/LX06MAX": null,
+ "LVNENG/LX08MAX": null,
+ "LVNENG/NCES": null,
  "MACBOR/EIGHTMILE125": null,
  "MACBOR/EIGHTMILE125LC": null,
  "MACBOR/EIGHTMILE500SCR": null,
@@ -6328,6 +6363,13 @@
  },
  "MONDIAL/SPARTAN125": null,
  "MONDIAL/SPORTCLASSIC125": null,
+ "MONKEYBIKES/DAX125": null,
+ "MONKEYBIKES/DAXPRO125": null,
+ "MONKEYBIKES/G125": null,
+ "MONKEYBIKES/TRACKER125": null,
+ "MONKEYBIKES/TREX125": null,
+ "MONKEYBIKES/VRAPTOR125": null,
+ "MONKEYBIKES/VRAPTOR250": null,
  "MONTESA/4RIDE": null,
  "MONTESA/COTA247": null,
  "MONTESA/COTA310": {
@@ -6484,6 +6526,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Breva_750_-_2003.jpg"
  },
  "MOTOGUZZI/BREVANORGE1200SPORT": null,
+ "MOTOGUZZI/CALIFORNIA": null,
  "MOTOGUZZI/CALIFORNIA1100": {
   "file": "motoguzzi-california1100.webp",
   "author": "order_242 from Chile",
@@ -7024,6 +7067,9 @@
  "NERVA/EXEII": null,
  "NERVA/LIFT": null,
  "NERVA/SPARK": null,
+ "NEXT/MOJITO": null,
+ "NEXT/NXPLUS": null,
+ "NEXT/OVEGA": null,
  "NIU/FQI500": null,
  "NIU/FQIX300": {
   "file": "niu-fqix300.webp",
@@ -7232,6 +7278,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Ciao_1967.jpg"
  },
+ "PIAGGIO/CSM": null,
  "PIAGGIO/CSM125": null,
  "PIAGGIO/FLY": {
   "file": "piaggio-fly.webp",
@@ -7342,12 +7389,6 @@
   "author": "802xr",
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Typhoon_125_2027.jpg"
- },
- "PIAGGIO/VESPALX": {
-  "file": "piaggio-vespalx.webp",
-  "author": "Khaosaming",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX125_2006.JPG"
  },
  "PIAGGIO/X10": null,
  "PIAGGIO/X10125": null,
@@ -7583,7 +7624,11 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quadro_QV3.jpg"
  },
  "QUADRO/QV4": null,
+ "RAY/77": null,
  "RGNT/NO1": null,
+ "RIDE/CLASSIC125": null,
+ "RIDE/RACE125": null,
+ "RIDE/ZENTO125": null,
  "RIEJU/AVENTURA125": {
   "file": "rieju-aventura125.webp",
   "author": "MotorideSA",
@@ -8707,6 +8752,8 @@
  "SYM/WOLF250": null,
  "SYM/XPRO125": null,
  "SYM/XS125": null,
+ "TALARIA/TL4000YEA": null,
+ "TALARIA/XXX": null,
  "TGB/BELLAVITA125": null,
  "TGB/BK8": null,
  "TGB/EXPRESS125": null,

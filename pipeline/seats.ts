@@ -2,6 +2,7 @@ import type { Bike } from '../src/catalog/schema.ts';
 import { readRecord, writeRecord } from './files.ts';
 import { sameEngine } from './generations.ts';
 import { squash } from './names/brands.ts';
+import { LAST_YEAR } from './observations.ts';
 import {
   fetchSheet,
   fetchSheetPages,
@@ -98,6 +99,8 @@ export async function findSeats(
       found = { seatHeightMm: sheet.seatHeightMm, url };
       break;
     }
+    // La ficha de un lanzamiento puede no traerla aún: se busca otra vez la próxima.
+    if (!found && bike.yearFrom >= LAST_YEAR - 1) continue;
     seats[bike.id] = found;
     save(seats);
   }

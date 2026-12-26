@@ -1,10 +1,10 @@
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Bike } from '../src/catalog/schema.ts';
 import { readCatalog } from '../src/catalog/store.ts';
-import { keepPublished, writeCatalog } from './catalog.ts';
+import { keepData, keepPublished, writeCatalog } from './catalog.ts';
 
 const bike = (id: string, yearFrom: number): Bike => ({
   id,
@@ -113,5 +113,62 @@ describe('keepPublished', () => {
     const moved = { ...recent, id: 'honda-b-2014', yearFrom: 2014 };
     const kept = keepPublished([moved], [old, recent], { allowRemovals: true });
     expect(kept).toEqual([{ ...moved, id: recent.id }]);
+  });
+
+  it('avisa de la dirección que se pierde al unir dos generaciones', () => {
+    const warn = vi.spyOn(console, 'warn').mockReturnValue();
+    const late = { ...recent, id: 'honda-b-2017', yearFrom: 2017 };
+    keepPublished([recent], [recent, late]);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining(late.id));
+    warn.mockRestore();
+  });
+
+  it('una dirección no pasa al motor de otra aunque los datos cambien su id', () => {
+    const small = { ...recent, specs: { displacementCc: 1746 } };
+    const big = {
+      ...recent,
+      id: 'honda-b-2015-1868cc',
+      specs: { displacementCc: 1868 },
+    };
+    const swapped = [
+      { ...big, id: small.id },
+      { ...small, id: 'honda-b-2015-1746cc' },
+    ];
+    const kept = keepPublished(swapped, [small, big]);
+    expect(kept.find(({ id }) => id === small.id)?.specs.displacementCc).toBe(
+      1746,
+    );
+  });
+});
+
+describe('keepData', () => {
+  const source = (name: string) => ({
+    name,
+    url: `https://example.org/${name}`,
+    license: 'CC-BY-4.0',
+  });
+  const now = {
+    ...recent,
+    specs: { weightKg: 190 },
+    sources: [source('dgt')],
+  };
+
+  it('conserva el dato que una fuente deja de dar, con su cita', () => {
+    const warn = vi.spyOn(console, 'warn').mockReturnValue();
+    const before = {
+      ...now,
+      specs: { weightKg: 200, seatHeightMm: 800 },
+      sources: [source('dgt'), source('wikipedia')],
+    };
+    expect(keepData(now, before)).toMatchObject({
+      specs: { weightKg: 190, seatHeightMm: 800 },
+      sources: [source('dgt'), source('wikipedia')],
+    });
+    warn.mockRestore();
+  });
+
+  it('no arrastra citas si no falta ningún dato', () => {
+    expect(keepData(now, { ...now, sources: [source('vieja')] })).toBe(now);
+    expect(keepData(now, undefined)).toBe(now);
   });
 });

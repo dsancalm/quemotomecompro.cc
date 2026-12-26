@@ -4,6 +4,7 @@ import { readRecord, writeRecord } from './files.ts';
 import { get } from './http.ts';
 import { squash } from './names/brands.ts';
 import { modelKey } from './names/models.ts';
+import { LAST_YEAR } from './observations.ts';
 import { type CommonsImage, searchImages } from './sources/commons.ts';
 
 type Photo = NonNullable<Bike['photo']>;
@@ -83,6 +84,9 @@ async function download(
   return { file, author, license, sourceUrl };
 }
 
+/** Un lanzamiento aún puede no tener foto: se vuelve a buscar en la próxima actualización. */
+const isLaunch = (yearFrom: number) => yearFrom >= LAST_YEAR - 1;
+
 /** Busca y guarda en `dir` una foto libre de cada modelo que aún no se ha buscado. */
 export async function findPhotos(
   bikes: Bike[],
@@ -99,14 +103,16 @@ export async function findPhotos(
     const [bike] = generations;
     if (!bike || key in photos) continue;
     const { brand, model: name } = bike;
-    const image = choosePhoto(await searchImages(`${brand} ${name}`), {
-      brand,
-      name,
-      yearFrom: Math.min(...generations.map(({ yearFrom }) => yearFrom)),
-      yearTo: Math.max(...generations.map(({ yearTo }) => yearTo)),
-      siblings: (byBrand.get(brand) ?? []).map(({ model }) => model),
-    });
+    const yearFrom = Math.min(...generations.map(({ yearFrom }) => yearFrom));
     try {
+      const image = choosePhoto(await searchImages(`${brand} ${name}`), {
+        brand,
+        name,
+        yearFrom,
+        yearTo: Math.max(...generations.map(({ yearTo }) => yearTo)),
+        siblings: (byBrand.get(brand) ?? []).map(({ model }) => model),
+      });
+      if (!image && isLaunch(yearFrom)) continue;
       photos[key] = image ? await download(key, image, dir) : null;
       save(photos);
     } catch (error) {

@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { toTsv } from './observations.ts';
 import { updateRegistries } from './registries.ts';
-import { mockFetch } from './testing.ts';
+import { dgtLine, mockFetch, zipOf } from './testing.ts';
 
 let dir: string;
 beforeEach(() => {
@@ -112,5 +112,41 @@ describe('updateRegistries', () => {
     // Al pedirlo a propósito sí: puede ser para quitar un dato personal.
     await updateRegistries({ dir, currentYear: 1991, force: [1991] });
     expect(read()).not.toBe(saved);
+  });
+
+  it('al volver a pedir un año no lo cambia por otro al que le falta un mes', async () => {
+    mkdirSync(join(dir, 'dgt'), { recursive: true });
+    const saved = toTsv([
+      { brand: 'YAMAHA', model: 'MT-07', year: 1991, units: 2 },
+    ]);
+    const path = join(dir, 'dgt/1991.tsv');
+    writeFileSync(path, saved);
+    const month = (number: number) =>
+      `"https://x.es/export_mensual_mat_19910${number}.zip"`;
+    const zip = () => new Response(new Uint8Array(zipOf(dgtLine())));
+    const half = {
+      ...network,
+      'matriculaciones-automoviles-mensual': () =>
+        new Response(`${month(1)} ${month(2)}`),
+      '199101.zip': zip,
+    };
+    const options = { dir, currentYear: 1991, force: [1991] };
+    mockFetch(half);
+    await updateRegistries(options);
+    expect(readFileSync(path, 'utf8')).toBe(saved);
+
+    mockFetch({ ...half, '199102.zip': zip });
+    await updateRegistries(options);
+    expect(readFileSync(path, 'utf8')).toContain('MTN690-U');
+  });
+
+  it('completa el último año guardado aunque pasen dos sin actualizar', async () => {
+    for (const year of [1990, 1991]) closedYear(year);
+    mockFetch(network);
+    await updateRegistries({ dir, currentYear: 1993 });
+    const read = (year: number) =>
+      readFileSync(join(dir, `rdw/${year}.tsv`), 'utf8');
+    expect(read(1991)).toContain('CBR 600 F');
+    expect(read(1990)).toBe('intacto');
   });
 });

@@ -132,7 +132,6 @@
    "powerKw": 21.4,
    "torqueNm": 43.4,
    "weightKg": 184,
-   "dryWeightKg": 184,
    "seatHeightMm": 800,
    "wheelbaseMm": 1360,
    "tankL": 13.5,
@@ -237,7 +236,7 @@
   "brand": "Royal Enfield",
   "model": "Himalayan",
   "yearFrom": 2017,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -247,7 +246,6 @@
    "finalDrive": "chain",
    "powerKw": 18.02,
    "weightKg": 192,
-   "dryWeightKg": 182,
    "seatHeightMm": 800,
    "wheelbaseMm": 1465,
    "tankL": 17,
@@ -256,7 +254,7 @@
    "topSpeedKmh": 127,
    "priceEur": 5949
   },
-  "registrations": 2144,
+  "registrations": 2151,
   "photo": {
    "file": "royalenfield-himalayan.webp",
    "author": "John Wilson",
@@ -338,6 +336,11 @@
    {
     "name": "Wikipedia (fr): Royal Enfield Interceptor",
     "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Interceptor",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield 650",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_650",
     "license": "CC-BY-SA-4.0"
    }
   ]

@@ -12,7 +12,6 @@
    "cooling": "air",
    "finalDrive": "chain",
    "weightKg": 89,
-   "dryWeightKg": 85,
    "seatHeightMm": 805,
    "tankL": 9.5
   },
@@ -36,7 +35,6 @@
    "engineLayout": "inline",
    "cooling": "air",
    "weightKg": 255,
-   "dryWeightKg": 246,
    "tankL": 16.7
   },
   "photo": {

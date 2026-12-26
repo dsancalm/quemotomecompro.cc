@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { toGenerations } from './generations.ts';
-import type { Observation } from './observations.ts';
+import { type Row, toGenerations } from './generations.ts';
 
-const row = (year: number, extra: Partial<Observation> = {}): Observation => ({
+const row = (year: number, extra: Partial<Row> = {}): Row => ({
   brand: 'YAMAHA',
   model: 'MT-09',
   year,
@@ -12,7 +11,7 @@ const row = (year: number, extra: Partial<Observation> = {}): Observation => ({
   weightKg: 193,
   ...extra,
 });
-const years = (rows: Observation[]) =>
+const years = (rows: Row[]) =>
   toGenerations(rows).map(({ yearFrom, yearTo }) => [yearFrom, yearTo]);
 
 describe('toGenerations', () => {
@@ -86,5 +85,30 @@ describe('toGenerations', () => {
   it('trata una eléctrica como un solo motor aunque declare cilindrada cero', () => {
     const { displacementCc: _, ...electric } = row(2020, { electric: true });
     expect(toGenerations([electric])).toMatchObject([{ electric: true }]);
+  });
+
+  it('no toma por primer año el primero del registro grande', () => {
+    // La DGT empieza en 2014 y multiplica por cien a la RDW.
+    const rdw = [2010, 2011, 2012, 2013].map((year) =>
+      row(year, { units: 50, registry: 'rdw' }),
+    );
+    const dgt = [2014, 2015].map((year) =>
+      row(year, { units: 5000, registry: 'dgt' }),
+    );
+    expect(years([...rdw, ...dgt])).toEqual([[2010, 2015]]);
+  });
+
+  it('ve el cambio que un registro anota aunque el otro redondee distinto', () => {
+    const generations = years([
+      row(2013, { units: 50, registry: 'rdw', powerKw: 9 }),
+      row(2014, { registry: 'dgt', powerKw: 8.6 }),
+      row(2015, { registry: 'dgt', powerKw: 8.6 }),
+      row(2016, { registry: 'dgt', powerKw: 9.2 }),
+      row(2017, { registry: 'dgt', powerKw: 9.2 }),
+    ]);
+    expect(generations).toEqual([
+      [2013, 2015],
+      [2016, 2017],
+    ]);
   });
 });

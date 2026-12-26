@@ -424,7 +424,6 @@
    "finalDrive": "chain",
    "powerKw": 29,
    "weightKg": 174,
-   "dryWeightKg": 164,
    "seatHeightMm": 785,
    "wheelbaseMm": 1410,
    "tankL": 17,
@@ -459,38 +458,6 @@
    {
     "name": "Wikipedia (de): Kawasaki Ninja 300",
     "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_300",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-ninja-400-2011",
-  "brand": "Kawasaki",
-  "model": "Ninja 400",
-  "yearFrom": 2011,
-  "yearTo": 2017,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 399,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "torqueNm": 37,
-   "weightKg": 203,
-   "seatHeightMm": 790,
-   "tankL": 15.5
-  },
-  "photo": {
-   "file": "kawasaki-ninja400.webp",
-   "author": "Kidfly182",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_400_June_2022_001.jpg"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Kawasaki Ninja 400R",
-    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_400R",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -564,10 +531,8 @@
    "finalDrive": "chain",
    "powerKw": 50.2,
    "weightKg": 193,
-   "dryWeightKg": 186,
-   "seatHeightMm": 805,
+   "seatHeightMm": 785,
    "wheelbaseMm": 1410,
-   "tankL": 16,
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 193,
@@ -711,7 +676,7 @@
   "brand": "Kawasaki",
   "model": "Ninja ZX-10R",
   "yearFrom": 2011,
-  "yearTo": 2026,
+  "yearTo": 2016,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -720,18 +685,14 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 149.3,
-   "weightKg": 206,
-   "dryWeightKg": 170,
-   "seatHeightMm": 825,
-   "wheelbaseMm": 1440,
-   "tankL": 17,
-   "co2GKm": 146,
-   "consumptionL100Km": 6.3,
-   "topSpeedKmh": 296,
-   "priceEur": 19497
+   "powerKw": 147,
+   "weightKg": 201,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 295,
+   "priceEur": 16998
   },
-  "registrations": 1363,
+  "registrations": 301,
   "photo": {
    "file": "kawasaki-ninjazx10r.webp",
    "author": "オーバードライブ83",
@@ -760,9 +721,67 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (es): Kawasaki Ninja ZX-10R",
-    "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-10r-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-10r-2017",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-10R",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 149.3,
+   "weightKg": 207,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1450,
+   "co2GKm": 146,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 298,
+   "priceEur": 21599
+  },
+  "registrations": 1062,
+  "photo": {
+   "file": "kawasaki-ninjazx10r.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Kawasaki_Ninja_ZX-10R_ABS_KRT_Edition_1000_(20251019).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-10R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-10R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-10R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-10r-2025",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1004,12 +1023,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 49,
-   "torqueNm": 56.9,
    "weightKg": 217,
-   "dryWeightKg": 181,
    "seatHeightMm": 845,
    "wheelbaseMm": 1415,
-   "tankL": 19,
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 185,
@@ -1047,6 +1063,11 @@
     "name": "Wikipedia (es): Kawasaki Versys",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Versys",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/versys-650-2026",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1844,10 +1865,10 @@
   ]
  },
  {
-  "id": "kawasaki-z800-2013",
+  "id": "kawasaki-z800-2012",
   "brand": "Kawasaki",
   "model": "Z800",
-  "yearFrom": 2013,
+  "yearFrom": 2012,
   "yearTo": 2017,
   "category": "naked",
   "fuel": "gasoline",
@@ -1868,7 +1889,7 @@
    "topSpeedKmh": 230,
    "priceEur": 7122
   },
-  "registrations": 7492,
+  "registrations": 7503,
   "photo": {
    "file": "kawasaki-z800.webp",
    "author": "Cjp24",

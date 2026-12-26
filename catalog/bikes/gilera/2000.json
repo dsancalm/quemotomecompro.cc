@@ -283,23 +283,23 @@
   ]
  },
  {
-  "id": "gilera-runner-125-2006",
+  "id": "gilera-runner-125-2004",
   "brand": "Gilera",
   "model": "Runner 125",
-  "yearFrom": 2006,
-  "yearTo": 2016,
+  "yearFrom": 2004,
+  "yearTo": 2014,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
    "powerKw": 11,
-   "weightKg": 145,
-   "wheelbaseMm": 1340,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
    "topSpeedKmh": 108,
    "priceEur": 4459
   },
-  "registrations": 73,
+  "registrations": 95,
   "photo": {
    "file": "gilera-runner125.webp",
    "author": "Laura Buononome",
@@ -307,11 +307,6 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_125_SP.jpg"
   },
   "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -362,6 +357,68 @@
    "priceEur": 4458
   },
   "registrations": 147,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-2000",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 182,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 135,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 130
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-2001",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 182,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 130
+  },
+  "registrations": 63,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

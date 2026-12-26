@@ -10,6 +10,9 @@
   "specs": {
    "displacementCc": 451,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 33.4,
    "weightKg": 176,
    "seatHeightMm": 735,
@@ -32,9 +35,9 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kawasaki/eliminator-500-2026",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): Kawasaki Eliminator 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Eliminator_500",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -126,11 +129,9 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "powerKw": 104.5,
-   "torqueNm": 98.5,
    "weightKg": 235,
-   "seatHeightMm": 820,
+   "seatHeightMm": 835,
    "wheelbaseMm": 1440,
-   "tankL": 18.9,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 249,
@@ -163,6 +164,11 @@
     "name": "Wikipedia (es): Kawasaki Ninja 1000 SX",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_1000_SX",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-1000sx",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -295,11 +301,6 @@
     "name": "Wikipedia (de): Kawasaki Ninja 500 SE",
     "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_500_SE",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-500",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -317,6 +318,7 @@
    "engineLayout": "inline",
    "powerKw": 43.5,
    "weightKg": 214,
+   "seatHeightMm": 795,
    "wheelbaseMm": 1535,
    "co2GKm": 92,
    "consumptionL100Km": 4,
@@ -352,6 +354,7 @@
   "fuel": "electric",
   "specs": {
    "cooling": "air",
+   "seatHeightMm": 785,
    "wheelbaseMm": 1370,
    "rangeKm": 72,
    "topSpeedKmh": 99,
@@ -638,6 +641,7 @@
   "fuel": "electric",
   "specs": {
    "cooling": "air",
+   "seatHeightMm": 785,
    "wheelbaseMm": 1370,
    "rangeKm": 72,
    "topSpeedKmh": 99,
@@ -847,11 +851,6 @@
     "name": "Wikipedia (de): Kawasaki Z 500",
     "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_500",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kawasaki/z500",
-    "license": "Cita con enlace"
    }
   ]
  },

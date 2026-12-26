@@ -106,7 +106,7 @@
    "wheelbaseMm": 1290,
    "topSpeedKmh": 103
   },
-  "registrations": 864,
+  "registrations": 1228,
   "photo": {
    "file": "gilera-runner125.webp",
    "author": "Laura Buononome",
@@ -137,7 +137,7 @@
    "wheelbaseMm": 1280,
    "topSpeedKmh": 118
   },
-  "registrations": 1509,
+  "registrations": 1440,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -147,43 +147,22 @@
   ]
  },
  {
-  "id": "gilera-runner-180-1998-124cc",
-  "brand": "Gilera",
-  "model": "Runner 180",
-  "yearFrom": 1998,
-  "yearTo": 2001,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 10.3,
-   "weightKg": 118,
-   "wheelbaseMm": 1290,
-   "topSpeedKmh": 103
-  },
-  "registrations": 291,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "gilera-runner-1997",
+  "id": "gilera-runner-1998",
   "brand": "Gilera",
   "model": "Runner",
-  "yearFrom": 1997,
-  "yearTo": 2020,
+  "yearFrom": 1998,
+  "yearTo": 1999,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 50,
-   "cooling": "liquid",
-   "finalDrive": "belt"
+   "displacementCc": 180,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 111,
+   "wheelbaseMm": 1300,
+   "topSpeedKmh": 118
   },
+  "registrations": 7,
   "photo": {
    "file": "gilera-runner.webp",
    "author": "Khaosaming",
@@ -191,6 +170,44 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
   },
   "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-1998-49cc",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 1998,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 5,
+   "weightKg": 107,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 76
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
    {
     "name": "Wikipedia (en): Gilera Runner",
     "url": "https://en.wikipedia.org/wiki/Gilera_Runner",

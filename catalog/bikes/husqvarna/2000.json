@@ -389,6 +389,37 @@
   ]
  },
  {
+  "id": "husqvarna-te-250-2007",
+  "brand": "Husqvarna",
+  "model": "TE 250",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 126,
+   "wheelbaseMm": 1470,
+   "priceEur": 9599
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "husqvarna-te250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "husqvarna-te-310-2008",
   "brand": "Husqvarna",
   "model": "TE 310",

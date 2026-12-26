@@ -13,6 +13,13 @@ const isSameBike = (a: Bike, b: Bike) =>
   a.yearTo >= b.yearFrom &&
   sameEngine(a.specs.displacementCc, b.specs.displacementCc);
 
+/** Cuánto se aleja el motor, sin contar lo que baila entre dos años de registro. */
+const engineGap = (a: Bike, b: Bike) => {
+  const [x = 0, y = 0] = [a.specs.displacementCc, b.specs.displacementCc];
+  const gap = Math.abs(x - y);
+  return gap <= x * 0.015 ? 0 : gap;
+};
+
 interface Options {
   /** Retira las motos que ya no salen en ninguna fuente. */
   allowRemovals?: boolean;
@@ -22,6 +29,7 @@ interface Options {
  * Los datos nuevos pueden mover el primer año de una generación, unir dos o
  * quitar un artículo. Una moto publicada conserva su dirección: si es la misma,
  * se actualiza con su id de siempre; si ya no sale en ninguna fuente, se queda.
+ * Solo se pierde la de una generación que los datos nuevos unen a otra.
  */
 export function keepPublished(
   bikes: Bike[],
@@ -39,6 +47,7 @@ export function keepPublished(
   };
   const ids = new Map<Bike, string>();
   const missing: Bike[] = [];
+  const merged: Bike[] = [];
   const sameId = (old: Bike) => (bike: Bike) => bike.id === old.id;
   // Primero las que no cambian: ninguna otra debe quedarse con su dirección.
   const isUnchanged = (old: Bike) =>
@@ -49,11 +58,20 @@ export function keepPublished(
     const same = (current.get(keyOf(old)) ?? []).filter((bike) =>
       isSameBike(old, bike),
     );
-    const free = same.filter((bike) => !ids.has(bike));
-    const heir = free.find(sameId(old)) ?? free[0];
+    const [heir] = same
+      .filter((bike) => !ids.has(bike))
+      .sort(
+        (a, b) =>
+          engineGap(old, a) - engineGap(old, b) ||
+          Number(sameId(old)(b)) - Number(sameId(old)(a)),
+      );
     if (heir) ids.set(heir, old.id);
-    else if (!same.length) missing.push(old);
+    else (same.length ? merged : missing).push(old);
   }
+  if (merged.length)
+    console.warn(
+      `Unidas a otra generación, su dirección desaparece: ${merged.map(({ id }) => id).join(', ')}`,
+    );
   if (missing.length)
     console.warn(
       `Ya no salen y se ${allowRemovals ? 'retiran' : 'conservan'}: ${missing.map(({ id }) => id).join(', ')}`,
@@ -65,6 +83,24 @@ export function keepPublished(
     ...(allowRemovals ? [] : missing),
     ...added,
   ]);
+}
+
+/** Un dato publicado no desaparece porque una fuente deje de darlo: se queda con lo que lo cita. */
+export function keepData(bike: Bike, old: Bike | undefined): Bike {
+  const lost = Object.keys(old?.specs ?? {}).filter(
+    (name) => !(name in bike.specs),
+  );
+  if (!old || !lost.length) return bike;
+  console.warn(`${bike.id} conserva ${lost.join(', ')}`);
+  const urls = new Set(bike.sources.map(({ url }) => url));
+  return {
+    ...bike,
+    specs: { ...old.specs, ...bike.specs },
+    sources: [
+      ...bike.sources,
+      ...old.sources.filter(({ url }) => !urls.has(url)),
+    ],
+  };
 }
 
 export function writeCatalog(bikes: Bike[], dir: string): void {

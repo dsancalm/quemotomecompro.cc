@@ -92,6 +92,31 @@
   ]
  },
  {
+  "id": "piaggio-beverly-300-2009",
+  "brand": "Piaggio",
+  "model": "Beverly 300",
+  "yearFrom": 2009,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 171,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 125
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "piaggio-beverly-500-2002",
   "brand": "Piaggio",
   "model": "Beverly 500",
@@ -139,7 +164,7 @@
    "topSpeedKmh": 155,
    "priceEur": 7259
   },
-  "registrations": 183,
+  "registrations": 180,
   "photo": {
    "file": "piaggio-beverly500.webp",
    "author": "Corvettec6r",
@@ -206,10 +231,10 @@
   ]
  },
  {
-  "id": "piaggio-fly-125-2007",
+  "id": "piaggio-fly-125-2005",
   "brand": "Piaggio",
   "model": "Fly 125",
-  "yearFrom": 2007,
+  "yearFrom": 2005,
   "yearTo": 2013,
   "category": "scooter",
   "fuel": "gasoline",
@@ -222,7 +247,7 @@
    "topSpeedKmh": 94,
    "priceEur": 2179
   },
-  "registrations": 92,
+  "registrations": 105,
   "photo": {
    "file": "piaggio-fly125.webp",
    "author": "GT1976",
@@ -259,6 +284,66 @@
     "name": "Wikipedia (en): Piaggio Fly",
     "url": "https://en.wikipedia.org/wiki/Piaggio_Fly",
     "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2005",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 123,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2006",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 117,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -422,32 +507,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "piaggio-vespa-lx-2005",
-  "brand": "Piaggio",
-  "model": "Vespa LX",
-  "yearFrom": 2005,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "seatHeightMm": 765,
-   "tankL": 6.6
-  },
-  "photo": {
-   "file": "piaggio-vespalx.webp",
-   "author": "Khaosaming",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX125_2006.JPG"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Piaggio Vespa LX",
-    "url": "https://en.wikipedia.org/wiki/Piaggio_Vespa_LX",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1056,6 +1115,37 @@
  },
  {
   "id": "piaggio-zip-2005",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 101,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 45
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2005-70cc",
   "brand": "Piaggio",
   "model": "Zip",
   "yearFrom": 2005,

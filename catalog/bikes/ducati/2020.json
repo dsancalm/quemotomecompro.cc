@@ -54,11 +54,6 @@
     "name": "Wikipedia (de): Ducati DesertX",
     "url": "https://de.wikipedia.org/wiki/Ducati_DesertX",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ducati/desertx-2022",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -105,6 +100,11 @@
     "name": "Wikipedia (fr): Ducati DesertX",
     "url": "https://fr.wikipedia.org/wiki/Ducati_DesertX",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati DesertX",
+    "url": "https://de.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -144,35 +144,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ducati-desmo450-2025",
-  "brand": "Ducati",
-  "model": "Desmo450",
-  "yearFrom": 2025,
-  "yearTo": 2025,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "torqueNm": 53.6,
-   "dryWeightKg": 105
-  },
-  "photo": {
-   "file": "ducati-desmo450.webp",
-   "author": "MotorideSA",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Desmo_450_MX.jpg"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Ducati Desmo450",
-    "url": "https://en.wikipedia.org/wiki/Ducati_Desmo450",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -969,7 +940,6 @@
    "finalDrive": "chain",
    "powerKw": 88.5,
    "weightKg": 191,
-   "seatHeightMm": 837,
    "wheelbaseMm": 1460,
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
@@ -1087,6 +1057,11 @@
    {
     "name": "Wikipedia (en): Ducati Panigale V4",
     "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1731,6 +1706,39 @@
   "brand": "Ducati",
   "model": "XDiavel S",
   "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1262,
+   "cylinders": 2,
+   "powerKw": 118,
+   "weightKg": 246,
+   "wheelbaseMm": 1630,
+   "co2GKm": 124,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 252,
+   "priceEur": 28834
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ducati-xdiavel-s-2022",
+  "brand": "Ducati",
+  "model": "XDiavel S",
+  "yearFrom": 2022,
   "yearTo": 2023,
   "category": "custom",
   "fuel": "gasoline",
@@ -1743,9 +1751,9 @@
    "co2GKm": 129,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 252,
-   "priceEur": 28834
+   "priceEur": 28384
   },
-  "registrations": 38,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

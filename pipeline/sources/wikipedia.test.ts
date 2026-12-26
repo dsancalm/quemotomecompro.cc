@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LAST_YEAR } from '../observations.ts';
 import { mockFetch } from '../testing.ts';
 import { fetchArticles, toArticles } from './wikipedia.ts';
 
@@ -53,6 +54,28 @@ describe('toArticles', () => {
       ['Dio AF27'],
     ]);
     expect(articles[0]).toMatchObject({ yearFrom: 1988, yearTo: 1992 });
+  });
+
+  it('en alemán, sin año final, la moto sigue a la venta', () => {
+    const periodOf = (fields: string) => {
+      const [article] = toArticles(
+        'de',
+        'Honda XL 750 Transalp',
+        [],
+        box(fields, 'Infobox Motorrad'),
+      );
+      return [article?.yearFrom, article?.yearTo];
+    };
+    const recent = LAST_YEAR - 3;
+    expect(periodOf(`|Produktion von = ${recent}`)).toEqual([
+      recent,
+      undefined,
+    ]);
+    // En una antigua es un olvido: no se fabrica desde entonces.
+    expect(periodOf('|Produktion von = 1972')).toEqual([1972, 1972]);
+    expect(periodOf('|Produktion von = 1987\n|Produktion bis = 2012')).toEqual([
+      1987, 2012,
+    ]);
   });
 
   it('no elige transmisión cuando la ficha nombra dos', () => {

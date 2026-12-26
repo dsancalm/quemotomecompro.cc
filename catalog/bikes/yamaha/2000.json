@@ -160,7 +160,6 @@
    "cylinders": 1,
    "finalDrive": "belt",
    "powerKw": 8,
-   "torqueNm": 90.2,
    "weightKg": 119,
    "seatHeightMm": 755,
    "wheelbaseMm": 1295,
@@ -293,30 +292,6 @@
   ]
  },
  {
-  "id": "yamaha-fazer05-2002",
-  "brand": "Yamaha",
-  "model": "FAZER05",
-  "yearFrom": 2002,
-  "yearTo": 2007,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 599,
-   "cylinders": 4,
-   "powerKw": 72,
-   "weightKg": 210,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 227
-  },
-  "registrations": 58,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "yamaha-fjr1300-2001",
   "brand": "Yamaha",
   "model": "FJR1300",
@@ -433,7 +408,7 @@
   "brand": "Yamaha",
   "model": "FJR1300",
   "yearFrom": 2006,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -443,10 +418,9 @@
    "cooling": "liquid",
    "finalDrive": "shaft",
    "powerKw": 106,
-   "torqueNm": 134.4,
    "weightKg": 291,
-   "dryWeightKg": 264,
-   "seatHeightMm": 805,
+   "dryWeightKg": 260,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1550,
    "tankL": 25,
    "co2GKm": 140,
@@ -454,7 +428,7 @@
    "topSpeedKmh": 245,
    "priceEur": 19998
   },
-  "registrations": 3516,
+  "registrations": 3525,
   "photo": {
    "file": "yamaha-fjr1300.webp",
    "author": "Rainmaker47",
@@ -494,7 +468,7 @@
   "brand": "Yamaha",
   "model": "FZ1",
   "yearFrom": 2006,
-  "yearTo": 2015,
+  "yearTo": 2016,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -509,7 +483,7 @@
    "topSpeedKmh": 252,
    "priceEur": 11499
   },
-  "registrations": 2010,
+  "registrations": 2015,
   "photo": {
    "file": "yamaha-fz1.webp",
    "author": "Glen MacLarty",
@@ -579,7 +553,7 @@
   "brand": "Yamaha",
   "model": "FZ6",
   "yearFrom": 2003,
-  "yearTo": 2012,
+  "yearTo": 2015,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -596,7 +570,7 @@
    "topSpeedKmh": 220,
    "priceEur": 7937
   },
-  "registrations": 4291,
+  "registrations": 4325,
   "photo": {
    "file": "yamaha-fz6.webp",
    "author": "Trougnouf",
@@ -604,6 +578,11 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Yamaha_FZ6.jpg"
   },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -637,7 +616,7 @@
    "tankL": 19.4,
    "topSpeedKmh": 220
   },
-  "registrations": 152,
+  "registrations": 156,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2092,9 +2071,8 @@
    "finalDrive": "chain",
    "powerKw": 71.9,
    "weightKg": 240,
-   "seatHeightMm": 780,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1500,
-   "tankL": 21,
    "co2GKm": 158,
    "consumptionL100Km": 6.9,
    "topSpeedKmh": 213,
@@ -2122,14 +2100,19 @@
     "name": "Wikipedia (ja): ヤマハ・XJR",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXJR",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/xjr-1300",
+    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "yamaha-xmax-250-2007",
+  "id": "yamaha-xmax-250-2005",
   "brand": "Yamaha",
   "model": "XMAX 250",
-  "yearFrom": 2007,
+  "yearFrom": 2005,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
@@ -2143,7 +2126,7 @@
    "topSpeedKmh": 125,
    "priceEur": 5398
   },
-  "registrations": 3596,
+  "registrations": 3621,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2793,10 +2776,10 @@
   ]
  },
  {
-  "id": "yamaha-ybr125-2006",
+  "id": "yamaha-ybr125-2005",
   "brand": "Yamaha",
   "model": "YBR125",
-  "yearFrom": 2006,
+  "yearFrom": 2005,
   "yearTo": 2011,
   "category": "naked",
   "fuel": "gasoline",
@@ -2806,7 +2789,6 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 8,
-   "torqueNm": 9.6,
    "weightKg": 120,
    "dryWeightKg": 106,
    "seatHeightMm": 780,
@@ -2815,7 +2797,7 @@
    "topSpeedKmh": 97,
    "priceEur": 2599
   },
-  "registrations": 116,
+  "registrations": 131,
   "photo": {
    "file": "yamaha-ybr125.webp",
    "author": "Tatawidepine",
@@ -2916,7 +2898,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 42,
    "weightKg": 113,
@@ -3132,12 +3113,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 133.9,
-   "torqueNm": 113,
    "weightKg": 206,
-   "dryWeightKg": 179,
-   "seatHeightMm": 856,
+   "seatHeightMm": 835,
    "wheelbaseMm": 1420,
-   "tankL": 17,
    "topSpeedKmh": 285
   },
   "registrations": 1129,
@@ -3159,11 +3137,6 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Yamaha YZF-R1",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R1",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
     "name": "Wikipedia (es): Yamaha YZF-R1",
     "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R1",
     "license": "CC-BY-SA-4.0"
@@ -3172,6 +3145,11 @@
     "name": "Wikipedia (ja): ヤマハ・YZF-R1",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R1",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/yzf-r1",
+    "license": "Cita con enlace"
    }
   ]
  },

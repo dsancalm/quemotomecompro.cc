@@ -14,7 +14,6 @@
    "finalDrive": "belt",
    "powerKw": 11,
    "weightKg": 186,
-   "dryWeightKg": 185,
    "seatHeightMm": 701,
    "wheelbaseMm": 1480,
    "tankL": 10,
@@ -548,6 +547,58 @@
   ]
  },
  {
+  "id": "bmw-g-650-gs-2008",
+  "brand": "BMW",
+  "model": "G 650 GS",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 194,
+   "dryWeightKg": 175,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "tankL": 14,
+   "topSpeedKmh": 170,
+   "priceEur": 9975
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "bmw-g650gs.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G_650_GS_Modell_2013.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW G650GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_G650GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW G 650 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_G_650_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW G 650 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_G_650_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "bmw-g-650-xchallenge-2007",
   "brand": "BMW",
   "model": "G 650 Xchallenge",
@@ -641,7 +692,6 @@
    "displacementCc": 1170,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 77,
    "torqueNm": 101.7,
@@ -865,7 +915,6 @@
    "finalDrive": "shaft",
    "powerKw": 85,
    "weightKg": 387,
-   "dryWeightKg": 387,
    "seatHeightMm": 770,
    "wheelbaseMm": 1640,
    "tankL": 24,
@@ -1284,7 +1333,6 @@
    "displacementCc": 1130,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 62,
    "torqueNm": 101.7,
@@ -1720,7 +1768,6 @@
    "displacementCc": 1170,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 81,
    "torqueNm": 120,
@@ -1860,60 +1907,6 @@
   ]
  },
  {
-  "id": "bmw-r-850-r-1100-2005",
-  "brand": "BMW",
-  "model": "R 850 / R 1100",
-  "yearFrom": 2005,
-  "yearTo": 2005,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 848,
-   "cylinders": 2,
-   "powerKw": 52,
-   "weightKg": 231,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r-850-r-2006",
-  "brand": "BMW",
-  "model": "R 850 R",
-  "yearFrom": 2006,
-  "yearTo": 2008,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 848,
-   "cylinders": 2,
-   "powerKw": 52,
-   "weightKg": 238,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 187
-  },
-  "registrations": 21,
-  "photo": {
-   "file": "bmw-r850r.webp",
-   "author": "User:Dédélembrouille",
-   "license": "CC-BY-SA-2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850R.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "bmw-r21-2000",
   "brand": "BMW",
   "model": "R21",
@@ -1933,6 +1926,67 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-s-1000-rr-2009",
+  "brand": "BMW",
+  "model": "S 1000 RR",
+  "yearFrom": 2009,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 146,
+   "torqueNm": 113,
+   "weightKg": 204,
+   "dryWeightKg": 170,
+   "seatHeightMm": 832,
+   "wheelbaseMm": 1438,
+   "tankL": 17,
+   "co2GKm": 156,
+   "consumptionL100Km": 6.8,
+   "topSpeedKmh": 299,
+   "priceEur": 20428
+  },
+  "registrations": 1370,
+  "photo": {
+   "file": "bmw-s1000rr.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000RR_right.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW S1000RR",
+    "url": "https://en.wikipedia.org/wiki/BMW_S1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW S 1000 RR",
+    "url": "https://fr.wikipedia.org/wiki/BMW_S_1000_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW S 1000 RR",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_RR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

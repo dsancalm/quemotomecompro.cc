@@ -3,7 +3,7 @@ import { writeText } from './files.ts';
 import type { Article } from './sources/wikipedia.ts';
 import { unlimitedPower, weightedMedian } from './stats.ts';
 
-export const MEASURES = [
+const MEASURES = [
   'cylinders',
   'powerKw',
   'weightKg',
@@ -137,11 +137,14 @@ export const readArticles = (path = ARTICLES_FILE): Article[] =>
 const MIN_KEPT = 0.9;
 
 export function saveArticles(articles: Article[], path = ARTICLES_FILE): void {
-  const saved = readArticles(path).length;
-  if (articles.length < saved * MIN_KEPT)
-    throw new Error(
-      `Wikipedia trae ${articles.length} fichas y había ${saved}`,
-    );
+  const saved = Map.groupBy(readArticles(path), ({ language }) => language);
+  for (const [language, { length }] of saved) {
+    const now = articles.filter((article) => article.language === language);
+    if (now.length < length * MIN_KEPT)
+      throw new Error(
+        `Wikipedia (${language}) trae ${now.length} fichas y había ${length}`,
+      );
+  }
   const lines = articles.map((article) => JSON.stringify(article));
   writeText(path, `[\n${lines.join(',\n')}\n]\n`);
 }

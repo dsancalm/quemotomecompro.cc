@@ -24,6 +24,22 @@ describe('get', () => {
     expect(await (await response).text()).toBe('bien');
   });
 
+  it('reintenta una descarga que se corta a mitad', async () => {
+    const cut = new Response(
+      new ReadableStream({ start: (c) => c.error(new Error('cortado')) }),
+    );
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(cut)
+        .mockResolvedValueOnce(new Response('entero')),
+    );
+    const response = get('https://example.org/');
+    await vi.runAllTimersAsync();
+    expect(await (await response).text()).toBe('entero');
+  });
+
   it('no insiste con lo que no existe y lo deja saber en la causa', async () => {
     const fetch = vi.fn(async () => new Response('', { status: 404 }));
     vi.stubGlobal('fetch', fetch);

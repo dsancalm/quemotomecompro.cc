@@ -552,10 +552,9 @@
    "finalDrive": "chain",
    "powerKw": 75,
    "weightKg": 205,
-   "dryWeightKg": 176,
-   "seatHeightMm": 790,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1440,
-   "tankL": 16,
+   "tankL": 19,
    "topSpeedKmh": 230,
    "priceEur": 8499
   },
@@ -770,7 +769,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 15,
    "weightKg": 147,
@@ -809,7 +807,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 16,
    "weightKg": 147,
@@ -973,7 +970,7 @@
   "brand": "Honda",
   "model": "CBF600S",
   "yearFrom": 2004,
-  "yearTo": 2017,
+  "yearTo": 2015,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -983,12 +980,10 @@
    "weightKg": 219,
    "seatHeightMm": 785,
    "wheelbaseMm": 1480,
-   "co2GKm": 119,
-   "consumptionL100Km": 5.2,
    "topSpeedKmh": 210,
    "priceEur": 8275
   },
-  "registrations": 2154,
+  "registrations": 2121,
   "photo": {
    "file": "honda-cbf600s.webp",
    "author": "Addvisor",
@@ -1010,6 +1005,38 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/honda/cbf600-s",
     "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr-2001",
+  "brand": "Honda",
+  "model": "CBR",
+  "yearFrom": 2001,
+  "yearTo": 2009,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 954,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 111,
+   "weightKg": 198,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 278
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2048,7 +2075,6 @@
    "powerKw": 45,
    "torqueNm": 64,
    "weightKg": 270,
-   "dryWeightKg": 268,
    "wheelbaseMm": 1610,
    "tankL": 15.3,
    "topSpeedKmh": 170,
@@ -2456,9 +2482,7 @@
    "finalDrive": "chain",
    "powerKw": 7,
    "weightKg": 105,
-   "dryWeightKg": 101,
    "wheelbaseMm": 1240,
-   "tankL": 3.7,
    "topSpeedKmh": 94,
    "priceEur": 2439
   },
@@ -2581,10 +2605,7 @@
    "cooling": "air",
    "powerKw": 7,
    "weightKg": 114,
-   "dryWeightKg": 105,
-   "seatHeightMm": 765,
    "wheelbaseMm": 1280,
-   "tankL": 5.3,
    "topSpeedKmh": 81,
    "priceEur": 2590
   },
@@ -2815,6 +2836,46 @@
    {
     "name": "Wikipedia (de): Honda S-Wing",
     "url": "https://de.wikipedia.org/wiki/Honda_S-Wing",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-sh125i-2003",
+  "brand": "Honda",
+  "model": "SH125i",
+  "yearFrom": 2003,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 10,
+   "weightKg": 136,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1340,
+   "tankL": 7.5,
+   "topSpeedKmh": 100,
+   "priceEur": 3040
+  },
+  "registrations": 38,
+  "photo": {
+   "file": "honda-sh125i.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_in_Fisciano.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・SH125i",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBSH125i",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -3222,7 +3283,7 @@
   "brand": "Honda",
   "model": "VT750C Shadow",
   "yearFrom": 2004,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -3232,10 +3293,12 @@
    "powerKw": 34,
    "weightKg": 251,
    "wheelbaseMm": 1640,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
    "topSpeedKmh": 151,
    "priceEur": 9850
   },
-  "registrations": 705,
+  "registrations": 714,
   "photo": {
    "file": "honda-vt750cshadow.webp",
    "author": "Rado Bahna",
@@ -3313,41 +3376,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "honda-vtr1000-2001",
-  "brand": "Honda",
-  "model": "VTR1000",
-  "yearFrom": 2001,
-  "yearTo": 2004,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 996,
-   "cylinders": 2,
-   "cooling": "liquid",
-   "powerKw": 97,
-   "weightKg": 207,
-   "wheelbaseMm": 1430
-  },
-  "registrations": 10,
-  "photo": {
-   "file": "honda-vtr1000.webp",
-   "author": "Mike Schinkel",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Honda_VTR1000.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Honda VTR 1000",
-    "url": "https://fr.wikipedia.org/wiki/Honda_VTR_1000",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },

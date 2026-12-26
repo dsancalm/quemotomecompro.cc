@@ -1,8 +1,9 @@
 import type { Bike } from '../src/catalog/schema.ts';
 import { canonicalBrand } from './names/brands.ts';
 import { familyName, modelKey, resolveModel } from './names/models.ts';
-import type { Observation } from './observations.ts';
+import { type Observation, totalUnits } from './observations.ts';
 import { dropRowTypos } from './plausible.ts';
+import { weightedMedian } from './stats.ts';
 
 /** Lo que escriben los registros cuando no consta el modelo. */
 const NAMELESS = /^(\W*|N\W?[AD]\W?|NOT APPLICABLE|ONBEKEND|DESCONOCIDO)$/i;
@@ -95,29 +96,43 @@ function moveRows(
 /** El nombre corto y el completo de una moto llevan el mismo motor y se venden a la vez. */
 const SAME_CC = 0.015;
 const MAX_YEARS_APART = 3;
+/** Con menos matriculaciones, un nombre que ninguna regla reconoce puede ser una errata. */
+const MIN_UNITS = 10;
 
 /** «Vespa GTS» con 278 cc es la «Vespa GTS 300» que otras filas sí nombran entera. */
 function moveToSized(models: Map<string, Model>): void {
   const sized = Map.groupBy(
-    [...models.values()].filter(({ name }) => familyName(name) !== name),
+    [...models.values()].filter(
+      ({ name, known, rows }) =>
+        familyName(name) !== name &&
+        // «R 850 / R 1100» no dice cuál de las dos es.
+        !name.includes('/') &&
+        (known || totalUnits(rows) >= MIN_UNITS),
+    ),
     ({ brand, name }) => modelKey(brand, familyName(name)),
   );
   // Las filas propias de cada una, antes de mover ninguna.
   const own = new Map([...models.values()].map((m) => [m, [...m.rows]]));
-  moveRows(models, (key, model, { year, displacementCc: cc = 0 }) =>
-    sized
-      .get(key)
-      ?.find(
-        (sibling) =>
-          sibling !== model &&
-          own
-            .get(sibling)
-            ?.some(
-              (row) =>
-                Math.abs(row.year - year) <= MAX_YEARS_APART &&
-                Math.abs((row.displacementCc ?? 0) - cc) <= cc * SAME_CC,
-            ),
-      ),
+  /** El motor habitual, y no el de una sola fila mal escrita. */
+  const engineOf = (model: Model, year: number) =>
+    weightedMedian(
+      (own.get(model) ?? [])
+        .filter((row) => Math.abs(row.year - year) <= MAX_YEARS_APART)
+        .map((row) => [row.displacementCc ?? 0, row.units]),
+    ) ?? 0;
+  const yearsApart = (model: Model, year: number) =>
+    Math.min(...(own.get(model) ?? []).map((row) => Math.abs(row.year - year)));
+  moveRows(
+    models,
+    (key, model, { year, displacementCc: cc = 0 }) =>
+      sized
+        .get(key)
+        ?.filter(
+          (sibling) =>
+            sibling !== model &&
+            Math.abs(engineOf(sibling, year) - cc) <= cc * SAME_CC,
+        )
+        .sort((a, b) => yearsApart(a, year) - yearsApart(b, year))[0],
   );
 }
 

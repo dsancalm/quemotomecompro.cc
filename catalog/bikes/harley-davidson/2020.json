@@ -76,6 +76,45 @@
   "brand": "Harley-Davidson",
   "model": "CVO Road Glide",
   "yearFrom": 2023,
+  "yearTo": 2023,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1977,
+   "cylinders": 2,
+   "powerKw": 86,
+   "weightKg": 393,
+   "wheelbaseMm": 1630,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 175,
+   "priceEur": 52995
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "harleydavidson-cvoroadglide.webp",
+   "author": "User:Lightburst",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Harley-Davidson_CVO_Road_Glide_in_Red_Pepper_%26_Magnetic_Grey_With_Black_Hole.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-cvo-road-glide-2024",
+  "brand": "Harley-Davidson",
+  "model": "CVO Road Glide",
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "touring",
   "fuel": "gasoline",
@@ -88,9 +127,9 @@
    "co2GKm": 140,
    "consumptionL100Km": 6.1,
    "topSpeedKmh": 175,
-   "priceEur": 54995
+   "priceEur": 56995
   },
-  "registrations": 92,
+  "registrations": 70,
   "photo": {
    "file": "harleydavidson-cvoroadglide.webp",
    "author": "User:Lightburst",
@@ -738,31 +777,6 @@
   ]
  },
  {
-  "id": "harley-davidson-pan-america-1250-2020",
-  "brand": "Harley-Davidson",
-  "model": "Pan America 1250",
-  "yearFrom": 2020,
-  "yearTo": 2020,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1250,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "torqueNm": 127.4,
-   "weightKg": 245,
-   "dryWeightKg": 229,
-   "seatHeightMm": 813
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Harley-Davidson Pan America",
-    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-pan-america-1250-2021",
   "brand": "Harley-Davidson",
   "model": "Pan America 1250",
@@ -1084,6 +1098,39 @@
   ]
  },
  {
+  "id": "harley-davidson-road-glide-limited-2022",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide Limited",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1868,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 423,
+   "wheelbaseMm": 1625,
+   "co2GKm": 146,
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 175,
+   "priceEur": 38110
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-road-glide-limited-2026",
   "brand": "Harley-Davidson",
   "model": "Road Glide Limited",
@@ -1356,7 +1403,7 @@
    "topSpeedKmh": 190,
    "priceEur": 19615
   },
-  "registrations": 683,
+  "registrations": 681,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

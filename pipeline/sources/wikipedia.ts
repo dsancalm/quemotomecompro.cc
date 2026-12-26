@@ -1,6 +1,7 @@
 import type { Bike, Specs } from '../../src/catalog/schema.ts';
 import { getJson } from '../http.ts';
 import { brandInName } from '../names/brands.ts';
+import { LAST_YEAR } from '../observations.ts';
 import { infoboxes, measure, plainText, withPoint } from './wikitext.ts';
 
 type Category = NonNullable<Bike['category']>;
@@ -214,7 +215,7 @@ const NOT_ON_SALE =
   /^(?!sport)(.*\b)?(motogp|grands? prix|rac(e|ing)|watercraft|atv|prototype|concept)\b/i;
 /** Los mismos casos cuando la ficha no trae la clase, y artículos sobre familias o empresas. */
 const EXCLUDED =
-  /\b(NSR500V?|RS125R|RS250R|NSF250R|RC(\d+V|V1000R)|RGV500|YZR\d+|YZE \d+|LC4 660R|450 Rally|MuZ 500|Concept|engine|Znen|parallel-twin|standard and sport motorcycles)$|\bConcept\b/i;
+  /\b(NSR500V?|RS125R|RS250R|NSF250R|RC(\d+V|V1000R)|RGV500|YZR\d+|YZE \d+|LC4 660R|450 Rally|MuZ 500|Concept|engine|Znen|parallel-twin|standard and sport motorcycles|Piaggio Vespa LX|LiveWire \(motorcycle\))$|\bConcept\b/i;
 
 export function toArticles(
   language: Language,
@@ -234,7 +235,13 @@ export function toArticles(
         .join(' <br> ');
     const engine = plainText(field('engine'));
     const drive = plainText(field('drive'));
-    const [yearFrom, yearTo] = years(field('production'));
+    const [yearFrom, lastYear] = years(field('production'));
+    // La ficha alemana deja vacío el año final mientras se fabrica; en una antigua es un olvido.
+    const isCurrent =
+      language === 'de' &&
+      !box.get('produktion bis')?.trim() &&
+      (yearFrom ?? 0) > LAST_YEAR - 10;
+    const yearTo = isCurrent && yearFrom === lastYear ? undefined : lastYear;
     const readable = language === 'ja' ? latinOnly : (all: string[]) => all;
     const withoutPeriod = (all: string[]) => [
       ...new Set(readable(all.map((name) => name.replace(PERIOD, '')))),
@@ -263,7 +270,7 @@ export function toArticles(
       yearFrom,
       yearTo,
       displacementCc: displacement(field('displacement')),
-      electric: ELECTRIC.test(engine) || undefined,
+      electric: ELECTRIC.test(engine) || /\be:$/.test(title) || undefined,
       category: first(plainText(field('class')), CATEGORIES),
       specs: compact({
         seatHeightMm: round(measure(field('seat'), 'length')),

@@ -121,7 +121,7 @@
   "brand": "MV Agusta",
   "model": "Brutale 1000 RS",
   "yearFrom": 2021,
-  "yearTo": 2026,
+  "yearTo": 2022,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -129,13 +129,13 @@
    "cylinders": 4,
    "powerKw": 153,
    "weightKg": 208,
-   "wheelbaseMm": 1415,
+   "wheelbaseMm": 1420,
    "co2GKm": 158,
    "consumptionL100Km": 6.9,
    "topSpeedKmh": 305,
    "priceEur": 30759
   },
-  "registrations": 36,
+  "registrations": 6,
   "photo": {
    "file": "mvagusta-brutale1000rs.webp",
    "author": "Cjp24",
@@ -152,6 +152,76 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1000-rs-2023",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RS",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1420,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 32824
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "mvagusta-brutale1000rs.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_MV_Agusta_Brutale_1000_RS_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1000-rs-2025",
+  "brand": "MV Agusta",
+  "model": "Brutale 1000 RS",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "powerKw": 153,
+   "weightKg": 208,
+   "wheelbaseMm": 1415,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "mvagusta-brutale1000rs.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_MV_Agusta_Brutale_1000_RS_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -520,6 +590,53 @@
   "brand": "MV Agusta",
   "model": "Rush",
   "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "finalDrive": "chain",
+   "powerKw": 153,
+   "weightKg": 208,
+   "dryWeightKg": 184,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1415,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 305,
+   "priceEur": 44459
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "mvagusta-rush.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_AGUSTA_RUSH_1000_(2023).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Rush 1000",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Rush_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-rush-2024",
+  "brand": "MV Agusta",
+  "model": "Rush",
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -537,7 +654,7 @@
    "topSpeedKmh": 305,
    "priceEur": 40456
   },
-  "registrations": 32,
+  "registrations": 18,
   "photo": {
    "file": "mvagusta-rush.webp",
    "author": "Matthb1395",

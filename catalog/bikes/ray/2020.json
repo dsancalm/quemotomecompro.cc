@@ -1,0 +1,34 @@
+[
+ {
+  "id": "ray-7-7-2021",
+  "brand": "Ray",
+  "model": "7.7",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1452,
+   "rangeKm": 154,
+   "priceEur": 8954
+  },
+  "registrations": 503,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ray/7-7",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

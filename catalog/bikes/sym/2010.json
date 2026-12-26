@@ -329,6 +329,42 @@
   "brand": "SYM",
   "model": "Fiddle 125",
   "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.3,
+   "weightKg": 117,
+   "wheelbaseMm": 1330,
+   "priceEur": 1837
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "sym-fiddle125.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Fiddle_125_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-fiddle-125-2017",
+  "brand": "SYM",
+  "model": "Fiddle 125",
+  "yearFrom": 2017,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -343,7 +379,7 @@
    "topSpeedKmh": 95,
    "priceEur": 2223
   },
-  "registrations": 1182,
+  "registrations": 1165,
   "photo": {
    "file": "sym-fiddle125.webp",
    "author": "802xr",
@@ -792,10 +828,10 @@
   ]
  },
  {
-  "id": "sym-joymax-300-2014",
+  "id": "sym-joymax-300-2013",
   "brand": "SYM",
   "model": "Joymax 300",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
@@ -809,7 +845,7 @@
    "topSpeedKmh": 135,
    "priceEur": 5335
   },
-  "registrations": 1009,
+  "registrations": 1017,
   "photo": {
    "file": "sym-joymax300.webp",
    "author": "Corvettec6r",

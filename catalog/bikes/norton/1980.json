@@ -12,8 +12,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "torqueNm": 75.4,
-   "seatHeightMm": 830,
-   "tankL": 3
+   "seatHeightMm": 830
   },
   "sources": [
    {

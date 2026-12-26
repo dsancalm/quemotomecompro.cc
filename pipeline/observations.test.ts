@@ -85,8 +85,11 @@ describe('saveArticles', () => {
       names: [],
       specs: {},
     };
-    saveArticles([article, article], path);
-    expect(() => saveArticles([article], path)).toThrow('había 2');
-    expect(readArticles(path)).toHaveLength(2);
+    const spanish: Article = { ...article, language: 'es' };
+    // En el total no se nota: la edición pequeña se mide aparte.
+    const english = Array.from({ length: 50 }, () => article);
+    saveArticles([...english, spanish], path);
+    expect(() => saveArticles(english, path)).toThrow('(es) trae 0');
+    expect(readArticles(path)).toHaveLength(51);
   });
 });

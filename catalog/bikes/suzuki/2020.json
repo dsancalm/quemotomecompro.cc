@@ -82,11 +82,9 @@
    "cylinders": 1,
    "finalDrive": "belt",
    "powerKw": 21.5,
-   "torqueNm": 35,
    "weightKg": 218,
    "seatHeightMm": 755,
    "wheelbaseMm": 1580,
-   "tankL": 13,
    "co2GKm": 94,
    "consumptionL100Km": 4.1,
    "topSpeedKmh": 132,
@@ -114,6 +112,11 @@
     "name": "Wikipedia (ja): スズキ・バーグマン",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B0%E3%83%9E%E3%83%B3",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/burgman-400",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -388,6 +391,45 @@
   "brand": "Suzuki",
   "model": "GSX-S950",
   "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 214,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1460,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 210,
+   "priceEur": 10599
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-s950",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s950-2022",
+  "brand": "Suzuki",
+  "model": "GSX-S950",
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -403,7 +445,7 @@
    "topSpeedKmh": 210,
    "priceEur": 10999
   },
-  "registrations": 516,
+  "registrations": 422,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -484,7 +526,6 @@
    "powerKw": 79,
    "torqueNm": 103,
    "weightKg": 247,
-   "dryWeightKg": 236,
    "seatHeightMm": 850,
    "wheelbaseMm": 1555,
    "tankL": 20,
@@ -540,7 +581,6 @@
    "powerKw": 62,
    "torqueNm": 78,
    "weightKg": 230,
-   "dryWeightKg": 223,
    "seatHeightMm": 855,
    "wheelbaseMm": 1570,
    "tankL": 20,
@@ -601,7 +641,6 @@
    "powerKw": 62,
    "torqueNm": 78,
    "weightKg": 223,
-   "dryWeightKg": 223,
    "seatHeightMm": 855,
    "wheelbaseMm": 1515,
    "tankL": 20,
@@ -631,6 +670,11 @@
    {
     "name": "Wikipedia (en): Suzuki V-Strom 800",
     "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 800",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_800",
     "license": "CC-BY-SA-4.0"
    },
    {

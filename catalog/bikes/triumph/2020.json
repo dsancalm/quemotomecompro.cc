@@ -76,7 +76,6 @@
   "specs": {
    "displacementCc": 900,
    "cylinders": 2,
-   "cooling": "oil",
    "finalDrive": "chain",
    "powerKw": 47.8,
    "weightKg": 228,
@@ -390,11 +389,6 @@
     "name": "Wikipedia (de): Triumph Scrambler 400 X",
     "url": "https://de.wikipedia.org/wiki/Triumph_Scrambler_400_X",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/triumph/scrambler-400-x",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -449,7 +443,6 @@
    "displacementCc": 900,
    "cylinders": 2,
    "engineLayout": "inline",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 47.8,
    "weightKg": 223,
@@ -736,11 +729,9 @@
    "cylinders": 2,
    "cooling": "liquid",
    "powerKw": 47.8,
-   "torqueNm": 80,
    "weightKg": 216,
    "seatHeightMm": 780,
    "wheelbaseMm": 1450,
-   "tankL": 12,
    "co2GKm": 93,
    "consumptionL100Km": 4,
    "topSpeedKmh": 177,
@@ -1763,37 +1754,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "triumph-trident-660-2020",
-  "brand": "Triumph",
-  "model": "Trident 660",
-  "yearFrom": 2020,
-  "yearTo": 2020,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 660,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "torqueNm": 64,
-   "weightKg": 189,
-   "seatHeightMm": 805,
-   "tankL": 14
-  },
-  "photo": {
-   "file": "triumph-trident660.webp",
-   "author": "PackMecEng",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Triumph_Trident_660.jpg"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Triumph Trident 660",
-    "url": "https://en.wikipedia.org/wiki/Triumph_Trident_660",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },

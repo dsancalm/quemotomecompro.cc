@@ -174,6 +174,9 @@
   "specs": {
    "displacementCc": 895,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 64,
    "weightKg": 227,
    "seatHeightMm": 815,
@@ -202,9 +205,9 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/bmw/f-800-gs",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): BMW F 800 GS K80",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_GS_K80",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -219,6 +222,7 @@
   "specs": {
    "displacementCc": 895,
    "cylinders": 2,
+   "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 77,
@@ -253,6 +257,11 @@
    {
     "name": "Wikipedia (en): BMW F900GS",
     "url": "https://en.wikipedia.org/wiki/BMW_F900GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 900 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_900_GS",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -419,6 +428,7 @@
    "displacementCc": 1170,
    "cylinders": 2,
    "engineLayout": "boxer",
+   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 70,
    "weightKg": 227,
@@ -445,6 +455,11 @@
    {
     "name": "Wikipedia (en): BMW R12 (2024)",
     "url": "https://en.wikipedia.org/wiki/BMW_R12_(2024)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 12 (2024)",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_12_(2024)",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -806,7 +821,6 @@
    "powerKw": 67,
    "torqueNm": 158,
    "weightKg": 345,
-   "dryWeightKg": 345,
    "seatHeightMm": 690,
    "wheelbaseMm": 1731,
    "tankL": 16,
@@ -994,7 +1008,6 @@
    "displacementCc": 999,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 125,
    "weightKg": 199,
@@ -1029,6 +1042,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): BMW S 1000 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/bmw/s-1000-r",
     "license": "Cita con enlace"
@@ -1047,11 +1065,10 @@
    "displacementCc": 999,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 125,
    "weightKg": 227,
-   "seatHeightMm": 850,
+   "seatHeightMm": 814,
    "wheelbaseMm": 1552,
    "co2GKm": 144,
    "consumptionL100Km": 6.2,
@@ -1082,9 +1099,9 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/bmw/s-1000-xr",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): BMW S 1000 XR",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_XR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

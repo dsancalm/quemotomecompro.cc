@@ -165,6 +165,50 @@
   ]
  },
  {
+  "id": "rieju-mr-2020",
+  "brand": "Rieju",
+  "model": "MR",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 120,
+   "seatHeightMm": 950,
+   "wheelbaseMm": 1475,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 83,
+   "priceEur": 9951
+  },
+  "registrations": 864,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/mr-racing-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
   "id": "rieju-mr-2021",
   "brand": "Rieju",
   "model": "MR",
@@ -241,44 +285,6 @@
   ]
  },
  {
-  "id": "rieju-mr-2025",
-  "brand": "Rieju",
-  "model": "MR",
-  "yearFrom": 2025,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 120,
-   "wheelbaseMm": 1475,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8,
-   "topSpeedKmh": 83,
-   "priceEur": 9949
-  },
-  "registrations": 50,
-  "photo": {
-   "file": "rieju-mr.webp",
-   "author": "MotorideSA",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "rieju-mr-250-2020",
   "brand": "Rieju",
   "model": "MR 250",
@@ -307,7 +313,7 @@
   "brand": "Rieju",
   "model": "MR 300",
   "yearFrom": 2020,
-  "yearTo": 2020,
+  "yearTo": 2021,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -320,7 +326,7 @@
    "topSpeedKmh": 83,
    "priceEur": 7937
   },
-  "registrations": 80,
+  "registrations": 84,
   "photo": {
    "file": "rieju-mr300.webp",
    "author": "802xr",
@@ -337,50 +343,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "rieju-mr-300-2021",
-  "brand": "Rieju",
-  "model": "MR 300",
-  "yearFrom": 2021,
-  "yearTo": 2024,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 120,
-   "seatHeightMm": 950,
-   "wheelbaseMm": 1475,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8,
-   "topSpeedKmh": 83,
-   "priceEur": 9951
-  },
-  "registrations": 820,
-  "photo": {
-   "file": "rieju-mr300.webp",
-   "author": "802xr",
-   "license": "CC-BY-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR_300i.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/rieju/mr-300",
-    "license": "Cita con enlace"
    }
   ]
  },

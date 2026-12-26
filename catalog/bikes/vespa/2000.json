@@ -87,6 +87,43 @@
   ]
  },
  {
+  "id": "vespa-gts-125-2009",
+  "brand": "Vespa",
+  "model": "GTS 125",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 158,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 103,
+   "priceEur": 4599
+  },
+  "registrations": 714,
+  "photo": {
+   "file": "vespa-gts125.webp",
+   "author": "Carabo Spain",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTS_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "vespa-gts-250-2005",
   "brand": "Vespa",
   "model": "GTS 250",

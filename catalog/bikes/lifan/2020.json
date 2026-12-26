@@ -11,6 +11,12 @@
    "rangeKm": 60
   },
   "registrations": 22,
+  "photo": {
+   "file": "lifan-e4.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lifan_E4.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

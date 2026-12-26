@@ -1742,7 +1742,7 @@
    "weightKg": 220,
    "wheelbaseMm": 1520
   },
-  "registrations": 102,
+  "registrations": 97,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1766,7 +1766,7 @@
    "weightKg": 220,
    "wheelbaseMm": 1520
   },
-  "registrations": 46,
+  "registrations": 45,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1790,7 +1790,7 @@
    "weightKg": 229,
    "wheelbaseMm": 1530
   },
-  "registrations": 33,
+  "registrations": 32,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1897,6 +1897,36 @@
   ]
  },
  {
+  "id": "harley-davidson-sportster-1991",
+  "brand": "Harley-Davidson",
+  "model": "Sportster",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 227,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "harleydavidson-sportster.webp",
+   "author": "Yolanl",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Banjer_(Yorkshire_Terrier)_op_een_Harley_Davidson_Sportster.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-sportster-883-1990",
   "brand": "Harley-Davidson",
   "model": "Sportster 883",
@@ -1912,7 +1942,7 @@
    "wheelbaseMm": 1530,
    "topSpeedKmh": 145
   },
-  "registrations": 465,
+  "registrations": 464,
   "photo": {
    "file": "harleydavidson-sportster883.webp",
    "author": "Nacho from Oviedo, España",

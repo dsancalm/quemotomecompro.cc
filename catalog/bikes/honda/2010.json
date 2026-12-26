@@ -89,7 +89,6 @@
    "powerKw": 66,
    "torqueNm": 92,
    "weightKg": 248,
-   "dryWeightKg": 240,
    "seatHeightMm": 780,
    "wheelbaseMm": 1490,
    "tankL": 16.8,
@@ -487,6 +486,50 @@
   ]
  },
  {
+  "id": "honda-cb600f-hornet-2016",
+  "brand": "Honda",
+  "model": "CB600F Hornet",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 75,
+   "weightKg": 198,
+   "topSpeedKmh": 230,
+   "priceEur": 8999
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "honda-cb600fhornet.webp",
+   "author": "Nacka78",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB600F_Hornet_1998_PC34.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda Hornet",
+    "url": "https://fr.wikipedia.org/wiki/Honda_Hornet",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "honda-cb650f-2014",
   "brand": "Honda",
   "model": "CB650F",
@@ -631,11 +674,149 @@
   ]
  },
  {
+  "id": "honda-cbf600s-2016",
+  "brand": "Honda",
+  "model": "CBF600S",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 57,
+   "weightKg": 217,
+   "wheelbaseMm": 1490,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "priceEur": 12382
+  },
+  "registrations": 33,
+  "photo": {
+   "file": "honda-cbf600s.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBF_600S.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1000rr-fireblade-2015",
+  "brand": "Honda",
+  "model": "CBR1000RR Fireblade",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 133,
+   "weightKg": 211,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 293,
+   "priceEur": 17999
+  },
+  "registrations": 35,
+  "photo": {
+   "file": "honda-cbr1000rrfireblade.webp",
+   "author": "Pittigrilli",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1000_RR_Fireblade,_c._2005_model.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000RR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1000rr-fireblade-2016",
+  "brand": "Honda",
+  "model": "CBR1000RR Fireblade",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 133,
+   "weightKg": 200,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 293,
+   "priceEur": 18399
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "honda-cbr1000rrfireblade.webp",
+   "author": "Pittigrilli",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1000_RR_Fireblade,_c._2005_model.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000RR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "honda-cbr1000rr-fireblade-2017",
   "brand": "Honda",
   "model": "CBR1000RR Fireblade",
   "yearFrom": 2017,
-  "yearTo": 2019,
+  "yearTo": 2020,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -654,7 +835,7 @@
    "topSpeedKmh": 293,
    "priceEur": 22497
   },
-  "registrations": 191,
+  "registrations": 202,
   "photo": {
    "file": "honda-cbr1000rrfireblade.webp",
    "author": "Pittigrilli",
@@ -1059,7 +1240,7 @@
   "brand": "Honda",
   "model": "CBR600F",
   "yearFrom": 2011,
-  "yearTo": 2013,
+  "yearTo": 2015,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -1075,7 +1256,7 @@
    "topSpeedKmh": 230,
    "priceEur": 9999
   },
-  "registrations": 224,
+  "registrations": 245,
   "photo": {
    "file": "honda-cbr600f.webp",
    "author": "Steelpulse90",
@@ -1083,6 +1264,11 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR600F2.jpg"
   },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1100,7 +1286,7 @@
   "brand": "Honda",
   "model": "CBR600RR",
   "yearFrom": 2010,
-  "yearTo": 2018,
+  "yearTo": 2015,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -1112,14 +1298,67 @@
    "powerKw": 88,
    "torqueNm": 64,
    "weightKg": 194,
-   "dryWeightKg": 157,
-   "seatHeightMm": 823,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1380,
-   "tankL": 18.1,
+   "tankL": 18,
    "topSpeedKmh": 265,
    "priceEur": 13990
   },
-  "registrations": 218,
+  "registrations": 189,
+  "photo": {
+   "file": "honda-cbr600rr.webp",
+   "author": "Heselnut",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Honda_CBR_600_RR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR600RR",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR600RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 600 RR",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_600_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR600RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR600RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr600rr-2016",
+  "brand": "Honda",
+  "model": "CBR600RR",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 88,
+   "weightKg": 196,
+   "wheelbaseMm": 1375,
+   "priceEur": 14298
+  },
+  "registrations": 29,
   "photo": {
    "file": "honda-cbr600rr.webp",
    "author": "Heselnut",
@@ -1245,11 +1484,6 @@
     "name": "Wikipedia (de): Honda CBR 650 R",
     "url": "https://de.wikipedia.org/wiki/Honda_CBR_650_R",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/cbr650r",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -2212,7 +2446,6 @@
    "cylinders": 1,
    "powerKw": 10.7,
    "weightKg": 162,
-   "dryWeightKg": 162,
    "seatHeightMm": 780,
    "wheelbaseMm": 1505,
    "tankL": 11.5,
@@ -2241,10 +2474,10 @@
   ]
  },
  {
-  "id": "honda-forza-300-2014",
+  "id": "honda-forza-300-2013",
   "brand": "Honda",
   "model": "Forza 300",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
@@ -2254,15 +2487,15 @@
    "finalDrive": "belt",
    "powerKw": 19,
    "weightKg": 192,
-   "seatHeightMm": 805,
+   "seatHeightMm": 716,
    "wheelbaseMm": 1545,
    "tankL": 11.6,
    "co2GKm": 75,
    "consumptionL100Km": 3.3,
    "topSpeedKmh": 125,
-   "priceEur": 5699
+   "priceEur": 5713
   },
-  "registrations": 1645,
+  "registrations": 1663,
   "photo": {
    "file": "honda-forza300.webp",
    "author": "Corvettec6r",
@@ -2284,6 +2517,11 @@
     "name": "Wikipedia (fr): Honda Forza",
     "url": "https://fr.wikipedia.org/wiki/Honda_Forza",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/nss-300-forza-abs",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2343,6 +2581,50 @@
   "brand": "Honda",
   "model": "GL1800 Gold Wing",
   "yearFrom": 2012,
+  "yearTo": 2014,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1832,
+   "cylinders": 6,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "powerKw": 87,
+   "weightKg": 421,
+   "wheelbaseMm": 1690,
+   "topSpeedKmh": 200,
+   "priceEur": 35989
+  },
+  "registrations": 78,
+  "photo": {
+   "file": "honda-gl1800goldwing.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_GL_1800_Gold_Wing_DSCF0719.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Gold Wing",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gold_Wing",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gl1800-gold-wing-2015",
+  "brand": "Honda",
+  "model": "GL1800 Gold Wing",
+  "yearFrom": 2015,
   "yearTo": 2017,
   "category": "touring",
   "fuel": "gasoline",
@@ -2356,10 +2638,10 @@
    "wheelbaseMm": 1690,
    "co2GKm": 154,
    "consumptionL100Km": 6.7,
-   "topSpeedKmh": 200,
-   "priceEur": 35976
+   "topSpeedKmh": 197,
+   "priceEur": 34567
   },
-  "registrations": 194,
+  "registrations": 116,
   "photo": {
    "file": "honda-gl1800goldwing.webp",
    "author": "Addvisor",
@@ -2625,7 +2907,6 @@
    "finalDrive": "chain",
    "powerKw": 7.2,
    "weightKg": 104,
-   "dryWeightKg": 102,
    "seatHeightMm": 754,
    "wheelbaseMm": 1200,
    "tankL": 5.5,
@@ -2741,7 +3022,7 @@
   "brand": "Honda",
   "model": "NC700S",
   "yearFrom": 2012,
-  "yearTo": 2015,
+  "yearTo": 2017,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -2756,10 +3037,12 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1530,
    "tankL": 14.1,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7,
    "topSpeedKmh": 160,
    "priceEur": 6896
   },
-  "registrations": 684,
+  "registrations": 695,
   "photo": {
    "file": "honda-nc700s.webp",
    "author": "Adriankitch",
@@ -3125,10 +3408,10 @@
   ]
  },
  {
-  "id": "honda-pcx125-2014",
+  "id": "honda-pcx125-2010",
   "brand": "Honda",
   "model": "PCX125",
-  "yearFrom": 2014,
+  "yearFrom": 2010,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3142,13 +3425,13 @@
    "weightKg": 130,
    "seatHeightMm": 760,
    "wheelbaseMm": 1315,
-   "tankL": 8,
+   "tankL": 5.9,
    "co2GKm": 47,
    "consumptionL100Km": 2,
-   "topSpeedKmh": 97,
-   "priceEur": 3398
+   "topSpeedKmh": 94,
+   "priceEur": 2590
   },
-  "registrations": 31945,
+  "registrations": 32305,
   "photo": {
    "file": "honda-pcx125.webp",
    "author": "Fatklind Maraj",
@@ -3251,10 +3534,10 @@
   ]
  },
  {
-  "id": "honda-sh125i-2014",
+  "id": "honda-sh125i-2013",
   "brand": "Honda",
   "model": "SH125i",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2019,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3273,7 +3556,7 @@
    "topSpeedKmh": 97,
    "priceEur": 3578
   },
-  "registrations": 29275,
+  "registrations": 29280,
   "photo": {
    "file": "honda-sh125i.webp",
    "author": "Corvettec6r",
@@ -3641,11 +3924,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 79,
-   "torqueNm": 72.8,
    "weightKg": 244,
-   "seatHeightMm": 816,
+   "seatHeightMm": 815,
    "wheelbaseMm": 1475,
-   "tankL": 21.5,
    "co2GKm": 121,
    "consumptionL100Km": 5.3,
    "topSpeedKmh": 209,
@@ -3673,14 +3954,68 @@
     "name": "Wikipedia (en): Honda Crossrunner",
     "url": "https://en.wikipedia.org/wiki/Honda_Crossrunner",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/vfr800x-crossrunner-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "honda-vision-110-2014",
+  "id": "honda-vision-110-2011",
   "brand": "Honda",
   "model": "Vision 110",
-  "yearFrom": 2014,
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 108,
+   "cylinders": 1,
+   "cooling": "air",
+   "powerKw": 6.2,
+   "weightKg": 102,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1285,
+   "topSpeedKmh": 88,
+   "priceEur": 1969
+  },
+  "registrations": 4202,
+  "photo": {
+   "file": "honda-vision110.webp",
+   "author": "Millermaster",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Vision_110-002.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Vision",
+    "url": "https://en.wikipedia.org/wiki/Honda_Vision",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/vision-110",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "honda-vision-110-2017",
+  "brand": "Honda",
+  "model": "Vision 110",
+  "yearFrom": 2017,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3695,9 +4030,9 @@
    "co2GKm": 43,
    "consumptionL100Km": 1.9,
    "topSpeedKmh": 88,
-   "priceEur": 2400
+   "priceEur": 2499
   },
-  "registrations": 26461,
+  "registrations": 22384,
   "photo": {
    "file": "honda-vision110.webp",
    "author": "Millermaster",

@@ -1,19 +1,21 @@
 [
  {
-  "id": "ural-imz-8-103-40-1991",
+  "id": "ural-imz-8-103-1991",
   "brand": "Ural",
-  "model": "IMZ 8 103 40",
+  "model": "IMZ-8.103",
   "yearFrom": 1991,
-  "yearTo": 1996,
+  "yearTo": 2002,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 650,
    "cylinders": 2,
    "powerKw": 27,
    "weightKg": 322,
-   "wheelbaseMm": 1490
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 125
   },
-  "registrations": 55,
+  "registrations": 59,
   "sources": [
    {
     "name": "RDW Open Data",

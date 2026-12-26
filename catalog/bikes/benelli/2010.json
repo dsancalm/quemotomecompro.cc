@@ -158,11 +158,6 @@
     "name": "Wikipedia (de): Benelli BN 125",
     "url": "https://de.wikipedia.org/wiki/Benelli_BN_125",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/benelli/bn-125",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -564,7 +559,7 @@
   "brand": "Benelli",
   "model": "TNT 125",
   "yearFrom": 2017,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -581,7 +576,7 @@
    "topSpeedKmh": 95,
    "priceEur": 2679
   },
-  "registrations": 3472,
+  "registrations": 3485,
   "photo": {
    "file": "benelli-tnt125.webp",
    "author": "AVMOTO",
@@ -603,6 +598,11 @@
     "name": "Wikipedia (fr): Benelli TNT",
     "url": "https://fr.wikipedia.org/wiki/Benelli_TNT",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/benelli/tnt-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -653,7 +653,7 @@
    "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 235,
-   "seatHeightMm": 840,
+   "seatHeightMm": 835,
    "wheelbaseMm": 1505,
    "co2GKm": 91,
    "consumptionL100Km": 3.9,
@@ -682,20 +682,15 @@
     "name": "Wikipedia (de): Benelli TRK 502",
     "url": "https://de.wikipedia.org/wiki/Benelli_TRK_502",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/benelli/trk-502",
-    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "benelli-trk-502-x-2019",
+  "id": "benelli-trk-502-x-2018",
   "brand": "Benelli",
   "model": "TRK 502 X",
-  "yearFrom": 2019,
-  "yearTo": 2025,
+  "yearFrom": 2018,
+  "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -710,7 +705,7 @@
    "topSpeedKmh": 165,
    "priceEur": 7445
   },
-  "registrations": 2040,
+  "registrations": 2057,
   "photo": {
    "file": "benelli-trk502x.webp",
    "author": "RL GNZLZ",

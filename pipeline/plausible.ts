@@ -59,6 +59,13 @@ const isRidden = (category: Bike['category'], kg: number, cc: number) =>
   kg > 150 &&
   kg < Infinity;
 
+/** Entre lleno y en seco hay al menos el combustible, que pesa unos 0,75 kg por litro. */
+const FUEL_KG_PER_L = 0.6;
+
+/** Una bicilíndrica de 700 da 67 Nm. Diez veces más o menos es una coma mal puesta o son kgf·m. */
+const isPlausibleTorque = (nm: number, cc: number) =>
+  nm >= cc * 0.03 && nm <= cc * 0.2;
+
 /** Sin los datos que el esquema no admite o que son erratas de la fuente. */
 export function plausible(
   raw: Specs,
@@ -81,14 +88,18 @@ export function plausible(
     co2GKm,
     dryWeightKg = 0,
     weightKg = Infinity,
+    tankL = 0,
+    torqueNm,
   } = specs;
   if (specs.cylinders === 1) delete specs.engineLayout;
   if (topSpeedKmh > MAX_SPEED) delete specs.topSpeedKmh;
-  if (dryWeightKg > weightKg) delete specs.dryWeightKg;
+  if (weightKg - dryWeightKg <= tankL * FUEL_KG_PER_L) delete specs.dryWeightKg;
   if (cc) {
     if (powerKw > cc * MAX_KW_PER_CC || isRestricted(category, powerKw, cc))
       delete specs.powerKw;
     if (isRidden(category, weightKg, cc)) delete specs.weightKg;
+    if (cc >= 600 && tankL < 7) delete specs.tankL;
+    if (torqueNm && !isPlausibleTorque(torqueNm, cc)) delete specs.torqueNm;
     if (priceEur < cc * MIN_EUR_PER_CC) delete specs.priceEur;
     if (co2GKm && isPlausibleCo2(co2GKm, cc))
       specs.consumptionL100Km = Math.round(co2GKm * LITRES_PER_CO2 * 10) / 10;

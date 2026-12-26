@@ -35,7 +35,7 @@
   "brand": "Kymco",
   "model": "Agility City 125",
   "yearFrom": 2023,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -48,9 +48,9 @@
    "co2GKm": 58,
    "consumptionL100Km": 2.5,
    "topSpeedKmh": 85,
-   "priceEur": 2899
+   "priceEur": 3049
   },
-  "registrations": 12160,
+  "registrations": 12187,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -251,9 +251,11 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 574,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 37.6,
    "weightKg": 282,
-   "seatHeightMm": 780,
+   "seatHeightMm": 795,
    "wheelbaseMm": 1580,
    "co2GKm": 110,
    "consumptionL100Km": 4.8
@@ -272,9 +274,9 @@
     "license": "CC-BY-4.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kymco/cv3-575",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): Kymco CV3",
+    "url": "https://de.wikipedia.org/wiki/Kymco_CV3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

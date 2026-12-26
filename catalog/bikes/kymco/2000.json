@@ -233,6 +233,32 @@
   ]
  },
  {
+  "id": "kymco-super-dink-300-2009",
+  "brand": "Kymco",
+  "model": "Super Dink 300",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 188,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 130,
+   "priceEur": 4499
+  },
+  "registrations": 114,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "kymco-xciting-2008",
   "brand": "Kymco",
   "model": "Xciting",

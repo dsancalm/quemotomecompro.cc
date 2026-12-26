@@ -53,6 +53,36 @@
   ]
  },
  {
+  "id": "beta-alp-4-0-2018",
+  "brand": "Beta",
+  "model": "Alp 4.0",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "weightKg": 139,
+   "wheelbaseMm": 1435,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "beta-alp40.webp",
+   "author": "Jix31",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_Alp_4.0.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
   "id": "beta-evo-2t-125-2015",
   "brand": "Beta",
   "model": "Evo 2T 125",
@@ -201,7 +231,6 @@
   "specs": {
    "displacementCc": 297,
    "weightKg": 80,
-   "seatHeightMm": 660,
    "wheelbaseMm": 1300,
    "co2GKm": 66,
    "consumptionL100Km": 2.9
@@ -212,11 +241,6 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/beta/evo-factory-300-2t-2018",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1282,7 +1306,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "weightKg": 109,
-   "dryWeightKg": 108,
    "seatHeightMm": 940,
    "tankL": 9
   },
@@ -1365,7 +1388,7 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/beta/xtrainer-300-2025",
+    "url": "https://www.motofichas.com/marcas/beta/xtrainer-2018",
     "license": "Cita con enlace"
    }
   ]

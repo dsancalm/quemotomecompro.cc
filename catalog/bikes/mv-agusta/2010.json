@@ -69,6 +69,37 @@
   "brand": "MV Agusta",
   "model": "Brutale 675",
   "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 675,
+   "cylinders": 3,
+   "powerKw": 81,
+   "weightKg": 184,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 228,
+   "priceEur": 10489
+  },
+  "registrations": 134,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-675-2016",
+  "brand": "MV Agusta",
+  "model": "Brutale 675",
+  "yearFrom": 2016,
   "yearTo": 2017,
   "category": "naked",
   "fuel": "gasoline",
@@ -80,10 +111,9 @@
    "wheelbaseMm": 1380,
    "co2GKm": 114,
    "consumptionL100Km": 4.9,
-   "topSpeedKmh": 228,
-   "priceEur": 10489
+   "priceEur": 11090
   },
-  "registrations": 158,
+  "registrations": 24,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -298,6 +328,80 @@
   "brand": "MV Agusta",
   "model": "Dragster 800",
   "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 92,
+   "weightKg": 193,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 245,
+   "priceEur": 15289
+  },
+  "registrations": 93,
+  "photo": {
+   "file": "mvagusta-dragster800.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_MV_Agusta_Brutale_Dragster_800_RC,_right_side_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-800-2016",
+  "brand": "MV Agusta",
+  "model": "Dragster 800",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 92,
+   "weightKg": 193,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 215,
+   "priceEur": 15290
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "mvagusta-dragster800.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_MV_Agusta_Brutale_Dragster_800_RC,_right_side_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-800-2017",
+  "brand": "MV Agusta",
+  "model": "Dragster 800",
+  "yearFrom": 2017,
   "yearTo": 2018,
   "category": "naked",
   "fuel": "gasoline",
@@ -309,10 +413,10 @@
    "wheelbaseMm": 1380,
    "co2GKm": 117,
    "consumptionL100Km": 5.1,
-   "topSpeedKmh": 245,
-   "priceEur": 15289
+   "topSpeedKmh": 215,
+   "priceEur": 15518
   },
-  "registrations": 130,
+  "registrations": 12,
   "photo": {
    "file": "mvagusta-dragster800.webp",
    "author": "Mr.choppers",
@@ -337,6 +441,43 @@
   "brand": "MV Agusta",
   "model": "Dragster 800 RR",
   "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 103,
+   "weightKg": 193,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 245,
+   "priceEur": 18089
+  },
+  "registrations": 93,
+  "photo": {
+   "file": "mvagusta-dragster800rr.webp",
+   "author": "M1KSF7",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Dragster_800RR_America,_No._039_of_200..jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-dragster-800-rr-2017",
+  "brand": "MV Agusta",
+  "model": "Dragster 800 RR",
+  "yearFrom": 2017,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -349,9 +490,9 @@
    "co2GKm": 139,
    "consumptionL100Km": 6,
    "topSpeedKmh": 244,
-   "priceEur": 18290
+   "priceEur": 21890
   },
-  "registrations": 327,
+  "registrations": 234,
   "photo": {
    "file": "mvagusta-dragster800rr.webp",
    "author": "M1KSF7",

@@ -188,6 +188,43 @@
   ]
  },
  {
+  "id": "moto-guzzi-california-1993",
+  "brand": "Moto Guzzi",
+  "model": "California",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 48,
+   "weightKg": 263,
+   "wheelbaseMm": 1570
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi California",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_California",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi California",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_California",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "moto-guzzi-california-iii-1990",
   "brand": "Moto Guzzi",
   "model": "California III",

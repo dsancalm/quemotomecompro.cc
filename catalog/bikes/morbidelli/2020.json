@@ -1,9 +1,9 @@
 [
  {
-  "id": "morbidelli-c1002v-2025",
+  "id": "morbidelli-c1002v-2024",
   "brand": "Morbidelli",
   "model": "C1002V",
-  "yearFrom": 2025,
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "custom",
   "fuel": "gasoline",
@@ -13,12 +13,12 @@
    "powerKw": 65,
    "weightKg": 282,
    "wheelbaseMm": 1665,
-   "co2GKm": 119,
-   "consumptionL100Km": 5.2,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
    "topSpeedKmh": 198,
    "priceEur": 10236
   },
-  "registrations": 126,
+  "registrations": 280,
   "photo": {
    "file": "morbidelli-c1002v.webp",
    "author": "AVMOTO",
@@ -237,6 +237,31 @@
   ]
  },
  {
+  "id": "morbidelli-sc125-2024",
+  "brand": "Morbidelli",
+  "model": "SC125",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 148,
+   "wheelbaseMm": 1400,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
   "id": "morbidelli-sc125-2025",
   "brand": "Morbidelli",
   "model": "SC125",
@@ -252,7 +277,7 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 274,
+  "registrations": 367,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -273,11 +298,12 @@
    "displacementCc": 125,
    "powerKw": 8.3,
    "weightKg": 145,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1420,
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 295,
+  "registrations": 478,
   "photo": {
    "file": "morbidelli-sc125lx.webp",
    "author": "AVMOTO",
@@ -289,6 +315,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/morbidelli-mbp/sc125lx",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -324,22 +355,22 @@
   ]
  },
  {
-  "id": "morbidelli-sc300-2025",
+  "id": "morbidelli-sc300-2024",
   "brand": "Morbidelli",
   "model": "SC300",
-  "yearFrom": 2025,
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
-   "powerKw": 18.1,
+   "powerKw": 19,
    "weightKg": 164,
    "wheelbaseMm": 1400,
-   "co2GKm": 75,
-   "consumptionL100Km": 3.3
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
   },
-  "registrations": 47,
+  "registrations": 121,
   "photo": {
    "file": "morbidelli-sc300.webp",
    "author": "AVMOTO",

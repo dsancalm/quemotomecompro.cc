@@ -74,7 +74,6 @@
    "finalDrive": "chain",
    "powerKw": 17,
    "weightKg": 119,
-   "dryWeightKg": 116,
    "seatHeightMm": 915,
    "wheelbaseMm": 1410,
    "tankL": 9.5,
@@ -600,8 +599,7 @@
    "powerKw": 74,
    "weightKg": 213,
    "seatHeightMm": 795,
-   "wheelbaseMm": 1420,
-   "topSpeedKmh": 148
+   "wheelbaseMm": 1420
   },
   "registrations": 408,
   "photo": {
@@ -669,7 +667,7 @@
    "wheelbaseMm": 1420,
    "topSpeedKmh": 213
   },
-  "registrations": 3457,
+  "registrations": 3499,
   "photo": {
    "file": "yamaha-fzs600fazer.webp",
    "author": "MAbbey",
@@ -1269,13 +1267,12 @@
    "finalDrive": "chain",
    "powerKw": 37,
    "weightKg": 144,
-   "dryWeightKg": 137,
    "seatHeightMm": 820,
    "wheelbaseMm": 1390,
    "tankL": 14,
-   "topSpeedKmh": 133
+   "topSpeedKmh": 187
   },
-  "registrations": 17,
+  "registrations": 15,
   "photo": {
    "file": "yamaha-tdr250.webp",
    "author": "Il cacciatore at English Wikipedia",
@@ -2193,8 +2190,7 @@
    "torqueNm": 35,
    "weightKg": 195,
    "dryWeightKg": 175,
-   "seatHeightMm": 780,
-   "tankL": 3
+   "seatHeightMm": 780
   },
   "photo": {
    "file": "yamaha-xjr400.webp",
@@ -3202,7 +3198,7 @@
   "brand": "Yamaha",
   "model": "XVS650 Drag Star",
   "yearFrom": 1998,
-  "yearTo": 2008,
+  "yearTo": 2009,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -3219,7 +3215,7 @@
    "tankL": 16,
    "topSpeedKmh": 155
   },
-  "registrations": 2506,
+  "registrations": 2510,
   "photo": {
    "file": "yamaha-xvs650dragstar.webp",
    "author": "Sven Boisen",
@@ -3415,7 +3411,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 47,
    "weightKg": 112,
@@ -3598,7 +3593,6 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1380,
    "tankL": 17,
-   "topSpeedKmh": 164,
    "priceEur": 11397
   },
   "registrations": 2459,

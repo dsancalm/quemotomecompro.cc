@@ -217,7 +217,6 @@
   "specs": {
    "displacementCc": 900,
    "cylinders": 2,
-   "cooling": "oil",
    "finalDrive": "chain",
    "powerKw": 40.5,
    "weightKg": 231,
@@ -1248,6 +1247,52 @@
   ]
  },
  {
+  "id": "triumph-street-triple-2017",
+  "brand": "Triumph",
+  "model": "Street Triple",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 675,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78.1,
+   "weightKg": 182,
+   "wheelbaseMm": 1410,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "priceEur": 9590
+  },
+  "registrations": 47,
+  "photo": {
+   "file": "triumph-streettriple.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Street_Triple_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Street Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "triumph-street-triple-r-2017",
   "brand": "Triumph",
   "model": "Street Triple R",
@@ -1305,7 +1350,7 @@
    "cylinders": 3,
    "powerKw": 90.4,
    "weightKg": 187,
-   "seatHeightMm": 836,
+   "seatHeightMm": 825,
    "wheelbaseMm": 1410,
    "co2GKm": 115,
    "consumptionL100Km": 5,
@@ -1332,7 +1377,7 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/triumph/street-triple-rs-2023",
+    "url": "https://www.motofichas.com/marcas/triumph/street-triple-rs-2020",
     "license": "Cita con enlace"
    }
   ]
@@ -1997,14 +2042,61 @@
    "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 210,
-   "dryWeightKg": 203,
    "seatHeightMm": 810,
    "wheelbaseMm": 1530,
    "tankL": 19,
    "topSpeedKmh": 210,
    "priceEur": 10690
   },
-  "registrations": 803,
+  "registrations": 805,
+  "photo": {
+   "file": "triumph-tiger800.webp",
+   "author": "H005",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_800_MY_2012.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 800",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 800",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-800-2016",
+  "brand": "Triumph",
+  "model": "Tiger 800",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 800,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 221,
+   "wheelbaseMm": 1545,
+   "priceEur": 10990
+  },
+  "registrations": 12,
   "photo": {
    "file": "triumph-tiger800.webp",
    "author": "H005",
@@ -2139,7 +2231,7 @@
    "topSpeedKmh": 210,
    "priceEur": 16888
   },
-  "registrations": 929,
+  "registrations": 931,
   "photo": {
    "file": "triumph-tigerexplorer.webp",
    "author": "San Andreas",

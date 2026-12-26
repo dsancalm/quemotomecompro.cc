@@ -1,5 +1,56 @@
 [
  {
+  "id": "lml-star-deluxe-125-2010",
+  "brand": "LML",
+  "model": "Star Deluxe 125",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 109,
+   "wheelbaseMm": 1240,
+   "topSpeedKmh": 80,
+   "priceEur": 2799
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lml-star-deluxe-125-2013",
+  "brand": "LML",
+  "model": "Star Deluxe 125",
+  "yearFrom": 2013,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 121,
+   "wheelbaseMm": 1240,
+   "priceEur": 2499
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "lml-star-deluxe-125-2014",
   "brand": "LML",
   "model": "Star Deluxe 125",

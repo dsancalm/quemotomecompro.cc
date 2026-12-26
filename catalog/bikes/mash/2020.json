@@ -63,7 +63,7 @@
   "brand": "Mash",
   "model": "Black Seven 125",
   "yearFrom": 2022,
-  "yearTo": 2023,
+  "yearTo": 2024,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -77,7 +77,7 @@
    "topSpeedKmh": 101,
    "priceEur": 4458
   },
-  "registrations": 16,
+  "registrations": 17,
   "photo": {
    "file": "mash-blackseven125.webp",
    "author": "Cjp24",
@@ -90,6 +90,38 @@
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-125-2025",
+  "brand": "Mash",
+  "model": "Black Seven 125",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 137,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 101,
+   "priceEur": 3774
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
+  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",

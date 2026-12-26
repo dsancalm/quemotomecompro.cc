@@ -2306,7 +2306,7 @@
    "wheelbaseMm": 1650,
    "topSpeedKmh": 182
   },
-  "registrations": 47,
+  "registrations": 48,
   "photo": {
    "file": "kawasaki-vn1500drifter.webp",
    "author": "Addvisor",
@@ -2815,7 +2815,6 @@
    "powerKw": 56,
    "torqueNm": 62,
    "weightKg": 202,
-   "dryWeightKg": 202,
    "seatHeightMm": 800,
    "wheelbaseMm": 1460,
    "tankL": 22,
@@ -2984,8 +2983,7 @@
    "dryWeightKg": 163,
    "seatHeightMm": 760,
    "wheelbaseMm": 1390,
-   "tankL": 16,
-   "topSpeedKmh": 159
+   "tankL": 16
   },
   "registrations": 467,
   "photo": {
@@ -3279,7 +3277,6 @@
    "powerKw": 74,
    "torqueNm": 64,
    "weightKg": 220,
-   "dryWeightKg": 217,
    "seatHeightMm": 780,
    "wheelbaseMm": 1430,
    "tankL": 18,

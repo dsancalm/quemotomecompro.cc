@@ -556,7 +556,6 @@
    "finalDrive": "chain",
    "powerKw": 69,
    "weightKg": 183,
-   "dryWeightKg": 176,
    "seatHeightMm": 790,
    "wheelbaseMm": 1420,
    "tankL": 16,
@@ -932,12 +931,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 43,
-   "torqueNm": 39,
-   "weightKg": 179,
-   "dryWeightKg": 162,
-   "seatHeightMm": 782,
+   "weightKg": 186,
    "wheelbaseMm": 1370,
-   "tankL": 15.1,
    "topSpeedKmh": 175
   },
   "registrations": 97,
@@ -1624,7 +1619,7 @@
    "weightKg": 81,
    "wheelbaseMm": 1050
   },
-  "registrations": 23,
+  "registrations": 22,
   "photo": {
    "file": "honda-dax70.webp",
    "author": "Mick from Northamptonshire, England",
@@ -3021,28 +3016,6 @@
   ]
  },
  {
-  "id": "honda-shadow-v-twin-nc26-200cc-steed-250cc-vlx-1997",
-  "brand": "Honda",
-  "model": "Shadow V-twin/ NC26 200cc/ Steed 250cc VLX",
-  "yearFrom": 1997,
-  "yearTo": 2026,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 200,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "tankL": 14
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Honda Shadow",
-    "url": "https://en.wikipedia.org/wiki/Honda_Shadow",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "honda-slr650-1996",
   "brand": "Honda",
   "model": "SLR650",
@@ -3419,7 +3392,6 @@
    "powerKw": 65,
    "torqueNm": 69.6,
    "weightKg": 249,
-   "dryWeightKg": 244,
    "seatHeightMm": 711,
    "wheelbaseMm": 1660,
    "tankL": 13.6,
@@ -3600,7 +3572,7 @@
   "brand": "Honda",
   "model": "VFR800F",
   "yearFrom": 1997,
-  "yearTo": 2018,
+  "yearTo": 2019,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -3610,15 +3582,15 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 80,
-   "weightKg": 242,
-   "seatHeightMm": 820,
+   "weightKg": 243,
+   "seatHeightMm": 789,
    "wheelbaseMm": 1460,
    "co2GKm": 121,
    "consumptionL100Km": 5.3,
    "topSpeedKmh": 244,
    "priceEur": 13304
   },
-  "registrations": 4182,
+  "registrations": 4195,
   "photo": {
    "file": "honda-vfr800f.webp",
    "author": "Arrivisto",
@@ -3650,6 +3622,11 @@
     "name": "Wikipedia (ja): ホンダ・VFR",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVFR",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/vfr800f-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -4475,7 +4452,6 @@
    "dryWeightKg": 244,
    "seatHeightMm": 838,
    "wheelbaseMm": 1560,
-   "tankL": 6.5,
    "topSpeedKmh": 200,
    "priceEur": 12642
   },
@@ -4555,7 +4531,6 @@
   "specs": {
    "displacementCc": 583,
    "cylinders": 2,
-   "engineLayout": "inline",
    "cooling": "liquid",
    "powerKw": 40,
    "weightKg": 201,
@@ -4598,7 +4573,6 @@
   "specs": {
    "displacementCc": 583,
    "cylinders": 2,
-   "engineLayout": "inline",
    "cooling": "liquid",
    "powerKw": 37,
    "weightKg": 201,
@@ -4606,7 +4580,7 @@
    "tankL": 18,
    "topSpeedKmh": 168
   },
-  "registrations": 2273,
+  "registrations": 2274,
   "photo": {
    "file": "honda-xl600vtransalp.webp",
    "author": "Cjp24",

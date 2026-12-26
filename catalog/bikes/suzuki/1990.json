@@ -282,7 +282,6 @@
    "powerKw": 22,
    "torqueNm": 34.7,
    "weightKg": 130,
-   "dryWeightKg": 130,
    "seatHeightMm": 920,
    "wheelbaseMm": 1440,
    "tankL": 9,
@@ -804,7 +803,7 @@
    "wheelbaseMm": 1470,
    "topSpeedKmh": 267
   },
-  "registrations": 417,
+  "registrations": 419,
   "photo": {
    "file": "suzuki-gsxr1100.webp",
    "author": "Rainmaker47",
@@ -945,6 +944,54 @@
   ]
  },
  {
+  "id": "suzuki-gsx-r600-1996",
+  "brand": "Suzuki",
+  "model": "GSX-R600",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 202,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "suzuki-gsxr600.webp",
+   "author": "DIGDUG74",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R600",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "suzuki-gsx-r600-1997",
   "brand": "Suzuki",
   "model": "GSX-R600",
@@ -1053,7 +1100,6 @@
    "displacementCc": 749,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 81,
    "weightKg": 219,
@@ -1109,7 +1155,7 @@
    "wheelbaseMm": 1440,
    "tankL": 21
   },
-  "registrations": 682,
+  "registrations": 683,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1198,7 +1244,7 @@
    "weightKg": 201,
    "wheelbaseMm": 1400
   },
-  "registrations": 174,
+  "registrations": 175,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1242,7 +1288,7 @@
    "wheelbaseMm": 1400,
    "topSpeedKmh": 264
   },
-  "registrations": 139,
+  "registrations": 140,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1735,8 +1781,6 @@
    "displacementCc": 1462,
    "cylinders": 2,
    "engineLayout": "v",
-   "cooling": "oil",
-   "finalDrive": "chain",
    "powerKw": 50,
    "torqueNm": 114,
    "weightKg": 321,
@@ -2339,7 +2383,6 @@
    "dryWeightKg": 165,
    "seatHeightMm": 805,
    "wheelbaseMm": 1420,
-   "topSpeedKmh": 158,
    "priceEur": 6935
   },
   "registrations": 959,
@@ -2669,12 +2712,11 @@
    "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 172,
-   "dryWeightKg": 162,
    "wheelbaseMm": 1470,
    "tankL": 18.5,
    "topSpeedKmh": 160
   },
-  "registrations": 232,
+  "registrations": 233,
   "photo": {
    "file": "suzuki-xf650freewind.webp",
    "author": "Corvettec6r",

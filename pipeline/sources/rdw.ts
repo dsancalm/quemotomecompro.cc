@@ -21,7 +21,7 @@ const number = (value: string | undefined) => Number(value) || 0;
 const isElectric = (fuel: Row) =>
   fuel.brandstof_omschrijving === 'Elektriciteit';
 
-export function toVehicle(vehicle: Row, fuel: Row = {}): Vehicle {
+function toVehicle(vehicle: Row, fuel: Row = {}): Vehicle {
   return {
     brand: vehicle.merk ?? '',
     model: vehicle.handelsbenaming ?? '',

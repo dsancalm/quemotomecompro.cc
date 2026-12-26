@@ -331,6 +331,45 @@
   "brand": "Indian",
   "model": "Chieftain",
   "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1890,
+   "cylinders": 2,
+   "powerKw": 67.7,
+   "weightKg": 375,
+   "wheelbaseMm": 1670,
+   "co2GKm": 136,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 174,
+   "priceEur": 35590
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "indian-chieftain.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Chieftain_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-chieftain-2022",
+  "brand": "Indian",
+  "model": "Chieftain",
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "touring",
   "fuel": "gasoline",
@@ -343,9 +382,9 @@
    "co2GKm": 132,
    "consumptionL100Km": 5.7,
    "topSpeedKmh": 174,
-   "priceEur": 36490
+   "priceEur": 37690
   },
-  "registrations": 62,
+  "registrations": 42,
   "photo": {
    "file": "indian-chieftain.webp",
    "author": "Chris Woodrich",
@@ -580,7 +619,7 @@
   "brand": "Indian",
   "model": "Pursuit",
   "yearFrom": 2025,
-  "yearTo": 2026,
+  "yearTo": 2025,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
@@ -594,7 +633,46 @@
    "topSpeedKmh": 177,
    "priceEur": 43390
   },
-  "registrations": 28,
+  "registrations": 12,
+  "photo": {
+   "file": "indian-pursuit.webp",
+   "author": "Globetrotter19",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%B3zsastrasse,_H-D_120_Fest,_Indian_Pursuit,_2023_Istv%C3%A1nmez%C5%91.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "indian-pursuit-2026",
+  "brand": "Indian",
+  "model": "Pursuit",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1834,
+   "cylinders": 2,
+   "powerKw": 90.2,
+   "weightKg": 425,
+   "wheelbaseMm": 1668,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 177,
+   "priceEur": 41690
+  },
+  "registrations": 16,
   "photo": {
    "file": "indian-pursuit.webp",
    "author": "Globetrotter19",

@@ -873,13 +873,13 @@
    "cylinders": 2,
    "powerKw": 69,
    "weightKg": 306,
-   "wheelbaseMm": 1615,
-   "co2GKm": 126,
-   "consumptionL100Km": 5.5,
+   "wheelbaseMm": 1620,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
    "topSpeedKmh": 190,
-   "priceEur": 23390
+   "priceEur": 23890
   },
-  "registrations": 1010,
+  "registrations": 803,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -929,6 +929,39 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-fat-bob-2017",
     "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-bob-2017",
+  "brand": "Harley-Davidson",
+  "model": "Fat Bob",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1745,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 306,
+   "wheelbaseMm": 1615,
+   "co2GKm": 125,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 190,
+   "priceEur": 20950
+  },
+  "registrations": 206,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -1007,6 +1040,44 @@
   "brand": "Harley-Davidson",
   "model": "Fat Boy",
   "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1690,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 333,
+   "wheelbaseMm": 1635,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "priceEur": 25153
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-2017-1745cc",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy",
+  "yearFrom": 2017,
   "yearTo": 2020,
   "category": "custom",
   "fuel": "gasoline",
@@ -1079,7 +1150,7 @@
   "brand": "Harley-Davidson",
   "model": "Fat Boy Special",
   "yearFrom": 2012,
-  "yearTo": 2016,
+  "yearTo": 2014,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -1091,7 +1162,38 @@
    "topSpeedKmh": 195,
    "priceEur": 24270
   },
-  "registrations": 232,
+  "registrations": 153,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-fat-boy-special-2015",
+  "brand": "Harley-Davidson",
+  "model": "Fat Boy Special",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1690,
+   "cylinders": 2,
+   "powerKw": 58,
+   "weightKg": 330,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 195,
+   "priceEur": 25050
+  },
+  "registrations": 79,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1281,7 +1383,6 @@
   "specs": {
    "displacementCc": 1745,
    "engineLayout": "v",
-   "cooling": "air",
    "finalDrive": "belt",
    "powerKw": 65,
    "torqueNm": 142,
@@ -1917,21 +2018,21 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide Limited",
   "yearFrom": 2019,
-  "yearTo": 2025,
+  "yearTo": 2021,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 65,
+   "powerKw": 66,
    "weightKg": 423,
    "wheelbaseMm": 1625,
    "co2GKm": 146,
    "consumptionL100Km": 6.3,
    "topSpeedKmh": 175,
-   "priceEur": 38110
+   "priceEur": 34598
   },
-  "registrations": 73,
+  "registrations": 28,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2566,7 +2667,7 @@
   "brand": "Harley-Davidson",
   "model": "Seventy-Two",
   "yearFrom": 2012,
-  "yearTo": 2016,
+  "yearTo": 2014,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2578,7 +2679,37 @@
    "topSpeedKmh": 190,
    "priceEur": 12395
   },
-  "registrations": 79,
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-seventy-two-2015",
+  "brand": "Harley-Davidson",
+  "model": "Seventy-Two",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1202,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 255,
+   "wheelbaseMm": 1525,
+   "priceEur": 13779
+  },
+  "registrations": 19,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2991,7 +3122,7 @@
    "topSpeedKmh": 190,
    "priceEur": 17350
   },
-  "registrations": 780,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3046,6 +3177,51 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-street-bob-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-bob-2018",
+  "brand": "Harley-Davidson",
+  "model": "Street Bob",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1745,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 297,
+   "seatHeightMm": 680,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 17350
+  },
+  "registrations": 713,
+  "photo": {
+   "file": "harleydavidson-streetbob.webp",
+   "author": "GunnerVV",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Bob_2007.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/street-bob-2018",
     "license": "Cita con enlace"
    }
   ]
@@ -3499,10 +3675,7 @@
    "engineLayout": "v",
    "powerKw": 65,
    "weightKg": 561,
-   "dryWeightKg": 546,
-   "seatHeightMm": 735,
    "wheelbaseMm": 1670,
-   "tankL": 22.7,
    "co2GKm": 158,
    "consumptionL100Km": 6.9
   },

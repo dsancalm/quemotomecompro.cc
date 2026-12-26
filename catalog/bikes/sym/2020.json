@@ -326,7 +326,7 @@
   "brand": "SYM",
   "model": "Jet 14 125",
   "yearFrom": 2021,
-  "yearTo": 2023,
+  "yearTo": 2024,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -341,7 +341,7 @@
    "topSpeedKmh": 99,
    "priceEur": 2999
   },
-  "registrations": 864,
+  "registrations": 877,
   "photo": {
    "file": "sym-jet14125.webp",
    "author": "AVMOTO",
@@ -871,6 +871,45 @@
   "brand": "SYM",
   "model": "Symphony ST 125",
   "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9.3,
+   "weightKg": 132,
+   "wheelbaseMm": 1390,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 99,
+   "priceEur": 3197
+  },
+  "registrations": 21,
+  "photo": {
+   "file": "sym-symphonyst125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_ST_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-symphony-st-125-2025",
+  "brand": "SYM",
+  "model": "Symphony ST 125",
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -883,9 +922,9 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4,
    "topSpeedKmh": 99,
-   "priceEur": 3197
+   "priceEur": 3283
   },
-  "registrations": 1517,
+  "registrations": 1496,
   "photo": {
    "file": "sym-symphonyst125.webp",
    "author": "Corvettec6r",

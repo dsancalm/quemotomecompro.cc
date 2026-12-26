@@ -233,17 +233,55 @@ describe('toBikes', () => {
     expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([649]);
   });
 
-  it('deja vacío un dato que se ha comprobado erróneo', () => {
-    const tracer = { brand: 'YAMAHA', model: 'MT09', year: 2015 };
-    const [bike] = toBikes(
+  it('una sola fila mal escrita no arrastra las de otra moto', () => {
+    const bob = { brand: 'HARLEY-DAVIDSON', year: 2020 };
+    const bikes = toBikes(
       {
-        dgt: [row({ ...tracer, displacementCc: 847, weightKg: 210 })],
+        dgt: [
+          row({ ...bob, model: 'STREET BOB', displacementCc: 1745 }),
+          row({ ...bob, model: 'STREET BOB 114', displacementCc: 1868 }),
+          row({
+            ...bob,
+            model: 'STREET BOB 114',
+            displacementCc: 1754,
+            units: 1,
+          }),
+        ],
         rdw: [],
       },
       [],
     );
-    expect(bike?.id).toBe('yamaha-mt-09-2015');
-    expect(bike?.specs).not.toHaveProperty('weightKg');
+    const units = bikes.map((b) => [b.model, b.registrations]);
+    expect(units).toEqual(
+      expect.arrayContaining([
+        ['Street Bob', 100],
+        ['Street Bob 114', 101],
+      ]),
+    );
+  });
+
+  it('un nombre que junta dos motos no se queda con las de una de ellas', () => {
+    const bmw = { brand: 'BMW', year: 1998, displacementCc: 848 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...bmw, model: 'R 850 R' }),
+          row({ ...bmw, model: 'R 850 / R 1100' }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes.map(({ model }) => model)).toContain('R 850 R');
+  });
+
+  it('deja vacío lo que dos idiomas contradicen', () => {
+    const [bike] = toBikes({ dgt: [row()], rdw: [] }, [
+      article({ specs: { cooling: 'oil', finalDrive: 'chain' } }),
+      article({ language: 'de', specs: { cooling: 'liquid' } }),
+    ]);
+    expect(bike?.specs).not.toHaveProperty('cooling');
+    expect(bike?.specs).toHaveProperty('finalDrive', 'chain');
   });
 
   it('no publica una moto sin nombre ni una ficha sin datos', () => {

@@ -82,7 +82,6 @@
   "yearTo": 2000,
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 500,
    "cooling": "air",
    "finalDrive": "chain",
    "dryWeightKg": 97,

@@ -97,20 +97,21 @@
   ]
  },
  {
-  "id": "ktm-250-exc-1999",
+  "id": "ktm-250-exc-1990",
   "brand": "KTM",
   "model": "250 EXC",
-  "yearFrom": 1999,
-  "yearTo": 2000,
+  "yearFrom": 1990,
+  "yearTo": 1997,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "weightKg": 125,
-   "wheelbaseMm": 1470
+   "weightKg": 127,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 98
   },
-  "registrations": 46,
+  "registrations": 40,
   "photo": {
    "file": "ktm-250exc.webp",
    "author": "Peprovira",
@@ -122,6 +123,125 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-250-exc-1998",
+  "brand": "KTM",
+  "model": "250 EXC",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 57,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-300-exc-1990",
+  "brand": "KTM",
+  "model": "300 EXC",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 127,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 300",
+    "url": "https://en.wikipedia.org/wiki/KTM_300",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-300-exc-1992",
+  "brand": "KTM",
+  "model": "300 EXC",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 127,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 300",
+    "url": "https://en.wikipedia.org/wiki/KTM_300",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-300-exc-1998",
+  "brand": "KTM",
+  "model": "300 EXC",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 125,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 300",
+    "url": "https://en.wikipedia.org/wiki/KTM_300",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -302,7 +422,7 @@
    "weightKg": 148,
    "wheelbaseMm": 1500
   },
-  "registrations": 281,
+  "registrations": 282,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -407,7 +527,7 @@
    "wheelbaseMm": 1480,
    "topSpeedKmh": 150
   },
-  "registrations": 35,
+  "registrations": 36,
   "photo": {
    "file": "ktm-640lc4.webp",
    "author": "MKFI",

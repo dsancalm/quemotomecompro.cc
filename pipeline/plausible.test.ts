@@ -63,4 +63,21 @@ describe('plausible', () => {
       1.9,
     );
   });
+
+  it.each([
+    ['un peso en seco que no deja sitio al combustible', 'dryWeightKg', 208],
+    ['un depósito de ciclomotor en una moto grande', 'tankL', 3],
+    ['un par con la coma mal puesta', 'torqueNm', 1000],
+    ['un par en kgf·m', 'torqueNm', 9.5],
+  ])('descarta %s', (_, name, value) => {
+    const specs = {
+      displacementCc: 998,
+      weightKg: 210,
+      dryWeightKg: 190,
+      tankL: 17,
+      torqueNm: 110,
+    };
+    expect(plausible(specs)).toEqual(specs);
+    expect(plausible({ ...specs, [name]: value })).not.toHaveProperty(name);
+  });
 });

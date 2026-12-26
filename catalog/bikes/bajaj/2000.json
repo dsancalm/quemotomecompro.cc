@@ -126,7 +126,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 93,
-   "torqueNm": 1,
    "tankL": 5
   },
   "sources": [

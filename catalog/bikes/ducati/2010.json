@@ -379,7 +379,7 @@
    "topSpeedKmh": 270,
    "priceEur": 17550
   },
-  "registrations": 260,
+  "registrations": 261,
   "photo": {
    "file": "ducati-899panigale.webp",
    "author": "Decio \"desmodex\"",
@@ -466,12 +466,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 116.7,
-   "torqueNm": 130.5,
    "weightKg": 247,
-   "dryWeightKg": 210,
-   "seatHeightMm": 770,
    "wheelbaseMm": 1600,
-   "tankL": 17,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 252,
@@ -732,9 +728,7 @@
    "finalDrive": "chain",
    "powerKw": 77,
    "weightKg": 204,
-   "seatHeightMm": 850,
    "wheelbaseMm": 1510,
-   "tankL": 16,
    "topSpeedKmh": 220,
    "priceEur": 12990
   },
@@ -776,7 +770,7 @@
    "topSpeedKmh": 222,
    "priceEur": 13690
   },
-  "registrations": 231,
+  "registrations": 254,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -824,10 +818,10 @@
   ]
  },
  {
-  "id": "ducati-hypermotard-950-2016",
+  "id": "ducati-hypermotard-950-2018",
   "brand": "Ducati",
   "model": "Hypermotard 950",
-  "yearFrom": 2016,
+  "yearFrom": 2018,
   "yearTo": 2026,
   "category": "supermoto",
   "fuel": "gasoline",
@@ -843,7 +837,7 @@
    "topSpeedKmh": 223,
    "priceEur": 15584
   },
-  "registrations": 852,
+  "registrations": 829,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1884,7 +1878,6 @@
   "specs": {
    "displacementCc": 937,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 83,
    "weightKg": 236,

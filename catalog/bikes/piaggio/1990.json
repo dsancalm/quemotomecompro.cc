@@ -1,8 +1,8 @@
 [
  {
-  "id": "piaggio-csm125-1994",
+  "id": "piaggio-csm-1994",
   "brand": "Piaggio",
-  "model": "CSM125",
+  "model": "CSM",
   "yearFrom": 1994,
   "yearTo": 1995,
   "fuel": "gasoline",
@@ -23,9 +23,9 @@
   ]
  },
  {
-  "id": "piaggio-csm125-1996",
+  "id": "piaggio-csm-1996",
   "brand": "Piaggio",
-  "model": "CSM125",
+  "model": "CSM",
   "yearFrom": 1996,
   "yearTo": 1998,
   "fuel": "gasoline",
@@ -37,7 +37,7 @@
    "wheelbaseMm": 1260,
    "topSpeedKmh": 99
   },
-  "registrations": 24,
+  "registrations": 22,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -687,17 +687,17 @@
   "brand": "Piaggio",
   "model": "Zip",
   "yearFrom": 1995,
-  "yearTo": 1998,
+  "yearTo": 2004,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 150,
    "cylinders": 1,
    "powerKw": 12,
-   "weightKg": 92,
+   "weightKg": 93,
    "wheelbaseMm": 1200
   },
-  "registrations": 9,
+  "registrations": 30,
   "photo": {
    "file": "piaggio-zip.webp",
    "author": "GT1976",

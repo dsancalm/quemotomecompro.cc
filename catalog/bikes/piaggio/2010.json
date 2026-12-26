@@ -1,9 +1,9 @@
 [
  {
-  "id": "piaggio-beverly-125-2014",
+  "id": "piaggio-beverly-125-2011",
   "brand": "Piaggio",
   "model": "Beverly 125",
-  "yearFrom": 2014,
+  "yearFrom": 2011,
   "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
@@ -15,9 +15,9 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1535,
    "topSpeedKmh": 105,
-   "priceEur": 4125
+   "priceEur": 2700
   },
-  "registrations": 2112,
+  "registrations": 2126,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -37,26 +37,24 @@
   ]
  },
  {
-  "id": "piaggio-beverly-300-2011",
+  "id": "piaggio-beverly-300-2010",
   "brand": "Piaggio",
   "model": "Beverly 300",
-  "yearFrom": 2011,
-  "yearTo": 2021,
+  "yearFrom": 2010,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
    "cylinders": 1,
-   "powerKw": 15.5,
+   "powerKw": 16.3,
    "weightKg": 183,
    "seatHeightMm": 790,
    "wheelbaseMm": 1535,
-   "co2GKm": 78,
-   "consumptionL100Km": 3.4,
    "topSpeedKmh": 125,
-   "priceEur": 4739
+   "priceEur": 4659
   },
-  "registrations": 5054,
+  "registrations": 1600,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -71,6 +69,45 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/piaggio/beverly-300-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-300-2017",
+  "brand": "Piaggio",
+  "model": "Beverly 300",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 15.5,
+   "weightKg": 183,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1535,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 125,
+   "priceEur": 5379
+  },
+  "registrations": 3465,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-300",
     "license": "Cita con enlace"
    }
   ]
@@ -117,7 +154,7 @@
   "brand": "Piaggio",
   "model": "Beverly 350",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -132,7 +169,7 @@
    "topSpeedKmh": 138,
    "priceEur": 6279
   },
-  "registrations": 3067,
+  "registrations": 3072,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -700,7 +737,7 @@
    "weightKg": 180,
    "wheelbaseMm": 1490
   },
-  "registrations": 404,
+  "registrations": 406,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

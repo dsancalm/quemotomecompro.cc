@@ -6,6 +6,9 @@ type Measure = Exclude<
   'brand' | 'model' | 'year' | 'units' | 'electric'
 >;
 
+/** Una observación y el registro que la trae. */
+export type Row = Observation & { registry?: string };
+
 /** Un modelo durante los años en que se matriculó con la misma ficha. */
 export interface Generation {
   yearFrom: number;
@@ -25,7 +28,6 @@ const CHANGE: Partial<Record<Measure, number>> = {
 
 /** Cilindradas que difieren menos son la misma moto o su evolución. */
 const SAME_ENGINE = 0.08;
-/** Un año o una generación con menos parte del máximo son restos de almacén o importaciones sueltas. */
 const RESIDUAL = 0.02;
 const MAX_GAP = 3;
 /** Tras un hueco, menos unidades son motos viejas que se vuelven a matricular. */
@@ -50,9 +52,9 @@ const measuresOf = (rows: Observation[]): Generation['measures'] => {
 };
 
 /** Separa motores distintos vendidos con el mismo nombre, como una scooter de 125 y de 300. */
-function splitByEngine(rows: Observation[]): Observation[][] {
-  const engines: { cc: number; rows: Observation[] }[] = [];
-  const unknown: Observation[] = [];
+function splitByEngine(rows: Row[]): Row[][] {
+  const engines: { cc: number; rows: Row[] }[] = [];
+  const unknown: Row[] = [];
   const byUnits = rows.toSorted((a, b) => b.units - a.units);
   for (const row of byUnits) {
     const cc = row.electric ? 0 : row.displacementCc;
@@ -75,16 +77,38 @@ function splitByEngine(rows: Observation[]): Observation[][] {
 
 interface Year {
   year: number;
-  rows: Observation[];
+  rows: Row[];
 }
 
-function commonYears(rows: Observation[]): Year[] {
+/**
+ * Un año o una generación con muy pocas unidades son restos de almacén o
+ * importaciones sueltas. Se mira también cada registro por separado: el español
+ * empieza en 2014 y es mucho mayor que el neerlandés, que ya la traía de antes.
+ */
+function residualAmong(groups: Row[][]): (rows: Row[]) => boolean {
+  const all = groups.flat();
+  const registries = [...new Set(all.map(({ registry }) => registry))];
+  const unitsOf = (rows: Row[], registry: string | undefined) =>
+    totalUnits(rows.filter((row) => row.registry === registry));
+  const isFew = (units: number, most: number) => units <= most * RESIDUAL;
+  const most = Math.max(...groups.map(totalUnits));
+  const mostIn = registries.map((registry) =>
+    Math.max(...groups.map((rows) => unitsOf(rows, registry))),
+  );
+  return (rows) =>
+    isFew(totalUnits(rows), most) &&
+    registries.every((registry, i) => {
+      const units = unitsOf(rows, registry);
+      return units < RELIABLE_UNITS || isFew(units, mostIn[i] ?? 0);
+    });
+}
+
+function commonYears(rows: Row[]): Year[] {
   const years = [...Map.groupBy(rows, ({ year }) => year)]
     .map(([year, rows]) => ({ year, rows }))
     .sort((a, b) => a.year - b.year);
-  const residual =
-    Math.max(...years.map(({ rows }) => totalUnits(rows))) * RESIDUAL;
-  const isCommon = ({ rows }: Year) => totalUnits(rows) > residual;
+  const isResidual = residualAmong(years.map(({ rows }) => rows));
+  const isCommon = ({ rows }: Year) => !isResidual(rows);
   return years.slice(
     years.findIndex(isCommon),
     years.findLastIndex(isCommon) + 1,
@@ -97,20 +121,28 @@ function isNewModel(current: Year[], next: Year[]): boolean {
   if (!year || !last) return false;
   if (year.year - last.year > MAX_GAP) return true;
   if (totalUnits(year.rows) < RELIABLE_UNITS) return false;
-  // Con los primeros años, para que una suma de cambios pequeños también cuente.
-  const before = measuresOf(current.slice(0, 3).flatMap(({ rows }) => rows));
-  // Se compara con dos años seguidos: el primero mezcla lo nuevo y lo que queda de lo anterior.
-  return next.slice(0, 2).every(({ rows }) => {
-    const after = measuresOf(rows);
-    return Object.entries(CHANGE).some(([name, tolerance]) => {
-      const a = before[name as Measure];
-      const b = after[name as Measure];
-      return a && b && differs(a, b, tolerance);
+  const all = current.map(({ rows }) => rows);
+  // También con lo que decía antes el mismo registro: cada uno redondea a su manera.
+  const largest = year.rows.toSorted((a, b) => b.units - a.units)[0]?.registry;
+  const own = all
+    .map((rows) => rows.filter(({ registry }) => registry === largest))
+    .filter((rows) => rows.length);
+  return [all, own].some((years) => {
+    // Con los primeros años, para que una suma de cambios pequeños también cuente.
+    const before = measuresOf(years.slice(0, 3).flat());
+    // Se compara con dos años seguidos: el primero mezcla lo nuevo y lo que queda de lo anterior.
+    return next.slice(0, 2).every(({ rows }) => {
+      const after = measuresOf(rows);
+      return Object.entries(CHANGE).some(([name, tolerance]) => {
+        const a = before[name as Measure];
+        const b = after[name as Measure];
+        return a && b && differs(a, b, tolerance);
+      });
     });
   });
 }
 
-export function toGenerations(rows: Observation[]): Generation[] {
+export function toGenerations(rows: Row[]): Generation[] {
   return splitByEngine(rows).flatMap((engine) => {
     const years = commonYears(engine);
     const segments: Year[][] = [];
@@ -120,14 +152,15 @@ export function toGenerations(rows: Observation[]): Generation[] {
         segments.push([year]);
       else current.push(year);
     });
-    const units = segments.map((segment) =>
-      totalUnits(segment.flatMap(({ rows }) => rows)),
+    const rowsOf = segments.map((segment) =>
+      segment.flatMap(({ rows }) => rows),
     );
-    const residual = Math.max(...units) * RESIDUAL;
+    const isResidual = residualAmong(rowsOf);
     const isMain = ([first]: Year[], i: number) => {
       const before = segments[i - 1]?.at(-1)?.year ?? Infinity;
       const isRelaunch = (first?.year ?? 0) - before > MAX_GAP;
-      return (units[i] ?? 0) > (isRelaunch ? RELAUNCH_UNITS : residual);
+      const rows = rowsOf[i] ?? [];
+      return isRelaunch ? totalUnits(rows) > RELAUNCH_UNITS : !isResidual(rows);
     };
     return segments.filter(isMain).map((segment) => {
       const rows = segment.flatMap(({ rows }) => rows);

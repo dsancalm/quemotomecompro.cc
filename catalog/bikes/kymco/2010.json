@@ -39,10 +39,10 @@
   ]
  },
  {
-  "id": "kymco-agility-city-125-2014",
+  "id": "kymco-agility-city-125-2013",
   "brand": "Kymco",
   "model": "Agility City 125",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
@@ -53,10 +53,10 @@
    "weightKg": 123,
    "seatHeightMm": 790,
    "wheelbaseMm": 1340,
-   "topSpeedKmh": 85,
+   "topSpeedKmh": 90,
    "priceEur": 2199
   },
-  "registrations": 13083,
+  "registrations": 13092,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -482,26 +482,34 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 298,
+   "cylinders": 1,
    "powerKw": 20.63,
    "weightKg": 184,
    "wheelbaseMm": 1450,
    "co2GKm": 77,
-   "consumptionL100Km": 3.3
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 130,
+   "priceEur": 6810
   },
-  "registrations": 1733,
+  "registrations": 1740,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
  {
-  "id": "kymco-like-125-2014",
+  "id": "kymco-like-125-2010",
   "brand": "Kymco",
   "model": "Like 125",
-  "yearFrom": 2014,
+  "yearFrom": 2010,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
@@ -514,7 +522,7 @@
    "topSpeedKmh": 85,
    "priceEur": 2199
   },
-  "registrations": 1589,
+  "registrations": 1607,
   "photo": {
    "file": "kymco-like125.webp",
    "author": "GT1976",
@@ -940,7 +948,7 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kymco/super-dink-125-2017",
+    "url": "https://www.motofichas.com/marcas/kymco/super-dink-125-2016",
     "license": "Cita con enlace"
    }
   ]
@@ -1000,9 +1008,10 @@
    "wheelbaseMm": 1553,
    "co2GKm": 74,
    "consumptionL100Km": 3.2,
-   "priceEur": 4947
+   "topSpeedKmh": 130,
+   "priceEur": 4949
   },
-  "registrations": 3168,
+  "registrations": 3223,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1017,10 +1026,10 @@
   ]
  },
  {
-  "id": "kymco-super-dink-350-2017",
+  "id": "kymco-super-dink-350-2015",
   "brand": "Kymco",
   "model": "Super Dink 350",
-  "yearFrom": 2017,
+  "yearFrom": 2015,
   "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1036,7 +1045,7 @@
    "topSpeedKmh": 130,
    "priceEur": 5999
   },
-  "registrations": 5123,
+  "registrations": 5147,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1101,10 +1110,10 @@
   ]
  },
  {
-  "id": "kymco-xciting-s-400-2019",
+  "id": "kymco-xciting-s-400-2018",
   "brand": "Kymco",
   "model": "Xciting S 400",
-  "yearFrom": 2019,
+  "yearFrom": 2018,
   "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1120,7 +1129,7 @@
    "topSpeedKmh": 140,
    "priceEur": 7999
   },
-  "registrations": 2600,
+  "registrations": 2607,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

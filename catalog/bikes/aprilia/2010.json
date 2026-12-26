@@ -305,12 +305,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 148,
-   "torqueNm": 96,
    "weightKg": 204,
-   "dryWeightKg": 180,
-   "seatHeightMm": 845,
    "wheelbaseMm": 1435,
-   "tankL": 18.5,
    "co2GKm": 156,
    "consumptionL100Km": 6.8,
    "priceEur": 18659

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Bike } from '../src/catalog/schema.ts';
+import { LAST_YEAR } from './observations.ts';
 import { findSeats, pagesFor, withSeat } from './seats.ts';
 import type { SheetPage } from './sources/motofichas.ts';
 import { mockFetch } from './testing.ts';
@@ -81,6 +82,16 @@ describe('findSeats', () => {
   ])('no toma el dato de %s, y anota que se buscó', async (_, rows) => {
     const { found } = await search(sheet(rows));
     expect(found).toEqual({ [bike.id]: null });
+  });
+
+  it('de un lanzamiento sin dato no anota nada, para buscarlo otra vez', async () => {
+    const launch = { ...popular, yearFrom: LAST_YEAR, yearTo: LAST_YEAR };
+    const { fetch, found } = await search(
+      sheet({ 'Cilindrada exacta': '125 cc' }),
+      launch,
+    );
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(found).toBeUndefined();
   });
 
   it('a una eléctrica no le pide cilindrada', async () => {

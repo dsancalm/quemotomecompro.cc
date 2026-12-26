@@ -4,8 +4,8 @@ import {
   articlesFor,
   dataFor,
   indexArticles,
+  LASTING,
 } from './articles.ts';
-import { ERRATA } from './errata.ts';
 import { type Generation, sameEngine, toGenerations } from './generations.ts';
 import {
   groupModels,
@@ -103,6 +103,12 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
         {},
         ...matching.toReversed().map(({ specs }) => specs),
       );
+      // Si dos idiomas se contradicen, ninguno es de fiar.
+      for (const name of LASTING)
+        if (
+          new Set(matching.flatMap(({ specs }) => specs[name] ?? [])).size > 1
+        )
+          delete described[name];
       if (described.weightKg && yearFrom < RELIABLE_WEIGHT)
         delete measures.weightKg;
       const registries = new Set(
@@ -121,12 +127,6 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
           (!model.category && match === categorized),
       );
       const id = slugify(`${model.brand} ${model.name} ${yearFrom}`);
-      const specs = plausible(
-        { ...described, ...measures },
-        electric,
-        category,
-      );
-      for (const wrong of ERRATA[id] ?? []) delete specs[wrong];
       return {
         id,
         brand: model.brand,
@@ -135,7 +135,7 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
         yearTo,
         ...(category && { category }),
         fuel: electric ? 'electric' : 'gasoline',
-        specs,
+        specs: plausible({ ...described, ...measures }, electric, category),
         registrations: units,
         sources: [
           ...(registries.has('dgt') ? [DGT] : []),
@@ -160,6 +160,8 @@ function fromArticle(article: Article): Bike[] {
     nominal && displacementCc && !isNominal(nominal, displacementCc);
   const name =
     model.known && !contradicts ? model.name : withoutBrand(brand, title);
+  // «Shadow V-twin/ NC26 200cc/ Steed» son varias motos en una ficha.
+  if (/\/ /.test(name)) return [];
   const category = model.category ?? article.category;
   return [
     {
@@ -206,15 +208,14 @@ export function toBikes(
   // «Gold Wing» y «V-Strom series» son familias de motos que ya están.
   const isRegistered = (bike: Bike) => {
     const family = squash(bike.model.replace(/\b(series|range)\b/i, ''));
-    return byBrand
-      .get(bike.brand)
-      ?.some(
-        ({ model, yearFrom, yearTo, specs }) =>
-          squash(model).includes(family) &&
-          yearFrom <= bike.yearTo &&
-          yearTo >= bike.yearFrom &&
-          sameEngine(specs.displacementCc, bike.specs.displacementCc),
-      );
+    return byBrand.get(bike.brand)?.some(
+      ({ model, yearFrom, yearTo, specs }) =>
+        squash(model).includes(family) &&
+        // Un modelo se presenta el año anterior al que se matricula.
+        yearFrom - 1 <= bike.yearTo &&
+        yearTo + 1 >= bike.yearFrom &&
+        sameEngine(specs.displacementCc, bike.specs.displacementCc),
+    );
   };
   const elsewhere = articles
     .flatMap(fromArticle)

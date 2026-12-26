@@ -4,7 +4,7 @@
   "brand": "Suzuki",
   "model": "Address 110",
   "yearFrom": 2015,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -18,7 +18,7 @@
    "topSpeedKmh": 95,
    "priceEur": 2199
   },
-  "registrations": 5081,
+  "registrations": 5096,
   "photo": {
    "file": "suzuki-address110.webp",
    "author": "Aprilia rs125r",
@@ -35,55 +35,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "suzuki-burgman-125-2014",
-  "brand": "Suzuki",
-  "model": "Burgman 125",
-  "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "belt",
-   "powerKw": 9.1,
-   "weightKg": 159,
-   "seatHeightMm": 735,
-   "wheelbaseMm": 1465,
-   "priceEur": 3999
-  },
-  "registrations": 4967,
-  "photo": {
-   "file": "suzuki-burgman125.webp",
-   "author": "Chanokchon",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Burgman_Street_125_GL.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Suzuki 125 Burgman",
-    "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/suzuki/burgman-125-2017",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -426,6 +377,52 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/suzuki/gsx-r125-2025",
     "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-2015",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "cylinders": 4,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 110.3,
+   "weightKg": 190,
+   "wheelbaseMm": 1390,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 280,
+   "priceEur": 13499
+  },
+  "registrations": 171,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -809,6 +806,88 @@
   ]
  },
  {
+  "id": "suzuki-intruder-c800-2018",
+  "brand": "Suzuki",
+  "model": "Intruder C800",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 39,
+   "weightKg": 262,
+   "wheelbaseMm": 1655,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "priceEur": 9499
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki Boulevard C50",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Boulevard_C50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-m800-2015",
+  "brand": "Suzuki",
+  "model": "Intruder M800",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 39,
+   "weightKg": 269,
+   "wheelbaseMm": 1655,
+   "priceEur": 7980
+  },
+  "registrations": 90,
+  "photo": {
+   "file": "suzuki-intruderm800.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Intruder_M800_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki Boulevard M50",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Boulevard_M50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "suzuki-katana-2019",
   "brand": "Suzuki",
   "model": "Katana",
@@ -967,7 +1046,7 @@
   "brand": "Suzuki",
   "model": "V-Strom 1000",
   "yearFrom": 2013,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -978,16 +1057,14 @@
    "finalDrive": "chain",
    "powerKw": 74,
    "weightKg": 232,
-   "dryWeightKg": 207,
-   "seatHeightMm": 840,
+   "seatHeightMm": 850,
    "wheelbaseMm": 1560,
-   "tankL": 22,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
    "topSpeedKmh": 205,
    "priceEur": 12999
   },
-  "registrations": 2928,
+  "registrations": 2936,
   "photo": {
    "file": "suzuki-vstrom1000.webp",
    "author": "San Andreas",
@@ -1085,12 +1162,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 52,
-   "torqueNm": 60.3,
    "weightKg": 216,
-   "dryWeightKg": 189,
-   "seatHeightMm": 820,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1560,
-   "tankL": 22,
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 185,
@@ -1123,6 +1197,11 @@
     "name": "Wikipedia (fr): Suzuki DL 650 V-Strom",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_DL_650_V-Strom",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/v-strom-650",
+    "license": "Cita con enlace"
    }
   ]
  },

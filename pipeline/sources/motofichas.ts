@@ -24,7 +24,7 @@ export const sortedWords = (name: string) =>
     .sort()
     .join('');
 
-export function toSheetPages(sitemap: string): SheetPage[] {
+function toSheetPages(sitemap: string): SheetPage[] {
   const urls = sitemap.matchAll(
     /<loc>(https:\/\/www\.motofichas\.com\/marcas\/([a-z0-9-]+)\/([a-z0-9-]+?)(?:-((?:19|20)\d\d))?)<\/loc>/g,
   );

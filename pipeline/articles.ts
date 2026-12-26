@@ -51,8 +51,10 @@ const span = ({ yearFrom, yearTo }: Period) => yearTo - yearFrom + 1;
 
 /** Una ficha que abarca varias generaciones, o parte de una, no dice de cuál son sus cifras. */
 const SAME_PERIOD = 0.4;
+/** Un artículo que no dice cuándo acaba describe la moto con la que empezó. */
+const MAX_YEARS_LATER = 4;
 /** Lo que no suele cambiar mientras el motor es el mismo. */
-const LASTING: (keyof Specs)[] = ['cooling', 'engineLayout', 'finalDrive'];
+export const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
 
 interface Description {
   article: Article;
@@ -88,12 +90,15 @@ export function dataFor(
       const { yearFrom = 0, yearTo = bike.yearTo, specs } = article;
       const longest = Math.max(span(bike), span({ yearFrom, yearTo }));
       if (redirected) return { article, specs: {} };
-      if (overlap(article) >= longest * SAME_PERIOD) return { article, specs };
+      const isLater =
+        !article.yearTo && bike.yearFrom - yearFrom > MAX_YEARS_LATER;
+      if (!isLater && overlap(article) >= longest * SAME_PERIOD)
+        return { article, specs };
       return {
         article,
         specs: Object.fromEntries(
           Object.entries(specs).filter(([name]) =>
-            LASTING.includes(name as keyof Specs),
+            (LASTING as readonly string[]).includes(name),
           ),
         ),
       };

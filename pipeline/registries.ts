@@ -14,7 +14,7 @@ import * as rdw from './sources/rdw.ts';
 interface Options {
   dir: string;
   currentYear: number;
-  /** Años que se piden aunque ya estén descargados, y que pueden perder motos. */
+  /** Años que se piden aunque ya estén descargados, y que pueden perder motos si vienen enteros. */
   force?: number[];
 }
 
@@ -22,7 +22,7 @@ const DGT_ATTEMPTS = 6;
 const DGT_PAUSE_MS = 10_000;
 
 /** La DGT responde 404 a ratos a un mes que sí existe, y enlaza alguno que no. */
-async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[]> {
+async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[] | undefined> {
   for (let attempt = 1; attempt <= DGT_ATTEMPTS; attempt++) {
     try {
       return await dgt.fetchMonth(month);
@@ -33,21 +33,31 @@ async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[]> {
     }
   }
   console.warn(`Falta ${month.url}`);
-  return [];
+  return undefined;
 }
 
-async function fetchDgtYear(months: dgt.Month[]): Promise<Vehicle[]> {
-  const vehicles: Vehicle[] = [];
-  for (const month of months) vehicles.push(...(await fetchDgtMonth(month)));
-  return vehicles;
+interface Year {
+  vehicles: Vehicle[];
+  complete: boolean;
+}
+
+async function fetchDgtYear(months: dgt.Month[]): Promise<Year> {
+  const year: Year = { vehicles: [], complete: true };
+  for (const month of months) {
+    const vehicles = await fetchDgtMonth(month);
+    // Un mes trae más motos que argumentos admite `push`.
+    if (vehicles) year.vehicles = year.vehicles.concat(vehicles);
+    else year.complete = false;
+  }
+  return year;
 }
 
 const savedUnits = (path: string) =>
   existsSync(path) ? totalUnits(fromTsv(readFileSync(path, 'utf8'))) : 0;
 
 /**
- * Guarda las matriculaciones de cada año, ya agregadas. Un año cerrado no
- * cambia: si su fichero existe, no se vuelve a pedir ni se toca.
+ * Guarda las matriculaciones de cada año, ya agregadas. Un año está cerrado si se
+ * pidió al terminar, junto con el siguiente: no se vuelve a pedir ni se toca.
  */
 export async function updateRegistries({
   dir,
@@ -57,15 +67,21 @@ export async function updateRegistries({
   const save = async (
     source: string,
     year: number,
-    fetchVehicles: () => Promise<Vehicle[]>,
+    fetchYear: () => Promise<Year>,
   ) => {
-    const path = `${dir}/${source}/${year}.tsv`;
-    const closed = year < currentYear - 1 && existsSync(path);
+    const pathOf = (year: number) => `${dir}/${source}/${year}.tsv`;
+    const path = pathOf(year);
+    const closed =
+      year < currentYear - 1 &&
+      existsSync(path) &&
+      existsSync(pathOf(year + 1));
     const forced = force.includes(year);
     if (closed && !forced) return;
-    const observations = aggregate(await fetchVehicles());
+    const { vehicles, complete } = await fetchYear();
+    const observations = aggregate(vehicles);
     const units = totalUnits(observations);
-    if (!units || (units < savedUnits(path) && !forced)) {
+    const canShrink = forced && complete;
+    if (!units || (units < savedUnits(path) && !canShrink)) {
       console.warn(`${path} se queda como estaba: la fuente trae menos motos`);
       return;
     }
@@ -76,12 +92,15 @@ export async function updateRegistries({
 
   const updateDgt = async () => {
     const months = Map.groupBy(await dgt.listMonths(), ({ year }) => year);
-    for (const [year, list] of months)
+    for (const [year, list] of [...months].sort(([a], [b]) => a - b))
       await save('dgt', year, () => fetchDgtYear(list));
   };
   const updateRdw = async () => {
     for (let year = FIRST_YEAR; year <= currentYear; year++)
-      await save('rdw', year, () => rdw.fetchYear(year));
+      await save('rdw', year, async () => ({
+        vehicles: await rdw.fetchYear(year),
+        complete: true,
+      }));
   };
   await Promise.all([updateDgt(), updateRdw()]);
 }

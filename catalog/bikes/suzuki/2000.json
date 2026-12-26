@@ -706,6 +706,53 @@
   ]
  },
  {
+  "id": "suzuki-burgman-125-2007",
+  "brand": "Suzuki",
+  "model": "Burgman 125",
+  "yearFrom": 2007,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 9.1,
+   "weightKg": 159,
+   "dryWeightKg": 139,
+   "seatHeightMm": 705,
+   "wheelbaseMm": 1465,
+   "tankL": 10,
+   "topSpeedKmh": 105,
+   "priceEur": 3999
+  },
+  "registrations": 4990,
+  "photo": {
+   "file": "suzuki-burgman125.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Burgman_Street_125_GL.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki 125 Burgman",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "suzuki-burgman-200-2007",
   "brand": "Suzuki",
   "model": "Burgman 200",
@@ -770,7 +817,7 @@
    "wheelbaseMm": 1590,
    "topSpeedKmh": 140
   },
-  "registrations": 58,
+  "registrations": 56,
   "photo": {
    "file": "suzuki-burgman400.webp",
    "author": "Gunnar Richter Namenlos.net",
@@ -798,7 +845,7 @@
    "cylinders": 1,
    "powerKw": 24,
    "weightKg": 222,
-   "seatHeightMm": 750,
+   "seatHeightMm": 710,
    "wheelbaseMm": 1585,
    "topSpeedKmh": 145,
    "priceEur": 6999
@@ -823,7 +870,7 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/suzuki/burgman-400-2017",
+    "url": "https://www.motofichas.com/marcas/suzuki/burgman-400-2010",
     "license": "Cita con enlace"
    }
   ]
@@ -1372,9 +1419,8 @@
    "finalDrive": "chain",
    "powerKw": 136,
    "weightKg": 208,
-   "seatHeightMm": 830,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1420,
-   "tankL": 18,
    "topSpeedKmh": 295
   },
   "registrations": 1035,
@@ -1393,6 +1439,11 @@
     "name": "Wikipedia (ja): スズキ・GSX-R1000",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R1000",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-r-1000",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1462,10 +1513,8 @@
    "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 191,
-   "dryWeightKg": 156,
    "seatHeightMm": 810,
    "wheelbaseMm": 1400,
-   "tankL": 17,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 260
@@ -1502,6 +1551,11 @@
     "name": "Wikipedia (ja): スズキ・GSX-R600",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-r-600",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1523,7 +1577,7 @@
    "wheelbaseMm": 1410,
    "topSpeedKmh": 275
   },
-  "registrations": 1141,
+  "registrations": 1145,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1548,7 +1602,7 @@
   "brand": "Suzuki",
   "model": "GSX-R750",
   "yearFrom": 2006,
-  "yearTo": 2017,
+  "yearTo": 2014,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -1556,16 +1610,14 @@
    "cylinders": 4,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 110.3,
+   "powerKw": 110,
    "weightKg": 193,
    "seatHeightMm": 810,
    "wheelbaseMm": 1400,
-   "co2GKm": 123,
-   "consumptionL100Km": 5.3,
    "topSpeedKmh": 280,
-   "priceEur": 13499
+   "priceEur": 12499
   },
-  "registrations": 1772,
+  "registrations": 1601,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1997,7 +2049,7 @@
   "brand": "Suzuki",
   "model": "Intruder C800",
   "yearFrom": 2005,
-  "yearTo": 2018,
+  "yearTo": 2017,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2016,7 +2068,7 @@
    "topSpeedKmh": 160,
    "priceEur": 9990
   },
-  "registrations": 1701,
+  "registrations": 1690,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2120,7 +2172,7 @@
   "brand": "Suzuki",
   "model": "Intruder M800",
   "yearFrom": 2005,
-  "yearTo": 2018,
+  "yearTo": 2014,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2136,7 +2188,7 @@
    "topSpeedKmh": 160,
    "priceEur": 8990
   },
-  "registrations": 634,
+  "registrations": 544,
   "photo": {
    "file": "suzuki-intruderm800.webp",
    "author": "Cjp24",

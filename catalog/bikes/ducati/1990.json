@@ -928,7 +928,7 @@
   "brand": "Ducati",
   "model": "Monster 600",
   "yearFrom": 1994,
-  "yearTo": 2001,
+  "yearTo": 2003,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -943,7 +943,7 @@
    "wheelbaseMm": 1430,
    "topSpeedKmh": 175
   },
-  "registrations": 1008,
+  "registrations": 1061,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -958,10 +958,10 @@
   ]
  },
  {
-  "id": "ducati-monster-750-1996",
+  "id": "ducati-monster-750-1995",
   "brand": "Ducati",
   "model": "Monster 750",
-  "yearFrom": 1996,
+  "yearFrom": 1995,
   "yearTo": 2001,
   "category": "naked",
   "fuel": "gasoline",
@@ -977,7 +977,7 @@
    "wheelbaseMm": 1430,
    "topSpeedKmh": 180
   },
-  "registrations": 223,
+  "registrations": 272,
   "photo": {
    "file": "ducati-monster750.webp",
    "author": "George Arriola from Potrero Hill, San Francisco, CA, United States",
@@ -1012,7 +1012,6 @@
    "finalDrive": "chain",
    "powerKw": 55,
    "weightKg": 195,
-   "dryWeightKg": 185,
    "seatHeightMm": 770,
    "wheelbaseMm": 1430,
    "tankL": 18,

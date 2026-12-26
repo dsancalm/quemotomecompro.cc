@@ -149,7 +149,7 @@
    "topSpeedKmh": 250,
    "priceEur": 17480
   },
-  "registrations": 958,
+  "registrations": 959,
   "photo": {
    "file": "ktm-1190adventure.webp",
    "author": "San Andreas",
@@ -228,10 +228,10 @@
   ]
  },
  {
-  "id": "ktm-125-duke-2013",
+  "id": "ktm-125-duke-2011",
   "brand": "KTM",
   "model": "125 Duke",
-  "yearFrom": 2013,
+  "yearFrom": 2011,
   "yearTo": 2016,
   "category": "naked",
   "fuel": "gasoline",
@@ -242,14 +242,13 @@
    "finalDrive": "chain",
    "powerKw": 11,
    "weightKg": 132,
-   "dryWeightKg": 127,
    "seatHeightMm": 830,
    "wheelbaseMm": 1367,
    "tankL": 11,
    "topSpeedKmh": 115,
    "priceEur": 4449
   },
-  "registrations": 1789,
+  "registrations": 1834,
   "photo": {
    "file": "ktm-125duke.webp",
    "author": "base of this picture is the file named above by Benutzer:Priwo",
@@ -270,6 +269,11 @@
    {
     "name": "Wikipedia (fr): KTM 125 Duke",
     "url": "https://fr.wikipedia.org/wiki/KTM_125_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 125 Duke",
+    "url": "https://de.wikipedia.org/wiki/KTM_125_Duke",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -289,16 +293,14 @@
    "finalDrive": "chain",
    "powerKw": 11,
    "weightKg": 154,
-   "dryWeightKg": 127,
-   "seatHeightMm": 830,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1357,
-   "tankL": 11,
    "co2GKm": 55,
    "consumptionL100Km": 2.4,
    "topSpeedKmh": 114,
    "priceEur": 5100
   },
-  "registrations": 9719,
+  "registrations": 9720,
   "photo": {
    "file": "ktm-125duke.webp",
    "author": "base of this picture is the file named above by Benutzer:Priwo",
@@ -320,6 +322,11 @@
     "name": "Wikipedia (fr): KTM 125 Duke",
     "url": "https://fr.wikipedia.org/wiki/KTM_125_Duke",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/125-duke",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -417,7 +424,6 @@
    "powerKw": 118,
    "torqueNm": 138,
    "weightKg": 245,
-   "dryWeightKg": 229,
    "seatHeightMm": 860,
    "wheelbaseMm": 1557,
    "tankL": 29.9,
@@ -714,7 +720,6 @@
    "powerKw": 19,
    "torqueNm": 19.3,
    "weightKg": 132,
-   "dryWeightKg": 132,
    "seatHeightMm": 810,
    "wheelbaseMm": 1370,
    "tankL": 10.2,
@@ -963,7 +968,6 @@
    "displacementCc": 250,
    "cylinders": 1,
    "weightKg": 115,
-   "seatHeightMm": 970,
    "wheelbaseMm": 1482,
    "topSpeedKmh": 87,
    "priceEur": 9799
@@ -985,11 +989,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2016",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1005,7 +1004,7 @@
    "displacementCc": 250,
    "cylinders": 1,
    "weightKg": 115,
-   "seatHeightMm": 963,
+   "seatHeightMm": 960,
    "wheelbaseMm": 1472,
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
@@ -1032,7 +1031,7 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2026",
+    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2023",
     "license": "Cita con enlace"
    }
   ]
@@ -1089,7 +1088,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "weightKg": 107,
-   "seatHeightMm": 960,
    "wheelbaseMm": 1482,
    "topSpeedKmh": 95,
    "priceEur": 9749
@@ -1110,11 +1108,6 @@
     "name": "Wikipedia (en): KTM 300",
     "url": "https://en.wikipedia.org/wiki/KTM_300",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/300-exc-2016",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1219,7 +1212,6 @@
    "displacementCc": 348,
    "cylinders": 1,
    "weightKg": 115,
-   "seatHeightMm": 970,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 110,
    "priceEur": 9999
@@ -1236,11 +1228,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2016",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1256,7 +1243,6 @@
    "displacementCc": 350,
    "cylinders": 1,
    "weightKg": 115,
-   "seatHeightMm": 970,
    "wheelbaseMm": 1482,
    "topSpeedKmh": 110,
    "priceEur": 10859
@@ -1278,11 +1264,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2016",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1346,10 +1327,8 @@
    "powerKw": 32,
    "torqueNm": 35.3,
    "weightKg": 150,
-   "dryWeightKg": 149,
    "seatHeightMm": 800,
    "wheelbaseMm": 1367,
-   "tankL": 13.5,
    "topSpeedKmh": 160,
    "priceEur": 5550
   },

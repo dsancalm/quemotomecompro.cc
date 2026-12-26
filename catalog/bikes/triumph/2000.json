@@ -335,7 +335,6 @@
   "specs": {
    "displacementCc": 865,
    "cylinders": 2,
-   "cooling": "oil",
    "finalDrive": "chain",
    "powerKw": 50,
    "torqueNm": 80,
@@ -996,9 +995,8 @@
    "finalDrive": "chain",
    "powerKw": 97,
    "weightKg": 217,
-   "seatHeightMm": 826,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1430,
-   "tankL": 15.5,
    "topSpeedKmh": 240,
    "priceEur": 13787
   },
@@ -1024,6 +1022,11 @@
     "name": "Wikipedia (en): Triumph Speed Triple",
     "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Triple",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/speed-triple-2010",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1318,7 +1321,7 @@
   "brand": "Triumph",
   "model": "Street Triple",
   "yearFrom": 2007,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1332,12 +1335,10 @@
    "dryWeightKg": 167,
    "seatHeightMm": 805,
    "wheelbaseMm": 1410,
-   "co2GKm": 110,
-   "consumptionL100Km": 4.8,
    "topSpeedKmh": 216,
    "priceEur": 8790
   },
-  "registrations": 1871,
+  "registrations": 1824,
   "photo": {
    "file": "triumph-streettriple.webp",
    "author": "Thesupermat",
@@ -1424,7 +1425,6 @@
    "displacementCc": 865,
    "cylinders": 2,
    "engineLayout": "inline",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 50.1,
    "torqueNm": 72,
@@ -1571,7 +1571,7 @@
   "brand": "Triumph",
   "model": "Tiger 955i",
   "yearFrom": 2001,
-  "yearTo": 2005,
+  "yearTo": 2006,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -1589,7 +1589,7 @@
    "tankL": 24,
    "topSpeedKmh": 215
   },
-  "registrations": 219,
+  "registrations": 244,
   "photo": {
    "file": "triumph-tiger955i.webp",
    "author": "Dédélembrouille",

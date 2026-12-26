@@ -186,8 +186,6 @@
   "fuel": "electric",
   "specs": {
    "cooling": "air",
-   "dryWeightKg": 142,
-   "seatHeightMm": 808,
    "wheelbaseMm": 1448,
    "rangeKm": 193,
    "topSpeedKmh": 139,

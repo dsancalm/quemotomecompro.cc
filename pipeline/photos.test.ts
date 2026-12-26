@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Bike } from '../src/catalog/schema.ts';
+import { LAST_YEAR } from './observations.ts';
 import { choosePhoto, findPhotos } from './photos.ts';
 import { mockFetch } from './testing.ts';
 
@@ -124,6 +125,20 @@ describe('findPhotos', () => {
       'HONDA/CCC': null,
     });
     expect(readdirSync(dir)).toEqual(['honda-bbb.webp']);
+    expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('una búsqueda que falla no detiene las demás, y un lanzamiento se busca otra vez', async () => {
+    const warn = vi.spyOn(console, 'warn').mockReturnValue();
+    mockFetch({
+      'intitle:"AAA"': () => new Response('', { status: 400 }),
+      'intitle:"BBB"': () => Response.json({ query: { pages: [] } }),
+      'intitle:"CCC"': () => Response.json({ query: { pages: [] } }),
+    });
+    const photos = {};
+    const launch = { ...bike('BBB'), yearFrom: LAST_YEAR, yearTo: LAST_YEAR };
+    await findPhotos([bike('AAA'), launch, bike('CCC')], photos, '', () => {});
+    expect(photos).toEqual({ 'HONDA/CCC': null });
     expect(warn).toHaveBeenCalledOnce();
   });
 
