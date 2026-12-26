@@ -6,7 +6,7 @@ import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
 import BikeCard from './BikeCard';
 import CompareButton from './CompareButton';
-import { transition } from './transition';
+import { painted, transition } from './transition';
 
 interface Props {
   result: Recommendation;
@@ -81,6 +81,8 @@ export default function Recommendations({ result, baseUrl }: Props) {
   const [order, setOrder] = useState<FigureSpec | undefined>(
     history.state?.order,
   );
+  // La lista tarda más en cambiar que el botón pulsado.
+  const [listed, setListed] = useState(order);
   const [isTable, setIsTable] = useState(Boolean(history.state?.isTable));
   useEffect(() => {
     history.replaceState({ ...history.state, order, isTable }, '');
@@ -88,12 +90,12 @@ export default function Recommendations({ result, baseUrl }: Props) {
   // Los botones de comparar no saben por sí solos si su moto ya está apartada.
   useEffect(() => markButtons());
   const { candidates, criteria } = result;
-  const sorted = sortBy(candidates, order);
+  const sorted = sortBy(candidates, listed);
   const isMixed = new Set(candidates.map(({ bike }) => bike.category)).size > 1;
   const isPartial = candidates.some(({ misses }) => misses.length > 0);
   // Lo que se ha pedido ordenar, junto al nombre.
-  const columns = order
-    ? [order, ...COLUMNS.filter((key) => key !== order)]
+  const columns = listed
+    ? [listed, ...COLUMNS.filter((key) => key !== listed)]
     : COLUMNS;
 
   return (
@@ -138,9 +140,11 @@ export default function Recommendations({ result, baseUrl }: Props) {
                         type="radio"
                         name="order"
                         checked={order === key}
-                        onChange={() =>
-                          transition(() => setOrder(key), 'order')
-                        }
+                        onChange={async () => {
+                          setOrder(key);
+                          await painted();
+                          transition(() => setListed(key), 'order');
+                        }}
                       />
                       <span>{label}</span>
                     </label>
@@ -166,7 +170,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                       </th>
                     )}
                     {columns.map((key) => (
-                      <th key={key} scope="col" data-order={key === order}>
+                      <th key={key} scope="col" data-order={key === listed}>
                         {HEADS[key]}
                       </th>
                     ))}
@@ -197,7 +201,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                         </td>
                       )}
                       {columns.map((key) => (
-                        <td key={key} data-order={key === order}>
+                        <td key={key} data-order={key === listed}>
                           {figureOf(key, bike)?.value ?? 'Sin dato'}
                         </td>
                       ))}
@@ -219,12 +223,12 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   key={candidate.bike.id}
                   bike={candidate.bike}
                   baseUrl={baseUrl}
-                  isEager={index < 2}
+                  isEager={index === 0}
                   isTravelling
-                  first={order}
+                  first={listed}
                   place={index}
                 >
-                  <Reasons {...candidate} criteria={criteria} first={order} />
+                  <Reasons {...candidate} criteria={criteria} first={listed} />
                 </BikeCard>
               ))}
             </ol>

@@ -69,6 +69,7 @@ export default function BikeShot({
           src={`${baseUrl}${pictureOf(bike)}`}
           alt={alt}
           loading={isEager ? undefined : 'lazy'}
+          fetchPriority={isEager ? 'high' : undefined}
           // La que llega de otra página tiene que estar pintada en el primer cuadro del viaje.
           decoding={isEager ? 'sync' : 'async'}
         />

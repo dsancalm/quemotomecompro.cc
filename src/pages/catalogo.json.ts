@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
 import { indexed } from '~/catalog';
+import { toColumns } from '~/columns';
 
-const body = JSON.stringify(indexed);
+const body = JSON.stringify(toColumns(indexed));
 
 /**
  * Va en la consulta y no en la ruta para que una página abierta antes de

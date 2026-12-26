@@ -1,10 +1,12 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { IndexedBike } from '~/catalog/schema';
+import { type Columns, toRows } from '~/columns';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import { fullName, yearRange } from '~/search/bikes';
 import { compare, MAX_COMPARED } from '~/search/compare';
 import Recommendations from './Recommendations';
-import { transition } from './transition';
+import { painted, transition } from './transition';
 import Versus from './Versus';
 import './finder.css';
 
@@ -46,14 +48,22 @@ const WARM_UP_MS = 2500;
 const NOTICEABLE_MS = 150;
 
 /** La portada deja sitio a la respuesta. */
-const render = (update: () => void, isSearching: boolean) =>
-  transition(() => {
+function render(update: () => void, isSearching: boolean) {
+  const page = document.documentElement;
+  const paint = () => {
     update();
-    const page = document.documentElement;
     page.toggleAttribute('data-searching', isSearching);
     // Al volver a la portada, sus motos ya han llegado.
     page.toggleAttribute('data-toured', true);
-  }, 'page');
+  };
+  // Al abrir un enlace no hay nada que tapar: subir la página solo retrasaría la respuesta.
+  if (
+    isSearching &&
+    document.querySelector('[data-searching] .answer:not([data-kind])')
+  )
+    return flushSync(paint);
+  return transition(paint, 'page');
+}
 
 export default function Finder({ indexUrl, baseUrl }: Props) {
   const [query, setQuery] = useState('');
@@ -72,7 +82,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
-      .then((bikes: IndexedBike[]) => {
+      .then((columns: Columns) => {
+        const bikes = toRows<IndexedBike>(columns);
         // La primera búsqueda prepara los nombres y tarda más: se adelanta aquí.
         setTimeout(() => searched.current || answer('z900', bikes));
         return bikes;
@@ -92,6 +103,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const waiting = setTimeout(() => {
       if (location.search === asked) setStatus('loading');
     }, NOTICEABLE_MS);
+    // Las fichas enlazan comparativas con las motos exactas, no solo con su nombre.
+    const ids = new Set(new URLSearchParams(asked).getAll('id'));
+    // Interpretar por primera vez es lo que más tarda: se adelanta mientras se descarga el catálogo.
+    if (!catalog.current && !ids.size) setTimeout(() => answer(text, []));
     let bikes: IndexedBike[];
     try {
       bikes = await loadCatalog();
@@ -103,8 +118,6 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     }
     // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
     if (location.search !== asked) return;
-    // Las fichas enlazan comparativas con las motos exactas, no solo con su nombre.
-    const ids = new Set(new URLSearchParams(asked).getAll('id'));
     const exact = [...ids]
       .flatMap((id) => bikes.find((bike) => bike.id === id) ?? [])
       .slice(0, MAX_COMPARED);
@@ -127,6 +140,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     if (location.search !== asked) history.pushState(null, '', url);
     // Cierra el teclado del móvil y deja el tabulador ante los resultados.
     output.current?.focus({ preventScroll: true });
+    await painted();
+    if (location.search !== asked) return;
     await search(new URLSearchParams(asked).get('q') ?? '');
     if (location.search === asked) scrollTo({ top: 0, behavior: 'instant' });
   }

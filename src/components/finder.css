@@ -140,7 +140,8 @@
     box-shadow: none;
     overflow-wrap: anywhere;
 
-    &:not(:empty) {
+    &:not(:empty),
+    :root[data-searching] & {
       padding-block: 1.5rem 2rem;
     }
 
@@ -157,7 +158,8 @@
     }
 
     .searching,
-    .failed {
+    .failed,
+    :root[data-searching] &:empty::before {
       font-size: 1.75rem;
       font-weight: 650;
       line-height: 1.15;
@@ -175,8 +177,18 @@
     }
   }
 
+  /* Al abrir un enlace, desde antes de que cargue el buscador; con todo ya en caché no llega a verse. */
+  :root[data-searching] .reply:empty {
+    animation: appear 0s 0.5s backwards;
+
+    &::before {
+      content: "Buscando…";
+    }
+  }
+
   /* Una raya que va y viene bajo «Buscando…». */
-  .searching::after {
+  .searching::after,
+  :root[data-searching] .reply:empty::after {
     display: block;
     width: 6rem;
     height: 4px;
@@ -690,7 +702,8 @@
       }
     }
 
-    .reply:not(:empty) {
+    .reply:not(:empty),
+    :root[data-searching] .reply {
       padding-block: 1rem;
     }
 
@@ -783,8 +796,8 @@
           padding-inline: var(--gutter);
         }
 
-        .figures {
-          grid-template-columns: repeat(4, auto);
+        .figures > div {
+          flex-basis: auto;
         }
 
         .figures dd {
@@ -800,6 +813,14 @@
       .card:nth-child(2n + 3) .about {
         padding-left: var(--gutter);
       }
+    }
+
+    /* Las demás fotos no le quitan conexión a la primera, la única que se ve al llegar; como mucho, dos segundos. */
+    .ranked:has(> :first-child .shot:not([data-loaded]))
+      > :not(:first-child)
+      .shot:not([data-loaded])
+      img {
+      animation: hold 2s;
     }
 
     .versus {
@@ -947,12 +968,21 @@
 
       .card:nth-child(n) {
         grid-column: auto;
-
-        .figures {
-          grid-template-columns: 1fr 1fr;
-        }
       }
     }
+  }
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes hold {
+  from,
+  to {
+    display: none;
   }
 }
 

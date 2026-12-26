@@ -418,9 +418,20 @@ const price = formatSpec('priceEur', bike.specs);
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    /* Con la letra muy ampliada, tres en fila se pisarían. */
+    /* De tres en tres mientras quepan: con la letra ampliada se pisarían. */
+    @media (max-width: 39.99rem) {
+      display: flex;
+      flex-wrap: wrap;
+
+      > div {
+        flex-basis: calc((100% - 2rem) / 3);
+      }
+    }
+
     @media (max-width: 19.99rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      > div {
+        flex-basis: calc(50% - 0.5rem);
+      }
     }
   }
 
@@ -498,8 +509,9 @@ const price = formatSpec('priceEur', bike.specs);
         height: calc(50svh + 4rem);
         margin-top: -4rem;
 
+        /* Abajo caben tres líneas de créditos sin pisar las ruedas. */
         :global(.shot) {
-          --inset: 4.5rem 6% 13%;
+          --inset: 4.5rem 6% max(13%, 4rem);
         }
       }
     }

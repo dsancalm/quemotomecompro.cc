@@ -1,11 +1,14 @@
 // @vitest-environment happy-dom
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { toColumns } from '~/columns';
 import { testBikes } from '~/search/testBikes';
 import Finder from './Finder';
 
-const catalog = testBikes.filter(({ id }) =>
-  ['kawasaki-z900-2025', 'honda-cb650r-2019'].includes(id),
+const catalog = toColumns(
+  testBikes.filter(({ id }) =>
+    ['kawasaki-z900-2025', 'honda-cb650r-2019'].includes(id),
+  ),
 );
 
 function search(query: string) {
@@ -43,6 +46,8 @@ describe('Finder', () => {
   it('avisa si el catálogo no carga y se recupera al reintentar', async () => {
     const fetch = vi
       .fn<() => Promise<Response>>()
+      // Al enfocar la caja y al buscar.
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValue(Response.json(catalog));
     start(fetch);
@@ -86,7 +91,7 @@ describe('Finder', () => {
     search('naked');
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
-    respond(Response.json(testBikes));
+    respond(Response.json(toColumns(testBikes)));
     await new Promise((resolve) => setTimeout(resolve));
     expect(
       screen.queryByRole('list', { name: 'Motos recomendadas' }),
@@ -151,7 +156,7 @@ describe('Finder', () => {
       '',
       '/?q=z900 vs z900&id=kawasaki-z900-2017&id=kawasaki-z900-2025',
     );
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     await screen.findByRole('table');
     expect(document.title).toBe(
       'Kawasaki Z900 de 2017-2024 o Kawasaki Z900 de 2025-2026',
@@ -188,7 +193,7 @@ describe('Finder', () => {
     const ids = testBikes.slice(0, 5).map(({ id }) => ['id', id]);
     const asked = new URLSearchParams([['q', 'muchas'], ...ids]);
     history.replaceState(null, '', `/?${asked}`);
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     await screen.findByRole('table');
     expect(screen.getAllByRole('columnheader')).toHaveLength(4);
     expect(screen.queryByLabelText('Añadir otra moto')).toBeNull();
@@ -224,7 +229,7 @@ describe('Finder', () => {
     );
     const inTray = () =>
       JSON.parse(localStorage.garage).map(({ id }: { id: string }) => id);
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
     fireEvent.change(box, { target: { value: 'Yamaha MT07' } });
@@ -248,7 +253,7 @@ describe('Finder', () => {
   });
 
   it('de las motos que se pueden añadir, ofrece antes la más matriculada', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
     fireEvent.change(box, { target: { value: 'xyz' } });
@@ -272,8 +277,12 @@ describe('Finder', () => {
   it('al añadir «r1» ofrece la R1 antes que otra más vendida que también lo lleva', async () => {
     start(async () =>
       Response.json(
-        testBikes.map((bike) =>
-          bike.model === 'YZF-R125' ? { ...bike, registrations: 99999 } : bike,
+        toColumns(
+          testBikes.map((bike) =>
+            bike.model === 'YZF-R125'
+              ? { ...bike, registrations: 99999 }
+              : bike,
+          ),
         ),
       ),
     );
@@ -314,22 +323,25 @@ describe('Finder', () => {
   });
 
   it('ordena por consumo y deja al final las que no tienen el dato', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('naked');
     const list = await screen.findByRole('list', {
       name: 'Motos recomendadas',
     });
     fireEvent.click(screen.getByRole('radio', { name: 'Consumo' }));
-    const values = [...list.querySelectorAll('.card')].map((card) => {
-      const text = card.textContent?.match(/Consumo([\d,]+)/)?.[1];
-      return text ? Number(text.replace(',', '.')) : Infinity;
+    // El botón se marca enseguida y la lista cambia después.
+    await vi.waitFor(() => {
+      const values = [...list.querySelectorAll('.card')].map((card) => {
+        const text = card.textContent?.match(/Consumo([\d,]+)/)?.[1];
+        return text ? Number(text.replace(',', '.')) : Infinity;
+      });
+      expect(values).toContain(Infinity);
+      expect(values).toEqual(values.toSorted((a, b) => (a < b ? -1 : 1)));
     });
-    expect(values).toContain(Infinity);
-    expect(values).toEqual(values.toSorted((a, b) => (a < b ? -1 : 1)));
   });
 
   it('ordenar por otra cifra no esconde aquella por la que encaja', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('naked que gaste poco');
     fireEvent.click(await screen.findByRole('radio', { name: 'Precio' }));
     const known = testBikes.filter(({ specs }) => specs.consumptionL100Km);
@@ -341,7 +353,7 @@ describe('Finder', () => {
   });
 
   it('cada moto no repite lo que cumplen todas ni una cifra que ya se ve', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('custom y mido 1,60');
     fireEvent.click(await screen.findByRole('radio', { name: 'Asiento' }));
     const text = document.querySelector('.card')?.textContent;
@@ -352,7 +364,7 @@ describe('Finder', () => {
   });
 
   it('otra búsqueda empieza por las que mejor encajan, aunque la respuesta sea igual', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('naked');
     fireEvent.click(await screen.findByRole('radio', { name: 'Precio' }));
     search('una naked');
@@ -365,12 +377,12 @@ describe('Finder', () => {
   });
 
   it('al volver a la búsqueda, la tabla sigue con la más potente delante', async () => {
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     search('naked');
     fireEvent.click(await screen.findByRole('radio', { name: 'Potencia' }));
     fireEvent.click(screen.getByRole('radio', { name: 'Tabla' }));
     cleanup();
-    start(async () => Response.json(testBikes));
+    start(async () => Response.json(toColumns(testBikes)));
     const table = await screen.findByRole('table');
     expect(table.querySelectorAll('thead th')[1]?.textContent).toBe('CV');
     const powers = [...table.querySelectorAll('td[data-order="true"]')]
