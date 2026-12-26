@@ -10,7 +10,7 @@ interface Props {
 ---
 
 <section class="closing">
-  <h2 class="display max-w-4xl text-5xl sm:text-8xl">{formatNumber(Astro.props.count)} motos y una plaza de garaje</h2>
+  <h2 class="display max-w-4xl text-[min(3rem,14vw)] sm:text-8xl">{formatNumber(Astro.props.count)} motos y una plaza de garaje</h2>
   <a href="#buscar" class="display go">Buscar la mía</a>
   <div class="road" aria-hidden="true"><div class="asphalt"></div></div>
   <Image src={logo} alt="" format="avif" quality={65} loading="lazy" class="logo" />
@@ -79,7 +79,7 @@ interface Props {
     border-radius: 8px;
     background: var(--color-primary);
     color: var(--color-primary-foreground);
-    font-size: 1.75rem;
+    font-size: min(1.75rem, 11vw);
     transition: background 0.15s, translate 0.15s;
 
     @media (hover: hover) {

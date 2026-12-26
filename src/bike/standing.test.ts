@@ -7,20 +7,21 @@ const peers = Array.from(
   (_, index) => ({ specs: { weightKg: 151 + index } }) as Bike,
 );
 const standingOf = (weightKg: number, among = peers) =>
-  standingsOf({ specs: { weightKg } }, distributionsOf(among))[0];
+  standingsOf({ specs: { weightKg } }, distributionsOf(among), 'naked')[0];
 
 describe('standingsOf', () => {
-  it('dice a cuántas de su tipo gana, por el lado que más dice', () => {
-    expect(standingOf(171)?.text).toBe('Más ligera que el 79 % de su tipo');
-    expect(standingOf(231)?.text).toBe('Más pesada que el 80 % de su tipo');
+  it('dice a cuántas gana, por el lado que más dice, y entre cuántas', () => {
+    const partial = [...peers, { specs: {} } as Bike];
+    expect(standingOf(171, partial)?.text).toBe(
+      'Más ligera que el 79 % de las 100 naked con este dato',
+    );
+    expect(standingOf(231)?.text).toMatch(/^Más pesada que el 80 %/);
   });
 
   it('cerca del medio no presume de nada, y la primera no gana a todas', () => {
-    expect(standingOf(200)?.text).toBe('En la media de su tipo');
+    expect(standingOf(200)?.text).toMatch(/^En la media/);
     const many = Array.from({ length: 300 }, () => peers).flat();
-    expect(standingOf(150, many)?.text).toBe(
-      'Más ligera que el 99 % de su tipo',
-    );
+    expect(standingOf(150, many)?.text).toMatch(/^Más ligera que el 99 %/);
   });
 
   it('señala la barra en la que cae la moto', () => {

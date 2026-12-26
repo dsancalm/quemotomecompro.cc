@@ -11,6 +11,7 @@ import { brandSlug, photoAuthor, photoTitle, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
+  CATEGORY_PLURALS,
   FUEL_NAMES,
   formatSpec,
   SPEC_KEYS,
@@ -74,7 +75,13 @@ const size =
 const category = bike.category && CATEGORY_NAMES[bike.category];
 const fuel = FUEL_NAMES[bike.fuel];
 const licence = licenceFor(toIndexed(bike));
-const standings = standingsOf(bike, distributions);
+const isElectric = bike.fuel === 'electric';
+const standings = standingsOf(
+  bike,
+  distributions,
+  bike.category &&
+    `${CATEGORY_PLURALS[bike.category]}${isElectric ? ' eléctricas' : ''}`,
+);
 const specs = [
   { label: 'Tipo', value: category },
   { label: 'Energía', value: fuel },
@@ -96,6 +103,10 @@ const from = (registry: string) =>
 const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
   .filter(Boolean)
   .join(' y ');
+// La moto más vieja de un registro puede ser anterior a él.
+const recordsStart =
+  (from('RDW') && bike.yearFrom === 1990 && '1990') ||
+  (!from('RDW') && bike.yearFrom < 2016 && 'diciembre de 2014');
 ---
 
 <Base
@@ -127,7 +138,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
         <p class="mt-1 max-w-xl text-muted-foreground">
           {
             countries
-              ? `Años de primera matriculación, según los registros de ${countries}: pudo fabricarse antes.`
+              ? `Años de primera matriculación, según los registros de ${countries}: pudo fabricarse antes.${recordsStart ? ` Los datos empiezan en ${recordsStart}: también pudo matricularse antes.` : ''}`
               : 'Años según Wikipedia, no según las matriculaciones.'
           }
         </p>
@@ -238,6 +249,9 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
 
       &[aria-current] {
         color: var(--color-primary);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.3em;
       }
 
       @media (hover: hover) {

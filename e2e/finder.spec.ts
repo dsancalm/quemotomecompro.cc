@@ -155,3 +155,30 @@ test.describe('antes de que cargue el JavaScript', () => {
     await expect(page.getByRole('textbox')).toHaveValue('naked');
   });
 });
+
+test('al recargar se sigue por donde se iba leyendo', async ({ page }) => {
+  await page.goto('./?q=naked');
+  await expect(page.locator('.pick').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => scrollTo({ top: 1300, behavior: 'instant' }));
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1200);
+});
+
+test('con el catálogo lento se ve que está buscando', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  let respond = () => {};
+  const ready = new Promise<void>((resolve) => {
+    respond = resolve;
+  });
+  await page.route('**/catalogo.json*', async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto('./');
+  await page.getByRole('textbox').fill('naked');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page.getByText('Buscando…')).toBeInViewport();
+  respond();
+  await expect(page.locator('.pick').first()).toBeVisible();
+});

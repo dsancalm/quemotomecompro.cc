@@ -132,6 +132,9 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
 
       &:has(:checked) {
         color: var(--color-primary);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.25em;
       }
 
       &:has(:focus-visible) {

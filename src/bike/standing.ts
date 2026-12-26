@@ -1,5 +1,5 @@
 import type { Bike } from '~/catalog/schema';
-import type { NumericSpec } from '~/catalog/specs';
+import { formatNumber, type NumericSpec } from '~/catalog/specs';
 
 /** Qué se dice de una cifra por debajo y por encima de las de su tipo. */
 const WORDS = {
@@ -41,6 +41,8 @@ interface Standing {
 export function standingsOf(
   { specs }: Pick<Bike, 'specs'>,
   distributions: Distributions | undefined,
+  /** Cómo se llaman las de su tipo: «deportivas». */
+  peersName = '',
 ): Standing[] {
   return RANKED.flatMap((key) => {
     const value = specs[key];
@@ -54,6 +56,9 @@ export function standingsOf(
       99,
       Math.round((Math.max(below, above) / values.length) * 100),
     );
+
+    // No todas traen el dato: se dice entre cuántas se compara.
+    const peers = `las ${formatNumber(values.length)} ${peersName} con este dato`;
 
     // Las cifras extremas aplastarían el dibujo: comparten la primera o la última barra.
     const low = values[Math.floor(values.length * 0.01)] as number;
@@ -72,8 +77,8 @@ export function standingsOf(
         key,
         text:
           share < 55
-            ? 'En la media de su tipo'
-            : `${WORDS[key][below > above ? 1 : 0]} que el ${share} % de su tipo`,
+            ? `En la media de ${peers}`
+            : `${WORDS[key][below > above ? 1 : 0]} que el ${share} % de ${peers}`,
         bars: counts.map((count) => count / highest),
         own: binOf(value),
       },

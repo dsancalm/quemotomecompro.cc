@@ -16,7 +16,7 @@ const commons = (author: string, license: string, file: string): Credit => ({
 
 /** El crédito va con el recorte: la foto de la ficha puede cambiar por otra. */
 const CREDITS: Record<string, Credit> = {
-  'honda-xl600v-transalp-1991': commons(
+  'honda-xl600v-transalp-1990': commons(
     'Cjp24',
     'CC-BY-SA-4.0',
     'Honda_Transalp_XL600V,_red.jpg',

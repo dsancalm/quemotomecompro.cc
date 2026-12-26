@@ -62,7 +62,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
         });
       }
       addEventListener('pageswap', ({ viewTransition, activation }) => {
-        if (viewTransition) pair(activation.entry.url, viewTransition);
+        if (viewTransition && activation?.entry) pair(activation.entry.url, viewTransition);
       });
       addEventListener('pagereveal', ({ viewTransition }) => {
         const from = window.navigation?.activation?.from;

@@ -63,6 +63,12 @@ import Base from '~/layouts/Base.astro';
     .scene {
       mask-image: linear-gradient(#000 30%, rgb(0 0 0 / 0.15) 60%);
     }
+
+    /* El texto crece hacia arriba y lleva su sombra consigo, de lado a lado. */
+    .lost > .wrap {
+      padding-top: 6rem;
+      border-image: linear-gradient(transparent, rgb(18 18 19 / 0.8) 6rem) fill 0 / 0 / 0 100vw 2rem;
+    }
   }
 
   /* Un frenazo: los moteros se clavan antes que el paisaje. */

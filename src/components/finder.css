@@ -88,7 +88,27 @@
   }
 }
 
+/* Con la letra muy grande, el botón va debajo para dejar sitio a lo escrito. */
+@media (max-width: 19rem) {
+  .ask-box {
+    grid-template-columns: minmax(0, 1fr);
+
+    textarea {
+      padding-bottom: 0.5rem;
+    }
+  }
+
+  .ask-length {
+    position: static;
+    padding-inline: 1.25rem;
+  }
+}
+
 /* La línea de la carretera pasa mientras se busca. */
+.lane {
+  scroll-margin-bottom: 2rem;
+}
+
 .lane::after {
   content: "";
   display: block;

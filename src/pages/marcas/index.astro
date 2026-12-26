@@ -1,6 +1,6 @@
 ---
 import { iconOf } from '~/bike/icon';
-import { catalog } from '~/catalog';
+import { catalog, isSharedPhoto } from '~/catalog';
 import { brandSlug } from '~/catalog/names';
 import { toIndexed } from '~/catalog/store';
 import BikePicture from '~/components/BikePicture';
@@ -38,7 +38,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
                   <small>{count}<span class="sr-only"> {count === 1 ? 'ficha' : 'fichas'}</span></small>
                   {icon && (
                     <div class="peek" aria-hidden="true">
-                      <BikePicture bike={toIndexed(icon)} baseUrl={base} />
+                      <BikePicture bike={toIndexed(icon, isSharedPhoto(icon))} baseUrl={base} />
                       <p class="display mt-2 text-3xl">{icon.brand} {icon.model}</p>
                     </div>
                   )}

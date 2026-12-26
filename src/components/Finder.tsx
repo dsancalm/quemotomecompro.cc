@@ -130,10 +130,13 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     // Preparar el catálogo bloquea el móvil un instante: mejor antes de que se escriba.
     const warmUp = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
     addEventListener('pagehide', saveScroll);
+    // Al recargar, lo guardado en `pagehide` se pierde.
+    addEventListener('beforeunload', saveScroll);
     addEventListener('popstate', handlePopState);
     return () => {
       clearTimeout(warmUp);
       removeEventListener('pagehide', saveScroll);
+      removeEventListener('beforeunload', saveScroll);
       removeEventListener('popstate', handlePopState);
     };
   }, []);
@@ -211,7 +214,16 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           className="wrap wrap-anywhere outline-none"
         >
           {status === 'loading' && !result && (
-            <p className="lane display text-3xl">Buscando…</p>
+            <p
+              ref={(lane) => {
+                // Solo si se acaba de pulsar Buscar: al abrir un enlace la página empieza arriba.
+                if (document.activeElement === output.current)
+                  lane?.scrollIntoView({ block: 'nearest' });
+              }}
+              className="lane display text-3xl"
+            >
+              Buscando…
+            </p>
           )}
           {status === 'failed' && (
             <p className="text-xl">

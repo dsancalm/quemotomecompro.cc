@@ -1,6 +1,6 @@
 ---
 import { iconOf } from '~/bike/icon';
-import { catalog } from '~/catalog';
+import { catalog, isSharedPhoto } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import { CATEGORY_PLURALS } from '~/catalog/specs';
@@ -28,28 +28,26 @@ const demand = (versions: Bike[]) =>
   versions.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
 /** Cada modelo con sus generaciones, de la más nueva a la más vieja. */
 const modelsOf = (group: Bike[]) =>
-  [...Map.groupBy(group, ({ model }) => model)].map(([model, versions]) => ({
-    model,
-    versions: versions.toSorted((a, b) => b.yearFrom - a.yearFrom),
-  }));
+  [...Map.groupBy(group, ({ model }) => model)].map(([model, bikes]) => {
+    const versions = bikes.toSorted((a, b) => b.yearFrom - a.yearFrom);
+    return { model, versions, shown: versions.find(({ photo }) => photo) };
+  });
 const types = [...Map.groupBy(bikes, ({ category }) => category)]
   .sort(([a, one], [b, other]) =>
     a && b ? other.length - one.length : Number(!a) - Number(!b),
   )
   .map(([category, group]) => {
     const models = modelsOf(group);
-    const hasPhoto = ({ versions }: (typeof models)[number]) =>
-      versions.some(({ photo }) => photo);
     return {
       id: category ?? 'otras',
       name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
       count: models.length,
       // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
       pictured: models
-        .filter(hasPhoto)
+        .filter(({ shown }) => shown)
         .sort((a, b) => demand(b.versions) - demand(a.versions)),
       listed: models
-        .filter((entry) => !hasPhoto(entry))
+        .filter(({ shown }) => !shown)
         .sort((a, b) =>
           a.model.localeCompare(b.model, 'es', { numeric: true }),
         ),
@@ -82,7 +80,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         </p>
       </div>
       <div>
-        {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon)} baseUrl={base} />}
+        {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon, isSharedPhoto(icon))} baseUrl={base} />}
         {icon && !isOnlyModel && <p class="mt-1 text-sm text-muted-foreground">{icon.model}</p>}
         {!icon && bikes[0] && <Illustration bike={bikes[0]} />}
       </div>
@@ -107,9 +105,9 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         <h2 class="display">{name}</h2>
         {pictured.length > 0 && (
           <ul class:list={['pictured', { only: isOnlyModel }]}>
-            {pictured.map(({ model, versions }) => (
+            {pictured.map(({ model, versions, shown }) => (
               <li class="model enters">
-                <BikePicture bike={toIndexed(versions.find(({ photo }) => photo) as Bike)} baseUrl={base} />
+                {shown && <BikePicture bike={toIndexed(shown, isSharedPhoto(shown))} baseUrl={base} />}
                 <h3 class="display mt-3 text-2xl sm:text-3xl wrap-anywhere">{model}</h3>
                 <ul class="versions">
                   {versions.map((bike) => (
@@ -287,6 +285,8 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       padding-right: 3rem;
       overflow-x: auto;
       scrollbar-width: none;
+      /* Con el tabulador, el tipo enfocado sale del difuminado. */
+      scroll-padding-inline: 3rem;
       /* Se desvanece por la derecha: hay más. */
       mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
     }

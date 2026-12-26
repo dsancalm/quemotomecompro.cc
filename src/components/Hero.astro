@@ -128,7 +128,7 @@ const sizes = 'max(100vw, 178svh)';
       transition: --look 0.7s var(--ease-brake);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (min-width: 48rem) {
       .road {
         transform: translateX(calc(var(--look) * -22px)) scale(1.03);
       }
