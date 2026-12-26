@@ -692,6 +692,31 @@
   height: 100%;
 }
 
+/* Al reordenar, cada hueco sigue en su sitio y la moto nueva barre a la que había: viajando, dejaban su color vacío y cruzaban por encima de los textos. */
+:root:active-view-transition-type(order) .ranked {
+  .shot {
+    view-transition-name: none !important;
+  }
+
+  .card {
+    view-transition-name: var(--place);
+    view-transition-class: place;
+    background: var(--color-background);
+  }
+}
+
+::view-transition-group(.place) {
+  overflow: clip;
+}
+
+::view-transition-old(.place) {
+  animation: none;
+}
+
+::view-transition-new(.place) {
+  animation: sweep-over 0.5s var(--ease-glide);
+}
+
 /* Las fotos tienen distinta forma: la moto no se deforma, y se apoya siempre abajo. */
 ::view-transition-old(.bike),
 ::view-transition-new(.bike) {
@@ -743,16 +768,30 @@
   }
 }
 
+/* El final también hay que decirlo: de un recorte a ninguno no hay pasos intermedios, y sería un corte. */
 @keyframes unroll {
   from {
     clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes sweep-over {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
-  ::view-transition-new(*) {
+  ::view-transition-new(*),
+  ::view-transition-new(.place) {
     animation: none;
   }
 }

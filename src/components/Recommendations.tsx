@@ -128,22 +128,26 @@ export default function Recommendations({ result, baseUrl }: Props) {
                 </label>
               ))}
             </fieldset>
-            <fieldset>
-              <legend>Ordenar por</legend>
-              {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
-                ({ key, label }) => (
-                  <label key={label} className="pick">
-                    <input
-                      type="radio"
-                      name="order"
-                      checked={order === key}
-                      onChange={() => transition(() => setOrder(key))}
-                    />
-                    <span>{label}</span>
-                  </label>
-                ),
-              )}
-            </fieldset>
+            <div className="orders">
+              <fieldset>
+                <legend>Ordenar por</legend>
+                {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
+                  ({ key, label }) => (
+                    <label key={label} className="pick">
+                      <input
+                        type="radio"
+                        name="order"
+                        checked={order === key}
+                        onChange={() =>
+                          transition(() => setOrder(key), 'order')
+                        }
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ),
+                )}
+              </fieldset>
+            </div>
           </div>
           {isTable ? (
             <section
@@ -218,6 +222,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   isEager={index < 2}
                   isTravelling
                   first={order}
+                  place={index}
                 >
                   <Reasons {...candidate} criteria={criteria} first={order} />
                 </BikeCard>

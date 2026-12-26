@@ -118,7 +118,12 @@ const url = new URL(Astro.url.pathname, Astro.site);
         });
       }
       // El aviso de cada foto no sube por la página ni llega a la ventana: solo se oye al bajar por el documento.
-      document.addEventListener('load', ({ target }) => target.closest?.('.shot')?.setAttribute('data-loaded', ''), true);
+      document.addEventListener('load', ({ target }) => {
+        const shot = target.closest?.('.shot');
+        const show = () => shot.setAttribute('data-loaded', '');
+        // Cargada no es pintada: se descodifica ya, antes de que asome, y la sombra espera a que lo esté.
+        if (shot) target.decode().then(show, show);
+      }, true);
       // Al volver, la moto necesita su sitio en la lista: se espera a leer la página entera antes de pintar.
       if (window.navigation?.activation?.navigationType === 'traverse')
         document.head.append(

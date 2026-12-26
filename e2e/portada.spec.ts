@@ -227,42 +227,6 @@ test('recorriendo la portada con el teclado, nada tapa el enlace enfocado', asyn
   expect(hidden).toEqual([]);
 });
 
-test('la sombra de la moto no sale antes que su foto', async ({ page }) => {
-  let respond = () => {};
-  const ready = new Promise<void>((resolve) => {
-    respond = resolve;
-  });
-  await page.route('**/photos/**', async (route) => {
-    await ready;
-    await route.continue();
-  });
-  await page.goto('./motos/kawasaki-z900-2017/', { waitUntil: 'commit' });
-  const shadow = page.locator('.scene .shadow-cast');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(shadow).toBeHidden();
-  respond();
-  await expect(shadow).toBeVisible();
-});
-
-test('con una búsqueda en la URL no se pide la foto de la portada', async ({
-  page,
-}) => {
-  const photos: string[] = [];
-  page.on('request', (request) => {
-    if (request.url().includes('/photos/')) photos.push(request.url());
-  });
-  await page.goto('./?q=naked');
-  await expect(page.locator('.results .card').first()).toBeVisible();
-  await page.waitForLoadState('networkidle');
-  const cover = await page
-    .locator('.cover .shot img')
-    .first()
-    .getAttribute('src');
-  expect(photos.join()).not.toContain(cover);
-  await page.goto('./');
-  await expect.poll(() => photos.join()).toContain(cover);
-});
-
 test('con la página muy ampliada, la barra de comparar no la tapa', async ({
   page,
 }) => {

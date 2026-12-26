@@ -75,3 +75,26 @@ it('marca las filas en las que ninguna moto se distingue', () => {
   expect(isSame('Depósito')).toBe('true');
   expect(isSame('Potencia')).toBe('false');
 });
+
+// La cifra y su unidad se separan para que la señal no caiga sola a otra línea: por el camino no puede perderse nada.
+it('escribe entero cada dato, con unidad, con paréntesis o sin cifra', () => {
+  render(
+    <ComparisonTable
+      baseUrl="/"
+      {...compare([
+        bike('A', { powerKw: 92.2, priceEur: 10599, cylinders: 4 }),
+        bike('B', { powerKw: 54, consumptionL100Km: 4.3 }),
+      ])}
+    />,
+  );
+  const cells = screen.getAllByRole('cell').map((cell) => cell.textContent);
+  for (const text of [
+    '125 CV (92,2 kW) (la mejor)',
+    '73 CV (54 kW)',
+    '10.599 €',
+    '4,3 l/100 km',
+    '4',
+    'Sin dato',
+  ])
+    expect(cells).toContain(text);
+});

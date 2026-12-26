@@ -162,6 +162,17 @@
     }
   }
 
+  /* Con el ratón encima, la moto avanza un poco, como en los tipos y en los duelos. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card .shot {
+      transition: translate 0.5s var(--ease-glide);
+    }
+
+    .card:has(:is(h2, h3) a:hover) .tile:not(.tone-photo) > .shot {
+      translate: -4%;
+    }
+  }
+
   .years {
     color: var(--color-muted-foreground);
     font-size: 0.9375rem;

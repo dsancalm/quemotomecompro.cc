@@ -250,6 +250,27 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
+  /* En el móvil, una fila por tipo que se desliza: en dos columnas, una marca grande no se acababa nunca. */
+  @media (max-width: 48rem) {
+    .type:not(.few) > :global(.cards:has(> :nth-child(3))) {
+      grid-template-columns: none;
+      grid-auto-columns: min(44%, 15rem);
+      grid-auto-flow: column;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+
+      :global(.card) {
+        scroll-snap-align: start;
+      }
+
+      :global(.card:not(:first-child) .about) {
+        padding-left: 0.75rem;
+      }
+    }
+  }
+
   summary {
     font-size: 0.9375rem;
   }

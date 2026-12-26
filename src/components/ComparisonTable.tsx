@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { IndexedBike } from '~/catalog/schema';
 import { yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
@@ -51,15 +52,15 @@ export default function ComparisonTable({
                     data-missing={values[index] === undefined}
                     className="first-letter:uppercase"
                   >
-                    {values[index]?.replace(/ (?=k[Wm])/g, '\u00a0') ??
-                      'Sin dato'}
-                    {best.includes(index) && (
-                      <>
+                    <Value text={values[index] ?? 'Sin dato'}>
+                      {best.includes(index) && (
                         <svg viewBox="0 0 20 20" aria-hidden="true">
                           <path d="M4 10.5l4 4 8-9" />
                         </svg>
-                        <span className="sr-only"> (la mejor)</span>
-                      </>
+                      )}
+                    </Value>
+                    {best.includes(index) && (
+                      <span className="sr-only"> (la mejor)</span>
                     )}
                   </td>
                 ))}
@@ -69,6 +70,31 @@ export default function ComparisonTable({
         </table>
       </section>
     </div>
+  );
+}
+
+/** La señal va pegada a la cifra; lo que hay entre paréntesis, «(92,2 kW)», puede bajar a otra línea. */
+function Value({ text, children }: { text: string; children: ReactNode }) {
+  const [, figure, unit, aside] =
+    /^([\d.,]+) ([^(]+?)( \(.+\))?$/.exec(text) ?? [];
+  if (!figure)
+    return (
+      <>
+        {text}
+        {children}
+      </>
+    );
+  return (
+    <>
+      <span className="value">
+        {figure}{' '}
+        <small>
+          {unit}
+          {children}
+        </small>
+      </span>
+      {aside && <small className="aside">{aside}</small>}
+    </>
   );
 }
 

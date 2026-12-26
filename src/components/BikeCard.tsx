@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { cardFigures, type FigureSpec } from '~/bike/figures';
 import { describeLicense } from '~/catalog/licenses';
 import { photoAuthor } from '~/catalog/names';
@@ -16,6 +16,8 @@ interface Props {
   action?: ReactNode;
   /** La cifra que va delante: por la que se ordena. */
   first?: FigureSpec | undefined;
+  /** Su puesto en la lista: al reordenar, la moto nueva tapa ahí a la que había. */
+  place?: number;
   /** Lo que se dice de esta moto y no de las demás. */
   children?: ReactNode;
 }
@@ -42,10 +44,18 @@ export default function BikeCard({
   isTravelling = false,
   action,
   first,
+  place,
   children,
 }: Props) {
   return (
-    <li className="card">
+    <li
+      className="card"
+      style={
+        place === undefined
+          ? undefined
+          : ({ '--place': `place-${place}` } as CSSProperties)
+      }
+    >
       <BikeShot
         bike={bike}
         baseUrl={baseUrl}
