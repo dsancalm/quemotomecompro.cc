@@ -5,6 +5,7 @@
   "model": "900 Sei",
   "yearFrom": 1990,
   "yearTo": 1992,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 906,

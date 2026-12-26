@@ -53,6 +53,7 @@
   "model": "Password",
   "yearFrom": 2005,
   "yearTo": 2011,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 250,

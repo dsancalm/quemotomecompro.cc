@@ -90,9 +90,16 @@ export async function findSeats(
     .sort((a, b) => (b.registrations ?? 0) - (a.registrations ?? 0));
   if (!missing.length) return;
   const pages = await fetchSheetPages();
+  const models = new Set(bikes.map((b) => `${b.brand} ${squash(b.model)}`));
+  /** «V-Strom 800DE» también responde a «V-Strom 800», pero la DE tiene ficha propia. */
+  const isOfAnother = (bike: Bike, { names: [own = ''] }: SheetPage) =>
+    own !== squash(bike.model) && models.has(`${bike.brand} ${own}`);
   for (const bike of missing) {
     let found: Seats[string] = null;
-    for (const { url } of pagesFor(bike, pages).slice(0, MAX_PAGES)) {
+    const ownPages = pagesFor(bike, pages).filter(
+      (page) => !isOfAnother(bike, page),
+    );
+    for (const { url } of ownPages.slice(0, MAX_PAGES)) {
       await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
       const sheet = await fetchSheet(url).catch(orUndefined);
       if (!sheet?.seatHeightMm || !describes(bike, sheet)) continue;

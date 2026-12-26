@@ -4,7 +4,7 @@
   "brand": "Fantic",
   "model": "Caballero 125",
   "yearFrom": 2018,
-  "yearTo": 2019,
+  "yearTo": 2020,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -15,7 +15,7 @@
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 39,
+  "registrations": 78,
   "photo": {
    "file": "fantic-caballero125.webp",
    "author": "Saggittarius A",
@@ -35,18 +35,21 @@
   "brand": "Fantic",
   "model": "Caballero 500",
   "yearFrom": 2018,
-  "yearTo": 2020,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
+   "cylinders": 1,
    "powerKw": 28.3,
    "weightKg": 157,
-   "wheelbaseMm": 1423,
-   "co2GKm": 80,
-   "consumptionL100Km": 3.5
+   "wheelbaseMm": 1432,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 162,
+   "priceEur": 8249
   },
-  "registrations": 18,
+  "registrations": 616,
   "photo": {
    "file": "fantic-caballero500.webp",
    "author": "AVMOTO",
@@ -58,6 +61,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  }

@@ -751,10 +751,10 @@
   },
   "registrations": 175,
   "photo": {
-   "file": "ducati-996.webp",
-   "author": "TaurusEmerald",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_Ducati_996_The_Matrix_Reloaded_Petersen_Automotive_Museum.jpg"
+   "file": "ducati-996-2000.webp",
+   "author": "StealthFX at German Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_996_2000.jpg"
   },
   "sources": [
    {
@@ -862,7 +862,6 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 119,
    "weightKg": 207,
    "wheelbaseMm": 1410
   },
@@ -1430,7 +1429,6 @@
    "cylinders": 2,
    "cooling": "air",
    "finalDrive": "chain",
-   "powerKw": 83,
    "weightKg": 209,
    "wheelbaseMm": 1440,
    "topSpeedKmh": 210

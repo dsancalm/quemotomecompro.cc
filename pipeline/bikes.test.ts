@@ -290,4 +290,84 @@ describe('toBikes', () => {
     delete empty.displacementCc;
     expect(toBikes({ dgt: rows, rdw: [] }, [empty])).toEqual([]);
   });
+
+  it('reconoce por la ficha técnica una fila sin nombre, salvo que encaje con dos motos', () => {
+    const caballero = {
+      brand: 'FANTIC MOTOR',
+      displacementCc: 449,
+      powerKw: 30,
+      weightKg: 157,
+      wheelbaseMm: 1432,
+    };
+    const named = row({ ...caballero, model: 'CA50' });
+    const nameless = row({ ...caballero, model: '---', year: 2021 });
+    const other = row({ ...caballero, model: 'FC 125', displacementCc: 450 });
+    const published = (rows: Observation[]) =>
+      toBikes({ dgt: rows, rdw: [] }, []).map((bike) => [
+        bike.model,
+        bike.registrations,
+      ]);
+    expect(published([named, nameless])).toEqual([['Caballero 500', 200]]);
+    expect(published([named, row({ ...nameless, weightKg: 110 })])).toEqual([
+      ['Caballero 500', 100],
+    ]);
+    expect(published([named, other, nameless])).toContainEqual([
+      'Caballero 500',
+      100,
+    ]);
+  });
+
+  it('no cuenta dos veces una fila sin nombre que ya reconoce una regla', () => {
+    const e300 = {
+      brand: 'SEGWAY',
+      model: '---',
+      fuel: 'electric' as const,
+      displacementCc: 0,
+      powerKw: 5,
+      weightKg: 130,
+      wheelbaseMm: 1370,
+      year: 2023,
+    };
+    const [bike] = toBikes({ dgt: [row(e300)], rdw: [] }, []);
+    expect(bike).toMatchObject({ model: 'E300SE', registrations: 100 });
+  });
+
+  it('la Cota que Honda matricula a su nombre es una Montesa', () => {
+    const cota = { model: 'COTA 4RT', displacementCc: 259 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...cota, brand: 'HONDA' }),
+          row({ ...cota, brand: 'MONTESA' }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes).toMatchObject([{ brand: 'Montesa', registrations: 200 }]);
+  });
+
+  it('no da por fabricada en 2016 una clásica que se rematricula', () => {
+    const sherpa = { brand: 'BULTACO', model: 'SHERPA T 350', year: 2016 };
+    expect(toBikes({ dgt: [row(sherpa)], rdw: [] }, [])).toEqual([]);
+  });
+
+  it('quita el peso de una moto grande anotado con los 75 kg del conductor', () => {
+    const streetfighter = { brand: 'DUCATI', model: 'STREETFIGHTER V4' };
+    const weights = (extra: number) =>
+      toBikes(
+        {
+          dgt: [
+            row({ ...streetfighter, year: 2020, weightKg: 200 }),
+            row({ ...streetfighter, year: 2021, weightKg: 200 }),
+            row({ ...streetfighter, year: 2022, weightKg: 200 + extra }),
+            row({ ...streetfighter, year: 2023, weightKg: 200 + extra }),
+          ],
+          rdw: [],
+        },
+        [],
+      ).map(({ specs }) => specs.weightKg);
+    expect(weights(75)).toEqual([200, undefined]);
+    expect(weights(68)).toEqual([200, 268]);
+  });
 });

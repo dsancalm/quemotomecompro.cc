@@ -28,6 +28,7 @@
   "model": "ZN125T-22",
   "yearFrom": 2014,
   "yearTo": 2019,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -50,6 +51,7 @@
   "model": "ZN125T-Y",
   "yearFrom": 2018,
   "yearTo": 2024,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

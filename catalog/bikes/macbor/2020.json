@@ -86,6 +86,7 @@
   "model": "Fun 125",
   "yearFrom": 2021,
   "yearTo": 2025,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

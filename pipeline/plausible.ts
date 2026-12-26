@@ -47,18 +47,22 @@ const isPlausibleCo2 = (co2: number, cc: number) =>
   co2 >= 25 + Math.min(cc, 750) * 0.07 && co2 <= 65 + cc * 0.2;
 
 /** Una enduro de 450 se homologa con 10 kW para pasar la prueba y se vende con 40. Las de calle de 600 dan menos por centímetro. */
-const OFF_ROAD = new Set(['enduro', 'cross', 'supermoto', 'trial']);
-const isRestricted = (category: Bike['category'], kw: number, cc: number) =>
+export const OFF_ROAD = new Set(['enduro', 'cross', 'supermoto', 'trial']);
+export const isRestricted = (
+  category: Bike['category'],
+  kw: number,
+  cc: number,
+) =>
   OFF_ROAD.has(category ?? '')
     ? cc >= 100 && kw < cc * (cc < 350 ? 0.06 : cc < 600 ? 0.05 : 0.04)
     : cc >= 100 && cc <= 700 && kw < cc * 0.03;
 
-/** Con más peso, una enduro ligera lleva anotado al conductor. */
+/** Con más peso, una enduro lleva anotado al conductor. */
 const isRidden = (category: Bike['category'], kg: number, cc: number) =>
   OFF_ROAD.has(category ?? '') &&
   cc > 0 &&
-  cc <= 300 &&
-  kg > 150 &&
+  cc <= 500 &&
+  kg > (cc <= 300 ? 150 : 180) &&
   kg < Infinity;
 
 /** Entre lleno y en seco hay al menos el combustible, que pesa unos 0,75 kg por litro. */

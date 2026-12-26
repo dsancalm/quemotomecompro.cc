@@ -10,16 +10,22 @@
   "specs": {
    "displacementCc": 125,
    "powerKw": 11,
+   "seatHeightMm": 920,
    "wheelbaseMm": 1435,
-   "co2GKm": 46,
-   "consumptionL100Km": 2
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
   },
-  "registrations": 213,
+  "registrations": 539,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/rr-4t-125-r",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -68,36 +74,6 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "beta-xtrainer-300-2021",
-  "brand": "Beta",
-  "model": "Xtrainer 300",
-  "yearFrom": 2021,
-  "yearTo": 2025,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "weightKg": 115,
-   "seatHeightMm": 910,
-   "wheelbaseMm": 1490,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8
-  },
-  "registrations": 440,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/beta/xtrainer-300-2025",
-    "license": "Cita con enlace"
    }
   ]
  }

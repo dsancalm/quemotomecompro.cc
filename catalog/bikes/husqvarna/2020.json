@@ -104,76 +104,6 @@
   ]
  },
  {
-  "id": "husqvarna-fe-250-2024",
-  "brand": "Husqvarna",
-  "model": "FE 250",
-  "yearFrom": 2024,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1489,
-   "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "topSpeedKmh": 105,
-   "priceEur": 13699
-  },
-  "registrations": 143,
-  "photo": {
-   "file": "husqvarna-fe250.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_250_Jordi_Bordoy_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-fe-501-2020",
-  "brand": "Husqvarna",
-  "model": "FE 501",
-  "yearFrom": 2020,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 510,
-   "cylinders": 1,
-   "weightKg": 120,
-   "wheelbaseMm": 1489,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 114,
-   "priceEur": 13830
-  },
-  "registrations": 236,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "husqvarna-fr-450-rally-2020",
   "brand": "Husqvarna",
   "model": "FR 450 Rally",
@@ -494,7 +424,7 @@
   "brand": "Husqvarna",
   "model": "TE 300",
   "yearFrom": 2023,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -508,7 +438,7 @@
    "topSpeedKmh": 100,
    "priceEur": 13465
   },
-  "registrations": 924,
+  "registrations": 1252,
   "photo": {
    "file": "husqvarna-te300.webp",
    "author": "802xr",
@@ -529,50 +459,6 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2025",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "husqvarna-te-300-2026",
-  "brand": "Husqvarna",
-  "model": "TE 300",
-  "yearFrom": 2026,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 112,
-   "seatHeightMm": 952,
-   "wheelbaseMm": 1489,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7,
-   "topSpeedKmh": 88,
-   "priceEur": 15099
-  },
-  "registrations": 328,
-  "photo": {
-   "file": "husqvarna-te300.webp",
-   "author": "802xr",
-   "license": "CC-BY-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE300.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2026",
     "license": "Cita con enlace"
    }
   ]

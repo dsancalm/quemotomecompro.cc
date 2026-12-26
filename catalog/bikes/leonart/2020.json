@@ -74,6 +74,7 @@
   "model": "Tracker 125",
   "yearFrom": 2022,
   "yearTo": 2026,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

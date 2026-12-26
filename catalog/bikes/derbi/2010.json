@@ -199,6 +199,76 @@
   ]
  },
  {
+  "id": "derbi-senda-r-125-2014",
+  "brand": "Derbi",
+  "model": "Senda R 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-sm-125-2015",
+  "brand": "Derbi",
+  "model": "Senda SM 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 8.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "derbi-sendasm125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derbi_Senda_DRD_125_4T_4V_SM.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi Senda",
+    "url": "https://en.wikipedia.org/wiki/Derbi_Senda",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "derbi-sonar-125-2014",
   "brand": "Derbi",
   "model": "Sonar 125",
@@ -213,6 +283,29 @@
    "wheelbaseMm": 1325
   },
   "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-terra-125-2015",
+  "brand": "Derbi",
+  "model": "Terra 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 12,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

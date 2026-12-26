@@ -137,6 +137,7 @@
   "model": "LF125T-19",
   "yearFrom": 2013,
   "yearTo": 2017,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -165,6 +166,7 @@
   "model": "LF125T-9L",
   "yearFrom": 2014,
   "yearTo": 2016,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -209,6 +211,7 @@
   "model": "LF250-B",
   "yearFrom": 2014,
   "yearTo": 2018,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,

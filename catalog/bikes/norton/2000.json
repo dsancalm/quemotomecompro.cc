@@ -5,6 +5,7 @@
   "model": "961 Commando",
   "yearFrom": 2006,
   "yearTo": 2026,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 961,

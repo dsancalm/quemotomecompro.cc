@@ -1,64 +1,11 @@
 [
  {
-  "id": "vertigo-combat-250-2023",
-  "brand": "Vertigo",
-  "model": "Combat 250",
-  "yearFrom": 2023,
-  "yearTo": 2026,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 247,
-   "weightKg": 74,
-   "wheelbaseMm": 1315,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8
-  },
-  "registrations": 23,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "vertigo-combat-300-2023",
-  "brand": "Vertigo",
-  "model": "Combat 300",
-  "yearFrom": 2023,
-  "yearTo": 2025,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 294,
-   "weightKg": 74,
-   "wheelbaseMm": 1315,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9
-  },
-  "registrations": 71,
-  "photo": {
-   "file": "vertigo-combat300.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_Combat_300cc_2017.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "vertigo-linko-125-2023",
   "brand": "Vertigo",
   "model": "Linko 125",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

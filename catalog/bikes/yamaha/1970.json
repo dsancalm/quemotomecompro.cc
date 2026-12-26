@@ -5,6 +5,7 @@
   "model": "RS-100T",
   "yearFrom": 1977,
   "yearTo": 2005,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 97,

@@ -5,6 +5,7 @@
   "model": "MILANO 125",
   "yearFrom": 2018,
   "yearTo": 2021,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -29,6 +30,7 @@
   "model": "TEMPEST",
   "yearFrom": 2018,
   "yearTo": 2021,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -53,6 +55,7 @@
   "model": "VIENNA",
   "yearFrom": 2018,
   "yearTo": 2020,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

@@ -402,10 +402,10 @@
   },
   "registrations": 839,
   "photo": {
-   "file": "yamaha-mt09.webp",
-   "author": "Kuro202",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+   "file": "yamaha-mt09-2013.webp",
+   "author": "TheMalsa",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-09_2014.jpg"
   },
   "sources": [
    {
@@ -541,10 +541,10 @@
   },
   "registrations": 3364,
   "photo": {
-   "file": "yamaha-mt09.webp",
-   "author": "Kuro202",
+   "file": "yamaha-mt09-2017.webp",
+   "author": "Thesupermat",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-09_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
   },
   "sources": [
    {
@@ -884,10 +884,10 @@
   },
   "registrations": 201,
   "photo": {
-   "file": "yamaha-nikengt.webp",
-   "author": "Llann Wé²",
+   "file": "yamaha-nikengt-2019.webp",
+   "author": "さぱしあ",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:W9749_Yamaha_Niken_GT_Landreau_Briace_ACAL2026_20260607_144458822PXL.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Niken_GT_Tokyo_Motorcycle_Show_2019.jpg"
   },
   "sources": [
    {
@@ -973,10 +973,10 @@
   },
   "registrations": 330,
   "photo": {
-   "file": "yamaha-nmax155.webp",
+   "file": "yamaha-nmax155-2018.webp",
    "author": "オーバードライブ83",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Yamaha_NMAX_155_ABS_(20200810)_01.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Yamaha_NMAX_155_ABS_(20200810)_02.jpg"
   },
   "sources": [
    {
@@ -988,29 +988,6 @@
     "name": "Wikipedia (ja): ヤマハ・NMAX",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNMAX",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-rd500-2016",
-  "brand": "Yamaha",
-  "model": "RD500",
-  "yearFrom": 2016,
-  "yearTo": 2019,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 499,
-   "powerKw": 64.2,
-   "weightKg": 200,
-   "wheelbaseMm": 1375
-  },
-  "registrations": 5,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -1136,6 +1113,7 @@
   "model": "T-150",
   "yearFrom": 2015,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149.7,
@@ -1713,6 +1691,36 @@
   ]
  },
  {
+  "id": "yamaha-vity-125-2014",
+  "brand": "Yamaha",
+  "model": "Vity 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.4,
+   "weightKg": 110,
+   "wheelbaseMm": 1250,
+   "priceEur": 2725
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "yamaha-wr125r-2015",
   "brand": "Yamaha",
   "model": "WR125R",
@@ -1750,92 +1758,11 @@
   ]
  },
  {
-  "id": "yamaha-wr250f-2018",
-  "brand": "Yamaha",
-  "model": "WR250F",
-  "yearFrom": 2018,
-  "yearTo": 2018,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 119,
-   "wheelbaseMm": 1480,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5,
-   "priceEur": 11249
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha WR250F",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_WR250F",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-wr450f-2013",
-  "brand": "Yamaha",
-  "model": "WR450F",
-  "yearFrom": 2013,
-  "yearTo": 2014,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 129,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 94,
-   "priceEur": 10498
-  },
-  "registrations": 43,
-  "photo": {
-   "file": "yamaha-wr450f.webp",
-   "author": "Jamesm113",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha WR450F",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "yamaha-wr450f-2015",
   "brand": "Yamaha",
   "model": "WR450F",
   "yearFrom": 2015,
-  "yearTo": 2015,
+  "yearTo": 2022,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1843,100 +1770,14 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "weightKg": 129,
-   "wheelbaseMm": 1475,
-   "topSpeedKmh": 94,
-   "priceEur": 10498
-  },
-  "registrations": 57,
-  "photo": {
-   "file": "yamaha-wr450f.webp",
-   "author": "Jamesm113",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha WR450F",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-wr450f-2016",
-  "brand": "Yamaha",
-  "model": "WR450F",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 123,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 94,
-   "priceEur": 10497
-  },
-  "registrations": 27,
-  "photo": {
-   "file": "yamaha-wr450f.webp",
-   "author": "Jamesm113",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha WR450F",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-wr450f-2017",
-  "brand": "Yamaha",
-  "model": "WR450F",
-  "yearFrom": 2017,
-  "yearTo": 2019,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 129,
+   "weightKg": 125,
    "wheelbaseMm": 1480,
    "co2GKm": 114,
    "consumptionL100Km": 4.9,
-   "topSpeedKmh": 100,
-   "priceEur": 9890
+   "topSpeedKmh": 94,
+   "priceEur": 10498
   },
-  "registrations": 10,
+  "registrations": 159,
   "photo": {
    "file": "yamaha-wr450f.webp",
    "author": "Jamesm113",
@@ -2144,7 +1985,7 @@
    "topSpeedKmh": 138,
    "priceEur": 7198
   },
-  "registrations": 25580,
+  "registrations": 25597,
   "photo": {
    "file": "yamaha-xmax300.webp",
    "author": "Chanokchon",
@@ -2677,6 +2518,36 @@
   ]
  },
  {
+  "id": "yamaha-ybr250-2014",
+  "brand": "Yamaha",
+  "model": "YBR250",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 15.7,
+   "weightKg": 154,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YBR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYBR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "yamaha-ys125-2017",
   "brand": "Yamaha",
   "model": "YS125",
@@ -2733,10 +2604,10 @@
    "displacementCc": 449
   },
   "photo": {
-   "file": "yamaha-yz450f.webp",
+   "file": "yamaha-yz450f-2010.webp",
    "author": "PekePON",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZ450F_2010-1_Yamaha_Communication_Plaza.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZ450F_2010-2_Yamaha_Communication_Plaza.jpg"
   },
   "sources": [
    {
@@ -2772,6 +2643,7 @@
   "model": "YZ450FX",
   "yearFrom": 2019,
   "yearTo": 2020,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 450,
@@ -3066,10 +2938,10 @@
   },
   "registrations": 326,
   "photo": {
-   "file": "yamaha-yzfr6.webp",
-   "author": "Rainmaker47",
+   "file": "yamaha-yzfr6-2017.webp",
+   "author": "Kuro202",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Yamaha_YZF-R6-0.jpg"
   },
   "sources": [
    {

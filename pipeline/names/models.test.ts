@@ -31,6 +31,14 @@ describe('withoutBrand', () => {
 });
 
 describe('resolveModel', () => {
+  it('sabe el tipo de una moto aunque ninguna regla la nombre', () => {
+    expect(resolveModel('Next', 'NX2 125I', 2025)).toMatchObject({
+      category: 'scooter',
+      known: false,
+    });
+    expect(resolveModel('Next', 'NX9', 2025)).not.toHaveProperty('category');
+  });
+
   it('convierte un código de homologación en el nombre que se vende', () => {
     expect(resolveModel('Yamaha', 'MTN690-U', 2023)).toEqual({
       name: 'MT-07',

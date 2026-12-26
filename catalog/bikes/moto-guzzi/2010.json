@@ -16,9 +16,9 @@
    "co2GKm": 222,
    "consumptionL100Km": 9.6,
    "topSpeedKmh": 195,
-   "priceEur": 22851
+   "priceEur": 20894
   },
-  "registrations": 30,
+  "registrations": 36,
   "photo": {
    "file": "motoguzzi-audace.webp",
    "author": "Ichats",
@@ -183,13 +183,13 @@
    "cylinders": 2,
    "powerKw": 71,
    "weightKg": 346,
-   "wheelbaseMm": 1685,
+   "wheelbaseMm": 1690,
    "co2GKm": 191,
    "consumptionL100Km": 8.3,
    "topSpeedKmh": 190,
-   "priceEur": 23063
+   "priceEur": 22495
   },
-  "registrations": 22,
+  "registrations": 49,
   "photo": {
    "file": "motoguzzi-california1400touring.webp",
    "author": "CheminduCret",
@@ -345,7 +345,7 @@
   "brand": "Moto Guzzi",
   "model": "Stelvio 1200",
   "yearFrom": 2010,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -360,10 +360,12 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1540,
    "tankL": 32,
+   "co2GKm": 138,
+   "consumptionL100Km": 6,
    "topSpeedKmh": 220,
    "priceEur": 15988
   },
-  "registrations": 109,
+  "registrations": 174,
   "photo": {
    "file": "motoguzzi-stelvio1200.webp",
    "author": "Retired electrician",
@@ -791,10 +793,10 @@
   },
   "registrations": 861,
   "photo": {
-   "file": "motoguzzi-v85tt.webp",
-   "author": "AVMOTO",
+   "file": "motoguzzi-v85tt-2019.webp",
+   "author": "Cjp24",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_V85TT_2025.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_TT,_2020_(2).jpg"
   },
   "sources": [
    {

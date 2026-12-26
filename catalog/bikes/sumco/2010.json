@@ -5,6 +5,7 @@
   "model": "Dingo 125",
   "yearFrom": 2014,
   "yearTo": 2017,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -75,6 +76,7 @@
   "model": "Saiga 125",
   "yearFrom": 2017,
   "yearTo": 2021,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -99,6 +101,7 @@
   "model": "Skymax 125",
   "yearFrom": 2019,
   "yearTo": 2024,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -130,7 +133,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1374
   },
-  "registrations": 20,
+  "registrations": 28,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -152,7 +155,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1374
   },
-  "registrations": 31,
+  "registrations": 40,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -189,6 +192,7 @@
   "model": "ZN125T-30A",
   "yearFrom": 2017,
   "yearTo": 2021,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

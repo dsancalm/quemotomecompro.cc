@@ -25,11 +25,37 @@
   ]
  },
  {
+  "id": "wottan-gp1-125-2025",
+  "brand": "Wottan",
+  "model": "GP1 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.6,
+   "weightKg": 168,
+   "wheelbaseMm": 1400,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
   "id": "wottan-gp2-125-2020",
   "brand": "Wottan",
   "model": "GP2 125",
   "yearFrom": 2020,
   "yearTo": 2023,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

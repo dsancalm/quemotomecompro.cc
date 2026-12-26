@@ -111,4 +111,28 @@ describe('toGenerations', () => {
       [2016, 2017],
     ]);
   });
+
+  it('una moto suelta de años antes no borra la serie que viene después', () => {
+    const old = row(1995, { units: 1 });
+    const series = [row(2012, { units: 12 }), row(2013, { units: 9 })];
+    expect(years([old, ...series])).toContainEqual([2012, 2013]);
+    // Al revés, las pocas de después son motos viejas que se rematriculan.
+    expect(years([row(1995), row(2012, { units: 21 })])).toEqual([
+      [1995, 1995],
+    ]);
+  });
+
+  it('no parte una enduro porque un año se homologue limitada', () => {
+    const enduro = { displacementCc: 450, weightKg: 120 };
+    const rows = [2014, 2015, 2016, 2017].map((year) =>
+      row(year, { ...enduro, powerKw: year < 2016 ? 38 : 10 }),
+    );
+    expect(toGenerations(rows, 'enduro')).toHaveLength(1);
+    expect(toGenerations(rows)).toHaveLength(2);
+    // De 49 a 55 kW es otro motor también en una enduro.
+    const bigger = [2015, 2016, 2017, 2018].map((year) =>
+      row(year, { displacementCc: 690, powerKw: year < 2017 ? 49 : 55 }),
+    );
+    expect(toGenerations(bigger, 'enduro')).toHaveLength(2);
+  });
 });

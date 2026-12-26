@@ -334,50 +334,6 @@
   ]
  },
  {
-  "id": "ktm-250-exc-f-2024",
-  "brand": "KTM",
-  "model": "250 EXC-F",
-  "yearFrom": 2024,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "seatHeightMm": 963,
-   "wheelbaseMm": 1488,
-   "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "topSpeedKmh": 105,
-   "priceEur": 14149
-  },
-  "registrations": 302,
-  "photo": {
-   "file": "ktm-250excf.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2026",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
   "id": "ktm-300-exc-2023",
   "brand": "KTM",
   "model": "300 EXC",
@@ -668,38 +624,6 @@
   "brand": "KTM",
   "model": "450 Rally Replica",
   "yearFrom": 2020,
-  "yearTo": 2023,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 140,
-   "wheelbaseMm": 1531,
-   "co2GKm": 82,
-   "consumptionL100Km": 3.6,
-   "topSpeedKmh": 100,
-   "priceEur": 10403
-  },
-  "registrations": 46,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-450-rally-replica-2024",
-  "brand": "KTM",
-  "model": "450 Rally Replica",
-  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -711,9 +635,9 @@
    "co2GKm": 77,
    "consumptionL100Km": 3.3,
    "topSpeedKmh": 100,
-   "priceEur": 45982
+   "priceEur": 36153
   },
-  "registrations": 50,
+  "registrations": 96,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

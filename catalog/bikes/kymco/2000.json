@@ -215,6 +215,7 @@
   "model": "S4",
   "yearFrom": 2002,
   "yearTo": 2007,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 251,

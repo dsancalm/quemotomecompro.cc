@@ -4,18 +4,18 @@
   "brand": "TM Racing",
   "model": "300 2T",
   "yearFrom": 2009,
-  "yearTo": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 293,
    "cylinders": 1,
-   "powerKw": 9,
    "weightKg": 115,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 104,
    "priceEur": 5490
   },
-  "registrations": 44,
+  "registrations": 55,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -35,6 +35,7 @@
   "model": "400 4T",
   "yearFrom": 2001,
   "yearTo": 2004,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 400,
@@ -58,6 +59,7 @@
   "model": "530 F",
   "yearFrom": 2004,
   "yearTo": 2008,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 528,

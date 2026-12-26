@@ -23,9 +23,13 @@ export interface Model {
 }
 
 /** Un grupo matricula con su nombre motos de sus otras marcas. */
-const GROUPS = new Set(['Piaggio', 'KTM', 'Keeway', 'Ural']);
+const GROUPS = new Set(['Piaggio', 'KTM', 'Keeway', 'Ural', 'Honda']);
 const GROUP_BRAND =
-  /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi|Husaberg|Husqvarna|Morbidelli|Benelli|Ariic|Dnepr) (?=.)/i;
+  /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi|Husaberg|Husqvarna|Morbidelli|Benelli|Ariic|Dnepr|Montesa(?= Cota)) (?=.)/i;
+
+/** Clásicas de los setenta y ochenta que la DGT anota como nuevas al rematricularlas. */
+const REREGISTERED =
+  /^(Bultaco |Montesa Cota (247|315|348|349)$|Yamaha RD500)/i;
 
 function resolve({ brand: raw, model, year }: Observation) {
   const brand = canonicalBrand(raw);
@@ -35,6 +39,7 @@ function resolve({ brand: raw, model, year }: Observation) {
   if (!known && (NAMELESS.test(found) || canonicalBrand(found)))
     return undefined;
   if (NOT_A_MOTORCYCLE.test(`${brand} ${found}`)) return undefined;
+  if (year >= 2014 && REREGISTERED.test(`${brand} ${found}`)) return undefined;
   const [prefix, member] =
     (GROUPS.has(brand) && resolved.name.match(GROUP_BRAND)) || [];
   if (!prefix || !member) return { brand, ...resolved };
@@ -49,10 +54,7 @@ export function groupModels(
   const models = new Map<string, Model>();
   const rows = Object.entries(registries)
     .flatMap(([registry, observations]) =>
-      observations.map((row) => ({
-        ...dropRowTypos(row),
-        registry: registry as Registry,
-      })),
+      observations.map((row) => ({ ...row, registry: registry as Registry })),
     )
     .sort((a, b) => b.units - a.units);
   for (const row of rows) {
@@ -67,7 +69,48 @@ export function groupModels(
   }
   moveToSized(models);
   moveToFullName(models);
+  addNameless(
+    models,
+    rows.filter((row) => NAMELESS.test(row.model) && !resolve(row)),
+  );
+  // Después: el peso sin baterías, que no se publica, también dice qué modelo es.
+  for (const model of models.values())
+    model.rows = model.rows.map((row) => ({
+      ...dropRowTypos(row),
+      registry: row.registry,
+    }));
   return [...models.values()];
+}
+
+/** Con menos unidades o menos parte de ellas, la coincidencia no dice qué modelo es. */
+const MIN_MATCH = { units: 3, share: 0.9 };
+
+/** «---» con la cilindrada, el peso y la batalla de la Caballero 500 es una Caballero 500. */
+function addNameless(models: Map<string, Model>, rows: Model['rows']): void {
+  const keyOf = ({ brand, weightKg }: Observation) =>
+    `${canonicalBrand(brand)} ${weightKg}`;
+  const named = Map.groupBy(
+    [...models.values()]
+      .filter(({ known }) => known)
+      .flatMap((model) => model.rows.map((row) => ({ model, row }))),
+    ({ row }) => keyOf(row),
+  );
+  for (const row of rows) {
+    const { displacementCc = 0, weightKg, wheelbaseMm } = row;
+    if (!weightKg || !wheelbaseMm) continue;
+    const same = (named.get(keyOf(row)) ?? []).filter(
+      ({ row: other }) =>
+        Math.abs((other.displacementCc ?? 0) - displacementCc) <= 1 &&
+        Math.abs((other.wheelbaseMm ?? 0) - wheelbaseMm) <= 10,
+    );
+    const total = totalUnits(same.map(({ row }) => row));
+    if (total < MIN_MATCH.units) continue;
+    const best = [...Map.groupBy(same, ({ model }) => model)].find(
+      ([, matches]) =>
+        totalUnits(matches.map(({ row }) => row)) >= total * MIN_MATCH.share,
+    );
+    best?.[0].rows.push(row);
+  }
 }
 
 /** Los nombres comerciales redondean hacia arriba: 278 cc son «300» y 124 son «125». */

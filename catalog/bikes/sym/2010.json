@@ -5,6 +5,7 @@
   "model": "AJ",
   "yearFrom": 2010,
   "yearTo": 2014,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -61,6 +62,7 @@
   "model": "AX",
   "yearFrom": 2010,
   "yearTo": 2013,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -85,6 +87,7 @@
   "model": "AZ",
   "yearFrom": 2012,
   "yearTo": 2015,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -124,29 +127,6 @@
    "wheelbaseMm": 1505
   },
   "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sym-citycom-300-2014",
-  "brand": "SYM",
-  "model": "Citycom 300",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 263,
-   "powerKw": 16.9,
-   "weightKg": 182,
-   "wheelbaseMm": 1505
-  },
-  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -396,29 +376,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sym-fiddle-ii-125-2015",
-  "brand": "SYM",
-  "model": "Fiddle II 125",
-  "yearFrom": 2015,
-  "yearTo": 2017,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 7.3,
-   "weightKg": 117,
-   "wheelbaseMm": 1330
-  },
-  "registrations": 8,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -845,7 +802,7 @@
    "topSpeedKmh": 135,
    "priceEur": 5335
   },
-  "registrations": 1018,
+  "registrations": 1019,
   "photo": {
    "file": "sym-joymax300.webp",
    "author": "Corvettec6r",
@@ -1161,6 +1118,7 @@
   "model": "Sport Rider 125i",
   "yearFrom": 2016,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 123,
@@ -1303,16 +1261,24 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
+   "cylinders": 1,
    "powerKw": 7.3,
    "weightKg": 109,
-   "wheelbaseMm": 1330
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 85,
+   "priceEur": 2299
   },
-  "registrations": 908,
+  "registrations": 912,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -1326,16 +1292,24 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
+   "cylinders": 1,
    "powerKw": 6.5,
    "weightKg": 109,
-   "wheelbaseMm": 1330
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 85,
+   "priceEur": 1710
   },
-  "registrations": 1512,
+  "registrations": 1514,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -1569,6 +1543,7 @@
   "model": "VF3i",
   "yearFrom": 2018,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 174.5,
@@ -1736,6 +1711,7 @@
   "model": "XS 125",
   "yearFrom": 2014,
   "yearTo": 2018,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

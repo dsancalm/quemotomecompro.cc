@@ -5,11 +5,11 @@
   "model": "250 2T",
   "yearFrom": 1995,
   "yearTo": 2001,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 8,
    "weightKg": 109,
    "wheelbaseMm": 1490
   },

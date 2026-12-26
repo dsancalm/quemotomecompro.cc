@@ -49,10 +49,15 @@ describe('plausible', () => {
     expect(plausible(specs, false, 'enduro')).toEqual(specs);
   });
 
-  it('quita el peso de una enduro ligera con el conductor encima', () => {
+  it('quita el peso de una enduro con el conductor encima', () => {
     const specs = { displacementCc: 125, weightKg: 190 };
     expect(plausible(specs, false, 'enduro')).toEqual({ displacementCc: 125 });
     expect(plausible(specs, false, 'scooter')).toEqual(specs);
+    const big = { displacementCc: 449, weightKg: 205 };
+    expect(plausible(big, false, 'enduro')).not.toHaveProperty('weightKg');
+    // Una 450 de rally pesa 170 kg de verdad.
+    const rally = { displacementCc: 449, weightKg: 170 };
+    expect(plausible(rally, false, 'enduro')).toEqual(rally);
   });
 
   it('no calcula un consumo de ciclomotor para una moto grande', () => {

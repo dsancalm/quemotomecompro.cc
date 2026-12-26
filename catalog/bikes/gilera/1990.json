@@ -5,6 +5,7 @@
   "model": "600 Fast Bike",
   "yearFrom": 1992,
   "yearTo": 1994,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 558,
@@ -106,7 +107,7 @@
    "wheelbaseMm": 1290,
    "topSpeedKmh": 103
   },
-  "registrations": 1228,
+  "registrations": 1229,
   "photo": {
    "file": "gilera-runner125.webp",
    "author": "Laura Buononome",
@@ -137,7 +138,7 @@
    "wheelbaseMm": 1280,
    "topSpeedKmh": 118
   },
-  "registrations": 1440,
+  "registrations": 1443,
   "sources": [
    {
     "name": "RDW Open Data",

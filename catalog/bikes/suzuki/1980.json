@@ -5,6 +5,7 @@
   "model": "AX100",
   "yearFrom": 1984,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "cooling": "air",
@@ -53,6 +54,7 @@
   "model": "PV 50",
   "yearFrom": 1981,
   "yearTo": 2000,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 50,
@@ -80,6 +82,7 @@
   "model": "TS50X",
   "yearFrom": 1984,
   "yearTo": 2000,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "cooling": "air",

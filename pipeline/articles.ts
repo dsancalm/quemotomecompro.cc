@@ -7,23 +7,35 @@ interface Match {
   article: Article;
   /** Solo por una redirección: de otro modelo que menciona a este. */
   redirected: boolean;
+  /** Por el nombre que las reglas le dan en su último año: vale si no hay otro mejor. */
+  later?: boolean;
 }
 export type ArticleIndex = Map<string, Match[]>;
+
+/** Un artículo que no dice cuándo acaba describe la moto con la que empezó. */
+const MAX_YEARS_LATER = 4;
 
 /** Artículos por modelo, nombrados con las mismas reglas que los registros. */
 export function indexArticles(articles: Article[]): ArticleIndex {
   const index: ArticleIndex = new Map();
   for (const article of articles) {
-    const { brand, names, redirects = [], yearFrom = 0 } = article;
+    const { brand, names, redirects = [], yearFrom = 0, yearTo } = article;
     if (!brand) continue;
-    const keyOf = (name: string) =>
-      modelKey(brand, resolveModel(brand, name, yearFrom).name);
-    const own = new Set(names.map(keyOf));
-    const matches = [...own].map((key) => ({ key, redirected: false }));
-    for (const key of new Set(redirects.map(keyOf)))
-      if (!own.has(key)) matches.push({ key, redirected: true });
-    for (const { key, redirected } of matches)
-      index.set(key, [...(index.get(key) ?? []), { article, redirected }]);
+    const keysIn = (names: string[], year: number) =>
+      names.map((name) =>
+        modelKey(brand, resolveModel(brand, name, year).name),
+      );
+    // «V-Strom 800» en 2023 es la 800DE, y después también la de asfalto.
+    const lastYear = yearTo ?? yearFrom + MAX_YEARS_LATER;
+    const matches = new Map<string, Omit<Match, 'article'>>();
+    for (const [keys, match] of [
+      [keysIn(names, yearFrom), { redirected: false }],
+      [keysIn(names, lastYear), { redirected: false, later: true }],
+      [keysIn(redirects, yearFrom), { redirected: true }],
+    ] as const)
+      for (const key of keys) if (!matches.has(key)) matches.set(key, match);
+    for (const [key, match] of matches)
+      index.set(key, [...(index.get(key) ?? []), { article, ...match }]);
   }
   return index;
 }
@@ -51,8 +63,6 @@ const span = ({ yearFrom, yearTo }: Period) => yearTo - yearFrom + 1;
 
 /** Una ficha que abarca varias generaciones, o parte de una, no dice de cuál son sus cifras. */
 const SAME_PERIOD = 0.4;
-/** Un artículo que no dice cuándo acaba describe la moto con la que empezó. */
-const MAX_YEARS_LATER = 4;
 /** Lo que no suele cambiar mientras el motor es el mismo. */
 export const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
 
@@ -81,6 +91,7 @@ export function dataFor(
     .sort(
       (a, b) =>
         Number(a.redirected) - Number(b.redirected) ||
+        Number(a.later ?? false) - Number(b.later ?? false) ||
         overlap(b.article) - overlap(a.article),
     );
   return [...Map.groupBy(fitting, ({ article }) => article.language).values()]

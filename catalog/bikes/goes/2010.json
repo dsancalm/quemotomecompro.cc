@@ -29,6 +29,7 @@
   "model": "Funrider 125",
   "yearFrom": 2018,
   "yearTo": 2021,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

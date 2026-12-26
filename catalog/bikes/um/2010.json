@@ -237,6 +237,7 @@
   "model": "Renegade Scrambler Classic 125",
   "yearFrom": 2017,
   "yearTo": 2022,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -261,6 +262,7 @@
   "model": "Renegade Scrambler Sport 125",
   "yearFrom": 2017,
   "yearTo": 2022,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

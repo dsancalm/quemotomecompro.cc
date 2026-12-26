@@ -926,10 +926,10 @@
   },
   "registrations": 23,
   "photo": {
-   "file": "harleydavidson-electraglide.webp",
-   "author": "Artaxerxes",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Electra_Glide_Sheffield_Field_Day_Sheffield_VT_September_2017.jpg"
+   "file": "harleydavidson-ultralimited-2009.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_FLHTK_Electra_Glide_Ultra_Limited_-_001.jpg"
   },
   "sources": [
    {
@@ -1370,11 +1370,36 @@
   ]
  },
  {
+  "id": "harley-davidson-flhtcse-2004",
+  "brand": "Harley-Davidson",
+  "model": "FLHTCSE",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1690,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 364,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-fxs-2000",
   "brand": "Harley-Davidson",
   "model": "FXS",
   "yearFrom": 2000,
   "yearTo": 2006,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
@@ -1708,12 +1733,12 @@
    "topSpeedKmh": 190,
    "priceEur": 11505
   },
-  "registrations": 297,
+  "registrations": 298,
   "photo": {
-   "file": "harleydavidson-nightster.webp",
+   "file": "harleydavidson-nightster-2007.webp",
    "author": "Michael Barera",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_25_(2007_XL_1200N_Nightster--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_26_(2007_XL_1200N_Nightster--OHV_V-Twin).jpg"
   },
   "sources": [
    {
@@ -2221,10 +2246,10 @@
   },
   "registrations": 10,
   "photo": {
-   "file": "harleydavidson-softail.webp",
-   "author": "Ardfern",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Heritage_Softail,_Delamont,_April_2010_(01).JPG"
+   "file": "harleydavidson-softail-2007.webp",
+   "author": "Pierre André Leclercq",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Springer_Screamin%27_Eagle_2008.jpg"
   },
   "sources": [
    {
@@ -2758,10 +2783,10 @@
   },
   "registrations": 238,
   "photo": {
-   "file": "harleydavidson-sportster883.webp",
-   "author": "Nacho from Oviedo, España",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Sportster_883.jpg"
+   "file": "harleydavidson-sportster883-2004.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_XL_883_N_Sportster_2011_(15762289430).jpg"
   },
   "sources": [
    {
@@ -3301,10 +3326,10 @@
   },
   "registrations": 594,
   "photo": {
-   "file": "harleydavidson-ultralimited.webp",
-   "author": "Chris Woodrich",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Ultra_Limited_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+   "file": "harleydavidson-ultralimited-2009.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_FLHTK_Electra_Glide_Ultra_Limited_-_001.jpg"
   },
   "sources": [
    {
@@ -3461,10 +3486,10 @@
   },
   "registrations": 97,
   "photo": {
-   "file": "harleydavidson-vrod.webp",
-   "author": "Vauxford",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Harley-Davidson_V-Rod_VRSCA_1.1_Front.jpg"
+   "file": "harleydavidson-vrod-2007.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_V-Rod_-_002.jpg"
   },
   "sources": [
    {

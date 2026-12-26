@@ -49,6 +49,30 @@ describe('dataFor', () => {
     expect(specsFrom(vague, 'YZF1000')).toBeUndefined();
   });
 
+  it('un artículo cuyo nombre es de otra versión según el año vale para las dos', () => {
+    const vStrom = article({
+      brand: 'Suzuki',
+      names: ['Suzuki V-Strom 800'],
+      yearFrom: 2023,
+    });
+    delete vStrom.yearTo;
+    const index = indexArticles([vStrom]);
+    for (const name of ['V-Strom 800', 'V-Strom 800DE'])
+      expect(articlesFor(index, { brand: 'Suzuki', name })).toHaveLength(1);
+  });
+
+  it('prefiere el artículo de la R6 al de la Thundercat, que en su último año se llama igual', () => {
+    const cat = article({ names: ['Yamaha YZF600R'], yearTo: 2007 });
+    const r6 = article({ names: ['Yamaha YZF-R6'], yearFrom: 2006 });
+    delete r6.yearTo;
+    const index = indexArticles([cat, r6]);
+    const [found] = dataFor(
+      { ...bike, yearFrom: 1998, yearTo: 2007 },
+      articlesFor(index, { brand: 'Yamaha', name: 'YZF-R6' }),
+    );
+    expect(found?.article).toBe(r6);
+  });
+
   it('en cada idioma prefiere el artículo propio y el que más años comparte', () => {
     const next = article({ yearFrom: 2001, yearTo: 2003, specs: {} });
     const index = indexArticles([next, article({})]);

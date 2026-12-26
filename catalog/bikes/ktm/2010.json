@@ -248,7 +248,7 @@
    "topSpeedKmh": 115,
    "priceEur": 4449
   },
-  "registrations": 1834,
+  "registrations": 1837,
   "photo": {
    "file": "ktm-125duke.webp",
    "author": "base of this picture is the file named above by Benutzer:Priwo",
@@ -335,7 +335,7 @@
   "brand": "KTM",
   "model": "125 EXC",
   "yearFrom": 2010,
-  "yearTo": 2017,
+  "yearTo": 2018,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -347,7 +347,7 @@
    "topSpeedKmh": 80,
    "priceEur": 7862
   },
-  "registrations": 346,
+  "registrations": 357,
   "photo": {
    "file": "ktm-125exc.webp",
    "author": "Alex.calugaru09",
@@ -369,41 +369,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ktm/125-exc-2016",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "ktm-125-exc-2018",
-  "brand": "KTM",
-  "model": "125 EXC",
-  "yearFrom": 2018,
-  "yearTo": 2018,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "weightKg": 102,
-   "wheelbaseMm": 1480,
-   "priceEur": 7512
-  },
-  "registrations": 11,
-  "photo": {
-   "file": "ktm-125exc.webp",
-   "author": "Alex.calugaru09",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_125_EXC.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },
@@ -761,90 +726,6 @@
   "brand": "KTM",
   "model": "200 EXC",
   "yearFrom": 2010,
-  "yearTo": 2014,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 193,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "weightKg": 99,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 85,
-   "priceEur": 8147
-  },
-  "registrations": 17,
-  "photo": {
-   "file": "ktm-200exc.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 200",
-    "url": "https://en.wikipedia.org/wiki/KTM_200",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-200-exc-2015",
-  "brand": "KTM",
-  "model": "200 EXC",
-  "yearFrom": 2015,
-  "yearTo": 2015,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 193,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "weightKg": 99,
-   "wheelbaseMm": 1482,
-   "topSpeedKmh": 85,
-   "priceEur": 8494
-  },
-  "registrations": 20,
-  "photo": {
-   "file": "ktm-200exc.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 200",
-    "url": "https://en.wikipedia.org/wiki/KTM_200",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-200-exc-2016",
-  "brand": "KTM",
-  "model": "200 EXC",
-  "yearFrom": 2016,
   "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
@@ -853,10 +734,13 @@
    "cylinders": 1,
    "cooling": "liquid",
    "weightKg": 99,
+   "seatHeightMm": 960,
    "wheelbaseMm": 1482,
-   "priceEur": 8745
+   "tankL": 10,
+   "topSpeedKmh": 85,
+   "priceEur": 8298
   },
-  "registrations": 7,
+  "registrations": 44,
   "photo": {
    "file": "ktm-200exc.webp",
    "author": "Rainmaker47",
@@ -878,161 +762,6 @@
     "name": "Wikipedia (en): KTM 200",
     "url": "https://en.wikipedia.org/wiki/KTM_200",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-250-exc-2012",
-  "brand": "KTM",
-  "model": "250 EXC",
-  "yearFrom": 2012,
-  "yearTo": 2013,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 107,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 90,
-   "priceEur": 9590
-  },
-  "registrations": 31,
-  "photo": {
-   "file": "ktm-250exc.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-250-exc-2014",
-  "brand": "KTM",
-  "model": "250 EXC",
-  "yearFrom": 2014,
-  "yearTo": 2020,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 109,
-   "seatHeightMm": 960,
-   "wheelbaseMm": 1500,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9,
-   "topSpeedKmh": 90,
-   "priceEur": 9395
-  },
-  "registrations": 1202,
-  "photo": {
-   "file": "ktm-250exc.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/250-exc-2017",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "ktm-250-exc-f-2011",
-  "brand": "KTM",
-  "model": "250 EXC-F",
-  "yearFrom": 2011,
-  "yearTo": 2015,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1482,
-   "topSpeedKmh": 87,
-   "priceEur": 9799
-  },
-  "registrations": 169,
-  "photo": {
-   "file": "ktm-250excf.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-250-exc-f-2016",
-  "brand": "KTM",
-  "model": "250 EXC-F",
-  "yearFrom": 2016,
-  "yearTo": 2023,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "seatHeightMm": 960,
-   "wheelbaseMm": 1472,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4,
-   "topSpeedKmh": 105,
-   "priceEur": 11049
-  },
-  "registrations": 1232,
-  "photo": {
-   "file": "ktm-250excf.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2023",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1070,88 +799,6 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ktm/250-exc-tpi-2022",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "ktm-300-exc-2012",
-  "brand": "KTM",
-  "model": "300 EXC",
-  "yearFrom": 2012,
-  "yearTo": 2015,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 107,
-   "wheelbaseMm": 1482,
-   "topSpeedKmh": 95,
-   "priceEur": 9749
-  },
-  "registrations": 489,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 300",
-    "url": "https://en.wikipedia.org/wiki/KTM_300",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-300-exc-2016",
-  "brand": "KTM",
-  "model": "300 EXC",
-  "yearFrom": 2016,
-  "yearTo": 2018,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 109,
-   "seatHeightMm": 960,
-   "wheelbaseMm": 1500,
-   "co2GKm": 71,
-   "consumptionL100Km": 3.1,
-   "topSpeedKmh": 95,
-   "priceEur": 10180
-  },
-  "registrations": 674,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 300",
-    "url": "https://en.wikipedia.org/wiki/KTM_300",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/300-exc-2017",
     "license": "Cita con enlace"
    }
   ]
@@ -1205,73 +852,6 @@
   "brand": "KTM",
   "model": "350 EXC-F",
   "yearFrom": 2011,
-  "yearTo": 2013,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 348,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 110,
-   "priceEur": 9999
-  },
-  "registrations": 260,
-  "photo": {
-   "file": "ktm-350excf.webp",
-   "author": "Y Sekiai",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_350_EXC-F_SIXDAYS.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-350-exc-f-2014",
-  "brand": "KTM",
-  "model": "350 EXC-F",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 350,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1482,
-   "topSpeedKmh": 110,
-   "priceEur": 10859
-  },
-  "registrations": 545,
-  "photo": {
-   "file": "ktm-350excf.webp",
-   "author": "Y Sekiai",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_350_EXC-F_SIXDAYS.JPG"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-350-exc-f-2016",
-  "brand": "KTM",
-  "model": "350 EXC-F",
-  "yearFrom": 2016,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1284,9 +864,9 @@
    "co2GKm": 87,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 110,
-   "priceEur": 12697
+   "priceEur": 12000
   },
-  "registrations": 4363,
+  "registrations": 5170,
   "photo": {
    "file": "ktm-350excf.webp",
    "author": "Y Sekiai",
@@ -1389,10 +969,10 @@
   },
   "registrations": 2870,
   "photo": {
-   "file": "ktm-390duke.webp",
-   "author": "Dennis Bratland",
+   "file": "ktm-390duke-2017.webp",
+   "author": "PackMecEng",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_KTM_390_Duke_left.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_KTM_390_Duke.jpg"
   },
   "sources": [
    {
@@ -1409,42 +989,6 @@
     "name": "Wikipedia (en): KTM 390 series",
     "url": "https://en.wikipedia.org/wiki/KTM_390_series",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-450-exc-2011",
-  "brand": "KTM",
-  "model": "450 EXC",
-  "yearFrom": 2011,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 120,
-   "seatHeightMm": 970,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 116,
-   "priceEur": 10560
-  },
-  "registrations": 856,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/450-exc-2016",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1491,59 +1035,6 @@
   "brand": "KTM",
   "model": "450 Rally Replica",
   "yearFrom": 2011,
-  "yearTo": 2014,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 170,
-   "wheelbaseMm": 1540
-  },
-  "registrations": 7,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-450-rally-replica-2015",
-  "brand": "KTM",
-  "model": "450 Rally Replica",
-  "yearFrom": 2015,
-  "yearTo": 2017,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 164,
-   "wheelbaseMm": 1520,
-   "topSpeedKmh": 100,
-   "priceEur": 36294
-  },
-  "registrations": 23,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-450-rally-replica-2018",
-  "brand": "KTM",
-  "model": "450 Rally Replica",
-  "yearFrom": 2018,
   "yearTo": 2019,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1551,13 +1042,13 @@
    "displacementCc": 449,
    "cylinders": 1,
    "weightKg": 164,
-   "wheelbaseMm": 1531,
+   "wheelbaseMm": 1530,
    "co2GKm": 83,
    "consumptionL100Km": 3.6,
    "topSpeedKmh": 100,
    "priceEur": 36153
   },
-  "registrations": 15,
+  "registrations": 45,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1576,43 +1067,6 @@
   "brand": "KTM",
   "model": "500 EXC",
   "yearFrom": 2011,
-  "yearTo": 2014,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 510,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 120,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 118,
-   "priceEur": 10520
-  },
-  "registrations": 234,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 500 series",
-    "url": "https://en.wikipedia.org/wiki/KTM_500_series",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-500-exc-2015",
-  "brand": "KTM",
-  "model": "500 EXC",
-  "yearFrom": 2015,
   "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1622,11 +1076,12 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "weightKg": 120,
+   "seatHeightMm": 970,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 118,
-   "priceEur": 11020
+   "priceEur": 10689
   },
-  "registrations": 105,
+  "registrations": 339,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1642,6 +1097,11 @@
     "name": "Wikipedia (en): KTM 500 series",
     "url": "https://en.wikipedia.org/wiki/KTM_500_series",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/500-exc-2016",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1650,38 +1110,6 @@
   "brand": "KTM",
   "model": "500 EXC-F",
   "yearFrom": 2016,
-  "yearTo": 2018,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 510,
-   "cylinders": 1,
-   "weightKg": 120,
-   "wheelbaseMm": 1472,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4,
-   "topSpeedKmh": 114,
-   "priceEur": 11465
-  },
-  "registrations": 247,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-500-exc-f-2019",
-  "brand": "KTM",
-  "model": "500 EXC-F",
-  "yearFrom": 2019,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1694,9 +1122,9 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 114,
-   "priceEur": 13978
+   "priceEur": 13140
   },
-  "registrations": 679,
+  "registrations": 926,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1738,10 +1166,10 @@
   },
   "registrations": 407,
   "photo": {
-   "file": "ktm-690duke.webp",
-   "author": "Dennis Bratland",
+   "file": "ktm-690duke-2012.webp",
+   "author": "Faritan Kixs",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_Duke.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_690_Duke_2012.JPG"
   },
   "sources": [
    {
@@ -1786,10 +1214,10 @@
   },
   "registrations": 360,
   "photo": {
-   "file": "ktm-690duke.webp",
-   "author": "Dennis Bratland",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_Duke.JPG"
+   "file": "ktm-690duke-2016.webp",
+   "author": "28pg",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_Duke_690_2018.jpg"
   },
   "sources": [
    {
@@ -2004,10 +1432,10 @@
   },
   "registrations": 493,
   "photo": {
-   "file": "ktm-690smcr.webp",
-   "author": "Nicholas Montagne De Blanc",
+   "file": "ktm-690smcr-2012.webp",
+   "author": "Peprovira",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_SMC_R.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_690_SMC_R_ABS_2015.JPG"
   },
   "sources": [
    {
@@ -2191,10 +1619,10 @@
   },
   "registrations": 2211,
   "photo": {
-   "file": "ktm-790duke.webp",
-   "author": "802xr",
-   "license": "CC-BY-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Duke_2027_EICMA_2026.jpg"
+   "file": "ktm-790duke-2018.webp",
+   "author": "28pg",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_Duke_790_2018.jpg"
   },
   "sources": [
    {
@@ -2317,7 +1745,7 @@
    "topSpeedKmh": 107,
    "priceEur": 8600
   },
-  "registrations": 350,
+  "registrations": 351,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

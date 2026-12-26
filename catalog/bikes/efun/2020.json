@@ -5,6 +5,7 @@
   "model": "Deer 100",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "rangeKm": 131
@@ -24,6 +25,7 @@
   "model": "Lion",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "rangeKm": 290
@@ -63,6 +65,7 @@
   "model": "Tiger 100",
   "yearFrom": 2021,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1510,

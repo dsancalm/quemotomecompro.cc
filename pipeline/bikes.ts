@@ -57,6 +57,8 @@ const RELIABLE_WEIGHT = 2005;
 const ODD_ENGINE = 0.1;
 /** Lo que suma el conductor en un peso anotado con él encima. */
 const RIDER_KG = { min: 65, max: 90 };
+/** En una grande, solo los 75 kg de la norma: otra versión también puede pesar más. */
+const HEAVY_RIDER_KG = { min: 74, max: 76 };
 
 /** «Versys 650» con 1043 cc es otra moto mal escrita, y con 325 cc, la de un solo cilindro. */
 function withoutOddities(
@@ -76,15 +78,16 @@ function withoutOddities(
   const kept = generations.filter((generation) => !isOdd(generation));
   return kept.map((generation) => {
     const { weightKg = 0, displacementCc } = generation.measures;
+    const rider = (displacementCc ?? 0) > 300 ? HEAVY_RIDER_KG : RIDER_KG;
     const isRidden = kept.some(({ measures }) => {
       const extra = weightKg - (measures.weightKg ?? Infinity);
       return (
         sameEngine(displacementCc, measures.displacementCc) &&
-        extra >= RIDER_KG.min &&
-        extra <= RIDER_KG.max
+        extra >= rider.min &&
+        extra <= rider.max
       );
     });
-    if (!isRidden || (displacementCc ?? 0) > 300) return generation;
+    if (!isRidden) return generation;
     const { weightKg: _, ...measures } = generation.measures;
     return { ...generation, measures };
   });
@@ -93,7 +96,7 @@ function withoutOddities(
 function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
   const minimum = model.known ? MIN_UNITS.known : MIN_UNITS.unknown;
   const articles = articlesFor(index, model);
-  return withoutOddities(model.name, toGenerations(model.rows))
+  return withoutOddities(model.name, toGenerations(model.rows, model.category))
     .filter(({ units }) => units >= minimum)
     .map(({ yearFrom, yearTo, units, electric, measures }) => {
       const matching = dataFor({ yearFrom, yearTo, specs: measures }, articles);

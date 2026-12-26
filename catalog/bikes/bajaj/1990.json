@@ -35,6 +35,7 @@
   "model": "Kawasaki Caliber",
   "yearFrom": 1998,
   "yearTo": 2006,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 111,
