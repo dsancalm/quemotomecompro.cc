@@ -1,0 +1,1396 @@
+[
+ {
+  "id": "beta-alp-125-2014",
+  "brand": "Beta",
+  "model": "Alp 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 105,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-alp-200-2018",
+  "brand": "Beta",
+  "model": "Alp 200",
+  "yearFrom": 2018,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 199,
+   "weightKg": 118,
+   "wheelbaseMm": 1355,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "beta-alp200.webp",
+   "author": "Cam2b at Italian Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_alp_200.png"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-alp-4-0-2018",
+  "brand": "Beta",
+  "model": "Alp 4.0",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "weightKg": 139,
+   "wheelbaseMm": 1435,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "beta-alp40.webp",
+   "author": "Jix31",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_Alp_4.0.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-125-2015",
+  "brand": "Beta",
+  "model": "Evo 2T 125",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 80,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-125-2016",
+  "brand": "Beta",
+  "model": "Evo 2T 125",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 80,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-125-2017",
+  "brand": "Beta",
+  "model": "Evo 2T 125",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 76,
+   "wheelbaseMm": 1300,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-125-factory-2017",
+  "brand": "Beta",
+  "model": "Evo 2T 125 Factory",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 76,
+   "wheelbaseMm": 1300,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-250-factory-2019",
+  "brand": "Beta",
+  "model": "Evo 2T 250 Factory",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 77,
+   "wheelbaseMm": 1300,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-290-2014",
+  "brand": "Beta",
+  "model": "Evo 2T 290",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 289,
+   "weightKg": 80,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-300-2014",
+  "brand": "Beta",
+  "model": "Evo 2T 300",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "weightKg": 80,
+   "wheelbaseMm": 1300,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 384,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-300-2018",
+  "brand": "Beta",
+  "model": "Evo 2T 300",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "weightKg": 77,
+   "seatHeightMm": 660,
+   "wheelbaseMm": 1300,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 395,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/evo-2t-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-300-factory-2017",
+  "brand": "Beta",
+  "model": "Evo 2T 300 Factory",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "weightKg": 77,
+   "wheelbaseMm": 1300,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-2t-300-factory-2018",
+  "brand": "Beta",
+  "model": "Evo 2T 300 Factory",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 296,
+   "weightKg": 77,
+   "seatHeightMm": 660,
+   "wheelbaseMm": 1300,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 301,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/evo-factory-300-2t-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-4t-300-2016",
+  "brand": "Beta",
+  "model": "Evo 4T 300",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 283,
+   "cylinders": 1,
+   "weightKg": 80,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-evo-4t-300-2017",
+  "brand": "Beta",
+  "model": "Evo 4T 300",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 297,
+   "weightKg": 80,
+   "wheelbaseMm": 1300,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-re-125-2015",
+  "brand": "Beta",
+  "model": "RE 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.6,
+   "weightKg": 106,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rev-3-2016",
+  "brand": "Beta",
+  "model": "Rev-3",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "weightKg": 101,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-2015",
+  "brand": "Beta",
+  "model": "RR 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.6,
+   "weightKg": 106,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 100,
+   "priceEur": 4423
+  },
+  "registrations": 55,
+  "photo": {
+   "file": "beta-rr125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_RR_125,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-2015",
+  "brand": "Beta",
+  "model": "RR 125 LC",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 121,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 105,
+   "priceEur": 4948
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-2017",
+  "brand": "Beta",
+  "model": "RR 125 LC",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.6,
+   "wheelbaseMm": 1425,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 176,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-motard-2015",
+  "brand": "Beta",
+  "model": "RR 125 LC Motard",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 121,
+   "wheelbaseMm": 1450,
+   "priceEur": 2500
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-125-lc-motard-2017",
+  "brand": "Beta",
+  "model": "RR 125 LC Motard",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.6,
+   "wheelbaseMm": 1420,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-125-2018",
+  "brand": "Beta",
+  "model": "RR 2T 125",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "weightKg": 107,
+   "wheelbaseMm": 1490,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 188,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-125-racing-2018",
+  "brand": "Beta",
+  "model": "RR 2T 125 Racing",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "weightKg": 107,
+   "wheelbaseMm": 1490,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 144,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-200-2019",
+  "brand": "Beta",
+  "model": "RR 2T 200",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 190,
+   "weightKg": 110,
+   "wheelbaseMm": 1490,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 54,
+  "photo": {
+   "file": "beta-rr2t200.webp",
+   "author": "Kakoula10",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_RR_2t_200_2024.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-250-2014",
+  "brand": "Beta",
+  "model": "RR 2T 250",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "priceEur": 6346
+  },
+  "registrations": 176,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-250-2017",
+  "brand": "Beta",
+  "model": "RR 2T 250",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 120,
+   "seatHeightMm": 930,
+   "wheelbaseMm": 1491,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 360,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/rr-250-2t-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-250-racing-2018",
+  "brand": "Beta",
+  "model": "RR 2T 250 Racing",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 117,
+   "wheelbaseMm": 1490,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-300-2013",
+  "brand": "Beta",
+  "model": "RR 2T 300",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 104,
+   "priceEur": 6986
+  },
+  "registrations": 261,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-300-2017",
+  "brand": "Beta",
+  "model": "RR 2T 300",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 120,
+   "seatHeightMm": 930,
+   "wheelbaseMm": 1491,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 112,
+   "priceEur": 6453
+  },
+  "registrations": 867,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/rr-300-2t-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-2t-300-racing-2017",
+  "brand": "Beta",
+  "model": "RR 2T 300 Racing",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "weightKg": 117,
+   "seatHeightMm": 930,
+   "wheelbaseMm": 1490,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 716,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/rr-racing-300-2t-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-2010",
+  "brand": "Beta",
+  "model": "RR 4T",
+  "yearFrom": 2010,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 104,
+   "priceEur": 9895
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "beta-rr4t.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_RR_Enduro_R_125_4T.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-2013",
+  "brand": "Beta",
+  "model": "RR 4T",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "priceEur": 9299
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "beta-rr4t.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beta_RR_Enduro_R_125_4T.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-350-2011",
+  "brand": "Beta",
+  "model": "RR 4T 350",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "priceEur": 8790
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-350-2014",
+  "brand": "Beta",
+  "model": "RR 4T 350",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "priceEur": 6987
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-350-2015",
+  "brand": "Beta",
+  "model": "RR 4T 350",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "weightKg": 119,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-350-2017",
+  "brand": "Beta",
+  "model": "RR 4T 350",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "weightKg": 129,
+   "wheelbaseMm": 1491,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 231,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-350-racing-2017",
+  "brand": "Beta",
+  "model": "RR 4T 350 Racing",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "weightKg": 128,
+   "wheelbaseMm": 1490,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 136,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-390-2014",
+  "brand": "Beta",
+  "model": "RR 4T 390",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 386,
+   "weightKg": 119,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-390-2017",
+  "brand": "Beta",
+  "model": "RR 4T 390",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 386,
+   "weightKg": 129,
+   "wheelbaseMm": 1491,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-390-racing-2018",
+  "brand": "Beta",
+  "model": "RR 4T 390 Racing",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 386,
+   "weightKg": 128,
+   "wheelbaseMm": 1490,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-430-2015",
+  "brand": "Beta",
+  "model": "RR 4T 430",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 431,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-430-2017",
+  "brand": "Beta",
+  "model": "RR 4T 430",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 431,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1490,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 113,
+   "priceEur": 10801
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-430-racing-2018",
+  "brand": "Beta",
+  "model": "RR 4T 430 Racing",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 431,
+   "weightKg": 128,
+   "wheelbaseMm": 1490,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-450-2012",
+  "brand": "Beta",
+  "model": "RR 4T 450",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 104,
+   "priceEur": 9299
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-480-2015",
+  "brand": "Beta",
+  "model": "RR 4T 480",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 478,
+   "weightKg": 119,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-480-2017",
+  "brand": "Beta",
+  "model": "RR 4T 480",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 478,
+   "weightKg": 129,
+   "wheelbaseMm": 1491,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-480-racing-2019",
+  "brand": "Beta",
+  "model": "RR 4T 480 Racing",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 478,
+   "weightKg": 128,
+   "wheelbaseMm": 1490,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rr-4t-520-2010",
+  "brand": "Beta",
+  "model": "RR 4T 520",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 106,
+   "priceEur": 9995
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-rs-series-2015",
+  "brand": "Beta",
+  "model": "RS series",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 109,
+   "seatHeightMm": 940,
+   "tankL": 9
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Beta RS series",
+    "url": "https://en.wikipedia.org/wiki/Beta_RS_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-xtrainer-250-2017",
+  "brand": "Beta",
+  "model": "Xtrainer 250",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 115,
+   "wheelbaseMm": 1490,
+   "co2GKm": 69,
+   "consumptionL100Km": 3
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-xtrainer-300-2015",
+  "brand": "Beta",
+  "model": "Xtrainer 300",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "weightKg": 114,
+   "wheelbaseMm": 1467
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "beta-xtrainer-300-2016",
+  "brand": "Beta",
+  "model": "Xtrainer 300",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "weightKg": 115,
+   "seatHeightMm": 910,
+   "wheelbaseMm": 1490,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 511,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/beta/xtrainer-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

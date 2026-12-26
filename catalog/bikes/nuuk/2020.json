@@ -1,0 +1,43 @@
+[
+ {
+  "id": "nuuk-cityk-2023",
+  "brand": "Nuuk",
+  "model": "Cityk",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1366,
+   "rangeKm": 116
+  },
+  "registrations": 506,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "nuuk-ziclyk-2023",
+  "brand": "Nuuk",
+  "model": "Ziclyk",
+  "yearFrom": 2023,
+  "yearTo": 2023,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 70
+  },
+  "registrations": 913,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

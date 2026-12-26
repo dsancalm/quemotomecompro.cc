@@ -1,0 +1,86 @@
+[
+ {
+  "id": "sur-ron-light-bee-2026",
+  "brand": "Sur-Ron",
+  "model": "Light Bee",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1280,
+   "rangeKm": 82,
+   "topSpeedKmh": 85,
+   "priceEur": 6250
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sur-ron-storm-bee-2021",
+  "brand": "Sur-Ron",
+  "model": "Storm Bee",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1430,
+   "rangeKm": 59,
+   "topSpeedKmh": 110,
+   "priceEur": 10950
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sur-ron-ultra-bee-2023",
+  "brand": "Sur-Ron",
+  "model": "Ultra Bee",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1380,
+   "rangeKm": 90,
+   "topSpeedKmh": 90,
+   "priceEur": 7495
+  },
+  "registrations": 161,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

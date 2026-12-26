@@ -1,0 +1,177 @@
+[
+ {
+  "id": "royal-enfield-bullet-500-2004",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 187,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 120
+  },
+  "registrations": 30,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-500-2006",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 187,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 120
+  },
+  "registrations": 30,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-500-2008",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 2008,
+  "yearTo": 2014,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 16,
+   "weightKg": 180,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 120,
+   "priceEur": 6499
+  },
+  "registrations": 35,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Bullet \"Classic\" 500",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Bullet_%22Classic%22_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-classic-500-2009",
+  "brand": "Royal Enfield",
+  "model": "Classic 500",
+  "yearFrom": 2009,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 20.3,
+   "weightKg": 195,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1360,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 128,
+   "priceEur": 6799
+  },
+  "registrations": 1355,
+  "photo": {
+   "file": "royalenfield-classic500.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Royal_Enfield_-_Classic_500_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Bullet \"Classic\" 500",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Bullet_%22Classic%22_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-thunderbird-2002",
+  "brand": "Royal Enfield",
+  "model": "Thunderbird",
+  "yearFrom": 2002,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "tankL": 19.5
+  },
+  "photo": {
+   "file": "royalenfield-thunderbird.webp",
+   "author": "CBJINSHAI",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Thunderbird_Older_Model.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Royal Enfield Thunderbird",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Thunderbird",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

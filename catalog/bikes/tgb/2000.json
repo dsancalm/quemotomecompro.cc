@@ -1,0 +1,25 @@
+[
+ {
+  "id": "tgb-bk8-2008",
+  "brand": "TGB",
+  "model": "BK8",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 111,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

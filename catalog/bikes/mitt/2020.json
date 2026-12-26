@@ -1,0 +1,1161 @@
+[
+ {
+  "id": "mitt-125-desert-2025",
+  "brand": "Mitt",
+  "model": "125 Desert",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 148,
+   "wheelbaseMm": 1280,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 288,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-125-gp-2021",
+  "brand": "Mitt",
+  "model": "125 GP",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 167,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1420,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 1072,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/125-gp-limited",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-125-gts-2021",
+  "brand": "Mitt",
+  "model": "125 GTS",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.5,
+   "weightKg": 146,
+   "seatHeightMm": 730,
+   "wheelbaseMm": 1560,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 1802,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/gts-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-125-nk-2025",
+  "brand": "Mitt",
+  "model": "125 NK",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.6,
+   "weightKg": 154,
+   "wheelbaseMm": 1420,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 265,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-125-r1-2020",
+  "brand": "Mitt",
+  "model": "125 R1",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.8,
+   "weightKg": 155,
+   "wheelbaseMm": 1313,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 134,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-125-r1-2022",
+  "brand": "Mitt",
+  "model": "125 R1",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.3,
+   "weightKg": 155,
+   "wheelbaseMm": 1313,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 442,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-300-gt-max-2023",
+  "brand": "Mitt",
+  "model": "300 GT Max",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "cylinders": 1,
+   "powerKw": 17.5,
+   "weightKg": 184,
+   "wheelbaseMm": 1560,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 125,
+   "priceEur": 5698
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-330-gts-2020",
+  "brand": "Mitt",
+  "model": "330 GTS",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "powerKw": 19.5,
+   "weightKg": 165,
+   "wheelbaseMm": 1575,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 197,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-400-gpr-2020",
+  "brand": "Mitt",
+  "model": "400 GPR",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 378,
+   "powerKw": 30,
+   "weightKg": 192,
+   "wheelbaseMm": 1420,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-555-tt-2023",
+  "brand": "Mitt",
+  "model": "555 TT",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 471,
+   "powerKw": 35,
+   "weightKg": 208,
+   "wheelbaseMm": 1475,
+   "co2GKm": 93,
+   "consumptionL100Km": 4
+  },
+  "registrations": 183,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-808-2024",
+  "brand": "Mitt",
+  "model": "808",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "powerKw": 35,
+   "weightKg": 256,
+   "wheelbaseMm": 1525,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1
+  },
+  "registrations": 76,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-808-traveller-2024",
+  "brand": "Mitt",
+  "model": "808 Traveller",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "powerKw": 35,
+   "weightKg": 329,
+   "wheelbaseMm": 1615,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-808-traveller-2026",
+  "brand": "Mitt",
+  "model": "808 Traveller",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "powerKw": 60,
+   "weightKg": 329,
+   "wheelbaseMm": 1615,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-adv-125-2024",
+  "brand": "Mitt",
+  "model": "ADV 125",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 140,
+   "wheelbaseMm": 1330,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-adv-530-2023",
+  "brand": "Mitt",
+  "model": "ADV 530",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 471,
+   "powerKw": 31.5,
+   "weightKg": 218,
+   "wheelbaseMm": 1505,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 113,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-adv-pro-125-2026",
+  "brand": "Mitt",
+  "model": "ADV Pro 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 131,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1325,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 434,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/adv-pro-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-adv-xtreme-125-2023",
+  "brand": "Mitt",
+  "model": "ADV Xtreme 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 131,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1340,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 723,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/adv-xtreme-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-alpha-125-2021",
+  "brand": "Mitt",
+  "model": "Alpha 125",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6,
+   "weightKg": 102,
+   "wheelbaseMm": 1345,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-alpha-125-2022",
+  "brand": "Mitt",
+  "model": "Alpha 125",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.6,
+   "weightKg": 108,
+   "wheelbaseMm": 1375,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 159,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-alto-125-2026",
+  "brand": "Mitt",
+  "model": "Alto 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 144,
+   "wheelbaseMm": 1381,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-cl-300-t-2021",
+  "brand": "Mitt",
+  "model": "CL 300 T",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "powerKw": 19.5,
+   "weightKg": 165,
+   "wheelbaseMm": 1575,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-cpx-125-2024",
+  "brand": "Mitt",
+  "model": "CPX 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.31,
+   "weightKg": 159,
+   "wheelbaseMm": 1545,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 90,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-emperor-125-2022",
+  "brand": "Mitt",
+  "model": "Emperor 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.1,
+   "weightKg": 159,
+   "wheelbaseMm": 1540,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 913,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-funrider-2020",
+  "brand": "Mitt",
+  "model": "Funrider",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 389,
+   "powerKw": 26,
+   "weightKg": 188,
+   "wheelbaseMm": 1460,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-funrider-2021",
+  "brand": "Mitt",
+  "model": "Funrider",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.4,
+   "weightKg": 164,
+   "wheelbaseMm": 1460,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 96,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-funrider-2022",
+  "brand": "Mitt",
+  "model": "Funrider",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.2,
+   "weightKg": 164,
+   "wheelbaseMm": 1460,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 356,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-funrider-2022-389cc",
+  "brand": "Mitt",
+  "model": "Funrider",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 389,
+   "powerKw": 28.5,
+   "weightKg": 188,
+   "wheelbaseMm": 1460,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-gt-s-125-2025",
+  "brand": "Mitt",
+  "model": "GT-S 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.7,
+   "weightKg": 102,
+   "seatHeightMm": 730,
+   "wheelbaseMm": 1345,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 367,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/gts-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-ibiza-125-2025",
+  "brand": "Mitt",
+  "model": "Ibiza 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 113,
+   "wheelbaseMm": 1170,
+   "co2GKm": 43,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 100,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-kylin-750-2024",
+  "brand": "Mitt",
+  "model": "Kylin 750",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 730,
+   "powerKw": 55,
+   "weightKg": 252,
+   "wheelbaseMm": 1464,
+   "co2GKm": 101,
+   "consumptionL100Km": 4.4
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-kylin-750-2025",
+  "brand": "Mitt",
+  "model": "Kylin 750",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 730,
+   "powerKw": 55,
+   "weightKg": 275,
+   "wheelbaseMm": 1464,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7
+  },
+  "registrations": 135,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-legend-301-2021",
+  "brand": "Mitt",
+  "model": "Legend 301",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 234,
+   "powerKw": 12,
+   "weightKg": 162,
+   "wheelbaseMm": 1340,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-legrand-125-2023",
+  "brand": "Mitt",
+  "model": "Legrand 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1450,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 127,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-ogar-legend-125-2021",
+  "brand": "Mitt",
+  "model": "Ogar Legend 125",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 136,
+   "wheelbaseMm": 1360,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 289,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-ogar-legend-125-2026",
+  "brand": "Mitt",
+  "model": "Ogar Legend 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 136,
+   "wheelbaseMm": 1330,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-scrambler-125-2020",
+  "brand": "Mitt",
+  "model": "Scrambler 125",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.6,
+   "weightKg": 147,
+   "wheelbaseMm": 1350,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 271,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-scrambler-125-2022",
+  "brand": "Mitt",
+  "model": "Scrambler 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.2,
+   "weightKg": 147,
+   "wheelbaseMm": 1350,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 225,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-scrambler-278-2023",
+  "brand": "Mitt",
+  "model": "Scrambler 278",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 133,
+   "wheelbaseMm": 1415,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 151,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-supper-125-2020",
+  "brand": "Mitt",
+  "model": "Supper 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6,
+   "weightKg": 102,
+   "wheelbaseMm": 1345,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 1361,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-t-rox-125-2025",
+  "brand": "Mitt",
+  "model": "T-Rox 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 131,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1345,
+   "co2GKm": 51,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 332,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mitt/t-rox-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mitt-tekken-125-2022",
+  "brand": "Mitt",
+  "model": "Tekken 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.2,
+   "weightKg": 152,
+   "wheelbaseMm": 1350,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 85,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-urban-125-2022",
+  "brand": "Mitt",
+  "model": "Urban 125",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.3,
+   "weightKg": 110,
+   "wheelbaseMm": 1335,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-urban-125-2024",
+  "brand": "Mitt",
+  "model": "Urban 125",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.7,
+   "weightKg": 104,
+   "wheelbaseMm": 1320,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 97,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-urban-125-2026",
+  "brand": "Mitt",
+  "model": "Urban 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.8,
+   "weightKg": 104,
+   "wheelbaseMm": 1320,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mitt-xrs-125-2021",
+  "brand": "Mitt",
+  "model": "XRS 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.3,
+   "weightKg": 110,
+   "wheelbaseMm": 1335,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 392,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

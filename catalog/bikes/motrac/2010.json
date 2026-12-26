@@ -1,0 +1,24 @@
+[
+ {
+  "id": "motrac-m3-jn125gy-2014",
+  "brand": "Motrac",
+  "model": "M3 JN125GY",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.2,
+   "weightKg": 105,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

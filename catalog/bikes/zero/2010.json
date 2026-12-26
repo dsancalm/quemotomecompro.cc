@@ -1,0 +1,297 @@
+[
+ {
+  "id": "zero-ds-2011",
+  "brand": "Zero",
+  "model": "DS",
+  "yearFrom": 2011,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 828,
+   "wheelbaseMm": 1427,
+   "rangeKm": 169,
+   "topSpeedKmh": 139,
+   "priceEur": 16260
+  },
+  "registrations": 414,
+  "photo": {
+   "file": "zero-ds.webp",
+   "author": "Muc10",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_DS_2011.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zero-motorcycles/ds",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zero-dsr-2016",
+  "brand": "Zero",
+  "model": "DSR",
+  "yearFrom": 2016,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1430,
+   "rangeKm": 171,
+   "topSpeedKmh": 163,
+   "priceEur": 19110
+  },
+  "registrations": 168,
+  "photo": {
+   "file": "zero-dsr.webp",
+   "author": "Lmenut",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-fx-2013",
+  "brand": "Zero",
+  "model": "FX",
+  "yearFrom": 2013,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1438,
+   "rangeKm": 104,
+   "topSpeedKmh": 137,
+   "priceEur": 12700
+  },
+  "registrations": 164,
+  "photo": {
+   "file": "zero-fx.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:United_States_Army_Zero_FX_ZF_5.7_-_2022_STEM_Event.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-fxs-2016",
+  "brand": "Zero",
+  "model": "FXS",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "supermoto",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1422,
+   "rangeKm": 106,
+   "topSpeedKmh": 132,
+   "priceEur": 12700
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-s-2011",
+  "brand": "Zero",
+  "model": "S",
+  "yearFrom": 2011,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "cooling": "air",
+   "dryWeightKg": 142,
+   "seatHeightMm": 808,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 153,
+   "priceEur": 15360
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "zero-s.webp",
+   "author": "CecilT77",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Zero_Motorcycles_Zero_S.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Zero S",
+    "url": "https://en.wikipedia.org/wiki/Zero_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-s-2016",
+  "brand": "Zero",
+  "model": "S",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "cooling": "air",
+   "wheelbaseMm": 1448,
+   "rangeKm": 193,
+   "topSpeedKmh": 139,
+   "priceEur": 17330
+  },
+  "registrations": 247,
+  "photo": {
+   "file": "zero-s.webp",
+   "author": "CecilT77",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Zero_Motorcycles_Zero_S.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Zero S",
+    "url": "https://en.wikipedia.org/wiki/Zero_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-sr-2014",
+  "brand": "Zero",
+  "model": "SR",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 164,
+   "priceEur": 17280
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-sr-2015",
+  "brand": "Zero",
+  "model": "SR",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1450,
+   "rangeKm": 152,
+   "topSpeedKmh": 163,
+   "priceEur": 18590
+  },
+  "registrations": 129,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zero-sr-f-2019",
+  "brand": "Zero",
+  "model": "SR/F",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1450,
+   "rangeKm": 157,
+   "topSpeedKmh": 200,
+   "priceEur": 23380
+  },
+  "registrations": 185,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

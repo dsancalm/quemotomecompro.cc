@@ -1,0 +1,158 @@
+[
+ {
+  "id": "bajaj-avenger-2005",
+  "brand": "Bajaj",
+  "model": "Avenger",
+  "yearFrom": 2005,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 219.89,
+   "cooling": "oil",
+   "tankL": 14
+  },
+  "photo": {
+   "file": "bajaj-avenger.webp",
+   "author": "Destination8infinity",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj-Avenger-150-Street-bike-1-r.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Avenger",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Avenger",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-ct-100-2004",
+  "brand": "Bajaj",
+  "model": "CT 100",
+  "yearFrom": 2004,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99.2,
+   "seatHeightMm": 678
+  },
+  "photo": {
+   "file": "bajaj-ct100.webp",
+   "author": "Cherubino",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_CT100.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj CT 100",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_CT_100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-discover-2004",
+  "brand": "Bajaj",
+  "model": "Discover",
+  "yearFrom": 2004,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 94.4,
+   "cooling": "air",
+   "tankL": 12
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Discover",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Discover",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-kawasaki-wind-125-2003",
+  "brand": "Bajaj",
+  "model": "Kawasaki Wind 125",
+  "yearFrom": 2003,
+  "yearTo": 2006,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.6,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Kawasaki Wind 125",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Kawasaki_Wind_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-platina-2006",
+  "brand": "Bajaj",
+  "model": "Platina",
+  "yearFrom": 2006,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99.3,
+   "cooling": "air"
+  },
+  "photo": {
+   "file": "bajaj-platina.webp",
+   "author": "Rameshpayan27",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Platina_110_cc.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Platina",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Platina",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-saffire-2000",
+  "brand": "Bajaj",
+  "model": "Saffire",
+  "yearFrom": 2000,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 93,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Saffire",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Saffire",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-xcd-2007",
+  "brand": "Bajaj",
+  "model": "XCD",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "torqueNm": 10.8
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj XCD",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_XCD",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

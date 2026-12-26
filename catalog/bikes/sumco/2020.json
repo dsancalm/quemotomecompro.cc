@@ -1,0 +1,99 @@
+[
+ {
+  "id": "sumco-kr139-2021",
+  "brand": "Sumco",
+  "model": "KR139",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.7,
+   "weightKg": 123,
+   "wheelbaseMm": 1370,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sumco-nkd125-2021",
+  "brand": "Sumco",
+  "model": "NKD125",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.7,
+   "weightKg": 123,
+   "wheelbaseMm": 1360,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sumco-rommi-125-2021",
+  "brand": "Sumco",
+  "model": "Rommi 125",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6,
+   "weightKg": 102,
+   "wheelbaseMm": 1345,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sumco-ty125t-2d-2020",
+  "brand": "Sumco",
+  "model": "TY125T-2D",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6,
+   "weightKg": 102,
+   "wheelbaseMm": 1345,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,249 @@
+[
+ {
+  "id": "cagiva-m1-2005",
+  "brand": "Cagiva",
+  "model": "M1",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 192,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-mito-125-2000",
+  "brand": "Cagiva",
+  "model": "Mito 125",
+  "yearFrom": 2000,
+  "yearTo": 2010,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 129,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1380,
+   "tankL": 14,
+   "topSpeedKmh": 120,
+   "priceEur": 6487
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "cagiva-mito125.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995_Cagiva_Mito125_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Cagiva Mito",
+    "url": "https://en.wikipedia.org/wiki/Cagiva_Mito",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Cagiva Mito",
+    "url": "https://de.wikipedia.org/wiki/Cagiva_Mito",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-navigator-1000-2000",
+  "brand": "Cagiva",
+  "model": "Navigator 1000",
+  "yearFrom": 2000,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 73,
+   "weightKg": 252,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 221
+  },
+  "registrations": 59,
+  "photo": {
+   "file": "cagiva-navigator1000.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Navigator_1000_2002_(12578124695).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-raptor-1000-2000",
+  "brand": "Cagiva",
+  "model": "Raptor 1000",
+  "yearFrom": 2000,
+  "yearTo": 2004,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 82,
+   "weightKg": 206,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 241
+  },
+  "registrations": 116,
+  "photo": {
+   "file": "cagiva-raptor1000.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Raptor_1000_DSCF4678.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-raptor-125-2005",
+  "brand": "Cagiva",
+  "model": "Raptor 125",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 135,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-raptor-2005",
+  "brand": "Cagiva",
+  "model": "Raptor",
+  "yearFrom": 2005,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "powerKw": 82,
+   "weightKg": 206,
+   "wheelbaseMm": 1440,
+   "priceEur": 10810
+  },
+  "registrations": 26,
+  "photo": {
+   "file": "cagiva-raptor.webp",
+   "author": "Mark Brown from Hampton, New Brunswick, Canada",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Raptor.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-raptor-650-2001",
+  "brand": "Cagiva",
+  "model": "Raptor 650",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 197,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "cagiva-raptor650.webp",
+   "author": "User:Pierreem",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_cagiva_raptor_650ie.jpeg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cagiva-raptor-650-2006",
+  "brand": "Cagiva",
+  "model": "Raptor 650",
+  "yearFrom": 2006,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 182,
+   "wheelbaseMm": 1440,
+   "priceEur": 6946
+  },
+  "registrations": 78,
+  "photo": {
+   "file": "cagiva-raptor650.webp",
+   "author": "User:Pierreem",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_cagiva_raptor_650ie.jpeg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,138 @@
+[
+ {
+  "id": "norton-commando-961-cafe-racer-2011",
+  "brand": "Norton",
+  "model": "Commando 961 Café Racer",
+  "yearFrom": 2011,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 961,
+   "cylinders": 2,
+   "powerKw": 52.9,
+   "weightKg": 218,
+   "wheelbaseMm": 1430,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 201,
+   "priceEur": 16199
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "norton-commando-961-sport-2010",
+  "brand": "Norton",
+  "model": "Commando 961 Sport",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 961,
+   "cylinders": 2,
+   "powerKw": 59,
+   "weightKg": 202,
+   "wheelbaseMm": 1430,
+   "priceEur": 15499
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "norton-commando961sport.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_NORTON_COMMANDO_961_SPORT..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "norton-commando-961-sport-2013",
+  "brand": "Norton",
+  "model": "Commando 961 Sport",
+  "yearFrom": 2013,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 961,
+   "cylinders": 2,
+   "powerKw": 59,
+   "weightKg": 218,
+   "wheelbaseMm": 1423,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 201,
+   "priceEur": 16498
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "norton-commando961sport.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_NORTON_COMMANDO_961_SPORT..jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "norton-dominator-2015",
+  "brand": "Norton",
+  "model": "Dominator",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 961,
+   "cylinders": 2,
+   "powerKw": 59,
+   "weightKg": 227,
+   "wheelbaseMm": 1440,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 199,
+   "priceEur": 26708
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

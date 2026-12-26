@@ -1,0 +1,573 @@
+[
+ {
+  "id": "royal-enfield-bullet-350-2023",
+  "brand": "Royal Enfield",
+  "model": "Bullet 350",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 14.87,
+   "weightKg": 195,
+   "wheelbaseMm": 1390,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 114,
+   "priceEur": 6099
+  },
+  "registrations": 72,
+  "photo": {
+   "file": "royalenfield-bullet350.webp",
+   "author": "Thomas Good",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Royal_Enfield_Bullet_350_Black_Gold.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-650-2026",
+  "brand": "Royal Enfield",
+  "model": "Bullet 650",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "powerKw": 34.6,
+   "weightKg": 242,
+   "wheelbaseMm": 1480,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 157,
+   "priceEur": 8974
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "royalenfield-bullet650.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_650_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-classic-350-2022",
+  "brand": "Royal Enfield",
+  "model": "Classic 350",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 14.87,
+   "weightKg": 195,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1390,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 114,
+   "priceEur": 6149
+  },
+  "registrations": 996,
+  "photo": {
+   "file": "royalenfield-classic350.webp",
+   "author": "Tirthrajnbarot",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Classic_350.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/classic-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-classic-650-2025",
+  "brand": "Royal Enfield",
+  "model": "Classic 650",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "powerKw": 34.6,
+   "weightKg": 242,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1480,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 157,
+   "priceEur": 8874
+  },
+  "registrations": 385,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/classic-650",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-goan-classic-350-2025",
+  "brand": "Royal Enfield",
+  "model": "Goan Classic 350",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 14.87,
+   "weightKg": 197,
+   "wheelbaseMm": 1400,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 114,
+   "priceEur": 6674
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-guerrilla-450-2024",
+  "brand": "Royal Enfield",
+  "model": "Guerrilla 450",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 452,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 29.44,
+   "torqueNm": 40,
+   "weightKg": 184,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1440,
+   "tankL": 11,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 156,
+   "priceEur": 6574
+  },
+  "registrations": 370,
+  "photo": {
+   "file": "royalenfield-guerrilla450.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Royal_Enfield_Guerrilla_450,_July_2026_02-1.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Guerrilla 450",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Guerrilla_450",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/guerrilla-450",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-himalayan-450-2024",
+  "brand": "Royal Enfield",
+  "model": "Himalayan 450",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 452,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 29.44,
+   "weightKg": 195,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1510,
+   "tankL": 17,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 151,
+   "priceEur": 7274
+  },
+  "registrations": 1755,
+  "photo": {
+   "file": "royalenfield-himalayan450.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Himalayan_450_Mana_Black.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Himalayan",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Himalayan",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Himalayan 450",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Himalayan_450",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/himalayan-450",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-hunter-350-2022",
+  "brand": "Royal Enfield",
+  "model": "Hunter 350",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "cooling": "oil",
+   "powerKw": 14.87,
+   "torqueNm": 27,
+   "weightKg": 181,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1370,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 114,
+   "priceEur": 5399
+  },
+  "registrations": 523,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Hunter 350",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Hunter_350",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/hunter-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-interceptor-bear-650-2025",
+  "brand": "Royal Enfield",
+  "model": "Interceptor Bear 650",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "powerKw": 34.9,
+   "weightKg": 214,
+   "wheelbaseMm": 1460,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 164,
+   "priceEur": 9174
+  },
+  "registrations": 432,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-meteor-350-2021",
+  "brand": "Royal Enfield",
+  "model": "Meteor 350",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 14.87,
+   "torqueNm": 27,
+   "weightKg": 191,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1400,
+   "tankL": 15,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 114,
+   "priceEur": 5299
+  },
+  "registrations": 1002,
+  "photo": {
+   "file": "royalenfield-meteor350.webp",
+   "author": "Ashwin Baindur",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Meteor_350_in_Pune.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Meteor",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Meteor",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Meteor",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Meteor",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Meteor",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Meteor",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/meteor-350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-scram-411-2022",
+  "brand": "Royal Enfield",
+  "model": "Scram 411",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 411,
+   "cylinders": 1,
+   "powerKw": 17.88,
+   "weightKg": 194,
+   "wheelbaseMm": 1455,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 127,
+   "priceEur": 6299
+  },
+  "registrations": 222,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-shotgun-650-2024",
+  "brand": "Royal Enfield",
+  "model": "Shotgun 650",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "powerKw": 34.6,
+   "weightKg": 240,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1465,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 159,
+   "priceEur": 8949
+  },
+  "registrations": 304,
+  "photo": {
+   "file": "royalenfield-shotgun650.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Royal_Enfield_650_Shotgun,_Mar_2026_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/shotgun-650",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-super-meteor-650-2023",
+  "brand": "Royal Enfield",
+  "model": "Super Meteor 650",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "powerKw": 34.6,
+   "weightKg": 241,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1500,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 159,
+   "priceEur": 9499
+  },
+  "registrations": 1120,
+  "photo": {
+   "file": "royalenfield-supermeteor650.webp",
+   "author": "iMahesh",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Super_Meteor_650_(02).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/royal-enfield/super-meteor-650",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

@@ -1,0 +1,866 @@
+[
+ {
+  "id": "piaggio-csm-1994",
+  "brand": "Piaggio",
+  "model": "CSM",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 105,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-csm-1996",
+  "brand": "Piaggio",
+  "model": "CSM",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 107,
+   "wheelbaseMm": 1260,
+   "topSpeedKmh": 99
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-free-1992",
+  "brand": "Piaggio",
+  "model": "Free",
+  "yearFrom": 1992,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.4,
+   "dryWeightKg": 69,
+   "seatHeightMm": 810
+  },
+  "photo": {
+   "file": "piaggio-free.webp",
+   "author": "Riccardo76AA",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Free_50_1992_prima_serie_con_raggi.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio Free",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Free",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-hexagon-125-1994",
+  "brand": "Piaggio",
+  "model": "Hexagon 125",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 145,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-hexagon-125-1996",
+  "brand": "Piaggio",
+  "model": "Hexagon 125",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 143,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 100
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-hexagon-150-1994",
+  "brand": "Piaggio",
+  "model": "Hexagon 150",
+  "yearFrom": 1994,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 138,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 107
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "piaggio-hexagon150.webp",
+   "author": "Mrivnoo",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_hexagon_150_EXV.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-hexagon-180-1998",
+  "brand": "Piaggio",
+  "model": "Hexagon 180",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 143,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 118
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-hexagon-250-1998",
+  "brand": "Piaggio",
+  "model": "Hexagon 250",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 160,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 110
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "piaggio-hexagon250.webp",
+   "author": "Kenny Miller",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Hexagon_250GT_blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-1997",
+  "brand": "Piaggio",
+  "model": "Liberty",
+  "yearFrom": 1997,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "piaggio-liberty.webp",
+   "author": "https://commons.wikimedia.org/wiki/User:Flyz1",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Piaggio_Liberty.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio Liberty",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Liberty",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-nrg-1994",
+  "brand": "Piaggio",
+  "model": "NRG",
+  "yearFrom": 1994,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "liquid",
+   "dryWeightKg": 94
+  },
+  "photo": {
+   "file": "piaggio-nrg.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-08-26_Piaggio_NRG_at_Voglgasse,_Vienna,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio NRG",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_NRG",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-sfera-125-1995",
+  "brand": "Piaggio",
+  "model": "Sfera 125",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 105,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 90
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-sfera-125-1996",
+  "brand": "Piaggio",
+  "model": "Sfera 125",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 105,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 90
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-sfera-125-1997",
+  "brand": "Piaggio",
+  "model": "Sfera 125",
+  "yearFrom": 1997,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 97,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 90
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-sfera-1990",
+  "brand": "Piaggio",
+  "model": "Sfera",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "piaggio-sfera.webp",
+   "author": "Michiel1972",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Sfera_002.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio Sfera",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Sfera",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-1993",
+  "brand": "Piaggio",
+  "model": "Skipper",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 95,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 99
+  },
+  "registrations": 100,
+  "photo": {
+   "file": "piaggio-skipper.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Skipper.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-1994",
+  "brand": "Piaggio",
+  "model": "Skipper",
+  "yearFrom": 1994,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 108,
+   "wheelbaseMm": 1270,
+   "topSpeedKmh": 102
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "piaggio-skipper.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Skipper.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-1996",
+  "brand": "Piaggio",
+  "model": "Skipper",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 105,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 100
+  },
+  "registrations": 84,
+  "photo": {
+   "file": "piaggio-skipper.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Skipper.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-1999",
+  "brand": "Piaggio",
+  "model": "Skipper",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.4,
+   "weightKg": 115,
+   "wheelbaseMm": 1270,
+   "topSpeedKmh": 101
+  },
+  "registrations": 19,
+  "photo": {
+   "file": "piaggio-skipper.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Skipper.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-lx-125-1998",
+  "brand": "Piaggio",
+  "model": "Skipper LX 125",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.4,
+   "weightKg": 115,
+   "wheelbaseMm": 1300,
+   "topSpeedKmh": 101
+  },
+  "registrations": 181,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skr-125-1993",
+  "brand": "Piaggio",
+  "model": "SKR 125",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 105,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 99
+  },
+  "registrations": 637,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skr-150-1996",
+  "brand": "Piaggio",
+  "model": "SKR 150",
+  "yearFrom": 1996,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 105,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 102
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-typhoon-125-1995",
+  "brand": "Piaggio",
+  "model": "Typhoon 125",
+  "yearFrom": 1995,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 108,
+   "wheelbaseMm": 1260,
+   "topSpeedKmh": 94
+  },
+  "registrations": 261,
+  "photo": {
+   "file": "piaggio-typhoon125.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Typhoon_125_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-1997",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 93,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-1998",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 88,
+   "wheelbaseMm": 1170
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1994",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 3,
+   "weightKg": 80,
+   "wheelbaseMm": 1180,
+   "topSpeedKmh": 50
+  },
+  "registrations": 37,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1995",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1995,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 93,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 30,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1995-124cc",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 103,
+   "wheelbaseMm": 1180
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1995-70cc",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1995,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 70,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 83,
+   "wheelbaseMm": 1180
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1996",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 96,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1997",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 2.9,
+   "weightKg": 87,
+   "wheelbaseMm": 1180,
+   "topSpeedKmh": 50
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-1997-176cc",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 93,
+   "wheelbaseMm": 1190
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

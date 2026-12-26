@@ -1,0 +1,904 @@
+[
+ {
+  "id": "cfmoto-1000mt-x-2026",
+  "brand": "CFMoto",
+  "model": "1000MT-X",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 946,
+   "cylinders": 2,
+   "powerKw": 83,
+   "weightKg": 222,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1530,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 208,
+   "priceEur": 13299
+  },
+  "registrations": 820,
+  "photo": {
+   "file": "cfmoto-1000mtx.webp",
+   "author": "Tairong300",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CFMoto_1000MT-X.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/1000mt-x",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-125nk-2025",
+  "brand": "CFMoto",
+  "model": "125NK",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.6,
+   "weightKg": 142,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1360,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 99,
+   "priceEur": 3799
+  },
+  "registrations": 327,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/125nk",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-300cl-x-2022",
+  "brand": "CFMoto",
+  "model": "300CL-X",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 20.5,
+   "weightKg": 155,
+   "wheelbaseMm": 1365,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 83,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-300nk-2020",
+  "brand": "CFMoto",
+  "model": "300NK",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 20.5,
+   "weightKg": 151,
+   "wheelbaseMm": 1360,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 139,
+   "priceEur": 4650
+  },
+  "registrations": 236,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-300sr-2020",
+  "brand": "CFMoto",
+  "model": "300SR",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 20.5,
+   "weightKg": 165,
+   "wheelbaseMm": 1360,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 107,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-450cl-c-2024",
+  "brand": "CFMoto",
+  "model": "450CL-C",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 32.5,
+   "weightKg": 183,
+   "wheelbaseMm": 1490,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 153,
+   "priceEur": 6999
+  },
+  "registrations": 164,
+  "photo": {
+   "file": "cfmoto-450clc.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CFMoto_450_CLC_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-450mt-2024",
+  "brand": "CFMoto",
+  "model": "450MT",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 31,
+   "weightKg": 185,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1505,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 152,
+   "priceEur": 7399
+  },
+  "registrations": 4094,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/450mt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-450nk-2023",
+  "brand": "CFMoto",
+  "model": "450NK",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 34.5,
+   "weightKg": 173,
+   "wheelbaseMm": 1365,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 178,
+   "priceEur": 5999
+  },
+  "registrations": 237,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-450sr-2023",
+  "brand": "CFMoto",
+  "model": "450SR",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 34.5,
+   "weightKg": 179,
+   "wheelbaseMm": 1370,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 180,
+   "priceEur": 7199
+  },
+  "registrations": 130,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-450sr-s-2024",
+  "brand": "CFMoto",
+  "model": "450SR-S",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 2,
+   "powerKw": 34.5,
+   "weightKg": 179,
+   "wheelbaseMm": 1370,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 180,
+   "priceEur": 7999
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650gt-2021",
+  "brand": "CFMoto",
+  "model": "650GT",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 41.5,
+   "weightKg": 226,
+   "wheelbaseMm": 1415,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 170,
+   "priceEur": 7799
+  },
+  "registrations": 220,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650mt-2021",
+  "brand": "CFMoto",
+  "model": "650MT",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 41.5,
+   "weightKg": 218,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1425,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 170,
+   "priceEur": 7250
+  },
+  "registrations": 397,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/650mt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-650nk-2022",
+  "brand": "CFMoto",
+  "model": "650NK",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 41.5,
+   "weightKg": 206,
+   "wheelbaseMm": 1415,
+   "co2GKm": 125,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 170,
+   "priceEur": 6750
+  },
+  "registrations": 139,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-675nk-2025",
+  "brand": "CFMoto",
+  "model": "675NK",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 674,
+   "cylinders": 3,
+   "powerKw": 66,
+   "weightKg": 189,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1400,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 200,
+   "priceEur": 7999
+  },
+  "registrations": 608,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/675nk",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-675sr-r-2025",
+  "brand": "CFMoto",
+  "model": "675SR-R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 674,
+   "cylinders": 3,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 66,
+   "torqueNm": 70,
+   "weightKg": 195,
+   "dryWeightKg": 175,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1400,
+   "tankL": 15,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 219,
+   "priceEur": 8999
+  },
+  "registrations": 872,
+  "photo": {
+   "file": "cfmoto-675srr.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CFMoto_675SR-R.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): CFMoto 675SR-R",
+    "url": "https://en.wikipedia.org/wiki/CFMoto_675SR-R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/675sr-r",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-700cl-x-2021",
+  "brand": "CFMoto",
+  "model": "700CL-X",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 51.5,
+   "weightKg": 198,
+   "wheelbaseMm": 1435,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 180,
+   "priceEur": 7499
+  },
+  "registrations": 246,
+  "photo": {
+   "file": "cfmoto-700clx.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_CFMoto_700CL-X,_front_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-700cl-x-adventure-2023",
+  "brand": "CFMoto",
+  "model": "700CL-X Adventure",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 51.5,
+   "weightKg": 203,
+   "wheelbaseMm": 1435,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 180,
+   "priceEur": 7349
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-700cl-x-sport-2022",
+  "brand": "CFMoto",
+  "model": "700CL-X Sport",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 51.5,
+   "weightKg": 198,
+   "wheelbaseMm": 1435,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 180,
+   "priceEur": 8650
+  },
+  "registrations": 90,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-700mt-2023",
+  "brand": "CFMoto",
+  "model": "700MT",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 49,
+   "weightKg": 220,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1420,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 185,
+   "priceEur": 7799
+  },
+  "registrations": 395,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): CFMOTO 700MT",
+    "url": "https://de.wikipedia.org/wiki/CFMOTO_700MT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-700mt-2026",
+  "brand": "CFMoto",
+  "model": "700MT",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 2,
+   "powerKw": 50,
+   "weightKg": 240,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1445,
+   "co2GKm": 118,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 180,
+   "priceEur": 7999
+  },
+  "registrations": 618,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/700mt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-800mt-2022",
+  "brand": "CFMoto",
+  "model": "800MT",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 231,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1531,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 12999
+  },
+  "registrations": 1569,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/800mt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-800mt-es-2026",
+  "brand": "CFMoto",
+  "model": "800MT-ES",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 231,
+   "wheelbaseMm": 1531,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 195,
+   "priceEur": 13999
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-800mt-x-2025",
+  "brand": "CFMoto",
+  "model": "800MT-X",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 220,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1530,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 192,
+   "priceEur": 10499
+  },
+  "registrations": 693,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/800mt-x",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-800nk-2023",
+  "brand": "CFMoto",
+  "model": "800NK",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 186,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1465,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 220,
+   "priceEur": 8999
+  },
+  "registrations": 384,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cfmoto/800nk",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-dual-250-2026",
+  "brand": "CFMoto",
+  "model": "Dual 250",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 18,
+   "weightKg": 154,
+   "wheelbaseMm": 1412,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 177,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

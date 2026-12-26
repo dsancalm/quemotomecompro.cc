@@ -1,0 +1,197 @@
+[
+ {
+  "id": "vespa-cosa-200-1990",
+  "brand": "Vespa",
+  "model": "Cosa 200",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 127,
+   "wheelbaseMm": 1270,
+   "topSpeedKmh": 100
+  },
+  "registrations": 63,
+  "photo": {
+   "file": "vespa-cosa200.webp",
+   "author": "Lanciatype840",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_Cosa_200_1992.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-et4-125-1996",
+  "brand": "Vespa",
+  "model": "ET4 125",
+  "yearFrom": 1996,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 112,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 90
+  },
+  "registrations": 177,
+  "photo": {
+   "file": "vespa-et4125.webp",
+   "author": "giant mice kill rabbits",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_ET4_125_blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-et4-150-1999",
+  "brand": "Vespa",
+  "model": "ET4 150",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 115,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-iris-200-1996",
+  "brand": "Vespa",
+  "model": "Iris 200",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 7.9,
+   "weightKg": 107,
+   "wheelbaseMm": 1240
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-pk-125-1990",
+  "brand": "Vespa",
+  "model": "PK 125",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 121,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 94,
+   "wheelbaseMm": 1220
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-200-1990",
+  "brand": "Vespa",
+  "model": "PX 200",
+  "yearFrom": 1990,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 115,
+   "wheelbaseMm": 1240,
+   "topSpeedKmh": 105
+  },
+  "registrations": 127,
+  "photo": {
+   "file": "vespa-px200.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_PX_200_Millennium_2003.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-80-1990",
+  "brand": "Vespa",
+  "model": "PX 80",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 80,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 116,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "vespa-px80.webp",
+   "author": "@markheybo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX80E.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "malaguti-ciak-1999",
+  "brand": "Malaguti",
+  "model": "Ciak",
+  "yearFrom": 1999,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "dryWeightKg": 120
+  },
+  "photo": {
+   "file": "malaguti-ciak.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Ciak.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Malaguti Ciak",
+    "url": "https://en.wikipedia.org/wiki/Malaguti_Ciak",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

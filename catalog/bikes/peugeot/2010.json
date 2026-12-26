@@ -1,0 +1,795 @@
+[
+ {
+  "id": "peugeot-belville-2017",
+  "brand": "Peugeot",
+  "model": "Belville",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 134,
+   "wheelbaseMm": 1355,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 1004,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-citystar-2014",
+  "brand": "Peugeot",
+  "model": "Citystar",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 190,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 157,
+   "wheelbaseMm": 1430,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3,
+   "priceEur": 4759
+  },
+  "registrations": 53,
+  "photo": {
+   "file": "peugeot-citystar.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Citystar_200i_2013_Black.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-citystar-2015",
+  "brand": "Peugeot",
+  "model": "Citystar",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.5,
+   "weightKg": 150,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1430,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 90,
+   "priceEur": 2636
+  },
+  "registrations": 998,
+  "photo": {
+   "file": "peugeot-citystar.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Citystar_200i_2013_Black.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/citystar-125-lc-rs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-citystar-2018",
+  "brand": "Peugeot",
+  "model": "Citystar",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.1,
+   "weightKg": 150,
+   "wheelbaseMm": 1430,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 321,
+  "photo": {
+   "file": "peugeot-citystar.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Citystar_200i_2013_Black.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-django-2014",
+  "brand": "Peugeot",
+  "model": "Django",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.5,
+   "weightKg": 135,
+   "seatHeightMm": 778,
+   "wheelbaseMm": 1350,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 90,
+   "priceEur": 3541
+  },
+  "registrations": 3223,
+  "photo": {
+   "file": "peugeot-django.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Django_by_Peugeot_2023-08.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/django-evo-125-sport",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-django-2015",
+  "brand": "Peugeot",
+  "model": "Django",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "powerKw": 8.3,
+   "weightKg": 135,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 29,
+  "photo": {
+   "file": "peugeot-django.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Django_by_Peugeot_2023-08.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-geopolis-125-2014",
+  "brand": "Peugeot",
+  "model": "Geopolis 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 168,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-geopolis-2015",
+  "brand": "Peugeot",
+  "model": "Geopolis",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.1,
+   "weightKg": 168,
+   "wheelbaseMm": 1520,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "peugeot-geopolis.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Geopolis.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-geopolis-250-2013",
+  "brand": "Peugeot",
+  "model": "Geopolis 250",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16.5,
+   "weightKg": 168,
+   "wheelbaseMm": 1520,
+   "priceEur": 4879
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-kisbee-100-2014",
+  "brand": "Peugeot",
+  "model": "Kisbee 100",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 102,
+   "cylinders": 1,
+   "cooling": "air",
+   "powerKw": 5,
+   "weightKg": 97,
+   "wheelbaseMm": 1258,
+   "tankL": 6.5
+  },
+  "registrations": 125,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Peugeot Kisbee",
+    "url": "https://en.wikipedia.org/wiki/Peugeot_Kisbee",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-metropolis-400-2015",
+  "brand": "Peugeot",
+  "model": "Metropolis 400",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cooling": "liquid",
+   "powerKw": 26.2,
+   "weightKg": 265,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "tankL": 13.5,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 1686,
+  "photo": {
+   "file": "peugeot-metropolis400.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Metropolis_400_RS_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Peugeot Metropolis",
+    "url": "https://fr.wikipedia.org/wiki/Peugeot_Metropolis",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Peugeot Metropolis 400",
+    "url": "https://de.wikipedia.org/wiki/Peugeot_Metropolis_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-pulsion-125-2019",
+  "brand": "Peugeot",
+  "model": "Pulsion 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.6,
+   "weightKg": 176,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1440,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 732,
+  "photo": {
+   "file": "peugeot-pulsion125.webp",
+   "author": "Pulsion125",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Pulsion_125_Allure_2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/pulsion-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-125-2014",
+  "brand": "Peugeot",
+  "model": "Satelis 125",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.3,
+   "weightKg": 169,
+   "seatHeightMm": 784,
+   "wheelbaseMm": 1500,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 311,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/satelis-125-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-250-2011",
+  "brand": "Peugeot",
+  "model": "Satelis 250",
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 169,
+   "wheelbaseMm": 1500,
+   "priceEur": 4999
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-300-2014",
+  "brand": "Peugeot",
+  "model": "Satelis 300",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16,
+   "weightKg": 169,
+   "wheelbaseMm": 1500,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-400-2015",
+  "brand": "Peugeot",
+  "model": "Satelis 400",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "powerKw": 27.4,
+   "weightKg": 222,
+   "wheelbaseMm": 1500,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 139,
+   "priceEur": 6392
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-500-2015",
+  "brand": "Peugeot",
+  "model": "Satelis 500",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 27.5,
+   "weightKg": 222,
+   "wheelbaseMm": 1500,
+   "priceEur": 6599
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-speedfight-125-2015",
+  "brand": "Peugeot",
+  "model": "Speedfight 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.5,
+   "weightKg": 121,
+   "wheelbaseMm": 1290,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 218,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-speedfight-125-2018",
+  "brand": "Peugeot",
+  "model": "Speedfight 125",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.1,
+   "weightKg": 121,
+   "wheelbaseMm": 1290,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1,
+   "topSpeedKmh": 95,
+   "priceEur": 2158
+  },
+  "registrations": 138,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-speedfight-2019",
+  "brand": "Peugeot",
+  "model": "Speedfight",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.1,
+   "weightKg": 121,
+   "wheelbaseMm": 1290,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 188,
+  "photo": {
+   "file": "peugeot-speedfight.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024031305_Kleinroller_Peugeot_Speedfight_3.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-tweet-125-2014",
+  "brand": "Peugeot",
+  "model": "Tweet 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.5,
+   "weightKg": 120,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1330,
+   "priceEur": 2130
+  },
+  "registrations": 2746,
+  "photo": {
+   "file": "peugeot-tweet125.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Tweet_Evo_125_2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/tweet-125-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-tweet-125-2016",
+  "brand": "Peugeot",
+  "model": "Tweet 125",
+  "yearFrom": 2016,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.5,
+   "weightKg": 120,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1330,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 95,
+   "priceEur": 2223
+  },
+  "registrations": 12579,
+  "photo": {
+   "file": "peugeot-tweet125.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Tweet_Evo_125_2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/peugeot/tweet-125-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-vivacity-125-2011",
+  "brand": "Peugeot",
+  "model": "Vivacity 125",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 117,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 81,
+   "priceEur": 1999
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-vivacity-125-2015",
+  "brand": "Peugeot",
+  "model": "Vivacity 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.7,
+   "weightKg": 117,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

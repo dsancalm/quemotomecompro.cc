@@ -1,0 +1,1723 @@
+[
+ {
+  "id": "bmw-f-650-1993",
+  "brand": "BMW",
+  "model": "F 650",
+  "yearFrom": 1993,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "torqueNm": 53.1,
+   "weightKg": 191,
+   "dryWeightKg": 173,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1470,
+   "tankL": 17.5,
+   "topSpeedKmh": 163
+  },
+  "registrations": 1019,
+  "photo": {
+   "file": "bmw-f650.webp",
+   "author": "C Guzzi",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F650_Funduro_1994._On_Terschelling.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F series single-cylinder",
+    "url": "https://en.wikipedia.org/wiki/BMW_F_series_single-cylinder",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 650 ST/Funduro",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_650_ST%2FFunduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 650",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-650-st-1996",
+  "brand": "BMW",
+  "model": "F 650 ST",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "torqueNm": 53.1,
+   "weightKg": 191,
+   "dryWeightKg": 173,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1470,
+   "tankL": 17.5,
+   "topSpeedKmh": 163
+  },
+  "registrations": 185,
+  "photo": {
+   "file": "bmw-f650st.webp",
+   "author": "ChiemseeMan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_650_ST.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F series single-cylinder",
+    "url": "https://en.wikipedia.org/wiki/BMW_F_series_single-cylinder",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 650 ST/Funduro",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_650_ST%2FFunduro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-100-1990",
+  "brand": "BMW",
+  "model": "K 100",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 66,
+   "weightKg": 254,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 209
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K100",
+    "url": "https://en.wikipedia.org/wiki/BMW_K100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 100",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-100-lt-1990",
+  "brand": "BMW",
+  "model": "K 100 LT",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 66,
+   "weightKg": 266,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 312,
+  "photo": {
+   "file": "bmw-k100lt.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100LT_at_Reno_BMW,_1991.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 100 LT",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_100_LT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 100 LT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_100_LT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-100-rs-1990",
+  "brand": "BMW",
+  "model": "K 100 RS",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "powerKw": 74,
+   "weightKg": 242,
+   "wheelbaseMm": 1570
+  },
+  "registrations": 432,
+  "photo": {
+   "file": "bmw-k100rs.webp",
+   "author": "yoppy",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100RS_abs.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-100-rt-1990",
+  "brand": "BMW",
+  "model": "K 100 RT",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "powerKw": 66,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "bmw-k100rt.webp",
+   "author": "sv1ambo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100RT_ambulance_motorcycle_(5349820441).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1100-1992",
+  "brand": "BMW",
+  "model": "K 1100",
+  "yearFrom": 1992,
+  "yearTo": 1999,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1093,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 281,
+   "wheelbaseMm": 1570
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1100-1992-987cc",
+  "brand": "BMW",
+  "model": "K 1100",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 277,
+   "wheelbaseMm": 1570
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1100-lt-1992",
+  "brand": "BMW",
+  "model": "K 1100 LT",
+  "yearFrom": 1992,
+  "yearTo": 2002,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1093,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "weightKg": 257,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1570,
+   "topSpeedKmh": 208
+  },
+  "registrations": 1430,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1100 LT",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1100_LT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1100 LT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1100_LT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1100-rs-1993",
+  "brand": "BMW",
+  "model": "K 1100 RS",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1093,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "weightKg": 251,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 225
+  },
+  "registrations": 596,
+  "photo": {
+   "file": "bmw-k1100rs.webp",
+   "author": "DaveVoorhis ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1100RS_1993.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1100 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1100_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-lt-1998",
+  "brand": "BMW",
+  "model": "K 1200 LT",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1171,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 72,
+   "weightKg": 377,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1640,
+   "tankL": 24,
+   "topSpeedKmh": 200
+  },
+  "registrations": 437,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1200 LT",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1200_LT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 LT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_LT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1200-rs-1997",
+  "brand": "BMW",
+  "model": "K 1200 RS",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1171,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 96,
+   "torqueNm": 117,
+   "weightKg": 285,
+   "dryWeightKg": 266,
+   "wheelbaseMm": 1560,
+   "tankL": 20.5,
+   "topSpeedKmh": 225
+  },
+  "registrations": 654,
+  "photo": {
+   "file": "bmw-k1200rs.webp",
+   "author": "Spurzem - Lothar Spurzem",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_1200_RS_(2007-06-15)_ret.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1200RS",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1200RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1200 RS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1200_RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1200 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1200_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-75-1990",
+  "brand": "BMW",
+  "model": "K 75",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 740,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 55,
+   "torqueNm": 67.8,
+   "weightKg": 243,
+   "dryWeightKg": 229,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 190
+  },
+  "registrations": 910,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K100",
+    "url": "https://en.wikipedia.org/wiki/BMW_K100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 75",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_75",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 75",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_75",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-75-c-1990",
+  "brand": "BMW",
+  "model": "K 75 C",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 740,
+   "cylinders": 3,
+   "powerKw": 55,
+   "weightKg": 234,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-75-rt-1990",
+  "brand": "BMW",
+  "model": "K 75 RT",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 740,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 55,
+   "weightKg": 248,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 184
+  },
+  "registrations": 1529,
+  "photo": {
+   "file": "bmw-k75rt.webp",
+   "author": "Ominae",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_75_RT_closeup.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 75 RT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_75_RT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-75-s-1990",
+  "brand": "BMW",
+  "model": "K 75 S",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 740,
+   "cylinders": 3,
+   "powerKw": 55,
+   "weightKg": 234,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 204
+  },
+  "registrations": 302,
+  "photo": {
+   "file": "bmw-k75s.webp",
+   "author": "Marc Mongenet",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K75S.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k1-1990",
+  "brand": "BMW",
+  "model": "K1",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 987,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "torqueNm": 100.3,
+   "weightKg": 241,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1570,
+   "tankL": 22
+  },
+  "registrations": 206,
+  "photo": {
+   "file": "bmw-k1.webp",
+   "author": "Stahlkocher",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1_blue_1993_r_TCE.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K1",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K1 (Motorrad)",
+    "url": "https://de.wikipedia.org/wiki/BMW_K1_(Motorrad)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-1990",
+  "brand": "BMW",
+  "model": "R 100",
+  "yearFrom": 1990,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "powerKw": 44,
+   "weightKg": 227,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 181
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "bmw-r100.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100_at_Reno_BMW,_1991.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R100",
+    "url": "https://en.wikipedia.org/wiki/BMW_R100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-1990-797cc",
+  "brand": "BMW",
+  "model": "R 100",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 797,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "powerKw": 37,
+   "weightKg": 222,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "bmw-r100.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100_at_Reno_BMW,_1991.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R100",
+    "url": "https://en.wikipedia.org/wiki/BMW_R100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-gs-1990",
+  "brand": "BMW",
+  "model": "R 100 GS",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 44,
+   "weightKg": 217,
+   "wheelbaseMm": 1520,
+   "tankL": 24,
+   "topSpeedKmh": 181
+  },
+  "registrations": 359,
+  "photo": {
+   "file": "bmw-r100gs.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100GS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 100 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_100_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 100 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_100_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-r-1992",
+  "brand": "BMW",
+  "model": "R 100 R",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 44,
+   "weightKg": 205,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 181
+  },
+  "registrations": 372,
+  "photo": {
+   "file": "bmw-r100r.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025-05-01_Muensingen_BMW_R100R_Boxer.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 100 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_100_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-rs-1990",
+  "brand": "BMW",
+  "model": "R 100 RS",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 44,
+   "weightKg": 227,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "bmw-r100rs.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ausfahrt_Rund_ums_Schloss_2017,_BMW_R_100RS_Motorrad.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 100 RS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_100_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-100-rt-1990",
+  "brand": "BMW",
+  "model": "R 100 RT",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 227,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 181
+  },
+  "registrations": 205,
+  "photo": {
+   "file": "bmw-r100rt.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100RT_(1993)_right.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-gs-1994",
+  "brand": "BMW",
+  "model": "R 1100 GS",
+  "yearFrom": 1994,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 59,
+   "torqueNm": 97,
+   "weightKg": 243,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1500,
+   "tankL": 25,
+   "topSpeedKmh": 197,
+   "priceEur": 10988
+  },
+  "registrations": 1330,
+  "photo": {
+   "file": "bmw-r1100gs.webp",
+   "author": "joergens.mi",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW-R1100GS_jm21094.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1100 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1100_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-r-1994",
+  "brand": "BMW",
+  "model": "R 1100 R",
+  "yearFrom": 1994,
+  "yearTo": 2002,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 59,
+   "torqueNm": 93.4,
+   "weightKg": 246,
+   "dryWeightKg": 215,
+   "wheelbaseMm": 1480,
+   "tankL": 20.8,
+   "topSpeedKmh": 197,
+   "priceEur": 12164
+  },
+  "registrations": 837,
+  "photo": {
+   "file": "bmw-r1100r.webp",
+   "author": "Martin1833",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100R_1999_Motorcycle.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100R",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1100 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1100_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-rs-1993",
+  "brand": "BMW",
+  "model": "R 1100 RS",
+  "yearFrom": 1993,
+  "yearTo": 2002,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 66,
+   "weightKg": 256,
+   "dryWeightKg": 239,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 215
+  },
+  "registrations": 1060,
+  "photo": {
+   "file": "bmw-r1100rs.webp",
+   "author": "Sharshar",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100RS_1994_in_Tiberias.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100RS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-rt-1995",
+  "brand": "BMW",
+  "model": "R 1100 RT",
+  "yearFrom": 1995,
+  "yearTo": 2001,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 66,
+   "torqueNm": 95,
+   "weightKg": 272,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 201,
+   "priceEur": 14668
+  },
+  "registrations": 2397,
+  "photo": {
+   "file": "bmw-r1100rt.webp",
+   "author": "Ярослав2017",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100RT_RED_1996.webp"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100RT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 RT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_RT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1100-s-1998",
+  "brand": "BMW",
+  "model": "R 1100 S",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 72,
+   "torqueNm": 97.6,
+   "weightKg": 229,
+   "dryWeightKg": 208,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1480,
+   "tankL": 18,
+   "topSpeedKmh": 226
+  },
+  "registrations": 801,
+  "photo": {
+   "file": "bmw-r1100s.webp",
+   "author": "Malber",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R1100S.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1100S",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1100S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1100 S",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1100_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1150-gs-1999",
+  "brand": "BMW",
+  "model": "R 1150 GS",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 62,
+   "torqueNm": 101.7,
+   "weightKg": 249,
+   "dryWeightKg": 229,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 195,
+   "priceEur": 14036
+  },
+  "registrations": 2053,
+  "photo": {
+   "file": "bmw-r1150gs.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1150GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1150GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1150 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1150_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1150 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1150_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-c-1997",
+  "brand": "BMW",
+  "model": "R 1200 C",
+  "yearFrom": 1997,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 45,
+   "weightKg": 263,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1650,
+   "tankL": 17,
+   "topSpeedKmh": 168
+  },
+  "registrations": 688,
+  "photo": {
+   "file": "bmw-r1200c.webp",
+   "author": "sv1ambo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R_1200_C_motorcycle_-_James_Bond_(5962985413).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200C",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 C",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_C",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-65-1990",
+  "brand": "BMW",
+  "model": "R 65",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 35,
+   "weightKg": 205,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 150
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "bmw-r65.webp",
+   "author": "Txemari. (Navarra). from Navarra, España",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespino_AL_-_BMW_R_65_-_Yamaha_SR_500._(54955056104).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 65",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_65",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-65-gs-1990",
+  "brand": "BMW",
+  "model": "R 65 GS",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 36.72,
+   "weightKg": 186,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 31,
+  "photo": {
+   "file": "bmw-r65gs.webp",
+   "author": "Honeybee20253",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_65_GS.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 65 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_65_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 65 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_65_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-65-gs-1991",
+  "brand": "BMW",
+  "model": "R 65 GS",
+  "yearFrom": 1991,
+  "yearTo": 1993,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 20,
+   "weightKg": 174,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "bmw-r65gs.webp",
+   "author": "Honeybee20253",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_65_GS.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 65 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_65_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 65 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_65_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-80-1990",
+  "brand": "BMW",
+  "model": "R 80",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 214,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 63,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-80-gs-1990",
+  "brand": "BMW",
+  "model": "R 80 GS",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 797,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 37,
+   "weightKg": 217,
+   "wheelbaseMm": 1520,
+   "tankL": 24,
+   "topSpeedKmh": 168
+  },
+  "registrations": 136,
+  "photo": {
+   "file": "bmw-r80gs.webp",
+   "author": "David Merrett from Daventry, England",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R80_G_S_(32687456117).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 80 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_80_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 80 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_80_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-80-gs-1990-980cc",
+  "brand": "BMW",
+  "model": "R 80 GS",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 980,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 215,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 173
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "bmw-r80gs.webp",
+   "author": "David Merrett from Daventry, England",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R80_G_S_(32687456117).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-80-r-1990",
+  "brand": "BMW",
+  "model": "R 80 R",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 797,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 203,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 168
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "bmw-r80r.webp",
+   "author": "Felix Schmittecker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_80_GS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-80-rt-1990",
+  "brand": "BMW",
+  "model": "R 80 RT",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 214,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 170
+  },
+  "registrations": 125,
+  "photo": {
+   "file": "bmw-r80rt.webp",
+   "author": "ChiemseeMan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_80_RT.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-c-1999",
+  "brand": "BMW",
+  "model": "R 850 C",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 37,
+   "weightKg": 263,
+   "dryWeightKg": 192,
+   "wheelbaseMm": 1650,
+   "tankL": 24,
+   "topSpeedKmh": 155
+  },
+  "registrations": 80,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 C",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_C",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-gs-1998",
+  "brand": "BMW",
+  "model": "R 850 GS",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 240,
+   "dryWeightKg": 192,
+   "wheelbaseMm": 1480,
+   "tankL": 24,
+   "topSpeedKmh": 187
+  },
+  "registrations": 86,
+  "photo": {
+   "file": "bmw-r850gs.webp",
+   "author": "Museo8bits",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850GS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1100-1994",
+  "brand": "BMW",
+  "model": "R 850 / R 1100",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "powerKw": 57,
+   "weightKg": 250,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1100-1994-848cc",
+  "brand": "BMW",
+  "model": "R 850 / R 1100",
+  "yearFrom": 1994,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 247,
+   "dryWeightKg": 192,
+   "wheelbaseMm": 1480,
+   "tankL": 24
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1100-1996",
+  "brand": "BMW",
+  "model": "R 850 / R 1100",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1085,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 263,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 197
+  },
+  "registrations": 627,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-r-1994",
+  "brand": "BMW",
+  "model": "R 850 R",
+  "yearFrom": 1994,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 246,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 187,
+   "priceEur": 12964
+  },
+  "registrations": 893,
+  "photo": {
+   "file": "bmw-r850r.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850R.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-850-rt-1996",
+  "brand": "BMW",
+  "model": "R 850 RT",
+  "yearFrom": 1996,
+  "yearTo": 2006,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 848,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 54,
+   "weightKg": 289,
+   "dryWeightKg": 192,
+   "wheelbaseMm": 1480,
+   "tankL": 24,
+   "topSpeedKmh": 191,
+   "priceEur": 14658
+  },
+  "registrations": 354,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 850 RT",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_RT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

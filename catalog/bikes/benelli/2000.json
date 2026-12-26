@@ -1,0 +1,297 @@
+[
+ {
+  "id": "benelli-d1-2001",
+  "brand": "Benelli",
+  "model": "D1",
+  "yearFrom": 2001,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 152,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-m7-2000",
+  "brand": "Benelli",
+  "model": "M7",
+  "yearFrom": 2000,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 136,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tnt-1130-2004",
+  "brand": "Benelli",
+  "model": "TNT 1130",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1131,
+   "cylinders": 3,
+   "powerKw": 101,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 260
+  },
+  "registrations": 68,
+  "photo": {
+   "file": "benelli-tnt1130.webp",
+   "author": "Piero at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TnT_1130_Caf%C3%A9_Racer.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tnt-899-2008",
+  "brand": "Benelli",
+  "model": "TNT 899",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 898,
+   "cylinders": 3,
+   "powerKw": 88,
+   "weightKg": 215,
+   "wheelbaseMm": 1440,
+   "priceEur": 11390
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "benelli-tnt899.webp",
+   "author": "RL GNZLZ",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TNT_899.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tornado-tre-900-2003",
+  "brand": "Benelli",
+  "model": "Tornado Tre 900",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 898,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "weightKg": 220,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "benelli-tornadotre900.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_Tre_900-RS_(15111445015).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Benelli Tornado Tre 900",
+    "url": "https://en.wikipedia.org/wiki/Benelli_Tornado_Tre_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Benelli Tornado Tre",
+    "url": "https://fr.wikipedia.org/wiki/Benelli_Tornado_Tre",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tornado-tre-900-2004",
+  "brand": "Benelli",
+  "model": "Tornado Tre 900",
+  "yearFrom": 2004,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 898,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 106,
+   "weightKg": 220,
+   "dryWeightKg": 198,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "topSpeedKmh": 260
+  },
+  "registrations": 29,
+  "photo": {
+   "file": "benelli-tornadotre900.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_Tre_900-RS_(15111445015).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Benelli Tornado Tre 900",
+    "url": "https://en.wikipedia.org/wiki/Benelli_Tornado_Tre_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Benelli Tornado Tre",
+    "url": "https://fr.wikipedia.org/wiki/Benelli_Tornado_Tre",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tre-1130-k-2006",
+  "brand": "Benelli",
+  "model": "Tre 1130 K",
+  "yearFrom": 2006,
+  "yearTo": 2017,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1130,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "seatHeightMm": 810
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Benelli Tre 1130 K",
+    "url": "https://en.wikipedia.org/wiki/Benelli_Tre_1130_K",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tre-k-1130-2007",
+  "brand": "Benelli",
+  "model": "Tre-K 1130",
+  "yearFrom": 2007,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1131,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 240,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 245,
+   "priceEur": 9999
+  },
+  "registrations": 32,
+  "photo": {
+   "file": "benelli-trek1130.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tre-K_1130_(2011).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Benelli TreK 1130",
+    "url": "https://de.wikipedia.org/wiki/Benelli_TreK_1130",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tre-k-1130-amazonas-2007",
+  "brand": "Benelli",
+  "model": "Tre-K 1130 Amazonas",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1131,
+   "cylinders": 3,
+   "powerKw": 92,
+   "weightKg": 222,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "benelli-trek1130amazonas.webp",
+   "author": "Cfstar1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tre-K_Amazonas_1130.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

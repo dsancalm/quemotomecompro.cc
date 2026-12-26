@@ -1,0 +1,42 @@
+[
+ {
+  "id": "vectrix-vx-1-2007",
+  "brand": "Vectrix",
+  "model": "VX-1",
+  "yearFrom": 2007,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1525,
+   "rangeKm": 120,
+   "topSpeedKmh": 100,
+   "priceEur": 12500
+  },
+  "registrations": 106,
+  "photo": {
+   "file": "vectrix-vx1.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vectrix_VX-1_-_Barcelona.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Vectrix VX-1",
+    "url": "https://de.wikipedia.org/wiki/Vectrix_VX-1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

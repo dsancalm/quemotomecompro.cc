@@ -1,0 +1,252 @@
+[
+ {
+  "id": "lifan-lf100-c-2015",
+  "brand": "Lifan",
+  "model": "LF100-C",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99,
+   "powerKw": 5.3,
+   "weightKg": 94,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125-14f-2015",
+  "brand": "Lifan",
+  "model": "LF125-14F",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.15,
+   "weightKg": 162,
+   "wheelbaseMm": 1475
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125-9j-2016",
+  "brand": "Lifan",
+  "model": "LF125-9J",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 117,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125-j-2015",
+  "brand": "Lifan",
+  "model": "LF125-J",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.86,
+   "weightKg": 124,
+   "wheelbaseMm": 1285
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125-street-2015",
+  "brand": "Lifan",
+  "model": "LF125-STREET",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 117,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125gy-6-2014",
+  "brand": "Lifan",
+  "model": "LF125GY-6",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 134,
+   "wheelbaseMm": 1405
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125t-19-2013",
+  "brand": "Lifan",
+  "model": "LF125T-19",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9.2,
+   "weightKg": 170,
+   "wheelbaseMm": 1540
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf125t-9l-2014",
+  "brand": "Lifan",
+  "model": "LF125T-9L",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf200-18-2015",
+  "brand": "Lifan",
+  "model": "LF200-18",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 194,
+   "powerKw": 11.5,
+   "weightKg": 177,
+   "wheelbaseMm": 1620
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf250-b-2014",
+  "brand": "Lifan",
+  "model": "LF250-B",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 13,
+   "weightKg": 163,
+   "wheelbaseMm": 1495,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lifan-lf250gy-7-2015",
+  "brand": "Lifan",
+  "model": "LF250GY-7",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 12.5,
+   "weightKg": 153,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

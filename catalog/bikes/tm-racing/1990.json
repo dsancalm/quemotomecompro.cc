@@ -1,0 +1,25 @@
+[
+ {
+  "id": "tm-racing-250-2t-1995",
+  "brand": "TM Racing",
+  "model": "250 2T",
+  "yearFrom": 1995,
+  "yearTo": 2001,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 109,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

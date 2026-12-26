@@ -1,0 +1,203 @@
+[
+ {
+  "id": "husaberg-fe-350-2012",
+  "brand": "Husaberg",
+  "model": "FE 350",
+  "yearFrom": 2012,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 110,
+   "priceEur": 10522
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-450-2012",
+  "brand": "Husaberg",
+  "model": "FE 450",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 116,
+   "priceEur": 6595
+  },
+  "registrations": 58,
+  "photo": {
+   "file": "husaberg-fe450.webp",
+   "author": "Sonia Fantoli",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-te-125-2012",
+  "brand": "Husaberg",
+  "model": "TE 125",
+  "yearFrom": 2012,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "weightKg": 107,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 80,
+   "priceEur": 7949
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-te-125-2013",
+  "brand": "Husaberg",
+  "model": "TE 125",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "weightKg": 99,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 80,
+   "priceEur": 8555
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-te-250-2010",
+  "brand": "Husaberg",
+  "model": "TE 250",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 107,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 90,
+   "priceEur": 8094
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-te-300-2010",
+  "brand": "Husaberg",
+  "model": "TE 300",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 107,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 95,
+   "priceEur": 9399
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-te-300-2013",
+  "brand": "Husaberg",
+  "model": "TE 300",
+  "yearFrom": 2013,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 107,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 95,
+   "priceEur": 9660
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

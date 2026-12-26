@@ -1,0 +1,669 @@
+[
+ {
+  "id": "husqvarna-h6-2004",
+  "brand": "Husqvarna",
+  "model": "H6",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 41,
+   "weightKg": 137,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2002",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2002,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 138,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2003",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2003,
+  "yearTo": 2010,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 23,
+   "weightKg": 132,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2004",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2004,
+  "yearTo": 2004,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "powerKw": 40,
+   "weightKg": 132,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2004-449cc",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 37,
+   "weightKg": 138,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2005",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2005,
+  "yearTo": 2012,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "powerKw": 43,
+   "weightKg": 131,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 150,
+   "priceEur": 8249
+  },
+  "registrations": 71,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-h8-2006",
+  "brand": "Husqvarna",
+  "model": "H8",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 37,
+   "weightKg": 131,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-450-2007",
+  "brand": "Husqvarna",
+  "model": "SM 450",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 131,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-510-2005",
+  "brand": "Husqvarna",
+  "model": "SM 510",
+  "yearFrom": 2005,
+  "yearTo": 2009,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-510-r-2009",
+  "brand": "Husqvarna",
+  "model": "SM 510 R",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 120,
+   "priceEur": 8999
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-570-r-2001",
+  "brand": "Husqvarna",
+  "model": "SM 570 R",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 41,
+   "weightKg": 137,
+   "dryWeightKg": 118,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Husqvarna SM570r",
+    "url": "https://es.wikipedia.org/wiki/Husqvarna_SM570r",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-610-2005",
+  "brand": "Husqvarna",
+  "model": "SM 610",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 39,
+   "weightKg": 149,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 145
+  },
+  "registrations": 51,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-610-2009",
+  "brand": "Husqvarna",
+  "model": "SM 610",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 36,
+   "weightKg": 146,
+   "wheelbaseMm": 1490,
+   "priceEur": 7999
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sm-610-r-2000",
+  "brand": "Husqvarna",
+  "model": "SM 610 R",
+  "yearFrom": 2000,
+  "yearTo": 2001,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 41,
+   "weightKg": 137,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-smr-450-2008",
+  "brand": "Husqvarna",
+  "model": "SMR 450",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-smr-510-2008",
+  "brand": "Husqvarna",
+  "model": "SMR 510",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 127,
+   "priceEur": 7999
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-250-2007",
+  "brand": "Husqvarna",
+  "model": "TE 250",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 126,
+   "wheelbaseMm": 1470,
+   "priceEur": 9599
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "husqvarna-te250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-310-2008",
+  "brand": "Husqvarna",
+  "model": "TE 310",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "cylinders": 1,
+   "weightKg": 126,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 95,
+   "priceEur": 6999
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-400-2000",
+  "brand": "Husqvarna",
+  "model": "TE 400",
+  "yearFrom": 2000,
+  "yearTo": 2002,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 142,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-450-2004",
+  "brand": "Husqvarna",
+  "model": "TE 450",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "powerKw": 37,
+   "weightKg": 127,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 130
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-450-2007",
+  "brand": "Husqvarna",
+  "model": "TE 450",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1490,
+   "priceEur": 8249
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-510-2007",
+  "brand": "Husqvarna",
+  "model": "TE 510",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1490,
+   "priceEur": 9999
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-570-2000",
+  "brand": "Husqvarna",
+  "model": "TE 570",
+  "yearFrom": 2000,
+  "yearTo": 2004,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-610-2001",
+  "brand": "Husqvarna",
+  "model": "TE 610",
+  "yearFrom": 2001,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 41,
+   "weightKg": 130,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-250-2006",
+  "brand": "Husqvarna",
+  "model": "WR 250",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-250-2009",
+  "brand": "Husqvarna",
+  "model": "WR 250",
+  "yearFrom": 2009,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 77,
+   "priceEur": 8249
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-300-2009",
+  "brand": "Husqvarna",
+  "model": "WR 300",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 83,
+   "priceEur": 7199
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,89 @@
+[
+ {
+  "id": "moto-morini-02-2007",
+  "brand": "Moto Morini",
+  "model": "02",
+  "yearFrom": 2007,
+  "yearTo": 2012,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1187,
+   "cylinders": 2,
+   "powerKw": 86,
+   "weightKg": 207,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-corsaro-1200-2005",
+  "brand": "Moto Morini",
+  "model": "Corsaro 1200",
+  "yearFrom": 2005,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1187,
+   "cylinders": 2,
+   "powerKw": 103,
+   "weightKg": 205,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 250,
+   "priceEur": 7990
+  },
+  "registrations": 155,
+  "photo": {
+   "file": "motomorini-corsaro1200.webp",
+   "author": "70_musclecar_RT+6",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008_Moto_Morini_Corsaro_1200.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-morini-granpasso-1200-2009",
+  "brand": "Moto Morini",
+  "model": "Granpasso 1200",
+  "yearFrom": 2009,
+  "yearTo": 2012,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1187,
+   "cylinders": 2,
+   "powerKw": 87,
+   "weightKg": 217,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 210,
+   "priceEur": 14989
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "motomorini-granpasso1200.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Morini_Granpasso_1200.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

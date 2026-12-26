@@ -1,0 +1,255 @@
+[
+ {
+  "id": "um-cafe-125-2020",
+  "brand": "UM",
+  "model": "Cafe 125",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 136,
+   "wheelbaseMm": 1350,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-adventure-125-2022",
+  "brand": "UM",
+  "model": "DSR Adventure 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.3,
+   "weightKg": 136,
+   "wheelbaseMm": 1435,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 320,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-ex-125-2022",
+  "brand": "UM",
+  "model": "DSR EX 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.8,
+   "weightKg": 124,
+   "seatHeightMm": 910,
+   "wheelbaseMm": 1530,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 307,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-ex",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-sm-125-2022",
+  "brand": "UM",
+  "model": "DSR SM 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.8,
+   "weightKg": 124,
+   "wheelbaseMm": 1530,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-commando-300-2024",
+  "brand": "UM",
+  "model": "Renegade Commando 300",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 20.6,
+   "weightKg": 186,
+   "wheelbaseMm": 1540,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-freedom-125-2022",
+  "brand": "UM",
+  "model": "Renegade Freedom 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9,
+   "weightKg": 173,
+   "wheelbaseMm": 1530,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 95,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-vegas-300-2025",
+  "brand": "UM",
+  "model": "Renegade Vegas 300",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 20.6,
+   "weightKg": 186,
+   "wheelbaseMm": 1540,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-rockville-125-2026",
+  "brand": "UM",
+  "model": "Rockville 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.9,
+   "weightKg": 145,
+   "wheelbaseMm": 1330,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-wynwood-125-2025",
+  "brand": "UM",
+  "model": "Wynwood 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 120,
+   "wheelbaseMm": 1350,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-xtreet-rs-125-2022",
+  "brand": "UM",
+  "model": "Xtreet RS 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9,
+   "weightKg": 133,
+   "wheelbaseMm": 1320,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 124,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

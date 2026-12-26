@@ -1,0 +1,30 @@
+[
+ {
+  "id": "peugeot-sc-1983",
+  "brand": "Peugeot",
+  "model": "SC",
+  "yearFrom": 1983,
+  "yearTo": 1992,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.4,
+   "weightKg": 79,
+   "seatHeightMm": 730,
+   "tankL": 5.3
+  },
+  "photo": {
+   "file": "peugeot-sc.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_SC_Metropolis.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Peugeot SC",
+    "url": "https://en.wikipedia.org/wiki/Peugeot_SC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

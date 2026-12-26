@@ -1,0 +1,39 @@
+[
+ {
+  "id": "keeway-arn-125-2006",
+  "brand": "Keeway",
+  "model": "ARN 125",
+  "yearFrom": 2006,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "powerKw": 6,
+   "weightKg": 110,
+   "wheelbaseMm": 1300,
+   "topSpeedKmh": 82,
+   "priceEur": 1280
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Keeway ARN",
+    "url": "https://de.wikipedia.org/wiki/Keeway_ARN",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

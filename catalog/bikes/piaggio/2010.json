@@ -1,0 +1,988 @@
+[
+ {
+  "id": "piaggio-beverly-125-2011",
+  "brand": "Piaggio",
+  "model": "Beverly 125",
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 177,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1535,
+   "topSpeedKmh": 105,
+   "priceEur": 2700
+  },
+  "registrations": 2126,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-125-i-e-13",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-300-2010",
+  "brand": "Piaggio",
+  "model": "Beverly 300",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16.3,
+   "weightKg": 183,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1535,
+   "topSpeedKmh": 125,
+   "priceEur": 4659
+  },
+  "registrations": 1601,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-300-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-300-2017",
+  "brand": "Piaggio",
+  "model": "Beverly 300",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 15.5,
+   "weightKg": 183,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1535,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 125,
+   "priceEur": 5379
+  },
+  "registrations": 3465,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-350-2014",
+  "brand": "Piaggio",
+  "model": "Beverly 350",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "cylinders": 1,
+   "powerKw": 24.5,
+   "weightKg": 191,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 138,
+   "priceEur": 6090
+  },
+  "registrations": 1044,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-350-sport-touring-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-350-2017",
+  "brand": "Piaggio",
+  "model": "Beverly 350",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "cylinders": 1,
+   "powerKw": 22.2,
+   "weightKg": 191,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1560,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 138,
+   "priceEur": 6279
+  },
+  "registrations": 3072,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/beverly-350-sport-touring-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-carnaby-125-2015",
+  "brand": "Piaggio",
+  "model": "Carnaby 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 163,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-fly-125-2014",
+  "brand": "Piaggio",
+  "model": "Fly 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.9,
+   "weightKg": 132,
+   "wheelbaseMm": 1325,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 94,
+   "priceEur": 2295
+  },
+  "registrations": 1159,
+  "photo": {
+   "file": "piaggio-fly125.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-10-04_(131)_Piaggio_Fly_125_and_SYM_Jet_Euro_X_at_Bahnhof_P%C3%B6chlarn,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2014",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.6,
+   "weightKg": 121,
+   "seatHeightMm": 787,
+   "wheelbaseMm": 1345
+  },
+  "registrations": 3138,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/liberty-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2016",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 124,
+   "seatHeightMm": 787,
+   "wheelbaseMm": 1340,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 91,
+   "priceEur": 3099
+  },
+  "registrations": 40325,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/liberty-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-delivery-2014",
+  "brand": "Piaggio",
+  "model": "Liberty 125 Delivery",
+  "yearFrom": 2014,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.4,
+   "weightKg": 134,
+   "wheelbaseMm": 1325,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 2823,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-medley-125-2016",
+  "brand": "Piaggio",
+  "model": "Medley 125",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 140,
+   "seatHeightMm": 787,
+   "wheelbaseMm": 1390,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 95,
+   "priceEur": 3479
+  },
+  "registrations": 8877,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/medley-125-abs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-medley-150-2018",
+  "brand": "Piaggio",
+  "model": "Medley 150",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "powerKw": 11,
+   "weightKg": 140,
+   "wheelbaseMm": 1390,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-300-2015",
+  "brand": "Piaggio",
+  "model": "MP3 300",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 17,
+   "weightKg": 256,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 244,
+  "photo": {
+   "file": "piaggio-mp3300.webp",
+   "author": "Bjosu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_300_Hybrid.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-300-2017",
+  "brand": "Piaggio",
+  "model": "MP3 300",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 15.5,
+   "weightKg": 245,
+   "wheelbaseMm": 1500,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 318,
+  "photo": {
+   "file": "piaggio-mp3300.webp",
+   "author": "Bjosu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_300_Hybrid.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-300-2019",
+  "brand": "Piaggio",
+  "model": "MP3 300",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 19,
+   "weightKg": 225,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1450,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 2567,
+  "photo": {
+   "file": "piaggio-mp3300.webp",
+   "author": "Bjosu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_300_Hybrid.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/mp3-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-350-2018",
+  "brand": "Piaggio",
+  "model": "MP3 350",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "powerKw": 22.5,
+   "weightKg": 256,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1545,
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 567,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/mp3-350-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-500-2014",
+  "brand": "Piaggio",
+  "model": "MP3 500",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 492,
+   "powerKw": 29.5,
+   "weightKg": 280,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1540,
+   "co2GKm": 102,
+   "consumptionL100Km": 4.4
+  },
+  "registrations": 3121,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/mp3-500-lt-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-500-2019",
+  "brand": "Piaggio",
+  "model": "MP3 500",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "powerKw": 32.5,
+   "weightKg": 275,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1540,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 2157,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/piaggio/mp3-500",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-yourban-300-2014",
+  "brand": "Piaggio",
+  "model": "MP3 Yourban 300",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.7,
+   "weightKg": 226,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 609,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-yourban-300-2017",
+  "brand": "Piaggio",
+  "model": "MP3 Yourban 300",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 15.5,
+   "weightKg": 222,
+   "wheelbaseMm": 1440,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 745,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-typhoon-125-2011",
+  "brand": "Piaggio",
+  "model": "Typhoon 125",
+  "yearFrom": 2011,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6.8,
+   "weightKg": 122,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 94,
+   "priceEur": 2802
+  },
+  "registrations": 130,
+  "photo": {
+   "file": "piaggio-typhoon125.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Typhoon_125_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x-evo-125-2014",
+  "brand": "Piaggio",
+  "model": "X-Evo 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 173,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 3857,
+  "photo": {
+   "file": "piaggio-xevo125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Xevo_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x-evo-250-2015",
+  "brand": "Piaggio",
+  "model": "X-Evo 250",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "powerKw": 16,
+   "weightKg": 180,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 406,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x10-125-2014",
+  "brand": "Piaggio",
+  "model": "X10 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "wheelbaseMm": 1625
+  },
+  "registrations": 241,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x10-2011",
+  "brand": "Piaggio",
+  "model": "X10",
+  "yearFrom": 2011,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cooling": "liquid"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio X10",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_X10",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x10-350-2014",
+  "brand": "Piaggio",
+  "model": "X10 350",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "cylinders": 1,
+   "powerKw": 24.5,
+   "weightKg": 216,
+   "wheelbaseMm": 1625,
+   "co2GKm": 92,
+   "consumptionL100Km": 4
+  },
+  "registrations": 323,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x10-500-2015",
+  "brand": "Piaggio",
+  "model": "X10 500",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "powerKw": 30,
+   "weightKg": 242,
+   "wheelbaseMm": 1640,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-250-2016",
+  "brand": "Piaggio",
+  "model": "X7 250",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "powerKw": 16.3,
+   "weightKg": 173,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "piaggio-x7250.webp",
+   "author": "Chris Baird",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X7_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-evo-125-2014",
+  "brand": "Piaggio",
+  "model": "X7 Evo 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 172,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-evo-300-2014",
+  "brand": "Piaggio",
+  "model": "X7 Evo 300",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.5,
+   "weightKg": 174,
+   "wheelbaseMm": 1480,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 138,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x8-2010",
+  "brand": "Piaggio",
+  "model": "X8",
+  "yearFrom": 2010,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 173,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 105,
+   "priceEur": 3999
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "piaggio-x8.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X8_400_2007_Scooter.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x8-2010-244cc",
+  "brand": "Piaggio",
+  "model": "X8",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 174,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 125,
+   "priceEur": 5429
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "piaggio-x8.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X8_400_2007_Scooter.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

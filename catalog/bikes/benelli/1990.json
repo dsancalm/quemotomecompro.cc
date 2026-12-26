@@ -1,0 +1,56 @@
+[
+ {
+  "id": "benelli-900-sei-1990",
+  "brand": "Benelli",
+  "model": "900 Sei",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 906,
+   "cylinders": 6,
+   "powerKw": 59,
+   "weightKg": 227,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "benelli-900sei.webp",
+   "author": "Triple-green",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_900_Sei_(35813579374).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-pepe-1998",
+  "brand": "Benelli",
+  "model": "Pepe",
+  "yearFrom": 1998,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "benelli-pepe.webp",
+   "author": "Edna Winti",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Pepe_50.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Benelli Pepe",
+    "url": "https://en.wikipedia.org/wiki/Benelli_Pepe",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

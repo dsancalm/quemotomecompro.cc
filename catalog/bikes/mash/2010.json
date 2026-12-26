@@ -1,0 +1,829 @@
+[
+ {
+  "id": "mash-adventure-400-2015",
+  "brand": "Mash",
+  "model": "Adventure 400",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "powerKw": 20.1,
+   "weightKg": 162,
+   "wheelbaseMm": 1460,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 115,
+   "priceEur": 5495
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-125-2017",
+  "brand": "Mash",
+  "model": "Black Seven 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1370,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 95,
+   "priceEur": 2895
+  },
+  "registrations": 524,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mash/black-seven-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-250-2017",
+  "brand": "Mash",
+  "model": "Black Seven 250",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 141,
+   "wheelbaseMm": 1370,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "priceEur": 4195
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-cafe-racer-125-2014",
+  "brand": "Mash",
+  "model": "Café Racer 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.6,
+   "weightKg": 116,
+   "wheelbaseMm": 1350,
+   "priceEur": 2995
+  },
+  "registrations": 205,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-cafe-racer-125-2017",
+  "brand": "Mash",
+  "model": "Café Racer 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 95,
+   "priceEur": 2995
+  },
+  "registrations": 290,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-cafe-racer-250-2016",
+  "brand": "Mash",
+  "model": "Café Racer 250",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 14.1,
+   "weightKg": 137,
+   "wheelbaseMm": 1370,
+   "priceEur": 3995
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "mash-caferacer250.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Caf%C3%A9_Racer_250_Black_Edition.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-dirt-track-2018",
+  "brand": "Mash",
+  "model": "Dirt Track",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 95,
+   "priceEur": 3195
+  },
+  "registrations": 33,
+  "photo": {
+   "file": "mash-dirttrack.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-dirt-track-2019",
+  "brand": "Mash",
+  "model": "Dirt Track",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 141,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 115,
+   "priceEur": 4449
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "mash-dirttrack.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-dirt-track-650-2019",
+  "brand": "Mash",
+  "model": "Dirt Track 650",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "powerKw": 29.5,
+   "weightKg": 180,
+   "wheelbaseMm": 1420,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 150,
+   "priceEur": 6549
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "mash-dirttrack650.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_650_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-falcone-125-2019",
+  "brand": "Mash",
+  "model": "Falcone 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 136,
+   "wheelbaseMm": 1360,
+   "topSpeedKmh": 95,
+   "priceEur": 3024
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-five-hundred-2014",
+  "brand": "Mash",
+  "model": "Five Hundred",
+  "yearFrom": 2014,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 20.4,
+   "weightKg": 160,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1420,
+   "tankL": 13,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 115,
+   "priceEur": 4995
+  },
+  "registrations": 421,
+  "photo": {
+   "file": "mash-fivehundred.webp",
+   "author": "Nicholas Gemini",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Five_Hundred@Motodays_2017_03.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Mash Five Hundred",
+    "url": "https://fr.wikipedia.org/wiki/Mash_Five_Hundred",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-force-400-2019",
+  "brand": "Mash",
+  "model": "Force 400",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "powerKw": 20.5,
+   "weightKg": 183,
+   "wheelbaseMm": 1420,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 125,
+   "priceEur": 5999
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-scrambler-2014",
+  "brand": "Mash",
+  "model": "Scrambler",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.3,
+   "weightKg": 116,
+   "wheelbaseMm": 1295
+  },
+  "registrations": 94,
+  "photo": {
+   "file": "mash-scrambler.webp",
+   "author": "Mash motociklai",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Scrambler_.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-scrambler-2015",
+  "brand": "Mash",
+  "model": "Scrambler",
+  "yearFrom": 2015,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "powerKw": 20.4,
+   "weightKg": 160,
+   "wheelbaseMm": 1420,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 115,
+   "priceEur": 5495
+  },
+  "registrations": 52,
+  "photo": {
+   "file": "mash-scrambler.webp",
+   "author": "Mash motociklai",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Scrambler_.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-seventy-125-2015",
+  "brand": "Mash",
+  "model": "Seventy 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.3,
+   "weightKg": 115,
+   "wheelbaseMm": 1255,
+   "priceEur": 2395
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-seventy-125-2019",
+  "brand": "Mash",
+  "model": "Seventy 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 97,
+   "priceEur": 2766
+  },
+  "registrations": 278,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-seventy-five-125-2014",
+  "brand": "Mash",
+  "model": "Seventy Five 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.3,
+   "weightKg": 115,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 90,
+   "priceEur": 2795
+  },
+  "registrations": 763,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-seventy-five-125-2017",
+  "brand": "Mash",
+  "model": "Seventy Five 125",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1370,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "priceEur": 2895
+  },
+  "registrations": 204,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-seventy-five-125-2018",
+  "brand": "Mash",
+  "model": "Seventy Five 125",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 95,
+   "priceEur": 2795
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-storia-125-2015",
+  "brand": "Mash",
+  "model": "Storia 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.5,
+   "weightKg": 100,
+   "wheelbaseMm": 1335
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-tt40-2016",
+  "brand": "Mash",
+  "model": "TT40",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "powerKw": 20.2,
+   "weightKg": 167,
+   "wheelbaseMm": 1425,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 115,
+   "priceEur": 5995
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "mash-tt40.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_TT40_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-two-fifty-2014",
+  "brand": "Mash",
+  "model": "Two Fifty",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 14.1,
+   "weightKg": 137,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 110,
+   "priceEur": 3895
+  },
+  "registrations": 74,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-two-fifty-2017",
+  "brand": "Mash",
+  "model": "Two Fifty",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 141,
+   "wheelbaseMm": 1370,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "priceEur": 3995
+  },
+  "registrations": 41,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-two-fifty-2018",
+  "brand": "Mash",
+  "model": "Two Fifty",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 141,
+   "wheelbaseMm": 1400,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 110,
+   "priceEur": 4249
+  },
+  "registrations": 60,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "niu-ngt-2019",
+  "brand": "NIU",
+  "model": "NGT",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1290,
+   "rangeKm": 134
+  },
+  "registrations": 288,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

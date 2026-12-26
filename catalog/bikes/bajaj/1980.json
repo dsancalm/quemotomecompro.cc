@@ -1,0 +1,23 @@
+[
+ {
+  "id": "bajaj-cub-1987",
+  "brand": "Bajaj",
+  "model": "Cub",
+  "yearFrom": 1987,
+  "yearTo": 1992,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "dryWeightKg": 95,
+   "tankL": 6
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Cub",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Cub",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

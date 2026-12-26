@@ -1,0 +1,58 @@
+[
+ {
+  "id": "kymco-people-1998",
+  "brand": "Kymco",
+  "model": "People",
+  "yearFrom": 1998,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "kymco-people.webp",
+   "author": "dhyasama",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kymco People",
+    "url": "https://en.wikipedia.org/wiki/Kymco_People",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-quannon-1997",
+  "brand": "Kymco",
+  "model": "Quannon",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "torqueNm": 9.8,
+   "dryWeightKg": 137,
+   "seatHeightMm": 801,
+   "tankL": 13.5
+  },
+  "photo": {
+   "file": "kymco-quannon.webp",
+   "author": "uKER ( talk )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Quannon.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kymco Quannon",
+    "url": "https://en.wikipedia.org/wiki/Kymco_Quannon",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

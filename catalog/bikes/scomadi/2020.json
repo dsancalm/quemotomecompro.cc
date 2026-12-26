@@ -1,0 +1,28 @@
+[
+ {
+  "id": "scomadi-turismo-technica-125-2020",
+  "brand": "Scomadi",
+  "model": "Turismo Technica 125",
+  "yearFrom": 2020,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.2,
+   "weightKg": 125,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 85,
+   "priceEur": 1000
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

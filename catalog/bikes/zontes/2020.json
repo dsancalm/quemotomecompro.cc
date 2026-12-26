@@ -1,0 +1,1175 @@
+[
+ {
+  "id": "zontes-125-g-2020",
+  "brand": "Zontes",
+  "model": "125 G",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 160,
+   "wheelbaseMm": 1373,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 3189,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125-g1-2023",
+  "brand": "Zontes",
+  "model": "125 G1",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 160,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1373,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 3432,
+  "photo": {
+   "file": "zontes-125g1.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125_G1.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/g1-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125-gk-2022",
+  "brand": "Zontes",
+  "model": "125 GK",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 160,
+   "wheelbaseMm": 1373,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 603,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125-u-2020",
+  "brand": "Zontes",
+  "model": "125 U",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10.8,
+   "weightKg": 150,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1355,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 99,
+   "priceEur": 3850
+  },
+  "registrations": 3212,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125u",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125-u1-2020",
+  "brand": "Zontes",
+  "model": "125 U1",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 150,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1370,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 3332,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125u1",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125-z2-2021",
+  "brand": "Zontes",
+  "model": "125 Z2",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 160,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1373,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 3947,
+  "photo": {
+   "file": "zontes-125z2.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125_Z2.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125z2",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125c-2024",
+  "brand": "Zontes",
+  "model": "125C",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 153,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1485,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 2907,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125c",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125c2-2025",
+  "brand": "Zontes",
+  "model": "125C2",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 153,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1485,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 2113,
+  "photo": {
+   "file": "zontes-125c2.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125_C2.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125c2",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125d-2023",
+  "brand": "Zontes",
+  "model": "125D",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.7,
+   "weightKg": 160,
+   "seatHeightMm": 748,
+   "wheelbaseMm": 1378,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 2929,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125d",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125e-2024",
+  "brand": "Zontes",
+  "model": "125E",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.7,
+   "weightKg": 182,
+   "seatHeightMm": 757,
+   "wheelbaseMm": 1570,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 3720,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125e",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125m-2022",
+  "brand": "Zontes",
+  "model": "125M",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.7,
+   "weightKg": 160,
+   "seatHeightMm": 748,
+   "wheelbaseMm": 1390,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 99,
+   "priceEur": 4704
+  },
+  "registrations": 1736,
+  "photo": {
+   "file": "zontes-125m.webp",
+   "author": "Estevoaei",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125M_en_Santo_Hadri%C3%A1n_do_Mar.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125m",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125v-2026",
+  "brand": "Zontes",
+  "model": "125V",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 117,
+   "wheelbaseMm": 1375,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 4202,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-125x-2026",
+  "brand": "Zontes",
+  "model": "125X",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 11,
+   "weightKg": 117,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1375,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 10419,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/125x",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-310m-2021",
+  "brand": "Zontes",
+  "model": "310M",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 309,
+   "powerKw": 24.5,
+   "weightKg": 188,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1390,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 796,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/310m",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-310r-2021",
+  "brand": "Zontes",
+  "model": "310R",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 312,
+   "cylinders": 1,
+   "powerKw": 26,
+   "weightKg": 175,
+   "wheelbaseMm": 1390,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 129,
+   "priceEur": 3590
+  },
+  "registrations": 195,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-310t-2021",
+  "brand": "Zontes",
+  "model": "310T",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 312,
+   "cylinders": 1,
+   "powerKw": 26,
+   "weightKg": 193,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1394,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 150,
+   "priceEur": 4947
+  },
+  "registrations": 491,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/t310",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-310x-2022",
+  "brand": "Zontes",
+  "model": "310X",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 312,
+   "powerKw": 26,
+   "weightKg": 193,
+   "wheelbaseMm": 1394,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 19,
+  "photo": {
+   "file": "zontes-310x.webp",
+   "author": "Sporty76",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_310X.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350d-2023",
+  "brand": "Zontes",
+  "model": "350D",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "powerKw": 27,
+   "weightKg": 188,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1405,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 1305,
+  "photo": {
+   "file": "zontes-350d.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Zontes_350D.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/d350-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350e-2023",
+  "brand": "Zontes",
+  "model": "350E",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "powerKw": 27,
+   "weightKg": 198,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1565,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 2926,
+  "photo": {
+   "file": "zontes-350e.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Zontes_350E.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/e350-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350gk-2022",
+  "brand": "Zontes",
+  "model": "350GK",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 188,
+   "wheelbaseMm": 1380,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 290,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350m-2023",
+  "brand": "Zontes",
+  "model": "350M",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "powerKw": 27,
+   "weightKg": 188,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1405,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 328,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/m350",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350r-2022",
+  "brand": "Zontes",
+  "model": "350R",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 180,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1380,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 471,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/350r",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350s-2023",
+  "brand": "Zontes",
+  "model": "350S",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 195,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1430,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 323,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/350s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350t-2022",
+  "brand": "Zontes",
+  "model": "350T",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 196,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1420,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 450,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/350t",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350v-2022",
+  "brand": "Zontes",
+  "model": "350V",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 188,
+   "wheelbaseMm": 1430,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-350x-2022",
+  "brand": "Zontes",
+  "model": "350X",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 348,
+   "powerKw": 29,
+   "weightKg": 185,
+   "wheelbaseMm": 1380,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 169,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-368d-2025",
+  "brand": "Zontes",
+  "model": "368D",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "powerKw": 28.5,
+   "weightKg": 175,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1405,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 745,
+  "photo": {
+   "file": "zontes-368d.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Zontes_368D.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/368d",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-368e-2025",
+  "brand": "Zontes",
+  "model": "368E",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "powerKw": 28.5,
+   "weightKg": 191,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1560,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 1622,
+  "photo": {
+   "file": "zontes-368e.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Zontes_368E_ETC.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/368e",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-368g-2025",
+  "brand": "Zontes",
+  "model": "368G",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "cylinders": 1,
+   "powerKw": 28.5,
+   "weightKg": 197,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1560,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 139,
+   "priceEur": 6999
+  },
+  "registrations": 16350,
+  "photo": {
+   "file": "zontes-368g.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_368G_ADV.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/368g",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-368k-2025",
+  "brand": "Zontes",
+  "model": "368K",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "powerKw": 28.5,
+   "weightKg": 193,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1570,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 1321,
+  "photo": {
+   "file": "zontes-368k.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Zontes_368K.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/368k",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-368m-2025",
+  "brand": "Zontes",
+  "model": "368M",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 368,
+   "powerKw": 28.5,
+   "weightKg": 175,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1405,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 562,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/368m",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-703f-2025",
+  "brand": "Zontes",
+  "model": "703F",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 236,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1565,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 195,
+   "priceEur": 10499
+  },
+  "registrations": 2893,
+  "photo": {
+   "file": "zontes-703f.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Zontes_703F.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/703f",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-703r-2026",
+  "brand": "Zontes",
+  "model": "703R",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 198,
+   "wheelbaseMm": 1450,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 230,
+   "priceEur": 8499
+  },
+  "registrations": 354,
+  "photo": {
+   "file": "zontes-703r.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_703R_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "zontes-703rr-2025",
+  "brand": "Zontes",
+  "model": "703RR",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 202,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1450,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 230,
+   "priceEur": 8999
+  },
+  "registrations": 2256,
+  "photo": {
+   "file": "zontes-703rr.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_703RR_2027_EICMA_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zontes/703rr-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "zontes-703t-2026",
+  "brand": "Zontes",
+  "model": "703T",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "powerKw": 70,
+   "weightKg": 216,
+   "wheelbaseMm": 1480,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 459,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

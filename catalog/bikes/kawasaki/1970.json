@@ -1,0 +1,54 @@
+[
+ {
+  "id": "kawasaki-ke100-1974",
+  "brand": "Kawasaki",
+  "model": "KE100",
+  "yearFrom": 1974,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "weightKg": 89,
+   "seatHeightMm": 805,
+   "tankL": 9.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KE100",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KE100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kz1000-1977",
+  "brand": "Kawasaki",
+  "model": "KZ1000",
+  "yearFrom": 1977,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1015,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "weightKg": 255,
+   "tankL": 16.7
+  },
+  "photo": {
+   "file": "kawasaki-kz1000.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1978_Kawasaki_KZ1000_-Spirit_of_America.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KZ1000",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KZ1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

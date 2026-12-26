@@ -1,0 +1,64 @@
+[
+ {
+  "id": "energica-eva-ribelle-2020",
+  "brand": "Energica",
+  "model": "Eva Ribelle",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1490,
+   "rangeKm": 194,
+   "topSpeedKmh": 200,
+   "priceEur": 32180
+  },
+  "registrations": 39,
+  "photo": {
+   "file": "energica-evaribelle.webp",
+   "author": "Jan Ainali",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Energica_Eva_Ribelle_RS_Fully_Charged_Europe_2022_02.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "energica-experia-2023",
+  "brand": "Energica",
+  "model": "Experia",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1510,
+   "rangeKm": 222,
+   "topSpeedKmh": 180,
+   "priceEur": 31079
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

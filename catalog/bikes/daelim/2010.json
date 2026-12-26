@@ -1,0 +1,477 @@
+[
+ {
+  "id": "daelim-aroma-125-2015",
+  "brand": "Daelim",
+  "model": "Aroma 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.15,
+   "weightKg": 110,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 275,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-b-bone-125-2014",
+  "brand": "Daelim",
+  "model": "B-Bone 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 134,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 72,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-besbi-125-2014",
+  "brand": "Daelim",
+  "model": "Besbi 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.59,
+   "weightKg": 105,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 228,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-besbi-125-2017",
+  "brand": "Daelim",
+  "model": "Besbi 125",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 115,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1400,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 709,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/daelim/besbi-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "daelim-dart-125-2015",
+  "brand": "Daelim",
+  "model": "Dart 125",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.15,
+   "weightKg": 110,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 65,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-daystar-125-2015",
+  "brand": "Daelim",
+  "model": "Daystar 125",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 9.26,
+   "weightKg": 166,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1505,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 2199,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Daelim Daystar",
+    "url": "https://es.wikipedia.org/wiki/Daelim_Daystar",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/daelim/daystar-125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "daelim-daystar-250-2015",
+  "brand": "Daelim",
+  "model": "Daystar 250",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 247,
+   "powerKw": 17,
+   "weightKg": 178,
+   "wheelbaseMm": 1500,
+   "co2GKm": 69,
+   "consumptionL100Km": 3
+  },
+  "registrations": 186,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-roadwin-125-2014",
+  "brand": "Daelim",
+  "model": "Roadwin 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.5,
+   "weightKg": 149,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 596,
+  "photo": {
+   "file": "daelim-roadwin125.webp",
+   "author": "Absinthologue",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daelim-Roadwin-125-1.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-roadwin-125-r-2014",
+  "brand": "Daelim",
+  "model": "Roadwin 125 R",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.9,
+   "weightKg": 162,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 191,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-roadwin-250-r-2015",
+  "brand": "Daelim",
+  "model": "Roadwin 250 R",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 247,
+   "powerKw": 17.3,
+   "weightKg": 173,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-s1-125-2014",
+  "brand": "Daelim",
+  "model": "S1 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 134,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 250,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-s16-125-2017",
+  "brand": "Daelim",
+  "model": "S16 125",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 111,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1340,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 564,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/daelim/s16-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "daelim-s2-125-2014",
+  "brand": "Daelim",
+  "model": "S2 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.2,
+   "weightKg": 154,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 413,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-s3-125-2014",
+  "brand": "Daelim",
+  "model": "S3 125",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.3,
+   "weightKg": 172,
+   "wheelbaseMm": 1500,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 1447,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-s3-250-2015",
+  "brand": "Daelim",
+  "model": "S3 250",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 247,
+   "powerKw": 18.4,
+   "weightKg": 180,
+   "wheelbaseMm": 1500,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 176,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "daelim-steezer-125-2015",
+  "brand": "Daelim",
+  "model": "Steezer 125",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.21,
+   "weightKg": 156,
+   "seatHeightMm": 740,
+   "wheelbaseMm": 1382,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 447,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/daelim/steezer-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "daelim-xq1-125-2018",
+  "brand": "Daelim",
+  "model": "XQ1 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.5,
+   "weightKg": 185,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1545,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 1069,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/daelim/xq-125-p-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "daelim-xq2-300-2019",
+  "brand": "Daelim",
+  "model": "XQ2 300",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 247,
+   "powerKw": 17.4,
+   "weightKg": 187,
+   "wheelbaseMm": 1545,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 264,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

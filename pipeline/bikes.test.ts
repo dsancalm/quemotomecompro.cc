@@ -1,0 +1,293 @@
+import { describe, expect, it } from 'vitest';
+import { bikeSchema } from '../src/catalog/schema.ts';
+import { toBikes } from './bikes.ts';
+import { LAST_YEAR, type Observation } from './observations.ts';
+import type { Article } from './sources/wikipedia.ts';
+
+const row = (extra: Partial<Observation> = {}): Observation => ({
+  brand: 'KAWASAKI',
+  model: 'Z900',
+  year: 2020,
+  units: 100,
+  displacementCc: 948,
+  powerKw: 92.2,
+  ...extra,
+});
+const article = (extra: Partial<Article> = {}): Article => ({
+  language: 'en',
+  title: 'Kawasaki Z900',
+  brand: 'Kawasaki',
+  names: ['Kawasaki Z900'],
+  yearFrom: 2017,
+  displacementCc: 948,
+  specs: { seatHeightMm: 795, powerKw: 1 },
+  ...extra,
+});
+const none = { dgt: [], rdw: [] };
+
+describe('toBikes', () => {
+  it('une los dos registros y completa con Wikipedia sin pisar el dato oficial', () => {
+    const bikes = toBikes({ dgt: [row()], rdw: [row({ year: 2021 })] }, [
+      article(),
+    ]);
+    expect(bikes).toHaveLength(1);
+    expect(bikes[0]).toMatchObject({
+      id: 'kawasaki-z900-2020',
+      yearFrom: 2020,
+      yearTo: 2021,
+      registrations: 200,
+      specs: { powerKw: 92.2, seatHeightMm: 795 },
+    });
+    expect(bikes[0]?.sources.map(({ license }) => license)).toEqual([
+      'CC-BY-4.0',
+      'PDM-1.0',
+      'CC-BY-SA-4.0',
+    ]);
+  });
+
+  it('cita solo las fuentes que aportan algo', () => {
+    const [bike] = toBikes({ dgt: [row()], rdw: [] }, []);
+    expect(bike?.sources).toHaveLength(1);
+  });
+
+  it('no toma datos de un artículo de otra época o de otro motor', () => {
+    const others = [
+      article({ yearFrom: 1972, yearTo: 1976 }),
+      article({ displacementCc: 125 }),
+    ];
+    const [bike] = toBikes({ dgt: [row()], rdw: [] }, others);
+    expect(bike?.specs).not.toHaveProperty('seatHeightMm');
+  });
+
+  it('omite un dato imposible y conserva la moto', () => {
+    const [bike] = toBikes({ dgt: [row({ weightKg: 9999 })], rdw: [] }, []);
+    expect(bike?.specs).toEqual({ displacementCc: 948, powerKw: 92.2 });
+  });
+
+  it('descarta marcas desconocidas y denominaciones casi únicas', () => {
+    const rows = [
+      row({ brand: 'EIGENBOUW' }),
+      row({ model: 'PROTOTIPO RARO', units: 2 }),
+    ];
+    expect(toBikes({ dgt: rows, rdw: [] }, [])).toEqual([]);
+  });
+
+  it('incluye motos que no llegaron a España ni a Países Bajos', () => {
+    const indian = article({
+      title: 'Bajaj Pulsar',
+      brand: 'Bajaj',
+      names: ['Bajaj Pulsar'],
+      yearFrom: 2001,
+      displacementCc: 149,
+    });
+    const [bike] = toBikes(none, [indian]);
+    expect(bike).toMatchObject({
+      brand: 'Bajaj',
+      yearFrom: 2001,
+      yearTo: LAST_YEAR,
+    });
+    expect(bike).not.toHaveProperty('registrations');
+  });
+
+  it('no repite como moto un artículo ya cubierto por un registro', () => {
+    expect(toBikes({ dgt: [row()], rdw: [] }, [article()])).toHaveLength(1);
+  });
+
+  it('deja fuera una moto anunciada que aún no se fabrica', () => {
+    const next = article({ yearFrom: LAST_YEAR + 1 });
+    expect(toBikes(none, [next])).toEqual([]);
+  });
+
+  it('deja fuera lo que se dejó de fabricar antes de 1990', () => {
+    expect(toBikes(none, [article({ yearFrom: 1972, yearTo: 1976 })])).toEqual(
+      [],
+    );
+  });
+
+  it('da páginas distintas al mismo nombre con otro motor', () => {
+    const rows = [row({ displacementCc: 125 }), row({ displacementCc: 300 })];
+    const ids = toBikes({ dgt: rows, rdw: [] }, []).map(({ id }) => id);
+    expect(new Set(ids).size).toBe(2);
+  });
+
+  it('todo lo que genera cumple el esquema de la web', () => {
+    const bikes = toBikes(
+      { dgt: [row(), row({ electric: true })], rdw: [row()] },
+      [article()],
+    );
+    expect(() => bikeSchema.array().parse(bikes)).not.toThrow();
+  });
+
+  it('calcula el consumo del CO2 homologado aunque un artículo dé otro', () => {
+    const [bike] = toBikes({ dgt: [row({ co2GKm: 132 })], rdw: [] }, [
+      article({ specs: { consumptionL100Km: 4 } }),
+    ]);
+    expect(bike?.specs).toMatchObject({ co2GKm: 132, consumptionL100Km: 5.7 });
+  });
+
+  it('quita las erratas que ganarían una comparación', () => {
+    const typos = row({ powerKw: 300, topSpeedKmh: 400, priceEur: 501 });
+    const [bike] = toBikes({ dgt: [typos], rdw: [] }, []);
+    expect(bike?.specs).toEqual({ displacementCc: 948 });
+  });
+
+  it('de una eléctrica no publica la potencia continua ni la masa sin baterías ni datos de gasolina', () => {
+    const electric = row({
+      electric: true,
+      cylinders: 1,
+      co2GKm: 40,
+      weightKg: 98,
+    });
+    const [bike] = toBikes({ dgt: [electric], rdw: [] }, [
+      article({
+        yearFrom: 2020,
+        specs: { tankL: 10, engineLayout: 'inline', weightKg: 152 },
+      }),
+    ]);
+    expect(bike?.specs).toEqual({ weightKg: 152 });
+  });
+
+  it('omite el peso en seco que contradice al oficial', () => {
+    const [bike] = toBikes({ dgt: [row({ weightKg: 210 })], rdw: [] }, [
+      article({ specs: { dryWeightKg: 230 } }),
+    ]);
+    expect(bike?.specs).not.toHaveProperty('dryWeightKg');
+  });
+
+  it('une el nombre sin cilindrada con el completo: 278 cc se vende como 300', () => {
+    const vespa = { brand: 'PIAGGIO', displacementCc: 278 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...vespa, model: 'VESPA GTS 300' }),
+          row({ ...vespa, model: 'VESPA GTS' }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes).toMatchObject([
+      { brand: 'Vespa', model: 'GTS 300', registrations: 200 },
+    ]);
+  });
+
+  it('no une un nombre incompleto con una moto de otro motor', () => {
+    const vespa = { brand: 'PIAGGIO', model: 'VESPA GTS' };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...vespa, model: 'VESPA GTS 300', displacementCc: 278 }),
+          row({ ...vespa, displacementCc: 200 }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes.map(({ model }) => model)).toEqual(['GTS 300', 'GTS']);
+  });
+
+  it('no une un nombre incompleto con la moto de otra época', () => {
+    const vespa = { brand: 'PIAGGIO', displacementCc: 278 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...vespa, model: 'VESPA GTS 300', year: 2018 }),
+          row({ ...vespa, model: 'VESPA GTS', year: 2005 }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes).toHaveLength(2);
+  });
+
+  it('une el nombre corto con el completo si coinciden año y cilindrada', () => {
+    const hornet = { brand: 'HONDA', displacementCc: 599, year: 2005 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...hornet, model: 'CB600F HORNET' }),
+          row({ ...hornet, model: 'HORNET' }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes).toHaveLength(1);
+    expect(bikes[0]).toMatchObject({ registrations: 200 });
+  });
+
+  it('no abre otra ficha para un motor que contradice el nombre', () => {
+    const versys = { model: 'VERSYS 650', displacementCc: 649 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row(versys),
+          row({ ...versys, displacementCc: 1043, units: 8 }),
+          row({ ...versys, displacementCc: 325, units: 8 }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([649]);
+  });
+
+  it('una sola fila mal escrita no arrastra las de otra moto', () => {
+    const bob = { brand: 'HARLEY-DAVIDSON', year: 2020 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...bob, model: 'STREET BOB', displacementCc: 1745 }),
+          row({ ...bob, model: 'STREET BOB 114', displacementCc: 1868 }),
+          row({
+            ...bob,
+            model: 'STREET BOB 114',
+            displacementCc: 1754,
+            units: 1,
+          }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    const units = bikes.map((b) => [b.model, b.registrations]);
+    expect(units).toEqual(
+      expect.arrayContaining([
+        ['Street Bob', 100],
+        ['Street Bob 114', 101],
+      ]),
+    );
+  });
+
+  it('un nombre que junta dos motos no se queda con las de una de ellas', () => {
+    const bmw = { brand: 'BMW', year: 1998, displacementCc: 848 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row({ ...bmw, model: 'R 850 R' }),
+          row({ ...bmw, model: 'R 850 / R 1100' }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes.map(({ model }) => model)).toContain('R 850 R');
+  });
+
+  it('deja vacío lo que dos idiomas contradicen', () => {
+    const [bike] = toBikes({ dgt: [row()], rdw: [] }, [
+      article({ specs: { cooling: 'oil', finalDrive: 'chain' } }),
+      article({ language: 'de', specs: { cooling: 'liquid' } }),
+    ]);
+    expect(bike?.specs).not.toHaveProperty('cooling');
+    expect(bike?.specs).toHaveProperty('finalDrive', 'chain');
+  });
+
+  it('no publica una moto sin nombre ni una ficha sin datos', () => {
+    const rows = [row({ model: 'N/A' }), row({ model: '---' })];
+    const empty = article({ names: ['Bajaj Kub'], brand: 'Bajaj', specs: {} });
+    delete empty.displacementCc;
+    expect(toBikes({ dgt: rows, rdw: [] }, [empty])).toEqual([]);
+  });
+});

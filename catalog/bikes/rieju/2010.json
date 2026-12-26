@@ -1,0 +1,444 @@
+[
+ {
+  "id": "rieju-century-125-2018",
+  "brand": "Rieju",
+  "model": "Century 125",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 133,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1360,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 1224,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/century-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-city-line-2014",
+  "brand": "Rieju",
+  "model": "City Line",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 160,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 377,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/city-line-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-city-line-2014-278cc",
+  "brand": "Rieju",
+  "model": "City Line",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16.3,
+   "weightKg": 160,
+   "wheelbaseMm": 1410,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "priceEur": 3999
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-marathon-125-2014",
+  "brand": "Rieju",
+  "model": "Marathon 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 110,
+   "wheelbaseMm": 1405,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "priceEur": 5500
+  },
+  "registrations": 1209,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-marathon-125-2018",
+  "brand": "Rieju",
+  "model": "Marathon 125",
+  "yearFrom": 2018,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.9,
+   "weightKg": 121,
+   "wheelbaseMm": 1405,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-marathon-125-ac-2017",
+  "brand": "Rieju",
+  "model": "Marathon 125 AC",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 110,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1380,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 510,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/marathon-125-ac",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mius-3-0-2015",
+  "brand": "Rieju",
+  "model": "Mius 3.0",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1340,
+   "rangeKm": 36
+  },
+  "registrations": 30,
+  "photo": {
+   "file": "rieju-mius30.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Mius_3_0_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mrt-125-2019",
+  "brand": "Rieju",
+  "model": "MRT 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 110,
+   "wheelbaseMm": 1380,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 126,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-nuuk-2019",
+  "brand": "Rieju",
+  "model": "Nuuk",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1420,
+   "rangeKm": 130
+  },
+  "registrations": 2573,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/nuuk-urban-6",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-rs3-125-2014",
+  "brand": "Rieju",
+  "model": "RS3 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.9,
+   "weightKg": 136,
+   "wheelbaseMm": 1335
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "rieju-rs3125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_RS3_125_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-strada-125-2018",
+  "brand": "Rieju",
+  "model": "Strada 125",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.2,
+   "weightKg": 144,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1345,
+   "co2GKm": 42,
+   "consumptionL100Km": 1.8,
+   "topSpeedKmh": 99,
+   "priceEur": 2599
+  },
+  "registrations": 499,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/strada-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-tango-125-2014",
+  "brand": "Rieju",
+  "model": "Tango 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 106,
+   "wheelbaseMm": 1305
+  },
+  "registrations": 425,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-tango-125-2017",
+  "brand": "Rieju",
+  "model": "Tango 125",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 106,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1330,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 362,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/tango-125-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-tango-125-2019",
+  "brand": "Rieju",
+  "model": "Tango 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 109,
+   "wheelbaseMm": 1330,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 150,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-tango-250-2014",
+  "brand": "Rieju",
+  "model": "Tango 250",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "weightKg": 114,
+   "wheelbaseMm": 1305
+  },
+  "registrations": 177,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

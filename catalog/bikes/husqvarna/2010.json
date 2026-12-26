@@ -1,0 +1,1420 @@
+[
+ {
+  "id": "husqvarna-701-enduro-2015",
+  "brand": "Husqvarna",
+  "model": "701 Enduro",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 690,
+   "cylinders": 1,
+   "powerKw": 49,
+   "weightKg": 156,
+   "wheelbaseMm": 1518,
+   "topSpeedKmh": 170,
+   "priceEur": 10349
+  },
+  "registrations": 107,
+  "photo": {
+   "file": "husqvarna-701enduro.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_701_Enduro.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-701-enduro-2017",
+  "brand": "Husqvarna",
+  "model": "701 Enduro",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 160,
+   "seatHeightMm": 920,
+   "wheelbaseMm": 1506,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 180,
+   "priceEur": 11792
+  },
+  "registrations": 1121,
+  "photo": {
+   "file": "husqvarna-701enduro.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_701_Enduro.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/701-enduro",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-701-supermoto-2015",
+  "brand": "Husqvarna",
+  "model": "701 Supermoto",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 690,
+   "cylinders": 1,
+   "powerKw": 49,
+   "weightKg": 156,
+   "seatHeightMm": 899,
+   "wheelbaseMm": 1482,
+   "topSpeedKmh": 180,
+   "priceEur": 10455
+  },
+  "registrations": 98,
+  "photo": {
+   "file": "husqvarna-701supermoto.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_701_Supermoto_2021.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/701-supermoto",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-701-supermoto-2017",
+  "brand": "Husqvarna",
+  "model": "701 Supermoto",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 160,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1476,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 200,
+   "priceEur": 12100
+  },
+  "registrations": 1133,
+  "photo": {
+   "file": "husqvarna-701supermoto.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_701_Supermoto_2021.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/701-supermoto-2021",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-250-2014",
+  "brand": "Husqvarna",
+  "model": "FE 250",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 105,
+   "priceEur": 10593
+  },
+  "registrations": 168,
+  "photo": {
+   "file": "husqvarna-fe250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_250_Jordi_Bordoy_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-250-2017",
+  "brand": "Husqvarna",
+  "model": "FE 250",
+  "yearFrom": 2017,
+  "yearTo": 2023,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 950,
+   "wheelbaseMm": 1487,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 105,
+   "priceEur": 11724
+  },
+  "registrations": 594,
+  "photo": {
+   "file": "husqvarna-fe250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_250_Jordi_Bordoy_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/fe-250-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-350-2014",
+  "brand": "Husqvarna",
+  "model": "FE 350",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 110,
+   "priceEur": 10865
+  },
+  "registrations": 213,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-350-2016",
+  "brand": "Husqvarna",
+  "model": "FE 350",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 952,
+   "wheelbaseMm": 1487,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 110,
+   "priceEur": 12580
+  },
+  "registrations": 1990,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/fe-350-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-450-2014",
+  "brand": "Husqvarna",
+  "model": "FE 450",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 116,
+   "priceEur": 10920
+  },
+  "registrations": 109,
+  "photo": {
+   "file": "husqvarna-fe450.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_450.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-450-2016",
+  "brand": "Husqvarna",
+  "model": "FE 450",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "weightKg": 120,
+   "seatHeightMm": 952,
+   "wheelbaseMm": 1487,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 112,
+   "priceEur": 12749
+  },
+  "registrations": 1197,
+  "photo": {
+   "file": "husqvarna-fe450.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_450.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/fe-450-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-501-2014",
+  "brand": "Husqvarna",
+  "model": "FE 501",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 510,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1500,
+   "priceEur": 11020
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-501-2015",
+  "brand": "Husqvarna",
+  "model": "FE 501",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 510,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 118,
+   "priceEur": 11136
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fe-501-2016",
+  "brand": "Husqvarna",
+  "model": "FE 501",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 510,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1476,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 114,
+   "priceEur": 11475
+  },
+  "registrations": 116,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-fr-450-rally-2015",
+  "brand": "Husqvarna",
+  "model": "FR 450 Rally",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 164,
+   "wheelbaseMm": 1530,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 100,
+   "priceEur": 36153
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-nuda-900-2012",
+  "brand": "Husqvarna",
+  "model": "Nuda 900",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 897,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 196,
+   "seatHeightMm": 885,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 225,
+   "priceEur": 9999
+  },
+  "registrations": 77,
+  "photo": {
+   "file": "husqvarna-nuda900.webp",
+   "author": "MidoriWorks",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_NUDA_900.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Husqvarna Nuda 900",
+    "url": "https://de.wikipedia.org/wiki/Husqvarna_Nuda_900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-nuda-900-r-2012",
+  "brand": "Husqvarna",
+  "model": "Nuda 900 R",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 897,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 196,
+   "dryWeightKg": 174,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1500,
+   "tankL": 13,
+   "topSpeedKmh": 225,
+   "priceEur": 10999
+  },
+  "registrations": 67,
+  "photo": {
+   "file": "husqvarna-nuda900r.webp",
+   "author": "Kgbo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_supermoto_motorcycle_Nuda_900_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Husqvarna Nuda 900R",
+    "url": "https://fr.wikipedia.org/wiki/Husqvarna_Nuda_900R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-smr-125-2013",
+  "brand": "Husqvarna",
+  "model": "SMR 125",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 123,
+   "wheelbaseMm": 1470,
+   "priceEur": 3999
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-smr-511-2011",
+  "brand": "Husqvarna",
+  "model": "SMR 511",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 478,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 130,
+   "wheelbaseMm": 1460,
+   "priceEur": 8949
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-smr-630-2011",
+  "brand": "Husqvarna",
+  "model": "SMR 630",
+  "yearFrom": 2011,
+  "yearTo": 2014,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 42,
+   "weightKg": 158,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 170,
+   "priceEur": 7948
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sms-125-2012",
+  "brand": "Husqvarna",
+  "model": "SMS 125",
+  "yearFrom": 2012,
+  "yearTo": 2013,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 119,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 105,
+   "priceEur": 4499
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-sms-630-2010",
+  "brand": "Husqvarna",
+  "model": "SMS 630",
+  "yearFrom": 2010,
+  "yearTo": 2011,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 42,
+   "weightKg": 158,
+   "wheelbaseMm": 1500,
+   "priceEur": 7999
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-svartpilen-401-2018",
+  "brand": "Husqvarna",
+  "model": "Svartpilen 401",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 160,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1357,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 160,
+   "priceEur": 6600
+  },
+  "registrations": 973,
+  "photo": {
+   "file": "husqvarna-svartpilen401.webp",
+   "author": "Sebleouf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Husqvarna_Svartpilen_401_%C3%A0_Lyon,_France_(2019).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/svartpilen-401",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-svartpilen-701-2019",
+  "brand": "Husqvarna",
+  "model": "Svartpilen 701",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 167,
+   "wheelbaseMm": 1436,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 200,
+   "priceEur": 11000
+  },
+  "registrations": 160,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-125-2014",
+  "brand": "Husqvarna",
+  "model": "TE 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "weightKg": 99,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 80,
+   "priceEur": 8696
+  },
+  "registrations": 156,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-150i-2019",
+  "brand": "Husqvarna",
+  "model": "TE 150i",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 144,
+   "cylinders": 1,
+   "weightKg": 108,
+   "wheelbaseMm": 1487,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 90,
+   "priceEur": 9790
+  },
+  "registrations": 160,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-250-2010",
+  "brand": "Husqvarna",
+  "model": "TE 250",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1470,
+   "priceEur": 8598
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "husqvarna-te250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-250-2014",
+  "brand": "Husqvarna",
+  "model": "TE 250",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 109,
+   "seatHeightMm": 960,
+   "wheelbaseMm": 1500,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 90,
+   "priceEur": 9500
+  },
+  "registrations": 701,
+  "photo": {
+   "file": "husqvarna-te250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/te-250-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-250i-2017",
+  "brand": "Husqvarna",
+  "model": "TE 250i",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 950,
+   "wheelbaseMm": 1487,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 100,
+   "priceEur": 11290
+  },
+  "registrations": 1579,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/te-250i",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-300-2014",
+  "brand": "Husqvarna",
+  "model": "TE 300",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 107,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 95,
+   "priceEur": 10100
+  },
+  "registrations": 227,
+  "photo": {
+   "file": "husqvarna-te300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE300.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-300-2016",
+  "brand": "Husqvarna",
+  "model": "TE 300",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 109,
+   "seatHeightMm": 960,
+   "wheelbaseMm": 1500,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 95,
+   "priceEur": 10410
+  },
+  "registrations": 387,
+  "photo": {
+   "file": "husqvarna-te300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE300.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-300i-2017",
+  "brand": "Husqvarna",
+  "model": "TE 300i",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 950,
+   "wheelbaseMm": 1487,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 100,
+   "priceEur": 11265
+  },
+  "registrations": 2672,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/te-300i-2022",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-310-2012",
+  "brand": "Husqvarna",
+  "model": "TE 310",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 303,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 110,
+   "priceEur": 8799
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-310-2016",
+  "brand": "Husqvarna",
+  "model": "TE 310",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 303,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 110,
+   "priceEur": 8799
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-449-2010",
+  "brand": "Husqvarna",
+  "model": "TE 449",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "powerKw": 30,
+   "weightKg": 126,
+   "wheelbaseMm": 1490,
+   "priceEur": 8999
+  },
+  "registrations": 35,
+  "photo": {
+   "file": "husqvarna-te449.webp",
+   "author": "High Contrast",
+   "license": "CC-BY-3.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_TE449.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-510-2011",
+  "brand": "Husqvarna",
+  "model": "TE 510",
+  "yearFrom": 2011,
+  "yearTo": 2012,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 501,
+   "cylinders": 1,
+   "weightKg": 129,
+   "wheelbaseMm": 1490,
+   "priceEur": 7999
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-511-2010",
+  "brand": "Husqvarna",
+  "model": "TE 511",
+  "yearFrom": 2010,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 478,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 126,
+   "wheelbaseMm": 1490,
+   "priceEur": 7999
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-630-2010",
+  "brand": "Husqvarna",
+  "model": "TE 630",
+  "yearFrom": 2010,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 42,
+   "weightKg": 154,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 160,
+   "priceEur": 8797
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-tr-650-strada-2012",
+  "brand": "Husqvarna",
+  "model": "TR 650 Strada",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 43,
+   "weightKg": 187,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 160,
+   "priceEur": 5999
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-tr-650-terra-2012",
+  "brand": "Husqvarna",
+  "model": "TR 650 Terra",
+  "yearFrom": 2012,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "powerKw": 43,
+   "weightKg": 184,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 170,
+   "priceEur": 6199
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-vitpilen-401-2018",
+  "brand": "Husqvarna",
+  "model": "Vitpilen 401",
+  "yearFrom": 2018,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 158,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1357,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 160,
+   "priceEur": 6600
+  },
+  "registrations": 392,
+  "photo": {
+   "file": "husqvarna-vitpilen401.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_Vitpilen_401.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/husqvarna/vitpilen-401-2021",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-vitpilen-701-2018",
+  "brand": "Husqvarna",
+  "model": "Vitpilen 701",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 166,
+   "wheelbaseMm": 1432,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 200,
+   "priceEur": 11550
+  },
+  "registrations": 275,
+  "photo": {
+   "file": "husqvarna-vitpilen701.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_Vitpilen_701.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

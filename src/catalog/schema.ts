@@ -33,6 +33,8 @@ const specsSchema = z.strictObject({
   seatHeightMm: between(400, 1200).optional(),
   wheelbaseMm: between(700, 2600).optional(),
   tankL: between(1, 60).optional(),
+  co2GKm: between(20, 400).optional(),
+  /** Si la moto trae co2GKm, está calculado a partir de él. */
   consumptionL100Km: between(0.5, 20).optional(),
   /** Autonomía de las eléctricas. */
   rangeKm: between(10, 1000).optional(),
@@ -58,7 +60,8 @@ const photoSchema = z.strictObject({
 const sourceSchema = z.strictObject({
   name: z.string().min(1),
   url: z.url({ protocol: /^https$/ }),
-  license: reusableLicense,
+  /** «Cita con enlace»: un dato suelto que el titular deja reproducir citándolo. */
+  license: z.union([reusableLicense, z.literal('Cita con enlace')]),
 });
 
 /**
@@ -70,8 +73,8 @@ export const bikeSchema = z
     id: slug,
     brand: z.string().min(1),
     model: z.string().min(1),
-    yearFrom: z.int().min(1900).max(2026),
-    yearTo: z.int().min(1990).max(2026),
+    yearFrom: z.int().min(1900).max(2100),
+    yearTo: z.int().min(1990).max(2100),
     category: z.enum(CATEGORIES).optional(),
     fuel: z.enum(['gasoline', 'electric', 'diesel']),
     specs: specsSchema,
@@ -92,6 +95,7 @@ export const bikeSchema = z
         specs.cylinders ||
         specs.engineLayout ||
         specs.tankL ||
+        specs.co2GKm ||
         specs.consumptionL100Km
       ),
     { error: 'una eléctrica no tiene cilindros, depósito ni litros' },

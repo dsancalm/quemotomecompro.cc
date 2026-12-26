@@ -1,0 +1,1176 @@
+[
+ {
+  "id": "piaggio-beverly-2002",
+  "brand": "Piaggio",
+  "model": "Beverly",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 163,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-2002-124cc",
+  "brand": "Piaggio",
+  "model": "Beverly",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 163,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 105
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-250-2004",
+  "brand": "Piaggio",
+  "model": "Beverly 250",
+  "yearFrom": 2004,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 169,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 125
+  },
+  "registrations": 26,
+  "photo": {
+   "file": "piaggio-beverly250.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Beverly_250_in_Fisciano.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-300-2009",
+  "brand": "Piaggio",
+  "model": "Beverly 300",
+  "yearFrom": 2009,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 171,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 125
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-500-2002",
+  "brand": "Piaggio",
+  "model": "Beverly 500",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 201,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 165
+  },
+  "registrations": 341,
+  "photo": {
+   "file": "piaggio-beverly500.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Beverly_500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-beverly-500-2007",
+  "brand": "Piaggio",
+  "model": "Beverly 500",
+  "yearFrom": 2007,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 204,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 155,
+   "priceEur": 7259
+  },
+  "registrations": 180,
+  "photo": {
+   "file": "piaggio-beverly500.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Beverly_500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-carnaby-2007",
+  "brand": "Piaggio",
+  "model": "Carnaby",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 163,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 120
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-carnaby-2009",
+  "brand": "Piaggio",
+  "model": "Carnaby",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 174,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 125,
+   "priceEur": 4179
+  },
+  "registrations": 102,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-fly-125-2005",
+  "brand": "Piaggio",
+  "model": "Fly 125",
+  "yearFrom": 2005,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 121,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 94,
+   "priceEur": 2179
+  },
+  "registrations": 105,
+  "photo": {
+   "file": "piaggio-fly125.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-10-04_(131)_Piaggio_Fly_125_and_SYM_Jet_Euro_X_at_Bahnhof_P%C3%B6chlarn,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-fly-2004",
+  "brand": "Piaggio",
+  "model": "Fly",
+  "yearFrom": 2004,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "piaggio-fly.webp",
+   "author": "Kurayba",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_FLY.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Piaggio Fly",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Fly",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2005",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 123,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-liberty-125-2006",
+  "brand": "Piaggio",
+  "model": "Liberty 125",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 117,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "piaggio-liberty125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-m51-2006",
+  "brand": "Piaggio",
+  "model": "M51",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 113,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-m68-2009",
+  "brand": "Piaggio",
+  "model": "M68",
+  "yearFrom": 2009,
+  "yearTo": 2015,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 125,
+   "wheelbaseMm": 1280,
+   "topSpeedKmh": 91,
+   "priceEur": 3799
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-125-2006",
+  "brand": "Piaggio",
+  "model": "MP3 125",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-250-2006",
+  "brand": "Piaggio",
+  "model": "MP3 250",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 222,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 125
+  },
+  "registrations": 85,
+  "photo": {
+   "file": "piaggio-mp3250.webp",
+   "author": "RL GNZLZ",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_250_ie.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-mp3-400-2007",
+  "brand": "Piaggio",
+  "model": "MP3 400",
+  "yearFrom": 2007,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 262,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 140,
+   "priceEur": 8299
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-skipper-st-125-2000",
+  "brand": "Piaggio",
+  "model": "Skipper ST 125",
+  "yearFrom": 2000,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 118,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 95
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x-evo-400-2006",
+  "brand": "Piaggio",
+  "model": "X-Evo 400",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 25,
+   "weightKg": 212,
+   "wheelbaseMm": 1540,
+   "tankL": 12,
+   "priceEur": 6599
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Piaggio Xevo",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_Xevo",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-2008",
+  "brand": "Piaggio",
+  "model": "X7",
+  "yearFrom": 2008,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 173,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 126,
+   "priceEur": 4449
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "piaggio-x7.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X7.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-2009",
+  "brand": "Piaggio",
+  "model": "X7",
+  "yearFrom": 2009,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 174,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 126,
+   "priceEur": 4499
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "piaggio-x7.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X7.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x7-2009-124cc",
+  "brand": "Piaggio",
+  "model": "X7",
+  "yearFrom": 2009,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 172,
+   "wheelbaseMm": 1480,
+   "priceEur": 3999
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-x7.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X7.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x8-125-2004",
+  "brand": "Piaggio",
+  "model": "X8 125",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 166,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 105
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x8-2004",
+  "brand": "Piaggio",
+  "model": "X8",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 166,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 120
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "piaggio-x8.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X8_400_2007_Scooter.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x8-250-2006",
+  "brand": "Piaggio",
+  "model": "X8 250",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 178,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 125
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x9-2000",
+  "brand": "Piaggio",
+  "model": "X9",
+  "yearFrom": 2000,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 14,
+   "weightKg": 177,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 45,
+  "photo": {
+   "file": "piaggio-x9.webp",
+   "author": "@markheybo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X9.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Piaggio X9",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_X9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x9-2001",
+  "brand": "Piaggio",
+  "model": "X9",
+  "yearFrom": 2001,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 179,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-x9.webp",
+   "author": "@markheybo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X9.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Piaggio X9",
+    "url": "https://en.wikipedia.org/wiki/Piaggio_X9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-x9-500-2001",
+  "brand": "Piaggio",
+  "model": "X9 500",
+  "yearFrom": 2001,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 209,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 158
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-100-2006",
+  "brand": "Piaggio",
+  "model": "Zip 100",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 96,
+   "cylinders": 1,
+   "powerKw": 4,
+   "weightKg": 95,
+   "wheelbaseMm": 1200,
+   "topSpeedKmh": 70,
+   "priceEur": 1543
+  },
+  "registrations": 131,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-100-2008",
+  "brand": "Piaggio",
+  "model": "Zip 100",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 96,
+   "cylinders": 1,
+   "powerKw": 4.2,
+   "wheelbaseMm": 1220,
+   "topSpeedKmh": 70
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-2000",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.5,
+   "weightKg": 96,
+   "wheelbaseMm": 1200,
+   "topSpeedKmh": 100
+  },
+  "registrations": 39,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-2001",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 106,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 94
+  },
+  "registrations": 203,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-2004",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 2004,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.8,
+   "weightKg": 103,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 94
+  },
+  "registrations": 47,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-125-2005",
+  "brand": "Piaggio",
+  "model": "Zip 125",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 99,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 100
+  },
+  "registrations": 93,
+  "photo": {
+   "file": "piaggio-zip125.webp",
+   "author": "Gfabio87",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_ZIP_125_4T_-_gfabio.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2001",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2001,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 176,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 94,
+   "wheelbaseMm": 1200,
+   "topSpeedKmh": 45
+  },
+  "registrations": 21,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2002",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 3.5,
+   "weightKg": 107,
+   "wheelbaseMm": 1200,
+   "topSpeedKmh": 70
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2003",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 4,
+   "weightKg": 86,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 70
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2004",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2004,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 3.3,
+   "weightKg": 86,
+   "wheelbaseMm": 1200,
+   "topSpeedKmh": 70
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2005",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 101,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 45
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "piaggio-zip-2005-70cc",
+  "brand": "Piaggio",
+  "model": "Zip",
+  "yearFrom": 2005,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 70,
+   "cylinders": 1,
+   "weightKg": 86,
+   "wheelbaseMm": 1180
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "piaggio-zip.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(653)_Piaggio_Zip_at_Bahnhof_Tullnerfeld,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

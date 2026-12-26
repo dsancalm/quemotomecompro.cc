@@ -1,0 +1,67 @@
+[
+ {
+  "id": "tvs-apache-2005",
+  "brand": "TVS",
+  "model": "Apache",
+  "yearFrom": 2005,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 159.7
+  },
+  "photo": {
+   "file": "tvs-apache.webp",
+   "author": "Anand7954",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:TVS_Apache_RTR_180_1st_gen_(2008-2012).jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS Apache",
+    "url": "https://en.wikipedia.org/wiki/TVS_Apache",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-flame-2008",
+  "brand": "TVS",
+  "model": "Flame",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.8,
+   "torqueNm": 10,
+   "tankL": 7.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS Flame",
+    "url": "https://en.wikipedia.org/wiki/TVS_Flame",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tvs-sport-2007",
+  "brand": "TVS",
+  "model": "Sport",
+  "yearFrom": 2007,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 109.7,
+   "torqueNm": 8.7,
+   "tankL": 10
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): TVS Sport",
+    "url": "https://en.wikipedia.org/wiki/TVS_Sport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

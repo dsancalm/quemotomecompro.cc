@@ -1,0 +1,64 @@
+[
+ {
+  "id": "segway-e250s-2025",
+  "brand": "Segway",
+  "model": "E250S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1360,
+   "rangeKm": 105,
+   "topSpeedKmh": 90,
+   "priceEur": 4199
+  },
+  "registrations": 82,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "segway-e300se-2023",
+  "brand": "Segway",
+  "model": "E300SE",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1360,
+   "rangeKm": 90,
+   "topSpeedKmh": 105,
+   "priceEur": 4799
+  },
+  "registrations": 808,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/segway/e300se",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

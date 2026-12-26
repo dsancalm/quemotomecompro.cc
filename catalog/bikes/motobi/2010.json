@@ -1,0 +1,26 @@
+[
+ {
+  "id": "motobi-bc3-2014",
+  "brand": "Motobi",
+  "model": "BC3",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 6.3,
+   "weightKg": 107,
+   "wheelbaseMm": 1320,
+   "priceEur": 1401
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

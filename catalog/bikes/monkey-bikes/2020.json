@@ -1,0 +1,50 @@
+[
+ {
+  "id": "monkey-bikes-t-rex-125-2024",
+  "brand": "Monkey Bikes",
+  "model": "T-REX 125",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.3,
+   "weightKg": 102,
+   "wheelbaseMm": 1225,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-tracker-125-2021",
+  "brand": "Monkey Bikes",
+  "model": "TRACKER 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 137,
+   "wheelbaseMm": 1345,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

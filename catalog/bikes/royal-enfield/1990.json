@@ -1,0 +1,92 @@
+[
+ {
+  "id": "royal-enfield-bullet-350-1990",
+  "brand": "Royal Enfield",
+  "model": "Bullet 350",
+  "yearFrom": 1990,
+  "yearTo": 2009,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "cylinders": 1,
+   "powerKw": 13,
+   "weightKg": 169,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 90,
+  "photo": {
+   "file": "royalenfield-bullet350.webp",
+   "author": "Thomas Good",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Royal_Enfield_Bullet_350_Black_Gold.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-500-1990",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 175,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 149,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-500-1996",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 183,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 117,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]
