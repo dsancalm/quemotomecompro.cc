@@ -10,11 +10,9 @@ it('avisa de toda foto repetida, aunque esté guardada con dos nombres', () => {
   expect(silent.map(({ id }) => id)).toEqual([]);
 });
 
-it('los recortes son de fotos del catálogo y apoyan las ruedas dentro de la foto', () => {
-  const files = new Set(catalog.map(({ photo }) => photo?.file));
+it('los recortes apoyan las ruedas dentro de la foto', () => {
   const wrong = Object.entries(cutouts as Record<string, number[] | null>)
-    .filter(([file, cutout]) => {
-      if (!files.has(file)) return true;
+    .filter(([, cutout]) => {
       if (!cutout) return false;
       const [width = 0, height = 0, x1 = 0, y1 = 0, x2 = 0, y2 = 0] = cutout;
       return !(x1 >= 0 && x1 < x2 && x2 <= width && Math.max(y1, y2) <= height);

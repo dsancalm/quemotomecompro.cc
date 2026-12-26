@@ -55,10 +55,21 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
       const card = 'li:has(.shot)';
+      let pressed = null;
+      addEventListener('click', ({ target }) => {
+        pressed = target.closest?.('a');
+      });
       function pair(url, transition) {
-        const link = [...document.querySelectorAll('main a')].find(
+        const links = [...document.querySelectorAll('main a')].filter(
           (a) => a.href === url && a.closest(card),
         );
+        // La misma moto puede estar varias veces: la que se pulsó o, al volver, la que se ve.
+        const link = links.includes(pressed)
+          ? pressed
+          : links.find((a) => {
+              const { top, bottom } = a.closest(card).getBoundingClientRect();
+              return bottom > 0 && top < innerHeight;
+            });
         if (!link) return;
         const own = document.querySelector('.scene .shot img');
         const photo = link.closest(card).querySelector('.shot img');
@@ -117,8 +128,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
       <a href={base}>Comparar</a>
       <button type="button" data-empty>Vaciar</button>
-      <p role="status" class="sr-only"></p>
     </aside>
+    {/* Fuera de la barra: escondida con ella, no anunciaría la primera moto ni la última. */}
+    <p role="status" class="notice"></p>
     <script>
       import { openGarage } from '~/garage';
 

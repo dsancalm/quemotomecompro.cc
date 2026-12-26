@@ -286,6 +286,7 @@ const price = formatSpec('priceEur', bike.specs);
   .pinned {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    isolation: isolate;
   }
 
   .scene {
@@ -332,6 +333,17 @@ const price = formatSpec('priceEur', bike.specs);
 
     :global(.shot img) {
       view-transition-name: bike;
+    }
+  }
+
+  /* Sin moto que aparcar, casi todo es suelo. */
+  .scene:has(:global(.stencil)) {
+    .stage {
+      --depth: 74cqh;
+    }
+
+    :global(.shot) {
+      bottom: 34cqh;
     }
   }
 
@@ -426,7 +438,7 @@ const price = formatSpec('priceEur', bike.specs);
 
   .keys {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
     gap: 1rem;
     margin-bottom: 1.25rem;
 
@@ -496,6 +508,21 @@ const price = formatSpec('priceEur', bike.specs);
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .scene :global(.paint) {
+      animation: spray 0.7s 0.15s var(--ease-park) backwards;
+    }
+  }
+
+  @keyframes spray {
+    from {
+      clip-path: inset(0 100% -20% 0);
+    }
+    to {
+      clip-path: inset(0 0 -20% 0);
+    }
+  }
+
   @media (max-width: 64rem) {
     .pinned {
       grid-template-columns: minmax(0, 1fr);
@@ -503,7 +530,7 @@ const price = formatSpec('priceEur', bike.specs);
 
     /* Al bajar se queda arriba, recogida: solo el suelo con su cifra y media moto. */
     .scene {
-      top: -16svh;
+      top: -26svh;
       z-index: 2;
       height: 56svh;
       min-height: 21rem;
@@ -525,10 +552,24 @@ const price = formatSpec('priceEur', bike.specs);
         inset-inline: 8%;
         bottom: 20cqh;
       }
+
+      &:has(:global(.stencil)) {
+        top: -6svh;
+        height: 36svh;
+        min-height: 16rem;
+      }
     }
 
     .papers {
       padding: 1rem var(--gutter) 2.5rem;
+    }
+  }
+
+  /* En una pantalla baja, la escena pegada no dejaría leer. */
+  @media (max-width: 64rem) and (max-height: 39.99rem) {
+    .scene {
+      position: relative;
+      top: 0;
     }
   }
 

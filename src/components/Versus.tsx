@@ -1,8 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { type CSSProperties, useId, useState } from 'react';
 import { versusUrl } from '~/bike/versus';
 import { versionOf } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { markButtons } from '~/garage';
+import { unpark } from '~/garage';
 import { fullName } from '~/search/bikes';
 import { type Comparison, MAX_COMPARED } from '~/search/compare';
 import Bay from './Bay';
@@ -84,7 +84,6 @@ export default function Versus({
   catalog,
   onNavigate,
 }: Props) {
-  useEffect(() => markButtons());
   if (!bikes.length) return null;
   const urlOf = (chosen: IndexedBike[]) =>
     versusUrl(
@@ -94,9 +93,13 @@ export default function Versus({
   const [, verdict, ...details] = summary;
 
   return (
-    <section className="versus" data-bikes={bikes.length}>
+    <section
+      className="versus"
+      data-bikes={bikes.length}
+      style={{ '--bikes': bikes.length } as CSSProperties}
+    >
       <h2 className="sr-only">Las motos</h2>
-      <ol aria-label="Motos comparadas" className="bays">
+      <ol aria-label="Motos comparadas" className="bays mixed">
         {bikes.map((bike) => (
           <Bay
             key={bike.id}
@@ -115,6 +118,7 @@ export default function Versus({
                     if (event.ctrlKey || event.metaKey || event.shiftKey)
                       return;
                     event.preventDefault();
+                    unpark(bike.id);
                     onNavigate(event.currentTarget.href);
                   }}
                 >
@@ -125,6 +129,16 @@ export default function Versus({
           />
         ))}
       </ol>
+      {bikes.length > 1 && (
+        <div className="judgement">
+          {verdict && <p className="verdict">{verdict}</p>}
+          <div>
+            {details.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      )}
       {bikes.length < MAX_COMPARED && (
         <Adder
           key={bikes.length}
@@ -132,14 +146,6 @@ export default function Versus({
           onAdd={(bike) => onNavigate(urlOf([...bikes, bike]))}
         />
       )}
-      <div className="judgement">
-        {verdict && <p className="verdict">{verdict}</p>}
-        <div>
-          {details.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-      </div>
       <ComparisonTable bikes={bikes} rows={rows} />
     </section>
   );

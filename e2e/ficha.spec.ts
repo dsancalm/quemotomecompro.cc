@@ -46,11 +46,15 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.waitForURL('**/marcas/');
   expect(await violations(page)).toEqual([]);
   await page
+    .locator('.brands')
     .getByRole('link', { name: `${older?.brand}`, exact: true })
     .click();
   await page.waitForURL('**/marcas/*/');
   expect(await violations(page)).toEqual([]);
-  await page.locator(`a[href$="/motos/${older?.id}/"]`).click();
+  const link = page.locator(`a[href$="/motos/${older?.id}/"]`);
+  // Las generaciones de un modelo con foto van plegadas.
+  await page.locator('details', { has: link }).locator('summary').click();
+  await link.click();
   await expect(
     page.getByText(/La misma foto .*puede ser de otra generación/),
   ).toBeVisible();

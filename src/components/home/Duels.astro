@@ -3,6 +3,7 @@ import { type FigureSpec, figureOf } from '~/bike/figures';
 import { versusUrl } from '~/bike/versus';
 import type { IndexedBike } from '~/catalog/schema';
 import { specLabel } from '~/catalog/specs';
+import { Credit } from '~/components/Bay';
 import BikeShot from '~/components/BikeShot';
 import { fullName } from '~/search/bikes';
 import { compare } from '~/search/compare';
@@ -53,11 +54,12 @@ const duels = Astro.props.duels.map((bikes) => {
               <div>
                 <dt>{label}</dt>
                 {values.map((figure, index) => (
-                  <dd data-best={best.includes(index)}>{figure ? `${figure.value} ${figure.unit}` : 'Sin dato'}</dd>
+                  <dd data-best={best.includes(index)}>{figure ? `${figure.value} ${figure.unit}` : 'Sin dato'}{best.includes(index) && <span class="sr-only"> (la mejor)</span>}</dd>
                 ))}
               </div>
             ))}
           </dl>
+          <div class="credits">{bikes.map((bike) => <Credit {bike} />)}</div>
         </li>
       ))
     }
@@ -86,11 +88,11 @@ const duels = Astro.props.duels.map((bikes) => {
 
   .pair {
     --depth: 7.25rem;
-    --tall: 11rem;
+    --tall: 9.5rem;
 
     position: relative;
     display: block;
-    height: calc(var(--depth) + 5.75rem);
+    height: calc(var(--depth) + 6.5rem);
     overflow: hidden;
     isolation: isolate;
 
@@ -107,12 +109,12 @@ const duels = Astro.props.duels.map((bikes) => {
     }
 
     :global(.shot) {
-      inset-inline: -1% 47%;
+      inset-inline: 2% 52%;
       transition: transform 0.5s var(--ease-park);
     }
 
     :global(.shot + .shot) {
-      inset-inline: 47% -1%;
+      inset-inline: 52% 2%;
     }
   }
 
@@ -172,6 +174,16 @@ const duels = Astro.props.duels.map((bikes) => {
 
     &[data-best="true"] {
       font-weight: 700;
+    }
+  }
+
+  .credits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+
+    > :global(:last-child) {
+      text-align: right;
     }
   }
 

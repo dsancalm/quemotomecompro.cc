@@ -1,5 +1,5 @@
 /**
- * Motos escogidas a mano para la portada. Si la actualización mensual cambia un
+ * Motos escogidas a mano para la portada y el índice de marcas. Si la actualización mensual cambia un
  * `id`, el test avisa y basta con poner aquí el nuevo.
  */
 
@@ -15,6 +15,18 @@ export const WALK = [
   'yamaha-mt-07-2014',
   'honda-crf1100l-africa-twin-2019',
   'yamaha-yzf-r9-2025',
+];
+
+/** La cara de las marcas con más fichas. */
+export const BRAND_FACES = [
+  'honda-crf1100l-africa-twin-2019',
+  'harley-davidson-forty-eight-2010',
+  'yamaha-yzf-r1-1998',
+  'kawasaki-z1000-2010',
+  'ducati-scrambler-2015',
+  'suzuki-gsx-s1000-2015',
+  'triumph-trident-660-2021',
+  'bmw-r-1300-gs-2023',
 ];
 
 /** Dudas de siempre: del mismo tipo y de precio parecido. */

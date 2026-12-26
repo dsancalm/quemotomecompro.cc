@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { openGarage } from './garage';
+import { openGarage, unpark } from './garage';
 
 const NAMES = ['MT-07', 'Z650', 'SV650', 'CB650R', 'Trident 660'];
 const button = (name: string) =>
@@ -14,8 +14,8 @@ beforeAll(() => {
     ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}">Comparar</button>`).join('')}
     <aside class="tray" data-base="/base/">
       <ol>${'<li></li>'.repeat(4)}</ol><a></a><button data-empty>Vaciar</button>
-      <p role="status"></p>
-    </aside>`;
+    </aside>
+    <p role="status" class="notice"></p>`;
   openGarage(document.querySelector('.tray') as HTMLElement);
 });
 afterEach(() => {
@@ -36,6 +36,10 @@ it('no aparta una quinta: el buscador compara cuatro como mucho', () => {
   for (const name of NAMES) button(name).click();
   expect(button('Trident 660').ariaPressed).toBe('false');
   expect(voice()).toContain('Quita una');
+  // Sin verlo, el botón parecería roto.
+  expect(document.querySelector('.notice')?.hasAttribute('data-shown')).toBe(
+    true,
+  );
 });
 
 it('se quita desde su botón y desde la barra, y se vacía entera', () => {
@@ -49,6 +53,13 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(document.body.hasAttribute('data-parked')).toBe(false);
 });
 
+it('la que se quita de una comparativa sale también de la barra', () => {
+  for (const name of NAMES.slice(0, 3)) button(name).click();
+  unpark('Z650');
+  expect(go().textContent).toBe('Comparar 2');
+  expect(button('Z650').ariaPressed).toBe('false');
+});
+
 it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => {
   button('MT-07').click();
   button('MT-07').ariaPressed = 'false';
@@ -57,4 +68,27 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
   localStorage.setItem('garage', '{no es JSON');
   dispatchEvent(new Event('storage'));
   expect(document.body.hasAttribute('data-parked')).toBe(false);
+});
+
+it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
+  const saved = NAMES.map((name) => ({ id: name, name }));
+  localStorage.setItem('garage', JSON.stringify([null, {}, ...saved]));
+  dispatchEvent(new Event('storage'));
+  expect(go().textContent).toBe('Comparar 4');
+});
+
+it('si el navegador no deja guardar, junta motos igualmente', () => {
+  const setItem = vi
+    .spyOn(Storage.prototype, 'setItem')
+    .mockImplementation(() => {
+      throw new Error('sin permiso');
+    });
+  const getItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue(null);
+  button('MT-07').click();
+  button('Z650').click();
+  expect(go().textContent).toBe('Comparar 2');
+  (document.querySelector('[data-empty]') as HTMLElement).click();
+  expect(document.body.hasAttribute('data-parked')).toBe(false);
+  setItem.mockRestore();
+  getItem.mockRestore();
 });

@@ -1,17 +1,19 @@
-"""Quita el fondo a las fotos de moto que aún lo tienen y anota dónde apoyan las ruedas.
+"""Quita el fondo a las fotos de moto y anota dónde apoyan las ruedas.
 
-    uv run --with 'rembg[cpu]' scripts/cutouts.py
+    uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp …
 
 Hay que mirar el resultado a ojo. Si un recorte sale mal, se recupera la foto con
 `git checkout` y se deja su nombre con `null` en el JSON: la web la enseña con su fondo.
 """
 
 import json
+import sys
 from pathlib import Path
 
+import numpy as np
 from PIL import Image
+from scipy import ndimage
 
-PHOTOS = Path('public/photos')
 RECORD = Path('src/catalog/cutouts.json')
 
 
@@ -40,8 +42,14 @@ def contacts(photo):
 
 
 def cut(photo, mask):
-    """La moto sin fondo, ajustada a su silueta."""
+    """La moto sin fondo ni restos sueltos, ajustada a su silueta."""
     photo = photo.convert('RGB')
+    solid = np.array(mask)
+    islands, count = ndimage.label(solid > 40)
+    sizes = np.bincount(islands.ravel(), minlength=count + 1)
+    sizes[0] = 0
+    solid[(sizes < sizes.max() * 0.03)[islands]] = 0
+    mask = Image.fromarray(solid)
     photo.putalpha(mask)
     return photo.crop(mask.point(lambda value: 255 * (value > 40)).getbbox())
 
@@ -56,12 +64,11 @@ if __name__ == '__main__':
 
     record = json.loads(RECORD.read_text())
     session = new_session('birefnet-general-lite')
-    for path in sorted(PHOTOS.glob('*.webp')):
-        if path.name in record:
-            continue
+    for path in map(Path, sys.argv[1:]):
         photo = Image.open(path).convert('RGB')
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
-        shot.save(path, quality=80, method=6)
+        # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
         record[path.name] = [*shot.size, *contacts(shot)]
+        shot.save(path, quality=80, method=6)
         write(record)
         print(path.name)

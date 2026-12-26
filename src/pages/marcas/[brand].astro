@@ -92,11 +92,14 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
               shown && (
                 <Bay bike={indexBike(shown)} baseUrl={base}>
                   {versions.length > 1 && (
-                    <ul class="versions" aria-label={`Generaciones de la ${model}`}>
-                      {versions.map((bike) => (
-                        <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
-                      ))}
-                    </ul>
+                    <details>
+                      <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>
+                      <ul class="versions">
+                        {versions.map((bike) => (
+                          <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
+                        ))}
+                      </ul>
+                    </details>
                   )}
                 </Bay>
               )
@@ -186,7 +189,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   .type {
     overflow-x: clip;
     padding-top: 2.5rem;
-    scroll-margin-top: 2.5rem;
+    scroll-margin-top: -1rem;
 
     h2::first-letter {
       text-transform: uppercase;
@@ -203,7 +206,6 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
     :global(.figures),
     :global(h3 span),
-    :global(.bay:has(.versions) .years),
     :global(.compare span) {
       display: none;
     }
@@ -243,6 +245,12 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         --column: 5;
       }
     }
+  }
+
+  summary {
+    padding-block: 0.625rem;
+    font-size: 0.9375rem;
+    cursor: pointer;
   }
 
   .versions {

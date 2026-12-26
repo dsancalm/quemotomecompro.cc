@@ -11,9 +11,6 @@ interface Props {
   isTravelling?: boolean;
 }
 
-/** Todos los dibujos apoyan las ruedas en el mismo sitio. */
-const DRAWING: Cutout = [600, 400, 135, 346, 465, 346];
-
 function Shadow({ cutout }: { cutout: Cutout }) {
   const [width, height, x1, y1, x2, y2] = cutout;
   const middle = `${(x1 + x2) / 2} ${(y1 + y2) / 2}`;
@@ -35,7 +32,7 @@ function Shadow({ cutout }: { cutout: Cutout }) {
   );
 }
 
-/** La moto sin fondo, con la sombra donde apoyan sus ruedas; o su foto entera, o un dibujo de su tipo. */
+/** La moto sin fondo, con la sombra donde apoyan sus ruedas; o su foto entera, o la silueta de su tipo pintada en el suelo. */
 export default function BikeShot({
   bike,
   baseUrl,
@@ -43,10 +40,10 @@ export default function BikeShot({
   isTravelling = false,
 }: Props) {
   const { photo } = bike;
-  const cutout = photo ? photo.cutout : DRAWING;
+  const kind = !photo ? 'shot stencil' : photo.cutout ? 'shot' : 'shot framed';
   return (
-    <span className={cutout ? 'shot' : 'shot framed'}>
-      {cutout && <Shadow cutout={cutout} />}
+    <span className={kind}>
+      {photo?.cutout && <Shadow cutout={photo.cutout} />}
       <img
         src={
           photo

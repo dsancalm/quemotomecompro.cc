@@ -31,13 +31,21 @@ const COLUMNS: FigureSpec[] = [
 
 type Candidates = Recommendation['candidates'];
 
-/** Por qué encaja, sin repetir las cifras que ya enseña la plaza. */
-function Reasons({ bike, facts, misses }: Candidates[number]) {
+/** Por qué encaja, sin repetir las cifras de la plaza ni lo que cumplen todas. */
+function Reasons({
+  bike,
+  facts,
+  misses,
+  criteria,
+}: Candidates[number] & { criteria: string[] }) {
   const figures = cardFigures(bike).map(
     ({ value, unit }) => `${value} ${unit}`,
   );
+  const shared = criteria.map((one) => one.replace(':', '').toLowerCase());
   const reasons = facts.filter(
-    (fact) => !figures.some((figure) => fact.startsWith(figure)),
+    (fact) =>
+      !shared.includes(fact.toLowerCase()) &&
+      !figures.some((figure) => fact.startsWith(figure)),
   );
   return (
     <>
@@ -62,8 +70,14 @@ function sortBy(candidates: Candidates, key: FigureSpec | undefined) {
 }
 
 export default function Recommendations({ result, baseUrl }: Props) {
-  const [order, setOrder] = useState<FigureSpec>();
-  const [isTable, setIsTable] = useState(false);
+  // Al volver de una ficha, la lista sigue como se dejó.
+  const [order, setOrder] = useState<FigureSpec | undefined>(
+    history.state?.order,
+  );
+  const [isTable, setIsTable] = useState(Boolean(history.state?.isTable));
+  useEffect(() => {
+    history.replaceState({ ...history.state, order, isTable }, '');
+  }, [order, isTable]);
   // Los botones de comparar no saben por sí solos si su moto ya está apartada.
   useEffect(() => markButtons());
   const { candidates, criteria } = result;
@@ -161,7 +175,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
           ) : (
             <ol
               aria-label="Motos recomendadas"
-              className="bays ranked arriving"
+              className="bays mixed ranked arriving"
             >
               {sorted.map((candidate, index) => (
                 <Bay
@@ -172,7 +186,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   isEager={index < 2}
                   isTravelling
                 >
-                  <Reasons {...candidate} />
+                  <Reasons {...candidate} criteria={criteria} />
                 </Bay>
               ))}
             </ol>

@@ -14,10 +14,22 @@ interface Props {
 }
 
 const EXAMPLES = [
-  'Moto de 500cc con consumo muy bajo para ciudad',
-  'Moto para persona pequeña de 1,60 m',
   'Z900 vs CB650R',
+  'Moto para persona pequeña de 1,60 m',
+  'Moto de 500cc con consumo muy bajo para ciudad',
 ];
+
+/** Las primeras ya se ven, con su puesto pintado en el suelo: estas frases son para quien escucha. */
+const PODIUM = /^(La que mejor encaja|Después,)/;
+
+const joinNames = (bikes: IndexedBike[]) =>
+  bikes
+    .map(({ model }) => model)
+    .join(', ')
+    .replace(/, (?=[^,]*$)/, ' o ');
+
+const LINE_LENGTH = 34;
+const TITLE = '¿Qué moto me compro?';
 
 /** Deja terminar primero lo que se ve al llegar. */
 const WARM_UP_MS = 2500;
@@ -77,10 +89,15 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const exact = [...ids]
       .flatMap((id) => bikes.find((bike) => bike.id === id) ?? [])
       .slice(0, MAX_COMPARED);
+    const found = exact.length > 1 ? compare(exact) : answer(text, bikes);
+    document.title =
+      found.kind === 'comparison' && found.bikes.length > 1
+        ? joinNames(found.bikes)
+        : text;
     // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
     await render(() => {
       setBikes(bikes);
-      setResult(exact.length > 1 ? compare(exact) : answer(text, bikes));
+      setResult(found);
       setStatus('idle');
     }, true);
   }
@@ -113,6 +130,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       if (location.search === searched.current) return;
       if (searchFromUrl()) return;
       searched.current = '';
+      document.title = TITLE;
       render(() => {
         setQuery('');
         setResult(undefined);
@@ -121,7 +139,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     }
     /** El navegador restaura el desplazamiento antes de que haya resultados. */
     function saveScroll() {
-      history.replaceState({ scrollY }, '');
+      history.replaceState({ ...history.state, scrollY }, '');
     }
     // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
     const scrolled = history.state?.scrollY;
@@ -165,7 +183,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             name="q"
             ref={box}
             required
-            rows={1}
+            // Donde no crece sola.
+            rows={1 + Math.floor(query.length / LINE_LENGTH)}
             maxLength={MAX_QUERY_LENGTH}
             value={query}
             placeholder="Naked de 600 cc que gaste poco"
@@ -233,11 +252,27 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
               recarga la página.
             </p>
           )}
-          {shown && <h1>{shown.summary[0]}</h1>}
-          {shown?.kind === 'recommendation' &&
-            shown.summary
-              .slice(1)
-              .map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {shown?.kind === 'comparison' && shown.bikes.length > 1 ? (
+            <>
+              <h1>{joinNames(shown.bikes)}</h1>
+              <p>{shown.summary[0]}</p>
+            </>
+          ) : (
+            shown && <h1>{shown.summary[0]}</h1>
+          )}
+          {shown &&
+            !(shown.kind === 'comparison' && shown.bikes.length > 1) && (
+              <p>
+                {shown.summary.slice(1).map((sentence) => (
+                  <span
+                    key={sentence}
+                    className={PODIUM.test(sentence) ? 'sr-only' : undefined}
+                  >
+                    {sentence}{' '}
+                  </span>
+                ))}
+              </p>
+            )}
         </div>
         {shown?.kind === 'recommendation' && (
           <Recommendations

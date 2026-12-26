@@ -1,12 +1,12 @@
 import { expect, it } from 'vitest';
 import { indexed } from '~/catalog';
-import { DUELS, WALK } from './picks';
+import { BRAND_FACES, DUELS, WALK } from './picks';
 
 const bikes = new Map(indexed.map((bike) => [bike.id, bike]));
 
-// El catálogo se actualiza solo cada mes: sin esto, la portada fallaría al compilar.
-it('las motos de la portada siguen en el catálogo y tienen foto sin fondo', () => {
-  const missing = [...WALK, ...DUELS.flat()].filter(
+// El catálogo se actualiza solo cada mes: sin esto, la web fallaría al compilar.
+it('las motos escogidas siguen en el catálogo y tienen foto sin fondo', () => {
+  const missing = [...WALK, ...BRAND_FACES, ...DUELS.flat()].filter(
     (id) => !bikes.get(id)?.photo?.cutout,
   );
   expect(missing).toEqual([]);

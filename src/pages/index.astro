@@ -44,6 +44,9 @@ const biggest = brands
   </script>
   <div class="entry">
     <h1 class="tour">Hay {indexed.length} motos aparcadas. <span>¿Cuál te llevas?</span></h1>
+    <noscript>
+      <p class="off">El buscador y el comparador necesitan JavaScript. Sin él, las fichas se abren desde <a href={`${base}marcas/`} class="underline">las marcas</a>.</p>
+    </noscript>
     <Finder client:load {indexUrl} baseUrl={base} />
     <div class="tour by-type"><Types {types} /></div>
     <div class="tour by-year"><Walk bikes={pick(WALK)} /></div>
@@ -81,7 +84,7 @@ const biggest = brands
       font-size: clamp(2.375rem, 5.4vw, 5.25rem);
 
       span {
-        white-space: nowrap;
+        display: inline-block;
       }
     }
 
@@ -125,6 +128,10 @@ const biggest = brands
         padding: 1.25rem var(--gutter) 0;
       }
     }
+  }
+
+  .off {
+    padding-inline: var(--gutter);
   }
 
   .rest > :global(*) {

@@ -111,6 +111,13 @@ describe('Finder', () => {
     expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
   });
 
+  it('dice qué motos de la comparativa no ha encontrado', async () => {
+    start();
+    search('z900 vs xyzabc');
+    expect(await screen.findByText(/«xyzabc»/)).toBeTruthy();
+    expect(screen.getByText(/al menos dos motos/)).toBeTruthy();
+  });
+
   it('con las motos exactas en la URL no las busca por su nombre', async () => {
     history.replaceState(
       null,
@@ -195,7 +202,7 @@ describe('Finder', () => {
     box.focus();
     search('z900 vs cb650r');
     await screen.findByRole('table');
-    expect(document.activeElement?.textContent).toMatch(/^Comparo/);
+    expect(document.activeElement?.textContent).toMatch(/^Z900 o CB650R/);
   });
 
   it('no busca si solo hay espacios', () => {

@@ -10,6 +10,20 @@ describe('atajos de la portada', () => {
     }
   });
 
+  // En la portada llevan el puesto pintado en el suelo: no puede ser mentira.
+  it('en cada tipo van delante las más matriculadas', () => {
+    for (const { type, bikes } of typeShortcuts(indexed)) {
+      const counts = bikes.map(({ registrations = 0 }) => registrations);
+      const most = Math.max(
+        ...indexed
+          .filter(({ category }) => category === type)
+          .map(({ registrations = 0 }) => registrations),
+      );
+      expect(counts[0], type).toBe(most);
+      expect(counts, type).toEqual(counts.toSorted((a, b) => b - a));
+    }
+  });
+
   // El buscador puede dejar de entender una de las frases, que van escritas a mano.
   it('todas las de una lista tienen la cifra que se enseña', () => {
     for (const { title, figure, bikes } of listShortcuts(indexed)) {

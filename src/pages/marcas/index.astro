@@ -1,11 +1,25 @@
 ---
-import { catalog } from '~/catalog';
+import { catalog, indexed } from '~/catalog';
+import { brandSlug } from '~/catalog/names';
+import { Credit } from '~/components/Bay';
+import BikeShot from '~/components/BikeShot';
 import Brands from '~/components/Brands.astro';
+import Floor from '~/components/Floor';
+import { BRAND_FACES } from '~/home/picks';
 import Base from '~/layouts/Base.astro';
 
 const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
   .map(([brand, { length }]) => ({ brand, count: length }))
   .sort((a, b) => a.brand.localeCompare(b.brand, 'es'));
+
+const base = import.meta.env.BASE_URL;
+const faces = indexed
+  .filter(({ id }) => BRAND_FACES.includes(id))
+  .map((bike) => ({
+    bike,
+    count: brands.find(({ brand }) => brand === bike.brand)?.count ?? 0,
+  }))
+  .sort((a, b) => b.count - a.count);
 ---
 
 <Base
@@ -20,6 +34,24 @@ const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
         <input id="filter" type="search" autocomplete="off">
       </div>
     </header>
+    <ul class="bays mixed four arriving" aria-label="Las marcas con más fichas">
+      {
+        faces.map(({ bike, count }) => (
+          <li class={`bay type-${bike.category ?? 'unknown'}`}>
+            <div class="stage">
+              <Floor paint={bike.brand} />
+              <BikeShot {bike} baseUrl={base} isEager />
+            </div>
+            <div class="sign">
+              <h2><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a></h2>
+              <p>{count} fichas</p>
+              <Credit {bike} />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="heading"><h2>De la A a la Z</h2></div>
     <Brands {brands} />
     <p class="none" role="status"></p>
   </div>
@@ -50,7 +82,16 @@ const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
 
 <style>
   .page {
+    overflow-x: clip;
     padding-block: 1rem 4rem;
+  }
+
+  .sign h2 {
+    font-size: 1.5rem;
+  }
+
+  .heading {
+    margin-top: 3.5rem;
   }
 
   header {

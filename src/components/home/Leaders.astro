@@ -119,6 +119,13 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     box-shadow: inset 0 0 0 3px var(--color-accent);
   }
 
+  @media (forced-colors: active) {
+    :checked + span {
+      outline: 3px solid Highlight;
+      outline-offset: -3px;
+    }
+  }
+
   .panel {
     --air: 8.875rem;
 

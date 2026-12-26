@@ -74,11 +74,25 @@ function open(title: string, query: string, catalog: IndexedBike[]): Shortcut {
 const capitalize = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
-export const typeShortcuts = (catalog: IndexedBike[]) =>
-  TYPES.map((type) => {
+/** Las más matriculadas de cada tipo, una por modelo. */
+export function typeShortcuts(catalog: IndexedBike[]) {
+  const bySales = catalog.toSorted(
+    (a, b) => (b.registrations ?? 0) - (a.registrations ?? 0),
+  );
+  return TYPES.map((type) => {
     const name = capitalize(CATEGORY_NAMES[type]);
-    return { type, ...open(name, name, catalog) };
+    const models = Map.groupBy(
+      bySales.filter(({ category }) => category === type),
+      ({ brand, model }) => `${brand} ${model}`,
+    );
+    const bikes = [...models.values()].flatMap(([first]) => first ?? []);
+    return {
+      type,
+      ...open(name, name, catalog),
+      bikes: bikes.slice(0, SHOWN),
+    };
   });
+}
 
 export const listShortcuts = (catalog: IndexedBike[]) =>
   LISTS.map(({ title, query, figure }) => ({

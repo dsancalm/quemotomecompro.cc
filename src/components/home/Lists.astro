@@ -1,6 +1,7 @@
 ---
 import { figureOf } from '~/bike/figures';
 import { formatNumber } from '~/catalog/specs';
+import { Credit } from '~/components/Bay';
 import BikeShot from '~/components/BikeShot';
 import type { listShortcuts } from '~/home/shortcuts';
 
@@ -35,6 +36,7 @@ const base = import.meta.env.BASE_URL;
                     <span>{bike.brand} <b>{bike.model}</b></span>
                     <strong>{shown?.value} {shown?.unit}</strong>
                   </a>
+                  <Credit {bike} />
                 </li>
               );
             })}
@@ -83,19 +85,33 @@ const base = import.meta.env.BASE_URL;
     }
   }
 
+  li {
+    border-bottom: 1px solid var(--color-border);
+
+    :global(.credit) {
+      margin: -0.25rem 0 0.5rem 5.5rem;
+    }
+  }
+
   li a {
     display: grid;
     grid-template-columns: 4.75rem 1fr auto;
     align-items: center;
     gap: 0.75rem;
     min-height: 4rem;
-    border-bottom: 1px solid var(--color-border);
     line-height: 1.2;
 
     :global(.shot) {
       position: relative;
       inset: auto;
       height: 3.25rem;
+    }
+
+    /* Aquí no hay suelo en el que pintarla. */
+    :global(.stencil img) {
+      filter: brightness(0);
+      opacity: 0.4;
+      transform: none;
     }
 
     b {
