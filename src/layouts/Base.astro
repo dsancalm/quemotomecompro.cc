@@ -1,5 +1,6 @@
 ---
-import banner from '../../.github/assets/banner.webp';
+import { Font } from 'astro:assets';
+import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
 
 interface Props {
@@ -21,6 +22,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width">
     <link rel="icon" type="image/png" href={`${base}favicon.png`}>
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+    <meta name="theme-color" content="#121213">
+    <Font cssVariable="--font-barlow" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-barlow-semi-condensed" preload />
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
@@ -30,19 +34,77 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url}>
     <meta property="og:image" content={new URL(image, Astro.site)}>
     <meta name="twitter:card" content="summary_large_image">
+    <slot name="head" />
   </head>
-  <body class="bg-zinc-950 text-zinc-100">
-    <header class="mx-auto max-w-3xl px-4 pt-6">
-      <a href={base} class="inline-flex items-center gap-3 font-semibold">
-        <img src={`${base}logo.webp`} alt="" width="116" height="96" class="h-12 w-auto">
-        Qué moto me compro
-      </a>
+  <body class="bg-background text-foreground">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-foreground focus:px-4 focus:py-3 focus:text-background"
+    >
+      Saltar al contenido
+    </a>
+    <header class="site-header">
+      <div class="wrap flex h-16 items-center justify-between gap-4">
+        <a href={base} class="flex min-h-11 items-center gap-3">
+          <img src={`${base}logo.webp`} alt="" width="116" height="96" class="h-10 w-auto">
+          <span class="display text-xl max-[26rem]:sr-only">quemotomecompro</span>
+        </a>
+        <nav aria-label="Principal" class="flex gap-1 font-semibold sm:gap-3">
+          <a href={`${base}#buscar`} class="nav-link">Buscar</a>
+          <a href={`${base}marcas/`} class="nav-link">Marcas</a>
+          <a href={`${base}#datos`} class="nav-link">Los datos</a>
+        </nav>
+      </div>
     </header>
-    <main class="mx-auto max-w-3xl px-4 py-12">
+    <main id="contenido" tabindex="-1" class="outline-none">
       <slot />
     </main>
-    <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-zinc-400">
-      <a href={`${base}avisos.txt`} class="underline">Licencias de terceros</a>
+    <footer class="border-t border-border">
+      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-muted-foreground">
+        <p>Una web de moteros, sin anuncios ni ánimo de lucro.</p>
+        <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
+      </div>
     </footer>
   </body>
 </html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--color-background);
+    view-transition-name: header;
+  }
+
+  /* Sobre la portada, la barra solo se pinta al bajar. */
+  @supports (animation-timeline: scroll()) {
+    :global(body:has(.hero)) .site-header {
+      animation-name: solid;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll();
+      animation-range: 0 12rem;
+    }
+  }
+
+  @keyframes solid {
+    from {
+      background: linear-gradient(rgb(18 18 19 / 0.8), transparent);
+    }
+  }
+
+  .nav-link {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 0.625rem;
+    transition: color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+</style>

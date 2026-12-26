@@ -135,7 +135,11 @@ describe('toIndexed', () => {
   it('quita lo que la búsqueda no usa para que el navegador descargue menos', () => {
     const indexed = toIndexed({ ...bike, photo });
     expect(indexed).not.toHaveProperty('sources');
-    expect(indexed.photo).toBe('svartpilen.webp');
+    expect(indexed.photo).toEqual({
+      file: 'svartpilen.webp',
+      author: 'Autora',
+      license: 'CC-BY-SA-4.0',
+    });
     expect(toIndexed(bike)).not.toHaveProperty('photo');
   });
 });

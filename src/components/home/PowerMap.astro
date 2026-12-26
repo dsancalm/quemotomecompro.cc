@@ -1,0 +1,249 @@
+---
+import type { Category, IndexedBike } from '~/catalog/schema';
+import { CATEGORY_NAMES, CV_PER_KW, formatNumber } from '~/catalog/specs';
+import { fullName } from '~/search/bikes';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const WIDTH = 1000;
+const HEIGHT = 640;
+const KG = { from: 60, to: 460, step: 100 };
+const CV = { from: 0, to: 230, step: 50 };
+const LANDMARKS = [
+  'honda-pcx125-2021',
+  'yamaha-mt-07-2014',
+  'bmw-r-1300-gs-2023',
+  'ducati-panigale-v4-2018',
+];
+
+const x = (kg: number) => ((kg - KG.from) / (KG.to - KG.from)) * WIDTH;
+const y = (cv: number) => HEIGHT - ((cv - CV.from) / (CV.to - CV.from)) * HEIGHT;
+const ticks = ({ from, to, step }: typeof KG) =>
+  Array.from(
+    { length: Math.floor((to - from) / step) + 1 },
+    (_, index) => Math.ceil(from / step) * step + index * step,
+  ).filter((tick) => tick > from && tick <= to);
+const median = (values: number[]) =>
+  values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
+
+const points = Astro.props.bikes.flatMap(({ id, category, specs, ...names }) =>
+  category && specs.powerKw && specs.weightKg
+    ? [
+        {
+          id,
+          category,
+          name: fullName(names),
+          kg: specs.weightKg,
+          cv: specs.powerKw * CV_PER_KW,
+        },
+      ]
+    : [],
+);
+const visible = points.filter(({ kg, cv }) => kg <= KG.to && cv <= CV.to);
+const types = [...Map.groupBy(visible, ({ category }) => category)]
+  .map(([category, group]) => ({
+    category: category as Category,
+    name: CATEGORY_NAMES[category],
+    count: group.length,
+    kg: median(group.map(({ kg }) => kg)),
+    cv: Math.round(median(group.map(({ cv }) => cv))),
+    // Un trazo de longitud cero con remate redondo es un punto: un solo path por tipo.
+    path: group
+      .map(({ kg, cv }) => `M${x(kg).toFixed(0)} ${y(cv).toFixed(0)}h0`)
+      .join(''),
+  }))
+  .sort((a, b) => b.count - a.count);
+const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
+---
+
+<section class="wrap map">
+  <h2 class="display text-5xl sm:text-7xl">Cada punto es una moto</h2>
+  <p class="mt-5 max-w-xl text-xl text-muted-foreground">
+    {formatNumber(visible.length)} fichas con el peso y la potencia a la vista. Elige un tipo y mira dónde vive.
+  </p>
+  <div class="board">
+    <fieldset class="types">
+      <legend class="sr-only">Tipo de moto</legend>
+      {
+        types.map(({ category, name }) => (
+          <label class="display">
+            <input type="radio" name="type" value={category} checked={category === 'naked'} class="sr-only">
+            {name}
+          </label>
+        ))
+      }
+    </fieldset>
+    <div>
+      <svg viewBox={`-60 -20 ${WIDTH + 80} ${HEIGHT + 70}`} role="img" aria-label="Peso y potencia de las motos del catálogo, por tipo">
+        {ticks(CV).map((tick) => (
+          <path d={`M0 ${y(tick)}H${WIDTH}`} class="grid-line" />
+          <text x="-12" y={y(tick) + 7} text-anchor="end">{tick}</text>
+        ))}
+        {ticks(KG).map((tick) => (
+          <text x={x(tick)} y={HEIGHT + 34} text-anchor="middle">{tick}{tick === 400 ? ' kg' : ''}</text>
+        ))}
+        <text x="-12" y="4" text-anchor="end">CV</text>
+        {types.map(({ category, path }) => <path d={path} class="dots" data-type={category} />)}
+        {landmarks.map(({ name, kg, cv }) => (
+          <g class="landmark">
+            <circle cx={x(kg)} cy={y(cv)} r="7" />
+            <text x={x(kg) + 14} y={y(cv) + 6}>{name}</text>
+          </g>
+        ))}
+      </svg>
+      <div class="notes">
+        {
+          types.map(({ category, name, count, kg, cv }) => (
+            <p data-type={category}>
+              {formatNumber(count)} fichas de tipo {name}. La de en medio pesa {formatNumber(kg)} kg y da {cv} CV.{' '}
+              <a href={`${import.meta.env.BASE_URL}?${new URLSearchParams({ q: name })}`} class="link">Buscar por tipo {name}</a>
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map {
+    padding-block: clamp(5rem, 12vw, 10rem);
+  }
+
+  .board {
+    display: grid;
+    gap: 2rem 3rem;
+    margin-top: 3rem;
+  }
+
+  .types {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: start;
+    gap: 0 1.25rem;
+
+    label {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      font-size: 1.75rem;
+      color: var(--color-muted-foreground);
+      cursor: pointer;
+      transition: color 0.2s, translate 0.3s var(--ease-brake);
+
+      &:has(:checked) {
+        color: var(--color-primary);
+      }
+
+      &:has(:focus-visible) {
+        outline: 3px solid var(--color-ring);
+      }
+
+      @media (hover: hover) {
+        &:hover:not(:has(:checked)) {
+          color: var(--color-foreground);
+        }
+      }
+    }
+  }
+
+  svg {
+    width: 100%;
+    max-height: 72svh;
+    overflow: visible;
+  }
+
+  text {
+    font-size: 20px;
+    fill: var(--color-muted-foreground);
+  }
+
+  .grid-line {
+    stroke: var(--color-border);
+  }
+
+  .dots {
+    fill: none;
+    stroke: #6b6965;
+    stroke-width: 6;
+    stroke-linecap: round;
+    opacity: 0.45;
+    transition: stroke 0.35s, opacity 0.35s, stroke-width 0.5s var(--ease-brake);
+  }
+
+  .landmark {
+    circle {
+      fill: none;
+      stroke: var(--color-foreground);
+      stroke-width: 2.5;
+    }
+
+    text {
+      fill: var(--color-foreground);
+      font-weight: 600;
+      paint-order: stroke;
+      stroke: var(--color-background);
+      stroke-width: 6;
+      stroke-linejoin: round;
+    }
+  }
+
+  .notes {
+    min-height: 5rem;
+    margin-top: 1rem;
+    font-size: 1.25rem;
+
+    p {
+      display: none;
+    }
+  }
+
+  .board:has([value="naked"]:checked) [data-type="naked"],
+  .board:has([value="sport"]:checked) [data-type="sport"],
+  .board:has([value="sport-touring"]:checked) [data-type="sport-touring"],
+  .board:has([value="touring"]:checked) [data-type="touring"],
+  .board:has([value="adventure"]:checked) [data-type="adventure"],
+  .board:has([value="custom"]:checked) [data-type="custom"],
+  .board:has([value="classic"]:checked) [data-type="classic"],
+  .board:has([value="scooter"]:checked) [data-type="scooter"],
+  .board:has([value="enduro"]:checked) [data-type="enduro"],
+  .board:has([value="cross"]:checked) [data-type="cross"],
+  .board:has([value="trial"]:checked) [data-type="trial"],
+  .board:has([value="supermoto"]:checked) [data-type="supermoto"] {
+    &.dots {
+      stroke: var(--color-primary);
+      stroke-width: 9;
+      opacity: 1;
+    }
+
+    &:is(p) {
+      display: block;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .board {
+      grid-template-columns: 13rem 1fr;
+    }
+
+    .types {
+      display: grid;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    text {
+      font-size: 34px;
+    }
+
+    .landmark text {
+      display: none;
+    }
+
+    .dots {
+      stroke-width: 9;
+    }
+  }
+</style>

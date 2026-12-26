@@ -4,10 +4,12 @@ import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import ComparisonTable from './ComparisonTable';
 import Recommendations from './Recommendations';
+import './finder.css';
 
 interface Props {
   indexUrl: string;
-  bikesUrl: string;
+  /** Raíz del sitio, acabada en barra. */
+  baseUrl: string;
 }
 
 const EXAMPLES = [
@@ -16,7 +18,17 @@ const EXAMPLES = [
   'Z900 vs CB650R',
 ];
 
-export default function Finder({ indexUrl, bikesUrl }: Props) {
+/** La portada deja sitio a la respuesta; donde se puede, con una transición. */
+function render(update: () => void, isSearching: boolean) {
+  function paint() {
+    flushSync(update);
+    document.documentElement.toggleAttribute('data-searching', isSearching);
+  }
+  if (!document.startViewTransition) return paint();
+  return document.startViewTransition(paint).updateCallbackDone;
+}
+
+export default function Finder({ indexUrl, baseUrl }: Props) {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<Answer>();
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
@@ -56,10 +68,10 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
     // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
     if (location.search !== asked) return;
     // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
-    flushSync(() => {
+    await render(() => {
       setResult(answer(text, bikes));
       setStatus('idle');
-    });
+    }, true);
   }
 
   /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
@@ -82,9 +94,11 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
     }
     function handlePopState() {
       if (searchFromUrl()) return;
-      setQuery('');
-      setResult(undefined);
-      setStatus('idle');
+      render(() => {
+        setQuery('');
+        setResult(undefined);
+        setStatus('idle');
+      }, false);
     }
     /** El navegador restaura el desplazamiento antes de que haya resultados. */
     function saveScroll() {
@@ -111,91 +125,99 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
   }
 
   return (
-    <section>
-      <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <label htmlFor="query">
+    <>
+      <form onSubmit={handleSubmit} className="ask">
+        <label htmlFor="query" className="text-lg font-semibold">
           Describe la moto que buscas o compara hasta cuatro
         </label>
-        <textarea
-          id="query"
-          name="q"
-          ref={box}
-          required
-          rows={3}
-          maxLength={MAX_QUERY_LENGTH}
-          value={query}
-          placeholder="Z900 vs CB650R"
-          enterKeyHint="search"
-          aria-describedby="query-length"
-          onFocus={() => loadCatalog().catch(() => {})}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={(event) => {
-            if (
-              event.key !== 'Enter' ||
-              event.shiftKey ||
-              event.nativeEvent.isComposing
-            )
-              return;
-            event.preventDefault();
-            event.currentTarget.form?.requestSubmit();
-          }}
-          className="rounded-lg border border-zinc-500 bg-zinc-900 p-3"
-        />
-        <div className="flex items-center justify-between">
-          <span id="query-length" className="text-sm text-zinc-400">
+        <div className="ask-box">
+          <textarea
+            id="query"
+            name="q"
+            ref={box}
+            required
+            rows={2}
+            maxLength={MAX_QUERY_LENGTH}
+            value={query}
+            placeholder="Naked de 600 cc que gaste poco"
+            enterKeyHint="search"
+            aria-describedby="query-length"
+            onFocus={() => loadCatalog().catch(() => {})}
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (
+                event.key !== 'Enter' ||
+                event.shiftKey ||
+                event.nativeEvent.isComposing
+              )
+                return;
+              event.preventDefault();
+              event.currentTarget.form?.requestSubmit();
+            }}
+          />
+          <span id="query-length" className="ask-length">
             {query.length}/{MAX_QUERY_LENGTH}
           </span>
-          <button
-            type="submit"
-            className="rounded-lg bg-orange-500 px-5 py-2 font-semibold text-zinc-950"
-          >
+          <button type="submit" className="display ask-button">
             Buscar
           </button>
         </div>
+        <ul aria-label="Ejemplos" className="flex flex-wrap gap-x-6">
+          {EXAMPLES.map((example) => (
+            <li key={example}>
+              <a
+                href={`?${new URLSearchParams({ q: example })}`}
+                onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                  event.preventDefault();
+                  submit(example);
+                }}
+                className="link inline-block py-2"
+              >
+                {example}
+              </a>
+            </li>
+          ))}
+        </ul>
       </form>
-      <ul aria-label="Ejemplos" className="mt-4 flex flex-wrap gap-2">
-        {EXAMPLES.map((example) => (
-          <li key={example}>
-            <a
-              href={`?${new URLSearchParams({ q: example })}`}
-              onClick={(event) => {
-                if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                event.preventDefault();
-                submit(example);
-              }}
-              className="inline-block rounded-full border border-zinc-500 px-3 py-1 text-sm"
-            >
-              {example}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div
-        ref={output}
-        tabIndex={-1}
-        aria-live="polite"
-        className="mt-8 wrap-anywhere outline-none"
-      >
-        {status === 'loading' && <p>Buscando…</p>}
-        {status === 'failed' && (
-          <p>
-            No se ha podido cargar el catálogo. Comprueba la conexión y recarga
-            la página.
-          </p>
+      <div className="answer">
+        <div
+          ref={output}
+          tabIndex={-1}
+          aria-live="polite"
+          className="wrap wrap-anywhere outline-none"
+        >
+          {status === 'loading' && (
+            <p className="lane display text-3xl">Buscando…</p>
+          )}
+          {status === 'failed' && (
+            <p className="text-xl">
+              No se ha podido cargar el catálogo. Comprueba la conexión y
+              recarga la página.
+            </p>
+          )}
+          {shown && (
+            <p className="max-w-4xl text-2xl font-semibold sm:text-3xl">
+              {shown.summary[0]}
+            </p>
+          )}
+        </div>
+        {shown && (
+          <div className="wrap">
+            <div className="mt-4 grid max-w-3xl gap-2 wrap-anywhere">
+              {shown.summary.slice(1).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            {shown.kind === 'recommendation' && (
+              <Recommendations result={shown} baseUrl={baseUrl} />
+            )}
+            {shown.kind === 'comparison' && (
+              <ComparisonTable result={shown} baseUrl={baseUrl} />
+            )}
+          </div>
         )}
-        {shown && <p>{shown.summary[0]}</p>}
       </div>
-      {shown?.summary.slice(1).map((paragraph) => (
-        <p key={paragraph} className="mt-2 wrap-anywhere">
-          {paragraph}
-        </p>
-      ))}
-      {shown?.kind === 'recommendation' && (
-        <Recommendations result={shown} bikesUrl={bikesUrl} />
-      )}
-      {shown?.kind === 'comparison' && (
-        <ComparisonTable result={shown} bikesUrl={bikesUrl} />
-      )}
-    </section>
+    </>
   );
 }

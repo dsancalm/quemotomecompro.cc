@@ -1,22 +1,51 @@
 ---
+import { catalog } from '~/catalog';
+import { toIndexed } from '~/catalog/store';
 import Finder from '~/components/Finder';
+import Hero from '~/components/Hero.astro';
+import BrandWall from '~/components/home/BrandWall.astro';
+import Closing from '~/components/home/Closing.astro';
+import Duel from '~/components/home/Duel.astro';
+import Eras from '~/components/home/Eras.astro';
+import Phrases from '~/components/home/Phrases.astro';
+import PowerMap from '~/components/home/PowerMap.astro';
+import Sources from '~/components/home/Sources.astro';
 import Base from '~/layouts/Base.astro';
 import { catalogVersion } from './catalogo.json';
 
 const base = import.meta.env.BASE_URL;
+const bikes = catalog.map(toIndexed);
 ---
 
 <Base
   title="¿Qué moto me compro?"
   description="Encuentra tu moto entre los modelos de 1990 a 2026 o compara hasta cuatro."
 >
-  <h1 class="mb-8 text-4xl font-bold">¿Qué moto me compro?</h1>
-  <Finder
-    client:load
-    indexUrl={`${base}catalogo.json?v=${catalogVersion}`}
-    bikesUrl={`${base}motos/`}
-  />
-  <p class="mt-8">
-    <a href={`${base}marcas/`} class="underline">Ver todas las motos por marca</a>
-  </p>
+  <script slot="head" is:inline>
+    // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
+    if (new URLSearchParams(location.search).get('q')?.trim())
+      document.documentElement.dataset.searching = '';
+  </script>
+  <Hero>
+    <Finder
+      client:load
+      indexUrl={`${base}catalogo.json?v=${catalogVersion}`}
+      baseUrl={base}
+    />
+  </Hero>
+  <div class="tour">
+    <Phrases {bikes} />
+    <Duel {bikes} />
+    <Eras {bikes} />
+    <PowerMap {bikes} />
+    <BrandWall {bikes} />
+    <Sources {bikes} />
+    <Closing />
+  </div>
 </Base>
+
+<style>
+  :global([data-searching]) .tour {
+    display: none;
+  }
+</style>

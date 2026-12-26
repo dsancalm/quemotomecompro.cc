@@ -1,0 +1,91 @@
+---
+import { brandSlug } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const SHOWN = 24;
+
+const base = import.meta.env.BASE_URL;
+const brands = [...Map.groupBy(Astro.props.bikes, ({ brand }) => brand)];
+const biggest = brands
+  .toSorted(([, a], [, b]) => b.length - a.length)
+  .slice(0, SHOWN);
+---
+
+<section class="wall">
+  <div class="wrap">
+    <h2 class="max-w-2xl text-2xl font-semibold sm:text-3xl">
+      {brands.length} marcas, de las que cambian el mundo a las que ya nadie recuerda.
+    </h2>
+    <ul class="display names">
+      {
+        biggest.map(([brand, { length }]) => (
+          <li>
+            <a href={`${base}marcas/${brandSlug(brand)}/`}>{brand}<small>{length}<span class="sr-only"> fichas</span></small></a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-12 text-xl font-semibold">
+      <a href={`${base}marcas/`} class="all">Ver todas las motos por marca</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .wall {
+    padding-block: clamp(4rem, 9vw, 7rem);
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+
+    :focus-visible {
+      outline-color: var(--color-primary-foreground);
+    }
+  }
+
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 0.42em;
+    margin-top: 2.5rem;
+    font-size: clamp(2.5rem, 7.2vw, 7rem);
+
+    a {
+      display: inline-block;
+      transition: color 0.15s, translate 0.3s var(--ease-brake);
+
+      @media (hover: hover) {
+        &:hover {
+          color: #fff;
+          translate: 0.08em 0;
+        }
+      }
+    }
+
+    small {
+      margin-left: 0.25em;
+      vertical-align: 1.6em;
+      font-family: var(--font-sans);
+      font-size: max(0.16em, 0.875rem);
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+  }
+
+  .all {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    border-radius: 8px;
+    background: var(--color-primary-foreground);
+    color: var(--color-foreground);
+    transition: translate 0.15s;
+
+    &:active {
+      translate: 0 2px;
+    }
+  }
+</style>

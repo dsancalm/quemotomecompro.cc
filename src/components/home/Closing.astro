@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import logo from '~/assets/logo.webp';
+---
+
+<section class="closing">
+  <h2 class="display text-5xl sm:text-8xl">¿Cuál va a ser la tuya?</h2>
+  <a href="#buscar" class="display go">Buscar mi moto</a>
+  <div class="road" aria-hidden="true"><div class="asphalt"></div></div>
+  <Image src={logo} alt="" format="avif" quality={65} loading="lazy" class="logo" />
+</section>
+
+<style>
+  .closing {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 2rem;
+    isolation: isolate;
+    padding: 6rem 1.25rem 2rem;
+    overflow: clip;
+    text-align: center;
+  }
+
+  /* La carretera de noche, en perspectiva y con el logo viniendo de frente. */
+  .road {
+    position: absolute;
+    inset: 19rem 0 0;
+    z-index: -1;
+    perspective: 22rem;
+    perspective-origin: 50% 0;
+    mask-image: linear-gradient(transparent, #000 40%);
+  }
+
+  .asphalt {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 60rem;
+    height: 100rem;
+    margin-left: -30rem;
+    transform: rotateX(72deg);
+    transform-origin: 50% 0;
+    background:
+      repeating-linear-gradient(#f4f2ee 0 2.5rem, transparent 2.5rem 6rem) 50% 0 / 1.1rem 200% no-repeat,
+      linear-gradient(90deg, #f4f2ee, transparent 0.8rem calc(100% - 0.8rem), #f4f2ee),
+      #1f1f21;
+  }
+
+  .logo {
+    width: min(24rem, 66vw);
+    height: auto;
+    margin-top: 5rem;
+  }
+
+  .go {
+    padding: 1rem 2.25rem;
+    border-radius: 8px;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 1.75rem;
+    transition: background 0.15s, translate 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-ring);
+      }
+    }
+
+    &:active {
+      translate: 0 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .asphalt {
+        animation-name: drive;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+      }
+
+      .logo {
+        animation-name: approach;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes drive {
+    to {
+      background-position-y: 36rem, 0, 0;
+    }
+  }
+
+  @keyframes approach {
+    from {
+      scale: 0.25;
+      translate: 0 -11rem;
+    }
+  }
+</style>

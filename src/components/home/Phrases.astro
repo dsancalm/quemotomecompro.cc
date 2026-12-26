@@ -1,0 +1,122 @@
+---
+import type { IndexedBike } from '~/catalog/schema';
+import BikePicture from '~/components/BikePicture';
+import { answer } from '~/search/answer';
+import { fullName, yearRange } from '~/search/bikes';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const PHRASES = [
+  'Primera moto con el A2, ligera y que gaste poco',
+  'Trail para viajar en pareja por menos de 230 kg',
+  'Custom para alguien de 1,60 m',
+  'Deportiva de los 90 con más de 120 CV',
+];
+
+const base = import.meta.env.BASE_URL;
+// Lo que se enseña es lo que contesta el buscador, no un texto escrito a mano.
+const answers = PHRASES.flatMap((phrase) => {
+  const result = answer(phrase, Astro.props.bikes);
+  const best = result.kind === 'recommendation' && result.candidates[0];
+  return best ? [{ phrase, criteria: result.criteria, ...best }] : [];
+});
+---
+
+<section class="wrap phrases">
+  <h2 class="display text-5xl sm:text-7xl">Pídela con tus palabras</h2>
+  <p class="mt-5 max-w-xl text-xl text-muted-foreground">
+    Escribe para qué la quieres, tu altura, tu carnet o lo que odias. Esto es lo que entiende y lo primero que contesta.
+  </p>
+  <ol class="deck">
+    {
+      answers.map(({ phrase, criteria, bike }) => (
+        <li class="card">
+          <div class="flex flex-col">
+            <a href={`${base}?${new URLSearchParams({ q: phrase })}`} class="display phrase">
+              «{phrase}»
+            </a>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {criteria.map((criterion) => (
+                <li class="rounded border border-input px-3 py-1">{criterion}</li>
+              ))}
+            </ul>
+            <p class="mt-auto pt-8 text-xl">
+              <a href={`${base}motos/${bike.id}/`} class="link font-semibold">{fullName(bike)}</a>{' '}
+              <span class="text-muted-foreground">{yearRange(bike)}</span>
+            </p>
+          </div>
+          <BikePicture bike={bike} baseUrl={base} />
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .phrases {
+    padding-block: clamp(5rem, 12vw, 10rem);
+  }
+
+  .deck {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .card {
+    display: grid;
+    gap: 2rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: 12px;
+    background: var(--color-card);
+    box-shadow: 0 -1px rgb(255 255 255 / 0.14), 0 -2rem 3rem rgb(0 0 0 / 0.45);
+  }
+
+  .phrase {
+    font-size: clamp(2rem, 4.4vw, 4rem);
+    line-height: 1;
+    transition: color 0.2s;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .card {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    /* Cada respuesta frena arriba y la siguiente la adelanta. */
+    @media (min-height: 44rem) {
+      .card {
+        position: sticky;
+        top: 5.5rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .card:not(:last-child) {
+        transform-origin: 50% 0;
+        animation-name: overtaken;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: exit-crossing 0% exit-crossing 100%;
+      }
+    }
+  }
+
+  @keyframes overtaken {
+    to {
+      scale: 0.92;
+      filter: brightness(0.4);
+    }
+  }
+</style>

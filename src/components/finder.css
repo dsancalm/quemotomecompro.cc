@@ -1,0 +1,235 @@
+.ask {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  display: grid;
+  gap: 0.75rem;
+  width: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+  padding-block: 2rem clamp(1.5rem, 5svh, 3.5rem);
+}
+
+.ask-box {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  max-width: 54rem;
+  border: 1px solid var(--color-input);
+  border-radius: 8px;
+  background: rgb(18 18 19 / 0.88);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.4s;
+
+  &:focus-within {
+    border-color: var(--color-ring);
+    box-shadow: 0 -1.5rem 5rem -1.5rem rgb(255 217 168 / 0.4);
+  }
+
+  textarea {
+    field-sizing: content;
+    min-height: 6rem;
+    max-height: 14rem;
+    padding: 1rem 1.25rem 2rem;
+    resize: none;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.35;
+    outline: none;
+
+    &::placeholder {
+      color: var(--color-muted-foreground);
+      opacity: 1;
+    }
+  }
+}
+
+.ask-length {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 1.25rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted-foreground);
+}
+
+.ask-button {
+  margin: 0.5rem;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 5px;
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    translate 0.15s;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--color-ring);
+    }
+  }
+
+  &:active {
+    translate: 0 2px;
+  }
+}
+
+.answer {
+  position: relative;
+  z-index: 3;
+  scroll-margin-top: 5rem;
+
+  [data-searching] & {
+    padding-bottom: 6rem;
+  }
+}
+
+/* La línea de la carretera pasa mientras se busca. */
+.lane::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 1.25rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-foreground) 0 4rem,
+    transparent 4rem 8rem
+  );
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: lane 0.35s linear infinite;
+  }
+}
+
+@keyframes lane {
+  to {
+    background-position-x: -8rem;
+  }
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 3rem 1.5rem;
+  margin-top: 3rem;
+}
+
+.pick {
+  position: relative;
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  img {
+    transition:
+      filter 0.4s,
+      scale 0.6s var(--ease-brake);
+  }
+
+  @media (hover: hover) {
+    &:hover a {
+      color: var(--color-primary);
+    }
+  }
+}
+
+.pick-name {
+  margin-top: 0.75rem;
+  font-size: 1.75rem;
+}
+
+.pick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La que mejor encaja se lleva el doble de sitio. */
+@media (min-width: 64rem) {
+  .pick:first-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+
+    .pick-name {
+      font-size: 4.5rem;
+    }
+
+    .pick-facts {
+      display: grid;
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+
+      li {
+        padding-block: 0.6rem;
+        border-top: 1px solid var(--color-border);
+      }
+    }
+  }
+}
+
+.versus-table {
+  position: relative;
+  margin-top: 3rem;
+  overflow-x: auto;
+  scroll-padding-left: 8.5rem;
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(th, td) {
+    padding: 0.9rem 1rem 0.9rem 0;
+    vertical-align: top;
+  }
+
+  thead th {
+    vertical-align: bottom;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--color-border);
+  }
+
+  tr > :first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 8.5rem;
+    background: var(--color-background);
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+
+  td {
+    font-size: 1.25rem;
+  }
+
+  [data-best="true"] {
+    color: var(--color-primary);
+  }
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-top: 0.5rem;
+  background: var(--color-card);
+  fill: var(--color-muted-foreground);
+
+  [data-best="true"] & {
+    fill: var(--color-primary);
+  }
+}

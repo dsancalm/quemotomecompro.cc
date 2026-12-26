@@ -28,5 +28,7 @@ export function readCatalog(dir = 'catalog/bikes'): Bike[] {
 }
 
 export function toIndexed({ sources, photo, ...bike }: Bike): IndexedBike {
-  return photo ? { ...bike, photo: photo.file } : bike;
+  if (!photo) return bike;
+  const { sourceUrl, ...credited } = photo;
+  return { ...bike, photo: credited };
 }

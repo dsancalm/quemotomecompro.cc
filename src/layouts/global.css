@@ -1,1 +1,103 @@
 @import "tailwindcss";
+
+/* Nombres de shadcn/ui; los colores salen del logo y de la foto del banner. */
+@theme {
+  --font-sans: var(--font-barlow);
+  --font-display: var(--font-barlow-semi-condensed);
+
+  --color-background: #121213;
+  --color-foreground: #f4f2ee;
+  --color-card: #1c1c1e;
+  --color-muted-foreground: #aeaba5;
+  --color-border: #3a3a3d;
+  --color-input: #85827d;
+  --color-primary: #ff6b1a;
+  --color-primary-foreground: #160b04;
+  --color-ring: #ffd9a8;
+  --color-chrome: #dcdcd8;
+  --color-chrome-foreground: #161617;
+  --color-chrome-muted: #55544f;
+
+  --ease-brake: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
+    background: var(--color-background);
+    accent-color: var(--color-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 84rem);
+  margin-inline: auto;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  transition: color 0.15s;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-primary);
+    }
+  }
+}
+
+@utility photo-edge {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

@@ -18,7 +18,7 @@ function start(
   fetch: () => Promise<Response> = async () => Response.json(catalog),
 ) {
   vi.stubGlobal('fetch', fetch);
-  render(<Finder indexUrl="/c.json" bikesUrl="/base/motos/" />);
+  render(<Finder indexUrl="/c.json" baseUrl="/base/" />);
 }
 
 afterEach(() => {

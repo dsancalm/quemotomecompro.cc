@@ -1,0 +1,90 @@
+---
+import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const { bikes } = Astro.props;
+const withPhoto = bikes.filter(({ photo }) => photo).length;
+
+const SOURCES = [
+  {
+    name: 'DGT',
+    url: 'https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual',
+    gives: 'Matriculaciones de España',
+  },
+  {
+    name: 'RDW',
+    url: 'https://opendata.rdw.nl/',
+    gives: 'Matriculaciones, pesos, potencias y tarifas de Países Bajos',
+  },
+  {
+    name: 'Wikipedia',
+    url: 'https://www.wikipedia.org/',
+    gives: 'Fichas técnicas en cinco idiomas',
+  },
+  {
+    name: 'Wikimedia Commons',
+    url: 'https://commons.wikimedia.org/',
+    gives: 'Las fotos, con su autor y su licencia',
+  },
+  {
+    name: 'Motofichas',
+    url: 'https://www.motofichas.com/',
+    gives: 'Solo la altura del asiento, citada y enlazada en cada ficha',
+  },
+];
+---
+
+<section class="wrap sources" id="datos">
+  <div>
+    <h2 class="display text-5xl sm:text-7xl">Sin comisiones y sin inventos</h2>
+    <p class="mt-6 max-w-lg text-xl text-muted-foreground">
+      Aquí nadie cobra por recomendarte una moto. {formatNumber(bikes.length)} fichas, {formatNumber(withPhoto)} con foto, salen de registros públicos y fuentes abiertas. Si un dato falta, lo decimos.
+    </p>
+    <p class="mt-4 max-w-lg text-muted-foreground">
+      El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS porque no existe una fuente abierta que los tenga.
+    </p>
+  </div>
+  <dl>
+    {
+      SOURCES.map(({ name, url, gives }) => (
+        <div>
+          <dt><a href={url} class="display text-3xl sm:text-4xl">{name}</a></dt>
+          <dd class="mt-1 text-lg text-muted-foreground">{gives}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .sources {
+    display: grid;
+    gap: 3rem;
+    padding-block: clamp(5rem, 12vw, 10rem);
+  }
+
+  dl div {
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  a {
+    transition: color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .sources {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+import { drawingFor } from '~/catalog/drawings';
+import { describeLicense } from '~/catalog/licenses';
+import type { IndexedBike } from '~/catalog/schema';
+
+interface Props {
+  bike: IndexedBike;
+  baseUrl: string;
+  className?: string;
+}
+
+/** Foto con su crédito, o el dibujo del tipo de moto avisando de que lo es. */
+export default function BikePicture({ bike, baseUrl, className = '' }: Props) {
+  const { photo } = bike;
+  return (
+    <figure className={className}>
+      <img
+        src={
+          photo
+            ? `${baseUrl}photos/${photo.file}`
+            : `${baseUrl}illustrations/${drawingFor(bike)}`
+        }
+        alt=""
+        loading="lazy"
+        className={`aspect-4/3 w-full ${photo ? 'photo-edge object-cover' : 'bg-card object-contain p-[8%]'}`}
+      />
+      <figcaption className="mt-1.5 text-sm text-muted-foreground">
+        {photo
+          ? `Foto: ${photo.author}, ${describeLicense(photo.license).name}`
+          : 'Dibujo orientativo, no es una foto'}
+      </figcaption>
+    </figure>
+  );
+}
