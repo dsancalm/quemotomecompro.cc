@@ -22,7 +22,7 @@ import {
   findModel,
   isFiller,
 } from './names';
-import { type Range, Reader } from './reader';
+import { GAP, type Range, Reader } from './reader';
 import { readRider } from './rider';
 import {
   CATEGORY_WORDS,
@@ -73,15 +73,12 @@ interface Quantity {
   slack?: number;
 }
 
-const KM = '(?:km|kms|kilometros)';
+const KM = '(?:km|kms|kilometros)(?! ?/| por hora)';
 const LITRES = '(?:l|litros?)';
 const PER_100 = `${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b`;
 /** El número no lleva detrás ninguna unidad. */
-const NO_UNIT = '(?![\\d.]| ?[a-z])';
-/** Lo que puede haber entre la palabra que da sentido al número y el número. */
-const GAP = '[^|\\d,]*?';
-// "Asiento bajo porque mido 165 cm" da la estatura, no el asiento.
-const SEAT = '(?:asiento|sillin)(?:(?!mid[oe]|estatura)[^|\\d,])*?';
+const NO_UNIT = '(?![\\d.]| ?[a-z€])';
+const SEAT = `(?:asiento|sillin)${GAP}`;
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
@@ -103,7 +100,7 @@ const QUANTITIES: Quantity[] = [
     unit: `${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
-    before: 'deposito(?:(?!gast|consum)[^|\\d,])*?',
+    before: `deposito${GAP}`,
   },
   {
     spec: 'tankL',
@@ -129,7 +126,7 @@ const QUANTITIES: Quantity[] = [
     unit: `(?<!\\d{3})${NO_UNIT}`,
     symbol: 'l/100 km',
     exact: atMost,
-    before: `(?:gast|consum)${GAP}`,
+    before: `(?:gast|consum)[a-z]*\\b(?! (?:muy )?(?:poc|baj))${GAP}`,
   },
   {
     spec: 'displacementCc',
@@ -168,7 +165,7 @@ const QUANTITIES: Quantity[] = [
     unit: '(?![\\d.])',
     symbol: 'km/h',
     exact: atLeast,
-    before: `(?:velocidad|llegue a\\b|coja|alcance)${GAP}`,
+    before: `(?:velocidad|(?:llegue|ande|vaya) a\\b|coja|alcance)${GAP}`,
   },
   {
     spec: 'seatHeightMm',
@@ -180,7 +177,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'seatHeightMm',
-    unit: `(?<=\\d{3})${NO_UNIT}`,
+    unit: `(?<=[6-9]\\d\\d)${NO_UNIT}`,
     symbol: 'mm',
     exact: atMost,
     before: SEAT,
@@ -216,7 +213,7 @@ const QUANTITIES: Quantity[] = [
     unit: '(?<=\\d{3})(?![\\d.])',
     symbol: '€',
     exact: atMost,
-    before: `(?:(?:presupuesto|precio|cueste|gastar)${GAP}|\\bpor (?:unos )?)`,
+    before: `(?:(?:presupuesto|precio|cueste|gastar(?:me)?)${GAP}|\\bpor (?:unos )?)`,
   },
 ];
 
@@ -269,6 +266,12 @@ function readCategories(reader: Reader): Criterion[] {
   ];
 }
 
+/** "No pese más de" es un tope; en "no quiero scooter por menos de" se niega otra cosa. */
+const NEGATED_LIMIT = new RegExp(
+  `\\b(?:no|nada)((?: (?!(?:por|con|para|y|pero|electric[ao]s?|${CATEGORY_WORDS.map(([, words]) => words).join('|')})\\b)[a-z]+){0,3}?) (mas|menos) de\\b`,
+  'g',
+);
+
 /** Deshace las negaciones que cambian el sentido de un límite y quita lo que no describe la moto buscada. */
 const rephrase = (text: string) =>
   text
@@ -277,20 +280,23 @@ const rephrase = (text: string) =>
       'km de autonomia',
     )
     .replace(
-      /\b(?:no|nada)((?: [a-z]+){0,3}?) (mas|menos) de\b/g,
+      NEGATED_LIMIT,
       (_, words, limit) => `${words} ${limit === 'mas' ? 'hasta' : 'desde'}`,
     )
     .replace(
       /\bde 0 a 100\b|(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
       '|',
     )
-    .replace(/\b(?:\d{1,2} anos\b|\d+ ?%)/g, '|')
+    .replace(/\b(?:(?!1[567]\b)\d{1,2} anos\b|\d+ ?%)/g, '|')
     .replace(
       /(?<!\b(?:no|sin|ni|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b(?!(?: de)? \d)/g,
       (words) =>
         words.includes('trail') ? 'trail desde 900 cc' : 'scooter desde 250 cc',
     )
-    .replace(/\b(?:mas de|superior a) 125(?!\d)/g, 'desde 126')
+    .replace(
+      /\b(?:mas de|superior a) 125(?!\d| ?(?:cv|hp|caballos|kw|kg|kilos|km|nm)\b)/g,
+      'desde 126',
+    )
     .replace(
       /\b(?:una?|de) mil\b(?! euros)|\bde (?:un|1) litro\b/g,
       'de 1000 cc',
@@ -354,7 +360,7 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     );
   criteria.push(...readCategories(reader));
 
-  const electric = reader.takeWish('\\belectric[ao]s?\\b');
+  const electric = reader.takeWish('(?<!arranque )\\belectric[ao]s?\\b');
   if (electric)
     criteria.push(electric === 'wanted' ? isElectric : not(isElectric));
   for (const [pattern, wanted] of LICENCE_RULES)
@@ -391,8 +397,9 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     ({ spec }) => !criteria.some((criterion) => criterion.spec === spec),
   );
   criteria.push(...readQuantities(reader, missing));
+  const labels = criteria.map(({ label }) => label);
   return {
-    criteria,
+    criteria: criteria.filter(({ label }, i) => labels.indexOf(label) === i),
     brands,
     excludedBrands,
     named: isModelRejected ? undefined : model?.bikes,

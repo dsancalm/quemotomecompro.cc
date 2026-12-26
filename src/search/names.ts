@@ -51,9 +51,7 @@ function spellings(words: string[]): string[] {
 
 /** Se llama justo así, sin nada más. Nadie escribe el "YZF" de la R1. */
 const isNamed = (bike: IndexedBike, wanted: string) =>
-  [wanted, `yzf${wanted}`]
-    .map(withoutAbs)
-    .includes(withoutAbs(nameOf(bike).text));
+  [wanted, `yzf${wanted}`].includes(nameOf(bike).text);
 
 /** Añade un apellido a lo escrito: la R1M para "r1", la GS Adventure para "gs". */
 const isVariant = (bike: IndexedBike, wanted: string) =>
@@ -76,7 +74,6 @@ const isRound = (number: string) => Number(number) % 5 === 0;
 /** Compara sin espacios ni guiones, pero sin partir números: "z90" no es la Z900. */
 function matches(bike: IndexedBike, wanted: string): boolean {
   const { text, edges } = nameOf(bike);
-  if (withoutAbs(text) === wanted) return true;
   for (
     let start = text.indexOf(wanted);
     start >= 0;
@@ -138,25 +135,25 @@ export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
     .map(([brand]) => brand);
 
 const FILLER = new Set(
-  `a acabo actual al alcance algo algun alguna alguno altura anos asiento aunque bien buena buenas
-  bueno busca busco cada carnet chica chico como comprar comprarme compro con conducir consuma
-  cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos dos duda dudo e el
-  ella en entre es esta este estilo esto estoy euros favor gasta gastar gaste gracias gran grande
-  gusta gustaria hace hacer hasta hija hijo hola hombre kilometros la las le llevar lo los marido
-  mas matriculada mayor me mejor menos mi mide mido mis moto motor motos mujer muy necesito ni no
-  novia novio o otra pa para parezca pequena pero persona peso poco por porque potencia prefiero
-  presupuesto pueda puede que quiere quiero quisiera recomiendas sacar saque se sea sean ser si
-  sin sobre solo soy su sus tambien tan tener tenga tengo tia tiene tio tipo toda todas todo todos
-  trabajar tu u un una unas uno unos usar uso vale valga velocidad ver wena y ya yo`.split(
-    /\s+/,
-  ),
+  `a acabo actual al alcance algo alguien algun alguna alguno altura ano anos asiento aunque bien
+  buena buenas bueno busca busco cada carnet chica chico como comprar comprarme compro con
+  conducir consuma cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos
+  dos duda dudo e el ella en entre es esta este estilo esto estoy euros favor gasta gastar gaste
+  gracias gran grande gusta gustaria hace hacer haga hago hasta hija hijo hola hombre kilometros
+  la las le llegue llevar lo los marca marido mas matriculada maxima maximo mayor me mejor menos
+  mi mide mido minima minimo mis moto motor motos mucha mucho mujer muy necesito ni no novia novio
+  o otra pa para parezca pequena pero persona pese peso poco por porque potencia prefiero
+  presupuesto pueda puede puedo que quiere quiero quisiera recomiendas sacar saque se sea sean ser
+  si sin sobre solo soy su sus tambien tan tener tenga tengo tia tiene tio tipo toda todas todo
+  todos trabajar tu u un una unas uno unos usar uso vale valga velocidad ver versus vs wena y ya
+  yo`.split(/\s+/),
 );
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
   `abs adventure alto aventura base bike black california centro chopper city classic cosa cross
-  custom dark enduro evo free fun gran india largo light limited mar max montana naked
-  new one pan paso plus pro race racing red retro rider road scooter speed sport star street super
+  custom dark enduro evo free fun gran india largo light limited mar max montana naked new one pan
+  paso plus pro race racing red retro rider road scooter speed sport star street super supermoto
   terra tour touring track trail trial two white`.split(/\s+/),
 );
 
@@ -189,36 +186,33 @@ export function findModel(
   const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
-  const words = text.match(/[a-z\d]+|\|/g) ?? [];
+  const words = text.match(/\d+\.\d+|[a-z\d]+|\|/g) ?? [];
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const isDistinctive = (word: string) =>
-    hasBrand
-      ? word.length > 1
-      : word.length > (isAlone ? 1 : 2) && !COMMON_WORDS.has(word);
+    hasBrand || (word.length > (isAlone ? 1 : 2) && !COMMON_WORDS.has(word));
 
-  const search = (wanted: string): IndexedBike[] => {
+  const search = (wanted: string, onlyExact: boolean): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
     const canBeName = isNumber
       ? numbers || ((hasBrand || isAlone) && !isRound(wanted))
       : /\d/.test(wanted) || isDistinctive(wanted);
     if (!canBeName || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
-      isNumber && !numbers ? isNamed(bike, wanted) : matches(bike, wanted),
+      onlyExact || (isNumber && !numbers)
+        ? isNamed(bike, wanted)
+        : matches(bike, wanted),
     );
   };
 
   for (let length = Math.min(words.length, 6); length > 0; length--)
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
-      if (
-        span.includes('|') ||
-        isFiller(span[0] ?? '') ||
-        isFiller(span.at(-1) ?? '')
-      )
-        continue;
-      for (const wanted of spellings(span)) {
-        const bikes = search(wanted);
+      if (span.includes('|') || isFiller(span.join(' '))) continue;
+      // "Zontes 125 U" es un nombre; "una 125", no.
+      const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
+      for (const wanted of isPadded ? [joined(span)] : spellings(span)) {
+        const bikes = search(wanted, isPadded || wanted.length === 1);
         if (!bikes.length) continue;
         return {
           bikes: bikes.sort(
@@ -236,9 +230,30 @@ export function findModel(
   return undefined;
 }
 
-/** Igual para el mismo modelo aunque cambie la generación o lleve ABS. */
+export const withoutBrand = (text: string, brand: string) =>
+  text.replace(new RegExp(brandPattern(brand)), '|');
+
+/**
+ * Junta las palabras del modelo citado con su marca y su nombre exacto, para que
+ * "KTM 890 Adventure" o "Honda Cross Cub" no se lean como un tipo de moto.
+ */
+export function joinExactName(text: string, catalog: IndexedBike[]): string {
+  const brands = findBrands(text, catalog);
+  if (!brands.length) return text;
+  const model = findModel(brands.reduce(withoutBrand, text), catalog, {
+    brands,
+  });
+  const name = joined([model?.name ?? '']);
+  if (!model?.bikes.some((bike) => nameOf(bike).text === name)) return text;
+  const written = new RegExp(
+    `\\b${model.name.replaceAll(' ', '[^a-z\\d|]+')}\\b`,
+  );
+  return text.replace(written, (words) => words.replace(/[^a-z\d]+/g, ''));
+}
+
+/** Igual para el mismo modelo aunque cambie la generación. */
 export const modelKey = (bike: IndexedBike) =>
-  `${bike.brand} ${withoutAbs(nameOf(bike).text)}`;
+  `${bike.brand} ${nameOf(bike).text}`;
 
 /** De la más reciente a la más antigua. */
 export const generationsOf = (bike: IndexedBike, bikes: IndexedBike[]) =>

@@ -144,6 +144,8 @@ describe('buscar por descripción', () => {
     ['de 1000 a 3000', 'Precio de tarifa en Países Bajos: de 1000 a 3000 €'],
     ['que haga 400 km sin repostar', 'Autonomía estimada: desde 400 km'],
     ['busco moto, por favor de 125', 'Cilindrada: de 113 a 138 cc'],
+    ['mas de 125 caballos', 'Potencia: desde 125 CV'],
+    ['que ande a 140', 'Velocidad máxima: desde 140 km/h'],
   ])('«%s» se entiende como «%s»', (query, criterion) => {
     expect(recommend(query).criteria).toEqual([criterion]);
   });
@@ -211,6 +213,40 @@ describe('buscar por descripción', () => {
       ['Estatura de 1,65 m: asiento hasta 805 mm', 'Peso contenido'],
     ],
     ['que no pese mucho de 500', ['Ligera', 'Cilindrada: de 450 a 550 cc']],
+    ['que gaste poco scooter', ['Tipo: scooter', 'Consumo bajo']],
+    [
+      'que gaste poco y mido 1,60',
+      [
+        'Consumo bajo',
+        'Estatura de 1,60 m: asiento hasta 780 mm',
+        'Peso contenido',
+      ],
+    ],
+    [
+      'presupuesto para una scooter 3000',
+      ['Precio de tarifa en Países Bajos: hasta 3000 €', 'Tipo: scooter'],
+    ],
+    [
+      'asiento bajo naked 125',
+      [
+        'Tipo: naked',
+        'Asiento bajo',
+        'Peso contenido',
+        'Cilindrada: de 113 a 138 cc',
+      ],
+    ],
+    [
+      'moto de 2018 hasta 5000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 5000 €', 'Año 2018'],
+    ],
+    [
+      'con mucha autonomia que llegue a 220 km/h',
+      ['Velocidad máxima: desde 220 km/h', 'Mucha autonomía'],
+    ],
+    [
+      'no quiero scooter por menos de 3000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 3000 €', 'Que no sea scooter'],
+    ],
     [
       'moto con la que llegue al suelo de 500',
       ['Asiento bajo', 'Peso contenido', 'Cilindrada: de 450 a 550 cc'],
@@ -251,6 +287,7 @@ describe('buscar por descripción', () => {
     'tengo 50 años y vuelvo a las motos',
     'hago 50 km diarios',
     'de 0 a 100 en 3 segundos',
+    'con arranque electrico',
   ])('no convierte «%s» en un requisito', (query) => {
     expect(recommend(query).criteria).toEqual([]);
   });
@@ -387,6 +424,9 @@ describe('buscar por descripción', () => {
     expect(recommend('quiero una naked, gracias').summary.join()).not.toContain(
       'No he entendido',
     );
+    expect(
+      recommend('alguna marca que llegue a 200 km/h').summary.join(),
+    ).not.toContain('No he entendido');
   });
 
   it('«la más potente» ordena por la cifra, no por popularidad', () => {
@@ -399,6 +439,10 @@ describe('buscar por descripción', () => {
     // La GSX-R 1000 tiene 1 kW más, pero la R1 está más matriculada.
     expect(recommend('la mas potente de todas').candidates[0]?.bike.model).toBe(
       'GSX-R 1000',
+    );
+    // La marca va entre "la" y "más": no puede perderse sin decirlo.
+    expect(recommend('la honda mas potente').candidates[0]?.bike.model).toBe(
+      'CRF1100L Africa Twin',
     );
   });
 
@@ -711,6 +755,21 @@ describe('comparar', () => {
     expect(summary.join(' ')).toContain('En potencia están a la par');
   });
 
+  it('no recomienda dos motos distintas por pesar menos', () => {
+    const catalog = [
+      { weightKg: 200, dryWeightKg: 190 },
+      { weightKg: 210, dryWeightKg: 180 },
+    ].map((specs, index) => ({
+      ...(testBikes[0] as IndexedBike),
+      id: `${index}`,
+      model: `Prueba ${index + 1}`,
+      specs,
+    }));
+    expect(compare('prueba 1 vs prueba 2', catalog).summary).toContain(
+      'Elige la Prueba 1 si buscas menos peso.',
+    );
+  });
+
   it('con tres motos, dos pueden empatar por delante de la tercera', () => {
     const { rows } = compare('r1 vs gsxr1000 vs z900');
     expect(rows.find(({ label }) => label === 'Potencia')?.best).toEqual([
@@ -833,6 +892,107 @@ describe('con un catálogo como el real', () => {
     expect(names('hornet 2005 vs z900', catalog)[0]).toBe('CB600F Hornet');
   });
 
+  it('un año no se confunde con la cilindrada de una Harley', () => {
+    const [current, old] = [2025, 2007].map((yearFrom) =>
+      like('Harley-Davidson', 'Fat Boy', {
+        yearFrom,
+        yearTo: yearFrom + 1,
+        specs: { displacementCc: 1923 },
+      }),
+    ) as [IndexedBike, IndexedBike];
+    const { bikes } = compare('fat boy 2007 vs z900', [
+      current,
+      old,
+      ...testBikes,
+    ]);
+    expect(bikes[0]).toBe(old);
+  });
+
+  it('el nombre exacto con su marca no se lee como tipo, precio ni palabra suelta', () => {
+    const catalog = [
+      like('KTM', '790 Adventure', { registrations: 9000 }),
+      like('KTM', '890 Adventure', { registrations: 100 }),
+      like('Zontes', '368K', { registrations: 100 }),
+      like('Zontes', '368G', { registrations: 9000 }),
+      like('Zontes', '125 U', { registrations: 100 }),
+      like('Zontes', '125X', { registrations: 9000 }),
+      like('Zero', 'DS', { registrations: 9000 }),
+      like('Zero', 'S', { registrations: 100 }),
+      like('SYM', 'VS 125', { registrations: 100 }),
+      like('Rieju', 'Nuuk', {}),
+      like('Nuuk', 'Cityk', {}),
+      ...testBikes,
+    ];
+    for (const name of [
+      'KTM 890 Adventure',
+      'Zontes 368K',
+      'Zontes 125 U',
+      'Zero S',
+      'SYM VS 125',
+    ]) {
+      const [bike] = recommend(name, catalog).candidates;
+      expect(`${bike?.bike.brand} ${bike?.bike.model}`).toBe(name);
+      const [first] = compare(`${name} vs z900`, catalog).bikes;
+      expect(`${first?.brand} ${first?.model}`).toBe(name);
+    }
+    expect(names('rieju nuuk vs z900', catalog)[0]).toBe('Nuuk');
+    expect(recommend('naked vs trail', catalog).total).toBeGreaterThan(1);
+  });
+
+  it('entiende la refrigeración', () => {
+    const catalog = (['air', 'liquid'] as const).map((cooling) =>
+      like('Honda', cooling, { specs: { cooling } }),
+    );
+    expect(names('refrigerada por aire', catalog)[0]).toBe('air');
+    expect(names('refrigeracion liquida', catalog)[0]).toBe('liquid');
+  });
+
+  it('no repite el mismo dato que falta', () => {
+    const [candidate] = recommend('para principiante de 1,60', [
+      like('Bajaj', 'Pulsar N250', {
+        specs: { powerKw: 18, seatHeightMm: 780 },
+      }),
+      like('Bajaj', 'Dominar 400', { specs: { weightKg: 300 } }),
+    ]).candidates;
+    expect(candidate?.misses).toEqual(['Sin dato: Peso contenido']);
+  });
+
+  it('una XCA no es una XC con ABS', () => {
+    const catalog = [
+      like('Triumph', 'Tiger 800 XC', { yearTo: 2017, registrations: 748 }),
+      like('Triumph', 'Tiger 800 XCA', { yearTo: 2021, registrations: 499 }),
+      ...testBikes,
+    ];
+    expect(names('triumph tiger 800 xc vs z900', catalog)[0]).toBe(
+      'Tiger 800 XC',
+    );
+  });
+
+  it('si el modelo existe pero no es de ese tipo, lo dice en vez de negar que exista', () => {
+    const { candidates } = recommend('honda cb650r enduro');
+    expect(candidates).toMatchObject([
+      { bike: { model: 'CB650R' }, misses: ['No cumple: Tipo: enduro'] },
+    ]);
+  });
+
+  it('las cifras de una descripción no son modelos', () => {
+    const catalog = [
+      like('Kawasaki', 'ER-5', {}),
+      like('Skyteam', '03', {}),
+      like('BMW', 'C1 200', {}),
+      like('Husqvarna', '701 Supermoto', { category: 'supermoto' }),
+      ...testBikes,
+    ];
+    for (const query of [
+      'que gaste menos de 3,5 litros kawasaki',
+      'bmw supermoto que llegue a 200 km/h',
+    ])
+      expect(answer(query, catalog).kind).toBe('recommendation');
+    expect(
+      compare('z900 vs mt07 para 1,65', catalog).summary.join(' '),
+    ).toContain('«Estatura de 1,65 m: asiento hasta 805 mm»');
+  });
+
   it('avisa si por el año elige un modelo que no se llama justo así', () => {
     const catalog = [
       like('Triumph', 'Street Triple', {
@@ -906,6 +1066,7 @@ describe('con un catálogo como el real', () => {
   });
 
   it.each([
+    ['mi hijo de 16 anos', ['Carnet A1, por la edad']],
     ['maxitrail', ['Cilindrada: desde 900 cc', 'Tipo: trail']],
     ['scooter grande', ['Cilindrada: desde 250 cc', 'Tipo: scooter']],
     ['maxiscooter de 500', ['Tipo: scooter', 'Cilindrada: de 450 a 550 cc']],

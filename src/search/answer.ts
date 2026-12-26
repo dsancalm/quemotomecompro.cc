@@ -2,7 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { type Comparison, compare } from './compare';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
-import { fullName, yearRange } from './names';
+import { fullName, joinExactName, yearRange } from './names';
 import { chooseFor, type Recommendation, recommend } from './recommend';
 import { normalize } from './text';
 
@@ -53,7 +53,10 @@ function tryCompare(
 }
 
 export function answer(query: string, catalog: IndexedBike[]): Answer {
-  const text = withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH)));
+  const text = joinExactName(
+    withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH))),
+    catalog,
+  );
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
   const request = interpret(text, catalog);

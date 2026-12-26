@@ -201,8 +201,11 @@ function describeMetric(
 }
 
 function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
+  const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
   const choices = names.flatMap((name, index) => {
     const reasons = METRICS.filter((metric) => {
+      // El peso en seco solo decide si falta el otro: pueden contradecirse.
+      if (metric.spec === 'dryWeightKg' && isWeighed) return false;
       const best = winners(metric, bikes);
       return best.length === 1 && best[0] === index;
     }).map(({ reason }) => reason);

@@ -61,9 +61,14 @@ export const LICENCE_RULES: Rule[] = [
     '\\b(?:carnet|carne|permiso|licencia) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
     [ridableWith('AM', 'Carnet AM')],
   ],
+  // Con esas edades no se puede llevar nada más grande.
+  ['\\b15 anos\\b', [ridableWith('AM', 'Carnet AM, por la edad')]],
+  ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],
 ];
 
-const THE_MOST = '\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +mas ';
+// Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
+const THE_MOST =
+  '(?<=\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +)mas ';
 // "Más económica de consumo" no pide la más barata.
 const NOT_THAN = '\\b(?! (?:que|de (?:consumo|gasolina))\\b)';
 
@@ -110,6 +115,14 @@ export const RULES: Rule[] = [
   ['\\bboxer\\b', [equals('engineLayout', 'boxer', 'Motor bóxer')]],
   ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
   ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
+  [
+    '\\brefrigera[a-z]* (?:liquida|por (?:agua|liquido))\\b',
+    [equals('cooling', 'liquid', 'Refrigeración líquida')],
+  ],
+  [
+    '\\brefrigera[a-z]* (?:por )?aire\\b',
+    [equals('cooling', 'air', 'Refrigeración por aire')],
+  ],
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [

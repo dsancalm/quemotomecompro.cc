@@ -11,14 +11,24 @@ const AFTER_MAX =
   'como mucho|como maximo|de maximo|maximo|max|o menos|o inferior|para abajo';
 const AFTER_MIN =
   'como minimo|de minimo|minimo|min|al menos|por lo menos|o mas|o superior|en adelante|para arriba';
-const NUMBER = '(?<![a-z\\d.])(\\d+(?:\\.\\d+)?)';
+const NUMBER = '(?<![a-z\\d.])(?<value>\\d+(?:\\.\\d+)?)';
+
+/**
+ * Lo que puede haber entre la palabra que da sentido a un número y el número. Se
+ * devuelve al texto: en "presupuesto para una Honda de 3000" también se pide Honda.
+ */
+export const GAP =
+  '(?<gap>(?:(?!gast|consum|mid[oe]|estatura|presupuesto)[^|\\d,])*?)';
+
+/** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
+const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';
 
 /** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
 const MAX_RANGE_RATIO = 4;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|poco|poca|nada|ni|tampoco|menos|excepto|salvo|odio)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
+  '\\b(?:no|sin|nunca|nada|ni|tampoco|excepto|salvo|odio|(?<!\\b(?:gast|consum|pes)[a-z]* )(?:poc[oa]|menos))(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
 
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
@@ -30,8 +40,8 @@ export class Reader {
     return match ?? undefined;
   }
 
-  private cut({ index, 0: text }: RegExpExecArray) {
-    this.rest = `${this.rest.slice(0, index)} | ${this.rest.slice(index + text.length)}`;
+  private cut({ index, 0: text, groups }: RegExpExecArray) {
+    this.rest = `${this.rest.slice(0, index)} | ${groups?.gap ?? ''} | ${this.rest.slice(index + text.length)}`;
   }
 
   /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
@@ -73,26 +83,28 @@ export class Reader {
     before: string,
   ): Range | undefined {
     const between = new RegExp(
-      `${before}(\\b(?:entre|de|desde) (?:los |las )?)?${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(o)) ?(?:los |las )?(\\d+(?:\\.\\d+)?) ?(?:${unit})`,
+      `${before}(?<isRange>\\b(?:entre|de|desde) (?:los |las )?)?(?!${YEAR} hasta)${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(?<or>o)) ?(?:los |las )?(?<other>\\d+(?:\\.\\d+)?) ?(?:${unit})`,
     ).exec(this.rest);
-    if (between) {
-      const [a, b] = [Number(between[2]), Number(between[4])];
+    if (between?.groups) {
+      const { value, other, isRange, or } = between.groups;
+      const [a, b] = [Number(value), Number(other)];
       const [min, max] = [Math.min(a, b), Math.max(a, b)];
-      if (between[1] || max <= min * MAX_RANGE_RATIO) {
+      if (isRange || max <= min * MAX_RANGE_RATIO) {
         this.cut(between);
         // "300 o 400" son dos cifras aproximadas, no los extremos de un rango.
-        return between[3]
+        return or
           ? { ...exact(min), max: exact(max).max ?? max }
           : { min, max };
       }
     }
     const single = this.take(
-      `${before}(?:(?<![a-z-])(?:(${MAX})|(${MIN})) ?(?:los |las |unos )?)?${NUMBER} ?(?:${unit})(?: ?(?:(${AFTER_MAX})|(${AFTER_MIN}))\\b(?! ?(?:de )?\\d))?`,
+      `${before}(?:(?<![a-z-])(?:(?<max>${MAX})|(?<min>${MIN})) ?(?:los |las |unos )?)?${NUMBER} ?(?:${unit})(?: ?(?:(?<afterMax>${AFTER_MAX})|(?<afterMin>${AFTER_MIN}))\\b(?! ?(?:de )?\\d))?`,
     );
-    if (!single) return undefined;
-    const value = Number(single[3]);
-    if (single[1] || single[4]) return { max: value };
-    if (single[2] || single[5]) return { min: value };
+    if (!single?.groups) return undefined;
+    const { max, min, afterMax, afterMin } = single.groups;
+    const value = Number(single.groups.value);
+    if (max || afterMax) return { max: value };
+    if (min || afterMin) return { min: value };
     return exact(value);
   }
 

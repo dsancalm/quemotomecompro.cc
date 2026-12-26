@@ -13,7 +13,7 @@ export function normalize(text: string): string {
       Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
     )
     .replace(
-      /(\d+(?:\.\d+)?)(?:\s*mil|k)\b/g,
+      /(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b/g,
       (_, thousands) => `${thousands * 1000}`,
     )
     .replace(/\s+/g, ' ')

@@ -102,7 +102,8 @@ function choosePool(
     (bike) =>
       (named || !brands.length || isWanted(bike)) &&
       !isExcluded(bike) &&
-      filters.every(({ score }) => score(bike) === 1),
+      // El tipo puede ser parte del nombre: "multistrada enduro".
+      (named || filters.every(({ score }) => score(bike) === 1)),
   );
 }
 
@@ -167,7 +168,7 @@ export function recommend(
     }));
   return {
     kind: 'recommendation',
-    criteria: [...new Set(labels)],
+    criteria: labels,
     total,
     candidates,
     summary: summarize(request, candidates, total),
