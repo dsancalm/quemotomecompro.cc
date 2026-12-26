@@ -294,6 +294,11 @@
     "name": "Wikipedia (fr): Honda CB 1300",
     "url": "https://fr.wikipedia.org/wiki/Honda_CB_1300",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 1300",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_1300",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -341,6 +346,11 @@
     "name": "Wikipedia (fr): Honda CB 1300",
     "url": "https://fr.wikipedia.org/wiki/Honda_CB_1300",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 1300",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_1300",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -357,6 +367,7 @@
    "cylinders": 4,
    "engineLayout": "inline",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 84,
    "weightKg": 263,
    "wheelbaseMm": 1520,
@@ -380,6 +391,11 @@
     "name": "Wikipedia (en): Honda CB1300",
     "url": "https://en.wikipedia.org/wiki/Honda_CB1300",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 1300",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_1300",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -398,7 +414,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 85,
-   "torqueNm": 117,
    "weightKg": 264,
    "seatHeightMm": 790,
    "wheelbaseMm": 1520,
@@ -543,7 +558,7 @@
   "brand": "Honda",
   "model": "CB600F Hornet",
   "yearFrom": 2007,
-  "yearTo": 2015,
+  "yearTo": 2016,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -560,7 +575,7 @@
    "topSpeedKmh": 230,
    "priceEur": 8499
   },
-  "registrations": 1394,
+  "registrations": 1401,
   "photo": {
    "file": "honda-cb600fhornet.webp",
    "author": "Nacka78",
@@ -851,7 +866,6 @@
    "finalDrive": "chain",
    "powerKw": 42,
    "weightKg": 209,
-   "dryWeightKg": 188,
    "seatHeightMm": 770,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 187
@@ -1011,38 +1025,6 @@
   ]
  },
  {
-  "id": "honda-cbr-2001",
-  "brand": "Honda",
-  "model": "CBR",
-  "yearFrom": 2001,
-  "yearTo": 2009,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 954,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 111,
-   "weightKg": 198,
-   "wheelbaseMm": 1410,
-   "topSpeedKmh": 278
-  },
-  "registrations": 14,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Honda CBR",
-    "url": "https://fr.wikipedia.org/wiki/Honda_CBR",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "honda-cbr-600-2003",
   "brand": "Honda",
   "model": "CBR 600",
@@ -1097,7 +1079,7 @@
    "topSpeedKmh": 293,
    "priceEur": 17499
   },
-  "registrations": 2647,
+  "registrations": 2654,
   "photo": {
    "file": "honda-cbr1000rrfireblade.webp",
    "author": "Pittigrilli",
@@ -1144,10 +1126,8 @@
    "powerKw": 112,
    "torqueNm": 126,
    "weightKg": 252,
-   "dryWeightKg": 223,
    "seatHeightMm": 810,
    "wheelbaseMm": 1490,
-   "tankL": 23,
    "topSpeedKmh": 290
   },
   "registrations": 333,
@@ -1199,7 +1179,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 10,
-   "torqueNm": 10,
    "weightKg": 136,
    "seatHeightMm": 793,
    "wheelbaseMm": 1300,
@@ -1283,7 +1262,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 86,
-   "torqueNm": 66,
    "weightKg": 198,
    "dryWeightKg": 157,
    "seatHeightMm": 823,
@@ -1337,7 +1315,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 88,
-   "torqueNm": 64,
    "weightKg": 184,
    "dryWeightKg": 157,
    "seatHeightMm": 823,
@@ -1434,7 +1411,7 @@
    "wheelbaseMm": 1400,
    "topSpeedKmh": 278
   },
-  "registrations": 320,
+  "registrations": 322,
   "photo": {
    "file": "honda-cbr900rrfireblade.webp",
    "author": "PekePON ( talk )",
@@ -1474,7 +1451,7 @@
    "topSpeedKmh": 278,
    "priceEur": 14581
   },
-  "registrations": 801,
+  "registrations": 806,
   "photo": {
    "file": "honda-cbr900rrfireblade.webp",
    "author": "PekePON ( talk )",
@@ -2308,8 +2285,6 @@
    "powerKw": 14,
    "torqueNm": 21,
    "weightKg": 195,
-   "dryWeightKg": 170,
-   "seatHeightMm": 719,
    "wheelbaseMm": 1550,
    "tankL": 12.1,
    "topSpeedKmh": 120
@@ -3454,7 +3429,6 @@
    "powerKw": 78,
    "torqueNm": 88,
    "weightKg": 214,
-   "dryWeightKg": 193,
    "seatHeightMm": 810,
    "wheelbaseMm": 1430,
    "tankL": 16,
@@ -3623,6 +3597,11 @@
    {
     "name": "Wikipedia (de): Honda X11",
     "url": "https://de.wikipedia.org/wiki/Honda_X11",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・X11",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBX11",
     "license": "CC-BY-SA-4.0"
    }
   ]

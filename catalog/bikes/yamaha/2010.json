@@ -590,6 +590,9 @@
   "specs": {
    "displacementCc": 847,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 84.6,
    "weightKg": 193,
    "seatHeightMm": 815,
@@ -616,6 +619,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-09",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-09",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-09",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-09",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -700,6 +718,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 118,
    "weightKg": 212,
    "seatHeightMm": 825,
@@ -726,6 +747,26 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-10",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-10",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-10",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-10",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-10",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -874,6 +915,8 @@
   "specs": {
    "displacementCc": 847,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 84.6,
    "weightKg": 267,
    "wheelbaseMm": 1510,
@@ -899,6 +942,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・NIKEN",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNIKEN",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1548,6 +1596,9 @@
   "specs": {
    "displacementCc": 847,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 84.6,
    "weightKg": 215,
    "seatHeightMm": 850,
@@ -1574,6 +1625,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Tracer 900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 900",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トレーサー9",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1717,6 +1783,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Vity 125",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Vity_125",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1881,6 +1952,9 @@
   "specs": {
    "displacementCc": 600,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 220,
    "wheelbaseMm": 1440,
@@ -1897,6 +1971,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XJ6",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XJ6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XJ 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XJ_6",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2199,6 +2283,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Yamaha XSR 700",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XSR_700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (ja): ヤマハ・XSR700",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXSR700",
     "license": "CC-BY-SA-4.0"
@@ -2389,6 +2478,9 @@
   "specs": {
    "displacementCc": 942,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "belt",
    "powerKw": 38.3,
    "weightKg": 251,
    "wheelbaseMm": 1570,
@@ -2400,6 +2492,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Bolt",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Bolt",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・ボルト",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%9C%E3%83%AB%E3%83%88",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2504,6 +2606,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
+   "cooling": "air",
+   "finalDrive": "chain",
    "powerKw": 7.5,
    "weightKg": 130,
    "wheelbaseMm": 1290
@@ -2514,6 +2618,21 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YBR125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YBR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha YBR 125",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_YBR_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YBR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYBR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2962,6 +3081,11 @@
    {
     "name": "Wikipedia (fr): Yamaha YZF-R6",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF-R 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R_6",
     "license": "CC-BY-SA-4.0"
    },
    {

@@ -10,6 +10,8 @@
   "specs": {
    "displacementCc": 690,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 49,
    "weightKg": 156,
    "wheelbaseMm": 1518,
@@ -33,6 +35,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Husqvarna 701",
+    "url": "https://de.wikipedia.org/wiki/Husqvarna_701",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -47,6 +54,8 @@
   "specs": {
    "displacementCc": 693,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 55,
    "weightKg": 160,
    "seatHeightMm": 920,
@@ -75,6 +84,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (de): Husqvarna 701",
+    "url": "https://de.wikipedia.org/wiki/Husqvarna_701",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/husqvarna/701-enduro",
     "license": "Cita con enlace"
@@ -92,6 +106,8 @@
   "specs": {
    "displacementCc": 690,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 49,
    "weightKg": 156,
    "seatHeightMm": 899,
@@ -118,6 +134,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (de): Husqvarna 701",
+    "url": "https://de.wikipedia.org/wiki/Husqvarna_701",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/husqvarna/701-supermoto",
     "license": "Cita con enlace"
@@ -135,6 +156,8 @@
   "specs": {
    "displacementCc": 693,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 55,
    "weightKg": 160,
    "seatHeightMm": 890,
@@ -161,6 +184,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Husqvarna 701",
+    "url": "https://de.wikipedia.org/wiki/Husqvarna_701",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1042,6 +1070,8 @@
   "specs": {
    "displacementCc": 652,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 43,
    "weightKg": 187,
    "wheelbaseMm": 1500,
@@ -1059,6 +1089,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Husqvarna TR650",
+    "url": "https://en.wikipedia.org/wiki/Husqvarna_TR650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1073,6 +1108,8 @@
   "specs": {
    "displacementCc": 652,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 43,
    "weightKg": 184,
    "wheelbaseMm": 1500,
@@ -1085,6 +1122,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Husqvarna TR650",
+    "url": "https://en.wikipedia.org/wiki/Husqvarna_TR650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

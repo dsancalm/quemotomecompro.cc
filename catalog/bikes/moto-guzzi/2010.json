@@ -157,6 +157,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1380,
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 71,
    "weightKg": 318,
    "wheelbaseMm": 1685
@@ -167,6 +169,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California 1400",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_1400",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -181,6 +188,8 @@
   "specs": {
    "displacementCc": 1380,
    "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 71,
    "weightKg": 346,
    "wheelbaseMm": 1690,
@@ -206,6 +215,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California 1400",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_1400",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -356,10 +370,7 @@
    "powerKw": 77,
    "torqueNm": 113,
    "weightKg": 292,
-   "dryWeightKg": 251,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1540,
-   "tankL": 32,
    "co2GKm": 138,
    "consumptionL100Km": 6,
    "topSpeedKmh": 220,
@@ -411,6 +422,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 198,
    "wheelbaseMm": 1435,
@@ -429,6 +442,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 II",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_II",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -443,6 +461,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 198,
    "wheelbaseMm": 1450,
@@ -461,6 +481,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 II",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_II",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -523,6 +548,9 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 38,
    "weightKg": 209,
    "wheelbaseMm": 1445,
@@ -542,6 +570,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -556,6 +589,9 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 38,
    "weightKg": 213,
    "wheelbaseMm": 1445,
@@ -575,6 +611,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -589,6 +630,9 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 34,
    "weightKg": 209,
    "wheelbaseMm": 1445,
@@ -608,6 +652,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -622,6 +671,9 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 38,
    "weightKg": 209,
    "wheelbaseMm": 1445,
@@ -641,6 +693,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -655,6 +712,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 198,
    "wheelbaseMm": 1435,
@@ -680,6 +739,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V7",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 (2008)",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_(2008)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -694,6 +763,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 198,
    "wheelbaseMm": 1435,
@@ -719,6 +790,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V7",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V7",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -733,6 +809,8 @@
   "specs": {
    "displacementCc": 744,
    "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 198,
    "seatHeightMm": 805,
@@ -759,6 +837,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V7",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 (2008)",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_(2008)",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -879,6 +967,9 @@
   "specs": {
    "displacementCc": 853,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 40.4,
    "weightKg": 210,
    "wheelbaseMm": 1465,
@@ -904,6 +995,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi V9",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V9",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V9",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V9",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

@@ -18,8 +18,7 @@
    "seatHeightMm": 805,
    "wheelbaseMm": 1255,
    "tankL": 7,
-   "topSpeedKmh": 100,
-   "priceEur": 2819
+   "topSpeedKmh": 100
   },
   "registrations": 28,
   "sources": [
@@ -60,7 +59,7 @@
    "co2GKm": 98,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 200,
-   "priceEur": 5484
+   "priceEur": 6804
   },
   "registrations": 2650,
   "photo": {
@@ -110,8 +109,7 @@
    "weightKg": 182,
    "seatHeightMm": 775,
    "wheelbaseMm": 1555,
-   "tankL": 13,
-   "priceEur": 3745
+   "tankL": 13
   },
   "registrations": 1565,
   "sources": [
@@ -197,7 +195,7 @@
    "co2GKm": 84,
    "consumptionL100Km": 3.6,
    "topSpeedKmh": 130,
-   "priceEur": 4173
+   "priceEur": 5849
   },
   "registrations": 3661,
   "sources": [
@@ -236,8 +234,7 @@
    "seatHeightMm": 830,
    "wheelbaseMm": 1285,
    "tankL": 7,
-   "topSpeedKmh": 100,
-   "priceEur": 2823
+   "topSpeedKmh": 100
   },
   "registrations": 146,
   "sources": [
@@ -326,8 +323,7 @@
    "tankL": 11,
    "co2GKm": 50,
    "consumptionL100Km": 2.2,
-   "topSpeedKmh": 153,
-   "priceEur": 4998
+   "topSpeedKmh": 153
   },
   "registrations": 123,
   "sources": [
@@ -375,7 +371,7 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7,
    "topSpeedKmh": 170,
-   "priceEur": 4529
+   "priceEur": 6149
   },
   "registrations": 513,
   "photo": {
@@ -539,7 +535,7 @@
    "co2GKm": 198,
    "consumptionL100Km": 8.6,
    "topSpeedKmh": 299,
-   "priceEur": 26998
+   "priceEur": 30500
   },
   "registrations": 50,
   "photo": {
@@ -634,8 +630,7 @@
    "weightKg": 201,
    "seatHeightMm": 835,
    "wheelbaseMm": 1430,
-   "topSpeedKmh": 295,
-   "priceEur": 16998
+   "topSpeedKmh": 295
   },
   "registrations": 301,
   "photo": {
@@ -663,6 +658,11 @@
    {
     "name": "Wikipedia (fr): Kawasaki ZX-10R",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-10R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-10R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -721,6 +721,11 @@
    {
     "name": "Wikipedia (fr): Kawasaki ZX-10R",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-10R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-10R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -821,6 +826,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-6R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Kawasaki Ninja ZX-6R",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
     "license": "CC-BY-SA-4.0"
@@ -859,7 +869,7 @@
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 225,
-   "priceEur": 13689
+   "priceEur": 13899
   },
   "registrations": 1873,
   "photo": {
@@ -912,6 +922,8 @@
   "specs": {
    "displacementCc": 1043,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 88.2,
    "torqueNm": 102,
@@ -944,6 +956,16 @@
    {
     "name": "Wikipedia (en): Kawasaki Versys 1000",
     "url": "https://en.wikipedia.org/wiki/Kawasaki_Versys_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Versys 1000",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Versys_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Versys",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Versys",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1106,8 +1128,7 @@
    "powerKw": 54,
    "weightKg": 383,
    "wheelbaseMm": 1670,
-   "topSpeedKmh": 170,
-   "priceEur": 14601
+   "topSpeedKmh": 170
   },
   "registrations": 12,
   "sources": [
@@ -1137,7 +1158,7 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 160,
-   "priceEur": 6914
+   "priceEur": 8999
   },
   "registrations": 234,
   "photo": {
@@ -1175,11 +1196,14 @@
   "specs": {
    "displacementCc": 903,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 35,
    "weightKg": 278,
    "wheelbaseMm": 1645,
    "topSpeedKmh": 160,
-   "priceEur": 6701
+   "priceEur": 9199
   },
   "registrations": 78,
   "photo": {
@@ -1198,6 +1222,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki Vulcan 900 Classic",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_Vulcan_900_Classic",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1223,7 +1257,7 @@
    "co2GKm": 104,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 176,
-   "priceEur": 8749
+   "priceEur": 8849
   },
   "registrations": 8640,
   "sources": [
@@ -1301,7 +1335,7 @@
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 170,
-   "priceEur": 9599
+   "priceEur": 9999
   },
   "registrations": 869,
   "photo": {
@@ -1361,7 +1395,7 @@
    "co2GKm": 151,
    "consumptionL100Km": 6.6,
    "topSpeedKmh": 237,
-   "priceEur": 12998
+   "priceEur": 13399
   },
   "registrations": 2233,
   "photo": {
@@ -1414,6 +1448,9 @@
   "specs": {
    "displacementCc": 1043,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 104.5,
    "weightKg": 235,
    "seatHeightMm": 820,
@@ -1421,7 +1458,7 @@
    "co2GKm": 159,
    "consumptionL100Km": 6.9,
    "topSpeedKmh": 245,
-   "priceEur": 10547
+   "priceEur": 14699
   },
   "registrations": 2270,
   "photo": {
@@ -1440,6 +1477,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Z 1000 SX",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_1000_SX",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1520,8 +1562,7 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1330,
    "tankL": 11,
-   "topSpeedKmh": 148,
-   "priceEur": 3710
+   "topSpeedKmh": 148
   },
   "registrations": 219,
   "sources": [
@@ -1564,7 +1605,7 @@
    "co2GKm": 93,
    "consumptionL100Km": 4,
    "topSpeedKmh": 166,
-   "priceEur": 4066
+   "priceEur": 5499
   },
   "registrations": 962,
   "photo": {
@@ -1702,6 +1743,11 @@
     "name": "Wikipedia (fr): Kawasaki Z 650",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_Z_650",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Z 650",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1723,8 +1769,7 @@
    "weightKg": 230,
    "seatHeightMm": 815,
    "wheelbaseMm": 1440,
-   "topSpeedKmh": 230,
-   "priceEur": 6653
+   "topSpeedKmh": 230
   },
   "registrations": 322,
   "photo": {
@@ -1781,8 +1826,7 @@
    "weightKg": 227,
    "seatHeightMm": 825,
    "wheelbaseMm": 1440,
-   "topSpeedKmh": 230,
-   "priceEur": 7375
+   "topSpeedKmh": 230
   },
   "registrations": 439,
   "photo": {
@@ -1832,7 +1876,7 @@
    "co2GKm": 98,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 230,
-   "priceEur": 7122
+   "priceEur": 9149
   },
   "registrations": 7503,
   "photo": {
@@ -2005,7 +2049,7 @@
    "co2GKm": 173,
    "consumptionL100Km": 7.5,
    "topSpeedKmh": 298,
-   "priceEur": 13894
+   "priceEur": 16099
   },
   "registrations": 244,
   "photo": {

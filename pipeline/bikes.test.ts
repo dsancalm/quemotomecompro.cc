@@ -233,6 +233,21 @@ describe('toBikes', () => {
     expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([649]);
   });
 
+  it('una moto rara con la mitad de cilindrada sigue si su nombre no la desmiente', () => {
+    const x9 = { brand: 'PIAGGIO', model: 'M23', year: 2001 };
+    const bikes = toBikes(
+      {
+        dgt: [],
+        rdw: [
+          row({ ...x9, displacementCc: 249, units: 40 }),
+          row({ ...x9, displacementCc: 124, units: 8 }),
+        ],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([249, 124]);
+  });
+
   it('una sola fila mal escrita no arrastra las de otra moto', () => {
     const bob = { brand: 'HARLEY-DAVIDSON', year: 2020 };
     const bikes = toBikes(
@@ -282,6 +297,80 @@ describe('toBikes', () => {
     ]);
     expect(bike?.specs).not.toHaveProperty('cooling');
     expect(bike?.specs).toHaveProperty('finalDrive', 'chain');
+  });
+
+  it('ni la mayoría vale si otro idioma la contradice', () => {
+    const inLanguage = (language: Article['language'], tankL: number) =>
+      article({ language, yearFrom: 2020, specs: { tankL } });
+    const tankOf = (articles: Article[]) =>
+      toBikes({ dgt: [row()], rdw: [] }, articles)[0]?.specs.tankL;
+    const two = [inLanguage('en', 17), inLanguage('de', 15)];
+    expect(tankOf(two)).toBeUndefined();
+    // La ER-5 cambió de asiento, y dos artículos solo daban el de la primera.
+    expect(tankOf([...two, inLanguage('fr', 15)])).toBeUndefined();
+    // El redondeo no es una contradicción.
+    expect(tankOf([inLanguage('en', 17), inLanguage('de', 16.8)])).toBe(17);
+    // La de Japón solo cuenta si las demás callan.
+    expect(tankOf([inLanguage('en', 17), inLanguage('ja', 15)])).toBe(17);
+    expect(tankOf([...two, inLanguage('ja', 15)])).toBeUndefined();
+    expect(tankOf([inLanguage('ja', 15)])).toBe(15);
+  });
+
+  it('un asiento un centímetro más alto es una contradicción, y no un redondeo', () => {
+    const seatOf = (seatHeightMm: number) =>
+      toBikes({ dgt: [row()], rdw: [] }, [
+        article({ yearFrom: 2020, specs: { seatHeightMm: 845 } }),
+        article({ language: 'de', yearFrom: 2020, specs: { seatHeightMm } }),
+      ])[0]?.specs.seatHeightMm;
+    expect(seatOf(855)).toBeUndefined();
+    expect(seatOf(850)).toBe(845);
+  });
+
+  it('una R 80 no se queda con el motor de la R 100', () => {
+    const bmw = { brand: 'BMW', model: 'R 80 GS', year: 1991 };
+    const bikes = toBikes(
+      {
+        dgt: [],
+        rdw: [
+          row({ ...bmw, displacementCc: 797 }),
+          row({ ...bmw, displacementCc: 980, units: 3 }),
+        ],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([797]);
+  });
+
+  it('un artículo con dos motos da nombre a la de su cilindrada', () => {
+    const yamaha = {
+      title: 'Yamaha SR400 & SR500',
+      brand: 'Yamaha',
+      names: ['Yamaha SR400 & SR500'],
+      yearFrom: 1990,
+      specs: { cooling: 'air' as const },
+    };
+    const namesOf = (displacementCc: number) =>
+      toBikes(none, [article({ ...yamaha, displacementCc })]).map(
+        ({ model }) => model,
+      );
+    expect(namesOf(499)).toEqual(['SR500']);
+    expect(namesOf(293)).toEqual([]);
+  });
+
+  it('no repite la moto que tiene dos artículos con la misma ficha', () => {
+    const karizma = (title: string) =>
+      article({ title, brand: 'Hero', names: [title], displacementCc: 223 });
+    expect(
+      toBikes(none, [
+        karizma('Hero Karizma ZMR'),
+        karizma('Hero Honda Karizma ZMR'),
+      ]),
+    ).toHaveLength(1);
+    // Con la cilindrada sola no se sabe si son la misma.
+    const unknown = (title: string) => ({ ...karizma(title), specs: {} });
+    expect(
+      toBikes(none, [unknown('Hero Alpha'), unknown('Hero Beta')]),
+    ).toHaveLength(2);
   });
 
   it('no publica una moto sin nombre ni una ficha sin datos', () => {

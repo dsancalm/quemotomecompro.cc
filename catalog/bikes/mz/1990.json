@@ -170,6 +170,8 @@
   "specs": {
    "displacementCc": 660,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 196,
    "wheelbaseMm": 1420
@@ -186,6 +188,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MZ Skorpion",
+    "url": "https://en.wikipedia.org/wiki/MZ_Skorpion",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): MZ Skorpion",
+    "url": "https://fr.wikipedia.org/wiki/MZ_Skorpion",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
