@@ -74,7 +74,7 @@ const NOT_THAN = '\\b(?! (?:que|de (?:consumo|gasolina))\\b)';
 
 export const RULES: Rule[] = [
   [
-    `${THE_MOST}potentes?${NOT_THAN}`,
+    `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
     [most('powerKw', 'max', 'La más potente')],
   ],
   [
@@ -82,7 +82,7 @@ export const RULES: Rule[] = [
     [most('topSpeedKmh', 'max', 'La más rápida')],
   ],
   [
-    `${THE_MOST}liger[ao]s?${NOT_THAN}`,
+    `${THE_MOST}liger[ao]s?${NOT_THAN}|\\b(?:menos|menor) peso${NOT_THAN}`,
     [most('weightKg', 'min', 'La más ligera')],
   ],
   [
@@ -126,7 +126,7 @@ export const RULES: Rule[] = [
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
-    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\bque menos (?:gast|consum)[a-z]*',
+    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\b(?:minimo|menor) consumo|\\bque menos (?:gast|consum)[a-z]*',
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
@@ -134,7 +134,7 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bmenos pesad[ao]s?\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bmenos pesad[ao]s?\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
@@ -145,6 +145,7 @@ export const RULES: Rule[] = [
     '\\b(?:muy |mas )?(?:potentes?|rapidas?|veloz|veloces)\\b|\\bmucha potencia\\b|\\bcorra mucho\\b',
     [prefer('powerKw', 150, 30, 'Potente')],
   ],
+  ['\\b(?:mucho|buen) par\\b', [prefer('torqueNm', 120, 40, 'Mucho par')]],
   ['\\bautonomia\\b', [prefer('rangeKm', 450, 150, 'Mucha autonomía', 3)]],
   [
     '\\b(?:gran )?deposito(?: grande)?\\b',
@@ -158,7 +159,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno (?:me )?(?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
   ],
   [
@@ -275,7 +276,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,

@@ -82,6 +82,7 @@ describe('comparar', () => {
       'Z900',
       'CB650R',
     ]);
+    expect(compared('r1 vs z900 vs cb650r y no la mt07')).toHaveLength(3);
     expect(compared('cual gasta menos la z900 o la mt07')).toHaveLength(2);
   });
 
@@ -257,6 +258,26 @@ describe('comparar', () => {
     expect(
       compare('cb650r vs z900 la mas potente').summary.join(' '),
     ).toContain('encaja mejor la Kawasaki Z900');
+  });
+
+  it('no elige ninguna si falta el dato que decide', () => {
+    const catalog = ['AAA300', 'BBB300'].map((model, i) =>
+      like('Honda', model, { specs: { powerKw: 20 + i } }),
+    );
+    const summary = compare(
+      'aaa300 vs bbb300, cual gasta menos',
+      catalog,
+    ).summary.join(' ');
+    expect(summary).toContain('Para «Consumo bajo» no puedo elegir');
+    expect(summary).not.toContain('encaja mejor');
+  });
+
+  it('«la de 2025» es otra generación de la moto ya citada', () => {
+    expect(
+      compare('compara la z900 de 2018 con la de 2025').bikes.map(
+        ({ yearFrom }) => yearFrom,
+      ),
+    ).toEqual([2017, 2025]);
   });
 
   it('resume las diferencias con los datos del catálogo', () => {

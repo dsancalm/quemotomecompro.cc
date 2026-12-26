@@ -39,7 +39,7 @@ const isSizeToPrice = (min: number, max: number) => min < 1000 && max >= 1500;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|tampoco|excepto|salvo|odio|(?<!\\b(?:gast|consum|pes)[a-z]* )menos)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con|mejor|experiencia|(?:gast|consum)[a-z]*)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
+  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|tampoco|excepto|salvo|odio|(?<!\\b(?:gast|consum|pes)[a-z]* )menos)(?: (?:es|sea|seria|l[ao] (?:quiero|usar[eia]+|voy a usar)) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con|mejor|experiencia|(?:gast|consum)[a-z]*)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
 
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
@@ -62,7 +62,8 @@ export class Reader {
     // "No quiero scooter" y "scooter no".
     if (this.take(`${NOT}(?:${pattern})|(?:${pattern}) no ?(?=[,.;|]|$)`))
       return 'rejected';
-    return this.take(pattern) && 'wanted';
+    while (this.take(pattern));
+    return 'wanted';
   }
 
   /** Una cantidad con su unidad, aunque sus límites vayan sueltos: "más de 600 cc y menos de 900 cc". */

@@ -354,6 +354,59 @@ describe('lo que se entiende de una descripción', () => {
       'moto de 125 para mi hijo de 16',
       ['Carnet A1, por la edad', 'Cilindrada: de 113 a 138 cc'],
     ],
+    [
+      'naked hasta 5000 euros a partir de 2018',
+      [`${PRICE}: hasta 5000 €`, 'Tipo: naked', 'Desde 2018'],
+    ],
+    [
+      'que no cueste mucho y sea de 125',
+      ['Precio bajo', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    [
+      'presupuesto ajustado para una 125',
+      ['Precio bajo', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    [
+      'asiento bajo y de 650',
+      ['Asiento bajo', 'Peso contenido', 'Cilindrada: de 585 a 715 cc'],
+    ],
+    ['no busco una 125', ['No: Cilindrada: 125 cc']],
+    [
+      'no quiero una 125 la quiero de 500',
+      ['No: Cilindrada: 125 cc', 'Cilindrada: de 450 a 550 cc'],
+    ],
+    [
+      'no quiero una 125 o una 250',
+      ['No: Cilindrada: 125 cc', 'No: Cilindrada: 250 cc'],
+    ],
+    [
+      'no me gustan la mt07 y la z900, busco una naked',
+      ['Tipo: naked', 'Que no sea «mt07»', 'Que no sea «z900»'],
+    ],
+    ['naked que no sea la Yamaha MT-07', ['Tipo: naked', 'Que no sea «mt07»']],
+    ['mi moto actual es una CB500F y busco una trail', ['Tipo: trail']],
+    ['trail, no hace falta cardan', ['Tipo: trail']],
+    ['naked, no necesito ABS', ['Tipo: naked']],
+    [
+      'me da igual la marca naked de 600 cc',
+      ['Cilindrada: de 540 a 660 cc', 'Tipo: naked'],
+    ],
+    ['menos de mil quinientos euros', [`${PRICE}: hasta 1500 €`]],
+    [
+      '4000 euros maximo 125',
+      [`${PRICE}: hasta 4000 €`, 'Cilindrada: hasta 125 cc'],
+    ],
+    [
+      'no quiero gastar mas de 2500 euros ni que consuma mas de 3 litros',
+      ['Consumo: hasta 3 l/100 km', `${PRICE}: hasta 2500 €`],
+    ],
+    ['naked, no la usare para viajar', ['Tipo: naked']],
+    ['moto con mucho par', ['Mucho par']],
+    ['la moto con mas caballos', ['La más potente']],
+    ['la moto con menos peso', ['La más ligera']],
+    ['menos de mil euros', [`${PRICE}: hasta 1000 €`]],
+    ['naked de 0 a 100 en 2,9 segundos', ['Tipo: naked']],
+    ['scooter con baul de 40 litros', ['Tipo: scooter']],
     ['que no baje de 100 cv', ['Potencia: desde 100 CV']],
     ['que no baje de 600cc ni pase de 900', ['Cilindrada: de 600 a 900 cc']],
     [

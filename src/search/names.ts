@@ -218,7 +218,7 @@ export function findModel(
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>
-  /\b(?:no (?:quiero|busco|sea|es|me (?:gustan?|convencen?))|pero no|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|excepto|salvo|odio)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|excepto|salvo|odio)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
   );
 

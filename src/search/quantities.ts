@@ -44,10 +44,15 @@ interface Quantity {
 const KM = '(?:km|kms|kilometros)(?! ?/| por hora)';
 const LITRES = '(?:l|litros?)';
 const KILOS = '(?:kg|kilos|kilogramos)\\b';
-const PER_100 = `${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b`;
+/** Nadie gasta 40 litros: serán los de un baúl. */
+const UP_TO_19 = '(?<=(?<![\\d.])1?\\d(?:\\.\\d+)? ?)';
+const PER_100 = `${UP_TO_19}(?:${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b)`;
 /** El número no lleva detrás ninguna unidad. */
 const NO_UNIT = '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en)\\b)[a-z€])';
 const SEAT = `(?:asiento|sillin)${GAP}`;
+/** En "asiento bajo y de 650", el número ya no es del asiento. */
+const SEAT_ALONE =
+  '(?:asiento|sillin)(?:(?! (?:baj|alt|y|para)[a-z]*)[^|\\d,])*?';
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
@@ -150,7 +155,7 @@ const QUANTITIES: Quantity[] = [
     unit: `(?<=[6-9]\\d\\d)${NO_UNIT}`,
     symbol: 'mm',
     exact: atMost,
-    before: SEAT,
+    before: SEAT_ALONE,
   },
   {
     spec: 'seatHeightMm',
@@ -180,7 +185,8 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'priceEur',
-    unit: '(?<=\\d{3})(?![\\d.])',
+    // Con menos cifras es una cilindrada: "que no cueste mucho y sea de 125".
+    unit: '(?<=\\d{4})(?![\\d.])',
     symbol: '€',
     exact: atMost,
     before: `(?:(?:presupuesto|precio|cueste|gastar(?:me)?)${GAP}|\\bpor (?:unos )?)`,
@@ -226,7 +232,7 @@ export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
   );
 
 const REJECTED_NUMBER =
-  '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))';
+  '\\b(?:no (?:quiero|busco|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|(?:eur[a-z]*|k[a-z]*|c[a-z]*|n?m|mm|milimetros|metros|l|litros|a)\\b))';
 
 /** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
 export function readRejectedNumbers(reader: Reader): Criterion[] {

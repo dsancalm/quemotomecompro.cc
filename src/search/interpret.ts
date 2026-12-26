@@ -71,13 +71,30 @@ function readRules(reader: Reader): Criterion[] {
 /** Un número corto tras el nombre es parte de él, salvo que cuente algo. */
 const OTHER_NUMBER = /^\d\d?\b(?! ?(?:plazas|cilindros|velocidades|marchas)\b)/;
 
+/** El nombre va justo detrás de otro que se rechaza: "no me gustan la MT-07 y la Z900". */
+const SAME_LIST = /\|(?: (?:y|o|ni))?(?: (?:las?|una?))?$/;
+
+/** "Que no sea la Yamaha MT-07" rechaza ese modelo, no la marca. */
+function unbrandRejected(
+  text: string,
+  brand: string,
+  catalog: IndexedBike[],
+): string {
+  const [before = '', ...after] = text.split(new RegExp(brandPattern(brand)));
+  if (!isRejected(before.trimEnd())) return text;
+  const model = findModel(after.join(brand), catalog, { brands: [brand] });
+  return model && !model.before ? before.trimEnd() + after.join(brand) : text;
+}
+
 /** Las marcas y los modelos citados, para pedirlos o para rechazarlos. */
 function readNames(reader: Reader, catalog: IndexedBike[]) {
   const brands: string[] = [];
   const excludedBrands: string[] = [];
   for (const brand of findBrands(reader.rest, catalog)) {
+    reader.rest = unbrandRejected(reader.rest, brand, catalog);
     const wish = reader.takeWish(brandPattern(brand));
-    (wish === 'rejected' ? excludedBrands : brands).push(brand);
+    if (wish === 'wanted') brands.push(brand);
+    if (wish === 'rejected') excludedBrands.push(brand);
   }
   const criteria: Criterion[] = [];
   let named: IndexedBike[] | undefined;
@@ -91,6 +108,7 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
     if (isOther) break;
     if (
       isRejected(before) ||
+      (criteria.length && SAME_LIST.test(before)) ||
       bikes.some(({ brand }) => excludedBrands.includes(brand))
     )
       criteria.push(isNotNamed(name, bikes));
@@ -106,7 +124,11 @@ const meaningful = (rest: string) =>
     .map((part) =>
       part
         .split(' ')
-        .filter((word) => word.length > 2 && !isFiller(word))
+        .filter(
+          (word) =>
+            (word.length > 2 || /[a-z]\d|\d[a-z]/.test(word)) &&
+            !isFiller(word),
+        )
         .join(' '),
     )
     .filter(Boolean);

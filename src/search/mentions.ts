@@ -23,6 +23,10 @@ interface Mentions {
   unknown: string[];
   /** El texto que no es el nombre de ninguna moto. */
   rest: string[];
+  /** La última moto citada, para entender "la de 2025". */
+  last?: string;
+  /** Lo último que se ha leído es una moto que no se quiere. */
+  isRejecting?: boolean;
 }
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
@@ -94,8 +98,13 @@ function readMentions(
 
   readMentions(before, catalog, found);
   const [likeliest] = bikes;
-  // La que no se quiere no entra en la comparativa.
-  if (likeliest && !isRejected(before.replace(/ ?\|$/, ''))) {
+  const lead = before.replace(/ ?\|$/, '');
+  // La que no se quiere no entra en la comparativa, ni las que van en la misma lista.
+  found.isRejecting =
+    isRejected(lead) ||
+    Boolean(found.isRejecting && /^(?:las?|una?)?$/.test(lead.trim()));
+  if (likeliest && !found.isRejecting) {
+    found.last = `${likeliest.brand} ${match.name}`;
     const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
@@ -141,6 +150,10 @@ const clean = (text: string) =>
     .filter((word) => !isFiller(word))
     .join(' ');
 
+/** "La Z900 de 2018 con la de 2025". */
+const SAME_IN_OTHER_YEAR =
+  /^ *(?:la|una) (?:del? )?(?:ano )?((?:19|20)\d\d) *$/;
+
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const found: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
   const names = text
@@ -152,7 +165,14 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     });
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
-    for (const part of side.split(PARTS)) readMentions(part, catalog, found);
+    for (const part of side.split(PARTS)) {
+      const [, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
+      readMentions(
+        year && found.last ? `${found.last} ${year}` : part,
+        catalog,
+        found,
+      );
+    }
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }

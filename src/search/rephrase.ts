@@ -1,12 +1,12 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
 import { brandPattern, brandsIn } from './names';
-import { MAX, MIN } from './reader';
+import { MAX, MIN, YEAR } from './reader';
 import { CATEGORY_WORDS } from './vocabulary';
 
 /** "No pese más de" es un tope; en "no quiero scooter por menos de" se niega otra cosa. */
 const NEGATED_LIMIT = new RegExp(
-  `\\b(?:no|nada|sin)((?: (?!(?:por|con|para|y|pero|electric[ao]s?|${CATEGORY_WORDS.map(([, words]) => words).join('|')})\\b)[a-z]+){0,3}?) (mas|menos) de\\b`,
+  `\\b(?:no|nada|sin|ni)((?: (?!(?:por|con|para|y|pero|electric[ao]s?|${CATEGORY_WORDS.map(([, words]) => words).join('|')})\\b)[a-z]+){0,3}?) (mas|menos) de\\b`,
   'g',
 );
 
@@ -18,7 +18,7 @@ const withoutDoubts = (text: string) =>
       '|',
     )
     .replace(
-      /\b(?:no (?:(?:me )?(?:hace falta|importa(?:ria)?)|necesito)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?) (?:que|el|la)\b(?: (?!(?:y|pero|para|quiero|busco)\b)[a-z\d]+)*/g,
+      /\b(?:no (?:(?:me )?(?:hace falta|importa(?:ria)?)|necesito)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?)\b(?! (?:mucha|tanta|mas|menos)\b)(?: (?:que|sea|tenga|el|la|los|las|una?|muy|con|de))*(?:(?: ni)? (?!(?:y|pero|para|con|quiero|busco)\b)[a-z\d]+)?(?: ni [a-z\d]+)*/g,
       '|',
     );
 
@@ -43,11 +43,15 @@ const LAST_LIMIT = new RegExp(
   'g',
 );
 
-/** "Al menos 70 cv pero no más de 100": el segundo límite va en la misma unidad, salvo que parezca un precio. */
+/** "Al menos 70 cv pero no más de 100": el segundo límite va en la misma unidad, salvo que parezca un precio o un año. */
 const repeatUnits = (text: string) =>
   text.replace(LAST_LIMIT, (all, value, unit, link, limit) => {
     const isPrice = Number(limit) > 1500 && !/€|euros/.test(unit);
-    return isPrice || Number(limit) > Number(value) * 4
+    const isYear = new RegExp(`^${YEAR}$`).test(limit);
+    return isPrice ||
+      isYear ||
+      Number(limit) > Number(value) * 4 ||
+      Number(limit) * 4 < Number(value)
       ? all
       : `${value} ${unit}${link}${limit} ${unit}`;
   });
@@ -78,7 +82,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(AGE, '|')
     .replace(
-      /\bpeso (?:unos )?(?:[3-9]\d|1[0-2]\d)\b(?: ?(?:kg|kilos))?|\b\d+ ?(?:%|(?:min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
+      /\bpeso (?:unos )?(?:[3-9]\d|1[0-2]\d)\b(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
       '|',
     );
 
@@ -122,10 +126,17 @@ const withoutOtherBikes = (text: string) =>
       '| ',
     )
     .replace(
-      /\b(?:tengo|tenia|tuve|vendo|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|[^,.;|]*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a una?|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
+      /\b(?:tengo|tenia|tuve|vendo|conduzco|mi moto (?:actual |de ahora )?es|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|[^,.;|]*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a una?|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
       (words) =>
         /^(?:como|parecid|alternativ)/.test(words) ? '| parecido ' : '| ',
     );
+
+/** "No quiero una 125 o una 250" rechaza las dos. */
+const spreadToNumbers = (text: string) =>
+  text.replace(
+    /(\b(?:no (?:quiero|busco|sea|me gustan?)|ni)(?: [a-z]+){0,3} \d{2,4}(?: ?cc)?)(?:,| (?:o|y)) (?=(?:una?|las?|de) \d)/g,
+    '$1 ni ',
+  );
 
 /** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
 function spreadNegation(text: string, catalog: IndexedBike[]): string {
@@ -156,6 +167,7 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
     spellOutDisplacement,
     withoutAlternatives,
     withoutOtherBikes,
+    spreadToNumbers,
   ];
   return spreadNegation(
     steps.reduce((written, step) => step(written), text),

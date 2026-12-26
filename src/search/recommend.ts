@@ -177,25 +177,34 @@ export function recommend(
   };
 }
 
-/** Cuál de las motos comparadas responde mejor a lo que además se pide. */
+/** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
 export function chooseFor(criteria: Criterion[], bikes: IndexedBike[]): string {
-  const ranked = bikes.map((bike) => rank(bike, criteria)).sort(byFit);
+  const known = criteria.filter(({ score }) =>
+    bikes.every((bike) => score(bike) !== undefined),
+  );
+  const unknown = criteria.filter((criterion) => !known.includes(criterion));
+  const list = (items: Criterion[]) =>
+    joinList(items.map(({ label }) => `«${label}»`));
+  const ranked = bikes.map((bike) => rank(bike, known)).sort(byFit);
   const [first, second] = ranked;
-  if (!first || !second) return '';
-  const wishes = joinList(criteria.map(({ label }) => `«${label}»`));
   const isTie =
-    first.distance === second.distance &&
-    first.extreme === second.extreme &&
-    first.score === second.score;
-  const unmet = ranked.flatMap(({ bike, misses }) =>
+    first?.distance === second?.distance &&
+    first?.extreme === second?.extreme &&
+    first?.score === second?.score;
+  const sentences = ranked.flatMap(({ bike, misses }) =>
     misses.length ? [`${fullName(bike)}: ${misses.join('; ')}.`] : [],
   );
-  return [
-    isTie
-      ? `Para ${wishes} no hay una que destaque.`
-      : `Para ${wishes} encaja mejor la ${fullName(first.bike)}.`,
-    ...unmet,
-  ].join(' ');
+  if (unknown.length)
+    sentences.push(
+      `Para ${list(unknown)} no puedo elegir: falta el dato de alguna.`,
+    );
+  if (first && known.length)
+    sentences.unshift(
+      isTie
+        ? `Para ${list(known)} no hay una que destaque.`
+        : `Para ${list(known)} ${first.distance ? 'se acerca más' : 'encaja mejor'} la ${fullName(first.bike)}.`,
+    );
+  return sentences.join(' ');
 }
 
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [

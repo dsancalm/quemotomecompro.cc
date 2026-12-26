@@ -33,25 +33,30 @@ const NUMBER_WORD = new RegExp(
 
 /** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
 export function normalize(text: string): string {
-  return text
-    .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
-    .replace(/\b(\d+) mil (?=[1-9]00\b(?! ?c))/g, '$1')
-    .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
-    .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
-    .replace(/\b(\d{1,2}),(\d{3})(?!\d)/g, '$1$2')
-    .replace(/(\d),(\d)/g, '$1.$2')
-    .replace(THOUSANDS_RANGE, (all, from, link, to) =>
-      Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
-    )
-    .replace(
-      /(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b/g,
-      (_, thousands) => `${thousands * 1000}`,
-    )
-    .replace(/\s+/g, ' ')
-    .trim();
+  return (
+    text
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
+      // "Dos mil quinientos", "mil doscientos" y "mil euros".
+      .replace(/\b(\d+) mil (?=[1-9]00\b(?! ?c))/g, '$1')
+      .replace(/(?<!\d ?)\bmil (?=[1-9]00\b)/g, '1')
+      .replace(/(?<!\d ?)\bmil(?= ?(?:€|euros))/g, '1000')
+      .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
+      .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
+      .replace(/\b(\d{1,2}),(\d{3})(?!\d)/g, '$1$2')
+      .replace(/(\d),(\d)/g, '$1.$2')
+      .replace(THOUSANDS_RANGE, (all, from, link, to) =>
+        Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
+      )
+      .replace(
+        /(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b/g,
+        (_, thousands) => `${thousands * 1000}`,
+      )
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
 }
 
 /** Trozos de letras o de cifras: "MT-07" y "mt7" dan ["mt", "7"]. */
