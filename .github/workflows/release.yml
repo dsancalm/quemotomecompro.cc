@@ -39,6 +39,15 @@ jobs:
       - if: steps.catalogo.outcome == 'failure'
         run: echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
 
+      # El modelo se ejecuta aquí mismo: las fotos no salen a ningún servicio.
+      - name: Tapar las matrículas de las fotos nuevas
+        run: |
+          mapfile -t photos < <(git ls-files --others --modified --exclude-standard public/photos)
+          if [ ${#photos[@]} -eq 0 ]; then exit 0; fi
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet 'open-image-models[onnx]==0.6.0' pillow==13.0.0
+          "$RUNNER_TEMP/venv/bin/python" scripts/tapar_matriculas.py "${photos[@]}"
+
       - run: npm test
       - run: npm run build
 
