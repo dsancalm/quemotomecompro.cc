@@ -54,8 +54,9 @@ const faces = indexed
 </Base>
 
 <script>
+  /** Sin acentos, espacios ni guiones: «harley davidson» es Harley-Davidson. */
   const plain = (text: string | null | undefined) =>
-    (text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    (text ?? '').normalize('NFD').replace(/[^\p{L}\d]/gu, '').toLowerCase();
   const input = document.querySelector<HTMLInputElement>('#filter');
   const brands = [...document.querySelectorAll<HTMLElement>('.brands li')];
   const none = document.querySelector('.none');
@@ -63,7 +64,7 @@ const faces = indexed
   if (panel) panel.hidden = false;
 
   function filter() {
-    const asked = plain(input?.value.trim());
+    const asked = plain(input?.value);
     for (const brand of brands)
       brand.hidden = !plain(brand.querySelector('a')?.textContent).includes(asked);
     if (none)

@@ -15,12 +15,12 @@ import { COVER, DUELS, TYPE_FACES, WALK } from '~/home/picks';
 import { listShortcuts, typeShortcuts } from '~/home/shortcuts';
 import Base from '~/layouts/Base.astro';
 import { fullName } from '~/search/bikes';
-import { catalogVersion } from './catalogo.json';
+import { catalogVersion } from './indice.json';
 
 const BRANDS_SHOWN = 24;
 
 const base = import.meta.env.BASE_URL;
-const indexUrl = `${base}catalogo.json?v=${catalogVersion}`;
+const indexUrl = `${base}indice.json?v=${catalogVersion}`;
 const byId = new Map(indexed.map((bike) => [bike.id, bike]));
 const pick = (ids: string[]) => ids.map((id) => byId.get(id) as IndexedBike);
 const cover = byId.get(COVER) as IndexedBike;

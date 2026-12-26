@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cardFigures, type FigureSpec, figureOf } from '~/bike/figures';
-import { CATEGORY_NAMES } from '~/catalog/specs';
+import { CATEGORY_NAMES, isInapplicable } from '~/catalog/specs';
 import { markButtons } from '~/garage';
 import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
@@ -206,7 +206,10 @@ export default function Recommendations({ result, baseUrl }: Props) {
                       )}
                       {columns.map((key) => (
                         <td key={key} data-order={key === order}>
-                          {figureOf(key, bike)?.value ?? 'Sin dato'}
+                          {figureOf(key, bike)?.value ??
+                            (isInapplicable(key, bike.fuel)
+                              ? 'No aplica'
+                              : 'Sin dato')}
                         </td>
                       ))}
                       {isPartial && (

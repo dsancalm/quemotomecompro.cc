@@ -77,7 +77,10 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
 
 it('la que se quita de una comparativa sale también de la barra', () => {
   for (const name of NAMES.slice(0, 3)) button(name).click();
-  unpark('Z650');
+  // Al quitarla de una que ha llegado por un enlace, lo apartado no se toca.
+  unpark('Z650', ['Z650', 'CB650R', 'Trident 660']);
+  expect(go().textContent).toBe('Comparar 3');
+  unpark('Z650', NAMES.slice(0, 3));
   expect(go().textContent).toBe('Comparar 2');
   expect(button('Z650').ariaPressed).toBe('false');
 });

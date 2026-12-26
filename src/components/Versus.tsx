@@ -1,4 +1,4 @@
-import { type CSSProperties, useId, useState } from 'react';
+import { type CSSProperties, useId, useRef, useState } from 'react';
 import { versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
 import { versionOf } from '~/catalog/names';
@@ -37,25 +37,31 @@ function Adder({
   const [text, setText] = useState('');
   const id = useId();
   const words = text.split(/\s+/).map(squash).filter(Boolean);
-  /** Palabras que están tal cual: con «r1», la YZF-R1 va antes que la SR125. */
-  const exact = (bike: IndexedBike) => {
-    const parts = describe(bike)
-      .split(/[^\p{L}\d]+/u)
-      .map(squash);
-    return words.filter((word) => parts.includes(word)).length;
-  };
+  // Se prepara con la primera letra: hacerlo con cada una atasca un móvil lento.
+  const names =
+    useRef<{ bike: IndexedBike; name: string; parts: string[] }[]>(null);
+  if (words.length)
+    names.current ??= catalog.map((bike) => {
+      const parts = describe(bike)
+        .split(/[^\p{L}\d]+/u)
+        .map(squash);
+      return { bike, name: parts.join(''), parts };
+    });
   const offered = words.length
-    ? catalog
-        .filter((bike) => {
-          const name = squash(describe(bike));
-          return words.every((word) => name.includes(word));
-        })
+    ? (names.current ?? [])
+        .filter(({ name }) => words.every((word) => name.includes(word)))
+        .map(({ bike, parts }) => ({
+          bike,
+          // Palabras que están tal cual: con «r1», la YZF-R1 va antes que la SR125.
+          exact: words.filter((word) => parts.includes(word)).length,
+        }))
         .sort(
           (a, b) =>
-            exact(b) - exact(a) ||
-            (b.registrations ?? 0) - (a.registrations ?? 0),
+            b.exact - a.exact ||
+            (b.bike.registrations ?? 0) - (a.bike.registrations ?? 0),
         )
         .slice(0, OFFERED)
+        .map(({ bike }) => bike)
     : [];
 
   return (
@@ -119,7 +125,7 @@ export default function Versus({
 
   const adder = bikes.length < MAX_COMPARED && (
     <Adder
-      key={bikes.length}
+      key={bikes.map(({ id }) => id).join()}
       catalog={catalog.filter((bike) => !bikes.includes(bike))}
       onAdd={(bike) => {
         park(
@@ -156,7 +162,10 @@ export default function Versus({
                     if (event.ctrlKey || event.metaKey || event.shiftKey)
                       return;
                     event.preventDefault();
-                    unpark(bike.id);
+                    unpark(
+                      bike.id,
+                      bikes.map(({ id }) => id),
+                    );
                     onNavigate(event.currentTarget.href);
                   }}
                 >

@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets';
-import { catalogVersion } from '~/pages/catalogo.json';
+import { catalogVersion } from '~/pages/indice.json';
 import { MAX_COMPARED } from '~/search/compare';
 import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
@@ -196,7 +196,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
       <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>
-    <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}catalogo.json?v=${catalogVersion}`}>
+    <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
       <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
       <a href={base}>Comparar</a>
       <button type="button" data-empty>Vaciar</button>

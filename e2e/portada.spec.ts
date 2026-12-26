@@ -35,6 +35,18 @@ test('con el tabulador se ve siempre la moto enfocada del paseo', async ({
   }
 });
 
+// Sin autor ni licencia, las fotos de Commons no se pueden publicar.
+test('las fotos de los tipos llevan su autor y su licencia', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const credits = page.locator('.types .credits');
+  await expect(credits.getByRole('link')).toHaveCount(12);
+  await expect(credits).toContainText(
+    /^\s*Fotos: (?:[^()]+ \([^()]+, (?:CC [^()]+|dominio público)\)(?:, )?){12}/,
+  );
+});
+
 test('las flechas pasean por los años', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el móvil el paseo se arrastra con el dedo.');
   await page.goto('./');

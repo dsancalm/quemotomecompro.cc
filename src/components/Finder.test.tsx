@@ -370,6 +370,17 @@ describe('Finder', () => {
     );
   });
 
+  it('en la tabla, lo que una eléctrica no tiene no pasa por un dato que falta', async () => {
+    start(async () => Response.json(toColumns(testBikes)));
+    search('scooter eléctrico');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Tabla' }));
+    const row = screen.getByRole('row', { name: /CE 04/ });
+    const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
+    // Cilindrada y consumo no existen; el precio sí, y no se sabe.
+    expect(cells.filter((text) => text === 'No aplica')).toHaveLength(2);
+    expect(cells.filter((text) => text === 'Sin dato')).toHaveLength(1);
+  });
+
   it('al volver a la búsqueda, la tabla sigue con la más potente delante', async () => {
     start(async () => Response.json(toColumns(testBikes)));
     search('naked');

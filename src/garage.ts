@@ -42,19 +42,23 @@ function write(parked: Parked[]) {
   }
 }
 
-/** La que se quita de una comparativa deja también su hueco de la barra. */
-export function unpark(id: string) {
-  write(read().filter((bike) => bike.id !== id));
+/** Una comparativa que llega por un enlace no toca lo apartado. */
+const isParked = (compared: string[], parked: Parked[]) =>
+  parked.length === compared.length &&
+  parked.every(({ id }) => compared.includes(id));
+
+/** La que se quita de la comparativa de la barra deja también su hueco. */
+export function unpark(gone: string, compared: string[]) {
+  const parked = read();
+  if (!isParked(compared, parked)) return;
+  write(parked.filter(({ id }) => id !== gone));
   dispatchEvent(new Event('storage'));
 }
 
 /** La que se añade a la comparativa de la barra ocupa también el suyo. */
 export function park(bike: Parked, compared: string[]) {
   const parked = read();
-  const isSame =
-    parked.length === compared.length &&
-    parked.every(({ id }) => compared.includes(id));
-  if (!isSame) return;
+  if (!isParked(compared, parked)) return;
   write([...parked, bike]);
   dispatchEvent(new Event('storage'));
 }

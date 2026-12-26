@@ -45,6 +45,13 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
   await page.waitForURL('**/marcas/');
   expect(await violations(page)).toEqual([]);
+  // Casi nadie escribe el guion.
+  const box = page.getByLabel('Buscar una marca');
+  await box.fill('harley davidson');
+  await expect(
+    page.locator('.brands').getByRole('link', { name: 'Harley-Davidson' }),
+  ).toBeVisible();
+  await box.fill('');
   await page
     .locator('.brands')
     .getByRole('link', { name: `${older?.brand}`, exact: true })

@@ -166,7 +166,7 @@ test('con el catálogo lento se ve que está buscando', async ({ page }) => {
   const ready = new Promise<void>((resolve) => {
     respond = resolve;
   });
-  await page.route('**/catalogo.json*', async (route) => {
+  await page.route('**/indice.json*', async (route) => {
     await ready;
     await route.continue();
   });

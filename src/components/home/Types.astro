@@ -1,4 +1,6 @@
 ---
+import { describeLicense } from '~/catalog/licenses';
+import { photoAuthor } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import BikeShot from '~/components/BikeShot';
@@ -11,24 +13,39 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL;
+const { types, faces } = Astro.props;
+const shown = types.map(({ bikes, ...type }) => ({
+  ...type,
+  face:
+    [...faces, ...bikes].find(
+      ({ category, photo }) => category === type.type && photo?.cutout,
+    ) ?? bikes[0],
+}));
+const credited = shown.flatMap(({ face }) =>
+  face?.photo ? { ...face, photo: face.photo } : [],
+);
 ---
 
 <nav class="types" id="tipos" aria-label="Motos por tipo">
   <ul class="arriving">
     {
-      Astro.props.types.map(({ type, title, query, total, bikes }) => {
-        const face = [...Astro.props.faces, ...bikes].find(({ category, photo }) => category === type && photo?.cutout) ?? bikes[0];
-        return (
-          <li>
-            <a href={`${base}?${new URLSearchParams({ q: query })}`}>
-              {face && <span class="face" aria-hidden="true"><BikeShot bike={face} baseUrl={base} /></span>}
-              <span class="name">{title} <small>{formatNumber(total)}<span class="sr-only"> motos</span></small></span>
-            </a>
-          </li>
-        );
-      })
+      shown.map(({ title, query, total, face }) => (
+        <li>
+          <a href={`${base}?${new URLSearchParams({ q: query })}`}>
+            {face && <span class="face" aria-hidden="true"><BikeShot bike={face} baseUrl={base} /></span>}
+            <span class="name">{title} <small>{formatNumber(total)}<span class="sr-only"> motos</span></small></span>
+          </a>
+        </li>
+      ))
     }
   </ul>
+  <p class="credits">
+    {
+      credited.map(({ id, model, photo }, index) => (
+        <>{index ? ', ' : 'Fotos: '}<a href={`${base}motos/${id}/`}>{model}</a> ({photoAuthor(photo.author)}, {describeLicense(photo.license).name})</>
+      ))
+    }{credited.some(({ photo }) => photo.isShared) && '. Alguna puede ser de otra generación o versión'}
+  </p>
 </nav>
 <style>
   ul {
@@ -39,7 +56,19 @@ const base = import.meta.env.BASE_URL;
     padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
   }
 
-  a {
+  .credits {
+    padding: 0.75rem var(--gutter) 0;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  li a {
     position: relative;
     display: block;
 
