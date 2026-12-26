@@ -6,6 +6,7 @@ import {
   isNoneOf,
   isNotBoth,
   isNotNamed,
+  isNotOfBrand,
   isOfBrand,
   isOneOf,
   joinChoices,
@@ -319,11 +320,14 @@ function read(
     name: must.name ?? wished.name,
     criteria: [
       ...must.criteria,
-      ...[...brands, ...wished.criteria]
+      ...[
+        ...brands,
+        ...wished.excludedBrands.map(isNotOfBrand),
+        ...wished.criteria,
+      ]
         .filter(({ label }) => !must.criteria.some((it) => it.label === label))
         .map(soften),
     ],
-    excludedBrands: [...must.excludedBrands, ...wished.excludedBrands],
     unsupported: [...must.unsupported, ...wished.unsupported],
     refused: [...must.refused, ...wished.refused],
     ignored: [...must.ignored, ...wished.ignored],

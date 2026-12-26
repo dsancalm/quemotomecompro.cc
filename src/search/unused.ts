@@ -13,6 +13,8 @@ const ABOUT_SOMETHING_ELSE = [
   /\b(?:peso|pesa|aguante) \d+|\b\d+ ?(?:kg|kilos) de (?:piloto|peso mio)\b/g,
   /\b(?:carnet|saque)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
   /\b(?:tengo|tenia|tuve|vengo de|vend[io]|cambio de|cambiar|llevo|llevaba|he (?:tenido|llevado)|antes|pensaba en|jubilar|mi)\b(?! (?:de )?\d| (?:[a-z]+ )?\d+ ?cc| [a-z]+ \d{3}\b)[^,.;|]*?(?=[,.;|]| (?:y|pero|ahora|por|a) |$)/g,
+  // El año de la de referencia elige su generación.
+  /\b(?:que|como|parecid[oa]s? a) (?:la|una?) [^,.;|]*? del? (?:19|20)\d\d\b/g,
   /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
   /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|cumpleanos|%)(?![a-z])/g,
   /\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,

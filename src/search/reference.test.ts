@@ -58,6 +58,40 @@ describe('con otra moto como medida', () => {
     );
   });
 
+  it('dar el salto desde la que se tiene pide más potencia', () => {
+    expect(
+      criteriaFor('vengo de una mt07 y quiero dar el salto, hasta 120 cv'),
+    ).toContainEqual(
+      expect.stringContaining('Más potente que la Yamaha MT-07'),
+    );
+  });
+
+  it('con el A2 se mantiene el tamaño de la que se cita', () => {
+    expect(criteriaFor('naked con el a2, tipo mt07')).toContainEqual(
+      expect.stringContaining('Cilindrada parecida a la de la Yamaha MT-07'),
+    );
+  });
+
+  it('la medida es la generación del año que se dice', () => {
+    const old = like('Kawasaki', 'Z900', {
+      yearFrom: 1972,
+      yearTo: 1976,
+      specs: { weightKg: 250 },
+    });
+    const recent = like('Kawasaki', 'Z900', {
+      yearFrom: 2017,
+      yearTo: 2026,
+      specs: { weightKg: 212 },
+    });
+    expect(
+      answer('más ligera que la z900 de 1975', [recent, old]),
+    ).toMatchObject({
+      criteria: expect.arrayContaining([
+        'Más ligera que la Kawasaki Z900: menos de 250 kg',
+      ]),
+    });
+  });
+
   it('la que se quiere sustituir no se recomienda', () => {
     expect(matching('sustituta para mi mt07')).not.toContain('MT-07');
   });

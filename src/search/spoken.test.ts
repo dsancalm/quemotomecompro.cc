@@ -429,6 +429,22 @@ describe('como lo dice quien no sabe de motos', () => {
       ['Carnet A2', 'Potencia propia del A2', 'Precio bajo'],
     ],
     ['moto para mi madre, no quiere scooter', ['Que no sea scooter']],
+    [
+      'vengo de scooter y quiero una con marchas',
+      ['Con marchas: que no sea scooter'],
+    ],
+    [
+      'maxiscooter 1 cilindro',
+      ['Tipo: scooter', 'Un cilindro', 'Cilindrada: desde 250 cc'],
+    ],
+    [
+      'naked, que el asiento no este a mas de 800 mm',
+      ['Altura del asiento: hasta 800 mm', 'Tipo: naked'],
+    ],
+    [
+      'naked, si puede ser que no sea honda',
+      ['Tipo: naked', 'Que no sea Honda, si puede ser'],
+    ],
     ['trail, el cardan me da igual', ['Tipo: trail']],
     ['naked, por correa no me importa', ['Tipo: naked']],
     ['naked con mas de 18 litros', ['Depósito: más de 18 l', 'Tipo: naked']],

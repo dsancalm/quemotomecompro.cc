@@ -117,7 +117,15 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /\bparec(?:e|en|ida|idas) (?:a las )?(?:muy )?antiguas?\b|\bcon pinta (?:de )?antigua\b/g,
     'clasica',
   ],
-  [/\bno llega (?:bien )?al suelo\b|\bpiernas cortas\b/g, 'llegar al suelo'],
+  [
+    /\bel asiento no (?:este|quede|pase|suba|supere)(?: (?:a|de|los|mas))* (?=\d)/g,
+    'asiento hasta ',
+  ],
+  [/\bcrosser[ao]s?\b/g, 'cross'],
+  [
+    /\bno llega (?:bien )?al suelo\b|\bllego (?:mejor|bien) al suelo\b|\bpiernas cortas\b/g,
+    'llegar al suelo',
+  ],
   [
     /\bno (?:quiero (?:una )?(?:moto )?que )?corra (?=quiero|busco|prefiero)/g,
     'no corra mucho, ',
@@ -500,6 +508,8 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(nacional|(?:carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
   ],
+  // La M-30 rodea el centro de Madrid.
+  [/\b(?:por|para|en) la m-?30\b/g, 'por ciudad y autovia'],
   [/\b(?:por|para|en) la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
   [/\b(?:tipo|estilo|rollo) (?:una? )?harley\b/g, 'custom'],
   [/\bes mejor que(?= l[ao]s? )/g, 'o'],

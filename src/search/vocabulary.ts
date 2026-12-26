@@ -34,7 +34,7 @@ export const CATEGORY_WORDS: [Category, string][] = [
     'sport',
     '(?:super|hiper)?deporti[vb][oa]s?|superbikes?|supersport|carenadas?',
   ],
-  ['touring', '(?:gran )?touring|gran turismo|turisticas?'],
+  ['touring', '(?:gran )?touring|tourers?|gran turismo|turisticas?'],
   [
     'adventure',
     '(?:maxi ?)?trail(?:era)?s?|todoterrenos?|adventure|aventur(?:as?|eras?)',
@@ -223,7 +223,7 @@ export const RULES: Rule[] = [
   ],
   [
     '\\bbarat[ao]s?\\b|\\bsin un duro\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
-    [prefer('priceEur', 2000, 15000, 'Precio bajo')],
+    [prefer('priceEur', 2000, 15000, 'Precio bajo', 4)],
   ],
   [
     '\\bno (?:muy |sean? (?:muy )?)?(?:viej|antigu)[ao]s?\\b',

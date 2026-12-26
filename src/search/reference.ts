@@ -40,7 +40,7 @@ const CHANGES: Change[] = [
     'powerKw',
     1,
     'Más potente',
-    'mas (?:potente|potencia|caballos|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch)',
+    'mas (?:potente|potencia|caballos|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch)|dar (?:el|un) salto',
     'cort[ao]|(?:me )?falta (?:motor|potencia)',
   ],
   [
@@ -86,7 +86,7 @@ const CHANGES: Change[] = [
     '(?:muy )?baj[ao](?! consumo)',
   ],
   ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
-  ['torqueNm', 1, 'Con más par', 'mas (?:de )?par(?: motor)?', ''],
+  ['torqueNm', 1, 'Con más par', 'mas (?:de )?(?:par(?: motor)?|bajos)', ''],
   [
     'tankL',
     1,
@@ -118,12 +118,12 @@ const CHANGES: Change[] = [
 ];
 
 /** "Con el mismo par", "el mismo peso o menos". */
-const SAME: [NumericSpec, string][] = [
+const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
   ['torqueNm', 'par(?: motor)?'],
-  ['powerKw', 'potencia|caballos|cv|fuerza'],
-  ['weightKg', 'peso'],
+  ['powerKw', 'potencia|caballos|cv|fuerza', 'potentes?'],
+  ['weightKg', 'peso', '(?:liger|pesad)[ao]s?'],
   ['consumptionL100Km', 'consumo'],
-  ['seatHeightMm', 'altura(?: de asiento)?|asiento'],
+  ['seatHeightMm', 'altura(?: de asiento)?|asiento', '(?:alt|baj)[ao]s?'],
   ['tankL', 'deposito'],
   ['rangeKm', 'autonomia'],
   ['displacementCc', 'cilindrada'],
@@ -167,6 +167,9 @@ const SHARED_NUMBER =
 
 /** "Más ligera que la de 244 kg" no admite otra de 244 kg. */
 const NOTICEABLE = 1.001;
+
+/** "Mi SV650 del 2003". */
+const YEAR = /^ *(?:del? )?(?:ano )?((?:19|20)\d\d)\b/;
 
 /** Cuánto puede cambiar la cilindrada de una moto parecida. */
 const SIMILAR_SIZE = 0.35;
@@ -215,11 +218,17 @@ export function readReference(
   const [, preceding = '', size] =
     /^(.*?)(?: (\d{3,4}))? *$/.exec(text.slice(0, model.start)) ?? [];
   const [brand, lead] = splitBrand(preceding, catalog);
-  const [bike] = model.bikes.filter(
+  const named = model.bikes.filter(
     (one) =>
       (!brand || isOfBrands([brand])(one)) &&
       (!size || isAbout(one.specs.displacementCc, Number(size))),
   );
+  const [, year] = YEAR.exec(text.slice(model.end)) ?? [];
+  const bike =
+    named.find(
+      ({ yearFrom, yearTo }) =>
+        yearFrom <= Number(year) && Number(year) <= yearTo,
+    ) ?? named[0];
   if (!bike) return undefined;
   // "Estilo café racer" es un tipo de moto, aunque también haya un modelo.
   if (!brand && TYPE.test(model.name)) return undefined;
@@ -247,7 +256,7 @@ export function readReference(
   const others = nextReference < 0 ? '' : following.slice(nextReference);
   let after = following
     .slice(0, following.length - others.length)
-    .replace(/^ *(?:del? )?(?:ano )?(?:19|20)\d\d\b/, '');
+    .replace(YEAR, '');
   // "Nada de gordas tipo Gold Wing": ni ella ni las de su tipo.
   if (like && IS_NEGATED.test(before)) {
     const names = catalog.filter((one) => modelKey(one) === modelKey(bike));
@@ -350,9 +359,9 @@ export function readReference(
       ),
     );
   }
-  for (const [spec, words] of SAME) {
+  for (const [spec, words, adjective] of SAME) {
     const wish = new RegExp(
-      `\\b(?:con |de |que tenga )?(?:el |la |los )?mism[oa]s? (?:${words})\\b(?: o (?<more>mas|mayor|superior)\\b| o (?<less>menos|menor|inferior)\\b)?`,
+      `\\b(?:con |de |que (?:tenga |sea )?)?(?:el |la |los )?(?:mism[oa]s? (?:${words})${adjective ? `|igual de ${adjective}` : ''})\\b(?: o (?<more>mas|mayor|superior)\\b| o (?<less>menos|menor|inferior)\\b)?`,
     );
     const wished = wish.exec(after) ?? wish.exec(before);
     if (!wished) continue;
@@ -409,9 +418,12 @@ export function readReference(
     if (
       size &&
       !changed.has('displacementCc') &&
-      !/\d{3} ?cc|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b|\ba-?[12]\b/.test(
+      !/\d{3} ?cc|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
         wishes,
-      )
+      ) &&
+      // Con el A2 no se lleva nada del tamaño de la Z900.
+      !(size > 750 && /\ba-?2\b/.test(wishes)) &&
+      !(size > 125 && /\ba-?1\b/.test(wishes))
     ) {
       const biggest = size * (1 + SIMILAR_SIZE) + (isStronger ? 250 : 0);
       const [min, max] = [size * (1 - SIMILAR_SIZE), biggest].map(
