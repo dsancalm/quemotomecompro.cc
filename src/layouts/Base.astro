@@ -99,6 +99,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
         const own = document.querySelector('.scene .tile');
         const place = link.closest(card);
         hug(place.querySelector('.shot'), transition);
+        // Si no está pintada en el primer cuadro, viaja el color vacío.
+        Object.assign(place.querySelector('.shot img'), { loading: 'eager', decoding: 'sync' });
         const before = [
           // Las demás de la lista se quedan en su página: con nombre propio, flotarían sobre la nueva.
           ...[...document.querySelectorAll('.shot')]
@@ -115,6 +117,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
           for (const [part, name] of before) part.style.viewTransitionName = name;
         });
       }
+      // El aviso de cada foto no sube por la página ni llega a la ventana: solo se oye al bajar por el documento.
+      document.addEventListener('load', ({ target }) => target.closest?.('.shot')?.setAttribute('data-loaded', ''), true);
+      // Al volver, la moto necesita su sitio en la lista: se espera a leer la página entera antes de pintar.
+      if (window.navigation?.activation?.navigationType === 'traverse')
+        document.head.append(
+          Object.assign(document.createElement('link'), { rel: 'expect', href: '#pie', blocking: 'render' }),
+        );
       addEventListener('pageswap', ({ viewTransition, activation }) => {
         if (!viewTransition) return;
         hug(document.querySelector('.scene .shot'), viewTransition);
@@ -168,7 +177,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <footer class="foot">
+    <footer class="foot" id="pie">
       <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
       <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>

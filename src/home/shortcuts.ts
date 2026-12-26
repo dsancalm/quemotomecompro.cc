@@ -40,11 +40,6 @@ const LISTS: { title: string; query: string; figure: FigureSpec }[] = [
     figure: 'consumptionL100Km',
   },
   {
-    title: 'Más de 100 CV y menos de 200 kg',
-    query: 'Más de 100 CV y menos de 200 kg',
-    figure: 'weightKg',
-  },
-  {
     title: 'Más de 300 cc por menos de 6000 €',
     query: 'Más de 300 cc por menos de 6000 euros',
     figure: 'priceEur',
@@ -53,6 +48,11 @@ const LISTS: { title: string; query: string; figure: FigureSpec }[] = [
     title: 'Para el carnet A2, de más de 400 cc',
     query: 'Para el A2 de más de 400 cc',
     figure: 'powerKw',
+  },
+  {
+    title: 'Más de 100 CV y menos de 200 kg',
+    query: 'Más de 100 CV y menos de 200 kg',
+    figure: 'weightKg',
   },
   {
     title: 'De los noventa y con más de 100 CV',

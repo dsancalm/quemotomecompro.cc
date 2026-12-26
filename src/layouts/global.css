@@ -283,6 +283,8 @@
   .masthead {
     position: relative;
     z-index: 1;
+    /* Como la barra: la moto que viaja pasa por debajo, y el logo no desaparece para volver al final. */
+    view-transition-name: masthead;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -666,6 +668,7 @@
   animation-timing-function: var(--ease-glide);
 }
 
+::view-transition-group(masthead),
 ::view-transition-group(tray) {
   z-index: 1;
 }
@@ -688,20 +691,32 @@
   object-position: 50% 100%;
 }
 
-/* Es la misma moto: fundir una foto con otra enseñaría dos. */
-::view-transition-old(.bike):not(:only-child) {
+/* Es la misma moto: fundir una foto con otra enseñaría dos, y su color y la cabecera se verían desvaídos. */
+::view-transition-old(.bike),
+::view-transition-old(field),
+::view-transition-old(masthead) {
   animation: none;
   opacity: 0;
 }
 
-::view-transition-new(.bike):not(:only-child) {
+::view-transition-new(.bike),
+::view-transition-new(field),
+::view-transition-new(masthead) {
   animation: none;
 }
 
-/* Si la página nueva no tiene la moto, la vieja no se queda encima. */
-::view-transition-old(field):only-child,
-::view-transition-old(bike):only-child {
-  animation-duration: 0.15s;
+/* La que solo está en una de las dos páginas sí se funde. «:not(:only-child)» no casa nunca en Chromium 159. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.bike):only-child,
+  ::view-transition-old(field):only-child {
+    animation: revert;
+    animation-duration: 0.15s;
+    opacity: revert;
+  }
+
+  ::view-transition-new(.bike):only-child {
+    animation: revert;
+  }
 }
 
 /* La página nueva sube y tapa la que había. */

@@ -69,7 +69,8 @@ export default function BikeShot({
           src={`${baseUrl}${pictureOf(bike)}`}
           alt={alt}
           loading={isEager ? undefined : 'lazy'}
-          decoding="async"
+          // La que llega de otra página tiene que estar pintada en el primer cuadro del viaje.
+          decoding={isEager ? 'sync' : 'async'}
         />
         {isLit && photo?.cutout && (
           <span className="glint" aria-hidden="true">

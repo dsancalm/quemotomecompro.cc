@@ -64,6 +64,13 @@
       stroke: none;
     }
 
+    /* Una sombra sin moto parece una mancha: espera a que llegue la foto. */
+    @media (scripting: enabled) {
+      &:not([data-loaded]) > .shadow-cast {
+        visibility: hidden;
+      }
+    }
+
     img {
       position: relative;
       width: 100%;

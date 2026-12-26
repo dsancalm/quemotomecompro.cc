@@ -83,7 +83,7 @@ test('ir y volver de tipo deprisa no deja el hueco vacío', async ({ page }) => 
   await expect(page.getByRole('list', { name: 'Naked' })).toBeVisible();
 });
 
-/** Lo que viaja por su cuenta al abrir el enlace. */
+/** Lo que se anima por su cuenta al abrir el enlace. */
 async function travellers(page: Page, link: Locator) {
   await page.addInitScript(() => {
     addEventListener('pagereveal', async ({ viewTransition }) => {
@@ -91,7 +91,7 @@ async function travellers(page: Page, link: Locator) {
       const parts = document
         .getAnimations()
         .map(({ effect }) => (effect as KeyframeEffect).pseudoElement ?? '')
-        .filter((part) => part.startsWith('::view-transition-group'));
+        .filter((part) => part.startsWith('::view-transition-'));
       document.documentElement.dataset.parts = parts.sort().join(' ');
     });
   });
@@ -110,6 +110,28 @@ test('de los resultados a la ficha solo viaja la moto pulsada', async ({
   const parts = await travellers(page, results.getByRole('link').first());
   expect(parts).toMatch(/\(bike\).*\(field\)/);
   expect(parts).not.toContain('bike-');
+  // Fundida con la anterior, la moto y su color se verían desvaídos.
+  expect(parts).not.toMatch(/(old|new)\((bike|field|masthead)\)/);
+});
+
+test('mientras no llega la foto, no se ve su sombra sola', async ({ page }) => {
+  await page.route('**/photos/**', (route) => route.abort());
+  await page.goto('./');
+  await expect(page.locator('.cover .shadow-cast')).toBeHidden();
+  await page.unroute('**/photos/**');
+  await page.reload();
+  await expect(page.locator('.cover .shadow-cast')).toBeVisible();
+});
+
+// La lista está a mitad de una página larga: sin esperar a leerla entera, la moto se desvanece.
+test('al volver de la ficha, la moto regresa a su sitio de la portada', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const parts = await travellers(page, page.locator('.walk h3 a').first());
+  expect(parts).toMatch(/\(bike\).*\(field\)/);
+  await page.goBack();
+  await expect(page.locator('html[data-parts*="(bike)"]')).toBeAttached();
 });
 
 test('un duelo no lleva a ninguna ficha: sus motos no viajan', async ({
