@@ -20,6 +20,8 @@ export default defineConfig({
     // Con agentes de IA, Astro deja la vista previa en segundo plano y sale.
     env: { ASTRO_PREVIEW_BACKGROUND: '1' },
     url: baseURL,
+    // Sin caché, preparar las imágenes de la portada lleva casi un minuto en CI.
+    timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },
 });

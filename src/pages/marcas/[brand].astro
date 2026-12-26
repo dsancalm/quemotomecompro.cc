@@ -81,7 +81,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       </div>
       <div>
         {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon, isSharedPhoto(icon))} baseUrl={base} />}
-        {icon && !isOnlyModel && <p class="mt-1 text-sm text-muted-foreground">{icon.model}</p>}
+        {icon && !isOnlyModel && <p class="text-sm"><a href={`${base}motos/${icon.id}/`} class="link inline-block py-2">{icon.model}: ficha y crédito completo de la foto</a></p>}
         {!icon && bikes[0] && <Illustration bike={bikes[0]} />}
       </div>
     </div>
