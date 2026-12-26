@@ -785,7 +785,8 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     for (const query of [
       'z900 que tenga 5 años',
       'z900 de 5 años',
-      'yamaha que tenga 5 años',
+      'ninja que tenga 5 años',
+      'yamaha pequeña que tenga 5 años',
       'scooter de 300 que tenga 5 años',
     ])
       expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
@@ -796,13 +797,22 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       expect(criteriaFor(query)).toEqual(['La más ligera']);
   });
 
-  it('ni los de la moto que ya se tiene ni los de quien mide su altura se buscan', () => {
-    expect(
-      criteriaFor('tengo una z900, tiene 9 años, quiero una trail'),
-    ).toEqual(criteriaFor('tengo una z900, quiero una trail'));
-    expect(criteriaFor('mido 170 con 14 años')).toEqual(
-      criteriaFor('mido 170'),
-    );
+  it('ni los de la moto que ya se tiene ni los de su dueño se buscan', () => {
+    for (const [query, simplest] of [
+      [
+        'tengo una z900, tiene 9 años, quiero una trail',
+        'tengo una z900, quiero una trail',
+      ],
+      ['vengo de una z900 de 10 años, quiero una trail', 'quiero una trail'],
+      ['z900 con 3 años de licencia', 'z900'],
+      ['moto para mujer de 160 cm de 35 años', 'moto para mujer de 160 cm'],
+    ] as const)
+      expect(criteriaFor(query)).toEqual(criteriaFor(simplest));
+    for (const query of [
+      'moto para chico de 170 cm de 16 años',
+      'tengo una z900, busco moto para mi pareja, tiene 16 años',
+    ])
+      expect(criteriaFor(query)).toContain('Carnet A1, por la edad');
   });
 
   it('1900 es una cilindrada, o un precio si es un scooter', () => {
@@ -812,7 +822,11 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(criteriaFor('scooter hasta 1900')).toEqual(
       criteriaFor('scooter hasta 1900 euros'),
     );
+    expect(criteriaFor('scooter hasta 1800 de cilindrada')).toEqual(
+      criteriaFor('scooter hasta 1800 cc'),
+    );
     expect(criteriaFor('moto de 1990')).toEqual(['Año 1990']);
+    expect(criteriaFor('moto del año 1936')).toEqual(['Año 1936']);
   });
 });
 

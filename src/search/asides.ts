@@ -275,9 +275,10 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // Los años de la moto que ya se tiene.
   [
-    /(?<=\b(?:tengo una|la mia|mi moto)\b(?:(?!\b(?:hij|niet|sobrin|herman|chic|nin)[oa]s?\b)[^|;])*)(?:,|\b(?:que|y))? ?tiene (?:ya )?\d\d? anos\b(?! de)/g,
+    /(?<=\b(?:tengo una|la mia|mi moto)(?: (?!(?:y|mi|con|para)\b)[a-z\d-]+){0,3}),?(?: (?:que|y|ya))* tiene (?:ya )?(?:\d|1[0-4]) anos\b(?! de)/g,
     '',
   ],
+  [/(?<=\b(?:velocidad|ritmo)) (?:de )?crucero\b/g, ''],
   [
     /\bcontrol (?:de )?velocidad(?: (?:de )?crucero)?\b|\bcrucero adaptativo\b|\bcruise control\b/g,
     'control de crucero',

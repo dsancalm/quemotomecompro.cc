@@ -19,8 +19,9 @@ const PERSONAL_AGE = new RegExp(
   'g',
 );
 
+/** Si antes se nombra a alguien, los años son suyos. */
 const SOMEONE =
-  '\\b(?:hij|niet|sobrin|herman|chic|nin|cri|nen|nan|chaval|peque|prim[oa]\\b|ahijad|yo\\b|cuando\\b|persona|alguien)[^|]*';
+  '\\b(?:personas?|alguien|quien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|marido|pareja|ti[oa]s?|hij[oa]s?|niet[oa]s?|sobrin[oa]s?|herman[oa]s?|prim[oa]s?|ahijad[oa]s?|cunad[oa]s?|suegr[oa]s?|padres?|madres?|abuel[oa]s?|novi[oa]s?|amig[oa]s?|colegas?|companer[oa]s?|nin[oa]s?|cri[oa]s?|nen[oa]s?|nan[oa]s?|peques?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?|uno|yo|cuando|para mis?)\\b[^|]*';
 
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
 const datedByAge = (text: string) =>
@@ -50,14 +51,18 @@ const datedByAge = (text: string) =>
     // Sin nombrar a nadie, los años son de la moto.
     .replace(
       new RegExp(
-        `(?<!${SOMEONE})\\bque tenga(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\\b)`,
+        `(?<!${SOMEONE})\\bque (?:tenga|tiene(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia|conduciendo|montando)\\b)`,
         'g',
       ),
       'de hace $1 anos',
     )
-    // "Una naked de 10 años", "Z900 de 5 años".
     .replace(
-      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|(?<!\b(?:mi|mido|tengo una?|vend[oi])\b(?:(?! y )[^|;])*)(?!mido |mide |peso |tengo )(?:[a-z]+[ -]?\d{2,4}|\d{3,4})[a-z]*)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
+      /^((?:(?:busco|quiero|una?) )*[a-z]{1,4}[ -]?\d{2,4}[a-z]*) (?:de|con)(?: unos)? (\d\d?) anos(?= *(?:$|[,.;]))(?<!^(?:de|con|mido|peso|a) ?\d.*)/g,
+      '$1 de hace $2 anos',
+    )
+    // "Una naked de 10 años".
+    .replace(
+      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
       'de hace $1 anos',
     )
     .replace(
