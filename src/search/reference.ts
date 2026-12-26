@@ -8,7 +8,9 @@ import {
 import { fullName, withEstimates } from './bikes';
 import {
   type Criterion,
+  isNoneOf,
   isNotNamed,
+  isNotOfBrand,
   isOneOf,
   madeBetween,
   within,
@@ -113,7 +115,7 @@ const TYPE = new RegExp(
 
 const LINK = '(?: (?:a|de|la|el|las|los|una?|mi|que))*';
 const LIKE =
-  '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
+  '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|relevo|sustitut[ao]|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
 /** Lo que precede a una moto que no es la que se busca. */
 const BEFORE_REFERENCE = new RegExp(
   `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
@@ -127,6 +129,12 @@ const PREVIOUS_REFERENCE = new RegExp(
 
 const PERCEIVED =
   '(?:es|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
+
+const IS_NEGATED =
+  /\b(?:no|ni|nada|sin|odio)\b(?: (?:quiero|busco))?(?:(?! (?:pero|y|quiero|busco|prefiero)\b)[^,.;|])*$/;
+
+const OTHER_BRAND =
+  /\b(?:(?:que )?(?:sea )?de otras? marcas?|(?:que )?no (?:sea )?de (?:la misma|esa) marca)\b/;
 
 /** "Algo así": la de referencia también vale. */
 const OR_SIMILAR =
@@ -195,6 +203,20 @@ export function readReference(
   let after = following
     .slice(0, following.length - others.length)
     .replace(/^ *(?:del? )?(?:ano )?(?:19|20)\d\d\b/, '');
+  // "Nada de gordas tipo Gold Wing": ni ella ni las de su tipo.
+  if (like && IS_NEGATED.test(before)) {
+    const names = catalog.filter((one) => modelKey(one) === modelKey(bike));
+    return {
+      criteria: [
+        isNotNamed(model.name, names),
+        ...(bike.category ? [isNoneOf([bike.category])] : []),
+      ],
+      inherited: [],
+      unknown: [],
+      count: 1,
+      rest: `${before.replace(IS_NEGATED, ' | ')} | ${after} ${others}`,
+    };
+  }
   const isAlsoValid = !like && OR_SIMILAR.test(after);
   const isLike = Boolean(like) || isAlsoValid;
   const isContrasted =
@@ -257,6 +279,11 @@ export function readReference(
       ),
     );
   }
+  if (OTHER_BRAND.test(`${before} | ${after}`)) {
+    before = before.replace(OTHER_BRAND, ' | ');
+    after = after.replace(OTHER_BRAND, ' | ');
+    inherited.push(isNotOfBrand(bike.brand));
+  }
   const newer = /\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
   if (newer.test(`${before} | ${after}`)) {
     before = before.replace(newer, ' | ');
@@ -307,7 +334,7 @@ export function readReference(
         catalog.filter((other) => modelKey(other) === modelKey(bike)),
       ),
     );
-  const rest = `${earlier} ${before} | ${isAlsoValid ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;
+  const rest = `${earlier} ${before} | ${isLike ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;
   // "Más potente que la Z900 pero más barata que la Super Duke".
   const next = readReference(rest, catalog);
   return {

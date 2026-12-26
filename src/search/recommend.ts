@@ -32,7 +32,7 @@ export interface Recommendation {
 interface Ranked {
   bike: IndexedBike;
   misses: string[];
-  /** Un dato que falta pesa la mitad que un requisito incumplido. */
+  /** Lo que falta para cumplir los requisitos; un dato que falta, algo más que quedarse a las puertas. */
   distance: number;
   score: number;
   /** Puesto en los superlativos pedidos: el menor, primero. */
@@ -67,7 +67,7 @@ function rank(
     const value = score(bike);
     if (value === undefined) misses.push(`Sin dato: ${label}`);
     else if (required && value !== 1) misses.push(`No cumple: ${label}`);
-    if (required && value !== 1) distance += value === undefined ? 0.5 : 1;
+    if (required) distance += 1 - (value ?? 0.4);
     const guessed = guess?.score(bike);
     // Una estimación orienta, pero no llega a valer lo que un dato.
     const assumed = guessed === undefined ? UNKNOWN_SCORE : guessed / 2;
@@ -213,6 +213,10 @@ export function recommend(
         ({ distance, misses }) =>
           distance && !misses.some((miss) => miss.startsWith('No cumple')),
       ).length,
+      explainUnranked(
+        criteria,
+        distinct.filter(({ distance }) => !distance),
+      ),
     ),
   };
 }
@@ -324,11 +328,20 @@ const explainNothingUnderstood = ({ unsupported }: Request) =>
     ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Prueba con la cilindrada, el tipo de moto, el uso o tu estatura.`
     : 'No he entendido qué buscas. Prueba con la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
 
+/** La "más ligera" solo lo es entre las que tienen el dato. */
+const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
+  criteria.flatMap(({ isExtreme, label, score }) => {
+    const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
+    return isExtreme && count
+      ? `«${label}» es entre las que tienen el dato: falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
+      : [];
+  });
+
 /** Avisa de los datos que faltan y de cuáles se han suplido con una estimación. */
 function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   const unknown: string[] = [];
   const guessed: string[] = [];
-  for (const { label, required, score, guess } of criteria) {
+  for (const { label, required, isExtreme, score, guess } of criteria) {
     const missing = candidates.filter(({ bike }) => score(bike) === undefined);
     const gap = (count: number) =>
       `«${label}» en ${count} de ${candidates.length}`;
@@ -337,7 +350,7 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
     ).length;
     if (guess && isGuessed)
       guessed.push(`${gap(isGuessed)} (por ${guess.basis})`);
-    if (missing.length > isGuessed && !required)
+    if (missing.length > isGuessed && !required && !isExtreme)
       unknown.push(gap(missing.length - isGuessed));
   }
   return [
@@ -386,6 +399,7 @@ function summarize(
   candidates: Candidate[],
   total: number,
   uncertain: number,
+  unranked: string[],
 ): string[] {
   const { criteria, named } = request;
   const [first, ...others] = candidates;
@@ -449,7 +463,7 @@ function summarize(
     .map(({ bike }) => `la ${fullName(bike)}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
-  summary.push(...explainGaps(criteria, candidates));
+  summary.push(...unranked, ...explainGaps(criteria, candidates));
   summary.push(...explainLimits(request));
   return summary;
 }

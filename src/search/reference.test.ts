@@ -44,6 +44,22 @@ describe('con otra moto como medida', () => {
     );
   });
 
+  it('«nada de motos tipo X» rechaza la X y las de su tipo', () => {
+    expect(criteriaFor('no quiero motos tipo z900')).toEqual([
+      'Que no sea «z900»',
+      'Que no sea naked',
+    ]);
+  });
+
+  it('«de otra marca» descarta la suya', () => {
+    expect(matching('parecida a la z900 pero de otra marca')).toContain(
+      'MT-07',
+    );
+    expect(criteriaFor('parecida a la z900 pero de otra marca')).toContain(
+      'Que no sea Kawasaki',
+    );
+  });
+
   it('«que no sea más alta» admite la misma altura', () => {
     expect(
       criteriaFor('más potente que la mt07 pero que no sea más alta'),

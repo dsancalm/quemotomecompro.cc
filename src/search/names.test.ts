@@ -52,7 +52,7 @@ describe('buscar por nombre', () => {
       ...testBikes,
     ];
     expect(modelsFor('ultra ligera', catalog)).toContain('CB500F');
-    expect(modelsFor('moto de carrera', catalog)).toContain('Z900');
+    expect(modelsFor('moto de carrera', catalog)).toContain('YZF-R1');
   });
 
   it('el nombre de una moto no se lee como un tipo ni como un uso', () => {

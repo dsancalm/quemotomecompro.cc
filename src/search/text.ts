@@ -35,6 +35,31 @@ const NUMBER_WORD = new RegExp(
   'g',
 );
 
+const TENS_AND_UNITS: Record<string, number> = {
+  ...NUMBER_WORDS,
+  un: 1,
+  uno: 1,
+  once: 11,
+  veinte: 20,
+  veinticinco: 25,
+  treinta: 30,
+  cuarenta: 40,
+  cincuenta: 50,
+  sesenta: 60,
+  cien: 100,
+  ciento: 100,
+};
+const WORDS = Object.keys(TENS_AND_UNITS)
+  .filter((word) => !word.includes(' '))
+  .join('|');
+/** "Ciento veinte caballos": con su unidad detrás no pueden ser otra cosa. */
+const SPOKEN_NUMBER = new RegExp(
+  `(?<!\\b(?:metro|uno)(?: y| con)? )\\b(?:${WORDS})(?: (?:y )?(?:${WORDS}))*(?= (?:caballos|cv|kw|kilos|kg|cc|euros|litros|km|kilometros|anos|mil)\\b)`,
+  'g',
+);
+const toNumber = (words: string) =>
+  words.split(' ').reduce((sum, word) => sum + (TENS_AND_UNITS[word] ?? 0), 0);
+
 /** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
 export function normalize(text: string): string {
   return (
@@ -49,6 +74,7 @@ export function normalize(text: string): string {
       .replace(/\bc\. ?v\b\.?/g, 'cv')
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
       .replace(/(\d)\.(?!\d)/g, '$1 .')
+      .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
       .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(/\b(\d+) mil (?=[1-9]00\b(?! ?c))/g, '$1')

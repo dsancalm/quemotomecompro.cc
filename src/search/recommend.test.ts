@@ -318,7 +318,7 @@ describe('recomendar', () => {
     expect(modelsFor('moto para tandas', catalog)[0]).toBe('YZF-R1');
   });
 
-  it('una de más de 600 incluye las de 599 y una de más de 125 excluye las de 125', () => {
+  it('una de 600 o más incluye las de 599, pero una de más de 600 no', () => {
     const [bike] = testBikes as [IndexedBike];
     const models = (query: string) =>
       recommend(
@@ -331,7 +331,8 @@ describe('recomendar', () => {
       )
         .candidates.filter(({ misses }) => !misses.length)
         .map(({ bike: { model } }) => model);
-    expect(models('mas de 600 cc')).toEqual(['CC599']);
+    expect(models('600 cc o mas')).toEqual(['CC599']);
+    expect(models('mas de 600 cc')).toEqual([]);
     expect(models('mas de 125 cc')).toEqual(['CC599']);
   });
 
@@ -456,20 +457,25 @@ describe('recomendar', () => {
     expect(candidates[0]?.bike.model).toBe('V-Strom 650');
   });
 
-  it('entre las que no cumplen todo, va antes la que solo carece del dato', () => {
+  it('si nada cumple, va antes la que casi llega, luego la que carece del dato y al final la que queda lejos', () => {
     const [bike] = testBikes as [IndexedBike];
-    const [first] = recommend('naked de 100 cv', [
-      { ...bike, model: 'Floja', specs: { powerKw: 60 } },
+    const { candidates } = recommend('naked de 100 cv', [
+      { ...bike, model: 'Lejos', specs: { powerKw: 15 } },
       { ...bike, model: 'Sin dato', registrations: 1, specs: {} },
-    ]).candidates;
-    expect(first?.bike.model).toBe('Sin dato');
+      { ...bike, model: 'Casi', registrations: 1, specs: { powerKw: 64 } },
+    ]);
+    expect(candidates.map(({ bike }) => bike.model)).toEqual([
+      'Casi',
+      'Sin dato',
+      'Lejos',
+    ]);
   });
 
   it('avisa de los datos que faltan en vez de inventarlos', () => {
     const { candidates } = recommend('naked de menos de 5000 euros');
     const mt07 = candidates.find(({ bike }) => bike.model === 'MT-07');
     expect(mt07?.misses).toEqual([
-      'Sin dato: Precio de tarifa en Países Bajos: hasta 5000 €',
+      'Sin dato: Precio de tarifa en Países Bajos: menos de 5000 €',
     ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
       'Me faltan datos para valorar «Precio bajo»',
@@ -633,6 +639,17 @@ describe('recomendar', () => {
   it('dice de cuántas falta el dato para saber si cumplen', () => {
     expect(recommend('menos de 210 kg').summary.join(' ')).toMatch(
       /De \d+ más me falta algún dato para saberlo/,
+    );
+  });
+
+  it('un superlativo avisa de las que no tienen el dato', () => {
+    const [z900] = testBikes as [IndexedBike];
+    const { summary } = recommend('la de más par', [
+      z900,
+      { ...z900, id: 'sin-par', model: 'Z1', specs: {} },
+    ]);
+    expect(summary.join(' ')).toContain(
+      '«La de más par» es entre las que tienen el dato: falta en 1 de 2.',
     );
   });
 });

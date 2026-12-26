@@ -7,13 +7,13 @@ describe('lo que se entiende de una descripción', () => {
   it.each([
     ['entre 600 y 700 cc', 'Cilindrada: de 600 a 700 cc'],
     ['de 700 a 600cc', 'Cilindrada: de 600 a 700 cc'],
-    ['menos de 125 cc', 'Cilindrada: hasta 125 cc'],
+    ['menos de 125 cc', 'Cilindrada: menos de 125 cc'],
     ['125 cc o menos', 'Cilindrada: hasta 125 cc'],
     ['al menos 1.000 c.c.', 'Cilindrada: desde 1000 cc'],
     ['una moto de 600', 'Cilindrada: de 540 a 660 cc'],
-    ['mas de 100 caballos', 'Potencia: desde 100 CV'],
+    ['mas de 100 caballos', 'Potencia: más de 100 CV'],
     ['maximo 35 kW', 'Potencia: hasta 35 kW'],
-    ['menos de 200 kilos', 'Peso en orden de marcha: hasta 200 kg'],
+    ['menos de 200 kilos', 'Peso en orden de marcha: menos de 200 kg'],
     ['que no pese mas de 180 kg', 'Peso en orden de marcha: hasta 180 kg'],
     ['que no gaste mas de 4', 'Consumo: hasta 4 l/100 km'],
     [
@@ -22,9 +22,9 @@ describe('lo que se entiende de una descripción', () => {
     ],
     [
       'menos de 2,5 mil euros',
-      'Precio de tarifa en Países Bajos: hasta 2500 €',
+      'Precio de tarifa en Países Bajos: menos de 2500 €',
     ],
-    ['que gaste menos de 4', 'Consumo: hasta 4 l/100 km'],
+    ['que gaste menos de 4', 'Consumo: menos de 4 l/100 km'],
     ['consumo de 3,5 litros a los 100', 'Consumo: hasta 3,5 l/100 km'],
     ['deposito de 20 litros', 'Depósito: desde 20 l'],
     ['asiento a 80 cm', 'Altura del asiento: hasta 80 cm'],
@@ -43,20 +43,20 @@ describe('lo que se entiende de una descripción', () => {
     ['minimo 100 cv y maximo 150 cv', 'Potencia: de 100 a 150 CV'],
     [
       'peso 80 kg y que sea de menos de 200 kg',
-      'Peso en orden de marcha: hasta 200 kg',
+      'Peso en orden de marcha: menos de 200 kg',
     ],
     [
       'de 5 a 7 mil euros',
       'Precio de tarifa en Países Bajos: de 5000 a 7000 €',
     ],
-    ['por menos de 200 kg', 'Peso en orden de marcha: hasta 200 kg'],
-    ['mas de 20 litros de deposito', 'Depósito: desde 20 l'],
+    ['por menos de 200 kg', 'Peso en orden de marcha: menos de 200 kg'],
+    ['mas de 20 litros de deposito', 'Depósito: más de 20 l'],
     ['no supere los 80 cm de asiento', 'Altura del asiento: hasta 80 cm'],
-    ['mas de 300 km de autonomia', 'Autonomía: desde 300 km'],
+    ['mas de 300 km de autonomia', 'Autonomía: más de 300 km'],
     ['autonomia de 400 km', 'Autonomía: desde 400 km'],
     ['potencia maxima 48 cv', 'Potencia: hasta 48 CV'],
     ['125 o 250', 'Cilindrada: de 113 a 275 cc'],
-    ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
+    ['que pese menos de 200', 'Peso en orden de marcha: menos de 200 kg'],
     ['altura de asiento 780', 'Altura del asiento: hasta 780 mm'],
     ['que llegue a 120', 'Velocidad máxima: desde 120 km/h'],
     ['moto del 98', 'Año 1998'],
@@ -74,7 +74,7 @@ describe('lo que se entiende de una descripción', () => {
     ['de 1000 a 3000', 'Precio de tarifa en Países Bajos: de 1000 a 3000 €'],
     ['que haga 400 km sin repostar', 'Autonomía: desde 400 km'],
     ['busco moto, por favor de 125', 'Cilindrada: de 113 a 138 cc'],
-    ['mas de 125 caballos', 'Potencia: desde 125 CV'],
+    ['mas de 125 caballos', 'Potencia: más de 125 CV'],
     [
       'presupuesto de 5 000 €',
       'Precio de tarifa en Países Bajos: hasta 5000 €',
@@ -194,21 +194,29 @@ describe('lo que se entiende de una descripción', () => {
     ],
     [
       'no quiero scooter por menos de 3000 euros',
-      ['Precio de tarifa en Países Bajos: hasta 3000 €', 'Que no sea scooter'],
+      [
+        'Precio de tarifa en Países Bajos: menos de 3000 €',
+        'Que no sea scooter',
+      ],
     ],
     [
       'moto con la que llegue al suelo de 500',
       ['Asiento bajo', 'Peso contenido', 'Cilindrada: de 450 a 550 cc'],
     ],
-    ...['125 de menos de 3000', 'moto de 125 y 3 mil euros'].map(
-      (query): [string, string[]] => [
-        query,
-        [
-          'Precio de tarifa en Países Bajos: hasta 3000 €',
-          'Cilindrada: de 113 a 138 cc',
-        ],
+    [
+      '125 de menos de 3000',
+      [
+        'Precio de tarifa en Países Bajos: menos de 3000 €',
+        'Cilindrada: de 113 a 138 cc',
       ],
-    ),
+    ],
+    [
+      'moto de 125 y 3 mil euros',
+      [
+        'Precio de tarifa en Países Bajos: hasta 3000 €',
+        'Cilindrada: de 113 a 138 cc',
+      ],
+    ],
   ])('no mezcla los datos de «%s»', (query, criteria) => {
     expect(recommend(query).criteria).toEqual(criteria);
   });
@@ -348,7 +356,7 @@ describe('lo que se entiende de una descripción', () => {
     ['al menos 70 cv pero no mas de 100', ['Potencia: de 70 a 100 CV']],
     [
       '70 cv o mas y menos de 6000',
-      ['Potencia: desde 70 CV', `${PRICE}: hasta 6000 €`],
+      ['Potencia: desde 70 CV', `${PRICE}: menos de 6000 €`],
     ],
     ['quiero pasar de 125 a 500', ['Cilindrada: de 450 a 550 cc']],
     ['de 3 a 5k', [`${PRICE}: de 3000 a 5000 €`]],
@@ -395,7 +403,7 @@ describe('lo que se entiende de una descripción', () => {
       'me da igual la marca naked de 600 cc',
       ['Cilindrada: de 540 a 660 cc', 'Tipo: naked'],
     ],
-    ['menos de mil quinientos euros', [`${PRICE}: hasta 1500 €`]],
+    ['menos de mil quinientos euros', [`${PRICE}: menos de 1500 €`]],
     [
       '4000 euros maximo 125',
       [`${PRICE}: hasta 4000 €`, 'Cilindrada: hasta 125 cc'],
@@ -417,7 +425,7 @@ describe('lo que se entiende de una descripción', () => {
     ['mido 1 70', ['Estatura de 1,70 m: asiento hasta 830 mm']],
     [
       'naked menos de 2 mil',
-      ['Precio de tarifa en Países Bajos: hasta 2000 €', 'Tipo: naked'],
+      ['Precio de tarifa en Países Bajos: menos de 2000 €', 'Tipo: naked'],
     ],
     ['tengo 1500', ['Precio de tarifa en Países Bajos: hasta 1500 €']],
     [
@@ -429,9 +437,12 @@ describe('lo que se entiende de una descripción', () => {
     ['nada muy caro', ['Precio bajo']],
     ['naked pequeña', ['Tipo: naked', 'Ligera']],
     ['naked con potencia', ['Tipo: naked', 'Potente']],
-    ['naked +100cv', ['Potencia: desde 100 CV', 'Tipo: naked']],
+    ['naked +100cv', ['Potencia: más de 100 CV', 'Tipo: naked']],
     ['naked 95cv+', ['Potencia: desde 95 CV', 'Tipo: naked']],
-    ['naked -200kg', ['Peso en orden de marcha: hasta 200 kg', 'Tipo: naked']],
+    [
+      'naked -200kg',
+      ['Peso en orden de marcha: menos de 200 kg', 'Tipo: naked'],
+    ],
     ['60 c.v.', ['Potencia: de 54 a 66 CV']],
     ['entre el 2015 y el 2020', ['Años: 2015-2020']],
     ['desde los 90', ['Desde 1990']],
@@ -444,7 +455,7 @@ describe('lo que se entiende de una descripción', () => {
     ['neo retro', ['Tipo: clásica']],
     ['sport tourer', ['Tipo: sport-turismo']],
     ['trail 50/50', ['Tipo: trail']],
-    ['la moto mas baja', ['La más baja']],
+    ['la moto mas baja', ['La de asiento más bajo']],
     [
       'naked de alta cilindrada',
       ['Tipo: naked', 'Gran cilindrada: desde 750 cc'],
@@ -491,10 +502,10 @@ describe('lo que se entiende de una descripción', () => {
       'que no sea ni muy grande ni muy pequeña',
       ['Cilindrada media: de 400 a 800 cc'],
     ],
-    ['algo más potente que 100 cv', ['Potencia: desde 100 CV']],
+    ['algo más potente que 100 cv', ['Potencia: más de 100 CV']],
     [
       'naked más ligera que 200 kg',
-      ['Peso en orden de marcha: hasta 200 kg', 'Tipo: naked'],
+      ['Peso en orden de marcha: menos de 200 kg', 'Tipo: naked'],
     ],
     ['que llegue a los 90 cv', ['Potencia: desde 90 CV']],
     ['con 50 cv me sobra', ['Potencia: hasta 50 CV']],
@@ -515,7 +526,7 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['naked para ir a dos', ['Tipo: naked', 'Llevar pasajero']],
     ['naked más velocidad punta', ['Tipo: naked', 'La más rápida']],
-    ['menos de 500 naked', ['Tipo: naked', 'Cilindrada: hasta 500 cc']],
+    ['menos de 500 naked', ['Tipo: naked', 'Cilindrada: menos de 500 cc']],
     ['con al menos 4 cilindros', ['Cuatro cilindros']],
     ['al menos que sea una honda', ['Marca: Honda']],
     [
@@ -544,8 +555,8 @@ describe('lo que se entiende de una descripción', () => {
     [
       'naked >70cv <200kg',
       [
-        'Potencia: desde 70 CV',
-        'Peso en orden de marcha: hasta 200 kg',
+        'Potencia: más de 70 CV',
+        'Peso en orden de marcha: menos de 200 kg',
         'Tipo: naked',
       ],
     ],
@@ -583,7 +594,7 @@ describe('lo que se entiende de una descripción', () => {
     ['mido 1’75', ['Estatura de 1,75 m: asiento hasta 855 mm']],
     ['mido 1´75', ['Estatura de 1,75 m: asiento hasta 855 mm']],
     ['moto para fuera de carretera', ['Campo']],
-    ['moto de carreras', ['Circuito', 'Potencia para circuito']],
+    ['moto de carreras', ['Tipo: deportiva']],
     ['moto de los años 60', ['Años: 1960-1969']],
     ['no quiero una de los años 60', ['No: Años: 1960-1969']],
     ['una de 600 u 800', ['Cilindrada: de 540 a 880 cc']],
@@ -595,14 +606,14 @@ describe('lo que se entiende de una descripción', () => {
     ['para el a2 o a1', ['Carnet A2', 'Potencia propia del A2']],
     ['la moto con mas caballos', ['La más potente']],
     ['la moto con menos peso', ['La más ligera']],
-    ['menos de mil euros', [`${PRICE}: hasta 1000 €`]],
+    ['menos de mil euros', [`${PRICE}: menos de 1000 €`]],
     ['naked de 0 a 100 en 2,9 segundos', ['Tipo: naked']],
     ['scooter con baul de 40 litros', ['Tipo: scooter']],
     ['que no baje de 100 cv', ['Potencia: desde 100 CV']],
     ['que no baje de 600cc ni pase de 900', ['Cilindrada: de 600 a 900 cc']],
     [
       'que pese menos de 180 y no cueste mas de 7000',
-      ['Peso en orden de marcha: hasta 180 kg', `${PRICE}: hasta 7000 €`],
+      ['Peso en orden de marcha: menos de 180 kg', `${PRICE}: hasta 7000 €`],
     ],
     [
       'en vez de una scooter quiero una naked',
@@ -649,9 +660,9 @@ describe('lo que se entiende de una descripción', () => {
     // El "no" es de la marca o del tipo: el límite se queda como está.
     [
       'que no sea naked de menos de 5000 euros',
-      [`${PRICE}: hasta 5000 €`, 'Que no sea naked'],
+      [`${PRICE}: menos de 5000 €`, 'Que no sea naked'],
     ],
-    ['que supere los 90 cv', ['Potencia: desde 90 CV']],
+    ['que supere los 90 cv', ['Potencia: más de 90 CV']],
     ['de 600 cc para arriba', ['Cilindrada: desde 600 cc']],
     ['mas vieja que 2010', ['Hasta 2009']],
     ['70 cv minimo y 100 maximo', ['Potencia: de 70 a 100 CV']],
@@ -669,11 +680,11 @@ describe('lo que se entiende de una descripción', () => {
     ['peso maximo 180', ['Peso en orden de marcha: hasta 180 kg']],
     ['potencia minima 100', ['Potencia: desde 100 CV']],
     ['par minimo 80', ['Par motor: desde 80 Nm']],
-    ['asiento de menos de 80', ['Altura del asiento: hasta 80 cm']],
+    ['asiento de menos de 80', ['Altura del asiento: menos de 80 cm']],
     ['con deposito de 20', ['Depósito: desde 20 l']],
-    ['mas de 300 de autonomia', ['Autonomía: desde 300 km']],
+    ['mas de 300 de autonomia', ['Autonomía: más de 300 km']],
     ['que haga 400 km con un deposito', ['Autonomía: desde 400 km']],
-    ['que corra mas de 200', ['Velocidad máxima: desde 200 km/h']],
+    ['que corra mas de 200', ['Velocidad máxima: más de 200 km/h']],
     ['naked del 98', ['Tipo: naked', 'Año 1998']],
     ['naked del 18', ['Tipo: naked', 'Año 2018']],
     ['de hace menos de 10 años', ['Desde 2016']],
@@ -718,7 +729,7 @@ describe('lo que se entiende de una descripción', () => {
     ],
     [
       'tengo una trail y quiero una naked por menos de 6000 euros',
-      [`${PRICE}: hasta 6000 €`, 'Tipo: naked'],
+      [`${PRICE}: menos de 6000 €`, 'Tipo: naked'],
     ],
   ])('distingue lo que se quiere de lo que no en «%s»', (query, criteria) => {
     expect(recommend(query).criteria).toEqual(criteria);
@@ -843,5 +854,46 @@ describe('lo que se entiende de una descripción', () => {
     ['par de 60 Nm a menos de 6.000 vueltas', ['Par motor: desde 60 Nm']],
   ])('lo concreto manda sobre lo vago: «%s»', (query, criteria) => {
     expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    [
+      'naked de más de cien caballos',
+      ['Potencia: más de 100 CV', 'Tipo: naked'],
+    ],
+    ['ciento veinte caballos', ['Potencia: de 108 a 132 CV']],
+    [
+      'mido uno sesenta y cinco',
+      ['Estatura de 1,65 m: asiento hasta 805 mm', 'Peso contenido'],
+    ],
+    ['deportiva de los 2000 para atrás', ['Tipo: deportiva', 'Hasta 2000']],
+    ['deportiva de finales de los 90', ['Tipo: deportiva', 'Años: 1996-1999']],
+  ])(
+    'un número dicho con letras o a medias sigue siendo ese número: «%s»',
+    (query, criteria) => {
+      expect(recommend(query).criteria).toEqual(criteria);
+    },
+  );
+
+  it.each([
+    ['una grande para viajar', 'Moto grande: desde 500 cc'],
+    ['tengo 18 años y quiero una deportiva', 'Carnet A2, por la edad'],
+    ['crossover', 'Tipo: sport-turismo o trail'],
+    ['streetfighter de 100 cv', 'Tipo: naked'],
+    ['cruiser v2 de 600', 'Tipo: custom'],
+    ['¿qué naked hay ahora?', 'Modelo actual: desde 2025'],
+  ])('entiende lo que se da por sabido en «%s»', (query, label) => {
+    expect(recommend(query).criteria).toContain(label);
+  });
+
+  it('reconoce que no distingue una bobber de otra custom', () => {
+    expect(recommend('una bobber').summary.join(' ')).toContain('«bobber»');
+  });
+
+  it('el carnet que se dice manda sobre el que da la edad', () => {
+    expect(recommend('tengo 18 años y el a2').criteria).toEqual([
+      'Carnet A2',
+      'Potencia propia del A2',
+    ]);
   });
 });

@@ -13,6 +13,7 @@ import {
   prefer,
   ridableWith,
   suits,
+  usesA2,
   within,
 } from './criteria';
 import type { Range } from './reader';
@@ -56,11 +57,7 @@ export const LICENCE_RULES: Rule[] = [
   ],
   [
     '\\ba-?2\\b|(?<!\\b(?:presupuesto|dinero|velocidad|edicion|serie|espacio|experiencia|tiempo|uso)(?: muy| algo| bastante| es)* )\\blimitad[ao]s?\\b',
-    [
-      ridableWith('A2', 'Carnet A2'),
-      // Quien tiene el A2 no busca una 125, aunque pueda llevarla.
-      prefer('powerKw', 35, 12, 'Potencia propia del A2', 3),
-    ],
+    [ridableWith('A2', 'Carnet A2'), usesA2],
   ],
   ['\\ba-?1\\b', [ridableWith('A1', 'Carnet A1')]],
   [
@@ -78,6 +75,8 @@ export const LICENCE_RULES: Rule[] = [
     [anyLicence],
   ],
   ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],
+  // El A no se puede tener hasta los 20.
+  ['\\b1[89] anos\\b', [ridableWith('A2', 'Carnet A2, por la edad')]],
 ];
 
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
@@ -113,7 +112,7 @@ export const RULES: Rule[] = [
   ],
   [
     `${THE_MOST}baj[ao]s?${NOT_THAN}`,
-    [most('seatHeightMm', 'min', 'La más baja')],
+    [most('seatHeightMm', 'min', 'La de asiento más bajo')],
   ],
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   // La única pista del catálogo: los scooters no llevan marchas.
@@ -235,7 +234,7 @@ export const RULES: Rule[] = [
     [aboutSize({ min: 750 }, 'Gran cilindrada: desde 750 cc')],
   ],
   [
-    '\\bmotos? (?:muy |bien |mas )?(?:grandes?|gord[ao]s?)\\b|\\| *grande\\b',
+    '(?<=(?:^|[|,] *|(?<!\\bparezca )\\b(?:una?|algo|y|motos?|muy|bastante|bien) ))grandes?\\b|\\bmotos? (?:muy |bien |mas )?gord[ao]s?\\b',
     [aboutSize({ min: 500 }, 'Moto grande: desde 500 cc')],
   ],
   // Los pone `rephrase` en lugar de "maxitrail" y "maxiscooter".
@@ -381,14 +380,17 @@ export const UNSUPPORTED: [string, string][] = [
     '\\b(?:chin|japones|italian|europe|aleman|american|ingles|corean)[ao]?s?\\b',
     'el país de la marca',
   ],
-  ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
+  [
+    '\\bfiab[a-z]*\\b|\\baguant[a-z]*\\b|\\bdurader[ao]s?\\b|\\baver[a-z]*\\b',
+    'la fiabilidad',
+  ],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   [
     '\\bmantenimiento\\b|\\brevisiones\\b|(?<!\\b(?:algo|muy|mas|bien|estoy|estar) )\\bseguro\\b',
     'el coste de mantenimiento o del seguro',
   ],
   // Lo pone `rephrase` en lugar de "de 0 a 100".
-  ['\\baceleracion\\b', 'la aceleración'],
+  ['\\bacelera[a-z]*\\b', 'la aceleración'],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
   [
@@ -397,6 +399,8 @@ export const UNSUPPORTED: [string, string][] = [
   ],
   // Lo pone `rephrase` en lugar de "a 6000 rpm".
   ['\\brevoluciones\\b', 'las revoluciones del motor'],
+  ['\\bmatriculables?\\b', 'si se puede matricular'],
+  ['\\beuro ?[3-6]\\b', 'la norma de emisiones'],
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
   [

@@ -452,13 +452,13 @@ describe('comparar', () => {
   });
 
   it.each([
-    ['mas de 100 cv', 'Potencia: desde 100 CV'],
+    ['mas de 100 cv', 'Potencia: más de 100 CV'],
     ['no mas de 100 cv', 'Potencia: hasta 100 CV'],
     ['100 cv o mas', 'Potencia: desde 100 CV'],
-    ['deposito de mas de 17 litros', 'Depósito: desde 17 l'],
-    ['consumo de menos de 5 l/100', 'Consumo: hasta 5 l/100 km'],
-    ['mas de 300 km de autonomia', 'Autonomía: desde 300 km'],
-    ['autonomia de mas de 300 km', 'Autonomía: desde 300 km'],
+    ['deposito de mas de 17 litros', 'Depósito: más de 17 l'],
+    ['consumo de menos de 5 l/100', 'Consumo: menos de 5 l/100 km'],
+    ['mas de 300 km de autonomia', 'Autonomía: más de 300 km'],
+    ['autonomia de mas de 300 km', 'Autonomía: más de 300 km'],
     ['asiento a 82 cm', 'Altura del asiento: hasta 82 cm'],
     ['entre 90 y 120 cv', 'Potencia: de 90 a 120 CV'],
     ['90-120 cv', 'Potencia: de 90 a 120 CV'],
@@ -807,5 +807,11 @@ describe('comparar', () => {
     expect(
       answer('honda de unos 650 cc entre 2020 y 2023', testBikes).kind,
     ).toBe('recommendation');
+  });
+
+  it('para el A2 no destaca la que pasa de su potencia', () => {
+    expect(compare('cb500f o mt07 para el a2').summary.join(' ')).toMatch(
+      /«Potencia propia del A2» encaja mejor la Honda CB500F/,
+    );
   });
 });

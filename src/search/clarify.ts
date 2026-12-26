@@ -17,7 +17,7 @@ const NUMBER_NEXT = '(?= ?(?:(?:el|las?|los|ano|unos) )*\\d)';
 const PASS =
   '(?:pas(?:en?|ar(?:[mst]e)?)|super(?:en?|ar)|sub(?:an?|ir)|exced(?:an?|er)|llegu?(?:en?|ar)|(?:reb|sobrep)as(?:en?|ar))(?: (?:de|a|los|las))*';
 const WITH_UNIT =
-  '(?= \\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?|l|litros)(?![a-z]))';
+  '(?= \\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?|l|litros|km\\/h|kmh)(?![a-z]))';
 const AMOUNT = '\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?)(?![a-z])';
 const NO_AFTER =
   'no\\b(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
@@ -36,8 +36,14 @@ const withoutDoubts = (text: string) =>
       '|',
     );
 
+const PARTS_OF_DECADE: Record<string, [from: number, to: number]> = {
+  principios: [0, 3],
+  mediados: [4, 6],
+  finales: [6, 9],
+};
+
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. El orden importa. */
-const PLAIN: [RegExp, string][] = [
+const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [
     /(?<=\b(?:una?|motos?|tipo|o|y) )sport(?= *(?:$|[,.;|]|(?:para|de|con|que|o|y)\b))/g,
     'deportiva',
@@ -50,7 +56,31 @@ const PLAIN: [RegExp, string][] = [
   [/(?<!\d )\bd(?= [a-z\d])/g, 'de'],
   [/\bcn(?! ?\d)/g, 'con'],
   [/\bmuxo\b/g, 'mucho'],
-  [/\b(?:beb|chup|trag)(?=(?:a|e|an|en)\b)/g, 'gast'],
+  [/\b(?:beb|chup|trag)(?:a|e|an|en)\b/g, 'gaste'],
+  [/\bcrossovers?\b/g, 'sport turismo o trail'],
+  [/\bneo ?r?retro\b/g, 'retro'],
+  [/\bquepa en\b/g, 'pese hasta'],
+  [/\bsumo\b/g, 'supermoto'],
+  [/\b(una|las) r (?=de \d{3,4}\b)/g, '$1 deportiva '],
+  [
+    /\b(?:(?:motos?|una|las|tipo)(?: es[ao]s)?) de carreras?\b/g,
+    'una deportiva',
+  ],
+  [/(?<!keeway )\bcruisers?\b(?! \d)/g, 'custom'],
+  [
+    /(?<=\b(?:custom|naked|trail|deportiva|motor|retro) )v-?(2|4)\b/g,
+    '$1 cilindros en v',
+  ],
+  [
+    /(?<!\bgast[a-z]* )\b(?:nada de|sin|no (?:(?:quiero|use|sea|de) )*)gasolina\b/g,
+    'electrica',
+  ],
+  // "¿Qué custom hay ahora?"
+  [
+    /\b(hay|vend[ae]n?)((?: [a-z]+){0,2}) (?:ahora|hoy|actualmente)\b/g,
+    '$1$2 actual',
+  ],
+  [/\b(?:ahora|hoy|actualmente) (?=(?:hay|vend[ae]n?)\b)/g, 'actual '],
   [
     / sin (?:limit(?:es?|acion(?:es)?)|problemas?|prisas?|pasar[ms]e)\b(?! de)/g,
     '',
@@ -74,7 +104,7 @@ const PLAIN: [RegExp, string][] = [
     '| ',
   ],
   [
-    /\b(?:me da (?:mucho |algo de |un poco de )?miedo|no (?:me gusta|quiero)) (?:correr|ir rapido|la velocidad)\b/g,
+    /\b(?:me da (?:mucho |algo de |un poco de )?miedo|no (?:me gusta|quiero)) (?:correr|ir rapido|(?:la|tanta|mucha) (?:velocidad|potencia))\b/g,
     'no corra mucho',
   ],
   // Los miedos y lo que cansa también son rechazos.
@@ -110,7 +140,7 @@ const PLAIN: [RegExp, string][] = [
     '$1 media cilindrada',
   ],
   [
-    /\b(customs?|nakeds?|deportivas?|touring) gord[ao]s?\b/g,
+    /\b(customs?|nakeds?|deportivas?|touring|en v) gord[ao]s?\b/g,
     '$1 gran cilindrada',
   ],
   [
@@ -192,6 +222,23 @@ const PLAIN: [RegExp, string][] = [
   [
     /\b((?:no|sin) (?:quiero )?gastarme (?:mucho|demasiado)|(?:no|sin) (?:quiero )?gastar mucho(?= en una?\b))(?! dinero)/g,
     '$1 dinero',
+  ],
+  [
+    /\b(?:a )?(principios|mediados|finales) de (?:los )?(?:anos )?(?:19)?([789]0|2000)\b/g,
+    (_, part, decade) => {
+      const start = decade === '2000' ? 2000 : 1900 + Number(decade);
+      const [from, to] = PARTS_OF_DECADE[part] ?? [0, 9];
+      return `entre ${start + from} y ${start + to}`;
+    },
+  ],
+  // "De los 90 para atrás".
+  [
+    /\b(?:de )?(?:los |anos )+(?:19)?([789]0) (?:(?:para|hacia) (?:atras|abajo)|o antes)\b/g,
+    'hasta 19$1',
+  ],
+  [
+    /\b(?:de )?(?:los |anos |el )+2000 (?:(?:para|hacia) (?:atras|abajo)|o antes)\b/g,
+    'hasta el ano 2000',
   ],
   // "De los 80 y los 90" y "de los 90 o los 2000".
   [
@@ -408,12 +455,19 @@ const PLAIN: [RegExp, string][] = [
   ],
   [
     new RegExp(
-      `\\b(?:pase|supere|suba|exceda|llegue|alcance)n?(?: (?:de|a|al|l[ao]s))*${WITH_UNIT}`,
+      `\\b(?:pase|supere|suba|exceda)n?(?: (?:de|a|al|l[ao]s))*${WITH_UNIT}`,
+      'g',
+    ),
+    'mas de',
+  ],
+  [
+    new RegExp(
+      `\\b(?:llegue|alcance)n?(?: (?:de|a|al|l[ao]s))*${WITH_UNIT}`,
       'g',
     ),
     'desde',
   ],
-  [new RegExp(`\\bbajen? de(?: l[ao]s)?${WITH_UNIT}`, 'g'), 'hasta'],
+  [new RegExp(`\\bbajen? de(?: l[ao]s)?${WITH_UNIT}`, 'g'), 'menos de'],
   [
     new RegExp(
       `${NO}${BETWEEN} (?:mas de|posterior(?:es)? a|despues del?)${NUMBER_NEXT}`,
@@ -527,7 +581,11 @@ const withoutAndSome = (text: string) =>
 export const clarify = (text: string) =>
   repeatUnits(
     PLAIN.reduce(
-      (plain, [pattern, replacement]) => plain.replace(pattern, replacement),
+      (plain, [pattern, replacement]) =>
+        // `replace` tiene una firma para cada tipo.
+        typeof replacement === 'string'
+          ? plain.replace(pattern, replacement)
+          : plain.replace(pattern, replacement),
       withoutDoubts(withoutAndSome(text.replace(/\b(?:q|ke)\b/g, 'que'))),
     )
       .replace(/ +/g, ' ')

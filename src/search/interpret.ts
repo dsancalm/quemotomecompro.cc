@@ -204,6 +204,10 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
   return { brands, excludedBrands, unwanted, named: undefined };
 }
 
+/** El catálogo solo tiene el tipo general. */
+const SUBTYPE =
+  /\b(?:bobber|chopper|cafe racer|scrambler|crossover|superbike)\b/;
+
 /** No forman parte de ningún nombre, pero si nadie las ha usado hay que decirlo. */
 const MEANINGFUL = new Set(
   'altura asiento bajo consumo gran grande maximo mayor peso pequena potencia precio velocidad'.split(
@@ -221,7 +225,9 @@ const meaningful = (rest: string, criteria: Criterion[]) => {
         .split(' ')
         .filter(
           (word) =>
-            !isFiller(word) || (MEANINGFUL.has(word) && !read.includes(word)),
+            !isFiller(word) ||
+            (MEANINGFUL.has(word) &&
+              (/^(?:grand?e?|pequena)$/.test(word) || !read.includes(word))),
         )
         .join(' '),
     )
@@ -271,6 +277,9 @@ function read(
     ).map(([, name]) => name),
   ];
   const { unwanted, ...names } = readNames(reader, catalog);
+  const [subtype] = names.named ? [] : (SUBTYPE.exec(text) ?? []);
+  if (subtype)
+    unsupported.push(`qué distingue a una «${subtype}» de otras de su tipo`);
   criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
   criteria.push(
     ...readBareNumbers(
@@ -292,14 +301,18 @@ function read(
         other.spec === vague.spec &&
         other.isPeriod === vague.isPeriod,
     );
-  // "Tengo el A2 y en un año me saco el A": hoy manda el A2.
-  const isLimited = criteria.some(
+  // "Tengo el A2 y en un año me saco el A": hoy manda el A2, también sobre la edad.
+  const isByAge = ({ label }: Criterion) => label.endsWith('por la edad');
+  const licences = criteria.filter(
     ({ required, label }) => required && label.startsWith('Carnet'),
   );
+  const isStated = licences.some((it) => !isByAge(it));
   const wanted = joinChoices(
     criteria.filter(
       (it) =>
-        !(it.isVague && isExplained(it)) && !(it === anyLicence && isLimited),
+        !(it.isVague && isExplained(it)) &&
+        !(it === anyLicence && licences.length) &&
+        !(isByAge(it) && isStated),
     ),
   );
   const doubts = reader.doubts();

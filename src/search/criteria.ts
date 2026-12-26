@@ -89,12 +89,15 @@ const closeness = (value: number, min: number, max: number) => {
 
 export const within = (
   spec: NumericSpec,
-  { min = 0, max = Number.POSITIVE_INFINITY, isRough }: Range,
+  { min = 0, max = Number.POSITIVE_INFINITY, isRough, isAbove }: Range,
   label: string,
 ): Criterion => {
   // Una 600 suele tener 599 cc y una 125, 124.
   const isNominal =
-    spec === 'displacementCc' && !isRough && (min >= 250 || min === 125);
+    spec === 'displacementCc' &&
+    !isRough &&
+    !isAbove &&
+    (min >= 250 || min === 125);
   const lowest = isNominal ? min * 0.99 : min;
   return {
     label,
@@ -146,6 +149,8 @@ export const equals = <K extends keyof Specs>(
   weight: 2,
   score: ({ specs }) =>
     specs[spec] === undefined ? undefined : Number(specs[spec] === value),
+  fact: ({ specs }) =>
+    specs[spec] === value ? label.toLowerCase() : undefined,
 });
 
 /** Junta los que piden valores distintos del mismo dato: una moto no puede tener los dos. */
@@ -162,6 +167,8 @@ export const joinChoices = (criteria: Criterion[]): Criterion[] =>
         const scores = choices.flatMap(({ score }) => score(bike) ?? []);
         return scores.length ? Math.max(...scores) : undefined;
       },
+      fact: (bike) =>
+        choices.map(({ fact }) => fact?.(bike)).find((text) => text),
     };
   });
 
@@ -283,6 +290,14 @@ export const isMoped: Criterion = {
 const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
 
+/** Quien tiene el A2 no busca una 125, aunque pueda llevarla. */
+export const usesA2: Criterion = {
+  label: 'Potencia propia del A2',
+  required: false,
+  weight: 3,
+  ...scoreWith('powerKw', (kw) => (kw > 35 ? 0 : clamp((kw - 12) / 23))),
+};
+
 export const limitable: Criterion = {
   ...ridableWith('A2', 'Limitable a A2'),
   score: (bike) =>
@@ -303,6 +318,12 @@ export const not = (criterion: Criterion): Criterion => ({
 export const isOfBrand = (brand: string) => {
   const isOfThis = isOfBrands([brand]);
   return filter(brand, (bike) => Number(isOfThis(bike)));
+};
+
+/** "De otra marca". */
+export const isNotOfBrand = (brand: string) => {
+  const isOfThis = isOfBrands([brand]);
+  return filter(`Que no sea ${brand}`, (bike) => Number(!isOfThis(bike)));
 };
 
 export const isNotNamed = (name: string, bikes: IndexedBike[]) =>

@@ -15,7 +15,7 @@ const UNITS = ' uno dos tres cuatro cinco seis siete ocho nueve'.split(' ');
 const PERSON =
   '\\b(?:personas?|mujer(?:es)?|chic[ao]s?|hombres?|ti[oa]s?|gente|alguien|conductora?|piloto|soy|es|estatura|novi[oa]|marido|hij[oa]) (?:de estatura )?(?:muy |bastante |algo |mas bien |un poco )?';
 const SMALL = `${PERSON}(?:pequen[oa]s?|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy |mas )?baj[oa]\\b|\\b(?:no muy|poco) alt[oa]s?\\b|\\bbaj(?:it)?[oa]s? de asiento\\b|\\bbajit[oa]s?\\b|\\bmotos? bajas?\\b|\\bbaja estatura\\b|\\| *(?:muy )?baj[ao]s?(?= *(?:$|[,.;|]|(?:y|para)\\b))|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b|\\b(?:alcan(?:zar|ce)|toc(?:ar|ue)) (?:bien )?(?:con los pies )?(?:el )?suelo\\b`;
-const TALL = `${PERSON}alt[oa]s?\\b|\\bmotos? altas?\\b`;
+const TALL = `${PERSON}alt[oa]s?\\b|\\b(?:una|algo|motos?|trails?|nakeds?|enduros?|customs?)(?: que sean?| mas| bien| muy)* alt[ao]s?\\b`;
 
 function readHeight(reader: Reader): number | undefined {
   const spoken = reader.take(

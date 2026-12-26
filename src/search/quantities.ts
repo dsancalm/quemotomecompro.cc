@@ -24,13 +24,14 @@ const atLeast = (value: number) => ({ min: value });
 
 function describe(
   spec: NumericSpec,
-  { min, max }: Range,
+  { min, max, isAbove, isBelow }: Range,
   unit: string,
 ): string {
   const name = specLabel(spec);
   if (min === undefined)
-    return `${name}: hasta ${formatNumber(max ?? 0)} ${unit}`;
-  if (max === undefined) return `${name}: desde ${formatNumber(min)} ${unit}`;
+    return `${name}: ${isBelow ? 'menos de' : 'hasta'} ${formatNumber(max ?? 0)} ${unit}`;
+  if (max === undefined)
+    return `${name}: ${isAbove ? 'más de' : 'desde'} ${formatNumber(min)} ${unit}`;
   return `${name}: de ${formatNumber(min)} a ${formatNumber(max)} ${unit}`;
 }
 
@@ -290,6 +291,7 @@ function readAll(reader: Reader, quantities: Quantity[]): Criterion[] {
       const { min, max, isAbove, isBelow, isRough } = range;
       const converted: Range = {
         ...(isRough && { isRough }),
+        ...(isAbove && { isAbove }),
       };
       if (min !== undefined)
         converted.min = isAbove

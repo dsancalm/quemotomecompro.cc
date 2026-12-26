@@ -31,6 +31,11 @@ const withoutNicknames = (text: string) =>
     // La GSA es la GS Adventure, no una GS con ABS.
     .replace(/\bgs ?a ?(?=\d{3,4}\b)(\d+)/g, '$1 gs adventure')
     .replace(/(?<=\b|\d)gs ?a\b/g, 'gs adventure')
+    // Sin marca ni comparar, son tipos de moto y no el modelo de Ducati.
+    .replace(
+      /(?<!\bducati )\bstreetfighters?\b(?! ?v ?\d)(?<!\b(?:vs|contra|o|y) (?:la )?streetfighters?)(?! (?:vs|contra|o|y)\b)/g,
+      'naked',
+    )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bkawa\b/g, 'kawasaki')
     // La ADV350 de Honda sí se llama así.
@@ -71,7 +76,11 @@ function tryCompare(
   const measures = readReference(text, catalog)?.count ?? 0;
   if (!isAsked && !isVersus && measures >= bikes.length) return undefined;
 
-  const request = interpret(rest.join(` |${REJECTION} `), []);
+  // "¿La GSX-R tiene más caballos que la S1000RR?"
+  const asked = rest.map((part) =>
+    part.replace(/\bque(?: (?:la|el|una?|mi))? *$/, ''),
+  );
+  const request = interpret(asked.join(` |${REJECTION} `), []);
   const { criteria } = request;
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [

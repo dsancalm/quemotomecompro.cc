@@ -3,9 +3,9 @@ import { THIS_YEAR } from './bikes';
 import { brandPattern, brandsIn } from './names';
 import { CATEGORY_WORDS } from './vocabulary';
 
-/** Los 15, 16 y 17 años de quien conduce dicen qué carnet puede tener; los de carnet o los de la moto, no. */
+/** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
 const YOUNG_AGE =
-  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[567] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin|con|conduciendo|montando|llevando)\\b)';
+  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin|con|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
 
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
@@ -46,7 +46,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     // "Mi hijo de 16".
     .replace(
-      /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[567]\b(?= *(?:y\b|que\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,
+      /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[5-9]\b(?= *(?:y\b|que\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,
       '$& anos',
     )
     // La autonomía sí habla de la moto: se marca para no quitarla.
@@ -75,6 +75,11 @@ const withoutOtherNumbers = (text: string) =>
       '| revoluciones |',
     )
     .replace(AGE, '|')
+    // "Un señor de 50": no se sabe si son años o kilos, pero cc no.
+    .replace(
+      /\b(persona|alguien|hombre|mujer|chic[oa]|ti[oa]|senora?|abuel[oa]|padre|madre) de (?:[3-9]\d)\b(?!\.| ?(?:kg|kilos|cv|cc))/g,
+      '$1 | ',
+    )
     .replace(
       /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?/g,
       '| pesopiloto |',
