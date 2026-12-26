@@ -68,7 +68,7 @@ export const LICENCE_RULES: Rule[] = [
 
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
 const THE_MOST =
-  '(?<=^(?:mas [a-z]+)?[ |y]*|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
+  '(?<=^(?:mas [a-z]+)?[ |y]*|^(?!(?:algo|una?|mucho|poco|otra|pero|busco|quiero|necesito|prefiero)\\b)[a-z]+ +|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
 // "Más económica de consumo" no pide la más barata.
 const NOT_THAN =
   '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
@@ -225,7 +225,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcampo\\b|\\bmonte\\b|\\boff ?-?road\\b|\\b(?:pistas? (?:de )?)?tierra\\b|\\bpistas? forestal(?:es)?\\b|\\bcaminos\\b|\\bbarro\\b',
+    '\\bfuera de (?:la )?(?:carretera|asfalto)\\b|\\bcampo\\b|\\bmonte\\b|\\boff ?-?road\\b|\\b(?:pistas? (?:de )?)?tierra\\b|\\bpistas? forestal(?:es)?\\b|\\bcaminos\\b|\\bbarro\\b',
     [
       suits('Campo', {
         enduro: 1,
@@ -237,7 +237,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcircuitos?\\b|\\bpista\\b|\\btandas\\b',
+    '\\bcircuitos?\\b|\\bcarreras?\\b|\\bpista\\b|\\btandas\\b',
     [
       suits('Circuito', {
         sport: 1,
@@ -312,6 +312,8 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bmantenimiento\\b|\\brevisiones\\b|\\bseguro\\b',
     'el coste de mantenimiento o del seguro',
   ],
+  // Lo pone `rephrase` en lugar de "de 0 a 100".
+  ['\\baceleracion\\b', 'la aceleración'],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],

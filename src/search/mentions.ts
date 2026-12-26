@@ -32,7 +32,7 @@ interface Mentions {
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
-const PARTS = /(?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= pero\b)/;
+const PARTS = /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= pero\b))/;
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
 const MEASURES = new RegExp(
   `\\b(?:entre|de) \\d+(?: ?cc)? (?:y|a) \\d+ ?cc\\b|\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b|(?:\\b(?:deposito|autonomia) (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:€|(?:cv|kw|kg|cm|mm|km/h|km(?: de autonomia)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)')}|(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b`,
@@ -54,7 +54,7 @@ function hasNumber(bike: IndexedBike, number: string): boolean {
 }
 
 /** El modelo citado; si se dice la marca, solo entre las suyas. */
-function findCited(text: string, catalog: IndexedBike[]) {
+function findCited(text: string, catalog: IndexedBike[], isLeftover: boolean) {
   const position = (name: string) => text.search(brandPattern(name));
   const [brand] = findBrands(text, catalog).sort(
     (a, b) => position(a) - position(b),
@@ -64,7 +64,7 @@ function findCited(text: string, catalog: IndexedBike[]) {
         brands: [brand],
         numbers: true,
       })
-    : findModel(text, catalog);
+    : findModel(text, catalog, { isLeftover });
 }
 
 // Por encima de 2600 es un precio.
@@ -77,8 +77,9 @@ function readMentions(
   text: string,
   catalog: IndexedBike[],
   found: Mentions,
+  isLeftover = false,
 ): void {
-  const match = findCited(text, catalog);
+  const match = findCited(text, catalog, isLeftover);
   if (!match) {
     found.rest.push(text);
     return;
@@ -99,7 +100,7 @@ function readMentions(
     narrow(number ?? short),
   );
 
-  readMentions(before, catalog, found);
+  readMentions(before, catalog, found, true);
   const [likeliest] = bikes;
   const lead = before.replace(/ ?\|$/, '');
   // La que no se quiere no entra en la comparativa, ni las que van en la misma lista.
@@ -127,7 +128,7 @@ function readMentions(
         `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
       );
   } else if (!likeliest) found.unknown.push(clean(text));
-  readMentions(after, catalog, found);
+  readMentions(after, catalog, found, true);
 }
 
 const isFrom = ({ yearFrom, yearTo }: IndexedBike, year: number) =>
@@ -169,10 +170,25 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     .replace(/(\d) ?cc\b/g, '$1');
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
-    for (const part of side.split(PARTS)) {
+    // `split` intercala los separadores: trozo, separador, trozo...
+    const parts = side.split(PARTS);
+    for (let i = 0; i < parts.length; i += 2) {
+      const [separator = '', part = ''] = [parts[i - 1], parts[i]];
       const [, article, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
       const isSame = year && found.last && (article || part === side);
+      const previous = found.rest.length - 1;
       readMentions(isSame ? `${found.last} ${year}` : part, catalog, found);
+      // Un trozo sin motos sigue al anterior: "para ir con mi mujer".
+      if (
+        i > 0 &&
+        found.rest.at(-1) === part &&
+        found.rest.length === previous + 2
+      )
+        found.rest.splice(
+          previous,
+          2,
+          [found.rest[previous], separator, part.trim()].join(' '),
+        );
     }
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));

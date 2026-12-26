@@ -94,6 +94,41 @@ describe('comparar', () => {
     expect(summary.join()).toContain('la comparación con otra moto');
   });
 
+  it('la versión que sigue al nombre no es otra moto', () => {
+    const catalog = [
+      like('Yamaha', 'XT1200Z Super Ténéré', {}),
+      like('Voge', 'DS800X Rally', {}),
+      like('Yamaha', 'Ténéré 700', {}),
+      ...testBikes,
+    ];
+    expect(modelsFor('yamaha tenere 700 rally', catalog)).toEqual([
+      'Ténéré 700',
+    ]);
+    expect(modelsFor('kawasaki z900 xt', catalog)).not.toContain(
+      'XT1200Z Super Ténéré',
+    );
+  });
+
+  it('no parte por la mitad lo que se pide además de comparar', () => {
+    for (const query of [
+      'z900 vs mt-07 para ir con mi mujer',
+      'z900 vs mt-07 para llevar a mi hijo y viajar',
+    ])
+      expect(compare(query).summary.join(' ')).toContain('«Llevar pasajero»');
+  });
+
+  it('el VS de una SYM no separa dos motos', () => {
+    const catalog = [
+      like('SYM', 'VS 125', {}),
+      like('SYM', 'Jet 14 125', {}),
+      ...testBikes,
+    ];
+    expect(modelsFor('sym vs 125 vs sym jet 14 125', catalog)).toEqual([
+      'VS 125',
+      'Jet 14 125',
+    ]);
+  });
+
   it('no compara las motos que se rechazan', () => {
     expect(recommend('no me gusta la mt07 ni la z900').criteria).toEqual([
       'Que no sea «mt07»',

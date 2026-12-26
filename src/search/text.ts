@@ -39,6 +39,8 @@ const NUMBER_WORD = new RegExp(
 export function normalize(text: string): string {
   return (
     text
+      // Los móviles escriben así el apóstrofo de "1'60".
+      .replace(/[’‘´`′]/g, "'")
       .normalize('NFKD')
       .replace(/\p{M}/gu, '')
       .toLowerCase()

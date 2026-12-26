@@ -5,12 +5,12 @@ import { YEAR } from './reader';
  * En "no quiero una BMW de más de 9000", en cambio, se quiere la BMW.
  */
 const BETWEEN = `((?: (?:${[
-  '(?:que|de|a|me|se|la|las|los?|el|una?|algo|nada|otr[ao]|motos?|ni|sean?|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
+  '(?:que|de|a|me|se|la|las|los?|el|una?|gustan?|convencen?|interesan?|algo|nada|otr[ao]|motos?|ni|sean?|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
   '(?:asiento|deposito|peso|precio|consumo|potencia|cilindrada)',
   '(?!pesad)(?:cuest|cost|gast|pag|pes|consum|corr|val)[a-z]*',
   '(?<=\\b(?:puedo|salga) )(?:por|con)|salga',
   '(?<=\\b(?:no|ni)(?: l[ao]s?| me)? )(?:quiero|busco|necesito|quisiera|gustaria)',
-  '(?<=\\b(?:quiero|busco|nada)(?: una?| nada)?(?: de)? )[a-z\\d]+(?= (?:de|que)\\b)',
+  '(?<=\\b(?:quiero|busco|nada|gustan?|sea una?|ni una?)(?: una?| las?| los| nada)?(?: de)? )[a-z\\d]+(?= (?:de|que)\\b)',
 ].join('|')})\\b){0,6}?)`;
 const NO = '\\b(?:no|nada|sin|ni|nunca|ningun[oa]?)';
 const NUMBER_NEXT = '(?= ?(?:(?:el|las?|los|ano|unos) )*\\d)';
@@ -40,6 +40,8 @@ const PLAIN: [RegExp, string][] = [
   [/\btacos\b/g, 'anos'],
   [/\bpresu\b/g, 'presupuesto'],
   [/,? (?:muchas )?gracias\b/g, ''],
+  // "De 600 u 800".
+  [/(?<=\d(?: ?cc)? )u(?= \d{3}\b)/g, 'o'],
   // "Del 98" y "del 18".
   [/\bdel (?:ano )?'?(9\d)(?![\d.])/g, 'del 19$1'],
   [

@@ -128,11 +128,16 @@ export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure africa alex alto america aventura base bike black california cc centro chopper
-  city classic cm cosa cross custom cv dark enduro evo final florida free fun gran habana ibiza
-  india largo light limited mar martin max mini montana monte naked nevada new one pan paso pista
-  plus pro race racing red retro rider road scooter speed sport star street super supermoto te terra tour
-  touring track trail trial turismo two urban white`.split(/\s+/),
+  `abs adventure africa alex alto america aventura base bike black california carrera cc centro chopper
+  city classic cm cosa country cross custom cv dark delivery dream edition electric enduro estrella evo
+  express fast final flash florida free freedom fun futura gold good gran grand habana high hybrid
+  ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
+  monte motion naked nevada new night one over pan paso passion performance pista plus police pro
+  race racing rally red replica retro rider road scooter silver smart special speed sport sports
+  standard star storm strada street style super supermoto te terra tour tourer touring town track
+  trail travel trial triple turismo two ultra urban vertical vino vintage white wild`.split(
+    /\s+/,
+  ),
 );
 
 interface ModelMatch {
@@ -145,32 +150,39 @@ interface ModelMatch {
   /** El texto anterior y posterior al nombre encontrado. */
   before: string;
   after: string;
+  /** Dónde empieza y acaba el nombre en el texto. */
+  start: number;
+  end: number;
 }
 
 interface Options {
   brands?: string[];
   /** Con marca, acepta que un número suelto sea parte del nombre: "harley 883". */
   numbers?: boolean;
+  /** Lo que sobra junto a otro nombre: el "XT" de "V-Strom 650 XT" es su versión y no otra moto. */
+  isLeftover?: boolean;
 }
 
-/** Espacios y puntuación del final. */
-const LOOSE_END = /[^a-z\d|€]+$/;
+/** Espacios y símbolos del final. La puntuación se queda: "Z900 no, MT-07" solo rechaza la primera. */
+const LOOSE_END = /[^a-z\d|€,.;]+$/;
 
-/** Busca el nombre de modelo más largo que aparezca en el texto. `|` separa trozos inconexos. */
+/** Busca el nombre de modelo más largo que aparezca en el texto. `|` y la puntuación separan trozos inconexos. */
 export function findModel(
   text: string,
   catalog: IndexedBike[],
-  { brands = [], numbers = false }: Options = {},
+  { brands = [], numbers = false, isLeftover = false }: Options = {},
 ): ModelMatch | undefined {
   const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
-  const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|\|/g)];
-  const words = tokens.map(([word]) => word);
+  const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|[|,;]|\.(?= |$)/g)];
+  // Ningún nombre sigue tras una coma: "custom, 125".
+  const words = tokens.map(([word]) => word.replace(/[,;.]$/, '|'));
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
+  const shortest = isLeftover ? 4 : isAlone ? 2 : 3;
   const isDistinctive = (word: string) =>
-    hasBrand || (word.length > (isAlone ? 1 : 2) && !COMMON_WORDS.has(word));
+    hasBrand || (word.length >= shortest && !COMMON_WORDS.has(word));
 
   // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
   const isPartOfOther = (start: number) => {
@@ -210,6 +222,7 @@ export function findModel(
         );
         const [likeliest] = bikes;
         if (!likeliest) continue;
+        const [first, last] = [tokens[start], tokens[start + length - 1]];
         return {
           bikes,
           isExact:
@@ -220,7 +233,9 @@ export function findModel(
                 modelKey(bike) === modelKey(likeliest),
             ),
           name: span.join(' '),
-          before: text.slice(0, tokens[start]?.index).replace(LOOSE_END, ''),
+          start: first?.index ?? 0,
+          end: (last?.index ?? 0) + (last?.[0].length ?? 0),
+          before: text.slice(0, first?.index).replace(LOOSE_END, ''),
           after: text
             .slice(tokens[start + length]?.index ?? text.length)
             .replace(LOOSE_END, ''),
@@ -238,6 +253,18 @@ export const isRejected = (before: string) =>
 
 export const isRejectedAfter = (after: string) =>
   new RegExp(`^${REJECTED_AFTER}`).test(after);
+
+/** La marca con la que acaba el texto y lo que la precede. */
+export function splitBrand(
+  text: string,
+  catalog: IndexedBike[],
+): [brand: string | undefined, before: string] {
+  for (const brand of findBrands(text, catalog)) {
+    const before = text.replace(new RegExp(`${brandPattern(brand)} *$`), '');
+    if (before !== text) return [brand, before.trimEnd()];
+  }
+  return [undefined, text];
+}
 
 export const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');

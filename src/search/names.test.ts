@@ -45,6 +45,16 @@ describe('buscar por nombre', () => {
     },
   );
 
+  it('«ultra» y «carrera» no son la moto que se llama así', () => {
+    const catalog = [
+      like('Harley-Davidson', 'Ultra Limited', {}),
+      like('Cyclone', 'Carrera 125', {}),
+      ...testBikes,
+    ];
+    expect(modelsFor('ultra ligera', catalog)).toContain('CB500F');
+    expect(modelsFor('moto de carrera', catalog)).toContain('Z900');
+  });
+
   it('un destino no es un modelo', () => {
     expect(matching('trail para viajar por africa')).toContain('V-Strom 650');
   });

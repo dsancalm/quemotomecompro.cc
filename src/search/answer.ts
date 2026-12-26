@@ -20,6 +20,8 @@ export const MAX_QUERY_LENGTH = 200;
 const withoutNicknames = (text: string) =>
   text
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
+    // El "VS" de estos modelos no es el de una comparativa.
+    .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bdl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');

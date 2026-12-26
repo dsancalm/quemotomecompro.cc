@@ -8,6 +8,7 @@ import {
 } from '~/catalog/specs';
 import { ESTIMATES } from './estimates';
 import { LICENCES, type Licence, licenceFor } from './licence';
+import { isOfBrands } from './names';
 import type { Range } from './reader';
 
 /** Algo que pide el usuario, listo para puntuar una moto. */
@@ -184,8 +185,16 @@ export const suits = (
   fact: describeCategory,
 });
 
-/** Con más cilindrada no hace falta saber la potencia para descartarla. */
-const MAX_CC = { AM: 50, A1: 125 };
+/** Aunque falte algún dato, basta con que otro pase del límite del carnet. */
+const exceeds = (
+  { displacementCc = 0, powerKw = 0, topSpeedKmh = 0 }: Specs,
+  licence: Exclude<Licence, 'A'>,
+) =>
+  ({
+    AM: displacementCc > 50 || powerKw > 4 || topSpeedKmh > 45,
+    A1: displacementCc > 125 || powerKw > 11,
+    A2: powerKw > 35,
+  })[licence];
 
 export const ridableWith = (
   licence: Exclude<Licence, 'A'>,
@@ -196,9 +205,7 @@ export const ridableWith = (
   weight: 2,
   score: (bike) => {
     const needed = licenceFor(bike);
-    const isTooBig =
-      licence !== 'A2' && (bike.specs.displacementCc ?? 0) > MAX_CC[licence];
-    if (!needed) return isTooBig ? 0 : undefined;
+    if (!needed) return exceeds(bike.specs, licence) ? 0 : undefined;
     if (LICENCES.indexOf(needed) <= LICENCES.indexOf(licence)) return 1;
     return licence === 'A2' && canBeRestricted(bike) ? 0.5 : 0;
   },
@@ -231,6 +238,17 @@ export const not = (criterion: Criterion): Criterion => ({
   },
 });
 
+export const isOfBrand = (brand: string): Criterion => {
+  const isOfThis = isOfBrands([brand]);
+  return {
+    label: brand,
+    required: true,
+    isFilter: true,
+    weight: 0,
+    score: (bike) => Number(isOfThis(bike)),
+  };
+};
+
 export const isNotNamed = (name: string, bikes: IndexedBike[]): Criterion => ({
   label: `Que no sea «${name}»`,
   required: true,
@@ -246,3 +264,20 @@ export const isElectric: Criterion = {
   weight: 2,
   score: ({ fuel }) => Number(fuel === 'electric'),
 };
+
+/** Rechaza la suma de las dos cosas: "scooters eléctricos" no son ni todos los scooters ni todas las eléctricas. */
+export const isNotBoth = (
+  name: string,
+  { score: first }: Criterion,
+  { score: second }: Criterion,
+): Criterion => ({
+  label: `Que no sea «${name}»`,
+  required: true,
+  isFilter: true,
+  weight: 0,
+  score: (bike) => {
+    const scores = [first(bike), second(bike)];
+    if (scores.some((score) => score !== undefined && score < 1)) return 1;
+    return scores.includes(undefined) ? undefined : 0;
+  },
+});

@@ -275,7 +275,7 @@ const REJECTED_NUMBER =
   `|(?<![\\d.])\\b(\\d{2,4})(?: ?cc)? ${REJECTED_AFTER}`;
 
 const REJECTED_DECADE =
-  '\\b(?:no|ni|nada)(?: (?:quiero|busco|que|sea|una?|de))* (?:los|anos)(?: anos)? (?:19)?([789]0)\\b';
+  '\\b(?:no|ni|nada)(?: (?:quiero|busco|que|sea|una?|de))* (?:los|anos)(?: anos)? (?:19)?([789]0|(?<=anos (?:19)?)[1-6]0)\\b';
 
 /** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
 export function readRejectedNumbers(reader: Reader): Criterion[] {
@@ -287,16 +287,15 @@ export function readRejectedNumbers(reader: Reader): Criterion[] {
   const [, before, after] = reader.take(REJECTED_NUMBER) ?? [];
   const number = before ?? after;
   if (!number) return [];
+  return [not(sizeOrYear(number)), ...readRejectedNumbers(reader)];
+}
+
+/** Un número rechazado es un año o, si no, una cilindrada. */
+export function sizeOrYear(number: string): Criterion {
   const value = Number(number);
-  const isYear = new RegExp(`^${YEAR}$`).test(number);
-  return [
-    not(
-      isYear
-        ? madeBetween({ min: value, max: value }, `Año ${value}`)
-        : within('displacementCc', around(value), `Cilindrada: ${value} cc`),
-    ),
-    ...readRejectedNumbers(reader),
-  ];
+  return new RegExp(`^${YEAR}$`).test(number)
+    ? madeBetween({ min: value, max: value }, `Año ${value}`)
+    : within('displacementCc', around(value), `Cilindrada: ${value} cc`);
 }
 
 function describeYears({ min, max }: Range): string {

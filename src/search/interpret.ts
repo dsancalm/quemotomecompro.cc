@@ -3,7 +3,9 @@ import {
   type Criterion,
   isElectric,
   isNoneOf,
+  isNotBoth,
   isNotNamed,
+  isOfBrand,
   isOneOf,
   not,
 } from './criteria';
@@ -12,14 +14,17 @@ import {
   brandPattern,
   findBrands,
   findModel,
+  isOfBrands,
   isRejected,
   isRejectedAfter,
+  splitBrand,
 } from './names';
 import {
   readBareNumbers,
   readQuantities,
   readRejectedNumbers,
   readYears,
+  sizeOrYear,
 } from './quantities';
 import { Reader } from './reader';
 import { rephrase } from './rephrase';
@@ -41,6 +46,36 @@ export interface Request {
   unsupported: string[];
   /** Lo que no se ha entendido. */
   ignored: string[];
+}
+
+/** Lo que acota el tipo o la marca que se rechaza, si no sigue nada que lo cambie. */
+const QUALIFIER = `(?: (electric[ao]s?)| (?:del? )?(?:ano )?(\\d{2,4})(?: ?cc)?| (?:muy |tan |demasiado )?(?:potente|pesad[ao]|grande|pequen[ao]|car[ao]|barat[ao]|rapid[ao]|antigu[ao]|viej[ao]|nuev[ao]|modern[ao])s?)(?= *(?:$|[^a-z\\d ]|(?:y|o|ni|no|pero|para|que|quiero|busco)\\b))`;
+
+/** "No quiero una Honda de 125" rechaza solo esas, y no pide una de 125. */
+function readRejectedKinds(
+  reader: Reader,
+  catalog: IndexedBike[],
+): Criterion[] {
+  const kinds: [Criterion, string][] = [
+    ...CATEGORY_WORDS.map(([category, words]): [Criterion, string] => [
+      isOneOf([category]),
+      `\\b(?:${words})\\b`,
+    ]),
+    ...findBrands(reader.rest, catalog).map((brand): [Criterion, string] => [
+      isOfBrand(brand),
+      brandPattern(brand),
+    ]),
+  ];
+  return kinds.flatMap(([kind, words]) => {
+    const match = reader.takeRejected(
+      // En "naked que no sea BMW de 900", los 900 son de la naked.
+      `((?<!\\bque no sean? )${words}${QUALIFIER})`,
+    );
+    if (!match) return [];
+    const [name = '', electric, number] = match.slice(match[1] ? 1 : 4);
+    if (electric) return [isNotBoth(name, kind, isElectric)];
+    return [number ? isNotBoth(name, kind, sizeOrYear(number)) : not(kind)];
+  });
 }
 
 function readCategories(reader: Reader): Criterion[] {
@@ -83,18 +118,50 @@ const OTHER_NUMBER = /^\d\d?\b(?! ?(?:plazas|cilindros|velocidades|marchas)\b)/;
 /** El nombre va justo detrás de otro que se rechaza: "no me gustan la MT-07 y la Z900". */
 const SAME_LIST = /\|(?: (?:y|o|ni))?(?: (?:las?|una?))?$/;
 
-/** "Que no sea la Yamaha MT-07" rechaza ese modelo, no la marca. */
-function unbrandRejected(
-  text: string,
-  brand: string,
+/**
+ * Los modelos que se rechazan. Se leen antes que nada: en "la R 1250 GS Adventure
+ * no" no se rechazan las trail, y en "la MT-07 no" el 07 no es una cilindrada.
+ */
+function readRejectedModels(
+  reader: Reader,
   catalog: IndexedBike[],
-): string {
-  const [before = '', ...after] = text.split(new RegExp(brandPattern(brand)));
-  if (!isRejected(before.trimEnd())) return text;
-  // Solo si va pegado a la marca: "ni Yamaha, max 5000" no es una "Max".
-  const [next = ''] = after.join(brand).split(/[,.;|]/);
-  const model = findModel(next, catalog, { brands: [brand] });
-  return model && !model.before ? before.trimEnd() + after.join(brand) : text;
+): Criterion[] {
+  const criteria: Criterion[] = [];
+  const unwanted: [from: number, to: number][] = [];
+  let isList = false;
+  // Lo leído se tapa sin mover el resto, para seguir buscando.
+  let pending = reader.rest;
+  let model = findModel(pending, catalog);
+  while (model) {
+    const { name, after, start, end } = model;
+    const [brand, lead] = splitBrand(model.before, catalog);
+    const isRejectedHere = isRejectedAfter(after);
+    const isUnwanted: boolean =
+      // Hay modelos que se llaman como una marca: "no quiero una Honda" es la marca.
+      splitBrand(name, catalog)[1] !== '' &&
+      !/^si *(?:[,.;|]|$)/.test(after) &&
+      !OTHER_NUMBER.test(after) &&
+      (isRejected(lead) || isRejectedHere || (isList && SAME_LIST.test(lead)));
+    if (isUnwanted) {
+      const bikes = brand
+        ? model.bikes.filter(isOfBrands([brand]))
+        : model.bikes;
+      criteria.push(isNotNamed(name, bikes));
+      // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
+      const no = isRejectedHere
+        ? /^[^a-z]*no\b[^,.;|]*/.exec(pending.slice(end))
+        : undefined;
+      const to = end + (no?.[0].length ?? 0);
+      unwanted.push([brand ? lead.length : start, to]);
+    }
+    pending =
+      pending.slice(0, start) + '|'.repeat(end - start) + pending.slice(end);
+    isList = isUnwanted && !isRejectedHere;
+    model = findModel(pending, catalog);
+  }
+  for (const [from, to] of unwanted.sort(([a], [b]) => b - a))
+    reader.rest = `${reader.rest.slice(0, from)} | ${reader.rest.slice(to)}`;
+  return criteria;
 }
 
 /** Las marcas y los modelos citados, para pedirlos o para rechazarlos. */
@@ -102,38 +169,22 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
   const brands: string[] = [];
   const excludedBrands: string[] = [];
   for (const brand of findBrands(reader.rest, catalog)) {
-    reader.rest = unbrandRejected(reader.rest, brand, catalog);
     const wish = reader.takeWish(brandPattern(brand));
     if (wish === 'wanted') brands.push(brand);
     if (wish === 'rejected') excludedBrands.push(brand);
   }
-  const criteria: Criterion[] = [];
-  let named: IndexedBike[] | undefined;
-  let isList = false;
-  while (!named) {
-    const model = findModel(reader.rest, catalog, { brands });
-    if (!model) break;
-    const { name, bikes, before, after } = model;
-    // "MT-08" no es una MT cualquiera: si no está, se dice.
-    const isOther = OTHER_NUMBER.test(after);
-    const isRejectedHere = isRejectedAfter(after);
-    const isWantedHere = /^si *(?:[,.;|]|$)/.test(after);
-    // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
-    const next = isRejectedHere ? after.replace(/^no\b[^,.;|]*/, '') : after;
-    reader.rest = `${before} | ${isOther ? `${name}${after}` : next}`;
-    if (isOther) break;
-    if (
-      !isWantedHere &&
-      (isRejected(before) ||
-        isRejectedHere ||
-        (isList && SAME_LIST.test(before)) ||
-        bikes.some(({ brand }) => excludedBrands.includes(brand)))
-    ) {
-      criteria.push(isNotNamed(name, bikes));
-      isList = !isRejectedHere;
-    } else named = bikes;
-  }
-  return { brands, excludedBrands, named, criteria };
+  const model = findModel(reader.rest, catalog, { brands });
+  const names = { brands, excludedBrands, unwanted: [], named: undefined };
+  if (!model) return names;
+  const { name, bikes, before, after } = model;
+  // "MT-08" no es una MT cualquiera: si no está, se dice.
+  const isOther = OTHER_NUMBER.test(after);
+  reader.rest = `${before} | ${isOther ? `${name}${after}` : after}`;
+  if (isOther) return names;
+  // "Una Honda que no sea la SH": tan corto solo es un modelo si se dice la marca.
+  return isRejected(before)
+    ? { ...names, unwanted: [isNotNamed(name, bikes)] }
+    : { ...names, named: bikes };
 }
 
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
@@ -158,9 +209,12 @@ const meaningful = (rest: string) =>
  */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
   const reader = new Reader(rephrase(text, catalog));
+  const unwantedModels = readRejectedModels(reader, catalog);
+  const unwantedKinds = readRejectedKinds(reader, catalog);
   const rejected = readRejectedNumbers(reader);
   const criteria = [
     ...readQuantities(reader),
+    ...unwantedKinds,
     ...rejected,
     ...readCategories(reader),
   ];
@@ -171,8 +225,8 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
       ([, name]) => name,
     ),
   );
-  const { criteria: unwanted, ...names } = readNames(reader, catalog);
-  criteria.push(...unwanted, ...readYears(reader));
+  const { unwanted, ...names } = readNames(reader, catalog);
+  criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
   criteria.push(...readBareNumbers(reader, criteria));
   const labels = criteria.map(({ label }) => label);
   return {

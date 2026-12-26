@@ -85,8 +85,9 @@ const withoutOtherNumbers = (text: string) =>
       /\b(?<!\b(?:hago|hacer) )\d{4,} ?(?:km|kms|kilometros)\b(?! (?:al|por|anuales))/g,
       'kilometraje',
     )
+    .replace(/\b(?:(?:del?|el) )?0 ?(?:a|-) ?(?:los )?100\b/g, 'aceleracion')
     .replace(
-      /\b(?:de )?0 a 100\b|(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
+      /(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
       '|',
     )
     // Lo que se paga cada mes o por el seguro no es el precio de la moto.
@@ -96,7 +97,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(AGE, '|')
     .replace(
-      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
+      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:(?<!\d{3} ?)s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
       '|',
     );
 

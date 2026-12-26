@@ -56,13 +56,17 @@ export class Reader {
     this.rest = `${this.rest.slice(0, index)} | ${groups?.gap ?? ''} | ${this.rest.slice(index + text.length)}`;
   }
 
-  /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
-  takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
+  /** Saca lo que se rechaza: "no quiero scooter" y "scooter no". */
+  takeRejected(pattern: string): RegExpExecArray | undefined {
     // La regla con la negación es mucho más lenta: solo si aparece lo que podría negar.
     if (!new RegExp(pattern).test(this.rest)) return undefined;
-    // "No quiero scooter" y "scooter no".
-    if (this.take(`${NOT}(?:${pattern})|(?:${pattern}) ${REJECTED_AFTER}`))
-      return 'rejected';
+    return this.take(`${NOT}(?:${pattern})|(?:${pattern}) ${REJECTED_AFTER}`);
+  }
+
+  /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
+  takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
+    if (this.takeRejected(pattern)) return 'rejected';
+    if (!this.take(pattern)) return undefined;
     while (this.take(pattern));
     return 'wanted';
   }
@@ -128,7 +132,7 @@ export class Reader {
 
   private nextYears(): Range | undefined {
     const decade = this.take(
-      '\\b(?:anos |los )+(?:19)?([789]0|2000)\\b|\\bnoventer[oa]s?\\b',
+      '\\b(?:anos |los )+(?:19)?([789]0|2000|(?<=anos (?:19)?)[1-6]0)\\b|\\bnoventer[oa]s?\\b',
     );
     if (decade)
       return decade[1] === '2000'

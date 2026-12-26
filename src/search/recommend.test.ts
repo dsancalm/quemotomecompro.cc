@@ -108,6 +108,18 @@ describe('recomendar', () => {
     expect(candidates[0]?.misses).toEqual(['No cumple: Carnet A1']);
   });
 
+  it('con el AM descarta por velocidad la eléctrica que no dice su potencia', () => {
+    const catalog = [
+      like('Silence', 'S01', {
+        category: 'scooter',
+        fuel: 'electric',
+        specs: { topSpeedKmh: 99 },
+      }),
+    ];
+    const [first] = recommend('carnet am', catalog).candidates;
+    expect(first?.misses).toEqual(['No cumple: Carnet AM']);
+  });
+
   it('con el A2 pone delante las que lo aprovechan, no las de 125', () => {
     expect(recommend('moto para el a2').candidates[0]?.bike.model).toBe(
       'CB500F',
@@ -170,6 +182,63 @@ describe('recomendar', () => {
     expect(models).toContain('MT-07');
     expect(models).not.toContain('Z900');
     expect(matching('no quiero una yamaha mt-07')).toContain('CB500F');
+  });
+
+  it('el 0 a 100 no es una cilindrada', () => {
+    for (const query of ['el 0-100 en 4 segundos', 'de 0 a 100 en 3 s']) {
+      const { criteria, summary } = recommend(query);
+      expect(criteria).toEqual([]);
+      expect(summary.join(' ')).toContain('la aceleración');
+    }
+  });
+
+  it.each([
+    'naked pero la mt-07 no',
+    'la mt 07 no me gusta, busco naked',
+    'naked, la mt-07 no me convence',
+    'no quiero la yamaha mt-07, busco naked',
+  ])('«%s» no recomienda la MT-07 ni toma el 07 por cilindrada', (query) => {
+    const models = matching(query);
+    expect(models).toContain('Z900');
+    expect(models).not.toContain('MT-07');
+  });
+
+  it('el rechazo de una moto no alcanza a la que va tras la coma', () => {
+    expect(matching('z900 no, mt-07')).toEqual(['MT-07']);
+    expect(matching('mt-07, la z900 no')).toEqual(['MT-07']);
+  });
+
+  it('el nombre de la moto que se rechaza no se lee como un tipo', () => {
+    const catalog = [
+      like('BMW', 'R 1250 GS Adventure', { category: 'adventure' }),
+      like('Suzuki', 'V-Strom 650', { category: 'adventure' }),
+      ...testBikes,
+    ];
+    const { candidates } = recommend(
+      'la r 1250 gs adventure no me convence, busco una trail',
+      catalog,
+    );
+    const models = candidates.map(({ bike }) => bike.model);
+    expect(models).toContain('V-Strom 650');
+    expect(models).not.toContain('R 1250 GS Adventure');
+  });
+
+  it('rechazar una clase concreta de moto no la pide ni descarta las demás', () => {
+    const notElectric = matching('no quiero scooters electricos');
+    expect(notElectric).toContain('SH125AD');
+    expect(notElectric).not.toContain('CE 04');
+    const notBig = matching('no quiero una naked de 650');
+    expect(notBig).toContain('Z900');
+    expect(notBig).not.toContain('CB650R');
+    const notHonda = matching('la honda 650 no me gusta, busco naked');
+    expect(notHonda).toContain('CB500F');
+    expect(notHonda).not.toContain('CB650R');
+    // Aquí los 900 son de la naked que se busca.
+    expect(matching('naked que no sea honda de 900')).toContain('Z900');
+    // Sin cifra que lo acote, no se pide lo que se rechaza.
+    expect(recommend('no quiero una naked potente').criteria).toEqual([
+      'No: Tipo: naked',
+    ]);
   });
 
   it('respeta los tipos excluidos', () => {
