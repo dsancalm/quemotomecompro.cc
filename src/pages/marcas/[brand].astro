@@ -6,6 +6,7 @@ import { CATEGORY_PLURALS } from '~/catalog/specs';
 import { toIndexed } from '~/catalog/store';
 import Ambient from '~/components/Ambient.astro';
 import BikePicture from '~/components/BikePicture';
+import Illustration from '~/components/Illustration.astro';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
@@ -40,7 +41,7 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
       versions.some(({ photo }) => photo);
     return {
       id: category ?? 'otras',
-      name: category ? CATEGORY_PLURALS[category] : 'sin tipo conocido',
+      name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
       count: models.length,
       // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
       pictured: models
@@ -57,12 +58,13 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
 const icon = bikes
   .filter(({ photo }) => photo)
   .sort((a, b) => demand([b]) - demand([a]))[0];
+const isOnlyModel = new Set(bikes.map(({ model }) => model)).size === 1;
 const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
 const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 ---
 
 <Base
-  title={`Motos ${brand}: todos los modelos`}
+  title={`Motos ${brand}: modelos y fichas técnicas`}
   description={`Fichas técnicas de las motos ${brand} del catálogo (${bikes.length}), con sus años y su cilindrada.`}
 >
   <header class="top">
@@ -74,12 +76,11 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
           {bikes.length === 1 ? 'Una ficha' : `${bikes.length} fichas`}, {from === to ? from : `de ${from} a ${to}`}
         </p>
       </div>
-      {icon && (
-        <div>
-          <BikePicture bike={toIndexed(icon)} baseUrl={base} />
-          <p class="mt-1 text-sm text-muted-foreground">{icon.model}, {versionOf(icon)}</p>
-        </div>
-      )}
+      <div>
+        {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon)} baseUrl={base} />}
+        {icon && !isOnlyModel && <p class="mt-1 text-sm text-muted-foreground">{icon.model}, {versionOf(icon)}</p>}
+        {!icon && bikes[0] && <Illustration bike={bikes[0]} />}
+      </div>
     </div>
   </header>
   {
@@ -88,7 +89,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         <ul class="wrap">
           {types.map(({ id, name, count }) => (
             <li>
-              <a href={`#${id}`}>{name} <span>{count}</span></a>
+              <a href={`#${id}`}><b class="inline-block font-semibold first-letter:uppercase">{name}</b> <span>{count}</span></a>
             </li>
           ))}
         </ul>
@@ -100,9 +101,9 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       <section id={id} class="wrap type">
         <h2 class="display">{name}</h2>
         {pictured.length > 0 && (
-          <ul class="pictured">
+          <ul class:list={['pictured', { only: isOnlyModel }]}>
             {pictured.map(({ model, versions }) => (
-              <li class="model">
+              <li class="model enters">
                 <BikePicture bike={toIndexed(versions.find(({ photo }) => photo) as Bike)} baseUrl={base} />
                 <h3 class="display mt-3 text-2xl sm:text-3xl wrap-anywhere">{model}</h3>
                 <ul class="versions">
@@ -135,9 +136,28 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     ))
   }
   <p class="wrap pt-8 pb-24 text-xl font-semibold">
-    <a href={`${base}marcas/`} class="link">Todas las marcas</a>
+    <a href={`${base}marcas/`} class="link inline-block py-2.5">Todas las marcas</a>
   </p>
 </Base>
+
+<script>
+  // La barra señala el tipo que cruza el centro de la pantalla y lo mantiene a la vista.
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const link = document.querySelector<HTMLElement>(
+          `.types a[href="#${target.id}"]`,
+        );
+        if (!link) continue;
+        link.ariaCurrent = String(isIntersecting);
+        if (isIntersecting)
+          link.closest('ul')?.scrollTo({ left: link.offsetLeft - 60 });
+      }
+    },
+    { rootMargin: '-40% 0px -59.9%' },
+  );
+  for (const type of document.querySelectorAll('.type')) spy.observe(type);
+</script>
 
 <style>
   .top {
@@ -146,6 +166,8 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     padding-block: clamp(7rem, 12vw, 10rem) clamp(2rem, 4vw, 3.5rem);
     isolation: isolate;
     overflow: clip;
+    /* Sobre la foto, el gris de siempre no se lee. */
+    --color-muted-foreground: #dedbd5;
   }
 
   .cover {
@@ -165,53 +187,21 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
   .name {
     display: block;
-    font-size: clamp(4.5rem, 14vw, 14rem);
+    font-size: min(clamp(4.5rem, 14vw, 14rem), 24vw);
     line-height: 0.84;
 
     &.long {
-      font-size: clamp(3rem, 8vw, 8.5rem);
-    }
-  }
-
-  .types {
-    position: sticky;
-    top: 4rem;
-    z-index: 20;
-    border-block: 1px solid var(--color-border);
-    background: var(--color-background);
-
-    ul {
-      display: flex;
-      gap: 0.5rem 1.75rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    a {
-      display: flex;
-      min-height: 3rem;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: color 0.15s;
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--color-primary);
-        }
-      }
-    }
-
-    span {
-      font-weight: 400;
-      color: var(--color-muted-foreground);
+      font-size: min(clamp(3rem, 8vw, 8.5rem), 15vw);
     }
   }
 
   .type {
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
     scroll-margin-top: 3rem;
+
+    a {
+      scroll-margin-top: 3.5rem;
+    }
 
     h2 {
       font-size: clamp(2.5rem, 6vw, 5.5rem);
@@ -224,14 +214,34 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
   .pictured {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(9rem, 40vw, 17rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(clamp(8rem, 40vw, 17rem), 1fr));
     gap: 2.75rem clamp(0.75rem, 2vw, 1.5rem);
     margin-top: 2rem;
+
+    /* La marca tiene un solo modelo: se ve en grande. */
+    &.only {
+      grid-template-columns: minmax(0, 40rem);
+    }
   }
 
   .model {
     content-visibility: auto;
     contain-intrinsic-size: auto 22rem;
+
+    /* Con créditos de una o dos líneas, los nombres de una fila quedan a la par. */
+    :global(figcaption) {
+      min-height: 3lh;
+
+      @media (min-width: 64rem) {
+        min-height: 2lh;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .name {
+      animation: arrive 0.7s var(--ease-brake) backwards;
+    }
   }
 
   .versions {
@@ -242,7 +252,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
     a {
       display: inline-block;
-      padding-block: 0.3rem;
+      padding-block: 0.55rem;
     }
   }
 
@@ -255,6 +265,56 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       break-inside: avoid;
       padding-block: 0.6rem;
       border-top: 1px solid var(--color-border);
+    }
+  }
+
+  .types {
+    position: sticky;
+    top: 4rem;
+    z-index: 20;
+    border-block: 1px solid var(--color-border);
+    background: var(--color-background);
+
+    ul {
+      display: flex;
+      gap: 0.5rem 0.75rem;
+      padding-right: 3rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      /* Se desvanece por la derecha: hay más. */
+      mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    }
+
+    a {
+      display: flex;
+      min-height: 3rem;
+      align-items: center;
+      gap: 0.4rem;
+      padding-inline: 0.4rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.15s;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-primary);
+        }
+      }
+
+      /* El tipo que se está viendo. */
+      &[aria-current="true"] {
+        color: var(--color-primary);
+        box-shadow: inset 0 -3px var(--color-primary);
+      }
+
+      &:focus-visible {
+        outline-offset: -3px;
+      }
+    }
+
+    span {
+      font-weight: 400;
+      color: var(--color-muted-foreground);
     }
   }
 </style>

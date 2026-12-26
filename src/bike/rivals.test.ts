@@ -28,7 +28,7 @@ const brandsFor = (peers: Bike[]) =>
 describe('rivalsOf', () => {
   it('pone delante la que más se parece', () => {
     const big = bike('Honda', {
-      specs: { displacementCc: 1000, powerKw: 90, weightKg: 210 },
+      specs: { displacementCc: 800, powerKw: 70, weightKg: 210 },
     });
     expect(brandsFor([big, bike('Suzuki')])).toEqual(['Suzuki', 'Honda']);
   });
@@ -56,10 +56,13 @@ describe('rivalsOf', () => {
     ).toEqual(['Honda', 'Benelli']);
   });
 
-  it('una moto sin datos no pasa por ser la más parecida', () => {
-    expect(brandsFor([bike('Benelli', { specs: {} }), bike('Honda')])).toEqual([
-      'Honda',
-      'Benelli',
-    ]);
+  it('una moto con datos de menos no pasa por ser la más parecida', () => {
+    const partial = bike('Benelli', { specs: { weightKg: 190 } });
+    expect(brandsFor([partial, bike('Honda')])).toEqual(['Honda', 'Benelli']);
+  });
+
+  it('una de 50 no compite con una de 1000, ni otra de la que no se sabe nada', () => {
+    const small = bike('Aprilia', { specs: { displacementCc: 50 } });
+    expect(brandsFor([small, bike('Benelli', { specs: {} })])).toEqual([]);
   });
 });

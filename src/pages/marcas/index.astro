@@ -24,7 +24,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
 
 <Base
   title="Todas las marcas de motos"
-  description={`Las ${brands.length} marcas de moto del catálogo, con todos sus modelos desde 1990.`}
+  description={`Las ${brands.length} marcas de moto del catálogo, con sus modelos, años y cilindradas.`}
 >
   <div class="wrap page">
     <h1 class="display">{brands.length} marcas</h1>
@@ -60,7 +60,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
   }
 
   h1 {
-    font-size: clamp(4rem, 13vw, 13rem);
+    font-size: min(clamp(4rem, 12vw, 11.5rem), 20vw);
   }
 
   .letters {
@@ -69,7 +69,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
 
     > li {
       display: grid;
-      grid-template-columns: clamp(3rem, 9vw, 8rem) 1fr;
+      grid-template-columns: min(clamp(3rem, 9vw, 8rem), 15vw) minmax(0, 1fr);
       padding-block: 1.25rem;
       border-top: 1px solid var(--color-border);
     }
@@ -83,10 +83,12 @@ const letters = Map.groupBy(brands, ({ brand }) =>
   .names {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.35em 0.9em;
+    gap: 0 0.9em;
     font-size: clamp(2rem, 3.6vw, 3.25rem);
 
     a {
+      display: inline-block;
+      padding-block: 0.2em;
       transition: color 0.15s;
     }
 

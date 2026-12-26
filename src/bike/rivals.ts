@@ -5,6 +5,17 @@ const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
 /** Lo que cuenta un dato que falta: como una diferencia del 30 %. */
 const UNKNOWN = 0.3;
 
+/** Con más diferencia en un dato ya no compiten: una de 50 cc y una de 1000. */
+const MAX_RATIO = 1.6;
+
+const areComparable = (a: Bike, b: Bike) => {
+  const ratios = COMPARED.flatMap((key) => {
+    const [one, other] = [a.specs[key], b.specs[key]];
+    return one && other ? Math.max(one / other, other / one) : [];
+  });
+  return ratios.length > 0 && Math.max(...ratios) <= MAX_RATIO;
+};
+
 const distance = (a: Bike, b: Bike) =>
   COMPARED.reduce((total, key) => {
     const [one, other] = [a.specs[key], b.specs[key]];
@@ -23,7 +34,8 @@ export function rivalsOf(bike: Bike, peers: Bike[]): Bike[] {
         peer.photo &&
         peer.brand !== bike.brand &&
         peer.yearFrom <= bike.yearTo &&
-        peer.yearTo >= bike.yearFrom,
+        peer.yearTo >= bike.yearFrom &&
+        areComparable(bike, peer),
     )
     .map((peer) => ({
       peer,

@@ -15,6 +15,14 @@ describe('standingsOf', () => {
     expect(standingOf(231)?.text).toBe('Más pesada que el 80 % de su tipo');
   });
 
+  it('cerca del medio no presume de nada, y la primera no gana a todas', () => {
+    expect(standingOf(200)?.text).toBe('En la media de su tipo');
+    const many = Array.from({ length: 300 }, () => peers).flat();
+    expect(standingOf(150, many)?.text).toBe(
+      'Más ligera que el 99 % de su tipo',
+    );
+  });
+
   it('señala la barra en la que cae la moto', () => {
     expect(standingOf(151)?.own).toBe(0);
     expect(standingOf(250)?.own).toBe(39);

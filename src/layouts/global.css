@@ -67,7 +67,7 @@
 }
 
 @utility title {
-  font-size: clamp(3rem, 6.4vw, 7.5rem);
+  font-size: min(clamp(3rem, 6.4vw, 7.5rem), 15vw);
 }
 
 @utility wrap {
@@ -86,6 +86,33 @@
     &:hover {
       color: var(--color-primary);
     }
+  }
+}
+
+/* Entra desde abajo según asoma por la pantalla. */
+@utility enters {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation-name: card;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+@keyframes card {
+  from {
+    opacity: 0.25;
+    translate: 0 3.5rem;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: -7vw 0;
   }
 }
 

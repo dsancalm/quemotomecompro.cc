@@ -85,7 +85,7 @@ const url = `${import.meta.env.BASE_URL}?${new URLSearchParams({ q: QUERY })}`;
   }
 
   h2 {
-    font-size: clamp(3rem, 11.2vw, 13rem);
+    font-size: min(clamp(3rem, 11.2vw, 13rem), 15vw);
     text-align: center;
   }
 
@@ -261,6 +261,7 @@ const url = `${import.meta.env.BASE_URL}?${new URLSearchParams({ q: QUERY })}`;
         .side img,
         .figure svg,
         .figure dd,
+        .figure dt,
         .flash,
         h2 {
           animation-timeline: --duel;
@@ -268,6 +269,11 @@ const url = `${import.meta.env.BASE_URL}?${new URLSearchParams({ q: QUERY })}`;
 
         .side img {
           animation-range: entry 70% contain 38%;
+        }
+
+        /* Con créditos de una o dos líneas, las ruedas pisan a la misma altura. */
+        .side figcaption {
+          min-height: 7.9rem;
         }
 
         .side:nth-of-type(2) img {
@@ -278,6 +284,13 @@ const url = `${import.meta.env.BASE_URL}?${new URLSearchParams({ q: QUERY })}`;
           animation-name: flash;
           animation-fill-mode: both;
           animation-range: contain 30% contain 60%;
+        }
+
+        .figure dt {
+          animation-name: reveal;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-range: contain 38% contain 50%;
         }
 
         .figure dd {

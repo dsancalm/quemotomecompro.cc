@@ -111,6 +111,22 @@ describe('Finder', () => {
     expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
   });
 
+  it('con las motos exactas en la URL no las busca por su nombre', async () => {
+    history.replaceState(
+      null,
+      '',
+      '/?q=una vs otra&id=honda-cb650r-2019&id=kawasaki-z900-2025',
+    );
+    start();
+    const table = await screen.findByRole('table');
+    expect(
+      [...table.querySelectorAll('thead a')].map((link) => link.textContent),
+    ).toEqual(['Honda CB650R', 'Kawasaki Z900']);
+    search('z900');
+    await screen.findByRole('list', { name: 'Motos recomendadas' });
+    expect(new URLSearchParams(location.search).getAll('id')).toEqual([]);
+  });
+
   it('dice qué requisito no cumple cada moto', async () => {
     start();
     search('moto de 600');

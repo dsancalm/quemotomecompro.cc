@@ -2,6 +2,7 @@ import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
+import { compare, MAX_COMPARED } from '~/search/compare';
 import ComparisonTable from './ComparisonTable';
 import Recommendations from './Recommendations';
 import './finder.css';
@@ -67,9 +68,14 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     }
     // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
     if (location.search !== asked) return;
+    // Las fichas enlazan comparativas con las motos exactas, no solo con su nombre.
+    const ids = new Set(new URLSearchParams(asked).getAll('id'));
+    const exact = [...ids]
+      .flatMap((id) => bikes.find((bike) => bike.id === id) ?? [])
+      .slice(0, MAX_COMPARED);
     // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
     await render(() => {
-      setResult(answer(text, bikes));
+      setResult(exact.length > 1 ? compare(exact) : answer(text, bikes));
       setStatus('idle');
     }, true);
   }

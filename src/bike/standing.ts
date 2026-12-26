@@ -49,7 +49,11 @@ export function standingsOf(
     if (values.length < MIN_PEERS) return [{ key, text: '', bars: [], own: 0 }];
     const below = values.filter((other) => other < value).length;
     const above = values.filter((other) => other > value).length;
-    const share = Math.round((Math.max(below, above) / values.length) * 100);
+    // Ella misma está entre las de su tipo: nunca gana al 100 %.
+    const share = Math.min(
+      99,
+      Math.round((Math.max(below, above) / values.length) * 100),
+    );
 
     // Las cifras extremas aplastarían el dibujo: comparten la primera o la última barra.
     const low = values[Math.floor(values.length * 0.01)] as number;
@@ -66,7 +70,10 @@ export function standingsOf(
     return [
       {
         key,
-        text: `${WORDS[key][below > above ? 1 : 0]} que el ${share} % de su tipo`,
+        text:
+          share < 55
+            ? 'En la media de su tipo'
+            : `${WORDS[key][below > above ? 1 : 0]} que el ${share} % de su tipo`,
         bars: counts.map((count) => count / highest),
         own: binOf(value),
       },

@@ -12,6 +12,7 @@ interface Props {
 
 const base = import.meta.env.BASE_URL;
 const { title, description, image = banner.src } = Astro.props;
+const isBrands = Astro.url.pathname.startsWith(`${base}marcas/`);
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -71,14 +72,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
       Saltar al contenido
     </a>
     <header class="site-header">
-      <div class="wrap flex h-16 items-center justify-between gap-4">
+      <div class="wrap flex h-16 items-center justify-between gap-4 max-[19rem]:h-auto max-[19rem]:flex-wrap">
         <a href={base} class="flex min-h-11 items-center gap-3">
           <img src={`${base}logo.webp`} alt="" width="116" height="96" class="h-10 w-auto">
           <span class="display text-xl max-[26rem]:sr-only">quemotomecompro</span>
         </a>
-        <nav aria-label="Principal" class="flex gap-1 font-semibold sm:gap-3">
+        <nav aria-label="Principal" class="flex gap-1 font-semibold max-[19rem]:flex-wrap sm:gap-3">
           <a href={`${base}#buscar`} class="nav-link">Buscar</a>
-          <a href={`${base}marcas/`} class="nav-link">Marcas</a>
+          <a href={`${base}marcas/`} class="nav-link" aria-current={isBrands ? 'true' : undefined}>Marcas</a>
           <a href={`${base}#datos`} class="nav-link">Los datos</a>
         </nav>
       </div>
@@ -102,6 +103,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
     z-index: 30;
     background: var(--color-background);
     view-transition-name: header;
+
+    /* Con la letra del navegador al doble ocupa varias líneas. */
+    @media (max-width: 19rem) {
+      position: static;
+    }
   }
 
   /* Sobre la portada, la barra solo se pinta al bajar. */
@@ -136,6 +142,10 @@ const url = new URL(Astro.url.pathname, Astro.site);
     padding-inline: clamp(0.35rem, 1.6vw, 0.625rem);
     white-space: nowrap;
     transition: color 0.15s;
+
+    &[aria-current] {
+      box-shadow: inset 0 -2px var(--color-primary);
+    }
 
     @media (hover: hover) {
       &:hover {

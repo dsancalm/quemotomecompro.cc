@@ -1,0 +1,60 @@
+---
+interface Props {
+  specs: { label: string; value: string | undefined }[];
+  /** El consumo sale del CO₂, no de una medición. */
+  isConsumptionEstimated: boolean;
+}
+
+const { specs, isConsumptionEstimated } = Astro.props;
+---
+
+<section>
+  <h2 class="display text-4xl sm:text-6xl">Ficha técnica</h2>
+  <dl>
+    {
+      specs.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd class="first-letter:uppercase">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  {
+    isConsumptionEstimated && (
+      <p class="mt-4 text-muted-foreground">
+        El consumo está calculado a partir del CO₂ homologado.
+      </p>
+    )
+  }
+</section>
+
+<style>
+  dl {
+    margin-top: 2rem;
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--color-border);
+
+    /* Con la letra del navegador al doble no caben dos columnas. */
+    @media (max-width: 19rem) {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  dt {
+    color: var(--color-muted-foreground);
+  }
+
+  dd {
+    font-weight: 600;
+  }
+</style>

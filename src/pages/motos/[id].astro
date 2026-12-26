@@ -1,4 +1,5 @@
 ---
+import sharp from 'sharp';
 import { rivalsOf } from '~/bike/rivals';
 import {
   type Distributions,
@@ -19,6 +20,7 @@ import { toIndexed } from '~/catalog/store';
 import Ambient from '~/components/Ambient.astro';
 import Ranked from '~/components/bike/Ranked.astro';
 import Rivals from '~/components/bike/Rivals.astro';
+import Sheet from '~/components/bike/Sheet.astro';
 import Illustration from '~/components/Illustration.astro';
 import License from '~/components/License.astro';
 import Base from '~/layouts/Base.astro';
@@ -45,7 +47,7 @@ export const getStaticPaths = () => {
         params: { id: bike.id },
         props: {
           bike,
-          others: versions.filter((other) => other !== bike),
+          versions,
           rivals: rivalsOf(bike, type?.peers ?? []),
           distributions: type?.distributions,
           isSharedPhoto:
@@ -58,19 +60,21 @@ export const getStaticPaths = () => {
 
 interface Props {
   bike: Bike;
-  /** Las demás generaciones del mismo modelo. */
-  others: Bike[];
+  /** Todas las generaciones del modelo, esta incluida. */
+  versions: Bike[];
   rivals: Bike[];
   /** Las cifras de las motos de su tipo, si se conoce. */
   distributions?: Distributions | undefined;
   isSharedPhoto: boolean;
 }
 
-const { bike, others, rivals, distributions, isSharedPhoto } = Astro.props;
+const { bike, versions, rivals, distributions, isSharedPhoto } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const name = fullName(bike);
 const version = versionOf(bike);
 const photoUrl = bike.photo && `${base}photos/${bike.photo.file}`;
+const size =
+  bike.photo && (await sharp(`public/photos/${bike.photo.file}`).metadata());
 const category = bike.category && CATEGORY_NAMES[bike.category];
 const fuel = FUEL_NAMES[bike.fuel];
 const licence = licenceFor(toIndexed(bike));
@@ -83,6 +87,8 @@ const specs = [
     value: formatSpec(key, bike.specs),
   })),
 ].filter(({ value }) => value);
+const sheet = { specs, isConsumptionEstimated: Boolean(bike.specs.co2GKm) };
+const title = `${name} (${version})`;
 const summary = [
   category,
   fuel,
@@ -97,7 +103,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
 ---
 
 <Base
-  title={`${name} (${version}): ficha técnica`}
+  title={title.length < 50 ? `${title}: ficha técnica` : title}
   image={photoUrl}
   description={`Ficha técnica de la ${name} (${version}): ${summary.join(', ')}.`}
 >
@@ -109,7 +115,19 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
           <span class="brand">{bike.brand}</span>{' '}
           <span class:list={['model', { long: bike.model.length > 9, longer: bike.model.length > 18 }]}>{bike.model}</span>
         </h1>
-        <p class="mt-4 text-2xl font-semibold">{version}</p>
+        {
+          versions.length > 1 ? (
+            <ul class="versions" aria-label="Generaciones">
+              {versions.map((one) => (
+                <li>
+                  <a href={`${base}motos/${one.id}/`} aria-current={one === bike ? 'page' : undefined}>{versionOf(one)}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-4 text-2xl font-semibold">{version}</p>
+          )
+        }
         <p class="mt-1 max-w-xl text-muted-foreground">
           {
             countries
@@ -121,7 +139,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
           {
             bike.photo ? (
               <figure>
-                <img src={photoUrl} alt={name} class="shot photo-edge" fetchpriority="high">
+                <img src={photoUrl} alt={name} width={size?.width} height={size?.height} class="shot photo-edge" fetchpriority="high">
                 <figcaption class="mt-3 text-sm text-muted-foreground wrap-anywhere">
                   Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
                 </figcaption>
@@ -130,66 +148,34 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
               <Illustration bike={bike} />
             )
           }
-          {standings.length > 0 && <Ranked {standings} specs={bike.specs} />}
+          {standings.length > 0 ? <Ranked {standings} specs={bike.specs} /> : <Sheet {...sheet} />}
         </div>
       </div>
     </header>
 
-    <div class="wrap body">
-      <section>
-        <h2 class="display text-4xl sm:text-6xl">Ficha técnica</h2>
-        <dl class="specs">
-          {
-            specs.map(({ label, value }) => (
-              <div>
-                <dt>{label}</dt>
-                <dd class="first-letter:uppercase">{value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        {
-          bike.specs.co2GKm && (
-            <p class="mt-4 text-muted-foreground">
-              El consumo está calculado a partir del CO₂ homologado.
-            </p>
-          )
-        }
-      </section>
+    <div class:list={['wrap body', { short: standings.length === 0 }]}>
+      {standings.length > 0 && <Sheet {...sheet} />}
       <aside>
-        {
-          licence && (
-            <section class="licence">
-              <h2 class="text-xl font-semibold">Carnet mínimo</h2>
-              <p class="display">{licence}</p>
-              <p class="text-muted-foreground">
-                Calculado con su potencia, su peso y su cilindrada. Confírmalo en la ficha técnica de la moto que vayas a comprar.
-              </p>
-            </section>
-          )
-        }
-        {
-          others.length > 0 && (
-            <section>
-              <h2 class="text-xl font-semibold">Otras {name}</h2>
-              <ul class="mt-2">
-                {others.map((other) => (
-                  <li>
-                    <a href={`${base}motos/${other.id}/`} class="link inline-block py-1.5 text-xl">{versionOf(other)}</a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
+        <section class="licence">
+          <h2 class="text-xl font-semibold">Carnet de moto mínimo</h2>
+          {licence && <p class="display">{licence}</p>}
+          <p class="text-muted-foreground">
+            {
+              licence
+                ? 'Calculado con la potencia, el peso y la cilindrada de esta ficha, sin contar si está limitada. Confírmalo en la ficha técnica de la moto que vayas a comprar.'
+                : 'Faltan datos para calcularlo. Míralo en la ficha técnica de la moto que vayas a comprar.'
+            }
+            {licence === 'A1' && ' En España también vale el carnet B con tres años de antigüedad.'}
+          </p>
+        </section>
         <section>
           <h2 class="text-xl font-semibold">Fuentes</h2>
           <p class="mt-1 text-muted-foreground">Datos adaptados: agrupados por generación.</p>
-          <ul class="mt-2 grid gap-2">
+          <ul class="mt-1">
             {
               bike.sources.map((source) => (
                 <li>
-                  <a href={source.url} class="link">{source.name}</a> (<License license={source.license} />)
+                  <a href={source.url} class="link inline-block py-2.5">{source.name}</a> (<License license={source.license} />)
                 </li>
               ))
             }
@@ -200,7 +186,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
 
     {rivals.length > 0 && <Rivals {bike} {rivals} />}
     <p class="wrap pb-24 text-xl font-semibold">
-      <a href={`${base}marcas/${brandSlug(bike.brand)}/`} class="link">Todas las {bike.brand}</a>
+      <a href={`${base}marcas/${brandSlug(bike.brand)}/`} class="link inline-block py-2.5">Todas las {bike.brand}</a>
     </p>
   </article>
 </Base>
@@ -212,6 +198,8 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
     padding-block: clamp(7rem, 14vw, 10rem) clamp(3rem, 6vw, 6rem);
     isolation: isolate;
     overflow: clip;
+    /* Sobre la foto, el gris de siempre no se lee. */
+    --color-muted-foreground: #dedbd5;
   }
 
   .brand {
@@ -221,16 +209,45 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
 
   .model {
     display: block;
-    font-size: clamp(4.5rem, 17vw, 17rem);
+    font-size: min(clamp(4.5rem, 17vw, 17rem), 24vw);
     line-height: 0.84;
+    /* Los rabos de la «p» y la «y» no pisan los años. */
+    padding-bottom: 0.17em;
+    view-transition-name: model;
 
     &.long {
-      font-size: clamp(3.25rem, 10vw, 10rem);
+      font-size: min(clamp(3.25rem, 10vw, 10rem), 17vw);
     }
 
     &.longer {
-      font-size: clamp(2.5rem, 6.4vw, 6.5rem);
+      font-size: min(clamp(2.5rem, 6.4vw, 6.5rem), 13vw);
       line-height: 0.92;
+    }
+  }
+
+  .versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+
+    a {
+      display: block;
+      padding-block: 0.35rem;
+      color: var(--color-muted-foreground);
+      transition: color 0.15s;
+
+      &[aria-current] {
+        color: var(--color-primary);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-foreground);
+        }
+      }
     }
   }
 
@@ -242,6 +259,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
 
   .shot {
     width: 100%;
+    height: auto;
     view-transition-class: bike;
     border-radius: 12px;
     view-transition-name: shot;
@@ -256,28 +274,6 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
       display: grid;
       align-content: start;
       gap: 3rem;
-    }
-  }
-
-  .specs {
-    margin-top: 2rem;
-    font-size: 1.1875rem;
-    font-variant-numeric: tabular-nums;
-
-    div {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      padding-block: 0.7rem;
-      border-top: 1px solid var(--color-border);
-    }
-
-    dt {
-      color: var(--color-muted-foreground);
-    }
-
-    dd {
-      font-weight: 600;
     }
   }
 
@@ -303,6 +299,40 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
     .body {
       grid-template-columns: 1.6fr 1fr;
       gap: 6rem;
+    }
+
+    /* Sin cifras que situar, la ficha ya está junto a la foto. */
+    .short {
+      grid-template-columns: 1fr;
+
+      aside {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+
+  /* El nombre llega de un lado y, al bajar, se marcha por el otro. */
+  @media (prefers-reduced-motion: no-preference) {
+    .model {
+      animation: arrive 0.7s var(--ease-brake) backwards;
+    }
+
+    @media (min-width: 64rem) {
+      @supports (animation-timeline: view()) {
+        h1 {
+          animation-name: pass;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: scroll();
+          animation-range: 0 60svh;
+        }
+      }
+    }
+  }
+
+  @keyframes pass {
+    to {
+      translate: 9vw 0;
     }
   }
 </style>

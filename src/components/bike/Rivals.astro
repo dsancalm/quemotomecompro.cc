@@ -15,18 +15,27 @@ const base = import.meta.env.BASE_URL;
 // El año dice de qué generación se habla.
 const asked = (one: Bike) => `${fullName(one)} ${one.yearFrom}`;
 const duelUrl = (rival: Bike) =>
-  `${base}?${new URLSearchParams({ q: `${asked(bike)} vs ${asked(rival)}` })}`;
+  `${base}?${new URLSearchParams([
+    ['q', `${asked(bike)} vs ${asked(rival)}`],
+    // Hay nombres que el texto no distingue: los identificadores sí.
+    ['id', bike.id],
+    ['id', rival.id],
+  ])}`;
 ---
 
 <section class="wrap rivals">
   <h2 class="display text-4xl sm:text-6xl">Ponla cara a cara</h2>
   <p class="mt-4 max-w-xl text-lg text-muted-foreground">
-    Las de otras marcas que se vendían a la vez y más se le parecen en cilindrada, potencia y peso.
+    {
+      rivals.length > 1
+        ? 'Las de otras marcas que se vendían a la vez y más se le parecen en cilindrada, potencia y peso.'
+        : 'De otra marca, a la venta en los mismos años y parecida en cilindrada, potencia y peso.'
+    }
   </p>
   <ul>
     {
       rivals.map((rival) => (
-        <li>
+        <li class="enters">
           <BikePicture bike={toIndexed(rival)} baseUrl={base} />
           <h3 class="display mt-3 text-3xl">
             <a href={`${base}motos/${rival.id}/`}>{fullName(rival)}</a>

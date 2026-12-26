@@ -82,7 +82,7 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
     padding-inline: 1.25rem;
 
     h2 {
-      font-size: clamp(3.25rem, 6.5vw, 7.5rem);
+      font-size: min(clamp(3.25rem, 6.5vw, 7.5rem), 17vw);
     }
   }
 
@@ -113,6 +113,12 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
     color: #fff;
   }
 
+  /* Por encima del año de la parada siguiente. */
+  .bike,
+  .plate {
+    z-index: 1;
+  }
+
   .bike {
     position: relative;
     width: 100%;
@@ -123,6 +129,7 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
   }
 
   .plate {
+    position: relative;
     margin-top: 2.5rem;
   }
 

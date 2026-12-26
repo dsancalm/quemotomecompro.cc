@@ -20,7 +20,9 @@ interface Props {
   .closing {
     position: relative;
     display: grid;
+    align-content: end;
     justify-items: center;
+    min-height: 100svh;
     gap: 2rem;
     isolation: isolate;
     padding: 4rem 1.25rem 2rem;
@@ -106,7 +108,7 @@ interface Props {
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: --end;
-        animation-range: entry 20% entry 100%;
+        animation-range: entry 62% entry 100%;
       }
     }
   }
@@ -119,8 +121,8 @@ interface Props {
 
   @keyframes approach {
     from {
-      scale: 0.25;
-      translate: 0 -11rem;
+      scale: 0.12;
+      translate: 0 -15rem;
     }
   }
 </style>
