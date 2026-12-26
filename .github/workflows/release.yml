@@ -30,23 +30,15 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # No busca fotos: hay que mirar cada una antes de publicarla.
       # Solo pide lo que falta. Si una fuente falla o tarda, se guarda lo que ya
       # se ha bajado, la web conserva sus motos y el mes siguiente continúa.
       - id: catalogo
-        run: npm run catalog
+        run: npm run catalog:data
         timeout-minutes: 60
         continue-on-error: true
       - if: steps.catalogo.outcome == 'failure'
         run: echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
-
-      # El modelo se ejecuta aquí mismo: las fotos no salen a ningún servicio.
-      - name: Tapar las matrículas de las fotos nuevas
-        run: |
-          mapfile -t photos < <(git ls-files --others --modified --exclude-standard public/photos)
-          if [ ${#photos[@]} -eq 0 ]; then exit 0; fi
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet 'open-image-models[onnx]==0.6.0' pillow==13.0.0
-          "$RUNNER_TEMP/venv/bin/python" scripts/tapar_matriculas.py "${photos[@]}"
 
       - run: npm test
       - run: npm run build
@@ -55,7 +47,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog public/photos
+          git add catalog
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'chore: actualizar el catálogo'
           git pull --rebase origin main
@@ -67,16 +59,11 @@ jobs:
           changes=$(git log --format=%s "${last:+$last..}HEAD")
           if [ -z "$changes" ]; then echo 'Sin cambios desde la última release'; exit 0; fi
           next=$(node scripts/next-version.ts "$last" <<< "$changes")
-          # El detector no ve todas las matrículas ni las marcas de agua.
-          photos=${last:+$(git diff --name-only --diff-filter=AM "$last" HEAD -- public/photos)}
-          notes=${photos:+"Fotos nuevas, por revisar antes de pasarla a final:
-
-          $(sed 's/.*/- `&`/' <<< "$photos")"}
           # Los asientos citados ya van en cada ficha, con su enlace.
           tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json catalog
           tar -czf "web-$next.tar.gz" -C dist .
           gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
-            --notes "$notes" --generate-notes --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
+            --generate-notes --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
 
       # Un push con el token de Actions no lanza otros workflows.
       - run: gh workflow run ci.yml --ref main
