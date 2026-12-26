@@ -86,14 +86,6 @@ describe('comparar', () => {
     expect(candidates.every(({ bike }) => /^Z900/.test(bike.model))).toBe(true);
   });
 
-  it('no propone la moto a la que se busca alternativa', () => {
-    const { criteria, summary } = recommend(
-      'me gusta la z900 pero busco algo mas ligero',
-    );
-    expect(criteria).toEqual(['Ligera']);
-    expect(summary.join()).toContain('la comparación con otra moto');
-  });
-
   it('la versión que sigue al nombre no es otra moto', () => {
     const catalog = [
       like('Yamaha', 'XT1200Z Super Ténéré', {}),
@@ -165,6 +157,17 @@ describe('comparar', () => {
     expect(modelsFor('r1250gs vs r1250gsa', catalog)).toEqual([
       'R 1250 GS',
       'R 1250 GS Adventure',
+    ]);
+  });
+
+  it('«monster 821 o 937» son dos motos, aunque la segunda no lleve el número en el nombre', () => {
+    const catalog = [
+      ...testBikes,
+      like('Ducati', 'Monster', { specs: { displacementCc: 937 } }),
+    ];
+    expect(modelsFor('ducati monster 821 o 937', catalog)).toEqual([
+      'Monster 821',
+      'Monster',
     ]);
   });
 

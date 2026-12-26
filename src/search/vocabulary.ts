@@ -1,6 +1,7 @@
 import type { Category } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
 import {
+  anyLicence,
   type Criterion,
   equals,
   isMoped,
@@ -70,6 +71,10 @@ export const LICENCE_RULES: Rule[] = [
   ],
   // Con esas edades no se puede llevar nada más grande.
   ['\\b15 anos\\b', [ridableWith('AM', 'Carnet AM, por la edad'), isMoped]],
+  [
+    '\\b(?:carnet|carne|permiso|licencia|el) a\\b(?= *(?:[,.;|]|$|(?:y|pero|para|que|desde|quiero|busco)\\b))',
+    [anyLicence],
+  ],
   ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],
 ];
 
@@ -158,7 +163,10 @@ export const RULES: Rule[] = [
     '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque corra\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
-  ['\\b(?:mucho|buen) par\\b', [prefer('torqueNm', 120, 40, 'Mucho par')]],
+  [
+    '\\b(?:mucho|buen) par\\b|\\bpar (?:motor )?(?:abajo|(?:en|a) bajas?)\\b|\\bbuenos bajos\\b',
+    [prefer('torqueNm', 120, 40, 'Mucho par')],
+  ],
   ['\\bautonomia\\b', [prefer('rangeKm', 450, 150, 'Mucha autonomía', 3)]],
   [
     '\\b(?:gran )?deposito(?: grande)?\\b',
@@ -216,7 +224,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b',
+    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b',
     [
       suits('Ciudad', {
         scooter: 1,
@@ -241,7 +249,7 @@ export const RULES: Rule[] = [
     [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
   ],
   [
-    '\\bviaj[a-z]*\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b',
+    '\\bviaj[a-z]*\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
     [
       suits('Viajes', {
         touring: 1,
@@ -313,7 +321,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ba dos\\b|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -333,7 +341,9 @@ export const UNSUPPORTED: [string, string][] = [
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
   ['\\binfantil(?:es)?\\b', 'la edad (con menos de 15 años no hay carnet)'],
   // Lo pone `rephrase` en lugar de "como la mt07".
-  ['\\bparecido\\b', 'la comparación con otra moto'],
+  ['\\bparecido\\b', 'el parecido con otra moto'],
+  // Lo pone `rephrase` en lugar de "peso 80 kg".
+  ['\\bpesopiloto\\b', 'el peso de quien la conduce'],
   // Lo pone `rephrase` en lugar de "20000 km".
   [
     '\\bkilometraje\\b|\\bpocos (?:km|kilometros)\\b',
@@ -356,7 +366,7 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
   [
-    '\\bmaletas?\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de crucero\\b',
+    '\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de crucero\\b',
     'el equipamiento',
   ],
   [

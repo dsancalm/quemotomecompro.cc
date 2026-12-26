@@ -202,7 +202,12 @@ function spellOut(
   const [, short] = SHORT_FOR_ANOTHER.exec(part) ?? [];
   if (!last || !short) return part;
   const sameKind = /\d/.test(short) ? /\d+(?=[^\d]*$)/ : /[a-z]+$/;
-  for (const name of [last.replace(sameKind, short), `${last} ${short}`]) {
+  for (const name of [
+    last.replace(sameKind, short),
+    // La Monster 937 se llama "Monster" a secas: el número va suelto.
+    last.replace(sameKind, ` ${short}`),
+    `${last} ${short}`,
+  ]) {
     const trial = noMentions();
     readMentions(name, catalog, trial);
     if (

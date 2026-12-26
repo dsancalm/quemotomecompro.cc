@@ -134,12 +134,38 @@ describe('recomendar', () => {
     expect(recommend('mas de 125cc', catalog).total).toBe(0);
   });
 
+  it('rechaza el modelo y las marcas que van delante o detrás del «no»', () => {
+    const catalog = [
+      ...testBikes,
+      like('Royal Enfield', 'Royal', { category: 'classic' }),
+      like('Triumph', 'Bonneville', { category: 'classic' }),
+    ];
+    expect(modelsFor('quiero una trail, la gs no', testBikes)).not.toContain(
+      'R 1250 GS',
+    );
+    expect(modelsFor('bmw que no sea ni gs ni rt', catalog)).toEqual(['CE 04']);
+    expect(modelsFor('clasica, ni triumph ni royal enfield', catalog)).toEqual([
+      'Z900 RS',
+    ]);
+  });
+
+  it('dice lo que no ha entendido aunque sea una letra', () => {
+    expect(recommend('naked o una r').summary.join(' ')).toContain('«r»');
+  });
+
+  it('no dice que cumple todo si hay algo que no ha entendido', () => {
+    expect(recommend('naked').summary[0]).toContain('todo lo que pides');
+    expect(recommend('naked fiable').summary[0]).toContain(
+      'lo que he entendido',
+    );
+  });
+
   it('deja fuera la versión que se rechaza del modelo que se pide', () => {
     expect(matching('z900 pero no la z900 rs')).not.toContain('Z900 RS');
   });
 
   it.each([
-    ['naked que no tenga carenado', '«no tenga carenado»'],
+    ['deportiva que no tenga carenado', '«no tenga carenado»'],
     [
       'naked, no me gusta ir en una moto roja',
       '«no me gusta ir en una moto roja»',
@@ -493,13 +519,10 @@ describe('recomendar', () => {
     );
   });
 
-  it('dice que no busca parecidos en vez de callarse la moto de referencia', () => {
+  it('sin saber a qué moto se parece, lo dice', () => {
     expect(
-      recommend('algo como la mt07 pero más barato').summary.join(' '),
-    ).toContain('No puedo tener en cuenta la comparación con otra moto');
-    expect(recommend('alternativas a la z900').summary.join(' ')).toContain(
-      'la comparación con otra moto',
-    );
+      recommend('una naked como la de mi hermano').summary.join(' '),
+    ).toContain('el parecido con otra moto');
   });
 
   it('dice lo que el catálogo no puede responder', () => {

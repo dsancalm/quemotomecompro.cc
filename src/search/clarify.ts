@@ -48,15 +48,27 @@ const PLAIN: [RegExp, string][] = [
   [/\bmuxo\b/g, 'mucho'],
   [/\b(?:beb|chup|trag)(?=(?:a|e|an|en)\b)/g, 'gast'],
   [/ sin (?:limit(?:ar|es?|acion(?:es)?)|problemas?|prisas?)\b/g, ''],
-  [/\bllevo (?:mucho|\d+ anos|anos) sin (?:montar|conducir|moto)\b/g, '|'],
+  [
+    /\bllevo (?:mucho|\d+ anos|anos) sin (?:montar|conducir|moto|tocar|coger|llevar)(?: (?:una?|en))?(?: moto)?\b/g,
+    '|',
+  ],
   [/\bxa\b/g, 'para'],
   [/ y pico\b/g, ''],
   [/,? ?\bmas o menos\b/g, ''],
+  [
+    /\b(?:alrededor de|en torno a|cerca de|aproximadamente|aprox\.?|(?:algo|un (?:poco|pelin)) (?=(?:mas|menos) de \d))/g,
+    '',
+  ],
+  [/\btirando a\b/g, 'algo'],
+  [/\b(?:en|de) orden de marcha\b/g, ''],
   [/\ben (?:primavera|verano|otono|invierno)\b/g, ''],
+  [/\bpoquisim([oa])\b/g, 'muy poc$1'],
+  [/\bpotentisima?o?s?\b/g, 'muy potente'],
+  [/\b(barat|liger|rapid|baj|alt|car|pesad)[a-z]*isim([oa]s?)\b/g, 'muy $1$2'],
   // "Cuanto menos gaste, mejor" y "que gaste lo menos posible".
   [
-    /\bcuanto (mas|menos) ((?!\d)[a-z]+)(?: (?:potencia|gasolina))?,? mejor\b/g,
-    'la que $1 $2',
+    /\bcuanto (mas|menos) ((?!\d)[a-z]+)(?: (?:potencia|gasolina))?(?: y (?:mas )?([a-z]+))?,? mejor\b/g,
+    'la que $1 $2 $3',
   ],
   [/\b(?:lo|el) minimo\b(?! (?:de )?\d)/g, 'lo menos'],
   [
@@ -64,6 +76,32 @@ const PLAIN: [RegExp, string][] = [
     'la que $2 $1',
   ],
   [/\blo (mas|menos) ([a-z]+) posible\b/g, 'la $1 $2'],
+  // "Más potente que 100 CV" y "más ligera que 200 kg".
+  [
+    /\b(?:algo )?mas (?:potente|rapid[ao]|grande) que(?= (?:los )?\d)/g,
+    'mas de',
+  ],
+  [
+    /\b(?:algo )?(?:mas pesad|menos liger)[ao] que(?= (?:los )?\d)/g,
+    'pese mas de',
+  ],
+  [
+    /\b(?:algo )?(?:mas liger|menos pesad)[ao] que(?= (?:los )?\d)/g,
+    'pese menos de',
+  ],
+  [
+    /\b(?:algo )?(?:mas barat|menos car)[ao] que(?= (?:los )?\d)/g,
+    'cueste menos de',
+  ],
+  // "Con 50 CV me sobra", "me sobra con 50 CV" y "50 CV, no quiero más".
+  [new RegExp(`\\b(?:me )?(?:sobran?|basta) con (?=${AMOUNT})`, 'g'), 'hasta '],
+  [
+    new RegExp(
+      `\\b(?:con )?(${AMOUNT}),? (?:me (?:sobran?|basta)|(?:y )?no (?:quiero|necesito|hace falta) mas)\\b(?! (?:de|que|[a-z]+[ao]s?)\\b)`,
+      'g',
+    ),
+    'hasta $1',
+  ],
   // "<200kg", ">70cv" y "2018+".
   [/ ?[<≤] ?=? ?(?=\d)/g, ' menos de '],
   [/ ?[>≥] ?=? ?(?=\d)/g, ' mas de '],
@@ -199,6 +237,20 @@ const PLAIN: [RegExp, string][] = [
   // El A2 también vale para las de A1.
   [/\ba-?1 (?:o|y|u) (?:el )?a-?2\b|\ba-?2 (?:o|y|u) (?:el )?a-?1\b/g, 'a2'],
 
+  // Sin carenado no es ninguna de las que lo llevan siempre.
+  [
+    /(?<!(?:deportiv|turismo|touring).*)\b(?:sin carenado|no (?:quiero )?(?:que )?(?:(?:sea|tenga|lleve) )?caren(?:ada|ado|aje))\b(?!.*(?:deportiv|turismo|touring))/g,
+    'que no sea deportiva ni sport-turismo ni touring',
+  ],
+  [
+    /\b(?:no (?:quiero )?(?:que )?(?:(?:sea|tenga|lleve) )?(?:de |con )?|nada de |sin )marchas\b/g,
+    'automatica',
+  ],
+  [
+    /\b(?:sin|no tengo)(?: el| ningun)? carnet de moto\b(?=.*\b(?:coche|b)\b)|(?<=\b(?:coche|b)\b.*)\b(?:sin|no tengo)(?: el| ningun)? carnet de moto\b/g,
+    '',
+  ],
+
   // Rechazos.
   [/\bjamas\b/g, 'nunca'],
   [/\bnada (?=(?:muy|demasiado) )/g, 'no '],
@@ -292,7 +344,7 @@ const PLAIN: [RegExp, string][] = [
   ],
   [
     new RegExp(
-      `\\b(?:pase|supere|suba|exceda)n?(?: (?:de|a|l[ao]s))*${WITH_UNIT}`,
+      `\\b(?:pase|supere|suba|exceda|llegue|alcance)n?(?: (?:de|a|al|l[ao]s))*${WITH_UNIT}`,
       'g',
     ),
     'desde',

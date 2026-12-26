@@ -26,6 +26,7 @@ import {
   sizeOrYear,
 } from './quantities';
 import { isRejected, isRejectedAfter, REJECTION, Reader } from './reader';
+import { readReference } from './reference';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import {
@@ -174,19 +175,27 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
     if (wish === 'wanted') brands.push(brand);
     if (wish === 'rejected') excludedBrands.push(brand);
   }
-  const model = findModel(reader.rest, catalog, { brands });
-  const names = { brands, excludedBrands, unwanted: [], named: undefined };
-  if (!model) return names;
-  const { name, bikes, before, after } = model;
-  // "MT-08" no es una MT cualquiera: si no está, se dice.
-  const isOther = OTHER_NUMBER.test(after);
-  const isUnwanted = !isOther && isRejected(before);
-  reader.rest = `${before} |${isUnwanted ? REJECTION : ''} ${isOther ? `${name}${after}` : after}`;
-  if (isOther) return names;
-  // "Una Honda que no sea la SH": tan corto solo es un modelo si se dice la marca.
-  return isUnwanted
-    ? { ...names, unwanted: [isNotNamed(name, bikes)] }
-    : { ...names, named: bikes };
+  const unwanted: Criterion[] = [];
+  let model = findModel(reader.rest, catalog, { brands });
+  while (model) {
+    const { name, bikes, before, after } = model;
+    // "MT-08" no es una MT cualquiera: si no está, se dice.
+    const isOther = OTHER_NUMBER.test(after);
+    const isUnwanted =
+      !isOther && (isRejected(before) || isRejectedAfter(after));
+    reader.rest = `${before} |${isUnwanted ? REJECTION : ''} ${isOther ? `${name}${after}` : after.replace(isUnwanted ? /^ *no\b/ : '', '')}`;
+    if (!isUnwanted)
+      return {
+        brands,
+        excludedBrands,
+        unwanted,
+        named: isOther ? undefined : bikes,
+      };
+    // "Una Honda que no sea la SH": tan corto solo es un modelo si se dice la marca.
+    unwanted.push(isNotNamed(name, bikes));
+    model = findModel(reader.rest, catalog, { brands });
+  }
+  return { brands, excludedBrands, unwanted, named: undefined };
 }
 
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
@@ -196,11 +205,7 @@ const meaningful = (rest: string) =>
     .map((part) =>
       part
         .split(' ')
-        .filter(
-          (word) =>
-            (word.length > 2 || /[a-z]\d|\d[a-z]/.test(word)) &&
-            !isFiller(word),
-        )
+        .filter((word) => !isFiller(word))
         .join(' '),
     )
     .filter(Boolean);
@@ -210,11 +215,13 @@ const meaningful = (rest: string) =>
  * marcas y modelos. El orden importa: cada paso lee lo que han dejado los anteriores.
  */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
-  const reader = new Reader(rephrase(text, catalog));
+  const reference = readReference(text, catalog);
+  const reader = new Reader(rephrase(reference?.rest ?? text, catalog));
   const unwantedModels = readRejectedModels(reader, catalog);
   const unwantedKinds = readRejectedKinds(reader, catalog);
   const rejected = readRejectedNumbers(reader);
   const criteria = [
+    ...(reference?.criteria ?? []),
     ...readQuantities(reader),
     ...unwantedKinds,
     ...rejected,
@@ -223,6 +230,7 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const { criteria: ruled, unsupported } = readRules(reader);
   criteria.push(...ruled, ...readRider(reader));
   unsupported.push(
+    ...(reference?.unknown ?? []),
     ...UNSUPPORTED.filter(([pattern]) =>
       reader.takeAll(pattern, REJECTION),
     ).map(([, name]) => name),

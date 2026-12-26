@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { matching, recommend } from './testSearch';
+
+const criteriaFor = (query: string) => recommend(query).criteria;
+
+describe('con otra moto como medida', () => {
+  it('«como la X» busca el mismo tipo y una cilindrada cercana, sin la X', () => {
+    expect(criteriaFor('algo como la mt07')).toEqual([
+      'Tipo: naked',
+      'Cilindrada parecida a la de la Yamaha MT-07: de 450 a 930 cc',
+      'Que no sea «mt07»',
+    ]);
+    expect(matching('algo como la mt07')).toEqual(
+      expect.arrayContaining(['CB500F', 'CB650R']),
+    );
+    expect(matching('algo como la mt07')).not.toContain('MT-07');
+  });
+
+  it.each([
+    ['como la mt07 pero más potente', 'Más potente que la Yamaha MT-07'],
+    ['quiero cambiar mi mt07 por algo con más potencia', 'Más potente que'],
+    ['tengo una mt07 y se me queda corta', 'Más potente que'],
+    ['más potente que la mt07', 'Más potente que'],
+    ['la z900 me parece un muerto, algo más ligero', 'Más ligera que'],
+    ['me gusta la z900 pero es muy cara', 'Más barata que'],
+    ['z900 pero con el asiento más bajo', 'De asiento más bajo que'],
+    ['vengo de una z900 y quiero algo más nuevo', 'Más nueva que'],
+  ])('«%s» compara con el dato de la que se cita', (query, label) => {
+    const { criteria } = recommend(query);
+    expect(criteria).toContainEqual(expect.stringContaining(label));
+    expect(criteria).toContainEqual(expect.stringMatching(/^Que no sea «/));
+  });
+
+  it('todas las que propone mejoran a la de referencia', () => {
+    expect(matching('como la z900 pero más ligera')).toEqual(
+      expect.arrayContaining(['MT-07', 'CB650R']),
+    );
+    expect(matching('como la z900 pero más ligera')).not.toContain('Z900 RS');
+  });
+
+  it('de la moto que se deja no hereda ni el tipo ni la cilindrada', () => {
+    expect(criteriaFor('quiero cambiar mi mt07 por una trail')).toEqual([
+      'Que no sea «mt07»',
+      'Tipo: trail',
+    ]);
+  });
+
+  it('si de la referencia falta el dato, lo dice', () => {
+    expect(recommend('más barata que la z900 rs').summary.join(' ')).toContain(
+      '«Precio de tarifa en Países Bajos» de la Kawasaki Z900 RS',
+    );
+  });
+
+  it('con «o similar» también vale la que se cita', () => {
+    expect(matching('mt07 o similar')).toContain('MT-07');
+  });
+
+  it.each([
+    ['una z900 más barata que 9000 euros', 'Z900'],
+    ['la mt07 más barata', 'MT-07'],
+    ['¿la mt07 es muy pesada?', 'MT-07'],
+  ])('«%s» pide esa moto, no otra', (query, model) => {
+    expect(recommend(query).candidates.map(({ bike }) => bike.model)).toContain(
+      model,
+    );
+  });
+});

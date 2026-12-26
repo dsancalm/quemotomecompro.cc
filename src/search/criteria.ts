@@ -244,6 +244,14 @@ export const ridableWith = (
   },
 });
 
+/** Con el carnet A se puede llevar cualquiera: se dice que se ha entendido. */
+export const anyLicence: Criterion = {
+  label: 'Carnet A: puedes llevar cualquiera',
+  required: false,
+  weight: 0,
+  score: () => 1,
+};
+
 /** Falta casi siempre la velocidad que decide si es un ciclomotor: sin ella, solo se ofrecen las de 50. */
 export const isMoped: Criterion = {
   label: 'Ciclomotor: hasta 50 cc',

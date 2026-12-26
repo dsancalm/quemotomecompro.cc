@@ -71,7 +71,11 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(AGE, '|')
     .replace(
-      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:(?<=\b(?:en|de) \d+(?:\.\d+)? ?)s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
+      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?/g,
+      '| pesopiloto |',
+    )
+    .replace(
+      /\b\d+(?:\.\d+)? ?(?:%|(?:(?<=\b(?:en|de) \d+(?:\.\d+)? ?)s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
       '|',
     );
 

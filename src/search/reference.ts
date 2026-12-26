@@ -1,0 +1,272 @@
+import type { IndexedBike } from '~/catalog/schema';
+import {
+  formatNumber,
+  formatSpec,
+  type NumericSpec,
+  specLabel,
+} from '~/catalog/specs';
+import { fullName, withEstimates } from './bikes';
+import {
+  type Criterion,
+  isNotNamed,
+  isOneOf,
+  madeBetween,
+  within,
+} from './criteria';
+import {
+  brandPattern,
+  findBrands,
+  findModel,
+  isOfBrands,
+  modelKey,
+  splitBrand,
+} from './names';
+import { CATEGORY_WORDS } from './vocabulary';
+
+type Change = [
+  spec: NumericSpec,
+  direction: 1 | -1,
+  adjective: string,
+  comparative: string,
+  complaint: string,
+];
+
+/** Lo que se quiere cambiar de la moto de referencia, y la queja que lo da a entender. */
+const CHANGES: Change[] = [
+  [
+    'powerKw',
+    1,
+    'Más potente',
+    'mas (?:potente|potencia|caballos|motor|fuerza)|mas (?:garra|empuje)',
+    'cort[ao]|(?:me )?falta (?:motor|potencia)',
+  ],
+  [
+    'powerKw',
+    -1,
+    'Menos potente',
+    'menos (?:potencia|caballos)|(?:poco|no muy|no tan) potente',
+    '(?:muy|demasiado) potente|demasiada potencia',
+  ],
+  [
+    'consumptionL100Km',
+    -1,
+    'Que gaste menos',
+    '(?:gaste|consuma) (?:bastante |mucho |algo |un poco )?menos|menos consumo|mas economica de consumo',
+    '(?:gasta|consume) (?:mucho|demasiado)',
+  ],
+  [
+    'weightKg',
+    -1,
+    'Más ligera',
+    '(?:mas liger|no (?:muy|tan) pesad)[ao]|menos peso|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
+    '(?:muy |demasiado )?pesad[ao]|pesa (?:mucho|demasiado)|un muerto|un mamotreto',
+  ],
+  [
+    'priceEur',
+    -1,
+    'Más barata',
+    '(?:mas (?:barat|economic|asequible)|no (?:muy|tan) car)[aeo]?|(?:cueste|valga) (?:bastante |mucho |algo |un poco )?menos',
+    '(?:muy |demasiado )?car[ao]|de (?:precio|presupuesto)|cuesta (?:mucho|demasiado)',
+  ],
+  [
+    'seatHeightMm',
+    -1,
+    'De asiento más bajo',
+    '(?:(?:con )?(?:el )?asiento )?mas baj[ao](?: de asiento)?|(?:poco|no muy|no tan) alt[ao]|menos altura',
+    '(?:muy |demasiado )?alt[ao]|no llego(?: bien)?(?: al suelo)?',
+  ],
+  ['seatHeightMm', 1, 'De asiento más alto', 'mas alt[ao]', '(?:muy )?baj[ao]'],
+  ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
+  ['torqueNm', 1, 'Con más par', 'mas par(?: motor)?', ''],
+  [
+    'topSpeedKmh',
+    1,
+    'Más rápida',
+    'mas (?:rapid[ao]|velocidad(?: punta)?)',
+    '',
+  ],
+  [
+    'displacementCc',
+    1,
+    'De más cilindrada',
+    'mas (?:grande|gord[ao]|cilindrada)',
+    '(?:muy )?pequen[ao]',
+  ],
+  [
+    'displacementCc',
+    -1,
+    'De menos cilindrada',
+    'mas pequen[ao]|menos cilindrada|(?:no muy|no tan) grande',
+    '(?:muy |demasiado )?grande',
+  ],
+];
+
+const TYPE = new RegExp(
+  `^(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})$`,
+);
+
+const LINK = '(?: (?:a|de|la|el|las|los|una?|mi|que))*';
+const LIKE =
+  '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
+/** Lo que precede a una moto que no es la que se busca. */
+const BEFORE_REFERENCE = new RegExp(
+  `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
+);
+const PERCEIVED =
+  '(?:es|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
+
+/** "Algo así": la de referencia también vale. */
+const OR_SIMILAR =
+  /\b(?:o |que hay |hay |busco |quiero )?(?:algo |alguna |otra |una )?(?:parecid[oa]s?|similar(?:es)?|del estilo|por el estilo|alternativas?)\b/;
+
+/** Cuánto puede cambiar la cilindrada de una moto parecida. */
+const SIMILAR_SIZE = 0.35;
+
+interface Reference {
+  criteria: Criterion[];
+  /** Lo que se quiere cambiar de ella y su ficha no dice. */
+  unknown: string[];
+  /** El texto sin la moto de referencia ni lo que se pide respecto a ella. */
+  rest: string;
+}
+
+const isAbout = (value: number | undefined, wanted: number) =>
+  value !== undefined && Math.abs(value - wanted) <= wanted * 0.1;
+
+/** "Como la MT-07 pero más barata", "cambiar mi CBF600 por algo con más potencia": la moto citada sirve de medida. */
+export function readReference(
+  text: string,
+  catalog: IndexedBike[],
+): Reference | undefined {
+  const brands = findBrands(text, catalog);
+  // Las marcas se tapan sin mover el resto: "una Honda como la MT-07".
+  const nameless = brands.reduce(
+    (rest, brand) =>
+      rest.replace(new RegExp(brandPattern(brand)), (name) =>
+        ' '.repeat(name.length),
+      ),
+    text,
+  );
+  const model =
+    findModel(nameless, catalog) ?? findModel(nameless, catalog, { brands });
+  if (!model) return undefined;
+  // La "Vespa 300 GTS" se llama GTS 300.
+  const [, preceding = '', size] =
+    /^(.*?)(?: (\d{3,4}))? *$/.exec(text.slice(0, model.start)) ?? [];
+  const [brand, lead] = splitBrand(preceding, catalog);
+  const [bike] = model.bikes.filter(
+    (one) =>
+      (!brand || isOfBrands([brand])(one)) &&
+      (!size || isAbout(one.specs.displacementCc, Number(size))),
+  );
+  if (!bike) return undefined;
+  // "Estilo café racer" es un tipo de moto, aunque también haya un modelo.
+  if (!brand && TYPE.test(model.name)) return undefined;
+
+  const role = BEFORE_REFERENCE.exec(lead);
+  const { like, detail = '', own, replaced } = role?.groups ?? {};
+  let before = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
+  // El año de la que ya se tiene no es el de la que se busca.
+  let after = text
+    .slice(model.end)
+    .replace(/^ *(?:del? )?(?:ano )?(?:19|20)\d\d\b/, '');
+  const isAlsoValid = !like && OR_SIMILAR.test(after);
+  const isLike = Boolean(like) || isAlsoValid;
+  const isContrasted =
+    role || isLike || /^ *,?(?:[^,.;|]*,)? *pero\b/.test(after);
+
+  // "¿La Z900 consume mucho?" pregunta por ella.
+  const isQuestion = /^[^,.;|]*[?] *$/.test(after);
+
+  const criteria: Criterion[] = [];
+  const unknown: string[] = [];
+  const { specs } = withEstimates(bike);
+  const name = `la ${fullName(bike)}`;
+  const changed = new Set<NumericSpec>();
+  let isCriticized = false;
+  for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
+    if (changed.has(spec)) continue;
+    const wish = new RegExp(
+      `(?<!\\b(?:la|las|lo) )\\b(?:(?:que|sea|con|tenga|algo|un poco|bastante|mucho) )*(?:${comparative})\\b`,
+    );
+    const problem = new RegExp(
+      `^[ ,|]*(?:pero |y |que )*(?:${PERCEIVED} )?(?:(?:un poco|algo|ya|muy|demasiado) )*(?:${complaint})\\b`,
+    );
+    const isComplaint = complaint !== '' && !isQuestion && problem.test(after);
+    if (isComplaint) after = after.replace(problem, ' | ');
+    isCriticized ||= isComplaint;
+    const isWished = wish.test(after) || wish.test(before);
+    if (!isComplaint && !isWished) continue;
+    after = after.replace(wish, ' | ');
+    before = before.replace(wish, ' | ');
+    changed.add(spec);
+    const value = specs[spec];
+    if (value === undefined) {
+      unknown.push(`«${specLabel(spec)}» de ${name}`);
+      continue;
+    }
+    const margin = spec === 'displacementCc' ? 1.05 : 1.001;
+    criteria.push(
+      within(
+        spec,
+        direction > 0 ? { min: value * margin } : { max: value / margin },
+        `${adjective} que ${name}: ${direction > 0 ? 'más' : 'menos'} de ${formatSpec(spec, specs)}`,
+      ),
+    );
+  }
+  const newer = /\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
+  if (newer.test(`${before} | ${after}`)) {
+    before = before.replace(newer, ' | ');
+    after = after.replace(newer, ' | ');
+    criteria.push(
+      madeBetween(
+        { min: bike.yearFrom + 1 },
+        `Más nueva que ${name}: desde ${bike.yearFrom + 1}`,
+      ),
+    );
+  }
+  const isChanged = criteria.length > 0 || unknown.length > 0;
+  if (!isCriticized && !isLike && !replaced && !(isContrasted && isChanged))
+    return undefined;
+
+  const others = `${before} ${after}`;
+  // De la moto que se tiene solo se sabe que se quiere cambiar.
+  if (!(own || replaced) || isCriticized || isLike) {
+    const isTyped = CATEGORY_WORDS.some(([, words]) =>
+      new RegExp(`\\b(?:${words})\\b`).test(others),
+    );
+    if (bike.category && !isTyped) criteria.push(isOneOf([bike.category]));
+    const { displacementCc: size } = specs;
+    if (
+      size &&
+      !changed.has('displacementCc') &&
+      !changed.has('powerKw') &&
+      !/\d{3} ?cc|\bde \d{3,4}\b(?! ?(?:€|euros))|\bcilindrada\b|\ba-?[12]\b/.test(
+        others,
+      )
+    ) {
+      const [min, max] = [1 - SIMILAR_SIZE, 1 + SIMILAR_SIZE].map(
+        (factor) => Math.round((size * factor) / 10) * 10,
+      );
+      criteria.push(
+        within(
+          'displacementCc',
+          { min: min ?? size, max: max ?? size },
+          `Cilindrada parecida a la de ${name}: de ${formatNumber(min ?? size)} a ${formatNumber(max ?? size)} cc`,
+        ),
+      );
+    }
+  }
+  if (own || !isAlsoValid || isChanged)
+    criteria.push(
+      isNotNamed(
+        model.name,
+        catalog.filter((other) => modelKey(other) === modelKey(bike)),
+      ),
+    );
+  return {
+    criteria,
+    unknown,
+    rest: `${before} | ${isAlsoValid ? after.replace(OR_SIMILAR, ' | ') : after}`,
+  };
+}

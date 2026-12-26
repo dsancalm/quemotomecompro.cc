@@ -154,7 +154,7 @@ const COMMON_WORDS = new Set(
   express fast final flash florida four free freedom fun futura gold good grand habana high hybrid icon
   ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
   monte motion naked nevada new night one over pan paso passion performance pista plus police pro
-  race racing rally red replica retro rider road scooter silver smart special speed sport sports
+  race racing rally red replica retro rider road royal scooter silver smart special speed sport sports
   standard star storm strada street style super supermoto te terra tour tourer touring town track
   trail travel trial triple turismo two ultra urban vertical vino vintage white wild`.split(
     /\s+/,

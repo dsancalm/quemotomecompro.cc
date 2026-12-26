@@ -294,12 +294,16 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   const unknown: string[] = [];
   const guessed: string[] = [];
   for (const { label, required, score, guess } of criteria) {
-    const count = candidates.filter(
-      ({ bike }) => score(bike) === undefined,
+    const missing = candidates.filter(({ bike }) => score(bike) === undefined);
+    const gap = (count: number) =>
+      `«${label}» en ${count} de ${candidates.length}`;
+    const isGuessed = missing.filter(
+      ({ bike }) => guess?.score(bike) !== undefined,
     ).length;
-    const gap = `«${label}» en ${count} de ${candidates.length}`;
-    if (count && guess) guessed.push(`${gap} (por ${guess.basis})`);
-    else if (count && !required) unknown.push(gap);
+    if (guess && isGuessed)
+      guessed.push(`${gap(isGuessed)} (por ${guess.basis})`);
+    if (missing.length > isGuessed && !required)
+      unknown.push(gap(missing.length - isGuessed));
   }
   return [
     ...(guessed.length
@@ -352,11 +356,14 @@ function summarize(
       ...explainLimits(request),
     ];
   const summary = explainDoubts(request);
+  const isWhole = ![request.doubts, request.ignored, request.unsupported].some(
+    ({ length }) => length,
+  );
   const noun = named ? 'moto' : 'modelo';
   if (criteria.some(({ required }) => required))
     summary.push(
       total
-        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} todo lo que pides.`
+        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${isWhole ? 'todo lo que pides' : 'lo que he entendido'}.`
         : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
     );
   else if (named)

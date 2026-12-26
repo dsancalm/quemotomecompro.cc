@@ -28,8 +28,13 @@ const withoutNicknames = (text: string) =>
     .replace(/\b(gs|rt|xr)(?=\d{3,4}\b)/g, '$1 ')
     .replace(/\b(cf|qj) (?=moto)/g, '$1')
     // La GSA es la GS Adventure, no una GS con ABS.
+    .replace(/\bgs ?a ?(?=\d{3,4}\b)(\d+)/g, '$1 gs adventure')
     .replace(/(?<=\b|\d)gs ?a\b/g, 'gs adventure')
     .replace(/\bhusky\b/g, 'husqvarna')
+    .replace(/\bkawa\b/g, 'kawasaki')
+    // La ADV350 de Honda sí se llama así.
+    .replace(/(?<=\b(?:ktm|gs|\d{3,4}) ?)adv\b/g, 'adventure')
+    .replace(/\bfazer(?: 600)?(?= fz6\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
     .replace(/\bdl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
 
