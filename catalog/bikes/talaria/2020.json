@@ -28,26 +28,6 @@
   ]
  },
  {
-  "id": "talaria-tl2500ye-a-xxx-2025",
-  "brand": "Talaria",
-  "model": "TL2500YE-A,XXX",
-  "yearFrom": 2025,
-  "yearTo": 2026,
-  "fuel": "electric",
-  "specs": {
-   "wheelbaseMm": 1250,
-   "rangeKm": 76
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "talaria-tl4000ye-a-2024",
   "brand": "Talaria",
   "model": "TL4000YE-A",
@@ -73,14 +53,14 @@
   "brand": "Talaria",
   "model": "XXX",
   "yearFrom": 2024,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "enduro",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1250,
-   "rangeKm": 61
+   "rangeKm": 76
   },
-  "registrations": 11,
+  "registrations": 30,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

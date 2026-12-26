@@ -54,6 +54,9 @@ describe('choosePhoto', () => {
     expect(dated('BMW R 1250 GS - 25 May 2021')).toBeUndefined();
     expect(dated('BMW R 1250 GS 2021-05-25')).toBeUndefined();
     expect(dated('BMW R 1250 GS on 05-25-2021')).toBeUndefined();
+    const last = model.yearTo;
+    expect(dated(`BMW R 1250 GS - EICMA ${last}`)).toBeUndefined();
+    expect(dated(`BMW R 1250 GS - EICMA ${last - 1}`)).toBeDefined();
   });
 
   it('no confunde la marca ni la cilindrada con un detalle o un año', () => {

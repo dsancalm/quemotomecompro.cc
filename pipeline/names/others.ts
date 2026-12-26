@@ -861,5 +861,5 @@ export const others: ModelRules = {
     [/^X ?PULSE ?200/, 'XPulse 200 4V', 'adventure'],
   ],
   Dnepr: [[/^(?:MT[- ]?)?(11|16)/, 'MT $1', 'classic']],
-  Talaria: [[/^TL2500YE-A,XXX$/, 'XXX', 'enduro']],
+  Talaria: [[/^TL2500YE-A, ?XXX$/, 'XXX', 'enduro']],
 };

@@ -48,6 +48,9 @@ const yearsIn = (text: string) =>
 const CAPTURE_DATE =
   /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*[ ,.]+(19|20)\d\d\b|\b(19|20)\d\d[-.]\d\d[-.]\d\d\b|\b\d\d?[-.]\d\d?[-.](19|20)\d\d\b/giu;
 
+/** Un salón enseña las motos del año siguiente. */
+const SHOW = /\b(EICMA|Salon|Mondial|Intermot|TMS|Motor ?Show)\b/i;
+
 /** La mejor foto de ese modelo, y no la de un hermano o un antepasado con parte del nombre. */
 export function choosePhoto(
   images: CommonsImage[],
@@ -64,9 +67,9 @@ export function choosePhoto(
       .filter((word) => !ownWords.has(squash(word)))
       .join(' ');
   const isDated = ({ title }: CommonsImage) =>
-    yearsIn(context(title.replace(CAPTURE_DATE, ' '))).some(
-      (year) => year >= yearFrom && year <= yearTo,
-    );
+    yearsIn(context(title.replace(CAPTURE_DATE, ' ')))
+      .map((year) => (SHOW.test(title) ? Math.min(year + 1, LAST_YEAR) : year))
+      .some((year) => year >= yearFrom && year <= yearTo);
   const rank = (image: CommonsImage) =>
     (isDated(image) ? 0 : 2) + (squash(image.title).includes(own) ? 0 : 1);
   return images
@@ -140,9 +143,10 @@ export async function findPhotos(
         datedOnly,
       });
       if (!image && isLaunch(yearFrom)) return;
-      const shared = photos[modelKey(brand, name)];
-      if (image && image.sourceUrl === shared?.sourceUrl) photos[key] = shared;
-      else photos[key] = image ? await download(key, image, dir) : null;
+      const saved = Object.values(photos).find(
+        (photo) => image && photo?.sourceUrl === image.sourceUrl,
+      );
+      photos[key] = saved ?? (image ? await download(key, image, dir) : null);
       save(photos);
     };
     try {

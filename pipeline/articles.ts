@@ -7,6 +7,8 @@ interface Match {
   article: Article;
   /** Solo por una redirección: de otro modelo que menciona a este. */
   redirected: boolean;
+  /** Por el nombre que las reglas le dan en su último año: vale si no hay otro mejor. */
+  later?: boolean;
 }
 export type ArticleIndex = Map<string, Match[]>;
 
@@ -19,17 +21,21 @@ export function indexArticles(articles: Article[]): ArticleIndex {
   for (const article of articles) {
     const { brand, names, redirects = [], yearFrom = 0, yearTo } = article;
     if (!brand) continue;
-    // Un nombre puede ser de otra versión según el año: «V-Strom 800» en 2023 es la 800DE.
-    const keysOf = (name: string) =>
-      [yearFrom, yearTo ?? yearFrom + MAX_YEARS_LATER].map((year) =>
+    const keysIn = (names: string[], year: number) =>
+      names.map((name) =>
         modelKey(brand, resolveModel(brand, name, year).name),
       );
-    const own = new Set(names.flatMap(keysOf));
-    const matches = [...own].map((key) => ({ key, redirected: false }));
-    for (const key of new Set(redirects.flatMap(keysOf)))
-      if (!own.has(key)) matches.push({ key, redirected: true });
-    for (const { key, redirected } of matches)
-      index.set(key, [...(index.get(key) ?? []), { article, redirected }]);
+    // «V-Strom 800» en 2023 es la 800DE, y después también la de asfalto.
+    const lastYear = yearTo ?? yearFrom + MAX_YEARS_LATER;
+    const matches = new Map<string, Omit<Match, 'article'>>();
+    for (const [keys, match] of [
+      [keysIn(names, yearFrom), { redirected: false }],
+      [keysIn(names, lastYear), { redirected: false, later: true }],
+      [keysIn(redirects, yearFrom), { redirected: true }],
+    ] as const)
+      for (const key of keys) if (!matches.has(key)) matches.set(key, match);
+    for (const [key, match] of matches)
+      index.set(key, [...(index.get(key) ?? []), { article, ...match }]);
   }
   return index;
 }
@@ -85,6 +91,7 @@ export function dataFor(
     .sort(
       (a, b) =>
         Number(a.redirected) - Number(b.redirected) ||
+        Number(a.later ?? false) - Number(b.later ?? false) ||
         overlap(b.article) - overlap(a.article),
     );
   return [...Map.groupBy(fitting, ({ article }) => article.language).values()]
