@@ -228,8 +228,8 @@ const isAbout = (value: number | undefined, wanted: number, margin = 0.1) =>
 
 const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?(mi|la) $/;
 /** "La Duke 390 me vibra mucho": quien se queja de ella la tiene. */
-const ANNOYS =
-  /^ (?:ya )?(?:se )?me (?!gusta|encanta|mola|flipa|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
+export const ANNOYS =
+  /^ (?:ya )?(?:se )?me (?!l[ao]s?\b|ha\b|han\b|gusta|encanta|mola|flipa|tienta|apasiona|enamora|pierde|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
 const WISH =
   /(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\b/;
 
@@ -612,7 +612,7 @@ export function readReference(
     if (
       size &&
       // Quien tiene una y dice el tipo que busca no pide que sea del mismo tamaño.
-      !(isTyped && own && !isLike) &&
+      !(isTyped && (own || replaced) && !isLike) &&
       !changed.has('displacementCc') &&
       !/\d{3} ?cc|\bentre \d{3,4} y \d{3,4}\b(?! ?(?:€|euros|kg|kilos))|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
         wishes,

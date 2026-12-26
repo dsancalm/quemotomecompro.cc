@@ -58,8 +58,8 @@ const datedByAge = (text: string) =>
 const withoutOtherNumbers = (text: string) =>
   text
     .replace(
-      /\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin)[oa]s? (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
-      'infantil',
+      /(?<!\bahora que )\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin|cri|nen|nan)[oa]s? (?:de|con)|(?:chaval[ae]?s?|peques?) (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
+      '| infantil, la mas ligera |',
     )
     // "Mi hijo de 16".
     .replace(

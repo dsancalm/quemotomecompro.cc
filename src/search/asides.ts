@@ -263,6 +263,99 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '$1 kilos',
   ],
   [/\bcross (?:de )?(65|85)\b(?! ?(?:cc|kg|kilos|cv))/g, 'cross de $1 cc'],
+  [
+    /\b(?:si puede ser|preferiblemente|mejor) ([a-z]+),? y si ?no,? (?=(?:una? )?[a-z]+ *(?:$|[,.;|]))/g,
+    '$1 o ',
+  ],
+  [/(?<!\bde )\bcrucer[oa]s?\b/g, 'custom'],
+  [
+    /\b(?:del|con el|en el) (?:mismo )?(?:estilo|rollo|corte) de (?=(?:la|una) )/g,
+    'como ',
+  ],
+  [
+    /\b(?:se )?me (?:queda|ha quedado|hace) (cort[ao]|pequen[ao]|grande) ((?:la|mi) [^,.;|]+)/g,
+    '$2 se me queda $1',
+  ],
+  [/\b(?:muy |demasiado |una )bestia para mi\b/g, 'muy potente para mi'],
+  [/\bsin pasar(?:se|me) de peso\b/g, 'ligera'],
+  [
+    /\b(?:pero )?las? ([a-z]+) se me van? de (?:precio|presupuesto)\b/g,
+    ', no quiero $1 ',
+  ],
+  [
+    /\b(?:llevo|he llevado|he tenido) (?:toda la vida|siempre|muchos anos|anos) (?:en|con|de)? ?([a-z]+?)s? (?:y|pero) (?:ahora )?(?:quiero|busco) (?:cambiar de|otra) marca\b/g,
+    'que no sea $1',
+  ],
+  [
+    /\blas (bi|mono|tetra|tri)cilindric[ao]s?\b[^,.;|]*?\b(?:me )?(?:vibran|aburren|cansan)(?: (?:mucho|demasiado))?/g,
+    'no quiero $1cilindrica',
+  ],
+  [
+    new RegExp(
+      `\\bme (?:aburren|cansan|agobian) (?:las |los )?(?=${TYPE}\\b)`,
+      'g',
+    ),
+    'no quiero ',
+  ],
+  [
+    new RegExp(
+      `\\bllevo (?:desde |toda |anos |muchos |\\d+ )[^,.;|]*?\\b(?:en|con) (?:una? )?${TYPE}\\b(?=.*\\b(?:ahora|quiero|busco)\\b)`,
+      'g',
+    ),
+    '',
+  ],
+  // La talla, no la cilindrada.
+  [
+    /\bme (?:queda(?:ba)?|hace|viene|esta) (?:muy |un poco )?pequen[ao](?=[^.;|]*\b(?:mido )?1\.[89]\d?\b)/g,
+    'me queda baja',
+  ],
+  // El carnet se mejora, o tiene fecha.
+  [
+    /\b(?:con )?el (?:carnet )?a-?2 limitad[ao]\b([^;|]*?\bahora (?:ya )?)puedo (?:con )?(?:todo|todas|cualquiera)\b/g,
+    '$1carnet a',
+  ],
+  [
+    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:el )?(?:ano )?(?:19|20)\d\d\b/g,
+    '$1',
+  ],
+  [/\bme (?:siento|veo) [^,.;|]*? en (?:todas )?las \d[^,.;|]*/g, ''],
+  [
+    /\b(carretera|asfalto) y (?:algo de |un poco de )?pistas?\b|\bpistas? y (carretera|asfalto)\b/g,
+    '$1$2 y campo',
+  ],
+  [/\bpesamos [^.;|\d]*\d+ y \d+(?: ?(?:kg|kilos))?\b/g, 'para dos'],
+  [
+    new RegExp(
+      `\\bmis ${RELATIVE} (?:van|montan) (?:con|en) (?:motos de )?\\d{3,4}\\b|\\bno quiero (?:quedarme atras|ir como (?:todos|los demas))\\b`,
+      'g',
+    ),
+    '',
+  ],
+  [/\bviajes de (?:unos )?\d+ ?(?:km|kms|kilometros)\b/g, 'viajes'],
+  [/\bdar (?:el|un) salto a (?=(?:mas de )?\d)/g, ''],
+  [
+    /\bllevo (?:un ano|\d+ anos|unos meses|un tiempo|\d+ meses|mucho|poco) con (?=(?:la|una) )/g,
+    'tengo ',
+  ],
+  [
+    /\b(?:quiero|voy a|toca) jubilar (?:la|mi) ([a-z]+) y (?:pillarme|comprar(?:me)?|coger(?:me)?|buscar)\b/g,
+    'tengo una $1, quiero',
+  ],
+  [/\bvengo de (?!(?:una?|la|el|mi)\b)(?=[a-z]+[ -]?\d)/g, 'vengo de la '],
+  [/\bcon mi chic[oa]\b/g, 'con mi pareja'],
+  [
+    /\b(?:voy|ir|llevo|llevar)(?: con)? (?:a )?mis? (?:hij|nin|nen|peque)[a-z]*(?: de \d\d?(?: anos)?)?(?= (?:al?|en|de paquete)\b)/g,
+    'para dos',
+  ],
+  [/\b(?:docil(?:es)?|sin (?:locuras|sustos|sobresaltos))\b/g, 'tranquila'],
+  [/\b(\d{4,5}) (?:pavos|lereles|pepinos|napos)\b/g, '$1 euros'],
+  [/ y (?:ninguna|nada de|cero|poca) experiencia\b/g, ', soy principiante'],
+  [/\brutas cortas\b/g, 'rutas'],
+  [/\bsolo (?:voy a )?(?:ir )?por asfalto\b/g, 'por carretera'],
+  [
+    /\b(?:(?:estoy|ya) )*(?:cansad|hart)[oa] de (?:arreglar|reparar|(?:llevar|meter) al taller) (?=(?:la|mi) )/g,
+    'tengo ',
+  ],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
   [/\b(?:llevaba|conducia|usaba) (?=(?:una?|la) )/g, 'tenia '],

@@ -32,6 +32,7 @@ describe('comparar', () => {
     'naked vs trail',
     'proteccion contra el viento para viajar',
     'comparto la moto con mi mujer, una vstrom',
+    'suzuki trail 650 o 1000',
   ])('«%s» no es una comparativa de modelos', (query) => {
     expect(answer(query, testBikes).kind).toBe('recommendation');
   });

@@ -429,6 +429,23 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       ['honda o yamaha', 'honda, yamaha'],
       ['triumph, no ducati', 'antes una triumph que una ducati'],
       ['de 85 cc, cross', 'moto de cross 85'],
+      ['custom', 'crucero'],
+      ['naked honda o yamaha', 'naked, si puede ser yamaha, y sino honda'],
+      ['como la mt07', 'del estilo de la mt07'],
+      ['la mt07 se me queda corta', 'se me queda corta la mt07'],
+      [
+        'me gusta la z900 pero es muy potente',
+        'la z900 es muy potente para mi',
+      ],
+      ['trail ligera', 'trail sin pasarse de peso'],
+      ['no quiero naked, trail', 'me aburren las naked, trail'],
+      ['no quiero bicilindrica, naked', 'las bicilindricas me vibran, naked'],
+      ['para dos, touring', 'pesamos 100 y 80 kilos, touring'],
+      ['naked, carnet b', 'naked, el carnet b desde 2010'],
+      ['trail para carretera y campo', 'trail para carretera y pista'],
+      ['touring para viajes', 'touring para viajes de 600 km'],
+      ['naked de mas de 80 cv', 'dar el salto a mas de 80 cv, naked'],
+      ['naked tranquila', 'naked sin locuras'],
     ]),
   )('«%s»', expectSame);
 
@@ -448,6 +465,47 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'Eléctrica',
       'Tipo: scooter',
     ]);
+  });
+
+  it.each([
+    [
+      'naked de 90 cv',
+      'probé la z900 y me pareció fea, busco una naked de 90 cv',
+    ],
+    [
+      'custom de 80 cv',
+      'la cbr600f es una burrada, no necesito tanto. quiero una custom de 80 cv',
+    ],
+    [
+      'trail de 100 cv',
+      'todos me dicen que me coja una mt07 pero no me fío. trail de 100 cv',
+    ],
+    ['naked yamaha', 'mi ex se quedó la honda, quiero una naked yamaha'],
+    [
+      'naked a2',
+      'la z900 y la mt07 ya las he probado y no me dicen nada. que naked a2 hay?',
+    ],
+  ])('«%s»: la moto que se descarta contándolo no se busca', (wanted, told) => {
+    const names = (query: string) =>
+      recommend(query)
+        .criteria.filter((label) => !label.startsWith('Que no sea'))
+        .toSorted();
+    expect(names(told)).toEqual(names(wanted));
+  });
+
+  it('lo que se pide «más» o «parecido» se mide con la moto que se cuenta', () => {
+    const labels = recommend(
+      'me prestaron la z900 pero pesa mucho, quiero una naked mas ligera',
+    ).criteria;
+    expect(labels.join()).toMatch(/Más ligera que la Kawasaki Z900/);
+  });
+
+  it('para un niño, primero las que menos pesan', () => {
+    for (const query of [
+      'cross para mi hijo de 12 años',
+      'cross, chaval de 12 años',
+    ])
+      expect(recommend(query).criteria).toContain('La más ligera');
   });
 
   it('como se escribe en el móvil', () => {
