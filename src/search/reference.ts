@@ -29,6 +29,7 @@ import {
   splitBrand,
 } from './names';
 import { isRejected, isRejectedAfter } from './reader';
+import { normalize } from './text';
 import { TYPE as ANY_TYPE, CATEGORY_WORDS } from './vocabulary';
 
 type Change = [
@@ -238,8 +239,8 @@ const WISH = new RegExp(
 export function introduceOwn(text: string, catalog: IndexedBike[]): string {
   const model = findModel(text, catalog);
   if (!model) return text;
-  const [, before, article] =
-    OWN_THEN_WISH.exec(text.slice(0, model.start)) ?? [];
+  const [brand, lead] = splitBrand(text.slice(0, model.start), catalog);
+  const [, before, article] = OWN_THEN_WISH.exec(`${lead.trimEnd()} `) ?? [];
   const after = text.slice(model.end);
   const wish = after.search(WISH);
   if (before === undefined || wish < 0) return text;
@@ -250,7 +251,7 @@ export function introduceOwn(text: string, catalog: IndexedBike[]): string {
       /^ es una? (?!muert|monton|mamotret|trast)(?:(?! (?:y|pero)\b)[^,.;|])*/,
       '',
     );
-  return `${before}tengo una ${text.slice(model.start, model.end)}${told}${after.slice(wish)}`;
+  return `${before}tengo una ${brand ? `${normalize(brand)} ` : ''}${text.slice(model.start, model.end)}${told}${after.slice(wish)}`;
 }
 
 /** "Como la MT-07 pero más barata", "cambiar mi CBF600 por algo con más potencia": la moto citada sirve de medida. */

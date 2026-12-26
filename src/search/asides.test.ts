@@ -543,6 +543,36 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
 
   it.each(
     [
+      'mi hermano lleva una honda',
+      'en casa ya hay una honda',
+      'siempre llevo honda',
+      'mi honda ya no tira',
+      'la honda me salio mala',
+      'quiero jubilar mi honda',
+      'me gustan las honda pero son caras',
+      'me encanta como suena la honda pero no tengo tanto dinero',
+      'con honda no repito',
+      'quiero cambiar de honda a otra marca',
+      'me tira para atras el precio de las honda',
+    ].flatMap((told) => [
+      `quiero una trail, ${told}`,
+      `${told}, quiero una trail`,
+    ]),
+  )('«%s»: contar algo de una marca no es pedirla', (query) => {
+    const labels = recommend(query).criteria;
+    expect(labels).toContain('Tipo: trail');
+    expect(labels.join()).not.toMatch(/Marca/);
+  });
+
+  it.each(['la honda me salio mala, naked', 'con honda no repito, naked'])(
+    '«%s»: la marca de la que se habla mal se descarta',
+    (query) => {
+      expect(criteriaFor(query)).toEqual(criteriaFor('naked que no sea honda'));
+    },
+  );
+
+  it.each(
+    [
       'siempre he ido en scooter',
       'ahora llevo scooter',
       'comparto una scooter con mi hermano',
@@ -577,6 +607,16 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'moto con marchas': 'quiero cambiar mi vespa por algo con marchas',
       'naked, refrigeracion liquida':
         'naked, la moto de aire me asa las piernas, quiero refrigeracion liquida',
+      'trail, asiento bajo': 'todas las trail me quedan altas',
+      'naked, velocidad punta de mas de 140 km/h':
+        'naked, que corra mas de 140',
+      'naked, tengo el carnet a': 'naked, el carnet a recien sacado',
+      'naked a2': 'naked, tengo la limitacion del a2 dos años mas',
+      'naked con la misma potencia que la z900':
+        'naked de potencia parecida a la z900',
+      'naked que no sea la z900': 'naked, paso de la z900',
+      'naked que no sea la z900 ni la mt07':
+        'naked, la z900 y la mt07 no me gustan',
       'naked entre 1990 y 2003': 'naked de los 90 o principios de los 2000',
       'naked de mas de 160 cv':
         'naked de mas de 160 cv para darme un capricho a los 50',

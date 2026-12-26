@@ -165,8 +165,6 @@ function readRejectedModels(
     const [brand, lead] = splitBrand(model.before, catalog);
     const isRejectedHere = isRejectedAfter(after);
     const isUnwanted: boolean =
-      // Hay modelos que se llaman como una marca: "no quiero una Honda" es la marca.
-      splitBrand(name, catalog)[1] !== '' &&
       !/^si *(?:[,.;|]|$)/.test(after) &&
       !OTHER_NUMBER.test(after) &&
       (isRejected(lead) || isRejectedHere || (isList && SAME_LIST.test(lead)));
@@ -198,12 +196,26 @@ function readRejectedModels(
 function readNames(reader: Reader, catalog: IndexedBike[]) {
   const brands: string[] = [];
   const excludedBrands: string[] = [];
+  const unwanted: Criterion[] = [];
   for (const brand of findBrands(reader.rest, catalog)) {
+    const [cited = ''] =
+      new RegExp(`${brandPattern(brand)} +`).exec(reader.rest) ?? [];
+    const next =
+      cited &&
+      findModel(
+        reader.rest.slice(reader.rest.indexOf(cited) + cited.length),
+        catalog,
+        { brands: [brand] },
+      );
     const wish = reader.takeWish(brandPattern(brand));
     if (wish === 'wanted') brands.push(brand);
-    if (wish === 'rejected') excludedBrands.push(brand);
+    if (wish !== 'rejected') continue;
+    // "Ni loco me compro la Honda CB500X" no rechaza las demás Honda.
+    if (next && next.start === 0) {
+      unwanted.push(isNotNamed(next.name, next.bikes));
+      reader.rest = reader.rest.replace(next.name, '|');
+    } else excludedBrands.push(brand);
   }
-  const unwanted: Criterion[] = [];
   let model = findModel(reader.rest, catalog, { brands });
   while (model) {
     const { name, bikes, before, after } = model;

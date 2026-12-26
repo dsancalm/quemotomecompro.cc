@@ -45,6 +45,25 @@ describe('buscar por nombre', () => {
     },
   );
 
+  it.each([
+    'naked, no quiero la kawasaki z900',
+    'naked, la kawasaki z900 no me convence',
+    'naked, ni loco me compro la kawasaki z900',
+    'no quiero la kawasaki z900 porque me salio mala, naked',
+  ])(
+    '«%s» rechaza esa moto, no la marca ni las que la llevan en el nombre',
+    (query) => {
+      const catalog = [
+        like('Bajaj', 'Kawasaki Caliber', { category: 'naked' }),
+        ...testBikes,
+      ];
+      expect(recommend(query, catalog).criteria).toEqual([
+        'Tipo: naked',
+        'Que no sea «z900»',
+      ]);
+    },
+  );
+
   it('«ultra» y «carrera» no son la moto que se llama así', () => {
     const catalog = [
       like('Harley-Davidson', 'Ultra Limited', {}),

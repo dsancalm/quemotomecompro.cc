@@ -219,7 +219,9 @@ export function findModel(
     isShort = false,
   }: Options = {},
 ): ModelMatch | undefined {
-  const { models } = namesIn(catalog);
+  const { models, brands: allBrands } = namesIn(catalog);
+  const isBrand = (word: string) =>
+    allBrands.some(([brand]) => atoms(brand).join('') === word);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
   const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|[|,;]|\.(?= |$)/g)];
@@ -228,8 +230,10 @@ export function findModel(
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const shortest = isLeftover ? 4 : isAlone || isShort ? 2 : 3;
+  // "Hero Honda" y "Bajaj Kawasaki" llevan otra marca en el nombre: "una Honda" no las cita.
   const isDistinctive = (word: string) =>
-    hasBrand || (word.length >= shortest && !COMMON_WORDS.has(word));
+    hasBrand ||
+    (word.length >= shortest && !COMMON_WORDS.has(word) && !isBrand(word));
 
   // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
   const isPartOfOther = (start: number) => {

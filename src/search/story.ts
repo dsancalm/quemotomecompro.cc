@@ -24,6 +24,9 @@ const RELATIVE_WISH =
 const SAME_WISH = /\b(?:otra|una) igual\b(?! (?:de|que|pero)\b)/;
 const ALIKE_WISH =
   /\b(?:parecid[ao]s?|similar(?:es)?|(?:del )?(?:mismo|ese) (?:estilo|rollo)|asi)\b(?! (?:a|de)\b)/;
+/** "Otra naked con la misma potencia". */
+const SAME_DATA =
+  /\bcon (?:el|la) mism[oa] (?:potencia|cilindrada|peso|precio|consumo)\b(?! que)/;
 /** Lo que se dice de la moto que sí se busca. */
 const LIKED =
   /\b(?:me|nos) (?:gust|encant|mol|flip|interes|llam|tira|atra|apetec|enamor|chifl|pon)[a-z]*\b|\b(?:mirando|miro|viendo|pensando|pensaba|pienso|dud[a-z]*|por ejemplo|si puede ser|tipo|estilo|como|parecid[a-z]*|similar[a-z]*|entre|visto|mejor|ideal|perfecta|quiero|busco|comprar(?:me)?)\b/;
@@ -43,40 +46,60 @@ const OF_THE_RIDER =
 /** Desde la última coma; la de «1.88» no cuenta. */
 const CLAUSE = /(?:[^,.;|]|\.(?=\d))*$/;
 
+/** "Mi hermano lleva una Honda", "las Harley me parecen caras": se habla de la marca sin pedirla. */
+const TOLD_OF_BRAND =
+  /\b(?:mis?|su|tien[ae]n?|tengo|tenia(?:mos)?|tuve|llev(?:o|a|an|aba|aban|amos|ado)|van?|voy|hay|vengo|vendo|vendi|trabaja|taller|concesionario|fan|ofrecen?|regalan?|vende|hered[eo]|aprendi|autoescuela|h[ae]|probad[oa]|probe|jubil[a-z]*|cambi[a-z]*|alquil[a-z]*|dicen?|recomiendan?|precio de|tira para atras|sali(?:o|eron)|corren?|gustan?|deja|quedo|es|son|me (?:parec|aburr|da|cans|quit|rob)[a-z]*|robado|cans[eao][a-z]*|hart[oa]|repito|vuelvo|se)\b/;
+/** Por lo que se dice de ella, además, no se quiere. */
+const REFUSED =
+  /\b(?:no (?:me (?!lleg)[a-z]+|repito|vuelvo)|car[ao]s|carisim[ao]s?|fe[ao]s?|pesad[ao]s?|sos[ao]s?|mal[ao]s?|rana|rompen?|aburr[a-z]*|miedo|decepcion[a-z]*|atras|regal[a-z]*|vende|ofrecen?|cambi[a-z]* de)\b/;
+const KEEPS_BRAND =
+  /\b(?:seguir|sigo|fiel|repetir|mism[ao] marca|otra marca|no (?:quiero )?cambiar de marca)\b/;
+const NEXT_WISH =
+  /([,.;|](?!\d)| (?=(?:y|pero|asi que) (?:(?:yo|ahora|ya|hoy|me) )*(?:quiero|busco|necesito|gustaria|apetece|prefiero)\b))/;
+
 /** "Me regalan la Vespa pero quiero otra cosa" y "las Harley me parecen caras": tampoco se busca esa marca. */
 function dismissBrand(text: string, brands: string[]): string {
-  const [brand, ...others] = brands.toSorted(
-    (a, b) => text.search(brandPattern(a)) - text.search(brandPattern(b)),
+  const clauses = text
+    // Quien quiere jubilar la suya no la pide.
+    .replace(/\bquiero (?=(?:jubilar|cambiar|vender|dejar)\b)/g, '')
+    .split(NEXT_WISH);
+  const names = brands.map(
+    (brand) => [normalize(brand), new RegExp(brandPattern(brand))] as const,
   );
-  if (!brand) return text;
-  const [cited = '', before = '', article = ''] =
-    new RegExp(`^(.*?)\\b(las?|una) ${brandPattern(brand)}(?: \\d+)?`).exec(
-      text,
-    ) ?? [];
-  const asks = ASKS.exec(text.slice(cited.length));
-  if (!asks)
-    return ASKS.test(before)
-      ? text.replace(
-          new RegExp(
-            `(?<=[,.;|]) ?(?:y |pero )?la ${brandPattern(brand)}(?: \\d+)? (?:no|me (?:aburr|da|cans|parec))[^,.;|]*`,
-          ),
-          ` que no sea ${normalize(brand)}`,
-        )
-      : text;
-  if (!cited || IS_OWN.test(before)) return text;
-  const start = cited.length + asks.index;
-  const told = text.slice(0, start);
-  const isRefused =
-    article === 'las'
-      ? /\b(?:car[ao]s|carisim[ao]s|fe[ao]s|pesad[ao]s|no me)\b/.test(told)
-      : DISMISSED.test(told) && !/\bme (?:gust|encant|mol|flip)/.test(told);
-  if (
-    !isRefused ||
-    ASKS.test(before) ||
-    others.some((one) => new RegExp(brandPattern(one)).test(told))
-  )
-    return text;
-  return `${before.slice(0, before.search(CLAUSE))} ${others.length ? '' : `| que no sea ${normalize(brand)} `}| ${text.slice(start)}`;
+  const isWish = (clause: string) =>
+    ASKS.test(clause.trimStart()) || new RegExp(`^ ?${TYPE}\\b`).test(clause);
+  if (KEEPS_BRAND.test(text) || !clauses.some(isWish)) return text;
+  const isTold = (clause: string) =>
+    names.some(([, name]) => name.test(clause)) &&
+    !isWish(clause) &&
+    TOLD_OF_BRAND.test(clause) &&
+    // "Las Yamaha no me gustan" ya se lee como un rechazo.
+    !/\b(?:no|ni|nada|menos|fuera|descart[a-z]*|excepto|quitando|sin)\b/.test(
+      clause.replace(
+        /\b(?:no (?=(?:tira|tengo|repito|vuelvo|corre|puedo|llego)\b)|ni (?=me\b))/,
+        '',
+      ),
+    ) &&
+    (!LIKED.test(clause.replace(/\bno me [a-z]+/, '')) ||
+      /\bpero\b/.test(clause) ||
+      REFUSED.test(clause));
+  const wished = clauses.filter((clause) => !isTold(clause)).join('');
+  return clauses
+    .map((clause) =>
+      isTold(clause)
+        ? [
+            '',
+            ...ofTheRider(clause),
+            ...names.flatMap(([brand, name]) =>
+              name.test(clause) && REFUSED.test(clause) && !name.test(wished)
+                ? `que no sea ${brand}`
+                : [],
+            ),
+            '',
+          ].join(' | ')
+        : clause,
+    )
+    .join('');
 }
 
 /** Un nombre corriente, como "custom", solo es un modelo si va junto a la marca. */
@@ -94,7 +117,7 @@ const isNextToBrand = (
 
 /** Lo que se cuenta de una moto, y no lo que se busca en ella. */
 const IS_STATEMENT =
-  /\b(?:mi|se|le|es|ha|he|han|fue|fui|no|ya|tiene|tenia|va|voy|iba|esta|suena|pesa|solo|todos|soy|uso|conduzco|aprendi|dejo|llegar|no me|me(?! (?:val|sirv|cuadr|encaj)))\b/;
+  /\b(?:mi|se|le|es|ha|he|han|fue|fui|no|ya|tienen?|tenia|va|voy|iba|esta|suena|pesa|solo|todos|soy|uso|conduzco|aprendi|dejo|llegar|no me|me(?! (?:val|sirv|cuadr|encaj)))\b/;
 
 /** Lo que se dice de quien conduce al contar otra cosa: "mido 1,60", "no llego al suelo". */
 const ofTheRider = (told: string) =>
@@ -227,6 +250,8 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
     return `${kept} | ${wish.replace(SAME_WISH, `una ${name}`)}`;
   if (ALIKE_WISH.test(wish))
     return `${kept} ${wish.replace(ALIKE_WISH, `parecida a la ${name}`)}`;
+  if (SAME_DATA.test(wish))
+    return `${kept} | ${wish.replace(SAME_DATA, `$& que la ${name}`)}`;
   if (RELATIVE_WISH.test(wish))
     return /\bme (?:gust|encant|mol|flip)[a-z]*\b/.test(told)
       ? `${kept} | como la ${name} pero ${wish}`
