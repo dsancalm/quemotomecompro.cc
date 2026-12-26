@@ -1,0 +1,1260 @@
+[
+ {
+  "id": "ktm-125-enduro-r-2025",
+  "brand": "KTM",
+  "model": "125 Enduro R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "wheelbaseMm": 1475,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 100,
+   "priceEur": 6049
+  },
+  "registrations": 275,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-125-smc-r-2025",
+  "brand": "KTM",
+  "model": "125 SMC R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "wheelbaseMm": 1453,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 102,
+   "priceEur": 5949
+  },
+  "registrations": 234,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1290-super-duke-rr-2021",
+  "brand": "KTM",
+  "model": "1290 Super Duke RR",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1301,
+   "cylinders": 2,
+   "powerKw": 132,
+   "weightKg": 200,
+   "wheelbaseMm": 1500,
+   "co2GKm": 125,
+   "consumptionL100Km": 5.4,
+   "topSpeedKmh": 270,
+   "priceEur": 28200
+  },
+  "registrations": 74,
+  "photo": {
+   "file": "ktm-1290superdukerr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R,_right_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1390-super-adventure-2025",
+  "brand": "KTM",
+  "model": "1390 Super Adventure",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1350,
+   "powerKw": 127,
+   "weightKg": 245,
+   "wheelbaseMm": 1558,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1
+  },
+  "registrations": 353,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1390-super-adventure-r-2026",
+  "brand": "KTM",
+  "model": "1390 Super Adventure R",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1350,
+   "cylinders": 2,
+   "powerKw": 127,
+   "weightKg": 249,
+   "wheelbaseMm": 1580,
+   "topSpeedKmh": 235,
+   "priceEur": 24980
+  },
+  "registrations": 32,
+  "photo": {
+   "file": "ktm-1390superadventurer.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1390_Super_Adventure_R_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1390-super-adventure-s-2026",
+  "brand": "KTM",
+  "model": "1390 Super Adventure S",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1350,
+   "cylinders": 2,
+   "powerKw": 127,
+   "weightKg": 245,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 250,
+   "priceEur": 26580
+  },
+  "registrations": 160,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1390-super-duke-r-2023",
+  "brand": "KTM",
+  "model": "1390 Super Duke R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1350,
+   "cylinders": 2,
+   "powerKw": 140,
+   "weightKg": 212,
+   "seatHeightMm": 834,
+   "wheelbaseMm": 1490,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 270,
+   "priceEur": 25010
+  },
+  "registrations": 368,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/1390-super-duke-r-2024",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-1390-super-duke-rr-2026",
+  "brand": "KTM",
+  "model": "1390 Super Duke RR",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1350,
+   "cylinders": 2,
+   "powerKw": 140,
+   "weightKg": 204,
+   "wheelbaseMm": 1490,
+   "co2GKm": 139,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 270,
+   "priceEur": 34499
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-150-exc-2023",
+  "brand": "KTM",
+  "model": "150 EXC",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 144,
+   "cylinders": 1,
+   "weightKg": 114,
+   "wheelbaseMm": 1488,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 90,
+   "priceEur": 12074
+  },
+  "registrations": 65,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-250-exc-2023",
+  "brand": "KTM",
+  "model": "250 EXC",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 114,
+   "seatHeightMm": 963,
+   "wheelbaseMm": 1488,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 100,
+   "priceEur": 13064
+  },
+  "registrations": 687,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/250-exc",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-250-exc-f-2024",
+  "brand": "KTM",
+  "model": "250 EXC-F",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 963,
+   "wheelbaseMm": 1488,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 105,
+   "priceEur": 14149
+  },
+  "registrations": 302,
+  "photo": {
+   "file": "ktm-250excf.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-300-exc-2023",
+  "brand": "KTM",
+  "model": "300 EXC",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 114,
+   "seatHeightMm": 963,
+   "wheelbaseMm": 1488,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 100,
+   "priceEur": 13999
+  },
+  "registrations": 2716,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 300",
+    "url": "https://en.wikipedia.org/wiki/KTM_300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/300-exc-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-adventure-2020",
+  "brand": "KTM",
+  "model": "390 Adventure",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 172,
+   "seatHeightMm": 855,
+   "wheelbaseMm": 1430,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 160,
+   "priceEur": 7347
+  },
+  "registrations": 2729,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/390-adventure",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-adventure-r-2025",
+  "brand": "KTM",
+  "model": "390 Adventure R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 33,
+   "weightKg": 177,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1481,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 148,
+   "priceEur": 8199
+  },
+  "registrations": 908,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/390-adventure-r-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-adventure-x-2025",
+  "brand": "KTM",
+  "model": "390 Adventure X",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 33,
+   "weightKg": 176,
+   "wheelbaseMm": 1464,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 153,
+   "priceEur": 6499
+  },
+  "registrations": 234,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-duke-2024",
+  "brand": "KTM",
+  "model": "390 Duke",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 165,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1357,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 160,
+   "priceEur": 6900
+  },
+  "registrations": 767,
+  "photo": {
+   "file": "ktm-390duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_KTM_390_Duke_left.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 390 series",
+    "url": "https://en.wikipedia.org/wiki/KTM_390_series",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/390-duke",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-enduro-r-2025",
+  "brand": "KTM",
+  "model": "390 Enduro R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 166,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1475,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 140,
+   "priceEur": 7099
+  },
+  "registrations": 412,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 390 series",
+    "url": "https://en.wikipedia.org/wiki/KTM_390_series",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/390-enduro-r-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-390-smc-r-2025",
+  "brand": "KTM",
+  "model": "390 SMC R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 33,
+   "weightKg": 163,
+   "wheelbaseMm": 1453,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 148,
+   "priceEur": 6949
+  },
+  "registrations": 222,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-450-rally-replica-2020",
+  "brand": "KTM",
+  "model": "450 Rally Replica",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 140,
+   "wheelbaseMm": 1531,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 100,
+   "priceEur": 10403
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-450-rally-replica-2024",
+  "brand": "KTM",
+  "model": "450 Rally Replica",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 140,
+   "wheelbaseMm": 1549,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 100,
+   "priceEur": 45982
+  },
+  "registrations": 50,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-690-enduro-r-2025",
+  "brand": "KTM",
+  "model": "690 Enduro R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 58,
+   "weightKg": 162,
+   "wheelbaseMm": 1494,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 180,
+   "priceEur": 14530
+  },
+  "registrations": 140,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-690-rally-2026",
+  "brand": "KTM",
+  "model": "690 Rally",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 58,
+   "weightKg": 175,
+   "wheelbaseMm": 1494,
+   "co2GKm": 102,
+   "consumptionL100Km": 4.4,
+   "topSpeedKmh": 180,
+   "priceEur": 15299
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-690-smc-r-2025",
+  "brand": "KTM",
+  "model": "690 SMC R",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 58,
+   "weightKg": 162,
+   "wheelbaseMm": 1476,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 190,
+   "priceEur": 14530
+  },
+  "registrations": 185,
+  "photo": {
+   "file": "ktm-690smcr.webp",
+   "author": "Nicholas Montagne De Blanc",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_SMC_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-790-duke-2023",
+  "brand": "KTM",
+  "model": "790 Duke",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 70,
+   "weightKg": 188,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1482,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 205,
+   "priceEur": 10390
+  },
+  "registrations": 1071,
+  "photo": {
+   "file": "ktm-790duke.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Duke_2027_EICMA_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 790 Duke",
+    "url": "https://en.wikipedia.org/wiki/KTM_790_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/790-duke-2026",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-890-adventure-2021",
+  "brand": "KTM",
+  "model": "890 Adventure",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 889,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 77,
+   "torqueNm": 100,
+   "weightKg": 215,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1509,
+   "tankL": 20,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 200,
+   "priceEur": 15900
+  },
+  "registrations": 1665,
+  "photo": {
+   "file": "ktm-890adventure.webp",
+   "author": "Siechfred",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_890_Adventure.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 890 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_890_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 890 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_890_Adventure",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-890-adventure-r-2020",
+  "brand": "KTM",
+  "model": "890 Adventure R",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 889,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 215,
+   "wheelbaseMm": 1528,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 200,
+   "priceEur": 17240
+  },
+  "registrations": 2387,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-890-duke-2021",
+  "brand": "KTM",
+  "model": "890 Duke",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 889,
+   "cylinders": 2,
+   "powerKw": 85,
+   "weightKg": 188,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1476,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 237,
+   "priceEur": 13200
+  },
+  "registrations": 848,
+  "photo": {
+   "file": "ktm-890duke.webp",
+   "author": "Matti Blume",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_890_Duke,_Interboot_2020,_Friedrichshafen_(IB200230).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/890-duke",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-890-duke-r-2020",
+  "brand": "KTM",
+  "model": "890 Duke R",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 889,
+   "cylinders": 2,
+   "powerKw": 89,
+   "weightKg": 187,
+   "seatHeightMm": 834,
+   "wheelbaseMm": 1480,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 239,
+   "priceEur": 13900
+  },
+  "registrations": 632,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/890-duke-r",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-890-sm-t-2023",
+  "brand": "KTM",
+  "model": "890 SM T",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 889,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 206,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1502,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 200,
+   "priceEur": 16700
+  },
+  "registrations": 547,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/890-smt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-990-duke-2024",
+  "brand": "KTM",
+  "model": "990 Duke",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 947,
+   "cylinders": 2,
+   "powerKw": 90,
+   "weightKg": 190,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1476,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 238,
+   "priceEur": 15598
+  },
+  "registrations": 404,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/990-duke",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "ktm-990-duke-r-2026",
+  "brand": "KTM",
+  "model": "990 Duke R",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 947,
+   "cylinders": 2,
+   "powerKw": 94,
+   "weightKg": 188,
+   "wheelbaseMm": 1480,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 239,
+   "priceEur": 16890
+  },
+  "registrations": 59,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-990-rc-r-2026",
+  "brand": "KTM",
+  "model": "990 RC R",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 947,
+   "cylinders": 2,
+   "powerKw": 94,
+   "weightKg": 190,
+   "wheelbaseMm": 1481,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 239,
+   "priceEur": 17890
+  },
+  "registrations": 124,
+  "photo": {
+   "file": "ktm-990rcr.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_KTM_990_RC_R_950_(20260208).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-brabus-1300-r-2022",
+  "brand": "KTM",
+  "model": "Brabus 1300 R",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1301,
+   "cylinders": 2,
+   "powerKw": 132,
+   "weightKg": 205,
+   "wheelbaseMm": 1490,
+   "co2GKm": 130,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 270,
+   "priceEur": 44900
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ktm-freeride-e-2026",
+  "brand": "KTM",
+  "model": "Freeride E",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1455,
+   "rangeKm": 137
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

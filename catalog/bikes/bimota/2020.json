@@ -1,0 +1,101 @@
+[
+ {
+  "id": "bimota-kb4-2024",
+  "brand": "Bimota",
+  "model": "KB4",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1043,
+   "cylinders": 4,
+   "powerKw": 104.5,
+   "weightKg": 193,
+   "wheelbaseMm": 1390,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 249,
+   "priceEur": 41910
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "bimota-kb4.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_KB4_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-tera-2025",
+  "brand": "Bimota",
+  "model": "Tera",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 147.1,
+   "weightKg": 233,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 267,
+   "priceEur": 46977
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "bimota-tera.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BIMOTA_TERA_(2024).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-tesi-h2-2020",
+  "brand": "Bimota",
+  "model": "Tesi H2",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "cooling": "liquid",
+   "dryWeightKg": 207,
+   "seatHeightMm": 840,
+   "tankL": 17
+  },
+  "photo": {
+   "file": "bimota-tesih2.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Tesi_H2_(2020).jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bimota Tesi",
+    "url": "https://en.wikipedia.org/wiki/Bimota_Tesi",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

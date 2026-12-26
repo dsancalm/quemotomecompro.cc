@@ -1,0 +1,104 @@
+[
+ {
+  "id": "suzuki-ax100-1984",
+  "brand": "Suzuki",
+  "model": "AX100",
+  "yearFrom": 1984,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "cooling": "air",
+   "tankL": 12
+  },
+  "photo": {
+   "file": "suzuki-ax100.webp",
+   "author": "UnclePulltab",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_AX100.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki AX100",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_AX100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gf250-1985",
+  "brand": "Suzuki",
+  "model": "GF250",
+  "yearFrom": 1985,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "torqueNm": 23.5,
+   "dryWeightKg": 139
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki GF250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GF250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-pv-50-1981",
+  "brand": "Suzuki",
+  "model": "PV 50",
+  "yearFrom": 1981,
+  "yearTo": 2000,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "cooling": "air",
+   "dryWeightKg": 60,
+   "seatHeightMm": 650
+  },
+  "photo": {
+   "file": "suzuki-pv50.webp",
+   "author": "Santeri Viinamäki",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_PV50_1990.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki PV 50",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_PV_50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-ts50x-1984",
+  "brand": "Suzuki",
+  "model": "TS50X",
+  "yearFrom": 1984,
+  "yearTo": 2000,
+  "fuel": "gasoline",
+  "specs": {
+   "cooling": "air",
+   "finalDrive": "chain",
+   "dryWeightKg": 97,
+   "tankL": 7
+  },
+  "photo": {
+   "file": "suzuki-ts50x.webp",
+   "author": "Engstrom99",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_TS50X.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki TS50X",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_TS50X",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

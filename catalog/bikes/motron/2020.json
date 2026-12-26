@@ -1,0 +1,139 @@
+[
+ {
+  "id": "motron-ideo-125-2021",
+  "brand": "Motron",
+  "model": "Ideo 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.3,
+   "weightKg": 107,
+   "wheelbaseMm": 1300,
+   "co2GKm": 69,
+   "consumptionL100Km": 3
+  },
+  "registrations": 257,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "motron-nomad-125-2022",
+  "brand": "Motron",
+  "model": "Nomad 125",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.5,
+   "weightKg": 149,
+   "wheelbaseMm": 1350,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 131,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "motron-revolver-125-2021",
+  "brand": "Motron",
+  "model": "Revolver 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 141,
+   "wheelbaseMm": 1380,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 179,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "motron-ventura-125-2022",
+  "brand": "Motron",
+  "model": "Ventura 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 120,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1350,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 357,
+  "photo": {
+   "file": "motron-ventura125.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motron_Ventura_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/motron/ventura-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "motron-x-nord-125-2021",
+  "brand": "Motron",
+  "model": "X-Nord 125",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 160,
+   "wheelbaseMm": 1375,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 684,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

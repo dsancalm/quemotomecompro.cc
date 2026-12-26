@@ -1,0 +1,385 @@
+[
+ {
+  "id": "hanway-black-cafe-125-2016",
+  "brand": "Hanway",
+  "model": "Black Café 125",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 111,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-black-cafe-125-2017",
+  "brand": "Hanway",
+  "model": "Black Café 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1320,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8,
+   "topSpeedKmh": 92,
+   "priceEur": 2599
+  },
+  "registrations": 408,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-flash-125-2018",
+  "brand": "Hanway",
+  "model": "Flash 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.1,
+   "weightKg": 118,
+   "wheelbaseMm": 1380,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 103,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-furious-125-2018",
+  "brand": "Hanway",
+  "model": "Furious 125",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 132,
+   "wheelbaseMm": 1330,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 416,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-raw-125-2014",
+  "brand": "Hanway",
+  "model": "RAW 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 111,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1355
+  },
+  "registrations": 677,
+  "photo": {
+   "file": "hanway-raw125.webp",
+   "author": "Luis García ( Zaqarbal )",
+   "license": "CC-BY-SA-3.0-ES",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanway_Raw125_motorcycle_in_Madrid_(Spain)_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/hanway/raw-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "hanway-raw-125-2017",
+  "brand": "Hanway",
+  "model": "RAW 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1320,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 362,
+  "photo": {
+   "file": "hanway-raw125.webp",
+   "author": "Luis García ( Zaqarbal )",
+   "license": "CC-BY-SA-3.0-ES",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanway_Raw125_motorcycle_in_Madrid_(Spain)_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-raw-125-cafe-2015",
+  "brand": "Hanway",
+  "model": "RAW 125 Café",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 111,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 560,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-raw-125-cafe-2017",
+  "brand": "Hanway",
+  "model": "RAW 125 Café",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1320,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 534,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-raw-250-cafe-2016",
+  "brand": "Hanway",
+  "model": "RAW 250 Café",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "powerKw": 12.5,
+   "weightKg": 121,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 92,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-scrambler-125-2016",
+  "brand": "Hanway",
+  "model": "Scrambler 125",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 111,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-scrambler-125-2017",
+  "brand": "Hanway",
+  "model": "Scrambler 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 118,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1350,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1,
+   "priceEur": 1699
+  },
+  "registrations": 578,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/hanway/scrambler-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "hanway-str-125-2016",
+  "brand": "Hanway",
+  "model": "STR 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 124,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-tourer-125-2014",
+  "brand": "Hanway",
+  "model": "Tourer 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.8,
+   "weightKg": 126,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 779,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/hanway/tourer-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "hanway-x-ray-125-gs-2015",
+  "brand": "Hanway",
+  "model": "X-Ray 125 GS",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 119,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 148,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

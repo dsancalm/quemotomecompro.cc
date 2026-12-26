@@ -1,0 +1,112 @@
+[
+ {
+  "id": "horwin-cr6-2020",
+  "brand": "Horwin",
+  "model": "CR6",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1395,
+   "rangeKm": 120,
+   "topSpeedKmh": 92,
+   "priceEur": 6090
+  },
+  "registrations": 105,
+  "photo": {
+   "file": "horwin-cr6.webp",
+   "author": "Kaipgriffin",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Horwin_CR6_Black_Edition.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "horwin-ek3-2021",
+  "brand": "Horwin",
+  "model": "EK3",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1320,
+   "rangeKm": 83,
+   "topSpeedKmh": 95,
+   "priceEur": 4390
+  },
+  "registrations": 854,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "horwin-f80-2024",
+  "brand": "Horwin",
+  "model": "F80",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1310,
+   "rangeKm": 104
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "horwin-sk3-2022",
+  "brand": "Horwin",
+  "model": "SK3",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1360,
+   "rangeKm": 79,
+   "topSpeedKmh": 90,
+   "priceEur": 4190
+  },
+  "registrations": 184,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

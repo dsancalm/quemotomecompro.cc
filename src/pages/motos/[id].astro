@@ -2,6 +2,7 @@
 import { catalog } from '~/catalog';
 import type { Bike } from '~/catalog/schema';
 import { formatSpec, SPEC_KEYS, specLabel } from '~/catalog/specs';
+import License from '~/components/License.astro';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
@@ -33,7 +34,7 @@ const specs = SPEC_KEYS.flatMap((key) => {
       <figure class="mb-8">
         <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400">
-          Foto de {bike.photo.author}, <a href={bike.photo.sourceUrl} class="underline">{bike.photo.license}</a>
+          <a href={bike.photo.sourceUrl} class="underline">Foto</a> de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).
         </figcaption>
       </figure>
     )
@@ -46,12 +47,19 @@ const specs = SPEC_KEYS.flatMap((key) => {
       ))
     }
   </dl>
+  {
+    bike.specs.co2GKm && (
+      <p class="mt-2 text-sm text-zinc-400">
+        El consumo está calculado a partir del CO₂ homologado.
+      </p>
+    )
+  }
   <h2 class="mt-8 font-semibold">Fuentes</h2>
   <ul>
     {
       bike.sources.map((source) => (
         <li>
-          <a href={source.url} class="underline">{source.name}</a> ({source.license})
+          <a href={source.url} class="underline">{source.name}</a> (<License license={source.license} />)
         </li>
       ))
     }

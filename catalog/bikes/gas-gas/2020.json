@@ -1,0 +1,383 @@
+[
+ {
+  "id": "gas-gas-ec-250-2020",
+  "brand": "Gas Gas",
+  "model": "EC 250",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 956,
+   "wheelbaseMm": 1487,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 100,
+   "priceEur": 10990
+  },
+  "registrations": 752,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/ec-250",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-250f-2020",
+  "brand": "Gas Gas",
+  "model": "EC 250F",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1487,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 105,
+   "priceEur": 10535
+  },
+  "registrations": 231,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-250f-2024",
+  "brand": "Gas Gas",
+  "model": "EC 250F",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1489,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 105,
+   "priceEur": 11059
+  },
+  "registrations": 111,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-300-2020",
+  "brand": "Gas Gas",
+  "model": "EC 300",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 956,
+   "wheelbaseMm": 1487,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 100,
+   "priceEur": 11250
+  },
+  "registrations": 1468,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/ec-300-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-300-2026",
+  "brand": "Gas Gas",
+  "model": "EC 300",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 112,
+   "wheelbaseMm": 1489,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 88,
+   "priceEur": 11999
+  },
+  "registrations": 149,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-350f-2020",
+  "brand": "Gas Gas",
+  "model": "EC 350F",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "weightKg": 115,
+   "seatHeightMm": 956,
+   "wheelbaseMm": 1487,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 110,
+   "priceEur": 11850
+  },
+  "registrations": 563,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/ec-350f",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-450f-2023",
+  "brand": "Gas Gas",
+  "model": "EC 450F",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1489,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 112,
+   "priceEur": 11819
+  },
+  "registrations": 105,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-500f-2023",
+  "brand": "Gas Gas",
+  "model": "EC 500F",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 510,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1489,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 114,
+   "priceEur": 13055
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-es-700-2022",
+  "brand": "Gas Gas",
+  "model": "ES 700",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 160,
+   "seatHeightMm": 935,
+   "wheelbaseMm": 1506,
+   "co2GKm": 102,
+   "consumptionL100Km": 4.4,
+   "topSpeedKmh": 180,
+   "priceEur": 13400
+  },
+  "registrations": 317,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/es-700",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-rx-450f-replica-2022",
+  "brand": "Gas Gas",
+  "model": "RX 450F Replica",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "weightKg": 140,
+   "wheelbaseMm": 1531,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-sm-700-2022",
+  "brand": "Gas Gas",
+  "model": "SM 700",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 693,
+   "cylinders": 1,
+   "powerKw": 55,
+   "weightKg": 160,
+   "wheelbaseMm": 1476,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 200,
+   "priceEur": 13400
+  },
+  "registrations": 271,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

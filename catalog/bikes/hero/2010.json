@@ -1,0 +1,97 @@
+[
+ {
+  "id": "hero-achiever-150-2017",
+  "brand": "Hero",
+  "model": "Achiever 150",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.1,
+   "finalDrive": "chain",
+   "torqueNm": 12.8,
+   "dryWeightKg": 139,
+   "seatHeightMm": 805
+  },
+  "photo": {
+   "file": "hero-achiever150.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Achiever_150_2017_2nd_generation_Model_in_Achiever_Series,_Showcased_at_Hero_Motocrop_Radjamani_Showroom,_Karaikal,_India.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Honda Achiever Series",
+    "url": "https://en.wikipedia.org/wiki/Hero_Honda_Achiever_Series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-impulse-2011",
+  "brand": "Hero",
+  "model": "Impulse",
+  "yearFrom": 2011,
+  "yearTo": 2017,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.2,
+   "tankL": 11.1
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Impulse",
+    "url": "https://en.wikipedia.org/wiki/Hero_Impulse",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-maestro-2012",
+  "brand": "Hero",
+  "model": "Maestro",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 109,
+   "cooling": "air",
+   "tankL": 5.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Maestro",
+    "url": "https://en.wikipedia.org/wiki/Hero_Maestro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hero-xtreme-2013",
+  "brand": "Hero",
+  "model": "Xtreme",
+  "yearFrom": 2013,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "tankL": 12.1
+  },
+  "photo": {
+   "file": "hero-xtreme.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Xtreme_160R_4V_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Hero Xtreme",
+    "url": "https://en.wikipedia.org/wiki/Hero_Xtreme",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

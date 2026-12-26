@@ -1,0 +1,25 @@
+[
+ {
+  "id": "suzuki-ts-series-1971",
+  "brand": "Suzuki",
+  "model": "TS series",
+  "yearFrom": 1971,
+  "yearTo": 2015,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 183,
+   "cooling": "air",
+   "weightKg": 102,
+   "seatHeightMm": 835,
+   "tankL": 7
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki TS series",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_TS_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

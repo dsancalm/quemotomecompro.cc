@@ -1,0 +1,264 @@
+[
+ {
+  "id": "sym-av12w-2008",
+  "brand": "SYM",
+  "model": "AV12W",
+  "yearFrom": 2008,
+  "yearTo": 2014,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 109,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 91,
+   "priceEur": 1999
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-aw12w-2008",
+  "brand": "SYM",
+  "model": "AW12W",
+  "yearFrom": 2008,
+  "yearTo": 2014,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 111,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 91,
+   "priceEur": 1286
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-gts-250-2005",
+  "brand": "SYM",
+  "model": "GTS 250",
+  "yearFrom": 2005,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 251,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 178,
+   "wheelbaseMm": 1500,
+   "priceEur": 4497
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-jet-euro-x-2003",
+  "brand": "SYM",
+  "model": "Jet Euro X",
+  "yearFrom": 2003,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "cooling": "air",
+   "tankL": 6.3
+  },
+  "photo": {
+   "file": "sym-jeteurox.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-10-17_(120)_SYM_Jet_Euro_X_50_at_train_station_P%C3%B6chlarn,_Austria.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Sym Jet Euro X",
+    "url": "https://en.wikipedia.org/wiki/Sym_Jet_Euro_X",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-la15w-2005",
+  "brand": "SYM",
+  "model": "LA15W",
+  "yearFrom": 2005,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 172,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 155,
+   "wheelbaseMm": 1430,
+   "priceEur": 3879
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-lh30w-2008",
+  "brand": "SYM",
+  "model": "LH30W",
+  "yearFrom": 2008,
+  "yearTo": 2013,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 264,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 182,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 128,
+   "priceEur": 4729
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-lm25-2009",
+  "brand": "SYM",
+  "model": "LM25",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 251,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 190,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 128,
+   "priceEur": 4729
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-mio-100-2006",
+  "brand": "SYM",
+  "model": "Mio 100",
+  "yearFrom": 2006,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 101,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 90,
+   "wheelbaseMm": 1210,
+   "topSpeedKmh": 82,
+   "priceEur": 2299
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-vs-125-2006",
+  "brand": "SYM",
+  "model": "VS 125",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 132,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-vs-125-2008",
+  "brand": "SYM",
+  "model": "VS 125",
+  "yearFrom": 2008,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 132,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 100,
+   "priceEur": 2499
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

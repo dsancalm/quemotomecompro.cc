@@ -1,0 +1,261 @@
+[
+ {
+  "id": "ajp-pr3-125-2015",
+  "brand": "AJP",
+  "model": "PR3 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 110,
+   "wheelbaseMm": 1340
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr3-125-2019",
+  "brand": "AJP",
+  "model": "PR3 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 105,
+   "wheelbaseMm": 1360,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr3-240-2017",
+  "brand": "AJP",
+  "model": "PR3 240",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1360,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 90,
+   "priceEur": 4398
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr4-125-2014",
+  "brand": "AJP",
+  "model": "PR4 125",
+  "yearFrom": 2014,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "weightKg": 110,
+   "wheelbaseMm": 1380,
+   "co2GKm": 45,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 80,
+   "priceEur": 3797
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr4-200-2015",
+  "brand": "AJP",
+  "model": "PR4 200",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "weightKg": 110,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr4-240-2015",
+  "brand": "AJP",
+  "model": "PR4 240",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cylinders": 1,
+   "weightKg": 110,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 80,
+   "priceEur": 4952
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr4-240-2019",
+  "brand": "AJP",
+  "model": "PR4 240",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1360,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 90,
+   "priceEur": 4949
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr5-250-2014",
+  "brand": "AJP",
+  "model": "PR5 250",
+  "yearFrom": 2014,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1460,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
+   "priceEur": 7699
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ajp-pr7-2017",
+  "brand": "AJP",
+  "model": "PR7",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 1,
+   "powerKw": 20.75,
+   "weightKg": 140,
+   "wheelbaseMm": 1540,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 128,
+   "priceEur": 11749
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "ajp-pr7.webp",
+   "author": "Ajp90",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AJP_PR7_600_Adventure.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

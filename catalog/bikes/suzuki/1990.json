@@ -1,0 +1,2749 @@
+[
+ {
+  "id": "suzuki-bandit-1200-1996",
+  "brand": "Suzuki",
+  "model": "Bandit 1200",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 234,
+   "dryWeightKg": 215,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1440,
+   "tankL": 20,
+   "topSpeedKmh": 220,
+   "priceEur": 9998
+  },
+  "registrations": 487,
+  "photo": {
+   "file": "suzuki-bandit1200.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Bandit_1200_G.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki Bandit series",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Bandit_series",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSF Bandit",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSF_Bandit",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 1200",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSF1200",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSF1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-bandit-1200-s-1996",
+  "brand": "Suzuki",
+  "model": "Bandit 1200 S",
+  "yearFrom": 1996,
+  "yearTo": 2004,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "powerKw": 72,
+   "weightKg": 244,
+   "dryWeightKg": 215,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 230
+  },
+  "registrations": 726,
+  "photo": {
+   "file": "suzuki-bandit1200s.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SUZUKI_Bandit_1200S.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSF1200",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSF1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-bandit-400-1990",
+  "brand": "Suzuki",
+  "model": "Bandit 400",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 40,
+   "weightKg": 191,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 124,
+  "photo": {
+   "file": "suzuki-bandit400.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSF_400_Bandit_1990_(14734090503).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・バンディット400",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%90%E3%83%B3%E3%83%87%E3%82%A3%E3%83%83%E3%83%88400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-bandit-600-1995",
+  "brand": "Suzuki",
+  "model": "Bandit 600",
+  "yearFrom": 1995,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "weightKg": 215,
+   "dryWeightKg": 196,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 200
+  },
+  "registrations": 930,
+  "photo": {
+   "file": "suzuki-bandit600.webp",
+   "author": "Gillofreak",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSG_600_S_Bandit_K2_2002_Gillo.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 600",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSF600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSF600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-bandit-600-s-1995",
+  "brand": "Suzuki",
+  "model": "Bandit 600 S",
+  "yearFrom": 1995,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "powerKw": 57,
+   "weightKg": 221,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 205
+  },
+  "registrations": 1358,
+  "photo": {
+   "file": "suzuki-bandit600s.webp",
+   "author": "Gillofreak",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSG_600_S_Bandit_K2_2002_Gillo.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-250-1998",
+  "brand": "Suzuki",
+  "model": "Burgman 250",
+  "yearFrom": 1998,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 180,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-400-1999",
+  "brand": "Suzuki",
+  "model": "Burgman 400",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 385,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 189,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 140
+  },
+  "registrations": 581,
+  "photo": {
+   "file": "suzuki-burgman400.webp",
+   "author": "Gunnar Richter Namenlos.net",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Burgman_400.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr350-1990",
+  "brand": "Suzuki",
+  "model": "DR350",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 22,
+   "torqueNm": 34.7,
+   "weightKg": 130,
+   "seatHeightMm": 920,
+   "wheelbaseMm": 1440,
+   "tankL": 9,
+   "topSpeedKmh": 135
+  },
+  "registrations": 92,
+  "photo": {
+   "file": "suzuki-dr350.webp",
+   "author": "Trevor578",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Suzuki_DR350S.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki DR350",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_DR350",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki DR 350",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_DR_350",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr650-1990",
+  "brand": "Suzuki",
+  "model": "DR650",
+  "yearFrom": 1990,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 641,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 34,
+   "weightKg": 166,
+   "dryWeightKg": 147,
+   "seatHeightMm": 885,
+   "wheelbaseMm": 1510,
+   "tankL": 13,
+   "topSpeedKmh": 155
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "suzuki-dr650.webp",
+   "author": "Gord Webster",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_DR650S_blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki DR650",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_DR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki DR 650",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_DR_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki DR 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_DR_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki DR-650",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_DR-650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr650r-1990",
+  "brand": "Suzuki",
+  "model": "DR650R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 640,
+   "cylinders": 1,
+   "powerKw": 33,
+   "weightKg": 182,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 155
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr650rs-1990",
+  "brand": "Suzuki",
+  "model": "DR650RS",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 640,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 196,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 155
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr650rse-1991",
+  "brand": "Suzuki",
+  "model": "DR650RSE",
+  "yearFrom": 1991,
+  "yearTo": 1998,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 640,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 199,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 140
+  },
+  "registrations": 160,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr650se-1995",
+  "brand": "Suzuki",
+  "model": "DR650SE",
+  "yearFrom": 1995,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 167,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 150
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "suzuki-dr650se.webp",
+   "author": "Yitzachmmeyer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_DR650SE.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr750s-big-1990",
+  "brand": "Suzuki",
+  "model": "DR750S Big",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 727,
+   "cylinders": 1,
+   "powerKw": 38,
+   "weightKg": 182,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 160
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr800s-big-1990",
+  "brand": "Suzuki",
+  "model": "DR800S Big",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 779,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 40,
+   "torqueNm": 59,
+   "weightKg": 185,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 160
+  },
+  "registrations": 220,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki DR800S",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_DR800S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki DR 800 S",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_DR_800_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr800s-big-1998",
+  "brand": "Suzuki",
+  "model": "DR800S Big",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 779,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 225,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 160
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki DR800S",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_DR800S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki DR 800 S",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_DR_800_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gn125-1991",
+  "brand": "Suzuki",
+  "model": "GN125",
+  "yearFrom": 1991,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 15,
+   "torqueNm": 9.8,
+   "weightKg": 112,
+   "dryWeightKg": 105,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1280,
+   "tankL": 10
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "suzuki-gn125.webp",
+   "author": "Codi1980",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_de_Leandro_Lauro,_Suzuki_GN_125_H_(2).JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GN 125",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GN_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GN 125",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GN_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GN125",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGN125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gn250-1990",
+  "brand": "Suzuki",
+  "model": "GN250",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 142,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 323,
+  "photo": {
+   "file": "suzuki-gn250.webp",
+   "author": "Taken myself",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GN250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gs450e-1990",
+  "brand": "Suzuki",
+  "model": "GS450E",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 448,
+   "cylinders": 2,
+   "powerKw": 31,
+   "weightKg": 177,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gs450l-1990",
+  "brand": "Suzuki",
+  "model": "GS450L",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 448,
+   "cylinders": 2,
+   "powerKw": 31,
+   "weightKg": 181,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gs500-1990",
+  "brand": "Suzuki",
+  "model": "GS500",
+  "yearFrom": 1990,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 487,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "weightKg": 190,
+   "dryWeightKg": 169,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1410,
+   "tankL": 17,
+   "topSpeedKmh": 175
+  },
+  "registrations": 1353,
+  "photo": {
+   "file": "suzuki-gs500.webp",
+   "author": "Mark J Sebastian",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1990_Suzuki_GS500E.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GS500",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GS500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GS 500",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GS_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GS 500 E",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GS_500_E",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GS500",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGS500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-600-1993",
+  "brand": "Suzuki",
+  "model": "GSX-600",
+  "yearFrom": 1993,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "powerKw": 78,
+   "weightKg": 188,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 177
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r1100-1990",
+  "brand": "Suzuki",
+  "model": "GSX-R1100",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1127,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 102,
+   "weightKg": 242,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 267
+  },
+  "registrations": 419,
+  "photo": {
+   "file": "suzuki-gsxr1100.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-R1100.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R1100",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r1100-1993",
+  "brand": "Suzuki",
+  "model": "GSX-R1100",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1074,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 112,
+   "weightKg": 252,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 228
+  },
+  "registrations": 482,
+  "photo": {
+   "file": "suzuki-gsxr1100.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-R1100.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R1100",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r400-1990",
+  "brand": "Suzuki",
+  "model": "GSX-R400",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 44,
+   "weightKg": 184,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R400",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r600-1992",
+  "brand": "Suzuki",
+  "model": "GSX-R600",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 75,
+   "weightKg": 196,
+   "dryWeightKg": 156,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1440,
+   "tankL": 17
+  },
+  "registrations": 56,
+  "photo": {
+   "file": "suzuki-gsxr600.webp",
+   "author": "DIGDUG74",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R600",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r600-1996",
+  "brand": "Suzuki",
+  "model": "GSX-R600",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 202,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "suzuki-gsxr600.webp",
+   "author": "DIGDUG74",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R600",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r600-1997",
+  "brand": "Suzuki",
+  "model": "GSX-R600",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "weightKg": 182,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 285,
+  "photo": {
+   "file": "suzuki-gsxr600.webp",
+   "author": "DIGDUG74",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R600",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r600-1998",
+  "brand": "Suzuki",
+  "model": "GSX-R600",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 206,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 240
+  },
+  "registrations": 535,
+  "photo": {
+   "file": "suzuki-gsxr600.webp",
+   "author": "DIGDUG74",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R600",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-1990",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 219,
+   "dryWeightKg": 193,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1420,
+   "tankL": 21,
+   "topSpeedKmh": 233
+  },
+  "registrations": 330,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-R 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-1992",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 87,
+   "weightKg": 225,
+   "dryWeightKg": 208,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1440,
+   "tankL": 21
+  },
+  "registrations": 683,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-R 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-1996",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 94,
+   "weightKg": 207,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1400,
+   "tankL": 18,
+   "topSpeedKmh": 240
+  },
+  "registrations": 563,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-R 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-1998",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 201,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 175,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-R 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r750-1999",
+  "brand": "Suzuki",
+  "model": "GSX-R750",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 186,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 264
+  },
+  "registrations": 140,
+  "photo": {
+   "file": "suzuki-gsxr750.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki GSX-R750",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX-R 750",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx1100f-1990",
+  "brand": "Suzuki",
+  "model": "GSX1100F",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1127,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 270,
+   "dryWeightKg": 248,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1540,
+   "tankL": 21,
+   "topSpeedKmh": 223
+  },
+  "registrations": 467,
+  "photo": {
+   "file": "suzuki-gsx1100f.webp",
+   "author": "Lucky",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX1100F_004.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX 1100 F",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX_1100_F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX 1100 F",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX_1100_F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx1100g-1991",
+  "brand": "Suzuki",
+  "model": "GSX1100G",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1127,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "weightKg": 277,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 223
+  },
+  "registrations": 106,
+  "photo": {
+   "file": "suzuki-gsx1100g.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX_1100G_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX 1100 G",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX_1100_G",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx1200-inazuma-1996",
+  "brand": "Suzuki",
+  "model": "GSX1200 Inazuma",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1157,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 226,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 215
+  },
+  "registrations": 78,
+  "photo": {
+   "file": "suzuki-gsx1200inazuma.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX_1200_Inazuma_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX 1200",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX_1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx250f-across-1990",
+  "brand": "Suzuki",
+  "model": "GSX250F Across",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "torqueNm": 25.5,
+   "weightKg": 172,
+   "dryWeightKg": 163,
+   "seatHeightMm": 770,
+   "tankL": 12
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki GSX250F Across",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_GSX250F_Across",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx600f-1990",
+  "brand": "Suzuki",
+  "model": "GSX600F",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "powerKw": 63,
+   "weightKg": 212,
+   "dryWeightKg": 209,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 180
+  },
+  "registrations": 2030,
+  "photo": {
+   "file": "suzuki-gsx600f.webp",
+   "author": "Bugsybanana",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX600F.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX600F",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX600F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx600f-1998",
+  "brand": "Suzuki",
+  "model": "GSX600F",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "powerKw": 59,
+   "weightKg": 207,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 208
+  },
+  "registrations": 682,
+  "photo": {
+   "file": "suzuki-gsx600f.webp",
+   "author": "Bugsybanana",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX600F.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX600F",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX600F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx750-inazuma-1997",
+  "brand": "Suzuki",
+  "model": "GSX750 Inazuma",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 63,
+   "weightKg": 208,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 158
+  },
+  "registrations": 166,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx750f-1990",
+  "brand": "Suzuki",
+  "model": "GSX750F",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 238,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 592,
+  "photo": {
+   "file": "suzuki-gsx750f.webp",
+   "author": "Marcus Richter ( Marc-ri at de.wikipedia )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SUZUKI_GSX_750_F.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX 750F",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX_750F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx750f-1998",
+  "brand": "Suzuki",
+  "model": "GSX750F",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 750,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 68,
+   "weightKg": 207,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 220
+  },
+  "registrations": 602,
+  "photo": {
+   "file": "suzuki-gsx750f.webp",
+   "author": "Marcus Richter ( Marc-ri at de.wikipedia )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SUZUKI_GSX_750_F.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX 750F",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX_750F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-hayabusa-1999",
+  "brand": "Suzuki",
+  "model": "Hayabusa",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1299,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 129,
+   "weightKg": 250,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1490,
+   "tankL": 22,
+   "topSpeedKmh": 300
+  },
+  "registrations": 849,
+  "photo": {
+   "file": "suzuki-hayabusa.webp",
+   "author": "Yama kujira",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_GSX1300R_HAYABUSA_Pearl_Suzuki_Deep_Blue%C3%97Metallic_Sonic_Silver.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki GSX 1300R Hayabusa",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX_1300R_Hayabusa",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki Hayabusa 1300",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_Hayabusa_1300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX1300Rハヤブサ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX1300R%E3%83%8F%E3%83%A4%E3%83%96%E3%82%B5",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-125-lc-1999",
+  "brand": "Suzuki",
+  "model": "Intruder 125 LC",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "powerKw": 10,
+   "weightKg": 154,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 100
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-1400-1990",
+  "brand": "Suzuki",
+  "model": "Intruder 1400",
+  "yearFrom": 1990,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1360,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 47,
+   "torqueNm": 103,
+   "weightKg": 257,
+   "wheelbaseMm": 1620,
+   "tankL": 13,
+   "topSpeedKmh": 170
+  },
+  "registrations": 2105,
+  "photo": {
+   "file": "suzuki-intruder1400.webp",
+   "author": "SpÃ¤th Chr",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Intruder_1400.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・イントルーダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AB%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-1500-lc-1997",
+  "brand": "Suzuki",
+  "model": "Intruder 1500 LC",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1462,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 50,
+   "torqueNm": 114,
+   "weightKg": 321,
+   "seatHeightMm": 678,
+   "wheelbaseMm": 1700,
+   "topSpeedKmh": 175
+  },
+  "registrations": 1708,
+  "photo": {
+   "file": "suzuki-intruder1500lc.webp",
+   "author": "Bob Adams from George, South Africa",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_1500_Intruder_LC_(12276012226).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki VL 1500 Intruder LC / Boulevard C90",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_VL_1500_Intruder_LC_%2F_Boulevard_C90",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki Intruder",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_Intruder",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-400-1996",
+  "brand": "Suzuki",
+  "model": "Intruder 400",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 2,
+   "powerKw": 24,
+   "weightKg": 207,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-600-1995",
+  "brand": "Suzuki",
+  "model": "Intruder 600",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 2,
+   "powerKw": 33,
+   "weightKg": 215,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 180
+  },
+  "registrations": 343,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-700-1990",
+  "brand": "Suzuki",
+  "model": "Intruder 700",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "cylinders": 2,
+   "powerKw": 40,
+   "weightKg": 193,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-750-1990",
+  "brand": "Suzuki",
+  "model": "Intruder 750",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 40,
+   "weightKg": 193,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 451,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・イントルーダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AB%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-800-1992",
+  "brand": "Suzuki",
+  "model": "Intruder 800",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 41,
+   "weightKg": 217,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 160
+  },
+  "registrations": 1236,
+  "photo": {
+   "file": "suzuki-intruder800.webp",
+   "author": "Helena",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Intruder_800_black.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・イントルーダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AB%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-intruder-800-1996",
+  "brand": "Suzuki",
+  "model": "Intruder 800",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 39,
+   "weightKg": 223,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 394,
+  "photo": {
+   "file": "suzuki-intruder800.webp",
+   "author": "Helena",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Intruder_800_black.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・イントルーダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%A4%E3%83%B3%E3%83%88%E3%83%AB%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-katana-ay50-1997",
+  "brand": "Suzuki",
+  "model": "Katana AY50",
+  "yearFrom": 1997,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "seatHeightMm": 790,
+   "tankL": 6
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Suzuki Katana AY50",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Katana_AY50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-ls650-savage-1990",
+  "brand": "Suzuki",
+  "model": "LS650 Savage",
+  "yearFrom": 1990,
+  "yearTo": 2004,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "belt",
+   "powerKw": 23,
+   "torqueNm": 50,
+   "weightKg": 173,
+   "dryWeightKg": 160,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1480,
+   "tankL": 10.5,
+   "topSpeedKmh": 140
+  },
+  "registrations": 950,
+  "photo": {
+   "file": "suzuki-ls650savage.webp",
+   "author": "FaceMePLS from The Hague, The Netherlands",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_LS650_Savage_Benthuizerstraat_Rotterdam_(4948558473).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki Boulevard S40",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_Boulevard_S40",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki Boulevard S40",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_Boulevard_S40",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・サベージ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%B5%E3%83%99%E3%83%BC%E3%82%B8",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-marauder-125-1998",
+  "brand": "Suzuki",
+  "model": "Marauder 125",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 8,
+   "weightKg": 140,
+   "seatHeightMm": 685,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 100
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GZ 125 Marauder",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GZ_125_Marauder",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・マローダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-marauder-250-1998",
+  "brand": "Suzuki",
+  "model": "Marauder 250",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 15,
+   "torqueNm": 20.6,
+   "weightKg": 139,
+   "seatHeightMm": 680,
+   "wheelbaseMm": 1450,
+   "tankL": 14
+  },
+  "registrations": 56,
+  "photo": {
+   "file": "suzuki-marauder250.webp",
+   "author": "Maquesta",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GZ_Marauder_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・マローダー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%80%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-marauder-800-1996",
+  "brand": "Suzuki",
+  "model": "Marauder 800",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 221,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 164
+  },
+  "registrations": 521,
+  "photo": {
+   "file": "suzuki-marauder800.webp",
+   "author": "Muxriddin Azimov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_VZ_800_Marauder_2002.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki VZ 800 Marauder",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_VZ_800_Marauder",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rf600r-1993",
+  "brand": "Suzuki",
+  "model": "RF600R",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 217,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 228
+  },
+  "registrations": 410,
+  "photo": {
+   "file": "suzuki-rf600r.webp",
+   "author": "SeValue",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modifizierte_Suzuki_RF_600R_1993.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki RF 600 R",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_RF_600_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rf900r-1994",
+  "brand": "Suzuki",
+  "model": "RF900R",
+  "yearFrom": 1994,
+  "yearTo": 1997,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 937,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 225,
+   "dryWeightKg": 203,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1440,
+   "tankL": 21,
+   "topSpeedKmh": 228
+  },
+  "registrations": 478,
+  "photo": {
+   "file": "suzuki-rf900r.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_RF900R_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki RF series",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_RF_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rgv250-gamma-1990",
+  "brand": "Suzuki",
+  "model": "RGV250 Gamma",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 135,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 190
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki RGV250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_RGV250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki RGV 250 Gamma",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_RGV_250_Gamma",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rgv250-gamma-1991",
+  "brand": "Suzuki",
+  "model": "RGV250 Gamma",
+  "yearFrom": 1991,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 156,
+   "dryWeightKg": 138,
+   "seatHeightMm": 766,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 195
+  },
+  "registrations": 185,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki RGV250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_RGV250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki RGV 250 Gamma",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_RGV_250_Gamma",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-rm250-1990",
+  "brand": "Suzuki",
+  "model": "RM250",
+  "yearFrom": 1990,
+  "yearTo": 1999,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 26,
+   "weightKg": 115,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-sv650-1999",
+  "brand": "Suzuki",
+  "model": "SV650",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 52,
+   "weightKg": 187,
+   "dryWeightKg": 165,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1420,
+   "priceEur": 6935
+  },
+  "registrations": 959,
+  "photo": {
+   "file": "suzuki-sv650.webp",
+   "author": "Arnaullv",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_SV650_(K2_2002).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki SV",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_SV",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki SV 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_SV_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-sv650s-1999",
+  "brand": "Suzuki",
+  "model": "SV650S",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "powerKw": 52,
+   "weightKg": 183,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 205
+  },
+  "registrations": 1434,
+  "photo": {
+   "file": "suzuki-sv650s.webp",
+   "author": "Scirocco Scala",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_SV_650S_AV_(2001).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/sv-650-s",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-tl-1000-1997",
+  "brand": "Suzuki",
+  "model": "TL 1000",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 217,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki TL 1000",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_TL_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-tl1000r-1998",
+  "brand": "Suzuki",
+  "model": "TL1000R",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 232,
+   "dryWeightKg": 197,
+   "seatHeightMm": 826,
+   "wheelbaseMm": 1400,
+   "tankL": 17,
+   "topSpeedKmh": 250
+  },
+  "registrations": 312,
+  "photo": {
+   "file": "suzuki-tl1000r.webp",
+   "author": "RubSub",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_TL1000R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki TL1000R",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_TL1000R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki TL 1000 R",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_TL_1000_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-tl1000s-1997",
+  "brand": "Suzuki",
+  "model": "TL1000S",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "torqueNm": 107.1,
+   "weightKg": 212,
+   "dryWeightKg": 186,
+   "seatHeightMm": 836,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 268
+  },
+  "registrations": 500,
+  "photo": {
+   "file": "suzuki-tl1000s.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Suzuki_TL1000S_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki TL1000S",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_TL1000S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-tu250x-1997",
+  "brand": "Suzuki",
+  "model": "TU250X",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 15,
+   "weightKg": 147,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 60,
+  "photo": {
+   "file": "suzuki-tu250x.webp",
+   "author": "Dbratland",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Suzuki_TU250X_at_Aurora_Suzuki_1.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki TU250",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_TU250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-vx800-1990",
+  "brand": "Suzuki",
+  "model": "VX800",
+  "yearFrom": 1990,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 45,
+   "torqueNm": 73.2,
+   "weightKg": 238,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1560,
+   "tankL": 19.5,
+   "topSpeedKmh": 157
+  },
+  "registrations": 719,
+  "photo": {
+   "file": "suzuki-vx800.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_VX_800_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki VX 800",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_VX_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki VX 800",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_VX_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-vz400-desperado-1997",
+  "brand": "Suzuki",
+  "model": "VZ400 Desperado",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 2
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-vz400-desperado-1997-399cc",
+  "brand": "Suzuki",
+  "model": "VZ400 Desperado",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 2,
+   "powerKw": 25,
+   "weightKg": 205,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-xf650-freewind-1997",
+  "brand": "Suzuki",
+  "model": "XF650 Freewind",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "weightKg": 172,
+   "wheelbaseMm": 1470,
+   "tankL": 18.5,
+   "topSpeedKmh": 160
+  },
+  "registrations": 233,
+  "photo": {
+   "file": "suzuki-xf650freewind.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_XF650_Freewind.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki XF 650 Freewind",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_XF_650_Freewind",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Suzuki XF 650 Freewind",
+    "url": "https://fr.wikipedia.org/wiki/Suzuki_XF_650_Freewind",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki XF 650 Freewind",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_XF_650_Freewind",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

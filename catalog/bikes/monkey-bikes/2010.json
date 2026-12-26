@@ -1,0 +1,184 @@
+[
+ {
+  "id": "monkey-bikes-dax-125-2014",
+  "brand": "Monkey Bikes",
+  "model": "DAX 125",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5,
+   "weightKg": 76,
+   "wheelbaseMm": 1075
+  },
+  "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-dax-125-2019",
+  "brand": "Monkey Bikes",
+  "model": "DAX 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.2,
+   "weightKg": 84,
+   "wheelbaseMm": 1060,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 252,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-dax-pro-125-2015",
+  "brand": "Monkey Bikes",
+  "model": "DAX PRO 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5,
+   "weightKg": 76,
+   "wheelbaseMm": 1075
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-g-125-2019",
+  "brand": "Monkey Bikes",
+  "model": "G 125",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.8,
+   "weightKg": 81,
+   "wheelbaseMm": 970,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-t-rex-125-2014",
+  "brand": "Monkey Bikes",
+  "model": "T-REX 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.3,
+   "weightKg": 97,
+   "wheelbaseMm": 1225
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-t-rex-125-2019",
+  "brand": "Monkey Bikes",
+  "model": "T-REX 125",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 5.7,
+   "weightKg": 102,
+   "wheelbaseMm": 1225,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-v-raptor-125-2015",
+  "brand": "Monkey Bikes",
+  "model": "V-RAPTOR 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7,
+   "weightKg": 130,
+   "wheelbaseMm": 1374
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "monkey-bikes-v-raptor-250-2015",
+  "brand": "Monkey Bikes",
+  "model": "V-RAPTOR 250",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "powerKw": 10,
+   "weightKg": 130,
+   "wheelbaseMm": 1374
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

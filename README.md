@@ -33,11 +33,24 @@ npx playwright install chromium
 | `npm run typecheck` | Comprueba los tipos                                   |
 | `npm test`          | Tests unitarios, con un 90 % de cobertura mínima      |
 | `npm run test:e2e`  | Compila y prueba la web en Chromium                   |
+| `npm run catalog`   | Actualiza el catálogo y las fotos                     |
 | `npm run notices`   | Regenera `THIRD-PARTY-NOTICES.md`                     |
 
 ### Catálogo
 
 Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa marca cuya primera fecha cae en esa década. El formato está en `src/catalog/schema.ts`, y los tests rechazan datos no válidos, sin fuente o con fotos que no se puedan reutilizar.
+
+`npm run catalog` lo actualiza sin repetir lo que ya tiene: solo pide los dos últimos años de cada registro, Wikipedia, y las fotos y alturas que aún no ha buscado. Lo publicado se conserva aunque una fuente deje de darlo, y cada moto mantiene su dirección salvo que los datos nuevos la unan a otra generación. La primera vez tarda unas dos horas; después, unos minutos. `node pipeline/build.ts --allow-removals` retira lo que ya no sale, y `node pipeline/fetch.ts 2022` vuelve a pedir un año. Antes de publicar fotos nuevas hay que mirarlas y tapar sus matrículas con `python scripts/tapar_matriculas.py public/photos/<foto>.webp` (necesita `pip install "open-image-models[onnx]" pillow`; se ejecuta en local). Las reglas que convierten «WW125A» en «PCX125» están en `pipeline/names/`, y `node pipeline/names/report.ts <marca>` mide cuántas matriculaciones reconocen.
+
+| Fuente                                                                                                                        | Qué aporta                                                         | Licencia        |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------- |
+| [DGT](https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual), desde diciembre de 2014 | Matriculaciones en España, potencia, peso, CO₂                     | CC BY 4.0       |
+| [RDW](https://opendata.rdw.nl/d/m9d7-ebf2), desde 1990                                                                        | Matriculaciones en Países Bajos, cilindros, velocidad y precio     | Dominio público |
+| Wikipedia en inglés, alemán, francés, español y japonés                                                                       | Asiento, depósito, par, refrigeración y tipo de moto               | CC BY-SA 4.0    |
+| [Wikimedia Commons](https://commons.wikimedia.org/)                                                                           | Fotos, con autor y licencia en cada una                            | La de cada foto |
+| [Motofichas](https://www.motofichas.com/aviso-legal)                                                                          | Altura del asiento de las más matriculadas, enlazada en cada ficha | Cita con enlace |
+
+El consumo se calcula a partir del CO₂ homologado. Lo que no publica ninguna fuente queda vacío.
 
 ### Buscador
 
@@ -58,4 +71,4 @@ npx wrangler deploy
 
 ## Licencia
 
-Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas y con las matrículas tapadas, conservan la licencia de su fuente, anotada en cada ficha.

@@ -1,0 +1,63 @@
+[
+ {
+  "id": "scomadi-gran-turismo-125-2017",
+  "brand": "Scomadi",
+  "model": "Gran Turismo 125",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.1,
+   "weightKg": 130,
+   "wheelbaseMm": 1390,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 519,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "scomadi-turismo-leggera-125-2015",
+  "brand": "Scomadi",
+  "model": "Turismo Leggera 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 112,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1390,
+   "priceEur": 2766
+  },
+  "registrations": 698,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/scomadi/tl125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

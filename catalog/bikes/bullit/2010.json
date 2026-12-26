@@ -1,0 +1,68 @@
+[
+ {
+  "id": "bullit-hero-125-2018",
+  "brand": "Bullit",
+  "model": "Hero 125",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.34,
+   "weightKg": 121,
+   "wheelbaseMm": 1420,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 95,
+   "priceEur": 3846
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bullit-spirit-125-2017",
+  "brand": "Bullit",
+  "model": "Spirit 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.4,
+   "weightKg": 116,
+   "wheelbaseMm": 1310,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 95,
+   "priceEur": 3616
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

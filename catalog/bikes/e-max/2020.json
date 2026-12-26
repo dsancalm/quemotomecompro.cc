@@ -1,0 +1,21 @@
+[
+ {
+  "id": "e-max-urban-ebikes-2021",
+  "brand": "E-Max",
+  "model": "URBAN EBIKES",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1366
+  },
+  "registrations": 85,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

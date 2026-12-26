@@ -1,0 +1,27 @@
+[
+ {
+  "id": "linhai-buck-adv-125-2024",
+  "brand": "Linhai",
+  "model": "Buck ADV 125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.5,
+   "weightKg": 147,
+   "wheelbaseMm": 1390,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 260,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

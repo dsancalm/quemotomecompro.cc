@@ -1,0 +1,89 @@
+[
+ {
+  "id": "lvneng-lx06max-2021",
+  "brand": "Lvneng",
+  "model": "LX06MAX",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1350,
+   "rangeKm": 99
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lvneng-lx08max-2021",
+  "brand": "Lvneng",
+  "model": "LX08MAX",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1345,
+   "rangeKm": 99
+  },
+  "registrations": 266,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "lvneng-nce-s-2023",
+  "brand": "Lvneng",
+  "model": "NCE S",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1370,
+   "rangeKm": 143,
+   "topSpeedKmh": 90,
+   "priceEur": 4999
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "lvneng-ncs-s-2025",
+  "brand": "Lvneng",
+  "model": "NCS S",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1285,
+   "rangeKm": 168
+  },
+  "registrations": 143,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

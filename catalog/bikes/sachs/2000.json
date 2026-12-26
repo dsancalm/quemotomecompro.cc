@@ -1,0 +1,31 @@
+[
+ {
+  "id": "sachs-madass-2004",
+  "brand": "Sachs",
+  "model": "MadAss",
+  "yearFrom": 2004,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "torqueNm": 8,
+   "weightKg": 105,
+   "dryWeightKg": 100,
+   "seatHeightMm": 835
+  },
+  "photo": {
+   "file": "sachs-madass.webp",
+   "author": "ChiemseeMan at German Wikipedia ( Original text: Späth Chr. )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sachs_Bikes_MadAss.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Sachs MadAss",
+    "url": "https://en.wikipedia.org/wiki/Sachs_MadAss",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

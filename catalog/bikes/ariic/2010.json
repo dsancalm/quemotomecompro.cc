@@ -1,0 +1,26 @@
+[
+ {
+  "id": "ariic-jl125t-12-2018",
+  "brand": "Ariic",
+  "model": "JL125T-12",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.2,
+   "weightKg": 102,
+   "wheelbaseMm": 1315,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

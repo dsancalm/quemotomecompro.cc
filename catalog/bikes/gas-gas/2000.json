@@ -1,0 +1,109 @@
+[
+ {
+  "id": "gas-gas-ec-2003",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2003,
+  "yearTo": 2013,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 115,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 82,
+   "priceEur": 8012
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-300-2002",
+  "brand": "Gas Gas",
+  "model": "EC 300",
+  "yearFrom": 2002,
+  "yearTo": 2006,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 127,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-enduro-2003",
+  "brand": "Gas Gas",
+  "model": "ENDURO",
+  "yearFrom": 2003,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 444,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 141,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-enduro-2007",
+  "brand": "Gas Gas",
+  "model": "ENDURO",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 126,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

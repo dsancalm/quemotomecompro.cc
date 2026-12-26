@@ -1,0 +1,24 @@
+[
+ {
+  "id": "montesa-cota-348-2020",
+  "brand": "Montesa",
+  "model": "Cota 348",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 305,
+   "weightKg": 92,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,4916 @@
+[
+ {
+  "id": "honda-bali-1993",
+  "brand": "Honda",
+  "model": "Bali",
+  "yearFrom": 1993,
+  "yearTo": 2001,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "tankL": 7
+  },
+  "photo": {
+   "file": "honda-bali.webp",
+   "author": "Samihasib",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Bali.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Bali (SJ 100)",
+    "url": "https://en.wikipedia.org/wiki/Honda_Bali_(SJ_100)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ca125-rebel-1996",
+  "brand": "Honda",
+  "model": "CA125 Rebel",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 8,
+   "weightKg": 153,
+   "dryWeightKg": 137,
+   "seatHeightMm": 675,
+   "wheelbaseMm": 1460,
+   "tankL": 10,
+   "topSpeedKmh": 101
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "honda-ca125rebel.webp",
+   "author": "EllaMistle",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CA_125_Rebel.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CA 125 Rebel",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CA_125_Rebel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CA 125 Rebel",
+    "url": "https://de.wikipedia.org/wiki/Honda_CA_125_Rebel",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb-1-1990",
+  "brand": "Honda",
+  "model": "CB-1",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 42,
+   "torqueNm": 39.2,
+   "weightKg": 175,
+   "dryWeightKg": 168,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1390,
+   "tankL": 11
+  },
+  "registrations": 574,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CB-1",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB-1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CB-1",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCB-1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb-seven-fifty-1992",
+  "brand": "Honda",
+  "model": "CB Seven Fifty",
+  "yearFrom": 1992,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "weightKg": 242,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 207
+  },
+  "registrations": 1245,
+  "photo": {
+   "file": "honda-cbsevenfifty.webp",
+   "author": "Wully",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB_Sevenfifty_1996.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB Sevenfifty",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_Sevenfifty",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb-two-fifty-1991",
+  "brand": "Honda",
+  "model": "CB Two Fifty",
+  "yearFrom": 1991,
+  "yearTo": 1993,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 234,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 16,
+   "weightKg": 139,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 123,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Nighthawk 250",
+    "url": "https://en.wikipedia.org/wiki/Honda_Nighthawk_250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb-two-fifty-1994",
+  "brand": "Honda",
+  "model": "CB Two Fifty",
+  "yearFrom": 1994,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 234,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 15,
+   "weightKg": 161,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 116
+  },
+  "registrations": 237,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Nighthawk 250",
+    "url": "https://en.wikipedia.org/wiki/Honda_Nighthawk_250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb1000-big-one-1993",
+  "brand": "Honda",
+  "model": "CB1000 Big One",
+  "yearFrom": 1993,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "torqueNm": 84.3,
+   "weightKg": 262,
+   "dryWeightKg": 246,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1540,
+   "tankL": 22,
+   "topSpeedKmh": 222
+  },
+  "registrations": 228,
+  "photo": {
+   "file": "honda-cb1000bigone.webp",
+   "author": "Piero at Dutch Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB_1000_Big_One.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CB1000 Super Four",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB1000_Super_Four",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CB 1000 Big One",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CB_1000_Big_One",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CB1000スーパーフォア",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCB1000%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%95%E3%82%A9%E3%82%A2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb1300-1998",
+  "brand": "Honda",
+  "model": "CB1300",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1284,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "weightKg": 279,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "honda-cb1300.webp",
+   "author": "Brezh",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_CB1300_2007_BLEU.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CB1300",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB1300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CB 1300",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CB_1300",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 1300",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_1300",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb250f-1996",
+  "brand": "Honda",
+  "model": "CB250F",
+  "yearFrom": 1996,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 23.5,
+   "weightKg": 168,
+   "dryWeightKg": 151,
+   "seatHeightMm": 745,
+   "tankL": 16
+  },
+  "photo": {
+   "file": "honda-cb250f.webp",
+   "author": "Sivakaran2006",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Hornet_250_a.k.a._CB250f.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CB250F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB250F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb400-super-four-1992",
+  "brand": "Honda",
+  "model": "CB400 Super Four",
+  "yearFrom": 1992,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "torqueNm": 39.2,
+   "weightKg": 200,
+   "seatHeightMm": 755,
+   "tankL": 18
+  },
+  "photo": {
+   "file": "honda-cb400superfour.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB400_SUPER_FOUR_HYPER_VTEC_Revo.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CB400 Super Four",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB400_Super_Four",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb450s-1990",
+  "brand": "Honda",
+  "model": "CB450S",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 447,
+   "cylinders": 2,
+   "powerKw": 32,
+   "weightKg": 176,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb500-1993",
+  "brand": "Honda",
+  "model": "CB500",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 187,
+   "dryWeightKg": 172,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1440,
+   "tankL": 18,
+   "topSpeedKmh": 193
+  },
+  "registrations": 833,
+  "photo": {
+   "file": "honda-cb500.webp",
+   "author": "Antonio Jehan Lopes Rigueira de Andrade",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB500_2001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CB 500",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 500",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda CB 500",
+    "url": "https://es.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb500-1998",
+  "brand": "Honda",
+  "model": "CB500",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 197,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 193
+  },
+  "registrations": 160,
+  "photo": {
+   "file": "honda-cb500.webp",
+   "author": "Antonio Jehan Lopes Rigueira de Andrade",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB500_2001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CB 500",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CB 500",
+    "url": "https://de.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda CB 500",
+    "url": "https://es.wikipedia.org/wiki/Honda_CB_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb500s-1996",
+  "brand": "Honda",
+  "model": "CB500S",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 184,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 180
+  },
+  "registrations": 204,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb600f-hornet-1998",
+  "brand": "Honda",
+  "model": "CB600F Hornet",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 69,
+   "weightKg": 183,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1420,
+   "tankL": 16,
+   "topSpeedKmh": 227,
+   "priceEur": 7374
+  },
+  "registrations": 382,
+  "photo": {
+   "file": "honda-cb600fhornet.webp",
+   "author": "Nacka78",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB600F_Hornet_1998_PC34.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CB600F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB600F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda Hornet",
+    "url": "https://fr.wikipedia.org/wiki/Honda_Hornet",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cb750-nighthawk-1991",
+  "brand": "Honda",
+  "model": "CB750 Nighthawk",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 4,
+   "powerKw": 59,
+   "weightKg": 217,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 261,
+  "photo": {
+   "file": "honda-cb750nighthawk.webp",
+   "author": "C R",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB750_NightHawk.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1000f-1990",
+  "brand": "Honda",
+  "model": "CBR1000F",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "weightKg": 237,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 251
+  },
+  "registrations": 591,
+  "photo": {
+   "file": "honda-cbr1000f.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR1000F_Hurricane,_front_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 1000 F",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_1000_F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1000f-1993",
+  "brand": "Honda",
+  "model": "CBR1000F",
+  "yearFrom": 1993,
+  "yearTo": 1999,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 99,
+   "torqueNm": 94.1,
+   "weightKg": 256,
+   "dryWeightKg": 232,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "tankL": 22,
+   "topSpeedKmh": 235
+  },
+  "registrations": 824,
+  "photo": {
+   "file": "honda-cbr1000f.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR1000F_Hurricane,_front_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 1000 F",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_1000_F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000F",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1100xx-super-blackbird-1996",
+  "brand": "Honda",
+  "model": "CBR1100XX Super Blackbird",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1137,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 121,
+   "weightKg": 257,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 90,
+  "photo": {
+   "file": "honda-cbr1100xxsuperblackbird.webp",
+   "author": "Leonhartsberger",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1100XX_SuperBlackbird2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Blackbird",
+    "url": "https://en.wikipedia.org/wiki/Honda_Blackbird",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR 1100 XX",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 1100 XX",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1100XXスーパーブラックバード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1100XX%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%90%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1100xx-super-blackbird-1997",
+  "brand": "Honda",
+  "model": "CBR1100XX Super Blackbird",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1137,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 121,
+   "weightKg": 251,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1490,
+   "tankL": 22,
+   "topSpeedKmh": 290
+  },
+  "registrations": 641,
+  "photo": {
+   "file": "honda-cbr1100xxsuperblackbird.webp",
+   "author": "Leonhartsberger",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1100XX_SuperBlackbird2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Blackbird",
+    "url": "https://en.wikipedia.org/wiki/Honda_Blackbird",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR 1100 XX",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 1100 XX",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1100XXスーパーブラックバード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1100XX%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%90%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr1100xx-super-blackbird-1999",
+  "brand": "Honda",
+  "model": "CBR1100XX Super Blackbird",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1137,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 112,
+   "weightKg": 251,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1490,
+   "tankL": 24,
+   "topSpeedKmh": 290
+  },
+  "registrations": 624,
+  "photo": {
+   "file": "honda-cbr1100xxsuperblackbird.webp",
+   "author": "Leonhartsberger",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1100XX_SuperBlackbird2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Blackbird",
+    "url": "https://en.wikipedia.org/wiki/Honda_Blackbird",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR 1100 XX",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CBR 1100 XX",
+    "url": "https://de.wikipedia.org/wiki/Honda_CBR_1100_XX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1100XXスーパーブラックバード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1100XX%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%96%E3%83%A9%E3%83%83%E3%82%AF%E3%83%90%E3%83%BC%E3%83%89",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr250rr-1990",
+  "brand": "Honda",
+  "model": "CBR250RR",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 45,
+   "weightKg": 164,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 170
+  },
+  "registrations": 26,
+  "photo": {
+   "file": "honda-cbr250rr.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Honda_CBR250RR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR250F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR250F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr400rr-1990",
+  "brand": "Honda",
+  "model": "CBR400RR",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 186,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 175
+  },
+  "registrations": 97,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR400",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr600f-1990",
+  "brand": "Honda",
+  "model": "CBR600F",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 4,
+   "powerKw": 68,
+   "weightKg": 212,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 150,
+  "photo": {
+   "file": "honda-cbr600f.webp",
+   "author": "Steelpulse90",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR600F2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr600f-1991",
+  "brand": "Honda",
+  "model": "CBR600F",
+  "yearFrom": 1991,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 74,
+   "weightKg": 212,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 238
+  },
+  "registrations": 3933,
+  "photo": {
+   "file": "honda-cbr600f.webp",
+   "author": "Steelpulse90",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR600F2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr600f-1999",
+  "brand": "Honda",
+  "model": "CBR600F",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 78,
+   "weightKg": 177,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 260,
+   "priceEur": 10565
+  },
+  "registrations": 1019,
+  "photo": {
+   "file": "honda-cbr600f.webp",
+   "author": "Steelpulse90",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR600F2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr900rr-fireblade-1992",
+  "brand": "Honda",
+  "model": "CBR900RR Fireblade",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 893,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 91,
+   "weightKg": 206,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "topSpeedKmh": 253
+  },
+  "registrations": 1419,
+  "photo": {
+   "file": "honda-cbr900rrfireblade.webp",
+   "author": "PekePON ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR900RR_Fireblade_1992,jpg.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR900RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR900RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr900rr-fireblade-1996",
+  "brand": "Honda",
+  "model": "CBR900RR Fireblade",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 919,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 94,
+   "weightKg": 200,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "topSpeedKmh": 268
+  },
+  "registrations": 1411,
+  "photo": {
+   "file": "honda-cbr900rrfireblade.webp",
+   "author": "PekePON ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR900RR_Fireblade_1992,jpg.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda CBR",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR900RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR900RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbx-250-sh-1990",
+  "brand": "Honda",
+  "model": "CBX 250 SH",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 123,
+   "wheelbaseMm": 1300
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbx650e-1990",
+  "brand": "Honda",
+  "model": "CBX650E",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 655,
+   "cylinders": 4,
+   "powerKw": 55,
+   "weightKg": 208,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 19,
+  "photo": {
+   "file": "honda-cbx650e.webp",
+   "author": "Ritzel",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBX_650_E.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbx750f-1990",
+  "brand": "Honda",
+  "model": "CBX750F",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 747,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "powerKw": 59,
+   "weightKg": 232,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBX750",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBX750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ch250-elite-1990",
+  "brand": "Honda",
+  "model": "CH250 Elite",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 129,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-clr-1998",
+  "brand": "Honda",
+  "model": "CLR",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "dryWeightKg": 118,
+   "seatHeightMm": 815
+  },
+  "photo": {
+   "file": "honda-clr.webp",
+   "author": "David96cz",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CLR_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CLR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CLR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cmx250-rebel-1990",
+  "brand": "Honda",
+  "model": "CMX250 Rebel",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 234,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 16,
+   "weightKg": 157,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 83,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CMX250C",
+    "url": "https://en.wikipedia.org/wiki/Honda_CMX250C",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cmx450-rebel-1990",
+  "brand": "Honda",
+  "model": "CMX450 Rebel",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 447,
+   "cylinders": 2,
+   "powerKw": 32,
+   "weightKg": 192,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 69,
+  "photo": {
+   "file": "honda-cmx450rebel.webp",
+   "author": "The original uploader was Cdamian at English Wikipedia .",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda-cmx450rebel.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cn250-helix-1990",
+  "brand": "Honda",
+  "model": "CN250 Helix",
+  "yearFrom": 1990,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 13,
+   "weightKg": 167,
+   "dryWeightKg": 157,
+   "seatHeightMm": 665,
+   "wheelbaseMm": 1630,
+   "tankL": 12,
+   "topSpeedKmh": 112
+  },
+  "registrations": 156,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CN250",
+    "url": "https://en.wikipedia.org/wiki/Honda_CN250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr125r-1990",
+  "brand": "Honda",
+  "model": "CR125R",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 102,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr125r-1993",
+  "brand": "Honda",
+  "model": "CR125R",
+  "yearFrom": 1993,
+  "yearTo": 2003,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "weightKg": 102,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr250r-1990",
+  "brand": "Honda",
+  "model": "CR250R",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 117,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 73,
+  "photo": {
+   "file": "honda-cr250r.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CR250R",
+    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CR 250 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr250r-1992",
+  "brand": "Honda",
+  "model": "CR250R",
+  "yearFrom": 1992,
+  "yearTo": 1996,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 117,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 228,
+  "photo": {
+   "file": "honda-cr250r.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CR250R",
+    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CR 250 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr250r-1997",
+  "brand": "Honda",
+  "model": "CR250R",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 117,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 110
+  },
+  "registrations": 238,
+  "photo": {
+   "file": "honda-cr250r.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CR250R",
+    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CR 250 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cr500r-1990",
+  "brand": "Honda",
+  "model": "CR500R",
+  "yearFrom": 1990,
+  "yearTo": 2005,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 491,
+   "cylinders": 1,
+   "weightKg": 122,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 135,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ct110-1993",
+  "brand": "Honda",
+  "model": "CT110",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 105,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 6,
+   "weightKg": 102,
+   "wheelbaseMm": 1230
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "honda-ct110.webp",
+   "author": "Jamie McEwan",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CT110_Hunter_Cub_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CT110",
+    "url": "https://en.wikipedia.org/wiki/Honda_CT110",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CT110",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCT110",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-dax-70-1990",
+  "brand": "Honda",
+  "model": "Dax 70",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 72,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 4,
+   "weightKg": 81,
+   "wheelbaseMm": 1050
+  },
+  "registrations": 22,
+  "photo": {
+   "file": "honda-dax70.webp",
+   "author": "Mick from Northamptonshire, England",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Dax_70._Would_really_like_to_own_a_classic_Japanese_small_bike_-_Flickr_-_mick_-_Lumix.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda Dax",
+    "url": "https://fr.wikipedia.org/wiki/Honda_Dax",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-dio-af34-series-1995",
+  "brand": "Honda",
+  "model": "Dio AF34 Series",
+  "yearFrom": 1995,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "weightKg": 73,
+   "dryWeightKg": 68,
+   "seatHeightMm": 700,
+   "tankL": 5.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Dio",
+    "url": "https://en.wikipedia.org/wiki/Honda_Dio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-dream-50-1997",
+  "brand": "Honda",
+  "model": "Dream 50",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 4.2,
+   "weightKg": 88,
+   "dryWeightKg": 81,
+   "wheelbaseMm": 1200,
+   "tankL": 6.2,
+   "topSpeedKmh": 75
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "honda-dream50.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Honda_Dream_50_A-AC15_(20140927).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda AC15",
+    "url": "https://en.wikipedia.org/wiki/Honda_AC15",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・ドリーム50",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BB%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A050",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-dream-50-1998",
+  "brand": "Honda",
+  "model": "Dream 50",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 4,
+   "weightKg": 88,
+   "wheelbaseMm": 1210
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "honda-dream50.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Honda_Dream_50_A-AC15_(20140927).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda AC15",
+    "url": "https://en.wikipedia.org/wiki/Honda_AC15",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・ドリーム50",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BB%E3%83%89%E3%83%AA%E3%83%BC%E3%83%A050",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-foresight-250-1997",
+  "brand": "Honda",
+  "model": "Foresight 250",
+  "yearFrom": 1997,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 14,
+   "torqueNm": 23.5,
+   "weightKg": 162,
+   "dryWeightKg": 149,
+   "seatHeightMm": 725,
+   "wheelbaseMm": 1450,
+   "tankL": 12,
+   "topSpeedKmh": 116
+  },
+  "registrations": 117,
+  "photo": {
+   "file": "honda-foresight250.webp",
+   "author": "https://www.flickr.com/photos/photobeppus/",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Foresight_250_in_La_Spezia.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Foresight",
+    "url": "https://en.wikipedia.org/wiki/Honda_Foresight",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda Foresight 250",
+    "url": "https://de.wikipedia.org/wiki/Honda_Foresight_250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・フォーサイト",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BB%E3%83%95%E3%82%A9%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%88",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-fx650-vigor-1997",
+  "brand": "Honda",
+  "model": "FX650 Vigor",
+  "yearFrom": 1997,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 29,
+   "weightKg": 172,
+   "dryWeightKg": 163,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1430,
+   "tankL": 13,
+   "topSpeedKmh": 145
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda FX",
+    "url": "https://fr.wikipedia.org/wiki/Honda_FX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gb500-1990",
+  "brand": "Honda",
+  "model": "GB500",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 30,
+   "weightKg": 156,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 145
+  },
+  "registrations": 169,
+  "photo": {
+   "file": "honda-gb500.webp",
+   "author": "Ulf Potschien",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_GB500_Clubman_Rechts.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda GB500",
+    "url": "https://en.wikipedia.org/wiki/Honda_GB500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda GB 500 Clubman",
+    "url": "https://de.wikipedia.org/wiki/Honda_GB_500_Clubman",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gl1200-gold-wing-1990",
+  "brand": "Honda",
+  "model": "GL1200 Gold Wing",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1181,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 356,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 63,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gl1500-gold-wing-1990",
+  "brand": "Honda",
+  "model": "GL1500 Gold Wing",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1520,
+   "cylinders": 6,
+   "engineLayout": "boxer",
+   "powerKw": 74,
+   "torqueNm": 150,
+   "weightKg": 387,
+   "wheelbaseMm": 1700,
+   "tankL": 23,
+   "topSpeedKmh": 185
+  },
+  "registrations": 1074,
+  "photo": {
+   "file": "honda-gl1500goldwing.webp",
+   "author": "Vladimirch",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Gold_Wing_GL1500,_1995.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Gold Wing",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gold_Wing",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gl1500-gold-wing-1998",
+  "brand": "Honda",
+  "model": "GL1500 Gold Wing",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1520,
+   "cylinders": 6,
+   "engineLayout": "boxer",
+   "powerKw": 72,
+   "weightKg": 407,
+   "wheelbaseMm": 1690,
+   "topSpeedKmh": 185
+  },
+  "registrations": 344,
+  "photo": {
+   "file": "honda-gl1500goldwing.webp",
+   "author": "Vladimirch",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Gold_Wing_GL1500,_1995.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Gold Wing",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gold_Wing",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gl1500c-f6c-1996",
+  "brand": "Honda",
+  "model": "GL1500C F6C",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1520,
+   "cylinders": 6,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "torqueNm": 138.7,
+   "weightKg": 327,
+   "dryWeightKg": 300,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1690,
+   "tankL": 20,
+   "topSpeedKmh": 180
+  },
+  "registrations": 455,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Valkyrie",
+    "url": "https://en.wikipedia.org/wiki/Honda_Valkyrie",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda F6C",
+    "url": "https://de.wikipedia.org/wiki/Honda_F6C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda Valkyrie",
+    "url": "https://es.wikipedia.org/wiki/Honda_Valkyrie",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・ワルキューレ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BB%E3%83%AF%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gyro-canopy-1990",
+  "brand": "Honda",
+  "model": "Gyro Canopy",
+  "yearFrom": 1990,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "weightKg": 136,
+   "dryWeightKg": 129,
+   "seatHeightMm": 700
+  },
+  "photo": {
+   "file": "honda-gyrocanopy.webp",
+   "author": "Vasconium",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pizza_Hut_Honda_Gyro_Canopy_2017_(34435836620).jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Gyro",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gyro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-jade-1991",
+  "brand": "Honda",
+  "model": "Jade",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 161,
+   "dryWeightKg": 146,
+   "seatHeightMm": 780,
+   "tankL": 14
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Jade (motorcycle)",
+    "url": "https://en.wikipedia.org/wiki/Honda_Jade_(motorcycle)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-joker-1996",
+  "brand": "Honda",
+  "model": "Joker",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Joker",
+    "url": "https://en.wikipedia.org/wiki/Honda_Joker",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-mbx80-1990",
+  "brand": "Honda",
+  "model": "MBX80",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 79,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 7,
+   "weightKg": 108,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 90
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "honda-mbx80.webp",
+   "author": "Ultraschall",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_MBX80_Heckansicht.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda MBX 80",
+    "url": "https://de.wikipedia.org/wiki/Honda_MBX_80",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-mtx80r-1990",
+  "brand": "Honda",
+  "model": "MTX80R",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 79,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 110,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nighthawk-250-1992",
+  "brand": "Honda",
+  "model": "Nighthawk 250",
+  "yearFrom": 1992,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 234,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "seatHeightMm": 745,
+   "tankL": 16
+  },
+  "photo": {
+   "file": "honda-nighthawk250.webp",
+   "author": "dave_7 from Canada",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Honda_Nighthawk_250_(30887998956).jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Nighthawk 250",
+    "url": "https://en.wikipedia.org/wiki/Honda_Nighthawk_250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ns-1-1992",
+  "brand": "Honda",
+  "model": "NS-1",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 74,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 110,
+   "wheelbaseMm": 1310,
+   "topSpeedKmh": 110
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "honda-ns1.webp",
+   "author": "Alpha arion",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_NS-1.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nsr125r-1990",
+  "brand": "Honda",
+  "model": "NSR125R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 21,
+   "weightKg": 147,
+   "dryWeightKg": 136,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1350,
+   "tankL": 13,
+   "topSpeedKmh": 170
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "honda-nsr125r.webp",
+   "author": "Xertoz",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NSR_125R_-98.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NSR125",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NSR 125 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_NSR_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nsr125r-1996",
+  "brand": "Honda",
+  "model": "NSR125R",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 21,
+   "weightKg": 134,
+   "wheelbaseMm": 1360,
+   "topSpeedKmh": 80
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "honda-nsr125r.webp",
+   "author": "Xertoz",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NSR_125R_-98.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NSR125",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NSR 125 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_NSR_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nsr125r-1997",
+  "brand": "Honda",
+  "model": "NSR125R",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 21,
+   "weightKg": 136,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 150
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "honda-nsr125r.webp",
+   "author": "Xertoz",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NSR_125R_-98.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NSR125",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NSR 125 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_NSR_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nsr125r-1999",
+  "brand": "Honda",
+  "model": "NSR125R",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 21,
+   "weightKg": 144,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 125
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "honda-nsr125r.webp",
+   "author": "Xertoz",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NSR_125R_-98.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NSR125",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NSR 125 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_NSR_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nsr250r-1990",
+  "brand": "Honda",
+  "model": "NSR250R",
+  "yearFrom": 1990,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 34,
+   "torqueNm": 35.3,
+   "weightKg": 157,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1360,
+   "tankL": 16,
+   "priceEur": 5199
+  },
+  "registrations": 34,
+  "photo": {
+   "file": "honda-nsr250r.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NSR250R_in_the_Honda_Collection_Hall..JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NSR250",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・NSR250R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBNSR250R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nt650-hawk-gt-1990",
+  "brand": "Honda",
+  "model": "NT650 Hawk GT",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 188,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NT650",
+    "url": "https://en.wikipedia.org/wiki/Honda_NT650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nt650-hawk-gt-1991",
+  "brand": "Honda",
+  "model": "NT650 Hawk GT",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 60,
+   "weightKg": 191,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 208,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NT650",
+    "url": "https://en.wikipedia.org/wiki/Honda_NT650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nt650v-deauville-1998",
+  "brand": "Honda",
+  "model": "NT650V Deauville",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 41,
+   "weightKg": 247,
+   "dryWeightKg": 228,
+   "seatHeightMm": 814,
+   "wheelbaseMm": 1480,
+   "tankL": 19.5,
+   "topSpeedKmh": 184
+  },
+  "registrations": 1966,
+  "photo": {
+   "file": "honda-nt650vdeauville.webp",
+   "author": "Castielli",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Deauville_NT650V_Castielli.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda Deauville",
+    "url": "https://fr.wikipedia.org/wiki/Honda_Deauville",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NT 650 V Deauville",
+    "url": "https://de.wikipedia.org/wiki/Honda_NT_650_V_Deauville",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ntv650-revere-1990",
+  "brand": "Honda",
+  "model": "NTV650 Revere",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 42,
+   "weightKg": 218,
+   "dryWeightKg": 188,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 166
+  },
+  "registrations": 826,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda NTV 650",
+    "url": "https://fr.wikipedia.org/wiki/Honda_NTV_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NTV",
+    "url": "https://de.wikipedia.org/wiki/Honda_NTV",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ntv650-revere-1996",
+  "brand": "Honda",
+  "model": "NTV650 Revere",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 42,
+   "weightKg": 206,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 180
+  },
+  "registrations": 169,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda NTV 650",
+    "url": "https://fr.wikipedia.org/wiki/Honda_NTV_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NTV",
+    "url": "https://de.wikipedia.org/wiki/Honda_NTV",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nx250-1990",
+  "brand": "Honda",
+  "model": "NX250",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 19,
+   "weightKg": 132,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 137
+  },
+  "registrations": 144,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NX250",
+    "url": "https://en.wikipedia.org/wiki/Honda_NX250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nx250-1993",
+  "brand": "Honda",
+  "model": "NX250",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 239,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 140,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 132
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nx650-dominator-1990",
+  "brand": "Honda",
+  "model": "NX650 Dominator",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 167,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 160
+  },
+  "registrations": 62,
+  "photo": {
+   "file": "honda-nx650dominator.webp",
+   "author": "ElMariott",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_NX650_DOMINATOR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NX650 Dominator",
+    "url": "https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda NX 650 Dominator",
+    "url": "https://fr.wikipedia.org/wiki/Honda_NX_650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NX 650 Dominator",
+    "url": "https://de.wikipedia.org/wiki/Honda_NX_650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nx650-dominator-1991",
+  "brand": "Honda",
+  "model": "NX650 Dominator",
+  "yearFrom": 1991,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 32,
+   "torqueNm": 53,
+   "weightKg": 168,
+   "dryWeightKg": 152,
+   "seatHeightMm": 871,
+   "wheelbaseMm": 1440,
+   "tankL": 12.9,
+   "topSpeedKmh": 158
+  },
+  "registrations": 466,
+  "photo": {
+   "file": "honda-nx650dominator.webp",
+   "author": "ElMariott",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_NX650_DOMINATOR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda NX650 Dominator",
+    "url": "https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda NX 650 Dominator",
+    "url": "https://fr.wikipedia.org/wiki/Honda_NX_650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NX 650 Dominator",
+    "url": "https://de.wikipedia.org/wiki/Honda_NX_650_Dominator",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-pantheon-125-1998",
+  "brand": "Honda",
+  "model": "Pantheon 125",
+  "yearFrom": 1998,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.6,
+   "finalDrive": "belt",
+   "dryWeightKg": 149,
+   "tankL": 9.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Pantheon",
+    "url": "https://en.wikipedia.org/wiki/Honda_Pantheon",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-pantheon-150-1998",
+  "brand": "Honda",
+  "model": "Pantheon 150",
+  "yearFrom": 1998,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 12,
+   "weightKg": 169,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 106
+  },
+  "registrations": 54,
+  "photo": {
+   "file": "honda-pantheon150.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Honda_Pantheon_150_ABS.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-pc800-pacific-coast-1990",
+  "brand": "Honda",
+  "model": "PC800 Pacific Coast",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 800,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 42,
+   "weightKg": 289,
+   "wheelbaseMm": 1560,
+   "tankL": 16
+  },
+  "registrations": 384,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Pacific Coast",
+    "url": "https://en.wikipedia.org/wiki/Honda_Pacific_Coast",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda PC 800",
+    "url": "https://de.wikipedia.org/wiki/Honda_PC_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-rvf400r-1994",
+  "brand": "Honda",
+  "model": "RVF400R",
+  "yearFrom": 1994,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 39,
+   "weightKg": 190,
+   "dryWeightKg": 165,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 185
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda RVF400",
+    "url": "https://en.wikipedia.org/wiki/Honda_RVF400",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda RVF 400",
+    "url": "https://de.wikipedia.org/wiki/Honda_RVF_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-rvf750r-1994",
+  "brand": "Honda",
+  "model": "RVF750R",
+  "yearFrom": 1994,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 88,
+   "torqueNm": 75,
+   "weightKg": 215,
+   "dryWeightKg": 189,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1410,
+   "tankL": 18
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "honda-rvf750r.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995_Honda_RVF750R_RC45.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda RVF750 RC45",
+    "url": "https://en.wikipedia.org/wiki/Honda_RVF750_RC45",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda RVF750 RC45",
+    "url": "https://fr.wikipedia.org/wiki/Honda_RVF750_RC45",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda RVF 750",
+    "url": "https://de.wikipedia.org/wiki/Honda_RVF_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-sfx50-1995",
+  "brand": "Honda",
+  "model": "SFX50",
+  "yearFrom": 1995,
+  "yearTo": 2004,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "finalDrive": "belt",
+   "dryWeightKg": 71,
+   "seatHeightMm": 755,
+   "tankL": 6
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda SFX50",
+    "url": "https://en.wikipedia.org/wiki/Honda_SFX50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-sh50-1996",
+  "brand": "Honda",
+  "model": "SH50",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "dryWeightKg": 84,
+   "seatHeightMm": 763,
+   "tankL": 6.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda SH50",
+    "url": "https://en.wikipedia.org/wiki/Honda_SH50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-slr650-1996",
+  "brand": "Honda",
+  "model": "SLR650",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 29,
+   "weightKg": 168,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 145
+  },
+  "registrations": 154,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda SLR 650",
+    "url": "https://de.wikipedia.org/wiki/Honda_SLR_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-st1100-pan-european-1990",
+  "brand": "Honda",
+  "model": "ST1100 Pan European",
+  "yearFrom": 1990,
+  "yearTo": 2003,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1084,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 74,
+   "torqueNm": 107.1,
+   "weightKg": 317,
+   "dryWeightKg": 288,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1560,
+   "tankL": 28,
+   "topSpeedKmh": 217
+  },
+  "registrations": 4159,
+  "photo": {
+   "file": "honda-st1100paneuropean.webp",
+   "author": "www.mgaylard.co.uk and thanks for looking",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_ST1100_Pan-European.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda ST series",
+    "url": "https://en.wikipedia.org/wiki/Honda_ST_series",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda ST 1100 Pan European",
+    "url": "https://de.wikipedia.org/wiki/Honda_ST_1100_Pan_European",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-super-dio-af27-series-1991",
+  "brand": "Honda",
+  "model": "Super Dio AF27 Series",
+  "yearFrom": 1991,
+  "yearTo": 2001,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "weightKg": 68,
+   "dryWeightKg": 63,
+   "seatHeightMm": 700,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Dio",
+    "url": "https://en.wikipedia.org/wiki/Honda_Dio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-tlr200-1990",
+  "brand": "Honda",
+  "model": "TLR200",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 195,
+   "cylinders": 1,
+   "weightKg": 97,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf1000f-1990",
+  "brand": "Honda",
+  "model": "VF1000F",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 74,
+   "weightKg": 265,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "honda-vf1000f.webp",
+   "author": "Ritzel",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VF_1000_F2_Bold%27or.png"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf1000r-1990",
+  "brand": "Honda",
+  "model": "VF1000R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 90,
+   "weightKg": 272,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "honda-vf1000r.webp",
+   "author": "Rikita",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VF1000R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf1100c-magna-1990",
+  "brand": "Honda",
+  "model": "VF1100C Magna",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1098,
+   "cylinders": 4,
+   "powerKw": 74,
+   "weightKg": 253,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf1100s-sabre-1990",
+  "brand": "Honda",
+  "model": "VF1100S Sabre",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1098,
+   "cylinders": 4,
+   "powerKw": 89,
+   "weightKg": 252,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf500c-magna-1990",
+  "brand": "Honda",
+  "model": "VF500C Magna",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 4,
+   "powerKw": 46,
+   "weightKg": 188,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf700c-magna-1990",
+  "brand": "Honda",
+  "model": "VF700C Magna",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 4,
+   "powerKw": 58,
+   "weightKg": 235,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf700c-magna-1991",
+  "brand": "Honda",
+  "model": "VF700C Magna",
+  "yearFrom": 1991,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 4,
+   "powerKw": 58,
+   "weightKg": 247,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf700c-magna-1992",
+  "brand": "Honda",
+  "model": "VF700C Magna",
+  "yearFrom": 1992,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "cylinders": 4,
+   "powerKw": 58,
+   "weightKg": 235,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf750c-magna-1990",
+  "brand": "Honda",
+  "model": "VF750C Magna",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "powerKw": 79,
+   "weightKg": 251,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 204
+  },
+  "registrations": 301,
+  "photo": {
+   "file": "honda-vf750cmagna.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VF_750_C_Magna_DSCF3948.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vf750c-magna-1993",
+  "brand": "Honda",
+  "model": "VF750C Magna",
+  "yearFrom": 1993,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 65,
+   "torqueNm": 69.6,
+   "weightKg": 249,
+   "seatHeightMm": 711,
+   "wheelbaseMm": 1660,
+   "tankL": 13.6,
+   "topSpeedKmh": 207
+  },
+  "registrations": 548,
+  "photo": {
+   "file": "honda-vf750cmagna.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VF_750_C_Magna_DSCF3948.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Magna",
+    "url": "https://en.wikipedia.org/wiki/Honda_Magna",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VF 750 C",
+    "url": "https://de.wikipedia.org/wiki/Honda_VF_750_C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda Magna",
+    "url": "https://es.wikipedia.org/wiki/Honda_Magna",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vfr400r-1990",
+  "brand": "Honda",
+  "model": "VFR400R",
+  "yearFrom": 1990,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "torqueNm": 39.2,
+   "weightKg": 182,
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1370,
+   "tankL": 15,
+   "topSpeedKmh": 195
+  },
+  "registrations": 119,
+  "photo": {
+   "file": "honda-vfr400r.webp",
+   "author": "Rikita",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR400R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VFR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVFR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vfr750f-1990",
+  "brand": "Honda",
+  "model": "VFR750F",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "torqueNm": 64.7,
+   "weightKg": 246,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1470,
+   "tankL": 18,
+   "topSpeedKmh": 239
+  },
+  "registrations": 2762,
+  "photo": {
+   "file": "honda-vfr750f.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR750F_in_the_Honda_Collection_Hall..JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VFR750F",
+    "url": "https://en.wikipedia.org/wiki/Honda_VFR750F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VFR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVFR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vfr750r-1990",
+  "brand": "Honda",
+  "model": "VFR750R",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 83,
+   "weightKg": 203,
+   "dryWeightKg": 180,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1410,
+   "tankL": 18,
+   "topSpeedKmh": 245
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "honda-vfr750r.webp",
+   "author": "Christof Berger",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR750R_4.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VFR750R",
+    "url": "https://en.wikipedia.org/wiki/Honda_VFR750R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda VFR 750 R RC30",
+    "url": "https://fr.wikipedia.org/wiki/Honda_VFR_750_R_RC30",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VFR 750 R",
+    "url": "https://de.wikipedia.org/wiki/Honda_VFR_750_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vfr800f-1997",
+  "brand": "Honda",
+  "model": "VFR800F",
+  "yearFrom": 1997,
+  "yearTo": 2019,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 782,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 80,
+   "weightKg": 243,
+   "seatHeightMm": 789,
+   "wheelbaseMm": 1460,
+   "co2GKm": 121,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 244,
+   "priceEur": 13304
+  },
+  "registrations": 4195,
+  "photo": {
+   "file": "honda-vfr800f.webp",
+   "author": "Arrivisto",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Honda_VFR800Fi_fuel-injected_sports_tourer_with_gear-driven_cams.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VFR800",
+    "url": "https://en.wikipedia.org/wiki/Honda_VFR800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VFR 800",
+    "url": "https://de.wikipedia.org/wiki/Honda_VFR_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VFR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVFR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/vfr800f-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "honda-vrx400-roadster-1997",
+  "brand": "Honda",
+  "model": "VRX400 Roadster",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 24,
+   "torqueNm": 34.3,
+   "weightKg": 205,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1510,
+   "tankL": 11
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VRXロードスター",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVRX%E3%83%AD%E3%83%BC%E3%83%89%E3%82%B9%E3%82%BF%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100-shadow-1990",
+  "brand": "Honda",
+  "model": "VT1100 Shadow",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 49,
+   "weightKg": 262,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 201,
+  "photo": {
+   "file": "honda-vt1100shadow.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0743.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100-shadow-1991",
+  "brand": "Honda",
+  "model": "VT1100 Shadow",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 39,
+   "weightKg": 262,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 883,
+  "photo": {
+   "file": "honda-vt1100shadow.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0743.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100-shadow-1997",
+  "brand": "Honda",
+  "model": "VT1100 Shadow",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 267,
+   "wheelbaseMm": 1650
+  },
+  "registrations": 28,
+  "photo": {
+   "file": "honda-vt1100shadow.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0743.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100-shadow-1998",
+  "brand": "Honda",
+  "model": "VT1100 Shadow",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 306,
+   "wheelbaseMm": 1680
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "honda-vt1100shadow.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0743.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100c2-shadow-1995",
+  "brand": "Honda",
+  "model": "VT1100C2 Shadow",
+  "yearFrom": 1995,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 277,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 172
+  },
+  "registrations": 1411,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt1100c3-shadow-1998",
+  "brand": "Honda",
+  "model": "VT1100C3 Shadow",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1099,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 306,
+   "wheelbaseMm": 1680,
+   "topSpeedKmh": 152
+  },
+  "registrations": 302,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt125c-shadow-1999",
+  "brand": "Honda",
+  "model": "VT125C Shadow",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 2,
+   "powerKw": 11,
+   "weightKg": 160,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 103
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "honda-vt125cshadow.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT125C_Shadow_JC29.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt250c-1994",
+  "brand": "Honda",
+  "model": "VT250C",
+  "yearFrom": 1994,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "seatHeightMm": 711
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Magna",
+    "url": "https://en.wikipedia.org/wiki/Honda_Magna",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt500c-shadow-1990",
+  "brand": "Honda",
+  "model": "VT500C Shadow",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 491,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 186,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "honda-vt500cshadow.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_500_C_Shadow.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt500ft-ascot-1990",
+  "brand": "Honda",
+  "model": "VT500FT Ascot",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 207,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt600c-shadow-1990",
+  "brand": "Honda",
+  "model": "VT600C Shadow",
+  "yearFrom": 1990,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 583,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 29,
+   "weightKg": 219,
+   "dryWeightKg": 205,
+   "seatHeightMm": 690,
+   "wheelbaseMm": 1600,
+   "tankL": 11,
+   "topSpeedKmh": 158
+  },
+  "registrations": 2291,
+  "photo": {
+   "file": "honda-vt600cshadow.webp",
+   "author": "Galant",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT600C_Shadow_PC21_1994_-_Left_Side.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VT600C",
+    "url": "https://en.wikipedia.org/wiki/Honda_VT600C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VT 600 C",
+    "url": "https://de.wikipedia.org/wiki/Honda_VT_600_C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda VT600C",
+    "url": "https://es.wikipedia.org/wiki/Honda_VT600C",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt700c-shadow-1990",
+  "brand": "Honda",
+  "model": "VT700C Shadow",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 694,
+   "cylinders": 2,
+   "powerKw": 46,
+   "weightKg": 227,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt750c-shadow-1997",
+  "brand": "Honda",
+  "model": "VT750C Shadow",
+  "yearFrom": 1997,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 745,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 33,
+   "weightKg": 253,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 153
+  },
+  "registrations": 1344,
+  "photo": {
+   "file": "honda-vt750cshadow.webp",
+   "author": "Rado Bahna",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_750_C_Shadow_02.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VT 750 C Shadow",
+    "url": "https://de.wikipedia.org/wiki/Honda_VT_750_C_Shadow",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt750c-shadow-1999",
+  "brand": "Honda",
+  "model": "VT750C Shadow",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 745,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 33,
+   "weightKg": 241,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 164
+  },
+  "registrations": 964,
+  "photo": {
+   "file": "honda-vt750cshadow.webp",
+   "author": "Rado Bahna",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_750_C_Shadow_02.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VT 750 C Shadow",
+    "url": "https://de.wikipedia.org/wiki/Honda_VT_750_C_Shadow",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vt800c-shadow-1990",
+  "brand": "Honda",
+  "model": "VT800C Shadow",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 800,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 232,
+   "wheelbaseMm": 1610
+  },
+  "registrations": 199,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vtr1000f-firestorm-1997",
+  "brand": "Honda",
+  "model": "VTR1000F Firestorm",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "torqueNm": 88,
+   "weightKg": 214,
+   "dryWeightKg": 193,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1430,
+   "tankL": 16,
+   "topSpeedKmh": 248
+  },
+  "registrations": 1219,
+  "photo": {
+   "file": "honda-vtr1000ffirestorm.webp",
+   "author": "Vauxford",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Honda_VTR_1000F_Firestorm.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VTR1000F",
+    "url": "https://en.wikipedia.org/wiki/Honda_VTR1000F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda VTR 1000 F",
+    "url": "https://fr.wikipedia.org/wiki/Honda_VTR_1000_F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VTR 1000 F",
+    "url": "https://de.wikipedia.org/wiki/Honda_VTR_1000_F",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VTR1000F",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVTR1000F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vtr250-1990",
+  "brand": "Honda",
+  "model": "VTR250",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 31,
+   "weightKg": 151,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 45,
+  "photo": {
+   "file": "honda-vtr250.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_VTR250_2003_Pearl_Shining_Yellow.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VTR250",
+    "url": "https://en.wikipedia.org/wiki/Honda_VTR250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-vtr250-1999",
+  "brand": "Honda",
+  "model": "VTR250",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "chain",
+   "powerKw": 24,
+   "weightKg": 154,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "honda-vtr250.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_VTR250_2003_Pearl_Shining_Yellow.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda VTR250",
+    "url": "https://en.wikipedia.org/wiki/Honda_VTR250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-wave-series-1995",
+  "brand": "Honda",
+  "model": "Wave series",
+  "yearFrom": 1995,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cooling": "air",
+   "dryWeightKg": 101
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Wave series",
+    "url": "https://en.wikipedia.org/wiki/Honda_Wave_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-x11-1999",
+  "brand": "Honda",
+  "model": "X11",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1137,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "torqueNm": 116,
+   "weightKg": 253,
+   "dryWeightKg": 221,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1500,
+   "tankL": 22,
+   "topSpeedKmh": 251
+  },
+  "registrations": 134,
+  "photo": {
+   "file": "honda-x11.webp",
+   "author": "Zdefla",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB1100_SF_-_X11.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda X11",
+    "url": "https://en.wikipedia.org/wiki/Honda_X11",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda X11",
+    "url": "https://fr.wikipedia.org/wiki/Honda_X11",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda X11",
+    "url": "https://de.wikipedia.org/wiki/Honda_X11",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・X11",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBX11",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-x4-1997",
+  "brand": "Honda",
+  "model": "X4",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1284,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 277,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda X4",
+    "url": "https://en.wikipedia.org/wiki/Honda_X4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda X4",
+    "url": "https://de.wikipedia.org/wiki/Honda_X4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-x4-1998",
+  "brand": "Honda",
+  "model": "X4",
+  "yearFrom": 1998,
+  "yearTo": 2005,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1284,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 277,
+   "seatHeightMm": 730,
+   "wheelbaseMm": 1670,
+   "tankL": 15,
+   "topSpeedKmh": 215
+  },
+  "registrations": 84,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda X4",
+    "url": "https://en.wikipedia.org/wiki/Honda_X4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda X4",
+    "url": "https://de.wikipedia.org/wiki/Honda_X4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xbr500-1990",
+  "brand": "Honda",
+  "model": "XBR500",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 184,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 148
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "honda-xbr500.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XBR500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xl1000v-varadero-1999",
+  "brand": "Honda",
+  "model": "XL1000V Varadero",
+  "yearFrom": 1999,
+  "yearTo": 2008,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 69,
+   "torqueNm": 98,
+   "weightKg": 277,
+   "dryWeightKg": 244,
+   "seatHeightMm": 838,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 200,
+   "priceEur": 12642
+  },
+  "registrations": 2313,
+  "photo": {
+   "file": "honda-xl1000vvaradero.webp",
+   "author": "S de Santi",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XL1000V_Varadero_side_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda XL1000V Varadero",
+    "url": "https://en.wikipedia.org/wiki/Honda_XL1000V_Varadero",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda Varadero",
+    "url": "https://fr.wikipedia.org/wiki/Honda_Varadero",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda XL 1000 V Varadero",
+    "url": "https://de.wikipedia.org/wiki/Honda_XL_1000_V_Varadero",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・XL1000V バラデロ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBXL1000V_%E3%83%90%E3%83%A9%E3%83%87%E3%83%AD",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xl600r-1990",
+  "brand": "Honda",
+  "model": "XL600R",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 591,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 162,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "honda-xl600r.webp",
+   "author": "Andrea Marchisio",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XL_600_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xl600v-transalp-1990",
+  "brand": "Honda",
+  "model": "XL600V Transalp",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 583,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 40,
+   "weightKg": 201,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 168
+  },
+  "registrations": 114,
+  "photo": {
+   "file": "honda-xl600vtransalp.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Transalp_XL600V,_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Transalp",
+    "url": "https://en.wikipedia.org/wiki/Honda_Transalp",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda Transalp",
+    "url": "https://es.wikipedia.org/wiki/Honda_Transalp",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xl600v-transalp-1991",
+  "brand": "Honda",
+  "model": "XL600V Transalp",
+  "yearFrom": 1991,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 583,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 37,
+   "weightKg": 201,
+   "wheelbaseMm": 1510,
+   "tankL": 18,
+   "topSpeedKmh": 168
+  },
+  "registrations": 2274,
+  "photo": {
+   "file": "honda-xl600vtransalp.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Transalp_XL600V,_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Transalp",
+    "url": "https://en.wikipedia.org/wiki/Honda_Transalp",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda Transalp",
+    "url": "https://es.wikipedia.org/wiki/Honda_Transalp",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr250r-1990",
+  "brand": "Honda",
+  "model": "XR250R",
+  "yearFrom": 1990,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 17,
+   "weightKg": 118,
+   "dryWeightKg": 109,
+   "seatHeightMm": 925,
+   "wheelbaseMm": 1420,
+   "tankL": 9
+  },
+  "registrations": 114,
+  "photo": {
+   "file": "honda-xr250r.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_XR250R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda XR250R and XR250L",
+    "url": "https://en.wikipedia.org/wiki/Honda_XR250R_and_XR250L",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr400r-1996",
+  "brand": "Honda",
+  "model": "XR400R",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr400r-1998",
+  "brand": "Honda",
+  "model": "XR400R",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "weightKg": 140,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 126
+  },
+  "registrations": 121,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr600r-1990",
+  "brand": "Honda",
+  "model": "XR600R",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 591,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 126
+  },
+  "registrations": 255,
+  "photo": {
+   "file": "honda-xr600r.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XR600R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr600r-1992",
+  "brand": "Honda",
+  "model": "XR600R",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 591,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 254,
+  "photo": {
+   "file": "honda-xr600r.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XR600R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr650l-1993",
+  "brand": "Honda",
+  "model": "XR650L",
+  "yearFrom": 1993,
+  "yearTo": 1996,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "cooling": "air",
+   "powerKw": 32,
+   "weightKg": 158,
+   "seatHeightMm": 940,
+   "wheelbaseMm": 1470,
+   "tankL": 10.6,
+   "topSpeedKmh": 160
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "honda-xr650l.webp",
+   "author": "steve lyon",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Honda_XR650L_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda XR650L",
+    "url": "https://en.wikipedia.org/wiki/Honda_XR650L",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xrv650-africa-twin-1990",
+  "brand": "Honda",
+  "model": "XRV650 Africa Twin",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 217,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 165
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xrv750-africa-twin-1990",
+  "brand": "Honda",
+  "model": "XRV750 Africa Twin",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 742,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "torqueNm": 62.7,
+   "weightKg": 212,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1570,
+   "tankL": 23,
+   "topSpeedKmh": 174
+  },
+  "registrations": 969,
+  "photo": {
+   "file": "honda-xrv750africatwin.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XRV_750_Africa_Twin_2000_(14822413942).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda XRV750",
+    "url": "https://en.wikipedia.org/wiki/Honda_XRV750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda XRV 750 Africa Twin",
+    "url": "https://fr.wikipedia.org/wiki/Honda_XRV_750_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda XRV 750 Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_XRV_750_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xrv750-africa-twin-1997",
+  "brand": "Honda",
+  "model": "XRV750 Africa Twin",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 742,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "torqueNm": 62.7,
+   "weightKg": 229,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1570,
+   "tankL": 23,
+   "topSpeedKmh": 174
+  },
+  "registrations": 579,
+  "photo": {
+   "file": "honda-xrv750africatwin.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XRV_750_Africa_Twin_2000_(14822413942).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda XRV750",
+    "url": "https://en.wikipedia.org/wiki/Honda_XRV750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda XRV 750 Africa Twin",
+    "url": "https://fr.wikipedia.org/wiki/Honda_XRV_750_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda XRV 750 Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_XRV_750_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

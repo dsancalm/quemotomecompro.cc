@@ -1,0 +1,49 @@
+[
+ {
+  "id": "gas-gas-contact-250-1994",
+  "brand": "Gas Gas",
+  "model": "Contact 250",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 238,
+   "cylinders": 1,
+   "weightKg": 87,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-contact-270-1997",
+  "brand": "Gas Gas",
+  "model": "Contact 270",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 258,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 91,
+   "wheelbaseMm": 1340
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

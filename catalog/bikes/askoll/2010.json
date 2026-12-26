@@ -1,0 +1,71 @@
+[
+ {
+  "id": "askoll-es3-2017",
+  "brand": "Askoll",
+  "model": "eS3",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1245,
+   "rangeKm": 96
+  },
+  "registrations": 191,
+  "photo": {
+   "file": "askoll-es3.webp",
+   "author": "Kattesmile2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Askoll_ES3_Cannes.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "askoll-es3-evo-2019",
+  "brand": "Askoll",
+  "model": "eS3 Evo",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1245,
+   "rangeKm": 96
+  },
+  "registrations": 43,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "askoll-espro-70-2017",
+  "brand": "Askoll",
+  "model": "eSpro 70",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1245,
+   "rangeKm": 96
+  },
+  "registrations": 126,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

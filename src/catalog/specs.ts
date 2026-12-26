@@ -49,6 +49,7 @@ const SPECS: SpecFormat = {
   wheelbaseMm: { label: 'Distancia entre ejes', format: withUnit('mm') },
   tankL: { label: 'Depósito', format: withUnit('l') },
   consumptionL100Km: { label: 'Consumo', format: withUnit('l/100 km') },
+  co2GKm: { label: 'CO₂ homologado', format: withUnit('g/km') },
   rangeKm: { label: 'Autonomía', format: withUnit('km') },
   topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
   abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
@@ -84,6 +85,7 @@ export const GASOLINE_ONLY: (keyof Specs)[] = [
   'engineLayout',
   'tankL',
   'consumptionL100Km',
+  'co2GKm',
 ];
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];

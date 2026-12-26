@@ -1,0 +1,687 @@
+[
+ {
+  "id": "suzuki-address-125-2023",
+  "brand": "Suzuki",
+  "model": "Address 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6.4,
+   "weightKg": 105,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1265,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9,
+   "topSpeedKmh": 88,
+   "priceEur": 2699
+  },
+  "registrations": 1068,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/address-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-avenis-125-2023",
+  "brand": "Suzuki",
+  "model": "Avenis 125",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.4,
+   "weightKg": 107,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1265,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 306,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/avenis-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-400-2022",
+  "brand": "Suzuki",
+  "model": "Burgman 400",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 400,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 21.5,
+   "weightKg": 218,
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1580,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 132,
+   "priceEur": 8699
+  },
+  "registrations": 821,
+  "photo": {
+   "file": "suzuki-burgman400.webp",
+   "author": "Gunnar Richter Namenlos.net",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Burgman_400.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・バーグマン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B0%E3%83%9E%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/burgman-400",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-burgman-street-125ex-2023",
+  "brand": "Suzuki",
+  "model": "Burgman Street 125EX",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.1,
+   "weightKg": 112,
+   "wheelbaseMm": 1290,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 1590,
+  "photo": {
+   "file": "suzuki-burgmanstreet125ex.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-dr-z4s-dr-z4sm-2025",
+  "brand": "Suzuki",
+  "model": "DR-Z4S / DR-Z4SM",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 151,
+   "wheelbaseMm": 1490,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 139,
+   "priceEur": 9699
+  },
+  "registrations": 349,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-8s-gsx-8r-2023",
+  "brand": "Suzuki",
+  "model": "GSX-8S / GSX-8R",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 776,
+   "cylinders": 2,
+   "powerKw": 61,
+   "weightKg": 202,
+   "wheelbaseMm": 1465,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 210,
+   "priceEur": 9699
+  },
+  "registrations": 2422,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-8t-2025",
+  "brand": "Suzuki",
+  "model": "GSX-8T",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 776,
+   "cylinders": 2,
+   "powerKw": 61,
+   "weightKg": 201,
+   "wheelbaseMm": 1470,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 210,
+   "priceEur": 10699
+  },
+  "registrations": 201,
+  "photo": {
+   "file": "suzuki-gsx8t.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8T_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-r1000-2026",
+  "brand": "Suzuki",
+  "model": "GSX-R1000",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 143.5,
+   "weightKg": 203,
+   "wheelbaseMm": 1420,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 295,
+   "priceEur": 21599
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): スズキ・GSX-R1000",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s1000gt-2022",
+  "brand": "Suzuki",
+  "model": "GSX-S1000GT",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 112,
+   "weightKg": 226,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1460,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 240,
+   "priceEur": 16099
+  },
+  "registrations": 995,
+  "photo": {
+   "file": "suzuki-gsxs1000gt.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-S1000GT_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-s1000gt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s1000gx-2023",
+  "brand": "Suzuki",
+  "model": "GSX-S1000GX",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 112,
+   "weightKg": 232,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1470,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 215,
+   "priceEur": 18100
+  },
+  "registrations": 673,
+  "photo": {
+   "file": "suzuki-gsxs1000gx.webp",
+   "author": "BernardVisagie",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-S1000GX_-_Side_View.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-s1000gx",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s950-2021",
+  "brand": "Suzuki",
+  "model": "GSX-S950",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 214,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1460,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 210,
+   "priceEur": 10599
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-s950",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-gsx-s950-2022",
+  "brand": "Suzuki",
+  "model": "GSX-S950",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 214,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1460,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 210,
+   "priceEur": 10999
+  },
+  "registrations": 422,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-s950",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-sv-7gx-2026",
+  "brand": "Suzuki",
+  "model": "SV-7GX",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 645,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 211,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1445,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 190,
+   "priceEur": 9399
+  },
+  "registrations": 344,
+  "photo": {
+   "file": "suzuki-sv7gx.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_SV-7_GX_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/sv-7gx",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-1050-2020",
+  "brand": "Suzuki",
+  "model": "V-Strom 1050",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1037,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 79,
+   "torqueNm": 103,
+   "weightKg": 247,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1555,
+   "tankL": 20,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 205,
+   "priceEur": 15900
+  },
+  "registrations": 2639,
+  "photo": {
+   "file": "suzuki-vstrom1050.webp",
+   "author": "ShunyaIshiwatari",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1050.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 1050",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_1050",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 1050",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_1050",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-800-2023",
+  "brand": "Suzuki",
+  "model": "V-Strom 800",
+  "yearFrom": 2023,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 776,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 62,
+   "torqueNm": 78,
+   "weightKg": 230,
+   "seatHeightMm": 855,
+   "wheelbaseMm": 1570,
+   "tankL": 20,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 190,
+   "priceEur": 12399
+  },
+  "registrations": 561,
+  "photo": {
+   "file": "suzuki-vstrom800.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 800",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 800",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-800-2024",
+  "brand": "Suzuki",
+  "model": "V-Strom 800",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 776,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 62,
+   "torqueNm": 78,
+   "weightKg": 223,
+   "seatHeightMm": 855,
+   "wheelbaseMm": 1515,
+   "tankL": 20,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 192,
+   "priceEur": 11699
+  },
+  "registrations": 2420,
+  "photo": {
+   "file": "suzuki-vstrom800.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 800",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 800",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

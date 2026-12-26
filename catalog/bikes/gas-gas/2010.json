@@ -1,0 +1,701 @@
+[
+ {
+  "id": "gas-gas-ec-2013",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1465,
+   "topSpeedKmh": 87,
+   "priceEur": 8449
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2014",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1465,
+   "priceEur": 6990
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2014-124cc",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1470,
+   "priceEur": 7750
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2014-449cc",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 126,
+   "wheelbaseMm": 1470,
+   "priceEur": 9600
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2015",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 290,
+   "cylinders": 1,
+   "weightKg": 118,
+   "wheelbaseMm": 1465,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
+   "priceEur": 9250
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2015-125cc",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1465,
+   "topSpeedKmh": 65,
+   "priceEur": 7512
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-2018",
+  "brand": "Gas Gas",
+  "model": "EC",
+  "yearFrom": 2018,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 83,
+   "priceEur": 6059
+  },
+  "registrations": 349,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-250-2015",
+  "brand": "Gas Gas",
+  "model": "EC 250",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 115,
+   "wheelbaseMm": 1465,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-250-2018",
+  "brand": "Gas Gas",
+  "model": "EC 250",
+  "yearFrom": 2018,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
+   "priceEur": 6059
+  },
+  "registrations": 134,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-300-2015",
+  "brand": "Gas Gas",
+  "model": "EC 300",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "weightKg": 120,
+   "seatHeightMm": 940,
+   "wheelbaseMm": 1465,
+   "priceEur": 7750
+  },
+  "registrations": 236,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/ec-300-racing-12",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-ec-300-2017",
+  "brand": "Gas Gas",
+  "model": "EC 300",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 83,
+   "priceEur": 6059
+  },
+  "registrations": 610,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-rd-2013",
+  "brand": "Gas Gas",
+  "model": "RD",
+  "yearFrom": 2013,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 90,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-125-2015",
+  "brand": "Gas Gas",
+  "model": "TXT 125",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 69,
+   "wheelbaseMm": 1315
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-125-2016",
+  "brand": "Gas Gas",
+  "model": "TXT 125",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "weightKg": 69,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-125-2017",
+  "brand": "Gas Gas",
+  "model": "TXT 125",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "weightKg": 69,
+   "wheelbaseMm": 1320,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 106,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-2012",
+  "brand": "Gas Gas",
+  "model": "TXT",
+  "yearFrom": 2012,
+  "yearTo": 2020,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 258,
+   "cylinders": 1,
+   "weightKg": 69,
+   "wheelbaseMm": 1305,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-250-2015",
+  "brand": "Gas Gas",
+  "model": "TXT 250",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 1,
+   "weightKg": 69,
+   "wheelbaseMm": 1305
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-250-2016",
+  "brand": "Gas Gas",
+  "model": "TXT 250",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 1,
+   "weightKg": 69,
+   "wheelbaseMm": 1320,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "priceEur": 6049
+  },
+  "registrations": 250,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-280-2015",
+  "brand": "Gas Gas",
+  "model": "TXT 280",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "weightKg": 69,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-280-2016",
+  "brand": "Gas Gas",
+  "model": "TXT 280",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "weightKg": 69,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-280-2017",
+  "brand": "Gas Gas",
+  "model": "TXT 280",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "weightKg": 69,
+   "wheelbaseMm": 1320,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 227,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-300-2015",
+  "brand": "Gas Gas",
+  "model": "TXT 300",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 69,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 217,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gas-gas-txt-300-2017",
+  "brand": "Gas Gas",
+  "model": "TXT 300",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "cylinders": 1,
+   "weightKg": 69,
+   "wheelbaseMm": 1320,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 74,
+   "priceEur": 7093
+  },
+  "registrations": 1196,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

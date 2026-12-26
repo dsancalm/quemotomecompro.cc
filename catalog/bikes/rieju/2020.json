@@ -1,0 +1,652 @@
+[
+ {
+  "id": "rieju-aventura-125-2023",
+  "brand": "Rieju",
+  "model": "Aventura 125",
+  "yearFrom": 2023,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8.9,
+   "weightKg": 145,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1377,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 99,
+   "priceEur": 5256
+  },
+  "registrations": 414,
+  "photo": {
+   "file": "rieju-aventura125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/aventura-125-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-aventura-500-2023",
+  "brand": "Rieju",
+  "model": "Aventura 500",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 471,
+   "cylinders": 2,
+   "powerKw": 31.5,
+   "weightKg": 237,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1470,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 110,
+   "priceEur": 9451
+  },
+  "registrations": 491,
+  "photo": {
+   "file": "rieju-aventura500.webp",
+   "author": "ADVrache155",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_500.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/aventura-500-legend-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-coaster-125-2026",
+  "brand": "Rieju",
+  "model": "Coaster 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10,
+   "weightKg": 181,
+   "wheelbaseMm": 1539,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-coaster-407-2026",
+  "brand": "Rieju",
+  "model": "Coaster 407",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 385,
+   "powerKw": 25.8,
+   "weightKg": 191,
+   "wheelbaseMm": 1542,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "rieju-coaster407.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Coaster_407.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-e-city-2022",
+  "brand": "Rieju",
+  "model": "E-City",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1308,
+   "rangeKm": 60
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-2020",
+  "brand": "Rieju",
+  "model": "MR",
+  "yearFrom": 2020,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 120,
+   "seatHeightMm": 950,
+   "wheelbaseMm": 1475,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 83,
+   "priceEur": 9951
+  },
+  "registrations": 864,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/mr-racing-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-2021",
+  "brand": "Rieju",
+  "model": "MR",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 199,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 69,
+   "priceEur": 9457
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-2024",
+  "brand": "Rieju",
+  "model": "MR",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 81,
+   "priceEur": 9849
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-250-2020",
+  "brand": "Rieju",
+  "model": "MR 250",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 39,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-300-2020",
+  "brand": "Rieju",
+  "model": "MR 300",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 299,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 83,
+   "priceEur": 7937
+  },
+  "registrations": 84,
+  "photo": {
+   "file": "rieju-mr300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR_300i.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-nkd-125-2026",
+  "brand": "Rieju",
+  "model": "NKD 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 150,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1376,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 110,
+   "priceEur": 3974
+  },
+  "registrations": 906,
+  "photo": {
+   "file": "rieju-nkd125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_NKD_125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/nkd-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-nkx-125-2026",
+  "brand": "Rieju",
+  "model": "NKX 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 150,
+   "wheelbaseMm": 1376,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "rieju-nkx125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_NKX_125_concept.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-rally-307-2025",
+  "brand": "Rieju",
+  "model": "Rally 307",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 23.3,
+   "weightKg": 159,
+   "wheelbaseMm": 1450,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 128,
+   "priceEur": 5374
+  },
+  "registrations": 2405,
+  "photo": {
+   "file": "rieju-rally307.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_Rally_307.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-ray-7-7-2025",
+  "brand": "Rieju",
+  "model": "Ray 7.7",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1452,
+   "rangeKm": 154
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-x-over-125-2026",
+  "brand": "Rieju",
+  "model": "X-Over 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.8,
+   "weightKg": 166,
+   "wheelbaseMm": 1490,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-x-over-357-2026",
+  "brand": "Rieju",
+  "model": "X-Over 357",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 330,
+   "powerKw": 22,
+   "weightKg": 191,
+   "wheelbaseMm": 1520,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 84,
+  "photo": {
+   "file": "rieju-xover357.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_X-Over_357_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-xplora-557-2025",
+  "brand": "Rieju",
+  "model": "Xplora 557",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "powerKw": 35,
+   "weightKg": 231,
+   "wheelbaseMm": 1505,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 52,
+  "photo": {
+   "file": "rieju-xplora557.webp",
+   "author": "ADVrache155",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Xplora_557.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-xplora-557-x-2026",
+  "brand": "Rieju",
+  "model": "Xplora 557 X",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 554,
+   "powerKw": 35,
+   "weightKg": 238,
+   "wheelbaseMm": 1505,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-xplora-707-2025",
+  "brand": "Rieju",
+  "model": "Xplora 707",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "powerKw": 51.5,
+   "weightKg": 243,
+   "wheelbaseMm": 1505,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 120,
+  "photo": {
+   "file": "rieju-xplora707.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Xplora_707_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-xplora-707-s-2026",
+  "brand": "Rieju",
+  "model": "Xplora 707 S",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 698,
+   "powerKw": 51.5,
+   "weightKg": 236,
+   "wheelbaseMm": 1505,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

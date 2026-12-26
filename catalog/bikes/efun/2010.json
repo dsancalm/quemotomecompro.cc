@@ -1,0 +1,104 @@
+[
+ {
+  "id": "efun-lipo-70-2019",
+  "brand": "Efun",
+  "model": "Lipo 70",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 105
+  },
+  "registrations": 186,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-m6-70-2019",
+  "brand": "Efun",
+  "model": "M6 70",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1530,
+   "rangeKm": 58
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-pulse-2018",
+  "brand": "Efun",
+  "model": "Pulse",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 134
+  },
+  "registrations": 153,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-puma-2019",
+  "brand": "Efun",
+  "model": "Puma",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1530,
+   "rangeKm": 220
+  },
+  "registrations": 553,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-pusa-90-2019",
+  "brand": "Efun",
+  "model": "Pusa 90",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 82
+  },
+  "registrations": 1237,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "id": "husaberg-enduro-600-1990",
+  "brand": "Husaberg",
+  "model": "ENDURO 600",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 502,
+   "cylinders": 1,
+   "powerKw": 37,
+   "weightKg": 116,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

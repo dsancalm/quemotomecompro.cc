@@ -1,0 +1,178 @@
+[
+ {
+  "id": "peugeot-geopolis-2007",
+  "brand": "Peugeot",
+  "model": "Geopolis",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 168,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 121
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "peugeot-geopolis.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Geopolis.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-ludix-2004",
+  "brand": "Peugeot",
+  "model": "Ludix",
+  "yearFrom": 2004,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Peugeot Ludix",
+    "url": "https://en.wikipedia.org/wiki/Peugeot_Ludix",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-s2a-2003",
+  "brand": "Peugeot",
+  "model": "S2A",
+  "yearFrom": 2003,
+  "yearTo": 2012,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 101,
+   "wheelbaseMm": 1250,
+   "priceEur": 1499
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-2006",
+  "brand": "Peugeot",
+  "model": "Satelis",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 169,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 121,
+   "priceEur": 4964
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-2006-125cc",
+  "brand": "Peugeot",
+  "model": "Satelis",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 169,
+   "seatHeightMm": 784,
+   "wheelbaseMm": 1500,
+   "tankL": 13.5,
+   "topSpeedKmh": 108
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Peugeot Satelis Compressor",
+    "url": "https://en.wikipedia.org/wiki/Peugeot_Satelis_Compressor",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-satelis-2008",
+  "brand": "Peugeot",
+  "model": "Satelis",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 222,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 160,
+   "priceEur": 5854
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

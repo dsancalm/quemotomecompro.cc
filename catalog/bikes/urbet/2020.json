@@ -1,0 +1,22 @@
+[
+ {
+  "id": "urbet-gyd2000-a-2020",
+  "brand": "Urbet",
+  "model": "GYD2000-A",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1340,
+   "rangeKm": 80
+  },
+  "registrations": 433,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]
