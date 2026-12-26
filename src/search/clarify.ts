@@ -84,6 +84,9 @@ const PLAIN: [RegExp, string][] = [
     'solo',
   ],
 
+  // El A2 también vale para las de A1.
+  [/\ba-?1 (?:o|y|u) (?:el )?a-?2\b|\ba-?2 (?:o|y|u) (?:el )?a-?1\b/g, 'a2'],
+
   // Rechazos.
   [/\bjamas\b/g, 'nunca'],
   [/\b(?:apenas|casi (?:no|nunca))\b/g, 'no'],

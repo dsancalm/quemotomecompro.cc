@@ -402,6 +402,7 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['naked, no la usare para viajar', ['Tipo: naked']],
     ['moto con mucho par', ['Mucho par']],
+    ['para el a2 o a1', ['Carnet A2', 'Potencia propia del A2']],
     ['la moto con mas caballos', ['La más potente']],
     ['la moto con menos peso', ['La más ligera']],
     ['menos de mil euros', [`${PRICE}: hasta 1000 €`]],
