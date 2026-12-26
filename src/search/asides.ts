@@ -273,7 +273,16 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(?:si puede ser|preferiblemente|mejor) ([a-z]+),? y si ?no,? (?=(?:una? )?[a-z]+ *(?:$|[,.;|]))/g,
     '$1 o ',
   ],
-  [/(?<!\bde )\bcrucer[oa]s?\b/g, 'custom'],
+  // Los años de la moto que ya se tiene.
+  [
+    /(?<=\b(?:tengo una|la mia|mi moto)\b(?:(?!\b(?:hij|niet|sobrin|herman|chic|nin)[oa]s?\b)[^|;])*)(?:,|\b(?:que|y))? ?tiene (?:ya )?\d\d? anos\b(?! de)/g,
+    '',
+  ],
+  [
+    /\bcontrol (?:de )?velocidad(?: (?:de )?crucero)?\b|\bcrucero adaptativo\b|\bcruise control\b/g,
+    'control de crucero',
+  ],
+  [/(?<!\b(?:de|control|velocidad|ritmo|marcha) )\bcrucer[oa]s?\b/g, 'custom'],
   [
     /\b(?:del|con el|en el) (?:mismo )?(?:estilo|rollo|corte) de (?=(?:la|una) )/g,
     'como ',

@@ -751,6 +751,71 @@ describe('de quien cuenta su caso', () => {
   });
 });
 
+describe('la misma palabra no siempre dice lo mismo', () => {
+  const YEAR = new Date().getFullYear();
+
+  it('la X que cierra el nombre de una moto no la compara con lo que sigue', () => {
+    const catalog = [...testBikes, like('Honda', 'NC750X', { yearTo: 2026 })];
+    for (const [query, wanted] of [
+      ['nc 750 x de 2024', 'Año 2024'],
+      ['nc 750 x por 6000 euros', 'hasta 6000 €'],
+      ['nc 750 x desde 2024', 'Desde 2024'],
+      ['nc 750 x usada 2024', 'Año 2024'],
+    ] as const) {
+      const { criteria } = recommend(query, catalog);
+      expect(criteria).toContain('Modelo: «nc 750 x»');
+      expect(criteria.join()).toContain(wanted);
+    }
+    expect(answer('z900 x cb 650 r', catalog).kind).toBe('comparison');
+  });
+
+  it('la velocidad y el control de crucero no piden una custom', () => {
+    for (const cruise of [
+      'con control crucero',
+      'con control de velocidad',
+      'con crucero adaptativo',
+      'a velocidad crucero',
+      'a ritmo crucero',
+    ])
+      expect(criteriaFor(`una trail ${cruise}`)).toEqual(['Tipo: trail']);
+    expect(criteriaFor('una crucero')).toEqual(['Tipo: custom']);
+  });
+
+  it('los años son de la moto si no se nombra a nadie', () => {
+    for (const query of [
+      'z900 que tenga 5 años',
+      'z900 de 5 años',
+      'yamaha que tenga 5 años',
+      'scooter de 300 que tenga 5 años',
+    ])
+      expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
+    for (const query of [
+      'moto para un niño que tenga 8 años',
+      'moto para cuando mi hija tenga 14 años',
+    ])
+      expect(criteriaFor(query)).toEqual(['La más ligera']);
+  });
+
+  it('ni los de la moto que ya se tiene ni los de quien mide su altura se buscan', () => {
+    expect(
+      criteriaFor('tengo una z900, tiene 9 años, quiero una trail'),
+    ).toEqual(criteriaFor('tengo una z900, quiero una trail'));
+    expect(criteriaFor('mido 170 con 14 años')).toEqual(
+      criteriaFor('mido 170'),
+    );
+  });
+
+  it('1900 es una cilindrada, o un precio si es un scooter', () => {
+    expect(criteriaFor('custom de 1900')).toEqual(
+      criteriaFor('custom de 1900 cc'),
+    );
+    expect(criteriaFor('scooter hasta 1900')).toEqual(
+      criteriaFor('scooter hasta 1900 euros'),
+    );
+    expect(criteriaFor('moto de 1990')).toEqual(['Año 1990']);
+  });
+});
+
 it('pide lo mismo dicho de otra forma', () => {
   const same: [string, string][] = [
     ['trail que no sea mas cara de 10000', 'trail de 10000 euros como mucho'],

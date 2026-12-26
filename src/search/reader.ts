@@ -208,7 +208,7 @@ export class Reader {
             min: 1900 + Number(decade[1] ?? 90),
             max: 1909 + Number(decade[1] ?? 90),
           };
-    const year = '((?:19|20)\\d\\d)(?!\\d)';
+    const year = '((?:19[5-9]|20\\d)\\d)(?!\\d)';
     const between = this.take(
       `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta)(?: (?:el|al|del))?(?: ano)? ?${year}`,
     );

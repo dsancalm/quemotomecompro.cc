@@ -52,7 +52,11 @@ const withoutNicknames = (text: string) =>
     .replace(/\bdl\b(?! ?\d)/g, 'del')
     .replace(/\basta(?= \d)/g, 'hasta')
     .replace(/\b([1-9])oo\b/g, '$100')
-    .replace(/(?<=\d[a-z]*) x (?=[a-z]+[ -]?\d)/g, ' vs ')
+    // Salvo que la X sea de la moto: "CB 500 X de 2019", "NC 750 X usada 2018".
+    .replace(
+      /(?<=\d[a-z]*) x (?!(?:a|al|ano|con|de|del|desde|en|hasta|maximo|minimo|para|por|y)\b|[a-z]+ (?:19|[2-9]\d)\d\d\b)(?=[a-z]+[ -]?\d)/g,
+      ' vs ',
+    )
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')
     .replace(/\bvusc/g, 'busc')
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
