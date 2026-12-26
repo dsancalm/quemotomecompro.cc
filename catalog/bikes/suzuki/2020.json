@@ -635,6 +635,12 @@
    "priceEur": 12399
   },
   "registrations": 561,
+  "photo": {
+   "file": "suzuki-vstrom800de.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(1).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

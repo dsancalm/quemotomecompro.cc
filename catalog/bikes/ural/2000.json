@@ -15,6 +15,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 10,
+  "photo": {
+   "file": "ural-tourist.webp",
+   "author": "Schorle",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ural_cross_tourist_2010.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
