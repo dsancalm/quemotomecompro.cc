@@ -141,6 +141,15 @@ describe('Finder', () => {
     await screen.findByRole('table');
   });
 
+  it('al buscar lleva el foco a los resultados y cierra el teclado del móvil', async () => {
+    start();
+    const box = screen.getByRole('textbox');
+    box.focus();
+    search('z900 vs cb650r');
+    await screen.findByRole('table');
+    expect(document.activeElement?.textContent).toMatch(/^Comparo/);
+  });
+
   it('no busca si solo hay espacios', () => {
     start();
     search('   ');

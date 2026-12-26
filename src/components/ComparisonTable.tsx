@@ -10,13 +10,13 @@ export default function ComparisonTable({ result, bikesUrl }: Props) {
   if (!result.bikes.length) return null;
   return (
     <section
-      className="relative mt-6 overflow-x-auto"
+      className="relative mt-6 scroll-pl-28 overflow-x-auto"
       aria-label="Tabla comparativa"
     >
       <table className="w-full text-left text-sm">
         <thead>
           <tr>
-            <td />
+            <td className="sticky left-0 bg-zinc-950" />
             {result.bikes.map((bike) => (
               <th key={bike.id} scope="col" className="p-2 align-bottom">
                 <a
@@ -36,7 +36,10 @@ export default function ComparisonTable({ result, bikesUrl }: Props) {
         <tbody>
           {result.rows.map(({ label, values, best }) => (
             <tr key={label} className="border-t border-zinc-800">
-              <th scope="row" className="p-2 font-normal text-zinc-400">
+              <th
+                scope="row"
+                className="sticky left-0 bg-zinc-950 p-2 font-normal text-zinc-400"
+              >
                 {label}
               </th>
               {result.bikes.map((bike, index) => (

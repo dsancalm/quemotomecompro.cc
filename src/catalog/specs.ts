@@ -77,6 +77,15 @@ export const CATEGORY_NAMES: Record<Category, string> = {
   supermoto: 'supermoto',
 };
 
+/** Lo que una eléctrica no tiene. */
+export const GASOLINE_ONLY: (keyof Specs)[] = [
+  'displacementCc',
+  'cylinders',
+  'engineLayout',
+  'tankL',
+  'consumptionL100Km',
+];
+
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];
 
 export const specLabel = (key: keyof Specs) => SPECS[key].label;

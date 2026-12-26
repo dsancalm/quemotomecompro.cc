@@ -62,6 +62,8 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
     if (new URLSearchParams(location.search).get('q') !== text)
       history.pushState(null, '', `?${new URLSearchParams({ q: text })}`);
     const asked = location.search;
+    // Cierra el teclado del móvil y deja el tabulador ante los resultados.
+    output.current?.focus({ preventScroll: true });
     await search(text);
     if (location.search === asked)
       output.current?.scrollIntoView({ block: 'start' });
@@ -118,6 +120,7 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
           maxLength={MAX_QUERY_LENGTH}
           value={query}
           placeholder="Z900 vs CB650R"
+          enterKeyHint="search"
           aria-describedby="query-length"
           onFocus={() => loadCatalog().catch(() => {})}
           onChange={(event) => setQuery(event.target.value)}
@@ -162,7 +165,12 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
           </li>
         ))}
       </ul>
-      <div ref={output} aria-live="polite" className="mt-8 wrap-anywhere">
+      <div
+        ref={output}
+        tabIndex={-1}
+        aria-live="polite"
+        className="mt-8 wrap-anywhere outline-none"
+      >
         {status === 'loading' && <p>Buscando…</p>}
         {status === 'failed' && (
           <p>

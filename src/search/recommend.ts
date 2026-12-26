@@ -106,10 +106,29 @@ function choosePool(
   );
 }
 
+/** Lo que no trae ninguna ficha se dice una vez, no como un fallo de cada moto. */
+function withoutUnknown(request: Request, catalog: IndexedBike[]): Request {
+  const isKnown = ({ score, guess }: Criterion) =>
+    guess ||
+    !catalog.length ||
+    catalog.some((bike) => score(bike) !== undefined);
+  return {
+    ...request,
+    criteria: request.criteria.filter(isKnown),
+    unsupported: [
+      ...request.unsupported,
+      ...request.criteria
+        .filter((criterion) => !isKnown(criterion))
+        .map(({ label }) => `«${label}»`),
+    ],
+  };
+}
+
 export function recommend(
-  request: Request,
+  asked: Request,
   catalog: IndexedBike[],
 ): Recommendation {
+  const request = withoutUnknown(asked, catalog);
   const { criteria, brands, excludedBrands, named } = request;
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),

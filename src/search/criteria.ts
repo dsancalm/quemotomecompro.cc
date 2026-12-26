@@ -2,6 +2,7 @@ import type { Category, IndexedBike, Specs } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   formatSpec,
+  GASOLINE_ONLY,
   type NumericSpec,
   withRange,
 } from '~/catalog/specs';
@@ -43,13 +44,6 @@ const factOf =
     return value && `${FACTS[spec] ?? ''}${value}`;
   };
 
-/** Lo que una eléctrica no tiene no es un dato que falte: no cumple el requisito. */
-const NOT_ELECTRIC: NumericSpec[] = [
-  'displacementCc',
-  'tankL',
-  'consumptionL100Km',
-];
-
 function scoreWith(
   spec: NumericSpec,
   score: (value: number) => number,
@@ -59,7 +53,10 @@ function scoreWith(
     score: ({ specs, fuel }) => {
       const value = withRange(specs)[spec];
       if (value !== undefined) return score(value);
-      return fuel === 'electric' && NOT_ELECTRIC.includes(spec) ? 0 : undefined;
+      // Lo que una eléctrica no tiene no es un dato que falte: no cumple.
+      return fuel === 'electric' && GASOLINE_ONLY.includes(spec)
+        ? 0
+        : undefined;
     },
     ...(estimate && {
       guess: {

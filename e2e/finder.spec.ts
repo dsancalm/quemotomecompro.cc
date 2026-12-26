@@ -70,6 +70,42 @@ for (const [name, query, content] of [
     expect(overflow).toBeLessThanOrEqual(0);
   });
 
+test('la tabla desplazada conserva los nombres de los datos', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./?q=z900 vs cb650r vs mt07 vs r1250gs');
+  const region = page.getByRole('region', { name: 'Tabla comparativa' });
+  const scrolled = await region.evaluate((table) => {
+    table.scrollLeft = 999;
+    return table.scrollLeft;
+  });
+  expect(scrolled).toBeGreaterThan(0);
+  const label = region.getByRole('rowheader', { name: 'Potencia' });
+  expect((await label.boundingBox())?.x).toBeGreaterThanOrEqual(0);
+  // La columna fija no puede tapar el enlace enfocado.
+  const first = region.getByRole('link').first();
+  await region.getByRole('link').nth(1).focus();
+  await page.keyboard.press('Shift+Tab');
+  await expect(first).toBeFocused();
+  const [edge, link] = await Promise.all([
+    label.boundingBox(),
+    first.boundingBox(),
+  ]);
+  expect(link?.x).toBeGreaterThanOrEqual((edge?.x ?? 0) + (edge?.width ?? 0));
+});
+
+test('Intro lleva el foco a los resultados', async ({ page }) => {
+  await page.goto('./');
+  const box = page.getByRole('textbox');
+  await box.fill('z900 vs cb650r');
+  await box.press('Enter');
+  await expect(page.getByRole('table')).toBeVisible();
+  await expect(box).not.toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Kawasaki Z900' })).toBeFocused();
+});
+
 test.describe('antes de que cargue el JavaScript', () => {
   let hydrate = () => {};
 

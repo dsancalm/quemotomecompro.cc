@@ -440,6 +440,19 @@ describe('buscar por descripción', () => {
     },
   );
 
+  it('si ninguna ficha trae el dato, lo dice una vez y no en cada moto', () => {
+    const catalog = testBikes.map(({ specs: { abs, ...specs }, ...bike }) => ({
+      ...bike,
+      specs,
+    }));
+    const { candidates, summary } = recommend('naked con abs', catalog);
+    expect(candidates.length).toBeGreaterThan(1);
+    expect(candidates.flatMap(({ misses }) => misses)).toEqual([]);
+    expect(summary.join(' ')).toContain(
+      'No puedo tener en cuenta «Con ABS»: el catálogo no lo recoge.',
+    );
+  });
+
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
       'No hay en el catálogo ninguna moto de esa marca o de ese tipo.',
@@ -655,6 +668,41 @@ describe('comparar', () => {
     const summary = compare('z900 2018 vs ce 04').summary.join(' ');
     expect(summary).toContain('BMW CE 04 (scooter, eléctrica');
     expect(summary).not.toMatch(/Sin datos de la CE 04:[^.]*consumo/);
+  });
+
+  it('no da por perdidos los datos que una eléctrica no tiene', () => {
+    const { rows } = compare('ce 04 vs cb500f');
+    const row = (name: string) => rows.find(({ label }) => label === name);
+    expect(row('Cilindros')?.values[0]).toBe('No aplica');
+    expect(row('Consumo')?.values[0]).toBe('No aplica');
+    const electrics = compare('prueba vs ce 04', [
+      ...testBikes,
+      {
+        ...(testBikes.find(({ model }) => model === 'CE 04') as IndexedBike),
+        id: 'prueba',
+        model: 'Prueba',
+      },
+    ]);
+    expect(electrics.bikes).toHaveLength(2);
+    expect(electrics.rows.map(({ label }) => label)).not.toContain('Cilindros');
+  });
+
+  it('con tres motos no repite en el resumen las cifras de la tabla', () => {
+    const summary = compare('z900 2018 vs cb650r vs mt07').summary.join(' ');
+    expect(summary).toContain('La Z900 es la más potente, con 125 CV.');
+    expect(summary).not.toContain('frente a');
+  });
+
+  it('avisa de que un empate no cuenta con la moto sin el dato', () => {
+    const bikes = [100, 100, undefined].map((powerKw, index) => ({
+      ...(testBikes[0] as IndexedBike),
+      id: `${index}`,
+      model: `Prueba ${index + 1}`,
+      specs: powerKw ? { powerKw } : {},
+    }));
+    expect(
+      compare('prueba 1 vs prueba 2 vs prueba 3', bikes).summary.join(' '),
+    ).toContain('De las que tienen el dato, en potencia están a la par');
   });
 
   it('no declara ganadora por una diferencia mínima', () => {

@@ -2,6 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   formatSpec,
+  GASOLINE_ONLY,
   type NumericSpec,
   SPEC_KEYS,
   specLabel,
@@ -127,6 +128,8 @@ const winners = (metric: Metric, bikes: IndexedBike[]) =>
     ? leaders(metric, bikes)
     : [];
 
+const NOT_APPLICABLE = 'No aplica';
+
 function buildRows(bikes: IndexedBike[]): Row[] {
   const rows: Row[] = [
     {
@@ -138,13 +141,19 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       const metric = METRICS.find(({ spec }) => spec === key);
       return {
         label: specLabel(key),
-        values: bikes.map(({ specs }) => formatSpec(key, specs)),
+        values: bikes.map(({ specs, fuel }) =>
+          fuel === 'electric' && GASOLINE_ONLY.includes(key)
+            ? NOT_APPLICABLE
+            : formatSpec(key, specs),
+        ),
         best: metric ? winners(metric, bikes) : [],
       };
     }),
     { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },
   ];
-  return rows.filter(({ values }) => values.some(Boolean));
+  return rows.filter(({ values }) =>
+    values.some((value) => value && value !== NOT_APPLICABLE),
+  );
 }
 
 /** Solo el modelo; con los años si se comparan dos generaciones del mismo. */
@@ -175,16 +184,19 @@ function describeMetric(
   const list = (items: typeof known) =>
     joinList(items.map(({ name, text }) => `${text} de ${name}`));
   const topic = metric.name.replace(/^(la|el) /, '');
-  if (!best.length) return `En ${topic} están a la par: ${list(known)}.`;
   const won = known.filter(({ index }) => best.includes(index));
   const lost = known.filter(({ index }) => !best.includes(index));
   const [only] = won;
   const scope =
     known.length < bikes.length ? 'De las que tienen el dato, ' : '';
+  if (!best.length)
+    return capitalize(`${scope}en ${topic} están a la par: ${list(known)}.`);
+  // Con tres o cuatro motos, repetir las cifras de la tabla no deja leer el resumen.
+  const rest = bikes.length > 2 ? '' : `, frente a ${list(lost)}`;
   const sentence =
     won.length === 1 && only
-      ? `${only.name} es la ${metric.best}, con ${only.text}, frente a ${list(lost)}.`
-      : `en ${topic} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}, frente a ${list(lost)}.`;
+      ? `${only.name} es la ${metric.best}, con ${only.text}${rest}.`
+      : `en ${topic} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}${rest}.`;
   return capitalize(scope + sentence);
 }
 
