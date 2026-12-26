@@ -10,15 +10,16 @@ const [roadImage, ridersImage] = await Promise.all(
     getImage({ src, widths: WIDTHS, format: 'avif', quality: 50 }),
   ),
 );
-const smallest = (image: typeof roadImage) =>
-  image?.srcSet.values[0]?.url;
+// En el móvil la carretera va a 1200, que es fondo desenfocado, y los motoristas a 1920 para que se vean nítidos.
+const mobileRoad = roadImage?.srcSet.values[0]?.url;
+const mobileRiders = ridersImage?.srcSet.values[1]?.url;
 const sizes = 'max(100vw, 178svh)';
 ---
 
 <section class="hero" id="buscar">
   <div class="stage" aria-hidden="true"><div class="scene">
     <picture class="road">
-      <source media="(max-width: 48rem)" srcset={smallest(roadImage)}>
+      <source media="(max-width: 48rem)" srcset={mobileRoad}>
       <img src={roadImage?.src} srcset={roadImage?.srcSet.attribute} {sizes} alt="" width="2688" height="1512" fetchpriority="high">
     </picture>
     <div class="dusk"></div>
@@ -28,7 +29,7 @@ const sizes = 'max(100vw, 178svh)';
   </h1>
   <div class="stage" aria-hidden="true"><div class="scene riders">
     <picture>
-      <source media="(max-width: 48rem)" srcset={smallest(ridersImage)}>
+      <source media="(max-width: 48rem)" srcset={mobileRiders}>
       <img src={ridersImage?.src} srcset={ridersImage?.srcSet.attribute} {sizes} alt="" width="2688" height="1512" fetchpriority="high">
     </picture>
     <i class="lamp lamp-left"></i>
