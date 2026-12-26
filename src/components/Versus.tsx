@@ -5,7 +5,7 @@ import { versionOf } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { park, unpark } from '~/garage';
 import { fullName } from '~/search/bikes';
-import { type Comparison, MAX_COMPARED } from '~/search/compare';
+import { type Comparison, compare, MAX_COMPARED } from '~/search/compare';
 import BikeCard from './BikeCard';
 import ComparisonTable from './ComparisonTable';
 
@@ -94,8 +94,14 @@ export default function Versus({
   const [, ...said] = summary;
   const verdict = said.find((one) => one.startsWith('Elige '));
   // Las cifras ya están en la tabla; lo que falta o se estima, no.
-  const notices = said.filter((one) => /^(Sin datos|La autonomía)/.test(one));
-  const prose = said.filter((one) => one !== verdict && !notices.includes(one));
+  const figures = compare(bikes).summary;
+  const prose = said.filter(
+    (one) =>
+      one !== verdict &&
+      figures.includes(one) &&
+      !/^(Sin datos|La autonomía)/.test(one),
+  );
+  const notices = said.filter((one) => one !== verdict && !prose.includes(one));
 
   const adder = bikes.length < MAX_COMPARED && (
     <Adder

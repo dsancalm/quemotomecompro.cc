@@ -20,7 +20,7 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     border: 2px solid var(--color-foreground);
-    border-radius: 6px;
+    border-radius: 10px;
     background: var(--color-background);
 
     &:has(textarea:focus-visible) {
@@ -67,8 +67,8 @@
       gap: 0.625rem;
       min-height: 3rem;
       margin: 0.25rem;
-      padding-inline: 1.125rem;
-      border-radius: 3px;
+      padding-inline: 1.125rem 1rem;
+      border-radius: 4px;
       background: var(--color-foreground);
       color: var(--color-background);
       font-size: 1.125rem;
@@ -360,6 +360,10 @@
 
     overflow-x: clip;
 
+    > :last-child {
+      padding-bottom: 4.5rem;
+    }
+
     /* De lado a lado, cada una con su color. */
     .cards {
       grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
@@ -385,7 +389,7 @@
 
     .figures {
       grid-template-columns: repeat(auto-fit, minmax(5.5rem, max-content));
-      column-gap: 1.5rem;
+      column-gap: 1rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -595,27 +599,22 @@
 
     /* En una frase: «Lo que he entendido: naked, carnet A2». */
     .understood {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0 0.5rem;
       padding: 0 var(--gutter) 1.25rem;
 
       h2 {
+        display: inline;
         margin: 0;
         color: var(--color-muted-foreground);
         font: 400 1.0625rem / 1.45 var(--font-sans);
         letter-spacing: 0;
 
         &::after {
-          content: ":";
+          content: ": ";
         }
       }
 
-      ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0 0.375rem;
+      :is(ul, li) {
+        display: inline;
       }
 
       li,
@@ -625,7 +624,7 @@
       }
 
       li:not(:last-child)::after {
-        content: ",";
+        content: ", ";
       }
     }
 

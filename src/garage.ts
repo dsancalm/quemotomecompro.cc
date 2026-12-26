@@ -244,8 +244,21 @@ export function openGarage(tray: HTMLElement) {
       remove(button.dataset.remove);
       leave();
     } else if (button?.dataset.empty !== undefined) {
+      const before = read();
       empty();
-      say('No queda ninguna moto apartada');
+      say('No queda ninguna moto apartada.', true);
+      const undo = document.createElement('button');
+      undo.type = 'button';
+      undo.className = 'link';
+      undo.textContent = 'Deshacer';
+      undo.onclick = () => {
+        write(before);
+        draw(before);
+        slide('up');
+        say(`Vuelven ${before.length} motos`);
+        leave();
+      };
+      voice?.append(' ', undo);
       leave();
     }
   });

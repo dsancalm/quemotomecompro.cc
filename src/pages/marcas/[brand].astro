@@ -139,6 +139,18 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   <p class="all"><a href={`${base}marcas/`} class="link">Todas las marcas</a></p>
 </Base>
 
+<script>
+  // Al volver de una ficha, siguen abiertos los plegados que se habían abierto.
+  const folds = [...document.querySelectorAll('details')];
+  for (const index of history.state?.open ?? [])
+    if (folds[index]) folds[index].open = true;
+  if (history.state?.open) scrollTo(0, history.state.scrollY);
+  addEventListener('pagehide', () => {
+    const open = folds.flatMap((fold, index) => (fold.open ? index : []));
+    history.replaceState({ ...history.state, open, scrollY }, '');
+  });
+</script>
+
 <style>
   .top {
     padding: 0.75rem var(--gutter) 1.25rem;

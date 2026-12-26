@@ -202,6 +202,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   baseUrl={baseUrl}
                   isEager={index < 2}
                   isTravelling
+                  first={order}
                 >
                   <Reasons {...candidate} criteria={criteria} />
                 </BikeCard>

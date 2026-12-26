@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cardFigures } from '~/bike/figures';
+import { cardFigures, type FigureSpec } from '~/bike/figures';
 import { describeLicense } from '~/catalog/licenses';
 import { photoAuthor } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
@@ -14,6 +14,8 @@ interface Props {
   isTravelling?: boolean;
   /** En lugar del botón de comparar. */
   action?: ReactNode;
+  /** La cifra que va delante: por la que se ordena. */
+  first?: FigureSpec | undefined;
   /** Lo que se dice de esta moto y no de las demás. */
   children?: ReactNode;
 }
@@ -39,6 +41,7 @@ export default function BikeCard({
   isEager = false,
   isTravelling = false,
   action,
+  first,
   children,
 }: Props) {
   return (
@@ -58,7 +61,7 @@ export default function BikeCard({
         {action ?? <CompareButton bike={bike} name={fullName(bike)} />}
         <p className="years">{yearRange(bike)}</p>
         <dl className="figures">
-          {cardFigures(bike).map(({ label, value, unit }) => (
+          {cardFigures(bike, first).map(({ label, value, unit }) => (
             <div key={label}>
               <dt>{label}</dt>
               <dd>

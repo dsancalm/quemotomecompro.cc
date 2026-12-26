@@ -90,6 +90,10 @@
     font-size: clamp(1.75rem, 2.8vw, 2.5rem);
   }
 
+  :is(a, button, summary, label) {
+    -webkit-tap-highlight-color: rgb(20 23 26 / 0.2);
+  }
+
   button {
     cursor: pointer;
     touch-action: manipulation;
@@ -316,6 +320,7 @@
 
     @media (min-width: 60rem) {
       nav {
+        margin-right: -0.75rem;
         position: static;
         display: flex;
         overflow: visible;

@@ -16,6 +16,7 @@ const base = import.meta.env.BASE_URL;
 const { title, description, image = banner.src } = Astro.props;
 const isBrands = Astro.url.pathname.startsWith(`${base}marcas/`);
 const LINKS = [
+  { path: '#contenido', text: 'Buscar' },
   { path: '#tipos', text: 'Tipos' },
   { path: '#frente-a-frente', text: 'Comparar' },
   { path: '#listas', text: 'Listas' },

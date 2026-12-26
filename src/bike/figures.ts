@@ -40,5 +40,11 @@ export const figuresOf = (
 ) => keys.flatMap((key) => figureOf(key, bike) ?? []);
 
 /** Las cuatro que caben en una tarjeta. */
-export const cardFigures = (bike: Pick<Bike, 'specs'>) =>
-  figuresOf(bike).slice(0, 4);
+export const cardFigures = (bike: Pick<Bike, 'specs'>, first?: FigureSpec) =>
+  figuresOf(
+    bike,
+    first && [
+      first,
+      ...FIGURE_SPECS.filter((key) => key !== first && key !== 'priceEur'),
+    ],
+  ).slice(0, 4);

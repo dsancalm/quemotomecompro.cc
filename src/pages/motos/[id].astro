@@ -329,6 +329,12 @@ const price = formatSpec('priceEur', bike.specs);
       font-size: 1.125rem;
     }
 
+    > :global(.compare[aria-pressed="true"]) {
+      border: 2px solid;
+      background: var(--color-background);
+      color: var(--color-foreground);
+    }
+
     > :global(.compare[aria-pressed="false"]) {
       background: var(--color-foreground);
       color: var(--color-background);
