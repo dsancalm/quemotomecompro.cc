@@ -38,7 +38,7 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
     .filter({ hasText: '2007-2012, 599 cc' })
     .getByRole('link', { name: 'Ninja ZX-6R', exact: true })
     .click();
-  await expect(page.getByText('puede no ser de esta')).toBeVisible();
+  await expect(page.getByText('puede ser de otra generación')).toBeVisible();
   await page.getByRole('link', { name: '1995-1999, 599 cc' }).click();
   await expect(page.getByText('1995-1999, 599 cc')).toBeVisible();
   await page.getByRole('link', { name: 'Todas las Kawasaki' }).click();

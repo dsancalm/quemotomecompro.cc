@@ -2,7 +2,7 @@
 import type { Bike } from '~/catalog/schema';
 
 interface Props {
-  category: Bike['category'];
+  bike: Bike;
 }
 
 const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
@@ -20,12 +20,15 @@ const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
   supermoto: 'offroad',
 };
 
-const { category = 'naked' } = Astro.props;
+const { category, fuel } = Astro.props.bike;
+// Con el tipo sin dato, dibujar uno sería inventarlo; salvo el scooter, todos llevan motor y escape.
+const isKnown = category && (fuel !== 'electric' || category === 'scooter');
+const drawing = isKnown ? DRAWINGS[category] : 'covered';
 ---
 
 <figure class="mb-8">
   <img
-    src={`${import.meta.env.BASE_URL}illustrations/${DRAWINGS[category]}.svg`}
+    src={`${import.meta.env.BASE_URL}illustrations/${drawing}.svg`}
     alt=""
     class="aspect-3/2 w-full"
   >

@@ -17,10 +17,15 @@ export const getStaticPaths = () => {
   const models = Map.groupBy(catalog, ({ brand, model }) =>
     JSON.stringify([brand, model]),
   );
+  const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.sourceUrl);
   return [...models.values()].flatMap((versions) =>
     versions.map((bike) => ({
       params: { id: bike.id },
-      props: { bike, others: versions.filter((other) => other !== bike) },
+      props: {
+        bike,
+        others: versions.filter((other) => other !== bike),
+        isSharedPhoto: (photoUses.get(bike.photo?.sourceUrl)?.length ?? 0) > 1,
+      },
     })),
   );
 };
@@ -29,9 +34,10 @@ interface Props {
   bike: Bike;
   /** Las demás generaciones del mismo modelo. */
   others: Bike[];
+  isSharedPhoto: boolean;
 }
 
-const { bike, others } = Astro.props;
+const { bike, others, isSharedPhoto } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const name = `${bike.brand} ${bike.model}`;
 const version = versionOf(bike);
@@ -78,11 +84,11 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
       <figure class="mb-8">
         <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400 wrap-anywhere">
-          Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{others.some(({ photo }) => photo?.file === bike.photo?.file) && ' La misma foto sirve para varias generaciones: puede no ser de esta.'}
+          Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
         </figcaption>
       </figure>
     ) : (
-      <Illustration category={bike.category} />
+      <Illustration bike={bike} />
     )
   }
   <dl class="grid grid-cols-2 gap-2">
