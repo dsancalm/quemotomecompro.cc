@@ -423,7 +423,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/\bcroser[ao]\b/g, 'cross'],
   [/\bfacilit[ao]s?\b/g, 'facil'],
-  [/(?<!\bme )\btira mas\b/g, 'es mas potente'],
+  [/(?<!\bme )\btir[ae] mas\b/g, 'es mas potente'],
   // La moto que se tiene: "llevo años con una 883", "de la Vespa 300 quiero pasar a...".
   [
     /\bllevo (?:ya )?(?:(?:casi|unos|varios|muchos|bastantes|un|una|dos|tres|cuatro|cinco|media|toda la|\d+) )*(?:anos?|mes(?:es)?|semanas?|vida|temporadas?|(?:mucho |bastante )?tiempo)(?: ya)? con (?:(?:el|la|mi) )?(?=(?:carnet|a-?[12]?|una?)\b)/g,
@@ -467,7 +467,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     'tranquila',
   ],
   [
-    /\bno (?:tenemos|disponemos de|dispongo de) mas (?:de|que) (?=\d)|\b(?:sin|no quiero) (?:irme|irnos|salirme|pasarme|pasarnos) de (?:los |las )?(?=\d)/g,
+    /\bno (?:tenemos|disponemos de|dispongo de) mas (?:de|que) (?=\d)|\b(?:sin|no quiero) (?:irme|irnos|salirme|pasarme|pasarnos) (?:de|a) (?:los |las )?(?=\d)/g,
     'como mucho ',
   ],
   [/\b(sin [a-z]+) (de (?:antes|despues) de) (?=(?:19|20)\d\d\b)/g, '$1, $2 '],
@@ -616,7 +616,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     'la mas barata',
   ],
   [
-    /\bconsumo mas bajo\b|\bmas ahorrador(?:[ao]s?|es)?\b|\bmenos (?:gaston|tragon|bebedor)[ao]?s?\b/g,
+    /\bconsumo mas bajo\b|\bmas (?:ahorrador(?:[ao]s?|es)?|eficientes?)\b|\bmenos (?:gaston|tragon|bebedor)[ao]?s?\b/g,
     'menor consumo',
   ],
   [/\bpeso mas bajo\b/g, 'menor peso'],
@@ -791,7 +791,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     'principiante',
   ],
   [
-    /\b(?:(?:que )?no (?:sea )?(?:muy |tan |demasiado )?|(?:muy )?poco |nada )(?:una? )?(?:gaston|tragon|bebedor)[ao]?s?\b|\b(?:muy )?eficientes?\b|\b(?:gast|consum)[ae]n? lo (?:justo|imprescindible)\b|\bahorrador[ao]s?\b|\bconsumo (?:ajustado|moderado|razonable|justo)\b/g,
+    /\b(?:(?:que )?no (?:sea )?(?:muy |tan |demasiado )?|(?:muy )?poco |nada )(?:una? )?(?:gaston|tragon|bebedor)[ao]?s?\b|\b(?<!\bmas )(?:muy )?eficientes?\b|\b(?:gast|consum)[ae]n? lo (?:justo|imprescindible)\b|\bahorrador[ao]s?\b|\bconsumo (?:ajustado|moderado|razonable|justo)\b/g,
     'bajo consumo',
   ],
   [
@@ -880,6 +880,21 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /\brecorrer (?=(?:toda )?(?:espana|europa|marruecos|portugal|italia|francia|el mundo|la peninsula|los (?:alpes|pirineos))\b)/g,
     'viajar por ',
   ],
+  // "Sin salirme del A2".
+  [
+    /\b(?:sin (?:que )?|que no |no )(?:me |se )?(?:salir(?:me|se)?|salg[ao]|pasar(?:me|se)?|pase) del? (?=(?:carnet |limite (?:del? )?)?a-?[12]\b)/g,
+    ', para el ',
+  ],
+  [
+    /\bdentro del? (?:limite (?:del? )?)?(?=(?:carnet )?a-?[12]\b)/g,
+    'para el ',
+  ],
+  [
+    /\b(deportiva|naked|trail|custom|moto) (?:de )?mil\b(?! ?(?:€|euros|\d|cc|y pico))/g,
+    '$1 de 1000 cc',
+  ],
+  // Una pregunta que se contesta que no: "¿me caben 300 kilos? No".
+  [/(?:^|(?<=[,.;|]))[^,.;|?]*\?+ ?no,/g, ''],
   [/\bprecio minimo (?:de )?(?=\d)/g, 'precio de mas de '],
   // "Asiento a 0,80 m".
   [

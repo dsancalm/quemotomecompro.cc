@@ -437,6 +437,33 @@ describe('lo que se pide no se lee al revés', () => {
     expect(summary.join(' ')).toContain('las excepciones a lo que descartas');
   });
 
+  it('sin salirse del A2 es para el A2', () => {
+    const { criteria } = recommend(
+      'llevo una mt07 y quiero algo mas ligero sin salirme del a2',
+    );
+    expect(criteria).toContain('Carnet A2');
+  });
+
+  it('las de aire y aceite cuentan como de aire', () => {
+    const bikes = (['air', 'oil', 'liquid'] as const).map((cooling) =>
+      like('Honda', cooling, { specs: { displacementCc: 1100, cooling } }),
+    );
+    const fulfilling = (query: string) =>
+      recommend(query, bikes)
+        .candidates.filter(({ misses }) => !misses.length)
+        .map(({ bike }) => bike.model)
+        .sort();
+    expect(fulfilling('refrigerada por aire')).toEqual(['air', 'oil']);
+    expect(fulfilling('que no sea refrigerada por aire')).toEqual(['liquid']);
+  });
+
+  it('la cifra de una pregunta que se contesta que no no se pide', () => {
+    expect(
+      recommend('me caben 300 kilos? no, quiero una que pese menos de 180 kg')
+        .criteria,
+    ).toEqual(['Peso en orden de marcha: menos de 180 kg']);
+  });
+
   it('Kawasaki llama VN a la Vulcan de 900', () => {
     const bikes = [like('Kawasaki', 'VN900', {}), like('Kawasaki', 'Z900', {})];
     expect(

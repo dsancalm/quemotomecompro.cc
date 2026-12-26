@@ -75,6 +75,7 @@ const SPOKEN_NUMBER = new RegExp(
   `(?<!\\b(?:metro|uno)(?: y| con)? )\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
     `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
     `(?<=\\b(?:los|anos) )(?:setenta|ochenta|noventa)\\b|` +
+    `(?<=\\basiento (?:(?:a|de|hasta|como|mucho|maximo|menos|unos) )+)(?:setenta|ochenta|noventa)\\b(?: y ${anyOf(UNITS)})?|` +
     `\\bciento ${BELOW_100}|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
   'g',
 );

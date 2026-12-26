@@ -118,6 +118,12 @@ const inV: Criterion = {
 /** Cualquier palabra que nombra un tipo de moto. */
 export const TYPE = `(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
 
+/** Nadie distingue las de aire de las de aire y aceite. */
+const byAir: Criterion = {
+  ...equals('cooling', 'air', 'Refrigeración por aire'),
+  score: ({ specs: { cooling } }) => cooling && Number(cooling !== 'liquid'),
+};
+
 export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
@@ -152,6 +158,10 @@ export const RULES: Rule[] = [
     `${THE_MOST}alt[ao]s?${NOT_THAN}`,
     [most('seatHeightMm', 'max', 'La de asiento más alto')],
   ],
+  [
+    `\\b(?:mas|mayor) cilindrada${NOT_THAN}(?! (?:de|a) \\d)`,
+    [most('displacementCc', 'max', 'La de más cilindrada')],
+  ],
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   // La única pista del catálogo: los scooters no llevan marchas.
   [
@@ -184,10 +194,7 @@ export const RULES: Rule[] = [
     '\\b(?:refrigera[a-z]* )?(?:liquida|(?:por|(?<!motos? )de) (?:agua|liquido))\\b',
     [equals('cooling', 'liquid', 'Refrigeración líquida')],
   ],
-  [
-    '\\b(?:refrigera[a-z]* (?:(?:por|de) )?|(?:por|de) )aire\\b',
-    [equals('cooling', 'air', 'Refrigeración por aire')],
-  ],
+  ['\\b(?:refrigera[a-z]* (?:(?:por|de) )?|(?:por|de) )aire\\b', [byAir]],
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
@@ -199,7 +206,7 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|(?:\\||\\balgo) *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bmenos (?:peso|kilos)\\b(?! de)|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|(?:\\||\\balgo) *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
@@ -207,7 +214,7 @@ export const RULES: Rule[] = [
     [calm],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b(?! *(?:minima|maxima|superior|inferior|mayor|menor|entre|de|desde|hasta|mas|menos|\\|))|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b(?! *(?:minima|maxima|superior|inferior|mayor|menor|entre|de|desde|hasta|mas|menos|\\|))|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b|\\bmas (?:motor|chicha|caballos|cv|fuerza|empuje|nervio|garra|brio|punch|gas|alegria|prestaciones|brut[ao]|burr[ao]|caner[ao])\\b|\\b(?:ande|responda) mas\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   [
@@ -219,7 +226,7 @@ export const RULES: Rule[] = [
     [most('consumptionL100Km', 'min', 'La que menos gasta')],
   ],
   [
-    '\\b(?:mas|mayor|maxima) autonomia\\b',
+    '\\b(?:mas|mayor|maxima) autonomia\\b|\\bhaga mas (?:km|kms|kilometros)\\b',
     [most('rangeKm', 'max', 'La de más autonomía')],
   ],
   [
@@ -240,7 +247,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bbarat[ao]s?\\b|\\bsin un duro\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    '\\bbarat[ao]s?\\b|\\bsin un duro\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\b(?:cueste|valga) menos\\b(?! de)|\\b(?:menos|mejor) (?:precio|dinero|pasta)\\b(?! de)|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo', 4)],
   ],
   [
@@ -256,7 +263,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bactual(?:es)?\\b',
+    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bmas nuevecit[ao]\\b|\\b(?:menos|no tan) (?:viej|antigu)[ao]s?\\b|\\bactual(?:es)?\\b',
     [
       {
         ...madeBetween(

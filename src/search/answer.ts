@@ -27,6 +27,7 @@ export const MAX_QUERY_LENGTH = 200;
 const withoutNicknames = (text: string) =>
   text
     .replace(/\bgi?xx?er(?: r)?(?= ?\d)/g, 'gsxr')
+    .replace(/\b(?:ninja )?zx[ -]?14 ?r?\b/g, 'zzr1400')
     .replace(/\bbiaj/g, 'viaj')
     .replace(/(?<=\d[a-z]*) x (?=[a-z]+[ -]?\d)/g, ' vs ')
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')

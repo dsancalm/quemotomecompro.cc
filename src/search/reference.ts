@@ -44,7 +44,7 @@ const CHANGES: Change[] = [
     'powerKw',
     1,
     'Más potente',
-    'mas (?:potente|potencia|caballos|cv|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch|picante|alegre|marchos[ao]|brut[ao]|salvaje|guerrer[ao])|dar (?:el|un) salto',
+    '(?:mas (?:potente|potencia|caballos|cv|motor|fuerza)|mayor potencia)|empuje mas|mas (?:garra|empuje|chicha|chispa|nervio|brio|alegria|gas|prestaciones|burr[ao]|canero|canera|punch|picante|alegre|marchos[ao]|brut[ao]|salvaje|guerrer[ao])|dar (?:el|un) salto',
     'cort[ao](?: de (?:motor|potencia))?|(?:se )?queda corta|(?:me |le )?falta (?:motor|potencia|chispa|punch)|(?:me )?sabe a poco',
   ],
   [
@@ -58,21 +58,21 @@ const CHANGES: Change[] = [
     'consumptionL100Km',
     -1,
     'Que gaste menos',
-    '(?:gaste|consuma) (?:bastante |mucho |algo |un poco )?menos(?! de \\d)|menos consumo|mas economica de consumo',
+    '(?:gaste|consuma) (?:bastante |mucho |algo |un poco )?menos(?! de \\d)|no (?:gaste|consuma) tanto|(?:menos|menor) consumo|mas economica de consumo',
     '(?:gasta|consume) (?:mucho|demasiado)',
   ],
   [
     'weightKg',
     -1,
     'Más ligera',
-    '(?:mas liger(?:it)?|no (?:muy|tan) pesad)[ao]|menos (?:peso|kilos)|pese (?:bastante |mucho |algo |un poco )?menos(?! de \\d)|mas manejable',
+    '(?:mas liger(?:it)?|no (?:muy|tan) pesad|mas agil)[ao]?|(?:menos|menor) (?:peso|kilos)|no pese tanto|pese (?:bastante |mucho |algo |un poco )?menos(?! de \\d)|mas manejable',
     '(?:muy |demasiado )?pesad[ao]|pesa(?:ba)? (?:mucho|demasiado|un monton)|un muerto|un (?:mamotreto|monton)',
   ],
   [
     'priceEur',
     -1,
     'Más barata',
-    '(?:mas (?:barat(?:it)?|economic|asequible)|no (?:muy|tan) car)[aeo]?|(?:cueste|valga) (?:bastante |mucho |algo |un poco )?menos(?! de \\d)',
+    '(?:mas (?:barat(?:it)?|economic|asequible)|no (?:muy|tan) car)[aeo]?|(?:cueste|valga) (?:bastante |mucho |algo |un poco )?menos(?! de \\d)|no (?:cueste|valga) tanto|(?:menos|menor|mejor) (?:precio|dinero|pasta)',
     '(?:muy |demasiado )?car[ao]|de (?:precio|presupuesto)|cuesta (?:mucho|demasiado)',
   ],
   [
@@ -89,13 +89,19 @@ const CHANGES: Change[] = [
     'mas alt[ao](?: de asiento)?|mas asiento|asiento mas alto',
     '(?:muy )?baj[ao](?! consumo)',
   ],
-  ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
+  [
+    'rangeKm',
+    1,
+    'Con más autonomía',
+    '(?:mas|mayor) autonomia|haga mas (?:km|kms|kilometros)',
+    '',
+  ],
   ['torqueNm', 1, 'Con más par', 'mas (?:de )?(?:par(?: motor)?|bajos)', ''],
   [
     'tankL',
     1,
     'De más depósito',
-    'mas (?:deposito|tanque)|(?:deposito|tanque) mas grande',
+    '(?:mas|mayor) (?:deposito|tanque)|mas capacidad de deposito|(?:deposito|tanque) mas grande',
     '',
   ],
   [
@@ -109,14 +115,14 @@ const CHANGES: Change[] = [
     'displacementCc',
     1,
     'De más cilindrada',
-    'mas (?:grande|gord[ao]|cilindrada|cc)',
+    'mas (?:grande|gord[ao]|cc|cubicaje)|(?:mas|mayor) cilindrada',
     '(?:muy )?pequen[ao]',
   ],
   [
     'displacementCc',
     -1,
     'De menos cilindrada',
-    'mas pequen[ao]|menos cilindrada|(?:no muy|no tan) grande',
+    'mas pequen[ao]|(?:menos|menor) cilindrada|(?:no muy|no tan) grande',
     '(?:muy |demasiado )?(?:grande|enorme|gigante|gigantesca|inmensa)|(?:mucha|demasiada) moto',
   ],
 ];
@@ -504,7 +510,7 @@ export function readReference(
     });
   }
   const newer =
-    /(?<!\bo )\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
+    /(?<!\bo )\b(?:que sea )?(?:algo )?(?:mas (?:nuev(?:ecit)?|modern|actual|reciente)|(?:menos|no tan) (?:viej|antigu))[ao]?\b/;
   const isNewer = newer.test(`${before} | ${after}`);
   // "Más moderna, de 2015 en adelante": manda el año que se dice.
   const isDated = /\b(?:19|20)\d\d\b/.test(`${before} | ${after}`);
@@ -524,9 +530,13 @@ export function readReference(
     );
     criteria.push(
       // Que siguiera a la venta cuando salió la suya no la hace más nueva.
-      year || isDiscontinued
+      year
         ? later
-        : { ...later, score: ({ yearFrom }) => Number(yearFrom > since) },
+        : {
+            ...later,
+            score: ({ yearFrom, yearTo }) =>
+              Number(yearFrom > bike.yearFrom && yearTo > since),
+          },
     );
   }
   // "Una R6 pero en naked".

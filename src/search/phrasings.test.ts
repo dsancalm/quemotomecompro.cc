@@ -143,3 +143,30 @@ describe('cada forma de comparar', () => {
       ]);
   });
 });
+
+describe('cada forma de pedir más o menos que la moto que se tiene', () => {
+  it.each([
+    ['mas potente', 'con mas chicha'],
+    ['mas potente', 'que tire mas'],
+    ['mas potente', 'que empuje mas'],
+    ['mas potente', 'con mas prestaciones'],
+    ['mas ligera', 'que pese menos'],
+    ['mas ligera', 'con menos kilos'],
+    ['mas barata', 'que cueste menos'],
+    ['mas barata', 'con menos precio'],
+    ['mas barata', 'por menos dinero'],
+    ['que gaste menos', 'con menor consumo'],
+    ['que gaste menos', 'mas eficiente'],
+    ['mas nueva', 'menos vieja'],
+    ['con mas autonomia', 'que haga mas kilometros'],
+    ['con mas deposito', 'con mayor deposito'],
+    ['con mas cilindrada', 'de mayor cilindrada'],
+  ])('«%s» y «%s»', (simplest, wish) => {
+    const from = (what: string) =>
+      criteriaFor(`tengo una mt07 y quiero una ${what}`);
+    expect(from(wish)).toEqual(from(simplest));
+    expect(from(wish)).toContain('Que no sea «mt07»');
+    // Sin moto de referencia tampoco se calla.
+    expect(criteriaFor(`naked ${wish}`)).toHaveLength(2);
+  });
+});
