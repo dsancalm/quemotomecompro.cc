@@ -5,7 +5,7 @@ import {
   specLabel,
 } from '~/catalog/specs';
 import { type Criterion, madeBetween, not, within } from './criteria';
-import { GAP, type Range, type Reader } from './reader';
+import { GAP, type Range, type Reader, YEAR } from './reader';
 
 const around = (value: number) => ({
   min: Math.round(value * 0.9),
@@ -46,7 +46,7 @@ const LITRES = '(?:l|litros?)';
 const KILOS = '(?:kg|kilos|kilogramos)\\b';
 const PER_100 = `${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b`;
 /** El número no lleva detrás ninguna unidad. */
-const NO_UNIT = '(?![\\d.]| ?[a-z€])';
+const NO_UNIT = '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en)\\b)[a-z€])';
 const SEAT = `(?:asiento|sillin)${GAP}`;
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
@@ -131,10 +131,11 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'topSpeedKmh',
-    unit: '(?![\\d.])',
+    // Otra unidad es otro dato: "que no llegue a 5000 euros".
+    unit: '(?<=(?<!\\d)[1-3]?\\d\\d)(?![\\d.]| ?(?:€|euros?|kg|kilos|cc|cv|kw|nm|caballos|km|kilometros|cm|l|litros)(?![a-z]))',
     symbol: 'km/h',
     exact: atLeast,
-    before: `(?:velocidad|(?:llegue|ande|vaya) a\\b|coja|alcance)${GAP}`,
+    before: `(?:velocidad|(?:llegue|ande|vaya|corra) a\\b|(?<!no )\\bpase de\\b|coja|alcance|supere)${GAP}`,
   },
   {
     spec: 'seatHeightMm',
@@ -224,17 +225,22 @@ export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
     BARE_NUMBERS.filter(({ spec }) => !known.some((it) => it.spec === spec)),
   );
 
-const REJECTED_DISPLACEMENT =
-  '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|de|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))';
+const REJECTED_NUMBER =
+  '\\b(?:no (?:quiero|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|eur|k|c|m|l|a\\b))';
 
-/** "No quiero una 125": se lee antes que las cantidades para que no parezca que se pide. */
-export function readRejectedDisplacements(reader: Reader): Criterion[] {
-  const [, cc] = reader.take(REJECTED_DISPLACEMENT) ?? [];
-  if (!cc) return [];
-  const range = around(Number(cc));
+/** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
+export function readRejectedNumbers(reader: Reader): Criterion[] {
+  const [, number] = reader.take(REJECTED_NUMBER) ?? [];
+  if (!number) return [];
+  const value = Number(number);
+  const isYear = new RegExp(`^${YEAR}$`).test(number);
   return [
-    not(within('displacementCc', range, `Cilindrada: ${cc} cc`)),
-    ...readRejectedDisplacements(reader),
+    not(
+      isYear
+        ? madeBetween({ min: value, max: value }, `Año ${value}`)
+        : within('displacementCc', around(value), `Cilindrada: ${value} cc`),
+    ),
+    ...readRejectedNumbers(reader),
   ];
 }
 

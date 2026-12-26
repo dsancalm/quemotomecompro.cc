@@ -177,7 +177,8 @@ export function findModel(
   const search = (wanted: string, onlyExact: boolean): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
     const canBeName = isNumber
-      ? numbers || ((hasBrand || isAlone) && !isRound(wanted))
+      ? numbers ||
+        ((hasBrand || (isAlone && wanted.length > 2)) && !isRound(wanted))
       : /\d/.test(wanted) || isDistinctive(wanted);
     if (!canBeName || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
@@ -214,6 +215,12 @@ export function findModel(
     }
   return undefined;
 }
+
+/** Si lo que precede al nombre de una moto dice que no se quiere. */
+export const isRejected = (before: string) =>
+  /\b(?:no (?:quiero|busco|sea|es|me (?:gustan?|convencen?))|pero no|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|excepto|salvo|odio)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+    before,
+  );
 
 export const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');

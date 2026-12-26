@@ -3,10 +3,10 @@ export interface Range {
   max?: number;
 }
 
-const MAX =
-  'menos de|menor(?:es)? (?:de|a)|como mucho|(?<!velocidad )maxim[oa](?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|no (?:pase|supere|llegue)n? (?:de|a)?';
-const MIN =
-  'mas de|mayor(?:es)? (?:de|a)|minim[oa](?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de';
+export const MAX =
+  'menos de|menor(?:es)? (?:de|a)|como mucho|(?<!velocidad )maxim[oa](?: de)?|max\\.?|hasta|por debajo de|inferior(?:es)? a|(?:no|ni) (?:pase|supere|llegue)n? (?:de|a)?';
+export const MIN =
+  'mas de|mayor(?:es)? (?:de|a)|minim[oa](?: de)?|min\\.?|al menos|por lo menos|como minimo|por encima de|superior(?:es)? a|desde|a partir de|(?:no|ni) bajen? de';
 const AFTER_MAX =
   'como mucho|como maximo|de maximo|maximo|max|o menos|o inferior|para abajo';
 const AFTER_MIN =
@@ -26,13 +26,16 @@ const NUMBER = '(?<![a-z\\d.])(?<value>\\d+(?:\\.\\d+)?)';
  * devuelve al texto: en "presupuesto para una Honda de 3000" también se pide Honda.
  */
 export const GAP =
-  '(?<gap>(?:(?!gast|consum|mid[oe]|estatura|presupuesto)[^|\\d,])*?)';
+  '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto)[^|\\d,])*?)';
 
 /** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
-const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';
+export const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';
 
 /** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
 const MAX_RANGE_RATIO = 4;
+
+/** Con "de" también son dos datos si van de una cilindrada a un precio. */
+const isSizeToPrice = (min: number, max: number) => min < 1000 && max >= 1500;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
@@ -95,12 +98,13 @@ export class Reader {
     before: string,
   ): Range | undefined {
     const between = new RegExp(
-      `${before}(?<isRange>\\b(?:entre|de|desde) (?:los |las )?)?(?!${YEAR} hasta)${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(?<or>o)) ?(?:los |las )?(?<other>\\d+(?:\\.\\d+)?) ?(?:${unit})`,
+      `${before}(?:\\b(?<link>entre|de|desde) (?:los |las )?)?(?!${YEAR} hasta)${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(?<or>o)) ?(?:los |las )?(?<other>\\d+(?:\\.\\d+)?) ?(?:${unit})`,
     ).exec(this.rest);
     if (between?.groups) {
-      const { value, other, isRange, or } = between.groups;
+      const { value, other, link, or } = between.groups;
       const [a, b] = [Number(value), Number(other)];
       const [min, max] = [Math.min(a, b), Math.max(a, b)];
+      const isRange = link === 'entre' || (link && !isSizeToPrice(min, max));
       if (isRange || max <= min * MAX_RANGE_RATIO) {
         this.cut(between);
         // "300 o 400" son dos cifras aproximadas, no los extremos de un rango.

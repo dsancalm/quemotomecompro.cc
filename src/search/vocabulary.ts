@@ -45,7 +45,7 @@ export const LICENCE_RULES: Rule[] = [
     [limitable],
   ],
   [
-    '\\ba-?2\\b|\\blimitad[ao]s?\\b',
+    '\\ba-?2\\b|(?<!\\b(?:presupuesto|dinero|edicion|serie|espacio|experiencia|tiempo|uso)(?: muy| algo| bastante| es)* )\\blimitad[ao]s?\\b',
     [
       ridableWith('A2', 'Carnet A2'),
       // Quien tiene el A2 no busca una 125, aunque pueda llevarla.
@@ -68,7 +68,7 @@ export const LICENCE_RULES: Rule[] = [
 
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
 const THE_MOST =
-  '(?<=\\b(?:las?|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +)mas ';
+  '(?<=\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +)mas ';
 // "Más económica de consumo" no pide la más barata.
 const NOT_THAN = '\\b(?! (?:que|de (?:consumo|gasolina))\\b)';
 
@@ -130,15 +130,15 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
-    '\\b(?:no|sin) (?:quiero )?(?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: (?:en )?gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
+    '\\b(?:no|sin) (?:quiero )?(?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa]|nada)(?: (?:en )?gasolina)?(?! dinero)|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bmenos pesad[ao]s?\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
-    '\\b(?:no (?:sea )?(?:muy|demasiado|tan)|poco) (?:potente|rapida)s?\\b|\\bpoca potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
+    '\\b(?:no (?:sea )?(?:muy|demasiado|tan)|poco) (?:potente|rapida)s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
@@ -151,14 +151,14 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b|\\b(?:soy )?nuev[oa] en (?:esto|las? motos?|el mundo)\\b',
+    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
     ],
   ],
   [
-    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
   ],
   [
@@ -246,7 +246,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcurvas\\b|\\bpuertos?(?: de montana)?\\b|\\bcarreteras? de montana\\b',
+    '\\bcurvas\\b|\\b(?:puertos? |carreteras? )(?:de )?montana\\b|\\bpuertos?\\b|\\bmontanas?\\b',
     [
       suits('Curvas', {
         naked: 1,
@@ -259,7 +259,23 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:dos|2)\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
+    '\\bcarreteras?\\b',
+    [
+      suits('Carretera', {
+        'sport-touring': 1,
+        naked: 0.9,
+        touring: 0.9,
+        sport: 0.9,
+        adventure: 0.8,
+        classic: 0.7,
+        custom: 0.7,
+        supermoto: 0.4,
+        scooter: 0.3,
+      }),
+    ],
+  ],
+  [
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -277,7 +293,7 @@ export const RULES: Rule[] = [
 
 export const UNSUPPORTED: [string, string][] = [
   // Lo pone `rephrase` en lugar de "como la mt07".
-  ['\\bparecido\\b', 'el parecido con otra moto'],
+  ['\\bparecido\\b', 'la comparación con otra moto'],
   ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   [

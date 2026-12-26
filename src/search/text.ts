@@ -1,5 +1,35 @@
 /** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
-const THOUSANDS_RANGE = /(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?mil\b/g;
+const THOUSANDS_RANGE = /(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?(?:mil|k)\b/g;
+
+const NUMBER_WORDS: Record<string, number> = {
+  dos: 2,
+  tres: 3,
+  cuatro: 4,
+  cinco: 5,
+  seis: 6,
+  siete: 7,
+  ocho: 8,
+  nueve: 9,
+  diez: 10,
+  doce: 12,
+  quince: 15,
+  'ciento veinticinco': 125,
+  doscientos: 200,
+  trescientos: 300,
+  cuatrocientos: 400,
+  quinientos: 500,
+  seiscientos: 600,
+  setecientos: 700,
+  ochocientos: 800,
+  novecientos: 900,
+};
+/** Los pequeños, solo si son miles: "dos" también es "para dos". */
+const NUMBER_WORD = new RegExp(
+  `\\b(?:${Object.entries(NUMBER_WORDS)
+    .map(([word, value]) => (value > 100 ? word : `${word}(?= mil\\b)`))
+    .join('|')})\\b`,
+  'g',
+);
 
 /** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
 export function normalize(text: string): string {
@@ -7,8 +37,11 @@ export function normalize(text: string): string {
     .normalize('NFKD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
+    .replace(/\b(\d+) mil (?=[1-9]00\b(?! ?c))/g, '$1')
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
     .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
+    .replace(/\b(\d{1,2}),(\d{3})(?!\d)/g, '$1$2')
     .replace(/(\d),(\d)/g, '$1.$2')
     .replace(THOUSANDS_RANGE, (all, from, link, to) =>
       Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,

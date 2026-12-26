@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { recommend } from './testSearch';
 
+const PRICE = 'Precio de tarifa en Países Bajos';
+
 describe('lo que se entiende de una descripción', () => {
   it.each([
     ['entre 600 y 700 cc', 'Cilindrada: de 600 a 700 cc'],
@@ -50,8 +52,8 @@ describe('lo que se entiende de una descripción', () => {
     ['por menos de 200 kg', 'Peso en orden de marcha: hasta 200 kg'],
     ['mas de 20 litros de deposito', 'Depósito: desde 20 l'],
     ['no supere los 80 cm de asiento', 'Altura del asiento: hasta 80 cm'],
-    ['mas de 300 km de autonomia', 'Autonomía estimada: desde 300 km'],
-    ['autonomia de 400 km', 'Autonomía estimada: desde 400 km'],
+    ['mas de 300 km de autonomia', 'Autonomía: desde 300 km'],
+    ['autonomia de 400 km', 'Autonomía: desde 400 km'],
     ['potencia maxima 48 cv', 'Potencia: hasta 48 CV'],
     ['125 o 250', 'Cilindrada: de 113 a 275 cc'],
     ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
@@ -70,7 +72,7 @@ describe('lo que se entiende de una descripción', () => {
     ['de 2015 o 2016', 'Años: 2015-2016'],
     ['posterior a 2010 y anterior a 2015', 'Años: 2011-2014'],
     ['de 1000 a 3000', 'Precio de tarifa en Países Bajos: de 1000 a 3000 €'],
-    ['que haga 400 km sin repostar', 'Autonomía estimada: desde 400 km'],
+    ['que haga 400 km sin repostar', 'Autonomía: desde 400 km'],
     ['busco moto, por favor de 125', 'Cilindrada: de 113 a 138 cc'],
     ['mas de 125 caballos', 'Potencia: desde 125 CV'],
     [
@@ -290,6 +292,103 @@ describe('lo que se entiende de una descripción', () => {
       'Tipo: naked',
     ]);
     expect(recommend(`${'moto '.repeat(40)}naked`).criteria).toEqual([]);
+  });
+
+  it.each([
+    ['no se que scooter comprar para ciudad', ['Tipo: scooter', 'Ciudad']],
+    ['sin duda una naked', ['Tipo: naked']],
+    ['no tengo claro que naked comprar', ['Tipo: naked']],
+    ['no hace falta que sea nueva, trail', ['Tipo: trail']],
+  ])('dudar no es rechazar: «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(expect.arrayContaining(criteria));
+  });
+
+  it.each([
+    ['que no llegue a 5000 euros', [`${PRICE}: hasta 5000 €`]],
+    ['que no llegue a 200 kg', ['Peso en orden de marcha: hasta 200 kg']],
+    [
+      'que alcance el suelo midiendo 1,60',
+      ['Estatura de 1,60 m: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
+      'tengo la licencia A2 y busco una naked',
+      ['Tipo: naked', 'Carnet A2', 'Potencia propia del A2'],
+    ],
+    ['tengo un maximo de 5000 euros', [`${PRICE}: hasta 5000 €`]],
+    ...['moto de 125 hasta 3000 euros', 'de 125 a 3000 euros'].map(
+      (query): [string, string[]] => [
+        query,
+        [`${PRICE}: hasta 3000 €`, 'Cilindrada: de 113 a 138 cc'],
+      ],
+    ),
+    ['de 1000 a 5000 euros', [`${PRICE}: de 1000 a 5000 €`]],
+    ['de 125 a 1000 cc', ['Cilindrada: de 125 a 1000 cc']],
+    [
+      'mido 1,75 y peso 80, busco una naked',
+      ['Tipo: naked', 'Estatura de 1,75 m: asiento hasta 855 mm'],
+    ],
+    ['scooter, vivo a 50 minutos del trabajo', ['Tipo: scooter']],
+    ['llevo 15 anos sin montar y busco una naked', ['Tipo: naked']],
+    ['naked, tengo 15 anos de carnet', ['Tipo: naked']],
+    ['naked con presupuesto limitado', ['Tipo: naked', 'Precio bajo']],
+    [
+      'soy nuevo y busco una naked',
+      ['Tipo: naked', 'Potencia fácil de llevar', 'Peso contenido'],
+    ],
+    ['naked que no sea de 2010', ['No: Año 2010', 'Tipo: naked']],
+    ['que no sea anterior a 2010', ['Desde 2010']],
+    ['moto para carretera', ['Carretera']],
+    ['sin gastar mas de 3000', [`${PRICE}: hasta 3000 €`]],
+    ['sin gastar mucho dinero', ['Precio bajo']],
+    ['no me hace falta mucha potencia', ['Potencia tranquila']],
+    ['al menos 70 cv pero no mas de 100', ['Potencia: de 70 a 100 CV']],
+    [
+      '70 cv o mas y menos de 6000',
+      ['Potencia: desde 70 CV', `${PRICE}: hasta 6000 €`],
+    ],
+    ['quiero pasar de 125 a 500', ['Cilindrada: de 450 a 550 cc']],
+    ['de 3 a 5k', [`${PRICE}: de 3000 a 5000 €`]],
+    ['que corra a 200', ['Velocidad máxima: desde 200 km/h']],
+    ['que tenga menos de 5 anos', [`Desde ${new Date().getFullYear() - 5}`]],
+    [
+      'moto de 125 para mi hijo de 16',
+      ['Carnet A1, por la edad', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    ['que no baje de 100 cv', ['Potencia: desde 100 CV']],
+    ['que no baje de 600cc ni pase de 900', ['Cilindrada: de 600 a 900 cc']],
+    [
+      'que pese menos de 180 y no cueste mas de 7000',
+      ['Peso en orden de marcha: hasta 180 kg', `${PRICE}: hasta 7000 €`],
+    ],
+    [
+      'en vez de una scooter quiero una naked',
+      ['Tipo: naked', 'Que no sea scooter'],
+    ],
+    ['mi padre tiene una bmw y yo quiero una naked', ['Tipo: naked']],
+    ['mas potente que la mt07', ['Potente']],
+    ['da igual el precio, la mas potente', ['La más potente']],
+    ['moto de 1,2 litros', ['Cilindrada: de 1080 a 1320 cc']],
+    ['2,500 euros', [`${PRICE}: hasta 2500 €`]],
+    ['dos mil quinientos euros', [`${PRICE}: hasta 2500 €`]],
+    ['una seiscientos', ['Cilindrada: de 540 a 660 cc']],
+    [
+      '160 de altura',
+      ['Estatura de 1,60 m: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
+      'mido metro y medio',
+      ['Estatura de 1,50 m: asiento hasta 735 mm', 'Peso contenido'],
+    ],
+    ['el scooter mas barato', ['Tipo: scooter', 'La más barata']],
+  ])('no toma por otra cosa «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it('dice que no ha entendido un modelo que no está, en vez de dar otro parecido', () => {
+    const { summary, candidates } = recommend('Yamaha MT-08');
+    expect(summary).toContain('No he entendido «mt08».');
+    expect(candidates.length).toBeGreaterThan(0);
+    expect(recommend('MT-08').total).toBe(0);
   });
 
   it('dice lo que no ha entendido', () => {

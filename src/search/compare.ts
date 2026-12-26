@@ -270,6 +270,10 @@ export function compare(cited: IndexedBike[]): Comparison {
     ).filter(Boolean);
     summary.push(`Comparo ${joinList(bikes.map(introduce))}.`);
     if (paragraph.length) summary.push(paragraph.join(' '));
+    if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
+      summary.push(
+        'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
+      );
     const choice = verdict(bikes, names);
     if (choice) summary.push(choice);
     summary.push(...describeGaps(bikes, names));

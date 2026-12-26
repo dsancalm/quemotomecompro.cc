@@ -289,9 +289,9 @@ describe('recomendar', () => {
   it('dice que no busca parecidos en vez de callarse la moto de referencia', () => {
     expect(
       recommend('algo como la mt07 pero más barato').summary.join(' '),
-    ).toContain('No puedo tener en cuenta el parecido con otra moto');
+    ).toContain('No puedo tener en cuenta la comparación con otra moto');
     expect(recommend('alternativas a la z900').summary.join(' ')).toContain(
-      'el parecido con otra moto',
+      'la comparación con otra moto',
     );
   });
 

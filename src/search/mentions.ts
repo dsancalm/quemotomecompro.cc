@@ -7,6 +7,7 @@ import {
   findBrands,
   findModel,
   generationsOf,
+  isRejected,
   modelKey,
   withoutBrand,
 } from './names';
@@ -29,7 +30,7 @@ const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 const PARTS = /(?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] /;
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
 const MEASURES = new RegExp(
-  `(?:\\bdeposito (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:cv|kw|kg|km/h|km|caballos|kilos|litros(?: de deposito)?|euros)\\b')}|\\ba[12]\\b`,
+  `(?:\\bdeposito (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:€|(?:cv|kw|kg|km/h|km|caballos|kilos|litros(?: de deposito)?|euros)\\b)')}|\\ba[12]\\b`,
   'g',
 );
 const LOOKS_LIKE_YEAR = /^(?:19|20)\d\d$/;
@@ -93,7 +94,8 @@ function readMentions(
 
   readMentions(before, catalog, found);
   const [likeliest] = bikes;
-  if (likeliest) {
+  // La que no se quiere no entra en la comparativa.
+  if (likeliest && !isRejected(before.replace(/ ?\|$/, ''))) {
     const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
@@ -111,7 +113,7 @@ function readMentions(
       found.notices.push(
         `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
       );
-  } else found.unknown.push(clean(text));
+  } else if (!likeliest) found.unknown.push(clean(text));
   readMentions(after, catalog, found);
 }
 

@@ -73,6 +73,18 @@ describe('comparar', () => {
     );
   });
 
+  it('no compara las motos que se rechazan', () => {
+    expect(recommend('no me gusta la mt07 ni la z900').criteria).toEqual([
+      'Que no sea «mt07»',
+      'Que no sea «z900»',
+    ]);
+    expect(compared('z900 vs cb650r pero no la mt07')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+    expect(compared('cual gasta menos la z900 o la mt07')).toHaveLength(2);
+  });
+
   it('dice qué moto no encuentra', () => {
     const { bikes, summary } = compare('z900 vs sv650');
     expect(bikes).toHaveLength(1);
@@ -181,6 +193,16 @@ describe('comparar', () => {
     expect(compare(`z900 vs cb650r con ${wish}`).summary.join(' ')).toContain(
       `Para «${criterion}»`,
     );
+  });
+
+  it.each([
+    ['Z900 vs CB650R 8000€', 'hasta 8000 €'],
+    ['MT-07 vs Z900 hasta 2000€', 'hasta 2000 €'],
+  ])('en «%s» el precio no es parte del nombre', (query, price) => {
+    const { bikes, summary } = compare(query);
+    expect(bikes).toHaveLength(2);
+    expect(summary.join(' ')).toContain(price);
+    expect(summary.join(' ')).not.toMatch(/No encuentro|No tengo/);
   });
 
   it('explica por qué no puede comparar', () => {
@@ -345,9 +367,12 @@ describe('comparar', () => {
   });
 
   it('calcula la autonomía con el depósito y el consumo', () => {
-    const { rows } = compare('cb500f vs mt07');
-    expect(rows.find(({ label }) => label === 'Autonomía estimada')).toEqual({
-      label: 'Autonomía estimada',
+    const { rows, summary } = compare('cb500f vs mt07');
+    expect(summary).toContain(
+      'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
+    );
+    expect(rows.find(({ label }) => label === 'Autonomía')).toEqual({
+      label: 'Autonomía',
       values: ['489 km', '326 km'],
       best: [0],
     });
