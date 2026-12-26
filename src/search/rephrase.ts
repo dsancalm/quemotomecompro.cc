@@ -28,13 +28,13 @@ const datedByBike =
       (name) => new RegExp(brandPattern(name)),
     );
     const isName = (word: string) =>
-      !/^\d*(?:cm|m|kg|kilos|km|kw|\d)$/.test(word) &&
+      !/^\d*(?:cm|m|kg|kilos|km|kw|\d)$|^(?:a[12]?|am|b)$/.test(word) &&
       !isFiller(word) &&
       (/[a-z]\d|\d[a-z]/.test(word) ||
         brands.some((brand) => brand.test(word)) ||
         isModelWord(word, catalog));
     return text.replace(
-      /\bque (?:tenga|tiene)(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|o|de|con|conduciendo|montando)\b)/g,
+      /\bque tenga(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
       (all, age: string, at: number) => {
         const before = text
           .slice(0, at)
@@ -44,7 +44,7 @@ const datedByBike =
             '',
           );
         const isBike =
-          /\b(?:50|125|(?:[2-9]\d\d|\d{4})(?: ?(?:kg|kilos|euros|€))?)$|\b\d+ ?(?:cc|cv|caballos)$/.test(
+          /(?<![\d.,]|\bpes[ao] )\b(?:50|125|(?:[2-9]\d\d|\d{4})(?: ?(?:kg|kilos|euros|€))?)$|\b\d+ ?(?:cc|cv|caballos)$/.test(
             before,
           ) ||
           /\b(?!(?:de|para)\b)[a-z]{2,}[ -]\d{1,2}$/.test(before) ||
@@ -53,13 +53,9 @@ const datedByBike =
           /\bpara(?: [a-z]+){1,2},?$|\b(?:hij|nin|niet|sobrin|herman|chic|cri|nen|novi|prim|amig)[oa]s?(?: [a-z]+)?,?$/.test(
             before,
           );
-        if (!isBike || isSomeone || before.length < 3) return all;
-        // La que ya se tiene no es la que se busca.
-        return /\b(?:tengo una?|mi) (?:(?! (?:y|pero|quiero|busco)\b)[^|,;])*$/.test(
-          before,
-        )
-          ? ''
-          : `| de ${THIS_YEAR - Number(age)}`;
+        return isBike && !isSomeone && before.length > 2
+          ? `| de ${THIS_YEAR - Number(age)}`
+          : all;
       },
     );
   };

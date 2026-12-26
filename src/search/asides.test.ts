@@ -838,6 +838,7 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'tengo una z900, busco moto para mi pareja, tiene 16 años',
       'z900 con 16 años',
       'una 125 con 16 años',
+      'moto para chica de 1,50 que tiene 16 años',
     ])
       expect(criteriaFor(query)).toContain('Carnet A1, por la edad');
   });
