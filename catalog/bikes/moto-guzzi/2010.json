@@ -357,7 +357,7 @@
    "torqueNm": 113,
    "weightKg": 292,
    "dryWeightKg": 251,
-   "seatHeightMm": 820,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1540,
    "tankL": 32,
    "co2GKm": 138,
@@ -384,11 +384,6 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (de): Moto Guzzi Stelvio",
-    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
     "name": "Wikipedia (en): Moto Guzzi Stelvio",
     "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
     "license": "CC-BY-SA-4.0"
@@ -396,6 +391,11 @@
    {
     "name": "Wikipedia (fr): Moto Guzzi Stelvio",
     "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Stelvio",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
     "license": "CC-BY-SA-4.0"
    }
   ]

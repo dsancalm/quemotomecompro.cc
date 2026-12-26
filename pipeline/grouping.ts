@@ -69,7 +69,10 @@ export function groupModels(
   }
   moveToSized(models);
   moveToFullName(models);
-  addNameless(models, rows);
+  addNameless(
+    models,
+    rows.filter((row) => NAMELESS.test(row.model) && !resolve(row)),
+  );
   // Después: el peso sin baterías, que no se publica, también dice qué modelo es.
   for (const model of models.values())
     model.rows = model.rows.map((row) => ({
@@ -92,7 +95,7 @@ function addNameless(models: Map<string, Model>, rows: Model['rows']): void {
       .flatMap((model) => model.rows.map((row) => ({ model, row }))),
     ({ row }) => keyOf(row),
   );
-  for (const row of rows.filter(({ model }) => NAMELESS.test(model))) {
+  for (const row of rows) {
     const { displacementCc = 0, weightKg, wheelbaseMm } = row;
     if (!weightKg || !wheelbaseMm) continue;
     const same = (named.get(keyOf(row)) ?? []).filter(

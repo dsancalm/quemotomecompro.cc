@@ -2598,7 +2598,6 @@
    "cylinders": 6,
    "powerKw": 93,
    "weightKg": 385,
-   "seatHeightMm": 745,
    "wheelbaseMm": 1695,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
@@ -2616,11 +2615,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/gl-1800-gold-wing-2018",
-    "license": "Cita con enlace"
    }
   ]
  },

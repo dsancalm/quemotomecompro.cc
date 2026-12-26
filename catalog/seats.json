@@ -919,10 +919,7 @@
  },
  "honda-gl1500-gold-wing-1990": null,
  "honda-gl1500-gold-wing-1998": null,
- "honda-gl1800-gold-wing-tour-2018": {
-  "seatHeightMm": 745,
-  "url": "https://www.motofichas.com/marcas/honda/gl-1800-gold-wing-2018"
- },
+ "honda-gl1800-gold-wing-tour-2018": null,
  "honda-monkey-125-2018": {
   "seatHeightMm": 776,
   "url": "https://www.motofichas.com/marcas/honda/monkey-125"
@@ -1682,10 +1679,7 @@
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/mitt/125-gp-limited"
  },
- "mitt-125-gts-2021": {
-  "seatHeightMm": 730,
-  "url": "https://www.motofichas.com/marcas/mitt/gts-125"
- },
+ "mitt-125-gts-2021": null,
  "mitt-125-r1-2022": null,
  "mitt-adv-pro-125-2026": {
   "seatHeightMm": 820,
@@ -2216,8 +2210,8 @@
   "url": "https://www.motofichas.com/marcas/suzuki/v-strom-650"
  },
  "suzuki-v-strom-800-2024": {
-  "seatHeightMm": 855,
-  "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de"
+  "seatHeightMm": 825,
+  "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800-tech"
  },
  "suzuki-v-strom-800de-2023": {
   "seatHeightMm": 855,
@@ -2575,10 +2569,7 @@
   "url": "https://www.motofichas.com/marcas/voge/625dsx"
  },
  "voge-ds900x-2024": null,
- "voge-r125-2023": {
-  "seatHeightMm": 790,
-  "url": "https://www.motofichas.com/marcas/voge/r125-s"
- },
+ "voge-r125-2023": null,
  "voge-r125s-2026": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/voge/r125-s"

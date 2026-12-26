@@ -49,6 +49,18 @@ describe('dataFor', () => {
     expect(specsFrom(vague, 'YZF1000')).toBeUndefined();
   });
 
+  it('un artículo cuyo nombre es de otra versión según el año vale para las dos', () => {
+    const vStrom = article({
+      brand: 'Suzuki',
+      names: ['Suzuki V-Strom 800'],
+      yearFrom: 2023,
+    });
+    delete vStrom.yearTo;
+    const index = indexArticles([vStrom]);
+    for (const name of ['V-Strom 800', 'V-Strom 800DE'])
+      expect(articlesFor(index, { brand: 'Suzuki', name })).toHaveLength(1);
+  });
+
   it('en cada idioma prefiere el artículo propio y el que más años comparte', () => {
     const next = article({ yearFrom: 2001, yearTo: 2003, specs: {} });
     const index = indexArticles([next, article({})]);

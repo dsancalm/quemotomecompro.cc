@@ -783,7 +783,6 @@
    "cylinders": 1,
    "powerKw": 11,
    "weightKg": 136,
-   "seatHeightMm": 790,
    "wheelbaseMm": 1310,
    "co2GKm": 52,
    "consumptionL100Km": 2.3,
@@ -801,11 +800,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/voge/r125-s",
-    "license": "Cita con enlace"
    }
   ]
  },

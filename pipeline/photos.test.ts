@@ -53,6 +53,7 @@ describe('choosePhoto', () => {
     expect(dated('BMW R 1250 GS')).toBeUndefined();
     expect(dated('BMW R 1250 GS - 25 May 2021')).toBeUndefined();
     expect(dated('BMW R 1250 GS 2021-05-25')).toBeUndefined();
+    expect(dated('BMW R 1250 GS on 05-25-2021')).toBeUndefined();
   });
 
   it('no confunde la marca ni la cilindrada con un detalle o un año', () => {
@@ -183,6 +184,7 @@ describe('findPhotos', () => {
     });
     const generations = [2008, 2013, 2018].map((yearFrom) => ({
       ...bike('AAA'),
+      id: `honda-aaa-${yearFrom}`,
       yearFrom,
       yearTo: yearFrom + 4,
     }));

@@ -103,6 +103,25 @@ describe('findSeats', () => {
     expect(found[bike.id]).toMatchObject({ seatHeightMm: 785 });
   });
 
+  it('no toma la altura de una versión que tiene su propia ficha', async () => {
+    const url = 'https://www.motofichas.com/marcas/suzuki/v-strom-800de';
+    mockFetch({
+      sitemap: () => new Response(`<loc>${url}</loc>`),
+      [url]: () => new Response(sheet(good)),
+    });
+    const road = { ...popular, brand: 'Suzuki', model: 'V-Strom 800' };
+    const trail = {
+      ...bike,
+      id: 'de',
+      brand: 'Suzuki',
+      model: 'V-Strom 800DE',
+    };
+    const seats = {};
+    const both = findSeats([road, trail], seats, () => {});
+    await Promise.all([both, vi.runAllTimersAsync()]);
+    expect(seats).toEqual({ [road.id]: null });
+  });
+
   it('no repite una búsqueda ni busca motos casi únicas', async () => {
     const again = await search('', popular, { [bike.id]: null });
     const rare = await search('', { ...bike, registrations: 5 });

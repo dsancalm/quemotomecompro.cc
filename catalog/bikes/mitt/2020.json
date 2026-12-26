@@ -67,7 +67,6 @@
    "displacementCc": 125,
    "powerKw": 6.5,
    "weightKg": 146,
-   "seatHeightMm": 730,
    "wheelbaseMm": 1560,
    "co2GKm": 60,
    "consumptionL100Km": 2.6
@@ -78,11 +77,6 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/mitt/gts-125",
-    "license": "Cita con enlace"
    }
   ]
  },

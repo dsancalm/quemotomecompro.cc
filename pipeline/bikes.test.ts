@@ -317,6 +317,21 @@ describe('toBikes', () => {
     ]);
   });
 
+  it('no cuenta dos veces una fila sin nombre que ya reconoce una regla', () => {
+    const e300 = {
+      brand: 'SEGWAY',
+      model: '---',
+      fuel: 'electric' as const,
+      displacementCc: 0,
+      powerKw: 5,
+      weightKg: 130,
+      wheelbaseMm: 1370,
+      year: 2023,
+    };
+    const [bike] = toBikes({ dgt: [row(e300)], rdw: [] }, []);
+    expect(bike).toMatchObject({ model: 'E300SE', registrations: 100 });
+  });
+
   it('la Cota que Honda matricula a su nombre es una Montesa', () => {
     const cota = { model: 'COTA 4RT', displacementCc: 259 };
     const bikes = toBikes(

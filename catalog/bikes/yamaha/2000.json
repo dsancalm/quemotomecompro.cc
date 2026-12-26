@@ -1269,6 +1269,7 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 63,
    "torqueNm": 81.3,
    "weightKg": 223,
@@ -1295,6 +1296,21 @@
     "name": "Wikipedia (en): Yamaha TDM 900",
     "url": "https://en.wikipedia.org/wiki/Yamaha_TDM_900",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha TDM",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha TDM",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TDM",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTDM",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1311,6 +1327,7 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 63,
    "torqueNm": 81.3,
    "weightKg": 226,
@@ -1341,6 +1358,21 @@
    {
     "name": "Wikipedia (en): Yamaha TDM 900",
     "url": "https://en.wikipedia.org/wiki/Yamaha_TDM_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha TDM",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha TDM",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TDM",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTDM",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1427,11 +1459,6 @@
    {
     "name": "Wikipedia (fr): Yamaha TMAX",
     "url": "https://fr.wikipedia.org/wiki/Yamaha_TMAX",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (ja): ヤマハ・TMAX",
-    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTMAX",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1745,9 +1772,15 @@
   "specs": {
    "displacementCc": 250,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 22.6,
+   "torqueNm": 24,
    "weightKg": 134,
+   "dryWeightKg": 123,
+   "seatHeightMm": 895,
    "wheelbaseMm": 1420,
+   "tankL": 7.6,
    "topSpeedKmh": 130,
    "priceEur": 7279
   },
@@ -1768,6 +1801,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・WR250R/X",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBWR250R%2FX",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -3281,8 +3319,8 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Yamaha YZF-R6",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "name": "Wikipedia (en): Yamaha Thundercat",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Thundercat",
     "license": "CC-BY-SA-4.0"
    },
    {
