@@ -570,14 +570,14 @@ describe('comparar', () => {
       'aaa300 vs bbb300, cual gasta menos',
       catalog,
     ).summary.join(' ');
-    expect(summary).toContain('Para «Consumo bajo» no puedo elegir');
+    expect(summary).toContain('Para «La que menos gasta» no puedo elegir');
     expect(summary).not.toContain('encaja mejor');
   });
 
   it('no dice que gasta menos una de gasolina que una eléctrica', () => {
     const summary = compare('cb500f vs ce 04, cual gasta menos').summary;
     expect(summary.join(' ')).toContain(
-      'Para «Consumo bajo» no puedo elegir: no tengo el dato de todas.',
+      'Para «La que menos gasta» no puedo elegir: no tengo el dato de todas.',
     );
   });
 

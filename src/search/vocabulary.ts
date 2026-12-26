@@ -84,6 +84,7 @@ export const LICENCE_RULES: Rule[] = [
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
 const THE_MOST =
   '(?<=^(?:mas [a-z]+)?[ |y]*|^(?!(?:algo|una?|mucho|poco|otra|pero|busco|quiero|necesito|prefiero)\\b)[a-z]+ +|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
+const THE_LEAST = THE_MOST.replace(/mas $/, 'menos ');
 // "Más económica de consumo" no pide la más barata.
 const NOT_THAN =
   '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
@@ -119,6 +120,10 @@ export const RULES: Rule[] = [
   ],
   [`\\bmas par${NOT_THAN}`, [most('torqueNm', 'max', 'La de más par')]],
   [
+    `${THE_LEAST}rapid[ao]s?${NOT_THAN}|\\bque menos corr[ae]n?\\b`,
+    [most('topSpeedKmh', 'min', 'La menos rápida')],
+  ],
+  [
     `${THE_MOST}(?:rapid|veloz)[a-z]*${NOT_THAN}|\\bmas velocidad(?: (?:punta|maxima))?${NOT_THAN}`,
     [most('topSpeedKmh', 'max', 'La más rápida')],
   ],
@@ -131,8 +136,12 @@ export const RULES: Rule[] = [
     [most('priceEur', 'min', 'La más barata')],
   ],
   [
-    `${THE_MOST}baj[ao]s?${NOT_THAN}`,
+    `${THE_MOST}baj[ao]s?${NOT_THAN}|${THE_LEAST}alt[ao]s?${NOT_THAN}`,
     [most('seatHeightMm', 'min', 'La de asiento más bajo')],
+  ],
+  [
+    `${THE_MOST}alt[ao]s?${NOT_THAN}`,
+    [most('seatHeightMm', 'max', 'La de asiento más alto')],
   ],
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   // La única pista del catálogo: los scooters no llevan marchas.
@@ -189,7 +198,7 @@ export const RULES: Rule[] = [
     [calm],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b(?! *(?:minima|maxima|superior|inferior|mayor|menor|entre|de|desde|hasta|mas|menos|\\|))|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   [

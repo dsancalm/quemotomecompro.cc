@@ -1,6 +1,7 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
 import { brandPattern, brandsIn, isModelWord } from './names';
+import { REJECTED_AFTER } from './reader';
 import { CATEGORY_WORDS } from './vocabulary';
 
 /** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
@@ -8,9 +9,18 @@ const YOUNG_AGE =
   '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
 
+/** "Un chico de menos de 25 años" y "carnet de hace 3 años": los años son de la persona o de su carnet. */
+const PERSONAL_AGE = new RegExp(
+  '\\b(personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)' +
+    '((?: (?!motos?\\b|(?:nakeds?|trails?|customs?|scooters?|deportivas?)\\b)[a-z][a-z\\d-]*){0,4}?)' +
+    ' (?:(?:con|de|desde)(?: hace)? (?:mas de|menos de|unos|casi|hasta|entre \\d\\d? y)|(?:de|desde) hace(?: (?:mas de|menos de|unos|casi))?|(?:menores|mayores) de) \\d\\d? anos\\b',
+  'g',
+);
+
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
 const datedByAge = (text: string) =>
   text
+    .replace(PERSONAL_AGE, '$1$2 |')
     // "Entre 5 y 10 años" y "más de 5 años y menos de 10".
     .replace(
       /\bentre (\d\d?)(?: anos)? y (\d\d?) anos\b(?! de (?:carnet|experiencia))/g,
@@ -21,15 +31,15 @@ const datedByAge = (text: string) =>
       'tenga $1 de $2 anos y tenga $3 de $4 anos',
     )
     .replace(
-      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos (?:como mucho|como maximo|maximo|o menos)\b(?! (?:de )?\d)/g,
+      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos (?:como mucho|como maximo|maximo|max|o menos)\b(?! (?:de )?\d)/g,
       'tenga hasta $1 anos',
     )
     .replace(
-      /(?:(?:^|(?<=[,;|]) ?)|\b(?:(?:tenga|y|pero)(?: ni)?|con|de(?: hace)?|de los) )(?:menos de|como mucho|maximo|hasta|ultimos) (\d\d?) anos\b(?! de (?:carnet|experiencia))/g,
+      /(?:(?:^|(?<=[,;|]) ?)|\b(?:(?:tenga|y|pero|que)(?: ni)?|con|de(?: hace)?|de los) |\b(?=max))(?:menos de|como mucho|max(?:imo)?|hasta|ultimos) (?:los )?(\d\d?) anos\b(?! de (?:carnet|experiencia))/g,
       (_, age) => `| desde ${THIS_YEAR - age}`,
     )
     .replace(
-      /\b(?:tenga|de hace) (?:mas de|desde) (\d\d?) anos\b/g,
+      /\b(?:tenga|con|de(?: hace)?) (?:mas de|desde) (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|moto|conduciendo|montando)\b)/g,
       (_, age) => `| hasta ${THIS_YEAR - age}`,
     )
     .replace(
@@ -46,7 +56,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     // "Mi hijo de 16".
     .replace(
-      /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[5-9]\b(?= *(?:y\b|que\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,
+      /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[5-9]\b(?= *(?:y\b|que\b|en\b|el\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,
       '$& anos',
     )
     // La autonomía sí habla de la moto: se marca para no quitarla.
@@ -61,7 +71,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(/\b(?:(?:del?|el) )?0 ?(?:a|-) ?(?:los )?100\b/g, 'aceleracion')
     .replace(
-      /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)(?: (?:al dia|diarios|cada dia))?/g,
+      /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)(?<!(?:\/|\b(?:cada|a los|por)) ?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)(?: (?:al dia|diarios|cada dia))?/g,
       '| trayecto |',
     )
     // Lo que se paga cada mes o por el seguro no es el precio de la moto.
@@ -157,6 +167,16 @@ function spreadNegation(text: string, names: string, last: string): string {
   );
 }
 
+/** "Honda y BMW no" rechaza las dos. */
+const rejectBoth = (text: string, names: string) =>
+  text.replace(
+    new RegExp(
+      `(?<=^|[,.;|] *)((?:(?:las?|los|una?) )?(?:${names})) (?:y|o|ni) ((?:(?:las?|los|una?) )?(?:${names})) (?=${REJECTED_AFTER})`,
+      'g',
+    ),
+    '$1 no, $2 ',
+  );
+
 /** Lo que se dice de una moto con una palabra y sin medida. */
 const FEATURE =
   '(?:de )?(?:cadena|cardan|correa|(?:mono|bi|tri|tetra)cilindric[ao]s?|(?:\\d|un(?: solo)?) cilindros?)';
@@ -231,7 +251,10 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
   const names = [types, brands].filter(Boolean).join('|');
   const readable = rejectWorse(
     endNegation(
-      steps.reduce((written, step) => step(written), text),
+      rejectBoth(
+        steps.reduce((written, step) => step(written), text),
+        names,
+      ),
       types,
       brands,
       catalog,

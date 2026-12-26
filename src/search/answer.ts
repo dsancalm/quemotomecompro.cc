@@ -28,6 +28,8 @@ const withoutNicknames = (text: string) =>
   text
     .replace(/\bgi?xx?er(?: r)?(?= ?\d)/g, 'gsxr')
     .replace(/\bbiaj/g, 'viaj')
+    .replace(/(?<=\d[a-z]*) x (?=[a-z]+[ -]?\d)/g, ' vs ')
+    .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')
     .replace(/\bvusc/g, 'busc')
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     // El "VS" de estos modelos no es el de una comparativa.
@@ -35,8 +37,11 @@ const withoutNicknames = (text: string) =>
     .replace(/\b(gs|rt|xr)(?=\d{3,4}\b)/g, '$1 ')
     .replace(/\b(cf|qj) (?=moto)/g, '$1')
     // La GSA es la GS Adventure, no una GS con ABS.
-    .replace(/\bgs ?a ?(?=\d{3,4}\b)(\d+)/g, '$1 gs adventure')
-    .replace(/(?<=\b|\d)gs ?a\b/g, 'gs adventure')
+    .replace(/\bgsa ?(\d{3,4})\b/g, '$1 gs adventure')
+    .replace(
+      /(?<=\b|\d)gs(?:a\b| a(?= *(?:$|[,.;|]|(?:vs|o|y|contra)\b)))/g,
+      'gs adventure',
+    )
     // Sin marca ni comparar, son tipos de moto y no el modelo de Ducati.
     .replace(
       /(?<!\bducati )\bstreetfighters?\b(?! ?v ?\d)(?<!\b(?:vs|contra|o|y) (?:la )?streetfighters?)(?! (?:vs|contra|o|y)\b)/g,

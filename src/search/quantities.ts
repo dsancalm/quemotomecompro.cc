@@ -90,7 +90,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'tankL',
-    unit: `${LITRES} (?:de|en el) deposito\\b`,
+    unit: `(?:${LITRES} (?:de|en el)|(?<=\\d\\d ?)de) deposito\\b`,
     symbol: 'l',
     exact: atLeast,
   },

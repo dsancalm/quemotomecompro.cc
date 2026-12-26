@@ -305,6 +305,17 @@ export const limitable: Criterion = {
     licenceFor(bike) === undefined ? undefined : Number(canBeRestricted(bike)),
 };
 
+/** El modelo que se cita sin exigirlo: "tipo MT-07", "si puede ser, la MT-07". */
+export const preferModel = (
+  names: string[],
+  bikes: IndexedBike[],
+): Criterion => ({
+  label: `Modelo: ${names.map((name) => `«${name}»`).join(' o ')}, si puede ser`,
+  required: false,
+  weight: 1,
+  score: (bike) => Number(bikes.includes(bike)),
+});
+
 export const not = (criterion: Criterion): Criterion => ({
   label: `No: ${criterion.label}`,
   required: true,

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { answer } from './answer';
+import { testBikes } from './testBikes';
 import { like, matching, recommend } from './testSearch';
 
 const criteriaFor = (query: string) => recommend(query).criteria;
@@ -110,13 +111,13 @@ describe('con otra moto como medida', () => {
 
   it('«más moderna» que una que ya no se vende es posterior a ella', () => {
     const old = like('Suzuki', 'Bandit 1200', { yearFrom: 1996, yearTo: 2003 });
-    expect(answer('como la bandit 1200 pero más moderna', [old])).toMatchObject(
-      {
-        criteria: expect.arrayContaining([
-          'Más nueva que la Suzuki Bandit 1200: desde 2004',
-        ]),
-      },
-    );
+    expect(
+      answer('como la bandit 1200 pero más moderna', [old, ...testBikes]),
+    ).toMatchObject({
+      criteria: expect.arrayContaining([
+        'Más nueva que la Suzuki Bandit 1200: desde 2004',
+      ]),
+    });
   });
 
   it('la cilindrada distingue la generación que se cita', () => {

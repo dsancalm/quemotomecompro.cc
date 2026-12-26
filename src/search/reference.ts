@@ -5,7 +5,7 @@ import {
   type NumericSpec,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, THIS_YEAR, withEstimates } from './bikes';
+import { fullName, withEstimates } from './bikes';
 import {
   type Criterion,
   isNoneOf,
@@ -13,6 +13,7 @@ import {
   isNotOfBrand,
   isOneOf,
   madeBetween,
+  preferModel,
   within,
 } from './criteria';
 import {
@@ -135,12 +136,12 @@ const TYPE = new RegExp(
   `^(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})$`,
 );
 
-const LINK = '(?: (?:a|de|la|el|las|los|una?|mi|que))*';
+const LINK = '(?: (?:de|la|el|las|los|una?|mi|que))*';
 const LIKE =
   '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|(?:relevo|sustitut[ao])(?: para)?|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
 /** Lo que precede a una moto que no es la que se busca. */
 const BEFORE_REFERENCE = new RegExp(
-  `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|tuve|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er|i)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
+  `(?:\\b(?<like>${LIKE})(?: al?)?|\\b(?<own>mi|tengo|tenia|tuve|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er|i)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
 );
 /** "Más barata que la Super Duke": lo que se pide ya es respecto a otra. */
 const COMPARED = '\\b(?:mas|menos) [a-z]+(?: [a-z]+)? que (?:la|el|una?|mi)\\b';
@@ -150,7 +151,7 @@ const PREVIOUS_REFERENCE = new RegExp(
 );
 
 const PERCEIVED =
-  '(?:es|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
+  '(?:es|me(?= pesa)|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
 
 const IS_NEGATED =
   /\b(?:no|ni|nada|sin|odio)\b(?: (?:quiero|busco))?(?:(?! (?:pero|y|quiero|busco|prefiero)\b)[^,.;|])*$/;
@@ -423,8 +424,9 @@ export function readReference(
     before = before.replace(newer, ' | ');
     after = after.replace(newer, ' | ');
     // De la que ya no se vende, cuenta el último año.
+    const isDiscontinued = catalog.some(({ yearTo }) => yearTo > bike.yearTo);
     const since =
-      Number(year) || (bike.yearTo < THIS_YEAR ? bike.yearTo : bike.yearFrom);
+      Number(year) || (isDiscontinued ? bike.yearTo : bike.yearFrom);
     criteria.push(
       madeBetween(
         { min: since + 1 },
@@ -510,13 +512,12 @@ export function readReference(
       `\\bno (?:quiero |sea )?(?:de |una )?${brandPattern(bike.brand)}`,
     ).test(wishes)
   )
-    inherited.push({
-      label: `Modelo: ${[model, ...examples].map((it) => `«${it.name}»`).join(' o ')}, si puede ser`,
-      required: false,
-      weight: 1,
-      score: (one) =>
-        Number([model, ...examples].some(({ bikes }) => bikes.includes(one))),
-    });
+    inherited.push(
+      preferModel(
+        [model, ...examples].map(({ name }) => name),
+        [model, ...examples].flatMap(({ bikes }) => bikes),
+      ),
+    );
   const rest = `${earlier} ${before} | ${isLike ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;
   // "Más potente que la Z900 pero más barata que la Super Duke".
   const next = readReference(rest, catalog);

@@ -453,7 +453,9 @@ function summarize(
     return [
       `No hay en el catálogo ninguna moto así: ${joinList([
         ...request.brands,
+        ...(named && request.name ? [`«${request.name}»`] : []),
         ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
+        ...request.excludedBrands.map((brand) => `que no sea ${brand}`),
       ])}.`,
       ...explainLimits(request),
     ];

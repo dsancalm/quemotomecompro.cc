@@ -12,6 +12,7 @@ import {
   joinChoices,
   limitable,
   not,
+  preferModel,
   usesA2,
 } from './criteria';
 import { isFiller } from './filler';
@@ -227,14 +228,16 @@ const SUBTYPE =
 
 /** No forman parte de ningún nombre, pero si nadie las ha usado hay que decirlo. */
 const MEANINGFUL = new Set(
-  'altura asiento bajo consumo gran grande maximo mayor peso pequena potencia precio velocidad'.split(
+  'altura asiento bajo cilindrada consumo gran grande maximo mayor peso pequena potencia precio sillin velocidad'.split(
     ' ',
   ),
 );
 
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
 const meaningful = (rest: string, criteria: Criterion[]) => {
-  const read = normalize(criteria.map(({ label }) => label).join(' '));
+  const read = normalize(criteria.map(({ label }) => label).join(' '))
+    .replace('estatura', 'estatura o altura')
+    .replace('asiento', 'asiento o sillin');
   return rest
     .split(/[^a-z\d ]+/)
     .map((part) =>
@@ -272,9 +275,11 @@ const WISH_ENDS = new RegExp(
 /** Lo que se pide "si puede ser" ordena, pero no descarta. */
 const soften = (criterion: Criterion): Criterion => {
   if (!criterion.required) return criterion;
-  const { isFilter: _, ...rest } = criterion;
+  const { isFilter, ...rest } = criterion;
   return {
     ...rest,
+    // Quien prefiere una enduro no quiere que se releguen.
+    ...(isFilter && { isOffRoad: true as const }),
     label: `${criterion.label}, si puede ser`,
     required: false,
     weight: criterion.weight || 3,
@@ -314,12 +319,17 @@ function read(
     ...isOfBrand(brand),
     label: `Marca: ${brand}`,
   }));
+  // "Una Z900, si puede ser" no pide nada más: el nombre manda.
+  const isOnlyName = !must.criteria.length && !must.brands.length;
+  const { named, name = '' } = wished;
   return {
     ...must,
-    named: must.named ?? wished.named,
-    name: must.name ?? wished.name,
+    ...(isOnlyName && named && { named, name }),
     criteria: [
       ...must.criteria,
+      ...(!isOnlyName && named && !must.named
+        ? [preferModel([name], named)]
+        : []),
       ...[
         ...brands,
         ...wished.excludedBrands.map(isNotOfBrand),
@@ -398,7 +408,7 @@ function readAll(
         !(it.isVague && isExplained(it)) &&
         !(it === anyLicence && licences.length) &&
         // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
-        !((it === usesA2 || it.label === 'Carnet A2') && isLimitable) &&
+        !((it === usesA2 || it.label.startsWith('Carnet A2')) && isLimitable) &&
         !(isByAge(it) && isStated) &&
         // "Con el A2, pero que no corra mucho".
         !(it === usesA2 && criteria.includes(calm)),

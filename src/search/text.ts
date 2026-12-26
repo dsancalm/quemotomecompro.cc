@@ -85,7 +85,16 @@ export function normalize(text: string): string {
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
       .replace(/(\d)\.(?!\d)/g, '$1 .')
       .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
-      .replace(/\bcentimetros cubicos\b|(?<=\d{3} ?)centimetros\b/g, 'cc')
+      // "500 centímetros" es una cilindrada; "165 centímetros", una estatura.
+      .replace(
+        /\bcentimetros cubicos\b|(?<=\d{3} ?)(?<!(?<!\b(?:motos?|scooters?|motor) de )\b(?:1[3-9]\d|20\d) ?)centimetros\b/g,
+        'cc',
+      )
+      // "1 metro 65 cm".
+      .replace(
+        /(?<![\d.])\b(1|2|un) ?(?:m|metros?)(?: (?:y|con))? ?(\d\d)(?: ?(?:cm|centimetros)\b|(?! ?[a-z€\d.])|(?= (?!(?:cc|cv|euros|kg|kilos)\b)[a-z]))/g,
+        (_, metres, rest) => `${metres === 'un' ? 1 : metres}.${rest} m`,
+      )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(/\b(\d+) mil (?=[1-9][05]0\b(?! ?c))/g, '$1')
       .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b)/g, '1')
