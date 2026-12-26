@@ -1,0 +1,275 @@
+import { describe, expect, it } from 'vitest';
+import { answer } from './answer';
+import { testBikes } from './testBikes';
+import { like, recommend } from './testSearch';
+
+const criteriaFor = (query: string) => recommend(query).criteria.toSorted();
+
+/** Cada frase pide lo mismo que la primera de su fila. */
+const same = (groups: [string, ...string[]][]) =>
+  groups.flatMap(([simplest, ...others]) =>
+    others.map((phrase): [string, string] => [phrase, simplest]),
+  );
+
+const expectSame = (phrase: string, simplest: string) => {
+  const criteria = criteriaFor(simplest);
+  expect(criteria).not.toEqual([]);
+  expect(criteriaFor(phrase)).toEqual(criteria);
+};
+
+describe('lo que da igual o no hace falta no se pide', () => {
+  it.each(
+    same([
+      [
+        'naked',
+        'no necesito una moto potente, naked',
+        'no hace falta que sea una moto rapida, una naked',
+        'no me importa que no sea nueva, una naked',
+        'no me importa que tenga poca autonomia, una naked',
+        'naked, me da igual nueva o usada',
+        'me da igual que sea potente o no, una naked',
+        'me da igual que haga 150 km de autonomia, naked',
+        'me da igual que gaste 5 litros, quiero una naked',
+        'no hace falta que llegue a 200 km/h, una naked',
+        'mas de 200 kilos no me importa, naked',
+      ],
+      [
+        'trail',
+        'trail, me da igual que pese 230 kilos',
+        'no me importa el asiento alto, una trail',
+        'no me importa que pese mas de 200 kilos, una trail',
+        'quiero una trail, el peso no me asusta',
+        'no me asusta el peso, una trail',
+        'las trail no me dan miedo',
+      ],
+      ['scooter', 'no necesito un scooter grande'],
+      ['unos 70 cv', 'no necesito 100 cv, con 70 me vale'],
+      ['como mucho 100 cv', 'no hace falta que tenga mas de 100 cv'],
+      ['deportiva', 'no me da miedo una deportiva'],
+      [
+        'naked, hasta 250 kg',
+        'naked, hasta 250 kilos no me molesta',
+        'naked, si no pesa mas de 250 kg',
+        'naked, si no supera los 250 kilos',
+      ],
+    ]),
+  )('«%s»', expectSame);
+});
+
+describe('un «no» que no rechaza', () => {
+  it.each(
+    same([
+      [
+        'trail',
+        'no encuentro una trail',
+        'no hay ninguna trail?',
+        'no estaria mal una trail',
+        'por que no una trail',
+        'sin dudarlo una trail',
+        'echo de menos las trail',
+        'nunca he tenido una trail y quiero probar',
+      ],
+      [
+        'honda',
+        'las honda no me han fallado nunca',
+        'no quiero otra marca que no sea honda',
+        'no quiero ninguna que no sea honda',
+      ],
+      ['naked o trail', 'busco una naked sin descartar una trail'],
+      [
+        'mucha autonomia',
+        'que no tenga que echar gasolina a diario',
+        'para no quedarme sin gasolina',
+        'no quiero una moto con poca autonomia',
+      ],
+      ['al menos 300 km de autonomia', 'que haga 300 km sin echar gasolina'],
+      ['naked', 'naked sin problemas de bateria'],
+    ]),
+  )('«%s»', expectSame);
+});
+
+describe('una queja o un descarte dicho de otra forma', () => {
+  it.each(
+    same([
+      [
+        'que no sea custom',
+        'las custom me aburren',
+        'las custom me quedan grandes',
+        'las custom son horribles',
+        'las custom no son para mi',
+        'las custom son las unicas que no me gustan',
+        'custom ni con un palo',
+        'me quiero olvidar de las custom',
+      ],
+      [
+        'naked que no sea yamaha',
+        'las yamaha son caras, que naked me compro',
+        'de yamaha no me fio, naked',
+        'he tenido problemas con yamaha, naked',
+      ],
+      [
+        'que no sea de cadena',
+        'quiero olvidarme de la cadena',
+        'quiero olvidarme de engrasar la cadena',
+      ],
+      [
+        'naked que no sea la mt07',
+        'he probado la mt07 y no me gusta, que otra naked',
+      ],
+      ['hasta 6000 euros', 'no paso de los 6000 euros'],
+      ['desde 500 cc', 'menos de 500 no'],
+      ['consumo bajo', 'no quiero alto consumo', 'una moto baja en consumo'],
+    ]),
+  )('«%s»', expectSame);
+
+  it('«aparte de» suma una cualidad y descarta un modelo', () => {
+    expect(criteriaFor('aparte de potente, que sea ligera')).toEqual(
+      criteriaFor('potente y ligera'),
+    );
+    expect(criteriaFor('aparte de la mt07, que naked hay')).toEqual(
+      criteriaFor('naked que no sea la mt07'),
+    );
+  });
+
+  it('descartar una versión no descarta el modelo', () => {
+    const bikes = [
+      like('Ducati', 'Multistrada 950', {}),
+      like('Ducati', 'Multistrada V4', {}),
+    ];
+    expect(
+      recommend('multistrada, pero no la v4', bikes).candidates.map(
+        ({ bike }) => bike.model,
+      ),
+    ).toEqual(['Multistrada 950']);
+  });
+});
+
+describe('lo que se prefiere a otra cosa', () => {
+  it.each(
+    same([
+      ['touring', 'que sea mas touring que deportiva'],
+      ['trail', 'mas trail que naked'],
+      ['clasica', 'prefiero una clasica a las de ahora'],
+      ['por carretera', 'mas asfalto que campo'],
+      ['para viajar', 'mas viajes que ciudad'],
+      ['correa si puede ser', 'me gusta mas la correa que la cadena'],
+      ['scooter electrica', 'scooter electrica, que gasolina no quiero'],
+      ['scooter', 'mejor una scooter que una moto de marchas'],
+    ]),
+  )('«%s»', expectSame);
+});
+
+describe('lo que se cuenta de uno mismo o de otros no describe la moto', () => {
+  it.each(
+    same([
+      [
+        'custom',
+        'tengo 52, quiero una custom',
+        'cumplo 50 y me quiero regalar una custom',
+        'jubilado de 65 busca custom',
+        'tengo 40 y pico años y quiero una custom',
+        'hombre mayor de 60 que quiere una custom',
+        'llevo años con ganas de una custom',
+        'algo nuevo para mi, una custom',
+      ],
+      [
+        'naked',
+        'vuelvo de nuevo a las motos, quiero una naked',
+        'mi mujer prefiere scooter pero yo quiero naked',
+        'llevaba una scooter y quiero una naked',
+        'tras 5 años con una scooter quiero una naked',
+        'jubilar la scooter vieja y comprar una naked',
+        'mi moto tiene 17 años y quiero otra naked',
+        'desde 2005 no cojo una moto, busco una naked',
+        'para comprar en 2027 una naked',
+        '200€ mensuales naked',
+        'naked con neumatico trasero de 180',
+        'naked con pinzas de 4 pistones',
+        'gasolina del 95, naked',
+        'siempre he llevado naked y quiero otra',
+      ],
+      [
+        'trail',
+        'todos mis amigos llevan yamaha, busco una trail',
+        'mi mujer pesa 55 y yo 90, trail',
+        'paso de los 90 kilos y quiero una trail',
+        'doy 2000 de entrada, busco una trail',
+        'trail con llanta del 21',
+        'trail con 200 mm de recorrido de suspension',
+      ],
+      ['scooter', 'scooter con 30 litros bajo el asiento'],
+      ['naked para el a2', 'en 2027 me saco el a2, naked'],
+      ['naked para el a2', 'tengo la suerte de tener el a2, quiero una naked'],
+      ['naked para el a2', 'naked para el a 2'],
+      ['naked para el a2', 'una naked aunque tenga el a2'],
+      ['naked de 600', 'mi anterior moto era una 125, quiero una naked de 600'],
+    ]),
+  )('«%s»', expectSame);
+
+  it('el carnet de coche de hace años no es de novel', () => {
+    for (const since of ['hace años', 'en 2010', 'hace mucho'])
+      expect(criteriaFor(`tengo el carnet b sacado ${since}`)).toEqual([
+        'Carnet de coche con más de 3 años',
+      ]);
+    expect(criteriaFor('tengo el carnet b recien sacado').join()).toContain(
+      'menos de 3 años',
+    );
+  });
+
+  it('manda la estatura de quien va a conducir', () => {
+    expect(
+      criteriaFor('mi mujer mide 1,60 y yo 1,80, la moto es para ella').join(),
+    ).toContain('1,60 m, la suya');
+    expect(criteriaFor('mido 1,78 y mi hija 1,30 va detras').join()).toContain(
+      '1,78 m',
+    );
+  });
+});
+
+describe('lo que se pide no se pierde por contarlo con más palabras', () => {
+  it.each(
+    same([
+      [
+        'una moto de 125 que gaste poco',
+        'queria una moto de 125 y me gustaria que gastara poco',
+      ],
+      ['deportiva desde 1990', 'deportiva desde los 90 hasta hoy'],
+      ['la mas barata', 'quiero gastarme lo menos posible'],
+      ['entre 5000 y 6000 euros', 'quiero gastarme entre 5 y 6'],
+      ['mido 1,60', 'apenas mido 1,60', 'no llego a 1,60'],
+      ['asiento bajo', 'no llego bien al suelo'],
+      ['naked mas vendida', 'que naked se vende mas'],
+      ['que llegue a 200 km/h', 'que ande 200', 'que corra 200'],
+      ['2 cilindros', 'con 2 cilindros y 6 marchas'],
+      ['trail para viajar', 'trial para viajar'],
+      ['la naked de mas cilindrada', 'la naked mas grande'],
+      ['3 cilindros', 'tricilindro'],
+      ['automatica', 'sin cambio de marchas'],
+      ['autovia', 'que mantenga 120 en autovia'],
+    ]),
+  )('«%s»', expectSame);
+
+  it('la primera moto puede tener año y potencia', () => {
+    expect(criteriaFor('mi primera moto de 2020, una scooter')).toContain(
+      'Año 2020',
+    );
+    expect(
+      criteriaFor('una naked para mi primera moto de 50 caballos').join(),
+    ).toContain('45 a 55 CV');
+  });
+});
+
+describe('se comparan las motos que se citan para compararlas', () => {
+  it.each([
+    'he probado la mt07 y la z900, cual me recomendais',
+    'tengo una mt07 y quiero compararla con la z900',
+    'tengo una mt07 y dudo si pasar a la z900',
+    'cual vibra menos la mt07 o la z900',
+    'estoy mirando la mt07 y la z900 pero prefiero la mas ligera',
+  ])('«%s»', (query) => {
+    const result = answer(query, testBikes);
+    expect(
+      result.kind === 'comparison' && result.bikes.map(({ model }) => model),
+    ).toEqual(['MT-07', 'Z900']);
+  });
+});

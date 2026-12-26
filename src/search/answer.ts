@@ -27,6 +27,7 @@ export const MAX_QUERY_LENGTH = 200;
 const withoutNicknames = (text: string) =>
   text
     .replace(/\bgi?xx?er(?: r)?(?= ?\d)/g, 'gsxr')
+    .replace(/(?<!\b(?:aprilia|symphony|sym) )\bsr[ -]?125\b/g, 'yamaha sr125')
     .replace(/\b(?:ninja )?zx[ -]?14 ?r?\b/g, 'zzr1400')
     .replace(/\bbiaj/g, 'viaj')
     .replace(/(?<=\d[a-z]*) x (?=[a-z]+[ -]?\d)/g, ' vs ')
@@ -45,7 +46,7 @@ const withoutNicknames = (text: string) =>
     )
     // Sin marca ni comparar, son tipos de moto y no el modelo de Ducati.
     .replace(
-      /(?<!\bducati )\bstreetfighters?\b(?! ?v ?\d)(?<!\b(?:vs|contra|o|y) (?:la )?streetfighters?)(?! (?:vs|contra|o|y)\b)/g,
+      /(?<!\bducati )\bstreetfighters?\b(?!,? (?:pero )?(?:no )?(?:la )?v ?\d| ?(?:v|848|1098))(?<!\b(?:vs|contra|o|y) (?:la )?streetfighters?)(?! (?:vs|contra|o|y)\b)/g,
       'naked',
     )
     // Suzuki llama al año por letra y cifra: la K6 es de 2006 y la L1, de 2011.
@@ -150,11 +151,19 @@ function tryCompare(
     text,
   );
   const isVersus = /\b(?:vs|versus)\b/.test(text);
-  const cited = text.replace(SOLD_BIKE, '|').replace(FORMER_BIKE, '|');
-  const { bikes, notices, unknown, rest } = findMentions(
+  const current = text.replace(SOLD_BIKE, '|');
+  const cited = current.replace(FORMER_BIKE, '|');
+  let mentions = findMentions(
     isAsked || isVersus ? cited : cited.replace(NAMED_LIKE_A_TYPE, '|'),
     catalog,
   );
+  // "Tengo una MT-07 y quiero compararla con la Z900" sí cuenta la que se tiene.
+  if (
+    mentions.bikes.length === 1 &&
+    (isAsked || /\bdudo si (?:pasar|cambiar|ir)/.test(text))
+  )
+    mentions = findMentions(current, catalog);
+  const { bikes, notices, unknown, rest } = mentions;
   const isComparison =
     bikes.length > 1 ||
     isVersus ||

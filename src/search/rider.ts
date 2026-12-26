@@ -24,7 +24,7 @@ function readHeight(reader: Reader): number | undefined {
   if (spoken)
     return 100 + (TENS[spoken[1] ?? ''] ?? 0) + UNITS.indexOf(spoken[2] ?? '');
   const metres = reader.take(
-    "(?<![a-z\\d.])([12])(?:\\.| ?m(?:etros?)?(?: y)? ?|')(\\d{1,2})(?![\\d.]) ?(?:m(?:ts?)?\\b|metros?\\b|cm\\b)?",
+    "(?<![a-z\\d.])(1|2(?=\\D*[01]))(?:\\.| ?m(?:etros?)?(?: y)? ?|')(\\d{1,2})(?![\\d.]) ?(?:m(?:ts?)?\\b|metros?\\b|cm\\b)?",
   );
   if (metres)
     return Number(metres[1]) * 100 + Number((metres[2] ?? '').padEnd(2, '0'));
@@ -58,6 +58,10 @@ function readHeights(
     );
   const [, mine] = /\byo (?:mido )?(?=\d|un|metro)(.*)/.exec(reader.rest) ?? [];
   const own = mine && readHeight(new Reader(mine));
+  const isForAnother =
+    /\bpara (?:ella|mi (?:mujer|marido|novi[oa]|pareja|hij[oa]|madre|padre|herman[oa]))\b(?! (?:y|detras|atras)\b)/.test(
+      reader.rest,
+    );
   const heights: number[] = [];
   for (;;) {
     const height = readHeight(reader);
@@ -65,6 +69,8 @@ function readHeights(
     heights.push(height);
   }
   if (heights.length < 2) return [heights[0]];
+  if (own && isForAnother)
+    return [heights.find((height) => height !== own) ?? own, ', la suya'];
   return own && !isShared
     ? [own, ', la tuya']
     : [Math.min(...heights), ', la menor'];
