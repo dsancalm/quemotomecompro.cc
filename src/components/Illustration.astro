@@ -1,0 +1,35 @@
+---
+import type { Bike } from '~/catalog/schema';
+
+interface Props {
+  category: Bike['category'];
+}
+
+const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
+  naked: 'naked',
+  classic: 'naked',
+  sport: 'sport',
+  'sport-touring': 'sport',
+  touring: 'touring',
+  adventure: 'adventure',
+  custom: 'custom',
+  scooter: 'scooter',
+  enduro: 'offroad',
+  cross: 'offroad',
+  trial: 'offroad',
+  supermoto: 'offroad',
+};
+
+const { category = 'naked' } = Astro.props;
+---
+
+<figure class="mb-8">
+  <img
+    src={`${import.meta.env.BASE_URL}illustrations/${DRAWINGS[category]}.svg`}
+    alt=""
+    class="aspect-3/2 w-full"
+  >
+  <figcaption class="text-sm text-zinc-400">
+    Ilustración orientativa, no una foto de este modelo: no hemos encontrado ninguna con licencia libre.
+  </figcaption>
+</figure>

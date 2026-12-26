@@ -2,6 +2,7 @@
 import { catalog } from '~/catalog';
 import type { Bike } from '~/catalog/schema';
 import { formatSpec, SPEC_KEYS, specLabel } from '~/catalog/specs';
+import Illustration from '~/components/Illustration.astro';
 import License from '~/components/License.astro';
 import Base from '~/layouts/Base.astro';
 
@@ -30,13 +31,15 @@ const specs = SPEC_KEYS.flatMap((key) => {
   <h1 class="text-4xl font-bold">{name}</h1>
   <p class="mb-8 text-zinc-400">{bike.yearFrom}-{bike.yearTo}</p>
   {
-    bike.photo && (
+    bike.photo ? (
       <figure class="mb-8">
         <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400">
           <a href={bike.photo.sourceUrl} class="underline">Foto</a> de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).
         </figcaption>
       </figure>
+    ) : (
+      <Illustration category={bike.category} />
     )
   }
   <dl class="grid grid-cols-2 gap-2">
