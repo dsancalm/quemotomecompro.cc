@@ -348,6 +348,15 @@ export function readRejectedNumbers(reader: Reader): Criterion[] {
   return [not(sizeOrYear(number)), ...readRejectedNumbers(reader)];
 }
 
+export const havingPower = (cv: string): Criterion => {
+  const { min, max } = around(Number(cv));
+  return within(
+    'powerKw',
+    { min: min / CV_PER_KW, max: max / CV_PER_KW },
+    `Potencia: ${cv} CV`,
+  );
+};
+
 /** Un número rechazado es un año o, si no, una cilindrada. */
 export function sizeOrYear(number: string): Criterion {
   const value = Number(number);

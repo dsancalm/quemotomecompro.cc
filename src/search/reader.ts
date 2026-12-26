@@ -97,7 +97,7 @@ export class Reader {
           .every((word) => !word || EMPTY.test(word));
         if (isRejected || (isEmpty && !isRead)) return [];
         const refused = text.replace(/ *[|]$/, '');
-        const written = this.written.slice(this.written.indexOf(refused));
+        const written = this.written.slice(this.written.lastIndexOf(refused));
         // "No quiero un tanque de 250 kilos" ya es "hasta 250 kilos".
         if (
           isRead &&

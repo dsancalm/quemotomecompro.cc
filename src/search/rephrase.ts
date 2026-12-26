@@ -81,7 +81,7 @@ const withoutOtherNumbers = (text: string) =>
       '$1 | ',
     )
     .replace(
-      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?/g,
+      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:(?:[3-9]\d|(?<=\bpes[oa] (?:[a-z ]+ )?)1[0-3]\d)\b(?! ?(?:anos|cc|cv))(?: ?(?:kg|kilos))?|1[0-3]\d ?(?:kg|kilos)\b)/g,
       '| pesopiloto |',
     )
     .replace(
@@ -117,7 +117,7 @@ const spellOutDisplacement = (text: string) =>
 const withoutOtherBikes = (text: string) =>
   text
     .replace(
-      /(?<=\b(?:mejor|(?:mas|menos|poco)(?: [a-z]+)?)) que (?:una?|la|mi) (?!anterior)[^,.;|]*/g,
+      /(?<=\b(?:mejor|(?:mas|menos|poco)(?: [a-z]+)?)) que (?:una?|la|mi) (?!anterior)(?:(?! (?:y|pero|para|que)\b)[^,.;|])*/g,
       ' | parecido ',
     )
     .replace(

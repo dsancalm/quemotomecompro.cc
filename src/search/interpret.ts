@@ -23,6 +23,7 @@ import {
   splitBrand,
 } from './names';
 import {
+  havingPower,
   readBareNumbers,
   readQuantities,
   readRejectedNumbers,
@@ -62,7 +63,7 @@ export interface Request {
 }
 
 /** Lo que acota el tipo o la marca que se rechaza, si no sigue nada que lo cambie. */
-const QUALIFIER = `(?: (electric[ao]s?)| (?:del? )?(?:ano )?(\\d{2,4})(?: ?cc)?| (?:muy |tan |demasiado )?(?:potente|pesad[ao]|grande|pequen[ao]|car[ao]|barat[ao]|rapid[ao]|antigu[ao]|viej[ao]|nuev[ao]|modern[ao])s?)(?= *(?:$|[^a-z\\d ]|(?:y|o|ni|no|pero|para|que|quiero|busco)\\b))`;
+const QUALIFIER = `(?: (electric[ao]s?)| (?:(?:del?|con) )?(?:ano )?(\\d{2,4})(?: ?(?:cc|(cv|caballos)))?| (?:muy |tan |demasiado )?(?:potente|pesad[ao]|grande|pequen[ao]|car[ao]|barat[ao]|rapid[ao]|antigu[ao]|viej[ao]|nuev[ao]|modern[ao])s?)(?= *(?:$|[^a-z\\d ]|(?:y|o|ni|no|pero|para|que|quiero|busco)\\b))`;
 
 /** "No quiero una Honda de 125" rechaza solo esas, y no pide una de 125. */
 function readRejectedKinds(
@@ -85,9 +86,17 @@ function readRejectedKinds(
       `((?<!\\bque no sean? )${words}${QUALIFIER})`,
     );
     if (!match) return [];
-    const [name = '', electric, number] = match.slice(match[1] ? 1 : 4);
+    const [name = '', electric, number, power] = match.slice(match[1] ? 1 : 5);
     if (electric) return [isNotBoth(name, kind, isElectric)];
-    return [number ? isNotBoth(name, kind, sizeOrYear(number)) : not(kind)];
+    return [
+      number
+        ? isNotBoth(
+            name,
+            kind,
+            power ? havingPower(number) : sizeOrYear(number),
+          )
+        : not(kind),
+    ];
   });
 }
 
@@ -251,6 +260,11 @@ const WISH_BEFORE = new RegExp(
   `(?:^|[,.;|]|\\b(?:y|pero|con|que)\\b)((?:(?! (?:y|pero|con|que)\\b)[^,.;|])*),? ${IF_POSSIBLE}\\b`,
 );
 
+/** "Con cardán si puede ser, menos de 200 kg": sin coma delante, es de lo anterior. */
+const WISH_ENDS = new RegExp(
+  `[a-z\\d] ${IF_POSSIBLE}(?= *(?:$|[,.;|]|(?:y|pero)\\b))`,
+);
+
 /** Lo que se pide "si puede ser" ordena, pero no descarta. */
 const soften = (criterion: Criterion): Criterion => {
   if (!criterion.required) return criterion;
@@ -286,7 +300,9 @@ function read(
   catalog: IndexedBike[],
 ): Request {
   const [words, wish = ''] =
-    WISH_AFTER.exec(text) ?? WISH_BEFORE.exec(text) ?? [];
+    (WISH_ENDS.test(text) ? null : WISH_AFTER.exec(text)) ??
+    WISH_BEFORE.exec(text) ??
+    [];
   if (!words) return readAll(text, reference, catalog);
   const must = readAll(text.replace(words, ' | '), reference, catalog);
   const wished = readAll(wish, undefined, catalog);
@@ -296,6 +312,8 @@ function read(
   }));
   return {
     ...must,
+    named: must.named ?? wished.named,
+    name: must.name ?? wished.name,
     criteria: [
       ...must.criteria,
       ...[...brands, ...wished.criteria]

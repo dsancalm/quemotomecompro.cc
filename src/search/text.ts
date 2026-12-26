@@ -1,6 +1,6 @@
 /** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
 const THOUSANDS_RANGE =
-  /(?<![a-z\d.-])(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?(?:mil|k)\b/g;
+  /(?<![a-z\d.-])(\d+(?:\.\d)?) ?(a|(?<=\bentre \S+ ?)y|o|-) ?(\d+) ?(?:mil|k)\b/g;
 
 const UNITS: Record<string, number> = {
   uno: 1,
@@ -96,8 +96,9 @@ export function normalize(text: string): string {
       .replace(/(\d),(\d)/g, '$1.$2')
       // "Entre 3 y 4000 euros".
       .replace(
-        /\b(entre|de|unos) ([1-9]\d?)( (?:a|y|o) )(?=[1-9]\d?000\b)/g,
-        '$1 $2000$3',
+        /\b(entre|de|unos) ([1-9]\d?)( (?:a|(?<=\bentre \d+ )y|o) )(?=([1-9]\d?)000\b)/g,
+        (all, link, from, and, to) =>
+          Number(from) < Number(to) ? `${link} ${from}000${and}` : all,
       )
       .replace(THOUSANDS_RANGE, (all, from, link, to) =>
         Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,

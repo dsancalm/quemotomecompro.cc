@@ -43,6 +43,14 @@ const PARTS_OF_DECADE: Record<string, [from: number, to: number]> = {
   finales: [6, 9],
 };
 
+const OPPOSITE: Record<string, string> = {
+  car: 'mas barata',
+  pesad: 'mas ligera',
+  potente: 'menos potente',
+  rapid: 'menos potente',
+  alt: 'mas baja',
+};
+
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. El orden importa. */
 const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [
@@ -63,6 +71,24 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `entre ${1990 + (PARTS_OF_DECADE[from]?.[0] ?? 0)} y ${2000 + (PARTS_OF_DECADE[to]?.[1] ?? 9)}`,
   ],
   [/\btampoco\b/g, 'no'],
+  // "No quiero una moto con cadena" rechaza la cadena.
+  [
+    /\bno (?:quiero|busco) (?:(?:una?|ninguna|la) )?(?:motos? )?(?:que (?:lleve|tenga) |con )(?!(?:mas|menos|mucho|poco|carnet|el|la)\b|\d)/g,
+    'no quiero ',
+  ],
+  [/\bno (?:quiero|busco) (?:una )?motos? para\b/g, 'no para'],
+  [/\b(no (?:quiero|busco) [a-z ]+?) con (?=(?:mas|menos) de \d)/g, '$1 de '],
+  [
+    /\b(no (?:quiero|busco) (?:una )?[a-z]+) con (?=(?:cadena|cardan|correa)\b)/g,
+    '$1 ni ',
+  ],
+  // "No tan cara como la Z900".
+  [
+    /\bno (?:sea )?tan (car|pesad|potente|rapid|alt)[ao]? como (?=(?:la|una|mi)\b)/g,
+    (_, quality) => `${OPPOSITE[quality]} que `,
+  ],
+  [/\bmas grande que una (?=\d{2,4}\b)/g, 'de mas de '],
+  [/\bmas pequena que una (?=\d{2,4}\b)/g, 'de menos de '],
   [/\bburros\b/g, 'caballos'],
   [/(\d) kilos de par\b/g, '$1 kgm de par'],
   [/(\d) ?por hora\b/g, '$1 km/h'],
@@ -127,7 +153,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(una?|las?|alguna) gt(?= *(?:$|[,.;|]|(?:para|de|con|que|y|o)\b))/g,
     '$1 touring o sport turismo',
   ],
-  [/\brr (?=(?:japonesa )?de (?:litro|\d{3,4})\b)/g, 'deportiva '],
+  [
+    /(?<!\d )\brr (?=(?:japonesa )?de (?:litro|(?!(?:19|20)\d\d)\d{3,4})\b)/g,
+    'deportiva ',
+  ],
   [
     /\bhace (?:mucho|muchos anos|anos|\d+ anos|tiempo) que no (?:monto|cojo|conduzco|llevo|toco)(?: (?:en )?(?:una )?moto)?\b/g,
     '',
@@ -380,7 +409,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // Las carreteras no son cilindradas ni carnets.
   [
-    /\b(ruta|nacional|carretera|autovia|autopista) (?:n|a|ap)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
+    /\b(nacional|(?:carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
   ],
   [/\b(?:por|para|en) la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],

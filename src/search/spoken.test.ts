@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { answer } from './answer';
 import { testBikes } from './testBikes';
-import { like, recommend } from './testSearch';
+import { compare, like, recommend } from './testSearch';
 
 describe('frases de motero', () => {
   it('la que se puede limitar no pide a la vez los 35 kW del A2', () => {
@@ -204,5 +204,120 @@ describe('frases de motero', () => {
     expect(recommend('goldwin', wings).summary.join(' ')).toContain(
       'He leído «goldwin» como «goldwing»',
     );
+  });
+});
+
+describe('lo que se rechaza no se pide', () => {
+  const chain = 'No: Transmisión por cadena';
+  it.each([
+    ['no quiero una moto con cadena', [chain]],
+    ['no quiero una moto que lleve cadena', [chain]],
+    [
+      'no quiero una honda con cardan',
+      ['Que no sea Honda', 'No: Transmisión por cardán'],
+    ],
+    ['no quiero una deportiva de 200 cv', ['Que no sea «deportiva de 200 cv»']],
+    ['no quiero moto con mas de 100 cv', ['Potencia: hasta 100 CV']],
+    [
+      'no quiero motos con menos de 15 litros de deposito',
+      ['Depósito: desde 15 l'],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it('el uso que se rechaza no se convierte en deseo', () => {
+    expect(recommend('no quiero una moto para viajar').criteria).not.toContain(
+      'Viajes',
+    );
+  });
+
+  it('una cifra rechazada tras otro rechazo no anula el primero', () => {
+    const { criteria } = recommend('no quiero scooter y no quiero 100 cv');
+    expect(criteria).toEqual(['Que no sea scooter']);
+  });
+
+  it('«no tan cara como» pide otra más barata del mismo tipo', () => {
+    const { criteria } = recommend('busco una naked no tan cara como la z900');
+    expect(criteria.join()).toContain('Más barata que la Kawasaki Z900');
+    expect(criteria).toContain('Tipo: naked');
+  });
+});
+
+describe('ningún dato se pierde ni cambia por el camino', () => {
+  it('«si puede ser» detrás de un requisito ablanda ese, no el siguiente', () => {
+    const { criteria } = recommend(
+      'trail con cardan si puede ser, menos de 200 kg',
+    );
+    expect(criteria).toContain('Transmisión por cardán, si puede ser');
+    expect(criteria).toContain('Peso en orden de marcha: menos de 200 kg');
+  });
+
+  it('un modelo «a ser posible» se busca', () => {
+    expect(
+      recommend('una moto, a ser posible la z900').candidates[0]?.bike.model,
+    ).toBe('Z900');
+  });
+
+  it('el año de una RR no la cambia por otra', () => {
+    const catalog = [
+      like('BMW', 'S 1000 RR', { category: 'sport' }),
+      like('BMW', 'S 1000 XR', { category: 'adventure' }),
+      like('Yamaha', 'YZF-R1', { category: 'sport' }),
+    ];
+    expect(
+      compare('bmw s 1000 rr de 2019 vs yamaha r1 de 2019', catalog).bikes.map(
+        ({ model }) => model,
+      ),
+    ).toEqual(['S 1000 RR', 'YZF-R1']);
+  });
+
+  it.each([
+    'moto de carretera 125',
+    'moto ruta 125',
+    'moto para mi hijo 125',
+    'moto para mi mujer 125 cc',
+  ])('«%s» conserva la cilindrada', (query) => {
+    expect(recommend(query).criteria).toContain('Cilindrada: de 113 a 138 cc');
+  });
+
+  it('una carretera no es una cilindrada', () => {
+    expect(
+      recommend('naked para la carretera n-340').criteria.join(),
+    ).not.toContain('Cilindrada');
+  });
+
+  it.each([
+    ['mido 1,70 y 6 mil euros', 'hasta 6000 €'],
+    ['naked para 2 y 5 mil euros', 'hasta 5000 €'],
+    ['scooter de 50 y 2000 euros', 'hasta 2000 €'],
+    ['entre 5 y 7 mil euros', 'de 5000 a 7000 €'],
+  ])('«%s» solo une las cifras de un intervalo', (query, price) => {
+    expect(recommend(query).criteria.join()).toContain(price);
+  });
+
+  it('«que pese menos de» tras una de referencia es un límite, no una rebaja', () => {
+    expect(
+      recommend('como la z900 pero que pese menos de 180 kg').criteria,
+    ).toContain('Peso en orden de marcha: menos de 180 kg');
+  });
+
+  it('lo que sigue a «más grande que una 125» también cuenta', () => {
+    const { criteria } = recommend(
+      'una moto mas grande que una 125 para viajar y que gaste poco',
+    );
+    expect(criteria).toEqual(
+      expect.arrayContaining([
+        'Cilindrada: desde 126 cc',
+        'Viajes',
+        'Consumo bajo',
+      ]),
+    );
+  });
+
+  it('la edad de otra persona no se avisa como cifra sin usar', () => {
+    expect(
+      recommend('moto de 125 para mi hijo de 16').summary.join(' '),
+    ).not.toContain('no he usado');
   });
 });
