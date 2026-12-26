@@ -9,14 +9,14 @@ export const COVER = 'suzuki-sv650-1999';
 /** Una por época, para el paseo de 1990 a hoy. */
 export const WALK = [
   'honda-xl600v-transalp-1990',
-  'honda-cbr900rr-fireblade-1992',
-  'ducati-monster-900-1993',
+  'honda-cb-seven-fifty-1992',
+  'kawasaki-ninja-zx-6r-1995',
   'yamaha-yzf-r1-1998',
-  'suzuki-sv650-1999',
-  'triumph-speed-triple-2005',
+  'suzuki-v-strom-1000-2002',
   'ducati-desmosedici-rr-2008',
-  'yamaha-mt-07-2014',
-  'honda-crf1100l-africa-twin-2019',
+  'ktm-390-duke-2013',
+  'royal-enfield-interceptor-650-2019',
+  'bmw-r-1300-gs-2023',
   'yamaha-yzf-r9-2025',
 ];
 

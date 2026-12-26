@@ -85,7 +85,7 @@
 
   .cards {
     display: grid;
-    row-gap: 2.75rem;
+    gap: 2.75rem 2px;
   }
 
   .card {
@@ -141,7 +141,7 @@
 
   .figures {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 0.5rem 0.75rem;
     margin-top: 0.75rem;
 
@@ -176,6 +176,12 @@
     margin-inline: var(--gutter);
   }
 
+  @media (min-width: 90rem) {
+    .four .figures {
+      grid-template-columns: repeat(4, auto);
+    }
+  }
+
   /* Con las fotos estrechas, el botón es solo el signo. */
   @media (max-width: 80rem) {
     .four {
@@ -185,7 +191,7 @@
 
   @media (max-width: 48rem) {
     .cards {
-      row-gap: 1.75rem;
+      gap: 1.75rem 2px;
     }
 
     .four {
@@ -218,7 +224,6 @@
     }
 
     .figures {
-      grid-template-columns: 1fr 1fr;
       gap: 0.375rem 0.5rem;
       margin-top: 0.5rem;
 

@@ -128,7 +128,7 @@ test.describe('antes de que cargue el JavaScript', () => {
 
 test('al recargar se sigue por donde se iba leyendo', async ({ page }) => {
   await page.goto('./?q=naked');
-  await expect(page.locator('.results .bay').first()).toBeVisible();
+  await expect(page.locator('.results .card').first()).toBeVisible();
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => scrollTo({ top: 1300, behavior: 'instant' }));
   await page.reload();
@@ -150,5 +150,5 @@ test('con el catálogo lento se ve que está buscando', async ({ page }) => {
   await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByText('Buscando…')).toBeInViewport();
   respond();
-  await expect(page.locator('.results .bay').first()).toBeVisible();
+  await expect(page.locator('.results .card').first()).toBeVisible();
 });

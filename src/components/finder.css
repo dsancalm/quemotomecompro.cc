@@ -294,6 +294,14 @@
       .figures dd {
         font-size: 1.4375rem;
       }
+
+      @media (min-width: 64rem) {
+        .figures {
+          grid-template-columns: repeat(4, auto);
+          justify-content: start;
+          column-gap: 1.5rem;
+        }
+      }
     }
   }
 
@@ -401,6 +409,11 @@
 
     .card:first-child .about {
       padding-left: var(--gutter);
+    }
+
+    .figures {
+      grid-template-columns: repeat(auto-fit, minmax(5.5rem, max-content));
+      column-gap: 1.5rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {

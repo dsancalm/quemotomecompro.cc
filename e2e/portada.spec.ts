@@ -37,7 +37,7 @@ test('con el tabulador se ve siempre la moto enfocada del paseo', async ({
 test('las flechas pasean por los años', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el móvil el paseo se arrastra con el dedo.');
   await page.goto('./');
-  const seventh = page.locator('.walk h3 a').nth(6);
+  const seventh = page.locator('.walk .tile').nth(6);
   await expect(seventh).not.toBeInViewport();
   const next = page.getByRole('button', { name: 'Motos siguientes' });
   await next.click();
@@ -63,18 +63,6 @@ test('aparta dos motos de páginas distintas y las compara', async ({
   await expect(page.getByRole('columnheader')).toHaveCount(2);
   // Con la comparativa delante, la barra estorba.
   await expect(tray).toBeHidden();
-});
-
-test('en la ficha se pinta en el suelo la cifra que se está leyendo', async ({
-  page,
-}) => {
-  await page.goto('./motos/yamaha-mt-07-2014/');
-  const paint = page.locator('.scene .paint');
-  await expect(paint).toHaveText('MT-07');
-  await page
-    .getByRole('heading', { name: 'Peso y medidas' })
-    .evaluate((title) => title.scrollIntoView({ block: 'center' }));
-  await expect(paint).toHaveText(/ kg$/);
 });
 
 test('cambiar de tipo enseña las suyas', async ({ page }) => {

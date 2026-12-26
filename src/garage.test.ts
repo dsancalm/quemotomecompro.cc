@@ -128,17 +128,17 @@ it('la moto que vuela a la barra no se queda encima de la página', async () => 
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel() {} }));
   Object.assign(Element.prototype, { animate });
-  const bay = document.createElement('div');
-  bay.className = 'bay';
-  bay.innerHTML =
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML =
     '<span class="shot"><img alt="R7"></span><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button>';
-  document.body.append(bay);
-  Object.defineProperty(bay.querySelector('img'), 'naturalWidth', {
+  document.body.append(card);
+  Object.defineProperty(card.querySelector('img'), 'naturalWidth', {
     value: 640,
   });
   button('R7').click();
   expect(document.querySelector('.ghost')).toBeTruthy();
   await vi.waitFor(() => expect(document.querySelector('.ghost')).toBeNull());
-  bay.remove();
+  card.remove();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
