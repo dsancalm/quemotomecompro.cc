@@ -1,17 +1,12 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { brandSlug } from './names.ts';
 import { type Bike, bikeSchema, type IndexedBike } from './schema.ts';
 
 /** Marca y década acotan cada fichero muy por debajo del límite de GitHub. */
 export function chunkPath(bike: Bike): string {
-  const brand = bike.brand
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
   const decade = Math.floor(bike.yearFrom / 10) * 10;
-  return `${brand}/${decade}.json`;
+  return `${brandSlug(bike.brand)}/${decade}.json`;
 }
 
 export function readCatalog(dir = 'catalog/bikes'): Bike[] {
