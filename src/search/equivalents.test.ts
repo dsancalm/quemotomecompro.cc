@@ -1,0 +1,500 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { like, recommend } from './testSearch';
+
+const criteriaFor = (query: string) => [...recommend(query).criteria].sort();
+
+/** La primera frase de cada grupo es la forma más simple de pedirlo; las demás piden lo mismo. */
+const GROUPS = [
+  // Estatura.
+  [
+    'mido 1,65',
+    'mido 165 centímetros',
+    'mi estatura es de 165 centimetros',
+    'soy un chico de 165 centímetros',
+    'mido 1 metro 65 cm',
+    'mido 1m 65cm',
+    'mido un metro y 65 centímetros',
+    'mido 1,65 y pico',
+    'mido 165 y pico',
+  ],
+  ['naked de 600 cc', 'naked de 600 centímetros', 'naked cilindrada 600'],
+  // Cifras sin unidad que solo pueden ser kilos.
+  [
+    'trail de 90 cv y menos de 210 kg',
+    'trail de 90 cv y menos de 210',
+    'trail de 90 caballos, menos de 210 en orden de marcha',
+  ],
+  ['trail de 800 cc y menos de 220 kg', 'trail de 800, menos de 220'],
+  ['naked de menos de 250 cc', 'naked de menos de 250'],
+  // «Más de lo mismo» que la que se tiene.
+  [
+    'tengo una cb500f y quiero mas potencia con el mismo peso',
+    'tengo una cb500f y quiero mas potencia pero que pese parecido',
+    'tengo una cb500f y quiero mas potencia con un peso similar',
+  ],
+  [
+    'tengo una mt07 y quiero algo con la misma velocidad',
+    'tengo una mt07 y quiero algo igual de rapido',
+  ],
+  [
+    'una con el mismo precio que la z900 pero mas ligera',
+    'una que cueste lo mismo que la z900 pero mas ligera',
+  ],
+  // Circular a 120 es una velocidad, no una cilindrada.
+  ['para ir por autopista', 'que pueda ir por autopista a 120'],
+  ['electrica', 'que no tenga que echarle gasolina'],
+  // La unidad la da la palabra que acompaña a la cifra.
+  [
+    'trail de 100 cv y 220 kg',
+    'trail de 100 cv y 220 de peso',
+    'trail, potencia 100, peso 220',
+  ],
+  ['trail con asiento de menos de 830 mm', 'trail con menos de 830 de asiento'],
+  [
+    'naked que corra mas de 200 km/h y pese menos de 200 kg',
+    'naked con velocidad punta de mas de 200 y menos de 200 kilos',
+  ],
+  ['electrica con 150 km de autonomia', 'electrica que haga 150'],
+  ['naked de mas de 100 cv', 'naked de mas de 100'],
+  [
+    'custom que no sea harley ni bmw',
+    'custom de cualquier marca menos harley y bmw',
+    'custom aparte de harley y bmw',
+  ],
+  ['scooter de 350', 'scooter de tres cientos cincuenta'],
+  [
+    'algo parecido a la tmax pero mas ligero',
+    'de mi tmax me gusta todo menos el peso',
+  ],
+  // La que ya se tiene, y lo que se cuenta de ella, no se pide.
+  [
+    'tengo una mt07 y quiero mas potencia',
+    'mi actual moto es una mt07 y quiero mas potencia',
+    'conduzco una mt07 y quiero mas potencia',
+    'ahora mismo tengo una mt07, quiero mas potencia',
+  ],
+  [
+    'tengo una z900 y quiero una trail',
+    'la z900 me vibra mucho, quiero una trail',
+  ],
+  [
+    'tengo una z900 y quiero una trail con cardan',
+    'mi z900 tiene cadena, quiero una trail con cardan',
+    'mi z900 es una naked de 4 cilindros, quiero una trail con cardan',
+    'de la z900 quiero pasar a una trail con cardan',
+    'llevo cinco años con una z900 y quiero una trail con cardan',
+    'estoy cansado de mi z900, quiero una trail con cardan',
+  ],
+  [
+    'mi mt07 se queda corta, quiero mas potencia',
+    'la mt07 me sabe a poco, quiero mas potencia',
+    'a mi mt07 le falta potencia, quiero mas potencia',
+  ],
+  // Lo que da igual no se pide.
+  [
+    'scooter barato',
+    'scooter barato, electrico o de gasolina, me da igual',
+    'scooter barato, me da igual que sea electrico o de gasolina',
+    'scooter barato, tanto electrico como de gasolina',
+  ],
+  [
+    'naked, si puede ser yamaha',
+    'naked, prefiero yamaha pero si no hay me vale cualquiera',
+    'naked, prefiero yamaha aunque me vale otra',
+  ],
+  [
+    'naked ligera',
+    'naked, mejor ligera que potente',
+    'naked, prefiero que sea ligera a que sea potente',
+    'naked, me importa mas que sea ligera que que sea potente',
+  ],
+  // El carnet.
+  [
+    'naked, tengo el carnet a2',
+    'naked, llevo un año con el a2',
+    'naked, me saco el a2',
+  ],
+  [
+    'naked, tengo el carnet a',
+    'naked, tiene el a de toda la vida',
+    'naked, me saco el a el mes que viene',
+    'naked, con el a recien sacado',
+  ],
+  ['trail, tengo el carnet a', 'trail y a'],
+  // Rechazos.
+  [
+    'trail que no sea bmw',
+    'trail excluyendo bmw',
+    'trail, huyo de bmw',
+    'trail, bmw ni verla',
+    'trail, bmw no que son caras',
+  ],
+  [
+    'touring con cardan, no quiero cadena',
+    'touring con cardan, estoy harto de engrasar la cadena',
+  ],
+  ['4 cilindros en linea y que no sea motor en v', '4 en linea, ni una v4'],
+  // Lo que se conserva.
+  [
+    'algo de mas de 500 cc que sea deportiva',
+    'algo de mas de 500 cc sin dejar de ser deportiva',
+  ],
+  ['quiero una yamaha', 'quiero seguir en yamaha'],
+  [
+    'naked, si puede ser bicilindrica',
+    'naked, mejor bicilindrica, pero si es de tres tampoco pasa nada',
+  ],
+  ['scooter que corra mas de 140 km/h', 'scooter que ande mas de 140'],
+  ['moto grande', 'con las motos pequeñas parezco un oso'],
+  // Año y precio en la misma frase.
+  [
+    'naked desde 2010 hasta 6000 euros',
+    'naked desde 2010, hasta 6000 euros',
+    'naked de 2010 en adelante, hasta 6000 euros',
+    'naked del dos mil diez en adelante, hasta seis mil euros',
+  ],
+  // Rechazos sin coma detrás.
+  [
+    'no quiero custom, que gaste poco',
+    'las custom no me gustan y que gaste poco',
+    'las custom no y que gaste poco',
+  ],
+  ['v4, naked', 'naked v4'],
+  ['naked de seiscientos', 'de seiscientos. naked'],
+  ['trail que no sea bmw', 'sin contar las bmw, trail'],
+  [
+    'naked, si puede ser de dos cilindros',
+    'naked, prefiero dos cilindros pero no me cierro',
+  ],
+  // Superlativos.
+  ['la naked menos potente', 'la menos potente de las naked'],
+  ['la trail menos alta', 'la menos alta de las trail'],
+  [
+    'la deportiva menos rapida',
+    'la menos rapida de las deportivas',
+    'la que menos corra de las deportivas',
+  ],
+  [
+    'la naked mas barata',
+    'la naked de menor precio',
+    'la naked con el precio mas bajo',
+  ],
+  [
+    'la naked que menos gasta',
+    'la naked que gasta menos',
+    'la naked con el consumo mas bajo',
+    'la naked mas ahorradora',
+    'la naked menos gastona',
+  ],
+  [
+    'la trail mas ligera',
+    'la trail que pesa menos',
+    'que trail pesa menos',
+    'la trail con el peso mas bajo',
+  ],
+  ['la deportiva mas rapida', 'la deportiva con mayor velocidad maxima'],
+  ['la naked mas vendida', 'la naked que mas se vende'],
+  // Rechazos.
+  [
+    'que no sea scooter',
+    'los scooters no me van',
+    'los scooters los descarto',
+    'scooter descartado',
+    'de scooters nada',
+    'a excepcion de scooters',
+    'scooter, no',
+  ],
+  ['no quiero honda ni bmw', 'honda y bmw no', 'honda no, bmw no'],
+  ['no quiero cadena', 'que no sea por cadena', 'moto sin cadenas'],
+  ['naked', 'de scooter a naked', 'quiero dejar el scooter y pasarme a naked'],
+  // Límites.
+  [
+    'trail hasta 2005',
+    'trail del 2005 o mas vieja',
+    'trail que no sea posterior al 2005',
+  ],
+  ['trail hasta 2004', 'trail previa a 2005', 'trail anterior al 2005'],
+  ['trail desde 2015', 'trail que no sea anterior al 2015'],
+  ['clasica de los 90', 'clasica de los 90s', 'clasica de la decada de 1990'],
+  ['trail desde 2016', 'trail que no pase de 10 años', 'trail maximo 10 años'],
+  ['clasica hasta 1996', 'clasica de mas de 30 años'],
+  [
+    'naked de 6000 a 8000 euros',
+    'naked minimo 6000 maximo 8000 euros',
+    'naked minimo 6000, maximo 8000 euros',
+  ],
+  [
+    'un cilindro o dos cilindros o tres cilindros',
+    'menos de 4 cilindros',
+    'tres cilindros o menos',
+    'que no tenga mas de 3 cilindros',
+  ],
+  [
+    'tres cilindros o cuatro cilindros o seis cilindros',
+    'mas de 2 cilindros',
+    'al menos 3 cilindros',
+    'que no tenga menos de 3 cilindros',
+  ],
+  ['naked de menos de 190 kg', 'naked que pesa menos de 190'],
+  [
+    'naked de menos de 200 kg',
+    'naked que pesara menos de 200 kg',
+    'naked que pesase menos de 200 kg',
+  ],
+  ['consumo de hasta 4 litros', 'que haga 25 km con un litro'],
+  ['deposito de mas de 15 litros', 'mas de 15 de deposito'],
+  ['scooter hasta 125', 'scooter 125 max'],
+  ['mas de 125 cc', 'tengo una 125 y quiero subir de cilindrada'],
+  ['naked de 70 a 100 cv', 'naked con potencia entre 70 y 100 cv'],
+  // Lo que se pide sin cifras.
+  [
+    'naked barata',
+    'naked poco cara',
+    'naked que cueste poco',
+    'naked bien de precio',
+    'naked con poco presupuesto',
+    'naked, no me quiero gastar mucho',
+  ],
+  [
+    'naked ligera',
+    'naked poco pesada',
+    'naked de bajo peso',
+    'no quiero una naked que pese mucho',
+  ],
+  [
+    'naked de bajo consumo',
+    'naked ahorradora',
+    'naked poco gastona',
+    'no quiero una naked que gaste mucho',
+  ],
+  [
+    'naked poco potente',
+    'naked que corra poco',
+    'naked nada potente',
+    'naked con pocos caballos',
+  ],
+  [
+    'naked potente',
+    'naked que ande mucho',
+    'naked que no sea lenta',
+    'querria una naked potente',
+  ],
+  ['trail con asiento bajo', 'trail con poca altura', 'trail que sea baja'],
+  ['trail alta', 'trail con asiento alto', 'trail que sea alta'],
+  ['naked actual', 'naked a la venta', 'naked de ultima generacion'],
+  ['naked no muy antigua', 'naked relativamente nueva'],
+  ['naked anterior a 2005', 'naked vieja'],
+  ['primera moto', 'tengo poca experiencia', 'me acabo de sacar el carnet'],
+  ['ir con pasajero', 'ir acompañado', 'para mi pareja y para mi'],
+  ['para circuito', 'para un track day'],
+  ['bicilindrica', 'moto twin', 'moto con un par de cilindros'],
+  ['cuatro cilindros', 'moto 4cil', 'moto cuatrocilindrica'],
+  ['monocilindrica', 'moto mono', 'moto mono cilindrica'],
+  ['electrica', 'moto a bateria', 'moto sin gasolina'],
+  ['que no sea electrica', 'moto de gasolina'],
+  ['honda o yamaha', 'honda si puede ser, y si no yamaha'],
+  ['media cilindrada', 'que no sea ni grande ni pequeña'],
+  [
+    'naked que no sea honda ni yamaha',
+    'naked, paso de honda y de yamaha',
+    'naked, de honda y de yamaha no quiero saber nada',
+    'naked, honda y yamaha fuera',
+    'naked, de honda o yamaha nada',
+  ],
+  [
+    'naked que no sea honda',
+    'naked, honda ni de coña',
+    'naked, no quiero saber nada de honda',
+    'naked, la honda no la quiero ni regalada',
+    'naked, y honda que ni aparezca',
+    'naked, honda es la unica marca que no quiero',
+    'naked, honda excluida',
+    'naked, la honda no me dice nada',
+  ],
+  [
+    'trail sin cadena',
+    'trail, de cadena no quiero saber nada',
+    'trail, paso de la cadena',
+    'trail que no vaya con cadena',
+  ],
+  [
+    'clasica, triumph si puede ser',
+    'clasica, si es triumph mejor',
+    'clasica, mejor triumph',
+    'clasica de triumph, pero no es imprescindible',
+  ],
+  [
+    'touring, si puede ser con cardan',
+    'touring, preferiria cardan aunque no es imprescindible',
+    'touring, por cardan mejor que por cadena',
+  ],
+  [
+    'naked de 80 a 110 cv',
+    'naked, no bajo de 80 cv ni subo de 110',
+    'naked, mas de 110 cv no quiero, menos de 80 tampoco',
+  ],
+  ['naked hasta 100 cv', 'naked, el tope son 100 cv'],
+  ['naked de 1995 a 1999', 'naked de antes del 2000 pero no anterior al 95'],
+  ['naked facil de llevar', 'busco naked facil'],
+  ['naked de 500 cc', 'nunca he cogido moto grande, naked de 500 cc'],
+  ['4 cilindros o 6 cilindros', 'de 6 cilindros o 4'],
+  [
+    'tengo una mt07, busco mas potencia',
+    'la que tengo es una mt07, busco mas potencia',
+  ],
+  ['trail', 'trail, no es necesario que lleve cardan'],
+  ['la mas potente monocilindrica', 'monocilindrica mas potente'],
+  ['la naked de 1000 mas potente', 'naked de 1000 mas potente'],
+  ['scooter de 125 que menos gasta', 'que scooter de 125 gasta menos?'],
+  ['autonomia minima de 400 km', 'moto con 400 km autonomia'],
+  ['carnet a, naked', 'paso del a2 al a, naked'],
+  ['carnet a2, naked', 'a2 desde 2024, naked'],
+  ['moto de cross', 'moto de cross para mi hijo de 15 años'],
+  ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
+];
+
+describe('lo mismo dicho de otra forma', () => {
+  it.each(
+    GROUPS.flatMap(([simplest = '', ...others]) =>
+      others.map((other) => [other, simplest]),
+    ),
+  )('«%s» es «%s»', (other, simplest) => {
+    expect(criteriaFor(simplest)).not.toEqual([]);
+    expect(criteriaFor(other)).toEqual(criteriaFor(simplest));
+  });
+});
+
+describe('lo que se pide no se lee al revés', () => {
+  it.each([
+    ['quiero cambiar a una z900', ['Modelo: «z900»']],
+    ['cambiar a una mt-07', ['Modelo: «mt 07»']],
+    ['tengo 18 años, naked limitable', ['Limitable a A2', 'Tipo: naked']],
+    ['naked para un chico de menos de 25 años', ['Tipo: naked']],
+    ['naked, carnet de moto de hace 3 años', ['Tipo: naked']],
+    [
+      'yamaha mt que no sea la 07',
+      ['Marca: Yamaha', 'Modelo: «mt»', 'Que no sea «mt07»'],
+    ],
+    [
+      'naked de menos de 8000 euros, si puede ser la mt07',
+      [
+        'Modelo: «mt07», si puede ser',
+        'Precio de tarifa en Países Bajos: menos de 8000 €',
+        'Tipo: naked',
+      ],
+    ],
+    [
+      'mi novio mide 1,85 y yo 1,60',
+      ['Estatura de 1,60 m, la tuya: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
+      'yo mido 1,80 y mi hijo 1,60, la vamos a llevar los dos',
+      ['Estatura de 1,60 m, la menor: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
+      'carnet de coche desde el año pasado',
+      ['Carnet de coche con menos de 3 años: solo ciclomotores'],
+    ],
+    [
+      'trail a2, la honda 500 me queda pequeña',
+      [
+        'Carnet A2',
+        'Cilindrada: más de 500 cc',
+        'Potencia propia del A2',
+        'Que no sea «honda de 500»',
+        'Tipo: trail',
+      ],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect(criteriaFor(query)).toEqual(criteria);
+  });
+
+  it('preferir una enduro no las manda al final', () => {
+    const specs = { displacementCc: 450 };
+    const bikes = [
+      like('Honda', 'CB450', { category: 'naked', specs }),
+      like('Honda', 'CRF450', { category: 'enduro', specs }),
+    ];
+    expect(
+      recommend('moto de 450 cc, si puede ser enduro', bikes).candidates[0]
+        ?.bike.model,
+    ).toBe('CRF450');
+  });
+
+  it('un rechazo que no entiende no deja pedida la marca', () => {
+    const { criteria, summary } = recommend(
+      'naked, honda que ni me la enseñen',
+    );
+    expect(criteria).toEqual(['Tipo: naked']);
+    expect(summary.join(' ')).toContain('«honda que ni me la ensenen»');
+  });
+
+  it('una excepción a lo que se descarta no se lee como otro descarte', () => {
+    const { criteria, summary } = recommend(
+      'no quiero scooter, salvo que sea electrico',
+    );
+    expect(criteria).toEqual(['Que no sea scooter']);
+    expect(summary.join(' ')).toContain('las excepciones a lo que descartas');
+  });
+
+  it('sin salirse del A2 es para el A2', () => {
+    const { criteria } = recommend(
+      'llevo una mt07 y quiero algo mas ligero sin salirme del a2',
+    );
+    expect(criteria).toContain('Carnet A2');
+  });
+
+  it('las de aire y aceite cuentan como de aire', () => {
+    const bikes = (['air', 'oil', 'liquid'] as const).map((cooling) =>
+      like('Honda', cooling, { specs: { displacementCc: 1100, cooling } }),
+    );
+    const fulfilling = (query: string) =>
+      recommend(query, bikes)
+        .candidates.filter(({ misses }) => !misses.length)
+        .map(({ bike }) => bike.model)
+        .sort();
+    expect(fulfilling('refrigerada por aire')).toEqual(['air', 'oil']);
+    expect(fulfilling('que no sea refrigerada por aire')).toEqual(['liquid']);
+  });
+
+  it('la cifra de una pregunta que se contesta que no no se pide', () => {
+    expect(
+      recommend('me caben 300 kilos? no, quiero una que pese menos de 180 kg')
+        .criteria,
+    ).toEqual(['Peso en orden de marcha: menos de 180 kg']);
+  });
+
+  it('Kawasaki llama VN a la Vulcan de 900', () => {
+    const bikes = [like('Kawasaki', 'VN900', {}), like('Kawasaki', 'Z900', {})];
+    expect(
+      recommend('kawasaki vulcan 900', bikes).candidates[0]?.bike.model,
+    ).toBe('VN900');
+  });
+
+  it('una GS a cambio de otra no es la GS Adventure', () => {
+    expect(
+      recommend('cambio mi bmw gs a una mas ligera').criteria.join(),
+    ).not.toContain('Adventure');
+  });
+
+  it('si se excluye la marca del modelo citado, dice las dos cosas', () => {
+    expect(recommend('una mt07 que no sea yamaha').summary[0]).toBe(
+      'No hay en el catálogo ninguna moto así: «mt07» y que no sea Yamaha.',
+    );
+  });
+});
+
+describe('el año que viene', () => {
+  afterEach(() => {
+    vi.setSystemTime('2026-12-01');
+    vi.resetModules();
+  });
+
+  it('una moto que sigue a la venta se mide por el año en que salió', async () => {
+    vi.setSystemTime('2027-01-02');
+    vi.resetModules();
+    const { recommend: nextYear } = await import('./testSearch');
+    const query = 'vengo de una z900 y quiero algo mas nuevo';
+    expect(nextYear(query).criteria).toEqual(recommend(query).criteria);
+  });
+});

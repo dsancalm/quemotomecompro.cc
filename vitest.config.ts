@@ -4,6 +4,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     include: ['{src,pipeline,scripts}/**/*.test.{ts,tsx}'],
+    setupFiles: './vitest.setup.ts',
     coverage: {
       include: ['{src,pipeline}/**/*.{ts,tsx}', 'scripts/next-version.ts'],
       // Los puntos de entrada solo encadenan módulos que sí tienen tests.

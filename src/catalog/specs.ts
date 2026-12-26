@@ -1,9 +1,11 @@
 import type { Bike, Category, Specs } from './schema';
 
-const CV_PER_KW = 1.35962;
-const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+export const CV_PER_KW = 1.35962;
+export const { format: formatNumber } = new Intl.NumberFormat('es-ES', {
+  maximumFractionDigits: 1,
+});
 const withUnit = (unit: string) => (value: number) =>
-  `${number.format(value)} ${unit}`;
+  `${formatNumber(value)} ${unit}`;
 
 const named =
   <K extends string>(names: Record<K, string>) =>
@@ -38,8 +40,7 @@ const SPECS: SpecFormat = {
   },
   powerKw: {
     label: 'Potencia',
-    format: (kw) =>
-      `${Math.round(kw * CV_PER_KW)} CV (${number.format(kw)} kW)`,
+    format: (kw) => `${Math.round(kw * CV_PER_KW)} CV (${formatNumber(kw)} kW)`,
   },
   torqueNm: { label: 'Par motor', format: withUnit('Nm') },
   weightKg: { label: 'Peso en orden de marcha', format: withUnit('kg') },
@@ -58,6 +59,10 @@ const SPECS: SpecFormat = {
   },
 };
 
+export type NumericSpec = {
+  [K in keyof Specs]-?: NonNullable<Specs[K]> extends number ? K : never;
+}[keyof Specs];
+
 export const CATEGORY_NAMES: Record<Category, string> = {
   naked: 'naked',
   sport: 'deportiva',
@@ -72,6 +77,19 @@ export const CATEGORY_NAMES: Record<Category, string> = {
   trial: 'trial',
   supermoto: 'supermoto',
 };
+
+const GASOLINE_ONLY: (keyof Specs)[] = [
+  'displacementCc',
+  'cylinders',
+  'engineLayout',
+  'tankL',
+  'consumptionL100Km',
+  'co2GKm',
+];
+
+/** Lo que una eléctrica no tiene no es un dato que falte. */
+export const isInapplicable = (key: keyof Specs, fuel: Bike['fuel']) =>
+  fuel === 'electric' && GASOLINE_ONLY.includes(key);
 
 export const FUEL_NAMES: Record<Bike['fuel'], string> = {
   gasoline: 'gasolina',
@@ -90,4 +108,11 @@ export function formatSpec<K extends keyof Specs>(
   const value = specs[key];
   if (value === undefined) return undefined;
   return (SPECS[key].format as (value: Specs[K]) => string)(value);
+}
+
+/** Añade la autonomía que sale del depósito y el consumo si la ficha no la trae. */
+export function withRange(specs: Specs): Specs {
+  const { rangeKm, tankL, consumptionL100Km } = specs;
+  if (rangeKm || !tankL || !consumptionL100Km) return specs;
+  return { ...specs, rangeKm: Math.round((tankL / consumptionL100Km) * 100) };
 }

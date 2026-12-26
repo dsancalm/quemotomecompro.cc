@@ -54,6 +54,14 @@ El día 20 de cada mes, `.github/workflows/release.yml` actualiza los datos con 
 
 El consumo se calcula a partir del CO₂ homologado. Lo que no publica ninguna fuente queda vacío.
 
+### Buscador
+
+`answer()`, en `src/search/answer.ts`, recibe el texto y el catálogo y decide qué responder:
+
+- **Comparativa:** `mentions.ts` localiza las motos citadas con `names.ts` y `compare.ts` monta la tabla y el resumen.
+- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. Las palabras que se reconocen están en `vocabulary.ts`; las cantidades, en `quantities.ts`; la estatura, en `rider.ts`; las motos de referencia («como la MT-07 pero más ligera»), en `reference.ts`; y las frases que se reescriben antes de leerlas, en `clarify.ts` (rechazos y límites), `asides.ts` (lo que se cuenta de paso), `story.ts` (motos y marcas que se citan sin buscarlas) y `rephrase.ts`. `unused.ts` avisa de lo escrito que no se ha usado para recomendar.
+- **Erratas:** `typos.ts` corrige las marcas, los modelos conocidos y las palabras clave mal escritas, y la respuesta dice cómo los ha leído.
+
 ### Publicación
 
 Cada cambio en `main` que pasa los tests se publica en GitHub Pages. Para Cloudflare Workers:
