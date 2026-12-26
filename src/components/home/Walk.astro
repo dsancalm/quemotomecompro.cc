@@ -191,10 +191,14 @@ const base = import.meta.env.BASE_URL;
 
   @keyframes vanish {
     from {
-      transform-origin: calc(-150cqi - 100%) 100%;
+      transform: translateX(calc(-150cqi - 150%))
+        perspective(calc(var(--depth) * 3.2)) rotateX(57deg)
+        translateX(calc(150cqi + 150%));
     }
     to {
-      transform-origin: calc(200% + 150cqi) 100%;
+      transform: translateX(calc(150cqi + 150%))
+        perspective(calc(var(--depth) * 3.2)) rotateX(57deg)
+        translateX(calc(-150cqi - 150%));
     }
   }
 </style>

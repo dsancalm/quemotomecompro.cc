@@ -250,7 +250,7 @@ const price = formatSpec('priceEur', bike.specs);
   const paint = document.querySelector('.scene .paint');
   const text = paint?.querySelector('text');
   const sections = [...document.querySelectorAll<HTMLElement>('[data-paint]')];
-  const wide = matchMedia('(min-width: 64rem)');
+  const wide = matchMedia('(min-width: 64.01rem)');
   const own = text?.textContent ?? '';
   const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
   const BLANK = 'inset(0 100% -20% 0)';
@@ -430,12 +430,14 @@ const price = formatSpec('priceEur', bike.specs);
     a {
       display: block;
       padding-block: 0.625rem;
-      text-decoration: underline 1px;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1px;
       text-underline-offset: 0.35em;
 
       &[aria-current] {
         font-weight: 700;
-        text-decoration: underline 4px var(--floor);
+        text-decoration-thickness: 4px;
+        text-decoration-color: var(--floor);
       }
 
       @media (hover: hover) {
@@ -521,10 +523,11 @@ const price = formatSpec('priceEur', bike.specs);
       var(--floor) 0
     );
 
-    .bays {
-      --depth: 9.5rem;
-      --air: 8.625rem;
-      --tall: 15.25rem;
+    @media (min-width: 48.01rem) {
+      .bays {
+        --air: 8.625rem;
+        --tall: 15.25rem;
+      }
     }
 
     .link {
@@ -594,14 +597,6 @@ const price = formatSpec('priceEur', bike.specs);
     .scene {
       position: relative;
       top: 0;
-    }
-  }
-
-  @media (max-width: 48rem) {
-    .rivals .bays {
-      --depth: 6.5rem;
-      --air: 4.375rem;
-      --tall: 8.625rem;
     }
   }
 </style>

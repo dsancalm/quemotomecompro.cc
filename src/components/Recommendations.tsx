@@ -111,7 +111,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
               <legend>Ordenar por</legend>
               {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
                 ({ key, label }) => (
-                  <label key={label}>
+                  <label key={label} className="pick">
                     <input
                       type="radio"
                       name="order"
@@ -126,7 +126,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
             <fieldset>
               <legend className="sr-only">Vista</legend>
               {['Plazas', 'Tabla'].map((label, index) => (
-                <label key={label}>
+                <label key={label} className="pick">
                   <input
                     type="radio"
                     name="view"
@@ -167,7 +167,10 @@ export default function Recommendations({ result, baseUrl }: Props) {
                       <th scope="row">
                         <div>
                           <CompareButton bike={bike} name={fullName(bike)} />
-                          <a href={`${baseUrl}motos/${bike.id}/`}>
+                          <a
+                            href={`${baseUrl}motos/${bike.id}/`}
+                            className="link"
+                          >
                             {fullName(bike)} <small>{yearRange(bike)}</small>
                           </a>
                         </div>

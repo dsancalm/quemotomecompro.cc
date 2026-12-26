@@ -126,9 +126,11 @@ const duels = Astro.props.duels.map((bikes) => {
     }
   }
 
-  a:hover b {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
+  @media (hover: hover) {
+    a:hover b {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
   }
 
   h3 {

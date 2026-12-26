@@ -21,7 +21,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     <legend class="sr-only">Tipo de moto</legend>
     {
       types.map(({ type, title }, index) => (
-        <label class={`type-${type}`}>
+        <label class={`pick type-${type}`}>
           <input type="radio" name="type" value={type} checked={index === 0}>
           <span>{title}</span>
         </label>
@@ -114,18 +114,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   }
 
   label {
-    position: relative;
     flex: 1 0 auto;
-  }
-
-  input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    cursor: pointer;
-    opacity: 0;
   }
 
   label span {
@@ -145,7 +134,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 
   @media (hover: hover) {
     label:hover span {
-      background: #c3cbc7;
+      background: var(--color-muted-hover);
     }
   }
 
@@ -188,28 +177,24 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   .panel {
     --air: 8.875rem;
 
+    /* El fondo de la plancha y sus plazas miden el mismo aire. */
     .bays {
-      --depth: 10.5rem;
-      --air: 8.875rem;
-      --tall: 16.25rem;
+      --air: inherit;
+    }
+
+    @media (min-width: 48.01rem) {
+      .bays {
+        --depth: 10.5rem;
+        --tall: 16.25rem;
+      }
     }
 
     @media (max-width: 64rem) {
       --air: 6rem;
-
-      .bays {
-        --air: 6rem;
-      }
     }
 
     @media (max-width: 48rem) {
       --air: 4.375rem;
-
-      .bays {
-        --depth: 6.5rem;
-        --air: 4.375rem;
-        --tall: 8.625rem;
-      }
     }
   }
 

@@ -213,18 +213,14 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     --depth: 6.5rem;
     --air: 5rem;
     --tall: 9.5rem;
+    --label: none;
 
     row-gap: 1.75rem;
 
     :global(h3 span),
-    :global(.compare span),
     :global(.figures dt),
     :global(.figures > :nth-child(n + 3)) {
       display: none;
-    }
-
-    :global(.compare) {
-      padding: 0;
     }
 
     :global(.figures dd) {

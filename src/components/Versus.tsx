@@ -131,7 +131,7 @@ export default function Versus({
               // Con dos, quitar una dejaría de ser una comparativa.
               bikes.length > 2 && (
                 <a
-                  className="compare action"
+                  className="compare"
                   href={urlOf(bikes.filter((one) => one !== bike))}
                   onClick={(event) => {
                     if (event.ctrlKey || event.metaKey || event.shiftKey)
