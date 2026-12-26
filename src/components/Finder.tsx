@@ -19,6 +19,9 @@ const EXAMPLES = [
   'Z900 vs CB650R',
 ];
 
+/** Deja terminar primero lo que se ve al llegar. */
+const WARM_UP_MS = 2500;
+
 /** La portada deja sitio a la respuesta; donde se puede, con una transición. */
 function render(update: () => void, isSearching: boolean) {
   function paint() {
@@ -115,9 +118,12 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const restored = searchFromUrl();
     if (!restored) setQuery(box.current?.value ?? '');
     else if (scrolled) restored.then(() => scrollTo(0, scrolled));
+    // Preparar el catálogo bloquea el móvil un instante: mejor antes de que se escriba.
+    const warmUp = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
     addEventListener('pagehide', saveScroll);
     addEventListener('popstate', handlePopState);
     return () => {
+      clearTimeout(warmUp);
       removeEventListener('pagehide', saveScroll);
       removeEventListener('popstate', handlePopState);
     };

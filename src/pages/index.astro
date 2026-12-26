@@ -15,23 +15,24 @@ import { catalogVersion } from './catalogo.json';
 
 const base = import.meta.env.BASE_URL;
 const bikes = catalog.map(toIndexed);
+const indexUrl = `${base}catalogo.json?v=${catalogVersion}`;
 ---
 
 <Base
   title="¿Qué moto me compro?"
   description="Encuentra tu moto entre los modelos de 1990 a 2026 o compara hasta cuatro."
 >
+  <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
   <script slot="head" is:inline>
     // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
-    if (new URLSearchParams(location.search).get('q')?.trim())
+    if (new URLSearchParams(location.search).get('q')?.trim()) {
       document.documentElement.dataset.searching = '';
+      // Y el catálogo se pide ya, sin esperar a que arranque el buscador.
+      document.getElementById('catalogo').rel = 'preload';
+    }
   </script>
   <Hero>
-    <Finder
-      client:load
-      indexUrl={`${base}catalogo.json?v=${catalogVersion}`}
-      baseUrl={base}
-    />
+    <Finder client:load {indexUrl} baseUrl={base} />
   </Hero>
   <div class="tour">
     <Phrases {bikes} />

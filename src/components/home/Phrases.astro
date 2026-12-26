@@ -111,27 +111,55 @@ const answers = PHRASES.flatMap((phrase) => {
         .card {
           transform-origin: 50% 0;
           animation-name: overtaken;
-          animation-timing-function: linear;
-          animation-fill-mode: both;
-          animation-range: entry 50% entry calc(100% + 14rem);
 
-          &:nth-child(1) {
+          /* Una capa negra: oscurecer con un filtro frena el desplazamiento. */
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: #000;
+            pointer-events: none;
+            animation-name: darken;
+          }
+
+          &,
+          &::after {
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-range: entry 50% entry calc(100% + 14rem);
+          }
+
+          &:nth-child(1),
+          &:nth-child(1)::after {
             animation-timeline: --second;
           }
 
           &:nth-child(2) {
             view-timeline: --second;
+          }
+
+          &:nth-child(2),
+          &:nth-child(2)::after {
             animation-timeline: --third;
           }
 
           &:nth-child(3) {
             view-timeline: --third;
+          }
+
+          &:nth-child(3),
+          &:nth-child(3)::after {
             animation-timeline: --fourth;
           }
 
           &:nth-child(4) {
             view-timeline: --fourth;
             animation: none;
+
+            &::after {
+              content: none;
+            }
           }
         }
       }
@@ -141,7 +169,16 @@ const answers = PHRASES.flatMap((phrase) => {
   @keyframes overtaken {
     to {
       scale: 0.92;
-      filter: brightness(0.4);
+    }
+  }
+
+  @keyframes darken {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 0.6;
     }
   }
 </style>
