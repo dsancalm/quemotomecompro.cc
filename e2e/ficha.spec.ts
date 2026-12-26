@@ -43,10 +43,12 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
 test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
+  await page.waitForURL('**/marcas/');
   expect(await violations(page)).toEqual([]);
   await page
     .getByRole('link', { name: `${older?.brand}`, exact: true })
     .click();
+  await page.waitForURL('**/marcas/*/');
   expect(await violations(page)).toEqual([]);
   await page.locator(`a[href$="/motos/${older?.id}/"]`).click();
   await expect(
