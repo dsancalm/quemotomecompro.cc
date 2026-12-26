@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
   <section class="track" tabindex="0" aria-labelledby="walk">
     <h2 id="walk" class="sr-only">Diez motos de 1990 a 2025, por orden de año</h2>
     <ol class="bays mixed showcase">
-      {Astro.props.bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={`${bike.yearFrom}`} isEager={index < 4} />)}
+      {Astro.props.bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={`${bike.yearFrom}`} isEager={index === 0} />)}
     </ol>
   </section>
   <div class="arrows mixed">

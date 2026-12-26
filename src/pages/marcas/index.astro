@@ -36,11 +36,11 @@ const faces = indexed
     </header>
     <ul class="bays mixed four arriving" aria-label="Las marcas con más fichas">
       {
-        faces.map(({ bike, count }) => (
+        faces.map(({ bike, count }, index) => (
           <li class={`bay type-${bike.category ?? 'unknown'}`}>
             <div class="stage">
               <Floor paint={bike.brand} />
-              <BikeShot {bike} baseUrl={base} isEager />
+              <BikeShot {bike} baseUrl={base} isEager={index < 2} />
             </div>
             <div class="sign">
               <h2><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a></h2>

@@ -48,7 +48,7 @@ def cut(photo, mask):
     islands, count = ndimage.label(solid > 40)
     sizes = np.bincount(islands.ravel(), minlength=count + 1)
     sizes[0] = 0
-    solid[(sizes < sizes.max() * 0.03)[islands]] = 0
+    solid[(sizes < sizes.max() * 0.25)[islands]] = 0
     mask = Image.fromarray(solid)
     photo.putalpha(mask)
     return photo.crop(mask.point(lambda value: 255 * (value > 40)).getbbox())
@@ -69,6 +69,6 @@ if __name__ == '__main__':
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
         # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
         record[path.name] = [*shot.size, *contacts(shot)]
-        shot.save(path, quality=80, method=6)
+        shot.save(path, quality=72, alpha_quality=60, method=6)
         write(record)
         print(path.name)
