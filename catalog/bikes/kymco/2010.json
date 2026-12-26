@@ -56,7 +56,7 @@
    "topSpeedKmh": 90,
    "priceEur": 2199
   },
-  "registrations": 13092,
+  "registrations": 13093,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -424,6 +424,7 @@
   "model": "K-Pipe 125",
   "yearFrom": 2013,
   "yearTo": 2017,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -522,7 +523,7 @@
    "topSpeedKmh": 85,
    "priceEur": 2199
   },
-  "registrations": 1607,
+  "registrations": 1610,
   "photo": {
    "file": "kymco-like125.webp",
    "author": "GT1976",
@@ -564,10 +565,10 @@
   },
   "registrations": 2370,
   "photo": {
-   "file": "kymco-like125.webp",
-   "author": "GT1976",
+   "file": "kymco-like125-2018.webp",
+   "author": "Thesupermat",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-14_(118)_Kymco_Like_125_in_Vienna,_possibly_N%C3%A4he_Clemens-Hofbauer-Park.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Like_125_Xperience_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
   },
   "sources": [
    {

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "ural-tourist-2000",
+  "brand": "Ural",
+  "model": "Tourist",
+  "yearFrom": 2000,
+  "yearTo": 2006,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 24,
+   "weightKg": 242,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "ural-tourist.webp",
+   "author": "Schorle",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ural_cross_tourist_2010.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

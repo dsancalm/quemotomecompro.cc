@@ -111,7 +111,7 @@
    "topSpeedKmh": 95,
    "priceEur": 5299
   },
-  "registrations": 2441,
+  "registrations": 2444,
   "photo": {
    "file": "vespa-gts125.webp",
    "author": "Carabo Spain",
@@ -153,6 +153,38 @@
    "author": "George E. Koronaios",
    "license": "CC-BY-SA-4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Gts_Super_300_Red_in_Athens_on_11-1-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gts-250-2015",
+  "brand": "Vespa",
+  "model": "GTS 250",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 15.7,
+   "weightKg": 158,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 118,
+   "priceEur": 4495
+  },
+  "registrations": 169,
+  "photo": {
+   "file": "vespa-gts250.webp",
+   "author": "Christine Zenino from Chicago, US",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS250ie.jpg"
   },
   "sources": [
    {
@@ -298,14 +330,14 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 91,
-   "priceEur": 4719
+   "priceEur": 4639
   },
-  "registrations": 17619,
+  "registrations": 17670,
   "photo": {
-   "file": "vespa-primavera125.webp",
-   "author": "GT1976",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-12_(108)_Vespa_Primavera_125_at_Bahnhof_St._P%C3%B6lten,_Austria.jpg"
+   "file": "vespa-primavera125-2014.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Primavera_125_2023.jpg"
   },
   "sources": [
    {
@@ -368,11 +400,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 123,
+   "cylinders": 1,
    "powerKw": 4.8,
    "weightKg": 120,
-   "wheelbaseMm": 1250
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 84,
+   "priceEur": 3300
   },
-  "registrations": 449,
+  "registrations": 455,
   "photo": {
    "file": "vespa-px125.webp",
    "author": "GT1976",
@@ -384,24 +419,31 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
  {
-  "id": "vespa-px-150-2015",
+  "id": "vespa-px-150-2011",
   "brand": "Vespa",
   "model": "PX 150",
-  "yearFrom": 2015,
+  "yearFrom": 2011,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 150,
+   "cylinders": 1,
    "powerKw": 5.8,
    "weightKg": 120,
-   "wheelbaseMm": 1250
+   "wheelbaseMm": 1250,
+   "priceEur": 3989
   },
-  "registrations": 94,
+  "registrations": 149,
   "photo": {
    "file": "vespa-px150.webp",
    "author": "pinkyracer",
@@ -413,6 +455,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },

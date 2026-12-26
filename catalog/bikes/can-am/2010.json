@@ -97,6 +97,7 @@
   "model": "Spyder F3",
   "yearFrom": 2015,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1330,

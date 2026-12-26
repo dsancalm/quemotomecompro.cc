@@ -635,6 +635,7 @@
   "model": "G 650 Xcountry",
   "yearFrom": 2007,
   "yearTo": 2010,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 652,
@@ -1058,10 +1059,10 @@
   },
   "registrations": 618,
   "photo": {
-   "file": "bmw-k1200rs.webp",
-   "author": "Spurzem - Lothar Spurzem",
-   "license": "CC-BY-SA-2.0-DE",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_1200_RS_(2007-06-15)_ret.jpg"
+   "file": "bmw-k1200rs-2001.webp",
+   "author": "Pierre Scheidegger",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_1200_RS_Facelift_(2001_-_2004).jpg"
   },
   "sources": [
    {
@@ -1723,10 +1724,10 @@
   },
   "registrations": 1060,
   "photo": {
-   "file": "bmw-r1200r.webp",
-   "author": "Jeffrey M Dean",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_bmw_r1200r.jpg"
+   "file": "bmw-r1200r-2006.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200-R_2011_(11792522046).jpg"
   },
   "sources": [
    {
@@ -1781,10 +1782,10 @@
   },
   "registrations": 4081,
   "photo": {
-   "file": "bmw-r1200rt.webp",
-   "author": "Sebastian Koppehel",
-   "license": "CC-BY-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:German_Red_Cross_BMW_R_1200_RT_(K52)_at_Hamburg_Marathon_2019_01.jpg"
+   "file": "bmw-r1200rt-2005.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_RT_-_001.jpg"
   },
   "sources": [
    {
@@ -1912,6 +1913,7 @@
   "model": "R21",
   "yearFrom": 2000,
   "yearTo": 2003,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1130,
@@ -1957,10 +1959,10 @@
   },
   "registrations": 1370,
   "photo": {
-   "file": "bmw-s1000rr.webp",
-   "author": "Dennis Bratland",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000RR_right.JPG"
+   "file": "bmw-s1000rr-2009.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_RR_2011_(11792172294).jpg"
   },
   "sources": [
    {

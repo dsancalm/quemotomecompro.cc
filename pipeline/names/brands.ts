@@ -130,7 +130,7 @@ const BRANDS: Record<string, string[]> = {
   SYM: [],
   Talaria: [],
   TGB: [],
-  'TM Racing': ['TMRACINGSPA', 'TM'],
+  'TM Racing': ['TMRACINGSPA', 'TM', 'TMMOTO'],
   Torrot: [],
   Triumph: ['TRIUMPHMOTORCYCLES'],
   TRS: ['TRSMOTORCYCLES'],

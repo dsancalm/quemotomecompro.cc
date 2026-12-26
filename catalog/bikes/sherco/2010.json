@@ -41,34 +41,6 @@
   "brand": "Sherco",
   "model": "250 SE-R",
   "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 118,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 161,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sherco-250-se-r-2017",
-  "brand": "Sherco",
-  "model": "250 SE-R",
-  "yearFrom": 2017,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -83,7 +55,7 @@
    "topSpeedKmh": 120,
    "priceEur": 10750
   },
-  "registrations": 704,
+  "registrations": 865,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,35 +137,6 @@
   "brand": "Sherco",
   "model": "300 SE-R",
   "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 118,
-   "wheelbaseMm": 1480,
-   "priceEur": 6208
-  },
-  "registrations": 87,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sherco-300-se-r-2017",
-  "brand": "Sherco",
-  "model": "300 SE-R",
-  "yearFrom": 2017,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -208,7 +151,7 @@
    "topSpeedKmh": 122,
    "priceEur": 11599
   },
-  "registrations": 1756,
+  "registrations": 1843,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -228,10 +171,10 @@
   ]
  },
  {
-  "id": "sherco-300-sef-r-2017",
+  "id": "sherco-300-sef-r-2016",
   "brand": "Sherco",
   "model": "300 SEF-R",
-  "yearFrom": 2017,
+  "yearFrom": 2016,
   "yearTo": 2017,
   "category": "enduro",
   "fuel": "gasoline",
@@ -243,9 +186,10 @@
    "wheelbaseMm": 1480,
    "co2GKm": 84,
    "consumptionL100Km": 3.6,
+   "topSpeedKmh": 126,
    "priceEur": 6974
   },
-  "registrations": 113,
+  "registrations": 116,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -509,17 +453,18 @@
   "brand": "Sherco",
   "model": "ST 125",
   "yearFrom": 2014,
-  "yearTo": 2019,
+  "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 124,
+   "displacementCc": 123,
+   "powerKw": 7.7,
    "weightKg": 78,
    "wheelbaseMm": 1325,
    "co2GKm": 45,
    "consumptionL100Km": 2
   },
-  "registrations": 25,
+  "registrations": 58,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -533,66 +478,29 @@
   "brand": "Sherco",
   "model": "ST 250",
   "yearFrom": 2015,
-  "yearTo": 2015,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "weightKg": 78,
-   "wheelbaseMm": 1325
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sherco-st-250-2016",
-  "brand": "Sherco",
-  "model": "ST 250",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "weightKg": 78,
-   "wheelbaseMm": 1325
-  },
-  "registrations": 7,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sherco-st-250-2017",
-  "brand": "Sherco",
-  "model": "ST 250",
-  "yearFrom": 2017,
   "yearTo": 2023,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
+   "cylinders": 1,
    "weightKg": 78,
    "wheelbaseMm": 1325,
    "co2GKm": 69,
-   "consumptionL100Km": 3
+   "consumptionL100Km": 3,
+   "priceEur": 5864
   },
-  "registrations": 47,
+  "registrations": 63,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -609,7 +517,7 @@
    "weightKg": 78,
    "wheelbaseMm": 1325
   },
-  "registrations": 22,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -623,28 +531,6 @@
   "brand": "Sherco",
   "model": "ST 300",
   "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 295,
-   "weightKg": 78,
-   "wheelbaseMm": 1325
-  },
-  "registrations": 31,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sherco-st-300-2017",
-  "brand": "Sherco",
-  "model": "ST 300",
-  "yearFrom": 2017,
   "yearTo": 2022,
   "category": "trial",
   "fuel": "gasoline",
@@ -656,7 +542,7 @@
    "co2GKm": 68,
    "consumptionL100Km": 3
   },
-  "registrations": 362,
+  "registrations": 393,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

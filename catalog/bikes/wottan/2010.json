@@ -30,6 +30,7 @@
   "model": "GP1 125",
   "yearFrom": 2019,
   "yearTo": 2021,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -118,6 +119,7 @@
   "model": "ZN125T-Y",
   "yearFrom": 2018,
   "yearTo": 2021,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

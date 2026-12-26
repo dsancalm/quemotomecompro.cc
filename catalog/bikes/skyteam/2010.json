@@ -81,5 +81,28 @@
     "license": "PDM-1.0"
    }
   ]
+ },
+ {
+  "id": "skyteam-st125sm-2015",
+  "brand": "Skyteam",
+  "model": "ST125SM",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8,
+   "weightKg": 125,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 23,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
  }
 ]

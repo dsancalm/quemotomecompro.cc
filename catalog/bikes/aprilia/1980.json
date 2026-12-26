@@ -5,6 +5,7 @@
   "model": "AF1 250",
   "yearFrom": 1985,
   "yearTo": 1990,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249.2,

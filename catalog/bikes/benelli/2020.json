@@ -5,6 +5,7 @@
   "model": "BKX 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -29,6 +30,7 @@
   "model": "BKX 125 S",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -67,6 +69,7 @@
   "model": "BKX 300",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 292,
@@ -105,12 +108,12 @@
   "model": "BKX 300 S",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 292,
    "cylinders": 1,
    "powerKw": 21,
-   "weightKg": 153,
    "wheelbaseMm": 1390,
    "topSpeedKmh": 129,
    "priceEur": 3496

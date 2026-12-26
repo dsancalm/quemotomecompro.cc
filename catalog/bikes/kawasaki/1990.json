@@ -1855,10 +1855,10 @@
   },
   "registrations": 1265,
   "photo": {
-   "file": "kawasaki-ninjazx6r.webp",
-   "author": "Kawasaki ninja 400",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+   "file": "kawasaki-ninjazx6r-1995.webp",
+   "author": "Sebastian6186",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_ZX600F_Heck_1995_1997.jpg"
   },
   "sources": [
    {
@@ -2517,6 +2517,7 @@
   "model": "VULCAN",
   "yearFrom": 1996,
   "yearTo": 2007,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1470,
@@ -2564,10 +2565,10 @@
   },
   "registrations": 254,
   "photo": {
-   "file": "kawasaki-w650.webp",
+   "file": "kawasaki-w650-1999.webp",
    "author": "Khaosaming",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_2000_Left.JPG"
   },
   "sources": [
    {
@@ -2609,10 +2610,10 @@
    "tankL": 15
   },
   "photo": {
-   "file": "kawasaki-w650.webp",
+   "file": "kawasaki-w650-1999.webp",
    "author": "Khaosaming",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_2000_Left.JPG"
   },
   "sources": [
    {
@@ -2979,7 +2980,7 @@
    "wheelbaseMm": 1390,
    "tankL": 16
   },
-  "registrations": 467,
+  "registrations": 468,
   "photo": {
    "file": "kawasaki-zxr400.webp",
    "author": "de:Benutzer:Cover",
@@ -3083,10 +3084,10 @@
   },
   "registrations": 544,
   "photo": {
-   "file": "kawasaki-zxr750.webp",
-   "author": "Rainmaker47",
+   "file": "kawasaki-zxr750-1993.webp",
+   "author": "Tokumeigakarinoaoshima",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZXR750_mid-year_1993.jpg"
   },
   "sources": [
    {

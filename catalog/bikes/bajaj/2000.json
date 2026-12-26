@@ -58,6 +58,7 @@
   "model": "Discover",
   "yearFrom": 2004,
   "yearTo": 2020,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 94.4,
@@ -78,6 +79,7 @@
   "model": "Kawasaki Wind 125",
   "yearFrom": 2003,
   "yearTo": 2006,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124.6,
@@ -97,6 +99,7 @@
   "model": "Platina",
   "yearFrom": 2006,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 99.3,
@@ -142,6 +145,7 @@
   "model": "XCD",
   "yearFrom": 2007,
   "yearTo": 2009,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

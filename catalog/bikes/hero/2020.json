@@ -56,6 +56,7 @@
   "model": "XOOM 125R ZX",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

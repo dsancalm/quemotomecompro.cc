@@ -103,7 +103,7 @@
    "topSpeedKmh": 103,
    "priceEur": 4599
   },
-  "registrations": 714,
+  "registrations": 716,
   "photo": {
    "file": "vespa-gts125.webp",
    "author": "Carabo Spain",
@@ -140,7 +140,7 @@
    "topSpeedKmh": 118,
    "priceEur": 5099
   },
-  "registrations": 639,
+  "registrations": 666,
   "photo": {
    "file": "vespa-gts250.webp",
    "author": "Christine Zenino from Chicago, US",
@@ -175,7 +175,7 @@
    "topSpeedKmh": 118,
    "priceEur": 5929
   },
-  "registrations": 2735,
+  "registrations": 3780,
   "photo": {
    "file": "vespa-gts300.webp",
    "author": "George E. Koronaios",
@@ -217,7 +217,7 @@
    "topSpeedKmh": 91,
    "priceEur": 3703
   },
-  "registrations": 161,
+  "registrations": 164,
   "photo": {
    "file": "vespa-lx125.webp",
    "author": "Khaosaming",
@@ -262,6 +262,36 @@
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-px-150-2003",
+  "brand": "Vespa",
+  "model": "PX 150",
+  "yearFrom": 2003,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 113,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 24,
+  "photo": {
+   "file": "vespa-px150.webp",
+   "author": "pinkyracer",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX_150_2010.jpg"
+  },
+  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",

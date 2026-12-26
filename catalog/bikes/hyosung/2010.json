@@ -250,6 +250,7 @@
   "model": "Exiv 250",
   "yearFrom": 2014,
   "yearTo": 2020,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
@@ -378,7 +379,7 @@
    "wheelbaseMm": 1350,
    "priceEur": 2999
   },
-  "registrations": 212,
+  "registrations": 213,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

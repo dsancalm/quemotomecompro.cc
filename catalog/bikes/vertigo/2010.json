@@ -1,20 +1,20 @@
 [
  {
-  "id": "vertigo-combat-250-2019",
+  "id": "vertigo-combat-250-2017",
   "brand": "Vertigo",
   "model": "Combat 250",
-  "yearFrom": 2019,
-  "yearTo": 2022,
+  "yearFrom": 2017,
+  "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 247,
    "weightKg": 74,
    "wheelbaseMm": 1310,
-   "co2GKm": 69,
-   "consumptionL100Km": 3
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
   },
-  "registrations": 23,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -28,37 +28,7 @@
   "brand": "Vertigo",
   "model": "Combat 300",
   "yearFrom": 2016,
-  "yearTo": 2017,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 294,
-   "weightKg": 72,
-   "wheelbaseMm": 1320,
-   "co2GKm": 70,
-   "consumptionL100Km": 3
-  },
-  "registrations": 94,
-  "photo": {
-   "file": "vertigo-combat300.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_Combat_300cc_2017.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "vertigo-combat-300-2018",
-  "brand": "Vertigo",
-  "model": "Combat 300",
-  "yearFrom": 2018,
-  "yearTo": 2022,
+  "yearTo": 2025,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -68,7 +38,7 @@
    "co2GKm": 74,
    "consumptionL100Km": 3.2
   },
-  "registrations": 369,
+  "registrations": 534,
   "photo": {
    "file": "vertigo-combat300.webp",
    "author": "Peprovira",

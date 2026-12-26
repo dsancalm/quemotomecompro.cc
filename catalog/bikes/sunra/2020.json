@@ -5,6 +5,7 @@
   "model": "Anger-S",
   "yearFrom": 2020,
   "yearTo": 2024,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1340,

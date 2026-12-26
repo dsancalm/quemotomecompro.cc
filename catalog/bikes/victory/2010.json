@@ -173,6 +173,38 @@
   ]
  },
  {
+  "id": "victory-hammer-s-2015",
+  "brand": "Victory",
+  "model": "Hammer S",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1731,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 319,
+   "wheelbaseMm": 1689,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "priceEur": 19899
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "victory-high-ball-2012",
   "brand": "Victory",
   "model": "High-Ball",

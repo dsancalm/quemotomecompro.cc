@@ -30,6 +30,7 @@
   "model": "Flame",
   "yearFrom": 2008,
   "yearTo": 2012,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124.8,
@@ -50,6 +51,7 @@
   "model": "Sport",
   "yearFrom": 2007,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 109.7,

@@ -79,10 +79,10 @@
   },
   "registrations": 726,
   "photo": {
-   "file": "suzuki-bandit1200s.webp",
-   "author": "PekePON",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SUZUKI_Bandit_1200S.jpg"
+   "file": "suzuki-bandit1200s-1996.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Bandit-S_1200_1996.jpg"
   },
   "sources": [
    {
@@ -588,7 +588,6 @@
    "cylinders": 1,
    "cooling": "air",
    "finalDrive": "chain",
-   "powerKw": 15,
    "torqueNm": 9.8,
    "weightKg": 112,
    "dryWeightKg": 105,
@@ -596,7 +595,7 @@
    "wheelbaseMm": 1280,
    "tankL": 10
   },
-  "registrations": 6,
+  "registrations": 7,
   "photo": {
    "file": "suzuki-gn125.webp",
    "author": "Codi1980",
@@ -1155,7 +1154,7 @@
    "wheelbaseMm": 1440,
    "tankL": 21
   },
-  "registrations": 683,
+  "registrations": 684,
   "photo": {
    "file": "suzuki-gsxr750.webp",
    "author": "Stefanobiondo",
@@ -1998,6 +1997,7 @@
   "model": "Katana AY50",
   "yearFrom": 1997,
   "yearTo": 2005,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -2453,6 +2453,7 @@
   "model": "TL 1000",
   "yearFrom": 1997,
   "yearTo": 2002,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 996,
@@ -2501,7 +2502,7 @@
    "tankL": 17,
    "topSpeedKmh": 250
   },
-  "registrations": 312,
+  "registrations": 314,
   "photo": {
    "file": "suzuki-tl1000r.webp",
    "author": "RubSub",
@@ -2548,7 +2549,7 @@
    "wheelbaseMm": 1420,
    "topSpeedKmh": 268
   },
-  "registrations": 500,
+  "registrations": 501,
   "photo": {
    "file": "suzuki-tl1000s.webp",
    "author": "Mike Schinkel",

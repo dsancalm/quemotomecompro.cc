@@ -565,9 +565,63 @@
   ]
  },
  {
-  "id": "suzuki-v-strom-800-2023",
+  "id": "suzuki-v-strom-800-2024",
   "brand": "Suzuki",
   "model": "V-Strom 800",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 776,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 62,
+   "torqueNm": 78,
+   "weightKg": 223,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1515,
+   "tankL": 20,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 192,
+   "priceEur": 11699
+  },
+  "registrations": 2420,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Suzuki V-Strom 800",
+    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki V-Strom 800",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800-tech",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-v-strom-800de-2023",
+  "brand": "Suzuki",
+  "model": "V-Strom 800DE",
   "yearFrom": 2023,
   "yearTo": 2023,
   "category": "adventure",
@@ -591,10 +645,10 @@
   },
   "registrations": 561,
   "photo": {
-   "file": "suzuki-vstrom800.webp",
+   "file": "suzuki-vstrom800de.webp",
    "author": "GIM - Giri in Moto",
    "license": "CC-BY-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(1).png"
   },
   "sources": [
    {
@@ -620,66 +674,6 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de-2023",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "suzuki-v-strom-800-2024",
-  "brand": "Suzuki",
-  "model": "V-Strom 800",
-  "yearFrom": 2024,
-  "yearTo": 2026,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 776,
-   "cylinders": 2,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 62,
-   "torqueNm": 78,
-   "weightKg": 223,
-   "seatHeightMm": 855,
-   "wheelbaseMm": 1515,
-   "tankL": 20,
-   "co2GKm": 104,
-   "consumptionL100Km": 4.5,
-   "topSpeedKmh": 192,
-   "priceEur": 11699
-  },
-  "registrations": 2420,
-  "photo": {
-   "file": "suzuki-vstrom800.webp",
-   "author": "GIM - Giri in Moto",
-   "license": "CC-BY-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Suzuki V-Strom 800",
-    "url": "https://en.wikipedia.org/wiki/Suzuki_V-Strom_800",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Suzuki V-Strom 800",
-    "url": "https://de.wikipedia.org/wiki/Suzuki_V-Strom_800",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de",
     "license": "Cita con enlace"
    }
   ]

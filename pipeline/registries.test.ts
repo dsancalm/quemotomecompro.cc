@@ -57,6 +57,18 @@ describe('updateRegistries', () => {
     expect(asked.some((url) => url.includes('19900101'))).toBe(false);
   });
 
+  it('un registro caído no deja sin guardar el otro, y el fallo se nota', async () => {
+    mockFetch({
+      ...network,
+      'matriculaciones-automoviles-mensual': () =>
+        new Response('', { status: 403 }),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1991 })).rejects.toThrow(
+      '403',
+    );
+    expect(existsSync(join(dir, 'rdw/1991.tsv'))).toBe(true);
+  });
+
   it('completa un año cerrado que falta', async () => {
     mockFetch(network);
     await updateRegistries({ dir, currentYear: 1993 });

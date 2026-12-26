@@ -5,6 +5,7 @@
   "model": "URBAN EBIKES",
   "yearFrom": 2021,
   "yearTo": 2025,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1366

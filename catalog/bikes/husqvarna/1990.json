@@ -98,29 +98,6 @@
   "brand": "Husqvarna",
   "model": "TE 610",
   "yearFrom": 1990,
-  "yearTo": 1997,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 576,
-   "cylinders": 1,
-   "weightKg": 123,
-   "wheelbaseMm": 1500
-  },
-  "registrations": 118,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-te-610-1998",
-  "brand": "Husqvarna",
-  "model": "TE 610",
-  "yearFrom": 1998,
   "yearTo": 2000,
   "category": "enduro",
   "fuel": "gasoline",
@@ -132,7 +109,7 @@
    "wheelbaseMm": 1500,
    "topSpeedKmh": 145
   },
-  "registrations": 81,
+  "registrations": 199,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -170,53 +147,7 @@
   "brand": "Husqvarna",
   "model": "WR 250",
   "yearFrom": 1990,
-  "yearTo": 1992,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 125,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 7,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-wr-250-1993",
-  "brand": "Husqvarna",
-  "model": "WR 250",
-  "yearFrom": 1993,
-  "yearTo": 1998,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 125,
-   "wheelbaseMm": 1490
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-wr-250-1999",
-  "brand": "Husqvarna",
-  "model": "WR 250",
-  "yearFrom": 1999,
-  "yearTo": 2005,
+  "yearTo": 2007,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -226,7 +157,7 @@
    "weightKg": 125,
    "wheelbaseMm": 1490
   },
-  "registrations": 38,
+  "registrations": 76,
   "sources": [
    {
     "name": "RDW Open Data",

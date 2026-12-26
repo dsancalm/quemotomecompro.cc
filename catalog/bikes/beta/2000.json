@@ -4,7 +4,7 @@
   "brand": "Beta",
   "model": "Alp 200",
   "yearFrom": 2008,
-  "yearTo": 2017,
+  "yearTo": 2019,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -12,10 +12,12 @@
    "cylinders": 1,
    "weightKg": 115,
    "wheelbaseMm": 1370,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1,
    "topSpeedKmh": 115,
    "priceEur": 4979
   },
-  "registrations": 48,
+  "registrations": 60,
   "photo": {
    "file": "beta-alp200.webp",
    "author": "Cam2b at Italian Wikipedia",
@@ -78,16 +80,18 @@
   "brand": "Beta",
   "model": "RR 4T",
   "yearFrom": 2008,
-  "yearTo": 2009,
+  "yearTo": 2011,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 448,
+   "displacementCc": 449,
    "cylinders": 1,
-   "weightKg": 123,
-   "wheelbaseMm": 1490
+   "weightKg": 119,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 104,
+   "priceEur": 9895
   },
-  "registrations": 9,
+  "registrations": 25,
   "photo": {
    "file": "beta-rr4t.webp",
    "author": "802xr",
@@ -107,7 +111,7 @@
   "brand": "Beta",
   "model": "RR 4T",
   "yearFrom": 2009,
-  "yearTo": 2012,
+  "yearTo": 2014,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -115,9 +119,9 @@
    "cylinders": 1,
    "weightKg": 119,
    "wheelbaseMm": 1490,
-   "priceEur": 10499
+   "priceEur": 9299
   },
-  "registrations": 9,
+  "registrations": 18,
   "photo": {
    "file": "beta-rr4t.webp",
    "author": "802xr",

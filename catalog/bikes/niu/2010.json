@@ -9,14 +9,21 @@
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1290,
-   "rangeKm": 134
+   "rangeKm": 134,
+   "topSpeedKmh": 70,
+   "priceEur": 4324
   },
-  "registrations": 288,
+  "registrations": 311,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  }

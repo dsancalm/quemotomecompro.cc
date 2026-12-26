@@ -5,6 +5,7 @@
   "model": "7.7",
   "yearFrom": 2021,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "seatHeightMm": 785,

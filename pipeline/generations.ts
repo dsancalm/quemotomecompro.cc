@@ -1,4 +1,6 @@
+import type { Bike } from '../src/catalog/schema.ts';
 import { type Observation, summarize, totalUnits } from './observations.ts';
+import { isRestricted, OFF_ROAD } from './plausible.ts';
 import { weightedMedian } from './stats.ts';
 
 type Measure = Exclude<
@@ -32,6 +34,8 @@ const RESIDUAL = 0.02;
 const MAX_GAP = 3;
 /** Tras un hueco, menos unidades son motos viejas que se vuelven a matricular. */
 const RELAUNCH_UNITS = 30;
+/** Pero una o dos sueltas de años antes no son «la moto vieja» de las que vienen después. */
+const FIRST_SERIES_UNITS = 10;
 /** «1246» en una de 125 es una coma perdida: cuatro veces más no es otra versión. */
 const OTHER_SCALE = 3;
 /** Con menos unidades, la mediana de un año no distingue un cambio de una errata. */
@@ -115,7 +119,23 @@ function commonYears(rows: Row[]): Year[] {
   );
 }
 
-function isNewModel(current: Year[], next: Year[]): boolean {
+/** La potencia homologada de una enduro cambia según cómo se limite, y no con la moto. */
+function comparable(
+  rows: Row[],
+  category: Bike['category'],
+): Generation['measures'] {
+  const { powerKw = 0, ...measures } = measuresOf(rows);
+  const isLimited =
+    OFF_ROAD.has(category ?? '') &&
+    isRestricted(category, powerKw, measures.displacementCc ?? 0);
+  return isLimited ? measures : { ...measures, powerKw };
+}
+
+function isNewModel(
+  current: Year[],
+  next: Year[],
+  category: Bike['category'],
+): boolean {
   const [year] = next;
   const last = current.at(-1);
   if (!year || !last) return false;
@@ -129,10 +149,10 @@ function isNewModel(current: Year[], next: Year[]): boolean {
     .filter((rows) => rows.length);
   return [all, own].some((years) => {
     // Con los primeros años, para que una suma de cambios pequeños también cuente.
-    const before = measuresOf(years.slice(0, 3).flat());
+    const before = comparable(years.slice(0, 3).flat(), category);
     // Se compara con dos años seguidos: el primero mezcla lo nuevo y lo que queda de lo anterior.
     return next.slice(0, 2).every(({ rows }) => {
-      const after = measuresOf(rows);
+      const after = comparable(rows, category);
       return Object.entries(CHANGE).some(([name, tolerance]) => {
         const a = before[name as Measure];
         const b = after[name as Measure];
@@ -142,13 +162,16 @@ function isNewModel(current: Year[], next: Year[]): boolean {
   });
 }
 
-export function toGenerations(rows: Row[]): Generation[] {
+export function toGenerations(
+  rows: Row[],
+  category?: Bike['category'],
+): Generation[] {
   return splitByEngine(rows).flatMap((engine) => {
     const years = commonYears(engine);
     const segments: Year[][] = [];
     years.forEach((year, i) => {
       const current = segments.at(-1);
-      if (!current || isNewModel(current, years.slice(i)))
+      if (!current || isNewModel(current, years.slice(i), category))
         segments.push([year]);
       else current.push(year);
     });
@@ -160,7 +183,13 @@ export function toGenerations(rows: Row[]): Generation[] {
       const before = segments[i - 1]?.at(-1)?.year ?? Infinity;
       const isRelaunch = (first?.year ?? 0) - before > MAX_GAP;
       const rows = rowsOf[i] ?? [];
-      return isRelaunch ? totalUnits(rows) > RELAUNCH_UNITS : !isResidual(rows);
+      if (!isRelaunch) return !isResidual(rows);
+      const units = totalUnits(rows);
+      const earlier = totalUnits(rowsOf.slice(0, i).flat());
+      return (
+        units > RELAUNCH_UNITS ||
+        (units >= FIRST_SERIES_UNITS && units > earlier)
+      );
     };
     return segments.filter(isMain).map((segment) => {
       const rows = segment.flatMap(({ rows }) => rows);

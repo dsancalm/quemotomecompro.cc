@@ -5,16 +5,16 @@
   "model": "125 2T",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 5.5,
    "wheelbaseMm": 1495,
    "topSpeedKmh": 97,
-   "priceEur": 9743
+   "priceEur": 7075
   },
-  "registrations": 74,
+  "registrations": 75,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -29,24 +29,31 @@
   ]
  },
  {
-  "id": "tm-racing-144-2t-2015",
+  "id": "tm-racing-144-2t-2014",
   "brand": "TM Racing",
   "model": "144 2T",
-  "yearFrom": 2015,
+  "yearFrom": 2014,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 143,
-   "powerKw": 7,
-   "weightKg": 185,
-   "wheelbaseMm": 1495
+   "cylinders": 1,
+   "wheelbaseMm": 1495,
+   "topSpeedKmh": 98,
+   "priceEur": 12426
   },
-  "registrations": 15,
+  "registrations": 16,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -56,10 +63,10 @@
   "model": "250 2T",
   "yearFrom": 2015,
   "yearTo": 2019,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
-   "powerKw": 8.5,
    "wheelbaseMm": 1495
   },
   "registrations": 69,
@@ -77,11 +84,11 @@
   "model": "250 4T",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 250,
    "powerKw": 19,
-   "weightKg": 205,
    "wheelbaseMm": 1495
   },
   "registrations": 18,
@@ -94,50 +101,22 @@
   ]
  },
  {
-  "id": "tm-racing-300-2t-2016",
+  "id": "tm-racing-300-2t-2017",
   "brand": "TM Racing",
   "model": "300 2T",
-  "yearFrom": 2016,
-  "yearTo": 2017,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "powerKw": 9,
-   "wheelbaseMm": 1495,
-   "priceEur": 7202
-  },
-  "registrations": 14,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "tm-racing-300-2t-2018",
-  "brand": "TM Racing",
-  "model": "300 2T",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 293,
    "cylinders": 1,
-   "powerKw": 9,
    "weightKg": 115,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 104,
    "priceEur": 6197
   },
-  "registrations": 17,
+  "registrations": 29,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -157,11 +136,10 @@
   "model": "450 4T",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
-   "powerKw": 22,
-   "weightKg": 205,
    "wheelbaseMm": 1495
   },
   "registrations": 5,
