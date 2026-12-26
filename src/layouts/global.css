@@ -320,6 +320,10 @@
         display: flex;
         overflow: visible;
       }
+
+      nav button {
+        display: none;
+      }
     }
 
     @media (max-width: 59.99rem) {
@@ -342,6 +346,11 @@
         border-bottom: 1px solid var(--color-border);
         font-size: 1.375rem;
         font-weight: 600;
+      }
+
+      nav button {
+        width: 100%;
+        margin-top: 1.25rem;
       }
 
       @media (prefers-reduced-motion: no-preference) {
@@ -380,6 +389,13 @@
 
     img {
       width: 3rem;
+    }
+
+    /* Donde se partiría letra a letra, queda el logo y el nombre se sigue leyendo en voz alta. */
+    @media (max-width: 20.49rem) {
+      span {
+        @apply sr-only;
+      }
     }
   }
 
@@ -620,7 +636,10 @@
   /* Sin JavaScript, ni se busca ni se aparta. */
   @media (scripting: none) {
     .compare,
-    .ask {
+    .ask,
+    .types,
+    .duels,
+    .leaders .more {
       display: none;
     }
   }

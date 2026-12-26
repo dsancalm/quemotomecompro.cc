@@ -673,6 +673,10 @@
       padding-inline: var(--gutter);
       scrollbar-width: none;
       white-space: nowrap;
+
+      :focus-visible {
+        outline-offset: -3px;
+      }
     }
 
     .reply:not(:empty) {
@@ -812,6 +816,10 @@
 
       .card:nth-child(n) {
         grid-column: auto;
+
+        .figures {
+          grid-template-columns: 1fr 1fr;
+        }
       }
     }
   }

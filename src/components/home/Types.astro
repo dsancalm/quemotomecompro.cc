@@ -22,7 +22,7 @@ const base = import.meta.env.BASE_URL;
           <li>
             <a href={`${base}?${new URLSearchParams({ q: query })}`}>
               {face && <span class="face" aria-hidden="true"><BikeShot bike={face} baseUrl={base} /></span>}
-              <span class="name">{title} <small>{formatNumber(total)}</small></span>
+              <span class="name">{title} <small>{formatNumber(total)}<span class="sr-only"> motos</span></small></span>
             </a>
           </li>
         );
@@ -64,6 +64,13 @@ const base = import.meta.env.BASE_URL;
     &:focus-visible {
       z-index: 1;
       outline-offset: -4px;
+
+      /* El contorno queda por debajo de su foto si ella no se aparta. */
+      .face {
+        position: relative;
+        z-index: -1;
+        display: block;
+      }
     }
   }
 

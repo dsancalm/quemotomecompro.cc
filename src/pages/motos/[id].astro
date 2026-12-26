@@ -104,7 +104,7 @@ const price = formatSpec('priceEur', bike.specs);
 >
   <article class={`pinned tone-${indexedBike.photo?.cutout?.[6] ?? 'grey'}`}>
     <div class="scene">
-      <BikeShot bike={indexedBike} baseUrl={base} isEager />
+      <BikeShot bike={indexedBike} baseUrl={base} isEager alt={photo ? name : ''} />
       <p class="credit">
         {
           photo
@@ -273,7 +273,7 @@ const price = formatSpec('priceEur', bike.specs);
     color: inherit;
 
     :global(a) {
-      padding-block: 0.375rem;
+      padding-block: 0.75rem;
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
@@ -461,6 +461,11 @@ const price = formatSpec('priceEur', bike.specs);
       height: 54svh;
       min-height: 19rem;
       margin-top: 0;
+
+      /* Tapada por los datos, el foco no se vería. */
+      &:has(:focus-visible) {
+        z-index: 1;
+      }
 
       :global(.shot) {
         inset: 8% 6% 14%;

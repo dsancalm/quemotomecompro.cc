@@ -130,4 +130,19 @@ const base = import.meta.env.BASE_URL;
       display: none;
     }
   }
+
+  /* Con la letra muy ampliada, la cifra va debajo del nombre. */
+  @media (max-width: 19.99rem) {
+    li a {
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+    }
+
+    strong {
+      grid-column: 2;
+    }
+
+    li :global(.credit) {
+      margin-left: 0;
+    }
+  }
 </style>

@@ -208,7 +208,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             rows={1 + Math.floor(query.length / LINE_LENGTH)}
             maxLength={MAX_QUERY_LENGTH}
             value={query}
-            placeholder="Naked de 600 cc que gaste poco"
+            placeholder="Naked que gaste poco"
             enterKeyHint="search"
             aria-describedby="query-length"
             onFocus={() => loadCatalog().catch(() => {})}

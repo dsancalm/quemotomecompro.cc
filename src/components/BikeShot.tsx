@@ -1,6 +1,5 @@
 import { pictureOf } from '~/catalog/drawings';
 import type { Cutout, IndexedBike } from '~/catalog/schema';
-import { fullName } from '~/search/bikes';
 
 interface Props {
   bike: IndexedBike;
@@ -9,6 +8,8 @@ interface Props {
   isEager?: boolean;
   /** Viaja a su nuevo sitio al reordenar. Solo una vez por moto en la página. */
   isTravelling?: boolean;
+  /** Vacío donde su nombre va escrito al lado. */
+  alt?: string;
 }
 
 function Shadow({ cutout }: { cutout: Cutout }) {
@@ -48,6 +49,7 @@ export default function BikeShot({
   baseUrl,
   isEager = false,
   isTravelling = false,
+  alt = '',
 }: Props) {
   const { photo } = bike;
   const kind = photo ? (photo.cutout?.[6] ?? 'photo') : 'drawing';
@@ -62,7 +64,7 @@ export default function BikeShot({
         {photo?.cutout && <Shadow cutout={photo.cutout} />}
         <img
           src={`${baseUrl}${pictureOf(bike)}`}
-          alt={photo ? fullName(bike) : ''}
+          alt={alt}
           loading={isEager ? undefined : 'lazy'}
           decoding="async"
         />

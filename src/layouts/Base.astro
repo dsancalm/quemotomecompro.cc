@@ -136,6 +136,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
             <a href={`${base}${path}`} aria-current={isBrands && path === 'marcas/' ? 'true' : undefined}>{text}</a>
           ))
         }
+        <button type="button" popovertarget="menu" popovertargetaction="hide" class="solid">Cerrar</button>
       </nav>
     </header>
     <main id="contenido" tabindex="-1">
@@ -166,6 +167,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
       const menu = document.getElementById('menu');
       menu?.addEventListener('click', () => {
         if (menu.matches(':popover-open')) menu.hidePopover();
+      });
+      // Ni al salir de él con el tabulador, y taparía lo enfocado.
+      menu?.addEventListener('focusout', ({ relatedTarget }) => {
+        if (relatedTarget instanceof Node && !menu.contains(relatedTarget) && menu.matches(':popover-open'))
+          menu.hidePopover();
       });
     </script>
   </body>
