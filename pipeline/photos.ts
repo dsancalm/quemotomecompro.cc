@@ -20,6 +20,9 @@ export const writePhotos = (photos: Photos) => writeRecord(PHOTOS_FILE, photos);
 const PARTIAL =
   /engine|motor(?!cycle|rad|bike|show)|detail|cockpit|dash|instrument|tacho|speedo|logo|badge|emblem|tank|exhaust|wheel|brake|headl|\brear\b|\bback\b|seat|\brac(e|ing)\b|rider|crash|police|paper craft|model kit|\bmini\b/i;
 
+/** «(VA22 PWL)»: algunos títulos llevan la matrícula, y el enlace a la foto la publicaría. */
+const PLATE = /\([A-Z]{1,2}\d{1,2}[ _]?[A-Z]{3}\)/;
+
 interface Model {
   brand: string;
   name: string;
@@ -59,6 +62,7 @@ export function choosePhoto(
       const rest = context(title);
       return (
         !PARTIAL.test(rest) &&
+        !PLATE.test(title) &&
         !longer.some((sibling) => squash(title).includes(sibling)) &&
         yearsIn(rest).every((year) => year >= yearFrom - 1)
       );

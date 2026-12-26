@@ -167,6 +167,11 @@ describe('keepData', () => {
     warn.mockRestore();
   });
 
+  it('no repone un dato que contradice a los nuevos', () => {
+    const before = { ...now, specs: { weightKg: 220, dryWeightKg: 200 } };
+    expect(keepData(now, before)).toBe(now);
+  });
+
   it('no arrastra citas si no falta ningún dato', () => {
     expect(keepData(now, { ...now, sources: [source('vieja')] })).toBe(now);
     expect(keepData(now, undefined)).toBe(now);

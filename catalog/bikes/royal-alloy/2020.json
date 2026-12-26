@@ -16,12 +16,6 @@
    "consumptionL100Km": 3.5
   },
   "registrations": 27,
-  "photo": {
-   "file": "royalalloy-gp300.webp",
-   "author": "Aethonatic",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Alloy_GP_300S_(RE20_BYV)_-_21_June_2026.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

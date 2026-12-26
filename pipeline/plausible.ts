@@ -5,6 +5,8 @@ import type { Observation } from './observations.ts';
 export function dropRowTypos(row: Observation): Observation {
   const clean = { ...row };
   const { year, displacementCc: cc = 0, weightKg = 0, wheelbaseMm = 0 } = row;
+  // La mayor de serie es la Rocket 3, de 2458: «3496» es una coma perdida.
+  if (cc > 2500) delete clean.displacementCc;
   const is125 = cc > 0 && cc <= 130;
   // Con el conductor de 75 kg incluido, o con la cilindrada en la casilla del peso.
   if ((is125 && weightKg > 195) || (cc >= 300 && Math.abs(weightKg - cc) <= 1))

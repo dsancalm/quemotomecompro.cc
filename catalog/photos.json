@@ -3882,9 +3882,9 @@
  },
  "HONDA/NC750X": {
   "file": "honda-nc750x.webp",
-  "author": "Aethonatic",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750X_(VA22_PWL)_-_25_May_2026.jpg"
+  "author": "Carsamar",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Honda_NC750X.jpg"
  },
  "HONDA/NHSERIES": null,
  "HONDA/NIGHTHAWK250": {
@@ -7739,12 +7739,7 @@
  "ROMET/WHITECITY": null,
  "ROMET/ZK125": null,
  "ROYALALLOY/GP125": null,
- "ROYALALLOY/GP300": {
-  "file": "royalalloy-gp300.webp",
-  "author": "Aethonatic",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Alloy_GP_300S_(RE20_BYV)_-_21_June_2026.jpg"
- },
+ "ROYALALLOY/GP300": null,
  "ROYALALLOY/GT125": null,
  "ROYALALLOY/TG125": null,
  "ROYALALLOY/TG300": null,
@@ -9046,9 +9041,9 @@
  },
  "TRIUMPH/THRUXTON1200": {
   "file": "triumph-thruxton1200.webp",
-  "author": "Carfanatic2019",
+  "author": "Jiří Sedláček",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Triumph_Thruxton_1200_R_(J5_TXN).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Thruxton_1200_at_Legendy_2018_in_Prague.jpg"
  },
  "TRIUMPH/THRUXTON400": null,
  "TRIUMPH/THRUXTONR": {
@@ -9337,9 +9332,9 @@
  },
  "VESPA/GTS": {
   "file": "vespa-gts.webp",
-  "author": "Aethonatic",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS_(WR23_DVC)_-_21_June_2026.jpg"
+  "author": "George E. Koronaios",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Gts_Super_300_Red_in_Athens_on_11-1-2023.jpg"
  },
  "VESPA/GTS125": {
   "file": "vespa-gts125.webp",

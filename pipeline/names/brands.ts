@@ -82,7 +82,6 @@ const BRANDS: Record<string, string[]> = {
     'GUZZI',
     'MOTOGUZZIOFPIAGGIOC',
     'MOTOGUZZIDIPIAGGIOC',
-    'MOTOSPA',
     'GUZZIHISPANIA',
   ],
   'Moto Morini': [],

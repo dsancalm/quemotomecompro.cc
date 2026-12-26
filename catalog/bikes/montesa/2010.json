@@ -40,11 +40,11 @@
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 247,
-   "weightKg": 88,
-   "wheelbaseMm": 1310
+   "displacementCc": 238,
+   "weightKg": 91,
+   "wheelbaseMm": 1330
   },
-  "registrations": 3,
+  "registrations": 4,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -80,15 +80,15 @@
   "brand": "Montesa",
   "model": "Cota 349",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2025,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 349,
-   "weightKg": 93,
-   "wheelbaseMm": 1310
+   "powerKw": 12.8,
+   "weightKg": 94,
+   "wheelbaseMm": 1315
   },
-  "registrations": 3,
+  "registrations": 6,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

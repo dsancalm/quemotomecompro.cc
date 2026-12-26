@@ -6,6 +6,7 @@ import { withUniqueIds } from './bikes.ts';
 import { writeText } from './files.ts';
 import { sameEngine } from './generations.ts';
 import { modelKey, resolveModel } from './names/models.ts';
+import { plausible } from './plausible.ts';
 
 const isSameBike = (a: Bike, b: Bike) =>
   a.fuel === b.fuel &&
@@ -87,15 +88,20 @@ export function keepPublished(
 
 /** Un dato publicado no desaparece porque una fuente deje de darlo: se queda con lo que lo cita. */
 export function keepData(bike: Bike, old: Bike | undefined): Bike {
-  const lost = Object.keys(old?.specs ?? {}).filter(
-    (name) => !(name in bike.specs),
+  if (!old) return bike;
+  // Un dato antiguo puede contradecir a los nuevos.
+  const specs = plausible(
+    { ...old.specs, ...bike.specs },
+    bike.fuel === 'electric',
+    bike.category,
   );
-  if (!old || !lost.length) return bike;
+  const lost = Object.keys(specs).filter((name) => !(name in bike.specs));
+  if (!lost.length) return bike;
   console.warn(`${bike.id} conserva ${lost.join(', ')}`);
   const urls = new Set(bike.sources.map(({ url }) => url));
   return {
     ...bike,
-    specs: { ...old.specs, ...bike.specs },
+    specs,
     sources: [
       ...bike.sources,
       ...old.sources.filter(({ url }) => !urls.has(url)),
