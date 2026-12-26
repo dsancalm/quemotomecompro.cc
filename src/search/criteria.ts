@@ -23,8 +23,10 @@ export interface Criterion {
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
+  /** La cifra que decide y si es mejor cuanto más alta. */
+  metric?: { spec: NumericSpec; higherIsBetter: boolean };
   /** Para "la más potente": ordena por la cifra, por delante de la puntuación. */
-  extreme?: (bike: IndexedBike) => number;
+  isExtreme?: true;
   /** Puntuación aproximada para ordenar cuando falta el dato, y en qué se basa. */
   guess?: { basis: string; score: Criterion['score'] };
   /** El dato de la moto que responde al criterio. */
@@ -108,6 +110,7 @@ export const prefer = (
   label,
   required: false,
   weight,
+  metric: { spec, higherIsBetter: best > worst },
   ...scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
 });
 
@@ -120,12 +123,9 @@ export const most = (
   label,
   required: false,
   weight: 0,
+  metric: { spec, higherIsBetter: direction === 'max' },
+  isExtreme: true,
   score: ({ specs }) => (specs[spec] === undefined ? undefined : 1),
-  extreme: ({ specs }) => {
-    const value = specs[spec];
-    if (value === undefined) return Number.NEGATIVE_INFINITY;
-    return direction === 'max' ? value : -value;
-  },
   fact: factOf(spec),
 });
 

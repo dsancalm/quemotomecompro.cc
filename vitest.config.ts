@@ -4,6 +4,7 @@ export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
     include: ['src/**/*.test.{ts,tsx}'],
+    setupFiles: './vitest.setup.ts',
     coverage: {
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/pages/**'],

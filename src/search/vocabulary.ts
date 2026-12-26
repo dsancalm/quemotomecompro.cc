@@ -45,7 +45,7 @@ export const LICENCE_RULES: Rule[] = [
     [limitable],
   ],
   [
-    '\\ba-?2\\b|(?<!\\b(?:presupuesto|dinero|edicion|serie|espacio|experiencia|tiempo|uso)(?: muy| algo| bastante| es)* )\\blimitad[ao]s?\\b',
+    '\\ba-?2\\b|(?<!\\b(?:presupuesto|dinero|velocidad|edicion|serie|espacio|experiencia|tiempo|uso)(?: muy| algo| bastante| es)* )\\blimitad[ao]s?\\b',
     [
       ridableWith('A2', 'Carnet A2'),
       // Quien tiene el A2 no busca una 125, aunque pueda llevarla.
@@ -54,7 +54,7 @@ export const LICENCE_RULES: Rule[] = [
   ],
   ['\\ba-?1\\b', [ridableWith('A1', 'Carnet A1')]],
   [
-    '\\b(?:carnet|carne|permiso|licencia) (?:del? )?(?:coche|b)\\b|\\b(?:el|solo) b\\b',
+    '\\b(?:carnet|carne|permiso|licencia) (?:del? )?(?:coche|b)\\b|\\b(?:el|solo) (?:b|de coche)\\b',
     [ridableWith('A1', 'Carnet de coche con más de 3 años')],
   ],
   [
@@ -68,15 +68,17 @@ export const LICENCE_RULES: Rule[] = [
 
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
 const THE_MOST =
-  '(?<=\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!mas\\b)[a-z|]+){0,5} +)mas ';
+  '(?<=^(?:mas [a-z]+)?[ |y]*|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
 // "Más económica de consumo" no pide la más barata.
-const NOT_THAN = '\\b(?! (?:que|de (?:consumo|gasolina))\\b)';
+const NOT_THAN =
+  '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
 
 export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
     [most('powerKw', 'max', 'La más potente')],
   ],
+  [`\\bmas par${NOT_THAN}`, [most('torqueNm', 'max', 'La de más par')]],
   [
     `${THE_MOST}(?:rapid|veloz|veloc)[a-z]*${NOT_THAN}`,
     [most('topSpeedKmh', 'max', 'La más rápida')],
@@ -130,19 +132,19 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
-    '\\b(?:no|sin) (?:quiero )?(?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa]|nada)(?: (?:en )?gasolina)?(?! dinero)|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
+    '\\b(?:no|sin) (?:quiero )?(?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa]|nada)(?: (?:en )?gasolina)?(?! dinero)|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)\\b(?! dinero)(?: gasolina)?|\\bahorr(?!ad|os)[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bmenos pesad[ao]s?\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
-    '\\b(?:no (?:sea )?(?:muy|demasiado|tan)|poco) (?:potente|rapida)s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
+    '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapidas?|veloz|veloces)\\b|\\bmucha potencia\\b|\\bcorra mucho\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\bmucha potencia\\b|\\bcorra mucho\\b',
     [prefer('powerKw', 150, 30, 'Potente')],
   ],
   ['\\b(?:mucho|buen) par\\b', [prefer('torqueNm', 120, 40, 'Mucho par')]],
@@ -159,7 +161,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno (?:me )?(?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno (?:sea )?(?:muy |demasiado |tan )?car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
   ],
   [
@@ -190,7 +192,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\bdiario\\b',
+    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\bdiario\\b',
     [
       suits('Ciudad', {
         scooter: 1,
@@ -295,6 +297,15 @@ export const RULES: Rule[] = [
 export const UNSUPPORTED: [string, string][] = [
   // Lo pone `rephrase` en lugar de "como la mt07".
   ['\\bparecido\\b', 'la comparación con otra moto'],
+  // Lo pone `rephrase` en lugar de "20000 km".
+  [
+    '\\bkilometraje\\b|\\bpocos (?:km|kilometros)\\b',
+    'los kilómetros recorridos',
+  ],
+  [
+    '\\b(?:chin|japones|italian|europe|aleman|american|ingles|corean)[ao]?s?\\b',
+    'el país de la marca',
+  ],
   ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   [

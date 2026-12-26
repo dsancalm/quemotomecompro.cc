@@ -1,5 +1,6 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { fullName, yearRange } from './bikes';
+import { clarify } from './clarify';
 import { type Comparison, compare, MAX_COMPARED } from './compare';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
@@ -15,12 +16,13 @@ import { fixTypos } from './typos';
 
 export const MAX_QUERY_LENGTH = 200;
 
-/** Motes que no están en el nombre del modelo. */
+/** Nombres que se usan y no son los del catálogo. */
 const withoutNicknames = (text: string) =>
   text
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     .replace(/\bhusky\b/g, 'husqvarna')
-    .replace(/\bdl ?(?=\d)/g, 'v-strom ');
+    .replace(/\bdl ?(?=\d)/g, 'v-strom ')
+    .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
 
 export type Answer = Recommendation | Comparison;
 
@@ -83,7 +85,9 @@ function respond(written: string, catalog: IndexedBike[]): Answer {
 }
 
 export function answer(query: string, catalog: IndexedBike[]): Answer {
-  const written = withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH)));
+  const written = clarify(
+    withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH))),
+  );
   const { ignored } = interpret(joinExactName(written, catalog), catalog);
   const { text, notices } = fixTypos(written, ignored, catalog);
   const result = respond(text, catalog);

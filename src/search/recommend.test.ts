@@ -340,6 +340,29 @@ describe('recomendar', () => {
     expect(modelsFor('moto para mujer bajita', catalog)[0]).toBe('Vision');
   });
 
+  it('con dos superlativos cuentan los dos', () => {
+    const catalog = [
+      like('Honda', 'AAA1', { specs: { powerKw: 150, weightKg: 300 } }),
+      like('Honda', 'BBB2', { specs: { powerKw: 140, weightKg: 170 } }),
+      like('Honda', 'CCC3', { specs: { powerKw: 80, weightKg: 200 } }),
+      like('Honda', 'DDD4', { specs: { powerKw: 5, weightKg: 60 } }),
+      like('Honda', 'EEE5', { specs: { weightKg: 180 } }),
+    ];
+    const models = modelsFor('la moto mas potente y mas ligera', catalog);
+    expect(models[0]).toBe('BBB2');
+    // La que no trae un dato no gana por el otro.
+    expect(models.at(-1)).toBe('EEE5');
+  });
+
+  it('tener el A2 y un presupuesto en miles no se mezclan', () => {
+    expect(recommend('tengo el a2 y 5 mil euros').criteria).toEqual(
+      expect.arrayContaining([
+        'Carnet A2',
+        'Precio de tarifa en Países Bajos: hasta 5000 €',
+      ]),
+    );
+  });
+
   it('a igualdad de encaje, la actual va antes que la muy vendida en los 90', () => {
     const catalog = [
       like('Honda', 'CBR600F', {

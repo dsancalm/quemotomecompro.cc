@@ -1,6 +1,7 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { demandFor } from './bikes';
 import { isFiller } from './filler';
+import { REJECTED_AFTER } from './reader';
 import { atoms } from './text';
 
 interface Name {
@@ -30,13 +31,13 @@ const withoutAbs = (name: string) => name.replace(/(\d[a-z]*)a$/, '$1');
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
-/** Las formas de leer un nombre: tal cual, sin el ABS y, para "gs 1200", del revés. */
+/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r", con la cifra delante. */
 function spellings(words: string[]): string[] {
   const name = joined(words);
-  const isSwapped = words.length === 2 && /^\d{3,}$/.test(words[1] ?? '');
+  const [first = '', number = '', ...others] = words;
   return [
     ...new Set([name, withoutAbs(name)]),
-    ...(isSwapped ? [joined(words.toReversed())] : []),
+    ...(/^\d{3,}$/.test(number) ? [joined([number, first, ...others])] : []),
   ];
 }
 
@@ -127,16 +128,17 @@ export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure alto aventura base bike black california centro chopper city classic cosa cross
-  custom dark enduro evo free fun gran india largo light limited mar max montana naked new one pan
-  paso plus pro race racing red retro rider road scooter speed sport star street super supermoto
-  terra tour touring track trail trial two white`.split(/\s+/),
+  `abs adventure africa alex alto america aventura base bike black california cc centro chopper
+  city classic cm cosa cross custom cv dark enduro evo final florida free fun gran habana ibiza
+  india largo light limited mar martin max mini montana monte naked nevada new one pan paso pista
+  plus pro race racing red retro rider road scooter speed sport star street super supermoto te terra tour
+  touring track trail trial turismo two urban white`.split(/\s+/),
 );
 
 interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
-  /** La primera se llama justo así. */
+  /** La primera se llama justo así y es el único modelo que se llama así. */
   isExact: boolean;
   /** El nombre tal como se ha escrito. */
   name: string;
@@ -151,6 +153,9 @@ interface Options {
   numbers?: boolean;
 }
 
+/** Espacios y puntuación del final. */
+const LOOSE_END = /[^a-z\d|€]+$/;
+
 /** Busca el nombre de modelo más largo que aparezca en el texto. `|` separa trozos inconexos. */
 export function findModel(
   text: string,
@@ -160,7 +165,8 @@ export function findModel(
   const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
-  const words = text.match(/\d+\.\d+|[a-z\d]+|\|/g) ?? [];
+  const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|\|/g)];
+  const words = tokens.map(([word]) => word);
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const isDistinctive = (word: string) =>
@@ -206,10 +212,18 @@ export function findModel(
         if (!likeliest) continue;
         return {
           bikes,
-          isExact: isNamed(likeliest, wanted),
+          isExact:
+            isNamed(likeliest, wanted) &&
+            bikes.every(
+              (bike) =>
+                !isNamed(bike, wanted) ||
+                modelKey(bike) === modelKey(likeliest),
+            ),
           name: span.join(' '),
-          before: words.slice(0, start).join(' '),
-          after: words.slice(start + length).join(' '),
+          before: text.slice(0, tokens[start]?.index).replace(LOOSE_END, ''),
+          after: text
+            .slice(tokens[start + length]?.index ?? text.length)
+            .replace(LOOSE_END, ''),
         };
       }
     }
@@ -218,9 +232,12 @@ export function findModel(
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>
-  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|excepto|salvo|odio)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
   );
+
+export const isRejectedAfter = (after: string) =>
+  new RegExp(`^${REJECTED_AFTER}`).test(after);
 
 export const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');

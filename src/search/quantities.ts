@@ -5,7 +5,7 @@ import {
   specLabel,
 } from '~/catalog/specs';
 import { type Criterion, madeBetween, not, within } from './criteria';
-import { GAP, type Range, type Reader, YEAR } from './reader';
+import { GAP, type Range, REJECTED_AFTER, type Reader, YEAR } from './reader';
 
 const around = (value: number) => ({
   min: Math.round(value * 0.9),
@@ -48,7 +48,8 @@ const KILOS = '(?:kg|kilos|kilogramos)\\b';
 const UP_TO_19 = '(?<=(?<![\\d.])1?\\d(?:\\.\\d+)? ?)';
 const PER_100 = `${UP_TO_19}(?:${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b)`;
 /** El número no lleva detrás ninguna unidad. */
-const NO_UNIT = '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en)\\b)[a-z€])';
+const NO_UNIT =
+  '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en|que)\\b|(?:cuest|gast|consum|pes)e)[a-z€])';
 const SEAT = `(?:asiento|sillin)${GAP}`;
 /** En "asiento bajo y de 650", el número ya no es del asiento. */
 const SEAT_ALONE =
@@ -70,11 +71,25 @@ const QUANTITIES: Quantity[] = [
     before: `autonomia${GAP}`,
   },
   {
+    spec: 'rangeKm',
+    unit: `(?<=\\d{3})(?: de autonomia\\b|(?<=autonomia [^\\d|]*\\d+)${NO_UNIT})`,
+    symbol: 'km',
+    exact: atLeast,
+    before: '(?:autonomia(?: minima)? (?:de )?)?',
+  },
+  {
     spec: 'tankL',
     unit: `${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
     before: `deposito${GAP}`,
+  },
+  {
+    spec: 'tankL',
+    unit: `(?<=\\D\\d\\d)${NO_UNIT}`,
+    symbol: 'l',
+    exact: atLeast,
+    before: 'deposito (?:de )?',
   },
   {
     spec: 'tankL',
@@ -97,10 +112,10 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'consumptionL100Km',
-    unit: `(?<!\\d{3})${NO_UNIT}`,
+    unit: `(?<!\\d{3} ?)${NO_UNIT}`,
     symbol: 'l/100 km',
     exact: atMost,
-    before: `(?:gast|consum)[a-z]*\\b(?! (?:muy )?(?:poc|baj))${GAP}`,
+    before: `(?:gast|consum)[a-z]*\\b(?! (?:muy )?(?:poc|baj|much))${GAP}`,
   },
   {
     spec: 'displacementCc',
@@ -123,6 +138,22 @@ const QUANTITIES: Quantity[] = [
     exact: around,
   },
   {
+    spec: 'powerKw',
+    unit: `(?<=\\d\\d)${NO_UNIT}`,
+    symbol: 'CV',
+    exact: around,
+    before: '(?<!\\b(?:poca|mucha|tanta|mas|menos) )\\bpotencia (?:de )?',
+    toSpec: (cv) => cv / CV_PER_KW,
+    slack: 0.5,
+  },
+  {
+    spec: 'torqueNm',
+    unit: `(?<=\\d\\d)${NO_UNIT}`,
+    symbol: 'Nm',
+    exact: atLeast,
+    before: '(?<!\\b(?:mucho|buen|mas) )\\bpar (?:motor )?(?:de )?',
+  },
+  {
     spec: 'torqueNm',
     unit: 'nm\\b',
     symbol: 'Nm',
@@ -140,7 +171,7 @@ const QUANTITIES: Quantity[] = [
     unit: '(?<=(?<!\\d)[1-3]?\\d\\d)(?![\\d.]| ?(?:€|euros?|kg|kilos|cc|cv|kw|nm|caballos|km|kilometros|cm|l|litros)(?![a-z]))',
     symbol: 'km/h',
     exact: atLeast,
-    before: `(?:velocidad|(?:llegue|ande|vaya|corra) a\\b|(?<!no )\\bpase de\\b|coja|alcance|supere)${GAP}`,
+    before: `(?:velocidad|\\bir a(?= \\d)|\\bcorra(?= (?:mas de|hasta|desde)\\b)|(?:llegue|ande|vaya|corra) a\\b|(?<!no )\\bpase de\\b|coja|alcance|supere)${GAP}`,
   },
   {
     spec: 'seatHeightMm',
@@ -159,6 +190,14 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'seatHeightMm',
+    unit: `(?<=\\D[6-9]\\d(?:\\.5)?)${NO_UNIT}`,
+    symbol: 'cm',
+    exact: atMost,
+    before: SEAT_ALONE,
+    toSpec: (cm) => cm * 10,
+  },
+  {
+    spec: 'seatHeightMm',
     unit: '(?:mm|milimetros)\\b',
     symbol: 'mm',
     exact: atMost,
@@ -168,7 +207,7 @@ const QUANTITIES: Quantity[] = [
     unit: `(?:${KILOS}|(?<=\\d{3})${NO_UNIT})`,
     symbol: 'kg',
     exact: atMost,
-    before: `\\bpese(?! mucho| poco)${GAP}`,
+    before: `\\bpes(?:e(?! mucho| poco)|o(?= (?:de )?(?:max|min|menos|hasta)))${GAP}`,
   },
   {
     spec: 'weightKg',
@@ -232,11 +271,21 @@ export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
   );
 
 const REJECTED_NUMBER =
-  '\\b(?:no (?:quiero|busco|sea|me gustan?)|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|(?:eur[a-z]*|k[a-z]*|c[a-z]*|n?m|mm|milimetros|metros|l|litros|a)\\b))';
+  '\\b(?:no(?: (?:quiero|busco|sea|me gustan?))?|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|(?:eur[a-z]*|k[a-z]*|c[a-z]*|n?m|mm|milimetros|metros|l|litros|a)\\b))' +
+  `|(?<![\\d.])\\b(\\d{2,4})(?: ?cc)? ${REJECTED_AFTER}`;
+
+const REJECTED_DECADE =
+  '\\b(?:no|ni|nada)(?: (?:quiero|busco|que|sea|una?|de))* (?:los|anos)(?: anos)? (?:19)?([789]0)\\b';
 
 /** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
 export function readRejectedNumbers(reader: Reader): Criterion[] {
-  const [, number] = reader.take(REJECTED_NUMBER) ?? [];
+  const [, decade] = reader.take(REJECTED_DECADE) ?? [];
+  if (decade) {
+    const years = { min: 1900 + Number(decade), max: 1909 + Number(decade) };
+    return [not(madeBetween(years, describeYears(years)))];
+  }
+  const [, before, after] = reader.take(REJECTED_NUMBER) ?? [];
+  const number = before ?? after;
   if (!number) return [];
   const value = Number(number);
   const isYear = new RegExp(`^${YEAR}$`).test(number);

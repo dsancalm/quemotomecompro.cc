@@ -437,6 +437,134 @@ describe('lo que se entiende de una descripción', () => {
     expect(recommend(query).criteria).toEqual(criteria);
   });
 
+  it.each([
+    // Un "no" con un límite pide lo contrario del límite, y vale para cada verbo.
+    ['no quiero que pase de 500 cc', ['Cilindrada: hasta 500 cc']],
+    ['que no baje de 70 cv ni suba de 95', ['Potencia: de 70 a 95 CV']],
+    ['no quiero nada por debajo de 600 cc', ['Cilindrada: desde 600 cc']],
+    ['nada anterior a 2010', ['Desde 2010']],
+    ['tampoco quiero gastar mas de 5000 euros', [`${PRICE}: hasta 5000 €`]],
+    [
+      'no quiero una honda de mas de 9000 euros',
+      ['Marca: Honda', `${PRICE}: hasta 9000 €`],
+    ],
+    [
+      'no mas de 5000 euros ni 200 kg',
+      ['Peso en orden de marcha: hasta 200 kg', `${PRICE}: hasta 5000 €`],
+    ],
+    [
+      'que no pese mas de 200 ni cueste mas de 7000',
+      ['Peso en orden de marcha: hasta 200 kg', `${PRICE}: hasta 7000 €`],
+    ],
+    // El "no" es de la marca o del tipo: el límite se queda como está.
+    [
+      'que no sea naked de menos de 5000 euros',
+      [`${PRICE}: hasta 5000 €`, 'Que no sea naked'],
+    ],
+    ['que supere los 90 cv', ['Potencia: desde 90 CV']],
+    ['de 600 cc para arriba', ['Cilindrada: desde 600 cc']],
+    ['mas vieja que 2010', ['Hasta 2009']],
+    ['70 cv minimo y 100 maximo', ['Potencia: de 70 a 100 CV']],
+    ['60cv min 7000€ max', ['Potencia: desde 60 CV', `${PRICE}: hasta 7000 €`]],
+    ['minimo 600 y maximo 900 cc', ['Cilindrada: de 600 a 900 cc']],
+    [
+      'de 125 sin pasar de 200 kg',
+      ['Peso en orden de marcha: hasta 200 kg', 'Cilindrada: de 113 a 138 cc'],
+    ],
+  ])('entiende el límite de «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    ['peso maximo 180', ['Peso en orden de marcha: hasta 180 kg']],
+    ['potencia minima 100', ['Potencia: desde 100 CV']],
+    ['par minimo 80', ['Par motor: desde 80 Nm']],
+    ['asiento de menos de 80', ['Altura del asiento: hasta 80 cm']],
+    ['con deposito de 20', ['Depósito: desde 20 l']],
+    ['mas de 300 de autonomia', ['Autonomía: desde 300 km']],
+    ['que haga 400 km con un deposito', ['Autonomía: desde 400 km']],
+    ['que corra mas de 200', ['Velocidad máxima: desde 200 km/h']],
+    ['naked del 98', ['Tipo: naked', 'Año 1998']],
+    ['naked del 18', ['Tipo: naked', 'Año 2018']],
+    ['de hace menos de 10 años', ['Desde 2016']],
+    ['naked de entre 5 y 10 años', ['Tipo: naked', 'Años: 2016-2021']],
+    ['mas de 5 años y menos de 10', ['Años: 2016-2021']],
+    ['tengo 16 y quiero una moto', ['Carnet A1, por la edad']],
+    // Ni la fecha del carnet ni lo que se paga al mes son de la moto.
+    ['saque el carnet en 2010 y quiero una naked', ['Tipo: naked']],
+    ['puedo pagar 200 al mes, naked', ['Tipo: naked']],
+    ['naked y el seguro que no pase de 300 euros', ['Tipo: naked']],
+    ['peso 95 kg y mi mujer 60, naked', ['Tipo: naked']],
+    ['naked con menos de 20000 km', ['Tipo: naked']],
+  ])('no cambia de dato el número de «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    ['descarto las scooter y las custom', ['Que no sea custom ni scooter']],
+    ['paso de custom, quiero naked', ['Tipo: naked', 'Que no sea custom']],
+    ['todo menos custom y scooter', ['Que no sea custom ni scooter']],
+    [
+      'trail no, naked tampoco, custom si',
+      ['Tipo: custom', 'Que no sea naked ni trail'],
+    ],
+    ['no scooter no custom', ['Que no sea custom ni scooter']],
+    ['mejor una naked que una trail', ['Tipo: naked', 'Que no sea trail']],
+    ['algo distinto a una scooter', ['Que no sea scooter']],
+    ['no me vale una 125', ['No: Cilindrada: 125 cc']],
+    ['naked pero no una 125', ['No: Cilindrada: 125 cc', 'Tipo: naked']],
+    ['una 125 no', ['No: Cilindrada: 125 cc']],
+    ['que no sea de los 90', ['No: Años: 1990-1999']],
+    // Negar que se rechaza, dudar o admitir no es rechazar.
+    ['nada que no sea una naked', ['Tipo: naked']],
+    ['no descarto una scooter', ['Tipo: scooter']],
+    ['me da igual deportiva o naked', ['Tipo: naked o deportiva']],
+    ['no se si naked o trail', ['Tipo: naked o trail']],
+    // Lo que se tiene o se ha tenido no es lo que se busca.
+    ['he tenido una custom y ahora quiero una naked', ['Tipo: naked']],
+    [
+      'llevo 3 años con una 125 y quiero una de 600',
+      ['Cilindrada: de 540 a 660 cc'],
+    ],
+    [
+      'tengo una trail y quiero una naked por menos de 6000 euros',
+      [`${PRICE}: hasta 6000 €`, 'Tipo: naked'],
+    ],
+  ])('distingue lo que se quiere de lo que no en «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    ['que no gaste ni pese mucho', ['Consumo bajo', 'Ligera']],
+    ['ni muy cara ni pesada', ['Ligera', 'Precio bajo']],
+    ['cual tiene mas par', ['La de más par']],
+    ['mas barata y mas potente', ['La más potente', 'La más barata']],
+    ['la que menos pesa', ['La más ligera']],
+    ['la que mas corre', ['La más rápida']],
+    ['naked mas barata', ['Tipo: naked', 'La más barata']],
+  ])('no pierde nada de «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it('rechaza la marca se diga antes o después, y no la pide', () => {
+    for (const query of [
+      'kawasaki no me gusta',
+      'no quiero que sea una kawasaki',
+      'evitar kawasaki',
+    ])
+      expect(recommend(query).criteria).toEqual(['Que no sea Kawasaki']);
+    expect(recommend('trail salvo honda y yamaha').criteria).toEqual([
+      'Que no sea Honda ni Yamaha',
+      'Tipo: trail',
+    ]);
+  });
+
+  it('dice que no puede descartar un uso', () => {
+    const { criteria, summary } = recommend('trail que no sea para viajar');
+    expect(criteria).toEqual(['Tipo: trail']);
+    expect(summary.join()).toContain('el rechazo de «Viajes»');
+  });
+
   it('dice que no ha entendido un modelo que no está, en vez de dar otro parecido', () => {
     const { summary, candidates } = recommend('Yamaha MT-08');
     expect(summary).toContain('No he entendido «mt08».');

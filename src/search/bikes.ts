@@ -1,9 +1,16 @@
 import type { IndexedBike } from '~/catalog/schema';
+import { withRange } from '~/catalog/specs';
 
 export const fullName = (bike: IndexedBike) => `${bike.brand} ${bike.model}`;
 
 export const yearRange = ({ yearFrom, yearTo }: IndexedBike) =>
   yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
+
+/** Con la autonomía que sale del depósito y el consumo, para comparar cifras. */
+export const withEstimates = (bike: IndexedBike): IndexedBike => ({
+  ...bike,
+  specs: withRange(bike.specs),
+});
 
 export const THIS_YEAR = new Date().getFullYear();
 

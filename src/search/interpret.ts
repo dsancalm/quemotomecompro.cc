@@ -8,7 +8,13 @@ import {
   not,
 } from './criteria';
 import { isFiller } from './filler';
-import { brandPattern, findBrands, findModel, isRejected } from './names';
+import {
+  brandPattern,
+  findBrands,
+  findModel,
+  isRejected,
+  isRejectedAfter,
+} from './names';
 import {
   readBareNumbers,
   readQuantities,
@@ -51,8 +57,9 @@ function readCategories(reader: Reader): Criterion[] {
   ];
 }
 
-function readRules(reader: Reader): Criterion[] {
+function readRules(reader: Reader) {
   const criteria: Criterion[] = [];
+  const unsupported: string[] = [];
   const electric = reader.takeWish('(?<!arranque )\\belectric[ao]s?\\b');
   if (electric)
     criteria.push(electric === 'wanted' ? isElectric : not(isElectric));
@@ -61,11 +68,13 @@ function readRules(reader: Reader): Criterion[] {
   for (const [pattern, wanted] of RULES) {
     const wish = reader.takeWish(pattern);
     if (wish === 'wanted') criteria.push(...wanted);
+    if (wish !== 'rejected') continue;
     // Rechazar una preferencia no dice qué se prefiere; rechazar un dato concreto, sí.
-    if (wish === 'rejected')
-      criteria.push(...wanted.filter(({ required }) => required).map(not));
+    const facts = wanted.filter(({ required }) => required);
+    criteria.push(...facts.map(not));
+    if (!facts.length) unsupported.push(`el rechazo de «${wanted[0]?.label}»`);
   }
-  return criteria;
+  return { criteria, unsupported };
 }
 
 /** Un número corto tras el nombre es parte de él, salvo que cuente algo. */
@@ -82,7 +91,9 @@ function unbrandRejected(
 ): string {
   const [before = '', ...after] = text.split(new RegExp(brandPattern(brand)));
   if (!isRejected(before.trimEnd())) return text;
-  const model = findModel(after.join(brand), catalog, { brands: [brand] });
+  // Solo si va pegado a la marca: "ni Yamaha, max 5000" no es una "Max".
+  const [next = ''] = after.join(brand).split(/[,.;|]/);
+  const model = findModel(next, catalog, { brands: [brand] });
   return model && !model.before ? before.trimEnd() + after.join(brand) : text;
 }
 
@@ -98,21 +109,29 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
   }
   const criteria: Criterion[] = [];
   let named: IndexedBike[] | undefined;
+  let isList = false;
   while (!named) {
     const model = findModel(reader.rest, catalog, { brands });
     if (!model) break;
     const { name, bikes, before, after } = model;
     // "MT-08" no es una MT cualquiera: si no está, se dice.
     const isOther = OTHER_NUMBER.test(after);
-    reader.rest = `${before} | ${isOther ? `${name}${after}` : after}`;
+    const isRejectedHere = isRejectedAfter(after);
+    const isWantedHere = /^si *(?:[,.;|]|$)/.test(after);
+    // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
+    const next = isRejectedHere ? after.replace(/^no\b[^,.;|]*/, '') : after;
+    reader.rest = `${before} | ${isOther ? `${name}${after}` : next}`;
     if (isOther) break;
     if (
-      isRejected(before) ||
-      (criteria.length && SAME_LIST.test(before)) ||
-      bikes.some(({ brand }) => excludedBrands.includes(brand))
-    )
+      !isWantedHere &&
+      (isRejected(before) ||
+        isRejectedHere ||
+        (isList && SAME_LIST.test(before)) ||
+        bikes.some(({ brand }) => excludedBrands.includes(brand)))
+    ) {
       criteria.push(isNotNamed(name, bikes));
-    else named = bikes;
+      isList = !isRejectedHere;
+    } else named = bikes;
   }
   return { brands, excludedBrands, named, criteria };
 }
@@ -144,12 +163,14 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     ...readQuantities(reader),
     ...rejected,
     ...readCategories(reader),
-    ...readRules(reader),
-    ...readRider(reader),
   ];
-  const unsupported = UNSUPPORTED.filter(([pattern]) =>
-    reader.take(pattern),
-  ).map(([, name]) => name);
+  const { criteria: ruled, unsupported } = readRules(reader);
+  criteria.push(...ruled, ...readRider(reader));
+  unsupported.push(
+    ...UNSUPPORTED.filter(([pattern]) => reader.take(pattern)).map(
+      ([, name]) => name,
+    ),
+  );
   const { criteria: unwanted, ...names } = readNames(reader, catalog);
   criteria.push(...unwanted, ...readYears(reader));
   criteria.push(...readBareNumbers(reader, criteria));

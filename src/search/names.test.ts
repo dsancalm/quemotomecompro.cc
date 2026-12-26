@@ -31,6 +31,24 @@ describe('buscar por nombre', () => {
     expect(modelsFor(query, testBikes)).toEqual([model]);
   });
 
+  it.each(['que moto te gusta', 'moto con mas cc', 'mido 170 cm'])(
+    'en «%s» no hay ningún modelo',
+    (query) => {
+      const catalog = [
+        like('Scorpa', '300 cc', { category: 'trial' }),
+        like('Honda', 'CM125', { registrations: 9000 }),
+        ...testBikes,
+      ];
+      const models = modelsFor(query, catalog);
+      for (const model of ['300 cc', 'TE 300', 'CM125'])
+        expect(models).not.toEqual([model]);
+    },
+  );
+
+  it('un destino no es un modelo', () => {
+    expect(matching('trail para viajar por africa')).toContain('V-Strom 650');
+  });
+
   it('no parte los números: z90 no es la z900', () => {
     expect(matching('z90')).toEqual([]);
   });

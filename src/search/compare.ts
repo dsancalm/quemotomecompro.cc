@@ -3,12 +3,11 @@ import {
   CATEGORY_NAMES,
   formatSpec,
   GASOLINE_ONLY,
-  type NumericSpec,
   SPEC_KEYS,
   specLabel,
-  withRange,
 } from '~/catalog/specs';
-import { fullName, yearRange } from './bikes';
+import { fullName, withEstimates, yearRange } from './bikes';
+import type { Criterion } from './criteria';
 import { licenceFor } from './licence';
 import { joinList } from './text';
 
@@ -29,15 +28,16 @@ export interface Comparison {
   summary: string[];
 }
 
-interface Metric {
-  spec: NumericSpec;
+type Figure = NonNullable<Criterion['metric']>;
+
+interface Metric extends Figure {
   /** Nombre con artículo: "la potencia". */
   name: string;
   /** Completa "es la ...": "más potente". */
   best: string;
   /** Completa "si buscas ...": "más potencia". */
   reason: string;
-  higherIsBetter?: true;
+  higherIsBetter: boolean;
 }
 
 const METRICS: Metric[] = [
@@ -67,24 +67,28 @@ const METRICS: Metric[] = [
     name: 'el peso en orden de marcha',
     best: 'más ligera',
     reason: 'menos peso',
+    higherIsBetter: false,
   },
   {
     spec: 'dryWeightKg',
     name: 'el peso en seco',
     best: 'más ligera en seco',
     reason: 'menos peso',
+    higherIsBetter: false,
   },
   {
     spec: 'seatHeightMm',
     name: 'la altura del asiento',
     best: 'de asiento más bajo',
     reason: 'llegar mejor al suelo',
+    higherIsBetter: false,
   },
   {
     spec: 'consumptionL100Km',
     name: 'el consumo',
     best: 'que menos gasta',
     reason: 'gastar menos gasolina',
+    higherIsBetter: false,
   },
   {
     spec: 'rangeKm',
@@ -98,18 +102,19 @@ const METRICS: Metric[] = [
     name: 'el precio de tarifa',
     best: 'que menos costaba nueva',
     reason: 'una tarifa más baja',
+    higherIsBetter: false,
   },
 ];
 
 /** Sin los kW entre paréntesis, que en una frase estorban. */
-const textOf = ({ spec }: Metric, bike: IndexedBike | undefined) =>
+const textOf = ({ spec }: Figure, bike: IndexedBike | undefined) =>
   bike && formatSpec(spec, bike.specs)?.replace(/ \(.*/, '');
 
 /** Por debajo de esta diferencia relativa, dos motos empatan. */
 const TIE = 0.02;
 
 /** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
-function leaders(metric: Metric, bikes: IndexedBike[]): number[] {
+function leaders(metric: Figure, bikes: IndexedBike[]): number[] {
   const values = bikes.map(({ specs }) => specs[metric.spec]);
   const known = values.filter((value) => value !== undefined);
   const top = metric.higherIsBetter ? Math.max(...known) : Math.min(...known);
@@ -125,7 +130,7 @@ function leaders(metric: Metric, bikes: IndexedBike[]): number[] {
 }
 
 /** Sin el dato de todas no se puede decir cuál es la mejor. */
-const winners = (metric: Metric, bikes: IndexedBike[]) =>
+export const winners = (metric: Figure, bikes: IndexedBike[]) =>
   bikes.every(({ specs }) => specs[metric.spec] !== undefined)
     ? leaders(metric, bikes)
     : [];
@@ -258,10 +263,7 @@ function introduce(bike: IndexedBike): string {
 }
 
 export function compare(cited: IndexedBike[]): Comparison {
-  const bikes = cited.map((bike) => ({
-    ...bike,
-    specs: withRange(bike.specs),
-  }));
+  const bikes = cited.map(withEstimates);
   const names = shortNames(bikes);
   const summary: string[] = [];
   if (bikes.length > 1) {

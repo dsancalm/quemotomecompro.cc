@@ -14,7 +14,7 @@ const UNITS = ' uno dos tres cuatro cinco seis siete ocho nueve'.split(' ');
 
 const PERSON =
   '\\b(?:persona|mujer|chic[ao]|hombre|ti[oa]|gente|alguien|conductora?|piloto|soy|es|estatura|novi[oa]|marido|hij[oa]) (?:de estatura )?(?:muy |bastante |algo |mas bien |un poco )?';
-const SMALL = `${PERSON}(?:pequen[oa]|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy |mas )?baj[oa]\\b|\\b(?:no (?:sea )?(?:muy |demasiado |tan )?|poco )alt[oa]s?\\b|\\bbaj(?:it)?[oa]s? de asiento\\b|\\bbajit[oa]s?\\b|\\bmotos? bajas?\\b|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b|\\b(?:alcan(?:zar|ce)|toc(?:ar|ue)) (?:bien )?(?:con los pies )?(?:el )?suelo\\b`;
+const SMALL = `${PERSON}(?:pequen[oa]|baj(?:it)?[oa]s?|chiquit[oa]|menud[oa])\\b|\\b(?:asiento|sillin) (?:muy |mas )?baj[oa]\\b|\\b(?:no muy|poco) alt[oa]s?\\b|\\bbaj(?:it)?[oa]s? de asiento\\b|\\bbajit[oa]s?\\b|\\bmotos? bajas?\\b|\\blleg(?:ar|ue)?(?: bien)?(?: con los pies)? al suelo\\b|\\b(?:alcan(?:zar|ce)|toc(?:ar|ue)) (?:bien )?(?:con los pies )?(?:el )?suelo\\b`;
 const TALL = `${PERSON}alt[oa]s?\\b|\\bmotos? altas?\\b`;
 
 function readHeight(reader: Reader): number | undefined {
@@ -30,7 +30,7 @@ function readHeight(reader: Reader): number | undefined {
     return Number(metres[1]) * 100 + Number((metres[2] ?? '').padEnd(2, '0'));
   if (reader.take('\\b(?:2|dos) metros\\b')) return 200;
   const centimetres = reader.take(
-    '(?<![a-z\\d.])(1[3-9]\\d|20\\d) ?(?:cm|centimetros)\\b|\\b(?:mido|mide|altura|estatura)(?: de)? (1[3-9]\\d|20\\d)(?!\\d)|(?<![a-z\\d.])(1[3-9]\\d|20\\d) de (?:altura|estatura)\\b',
+    '(?<![a-z\\d.])(1[3-9]\\d|20\\d) ?(?:cm|centimetros)\\b|\\b(?:mido|mide|altura|estatura)(?: de)? (1[3-9]\\d|20\\d)(?!\\d)(?: ?(?:cm|centimetros)\\b)?|(?<![a-z\\d.])(1[3-9]\\d|20\\d) de (?:altura|estatura)\\b',
   );
   return centimetres && Number(centimetres.slice(1).find(Boolean));
 }

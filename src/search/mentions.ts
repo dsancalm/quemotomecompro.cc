@@ -8,11 +8,12 @@ import {
   findModel,
   generationsOf,
   isRejected,
+  isRejectedAfter,
   modelKey,
   withoutBrand,
 } from './names';
 import { limited } from './reader';
-import { atoms, joinList } from './text';
+import { atoms, joinList, normalize } from './text';
 
 interface Mentions {
   /** Las motos citadas, en el orden del texto y con repetidas. */
@@ -31,10 +32,10 @@ interface Mentions {
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
-const PARTS = /(?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] /;
+const PARTS = /(?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= pero\b)/;
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
 const MEASURES = new RegExp(
-  `(?:\\bdeposito (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:€|(?:cv|kw|kg|km/h|km|caballos|kilos|litros(?: de deposito)?|euros)\\b)')}|\\ba[12]\\b`,
+  `\\b(?:entre|de) \\d+(?: ?cc)? (?:y|a) \\d+ ?cc\\b|\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b|(?:\\b(?:deposito|autonomia) (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:€|(?:cv|kw|kg|cm|mm|km/h|km(?: de autonomia)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)')}|(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b`,
   'g',
 );
 const LOOKS_LIKE_YEAR = /^(?:19|20)\d\d$/;
@@ -66,8 +67,10 @@ function findCited(text: string, catalog: IndexedBike[]) {
     : findModel(text, catalog);
 }
 
-const NUMBER_BEFORE = /(?: |^)(\d{3,4})$/;
-const NUMBER_AFTER = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)|^(\d\d?)$/;
+// Por encima de 2600 es un precio.
+const NUMBER_BEFORE = /(?: |^)(\d{3}|1\d{3}|2[0-5]\d\d)$/;
+const NUMBER_AFTER =
+  /^(?:(?:del?|ano) )*(\d{3}|1\d{3}|2[0-5]\d\d)(?![\w.])|^(\d\d?)$/;
 
 /** Añade a `found` las motos citadas en `text`, de izquierda a derecha. */
 function readMentions(
@@ -103,8 +106,9 @@ function readMentions(
   found.isRejecting =
     isRejected(lead) ||
     Boolean(found.isRejecting && /^(?:las?|una?)?$/.test(lead.trim()));
-  if (likeliest && !found.isRejecting) {
-    found.last = `${likeliest.brand} ${match.name}`;
+  const isWanted = !found.isRejecting && !isRejectedAfter(after);
+  if (likeliest && isWanted) {
+    found.last = `${normalize(likeliest.brand)} ${match.name}`;
     const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
@@ -150,28 +154,25 @@ const clean = (text: string) =>
     .filter((word) => !isFiller(word))
     .join(' ');
 
-/** "La Z900 de 2018 con la de 2025". */
+/** "La Z900 de 2018 con la de 2025" y "Z900 2018 vs 2025". */
 const SAME_IN_OTHER_YEAR =
-  /^ *(?:la|una) (?:del? )?(?:ano )?((?:19|20)\d\d) *$/;
+  /^ *(la |una )?(?:del? )?(?:ano )?((?:19|20)\d\d) *$/;
 
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const found: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
   const names = text
     .replace(/\b(?:compar[a-z]*|diferencias?)\b/g, '|')
-    .replace(/(\d) ?cc\b/g, '$1')
     .replace(MEASURES, (words) => {
       found.rest.push(words);
       return '|';
-    });
+    })
+    .replace(/(\d) ?cc\b/g, '$1');
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
     for (const part of side.split(PARTS)) {
-      const [, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
-      readMentions(
-        year && found.last ? `${found.last} ${year}` : part,
-        catalog,
-        found,
-      );
+      const [, article, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
+      const isSame = year && found.last && (article || part === side);
+      readMentions(isSame ? `${found.last} ${year}` : part, catalog, found);
     }
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));

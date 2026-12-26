@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { answer } from './answer';
 import { testBikes } from './testBikes';
-import { compare, recommend } from './testSearch';
+import { compare, like, recommend } from './testSearch';
 
 describe('erratas', () => {
   it.each([
@@ -37,6 +37,22 @@ describe('erratas', () => {
     expect(answer(query, testBikes).summary.join(' ')).not.toContain(
       'He leído',
     );
+  });
+
+  it('no da por errata un nombre de varias palabras bien escrito', () => {
+    const catalog = [
+      like('KTM', '125 Enduro R', { category: 'enduro' }),
+      like('Ducati', '1299 Panigale S', { registrations: 3000 }),
+      ...testBikes,
+    ];
+    for (const query of [
+      'ktm 125 enduro r vs bmw r 1250 gs',
+      'ducati 1299 panigale s vs yamaha r1',
+      'ducati monster 821 vs ducati 1299 panigale s vs yamaha r1',
+    ])
+      expect(compare(query, catalog).summary.join(' ')).not.toContain(
+        'He leído',
+      );
   });
 
   it('no corrige un nombre poco conocido ni corrige hacia él', () => {

@@ -1,6 +1,7 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
-import { demandFor, fullName, yearRange } from './bikes';
+import { demandFor, fullName, withEstimates, yearRange } from './bikes';
+import { winners } from './compare';
 import type { Criterion } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
@@ -34,7 +35,8 @@ interface Ranked {
   /** Un dato que falta pesa la mitad que un requisito incumplido. */
   distance: number;
   score: number;
-  extreme: number;
+  /** Puesto en los superlativos pedidos: el menor, primero. */
+  place: number;
   demand: number;
 }
 
@@ -60,11 +62,9 @@ function rank(
     points = DEMAND_WEIGHT * Math.min(1, ease);
     weights = DEMAND_WEIGHT;
   }
-  let extreme = 0;
   for (const criterion of criteria) {
     const { label, required, weight, score, guess } = criterion;
     const value = score(bike);
-    if (criterion.extreme) extreme = criterion.extreme(bike);
     if (value === undefined) misses.push(`Sin dato: ${label}`);
     else if (required && value !== 1) misses.push(`No cumple: ${label}`);
     if (required && value !== 1) distance += value === undefined ? 0.5 : 1;
@@ -76,15 +76,28 @@ function rank(
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
   const score = weights ? Math.round((points / weights) * 20) : 0;
-  return { bike, misses, distance, score, extreme, demand: demand ?? 0 };
+  return { bike, misses, distance, score, place: 0, demand: demand ?? 0 };
 }
 
-/** Restar daría NaN con dos infinitos. */
-const compareNumbers = (a: number, b: number) => Number(a > b) - Number(a < b);
+/** Suma el puesto en cada superlativo, para que en "la más potente y más ligera" cuenten los dos. */
+function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
+  for (const { isExtreme, metric } of criteria) {
+    if (!isExtreme || !metric) continue;
+    const figureOf = ({ bike }: Ranked) => bike.specs[metric.spec];
+    const values = [...new Set(ranked.map(figureOf))]
+      .filter((value) => value !== undefined)
+      .sort((a, b) => (metric.higherIsBetter ? b - a : a - b));
+    const places = new Map<number | undefined, number>(
+      values.map((value, place) => [value, place]),
+    );
+    for (const item of ranked)
+      item.place += places.get(figureOf(item)) ?? values.length;
+  }
+}
 
 const byFit = (a: Ranked, b: Ranked) =>
   a.distance - b.distance ||
-  compareNumbers(b.extreme, a.extreme) ||
+  a.place - b.place ||
   b.score - a.score ||
   // A igual encaje, mejor la que tiene los datos que lo demuestran.
   a.misses.length - b.misses.length ||
@@ -154,6 +167,7 @@ export function recommend(
   const ranked = choosePool(request, catalog).map((bike) =>
     rank(bike, criteria, isDated ? (bike.registrations ?? 0) : demandFor(bike)),
   );
+  addPlaces(ranked, criteria);
   // Con nombre propio, el orden de coincidencia del nombre ya es el bueno.
   if (criteria.length || !named) ranked.sort(byFit);
   const distinct = named ? ranked : onePerModel(ranked);
@@ -178,31 +192,54 @@ export function recommend(
 }
 
 /** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
-export function chooseFor(criteria: Criterion[], bikes: IndexedBike[]): string {
-  const known = criteria.filter(({ score }) =>
-    bikes.every((bike) => score(bike) !== undefined),
+export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
+  const bikes = cited.map(withEstimates);
+  const known = criteria.filter(({ metric, score }) =>
+    bikes.every(
+      (bike) => (metric ? bike.specs[metric.spec] : score(bike)) !== undefined,
+    ),
   );
   const unknown = criteria.filter((criterion) => !known.includes(criterion));
   const list = (items: Criterion[]) =>
     joinList(items.map(({ label }) => `«${label}»`));
-  const ranked = bikes.map((bike) => rank(bike, known)).sort(byFit);
+  const nameOf = (bike: IndexedBike) =>
+    bikes.filter((other) => fullName(other) === fullName(bike)).length > 1
+      ? `${fullName(bike)} de ${yearRange(bike)}`
+      : fullName(bike);
+  // Si todo son cifras, gana la que gana en la tabla.
+  const isNumeric = known.every(({ metric }) => metric);
+  const ranked = bikes
+    .map((bike, index) => {
+      const fit = rank(bike, known);
+      const won = known.filter(
+        ({ metric }) => metric && winners(metric, bikes).includes(index),
+      );
+      return {
+        ...fit,
+        place: -won.filter(({ isExtreme }) => isExtreme).length,
+        score: isNumeric
+          ? won.reduce((sum, { weight }) => sum + weight, 0)
+          : fit.score,
+      };
+    })
+    .sort(byFit);
   const [first, second] = ranked;
   const isTie =
     first?.distance === second?.distance &&
-    first?.extreme === second?.extreme &&
+    first?.place === second?.place &&
     first?.score === second?.score;
   const sentences = ranked.flatMap(({ bike, misses }) =>
-    misses.length ? [`${fullName(bike)}: ${misses.join('; ')}.`] : [],
+    misses.length ? [`${nameOf(bike)}: ${misses.join('; ')}.`] : [],
   );
   if (unknown.length)
     sentences.push(
-      `Para ${list(unknown)} no puedo elegir: falta el dato de alguna.`,
+      `Para ${list(unknown)} no puedo elegir: no tengo el dato de todas.`,
     );
   if (first && known.length)
     sentences.unshift(
       isTie
         ? `Para ${list(known)} no hay una que destaque.`
-        : `Para ${list(known)} ${first.distance ? 'se acerca más' : 'encaja mejor'} la ${fullName(first.bike)}.`,
+        : `Para ${list(known)} ${first.distance ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
     );
   return sentences.join(' ');
 }

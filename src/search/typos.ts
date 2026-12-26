@@ -84,7 +84,9 @@ export function fixTypos(
 ): { text: string; notices: string[] } {
   const { right, spellings } = wordsIn(catalog);
   const fixes = new Map<string, string>();
-  for (const written of ignored.join(' ').match(/\b[a-z]{4,}\b/g) ?? []) {
+  const unread = new Set(ignored.join(' ').split(' '));
+  for (const written of text.match(/\b[a-z]{4,}\b/g) ?? []) {
+    if (!unread.has(written)) continue;
     if (right.has(written) || KEYWORDS.includes(written)) continue;
     const heard = bySound(written);
     const fix = spellings.find(([, sound]) => isTypo(heard, sound))?.[0];

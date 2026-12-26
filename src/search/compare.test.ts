@@ -73,6 +73,27 @@ describe('comparar', () => {
     );
   });
 
+  it.each([
+    'en vez de la mt07 quiero la z900',
+    'no quiero la mt07 sino la z900',
+    'no la mt07, la z900',
+    'mt07 no, z900 si',
+    'z900 si, mt07 no',
+    'no me gusta la mt07, la z900 si',
+  ])('no compara la que se rechaza: «%s»', (query) => {
+    const { candidates } = recommend(query);
+    expect(candidates.length).toBeGreaterThan(0);
+    expect(candidates.every(({ bike }) => /^Z900/.test(bike.model))).toBe(true);
+  });
+
+  it('no propone la moto a la que se busca alternativa', () => {
+    const { criteria, summary } = recommend(
+      'me gusta la z900 pero busco algo mas ligero',
+    );
+    expect(criteria).toEqual(['Ligera']);
+    expect(summary.join()).toContain('la comparación con otra moto');
+  });
+
   it('no compara las motos que se rechazan', () => {
     expect(recommend('no me gusta la mt07 ni la z900').criteria).toEqual([
       'Que no sea «mt07»',
@@ -84,6 +105,39 @@ describe('comparar', () => {
     ]);
     expect(compared('r1 vs z900 vs cb650r y no la mt07')).toHaveLength(3);
     expect(compared('cual gasta menos la z900 o la mt07')).toHaveLength(2);
+    expect(compared('z900 vs cb650r, la mt07 no')).toEqual(['Z900', 'CB650R']);
+    expect(compared('la mt07 no me gusta, z900 o cb650r')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('no cambia la que se rechaza por la de otra marca', () => {
+    const catalog = [
+      like('Honda', 'ADV125', {}),
+      like('Mitt', 'ADV 125', {}),
+      ...testBikes,
+    ];
+    expect(
+      modelsFor(
+        'z900 vs honda crf1100l africa twin pero no la mitt adv 125',
+        catalog,
+      ),
+    ).toEqual(['Z900', 'CRF1100L Africa Twin']);
+  });
+
+  it('la marca con una cifra y un uso no son dos modelos', () => {
+    const catalog = [
+      like('Scomadi', 'Gran Turismo 125', {}),
+      like('Hanway', 'Pista 125', {}),
+      ...testBikes,
+    ];
+    for (const query of [
+      'sport turismo honda de 650cc',
+      'honda 650 para turismo',
+      'honda 650 para pista',
+    ])
+      expect(answer(query, catalog).kind).toBe('recommendation');
   });
 
   it('dice qué moto no encuentra', () => {
@@ -99,6 +153,41 @@ describe('comparar', () => {
       'Monster 821',
     ]);
     expect(compared('la 916 vs harley 883')).toEqual(['916', 'Sportster 883']);
+  });
+
+  it('con la cifra en medio no pierde el apellido del modelo', () => {
+    const catalog = [
+      like('KTM', '890 Duke', { registrations: 900 }),
+      like('KTM', '890 Duke R', { registrations: 600 }),
+      ...testBikes,
+    ];
+    expect(modelsFor('duke 890 r vs z900', catalog)[0]).toBe('890 Duke R');
+  });
+
+  it('reconoce el nombre comercial de las Voge', () => {
+    const catalog = [
+      like('Voge', 'DS525X', { specs: { displacementCc: 494 } }),
+      like('Voge', '500DSX', { specs: { displacementCc: 471 } }),
+      ...testBikes,
+    ];
+    expect(modelsFor('voge 525 dsx vs z900', catalog)).toEqual([
+      'DS525X',
+      'Z900',
+    ]);
+  });
+
+  it('avisa si dos marcas tienen un modelo con el mismo nombre', () => {
+    const catalog = [
+      like('Voge', 'R125', { registrations: 9000 }),
+      ...testBikes,
+    ];
+    const notice = 'Hay varios modelos con ese nombre: uso la Voge R125';
+    expect(compare('r125 vs z900', catalog).summary.join(' ')).toContain(
+      notice,
+    );
+    expect(
+      compare('voge r125 vs z900', catalog).summary.join(' '),
+    ).not.toContain(notice);
   });
 
   it('una XCA no es una XC con ABS', () => {
@@ -190,15 +279,36 @@ describe('comparar', () => {
     ['no mas de 100 cv', 'Potencia: hasta 100 CV'],
     ['100 cv o mas', 'Potencia: desde 100 CV'],
     ['deposito de mas de 17 litros', 'Depósito: desde 17 l'],
+    ['consumo de menos de 5 l/100', 'Consumo: hasta 5 l/100 km'],
+    ['mas de 300 km de autonomia', 'Autonomía: desde 300 km'],
+    ['autonomia de mas de 300 km', 'Autonomía: desde 300 km'],
   ])('al comparar no pierde el límite de «%s»', (wish, criterion) => {
-    expect(compare(`z900 vs cb650r con ${wish}`).summary.join(' ')).toContain(
-      `Para «${criterion}»`,
-    );
+    const summary = compare(`z900 2018 vs cb650r con ${wish}`).summary;
+    expect(summary.join(' ')).toContain(`Para «${criterion}»`);
+    expect(summary.join(' ')).not.toContain('Cilindrada');
+  });
+
+  it('entiende la estatura escrita con apóstrofo', () => {
+    expect(
+      compare("z900 vs cb650r para persona de 1'65").summary.join(' '),
+    ).toContain('Estatura de 1,65 m');
+  });
+
+  it('no aplica el A2 a quien dice que no lo tiene', () => {
+    expect(
+      compare('z900 vs cb650r, no tengo el a2').summary.join(' '),
+    ).not.toContain('A2');
+    // Una limitable no es de A2 tal cual: pedir las dos cosas la descartaría.
+    expect(
+      compare('z900 vs cb650r limitable a a2').summary.join(' '),
+    ).not.toContain('Carnet A2');
   });
 
   it.each([
     ['Z900 vs CB650R 8000€', 'hasta 8000 €'],
     ['MT-07 vs Z900 hasta 2000€', 'hasta 2000 €'],
+    ['Z900 vs CB650R 8000', 'hasta 8000 €'],
+    ['Z900 vs MT-07 y 9 mil euros', 'hasta 9000 €'],
   ])('en «%s» el precio no es parte del nombre', (query, price) => {
     const { bikes, summary } = compare(query);
     expect(bikes).toHaveLength(2);
@@ -272,13 +382,68 @@ describe('comparar', () => {
     expect(summary).not.toContain('encaja mejor');
   });
 
-  it('«la de 2025» es otra generación de la moto ya citada', () => {
-    expect(
-      compare('compara la z900 de 2018 con la de 2025').bikes.map(
-        ({ yearFrom }) => yearFrom,
-      ),
-    ).toEqual([2017, 2025]);
+  it('no dice que gasta menos una de gasolina que una eléctrica', () => {
+    const summary = compare('cb500f vs ce 04, cual gasta menos').summary;
+    expect(summary.join(' ')).toContain(
+      'Para «Consumo bajo» no puedo elegir: no tengo el dato de todas.',
+    );
   });
+
+  it.each([
+    ['ligera', { weightKg: 380 }, { weightKg: 330 }],
+    ['barata', { priceEur: 30000 }, { priceEur: 20000 }],
+    ['que gaste poco', { consumptionL100Km: 9 }, { consumptionL100Km: 7.5 }],
+  ])('entre dos que no son «%s» elige la que más se acerca', (wish, a, b) => {
+    const catalog = [
+      like('Honda', 'AAA300', { specs: a }),
+      like('Honda', 'BBB300', { specs: b }),
+    ];
+    expect(
+      compare(`aaa300 vs bbb300, ${wish}`, catalog).summary.join(' '),
+    ).toContain('encaja mejor la Honda BBB300.');
+  });
+
+  it('no elige por una diferencia que la tabla da por empate', () => {
+    const catalog = [200, 199].map((weightKg, i) =>
+      like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
+    );
+    expect(
+      compare('prueba 1 vs prueba 2, la mas ligera', catalog).summary.join(' '),
+    ).toContain('Para «La más ligera» no hay una que destaque.');
+  });
+
+  it('con dos superlativos no elige mirando solo el último', () => {
+    expect(
+      compare('z900 vs mt07, la mas potente y la mas ligera').summary.join(' '),
+    ).toContain(
+      'Para «La más potente» y «La más ligera» no hay una que destaque.',
+    );
+  });
+
+  it('distingue por los años dos generaciones al elegir', () => {
+    const catalog = [2010, 2020].map((year, i) =>
+      like('Honda', 'AAA300', {
+        yearFrom: year,
+        yearTo: year,
+        specs: { powerKw: 40 + i * 20 },
+      }),
+    );
+    expect(
+      compare(
+        'aaa300 2010 vs aaa300 2020, la mas potente',
+        catalog,
+      ).summary.join(' '),
+    ).toContain('encaja mejor la Honda AAA300 de 2020.');
+  });
+
+  it.each(['compara la z900 de 2018 con la de 2025', 'z900 2018 vs 2025'])(
+    'en «%s» el segundo año es otra generación de la misma',
+    (query) => {
+      const { bikes, summary } = compare(query);
+      expect(bikes.map(({ yearFrom }) => yearFrom)).toEqual([2017, 2025]);
+      expect(summary.join(' ')).not.toContain('No he entendido');
+    },
+  );
 
   it('resume las diferencias con los datos del catálogo', () => {
     const summary = compare('z900 2018 vs cb650r').summary.join(' ');

@@ -1,5 +1,6 @@
 /** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
-const THOUSANDS_RANGE = /(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?(?:mil|k)\b/g;
+const THOUSANDS_RANGE =
+  /(?<![a-z\d.-])(\d+(?:\.\d+)?) ?(a|y|o|-) ?(\d+) ?(?:mil|k)\b/g;
 
 const NUMBER_WORDS: Record<string, number> = {
   dos: 2,
@@ -13,6 +14,9 @@ const NUMBER_WORDS: Record<string, number> = {
   diez: 10,
   doce: 12,
   quince: 15,
+  setenta: 70,
+  ochenta: 80,
+  noventa: 90,
   'ciento veinticinco': 125,
   doscientos: 200,
   trescientos: 300,
@@ -27,7 +31,7 @@ const NUMBER_WORDS: Record<string, number> = {
 const NUMBER_WORD = new RegExp(
   `\\b(?:${Object.entries(NUMBER_WORDS)
     .map(([word, value]) => (value > 100 ? word : `${word}(?= mil\\b)`))
-    .join('|')})\\b`,
+    .join('|')}|(?<=(?:los|anos) )(?:setenta|ochenta|noventa))\\b`,
   'g',
 );
 
@@ -38,6 +42,9 @@ export function normalize(text: string): string {
       .normalize('NFKD')
       .replace(/\p{M}/gu, '')
       .toLowerCase()
+      // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
+      .replaceAll(':', ' ')
+      .replace(/(\d)\.(?!\d)/g, '$1 .')
       .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(/\b(\d+) mil (?=[1-9]00\b(?! ?c))/g, '$1')
