@@ -1239,12 +1239,10 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 84,
    "weightKg": 200,
    "wheelbaseMm": 1470,
    "co2GKm": 175,
    "consumptionL100Km": 7.6,
-   "topSpeedKmh": 250,
    "priceEur": 42584
   },
   "registrations": 5,
