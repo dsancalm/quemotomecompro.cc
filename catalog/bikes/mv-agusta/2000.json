@@ -149,7 +149,6 @@
    "finalDrive": "chain",
    "powerKw": 100,
    "weightKg": 210,
-   "seatHeightMm": 805,
    "wheelbaseMm": 1410,
    "topSpeedKmh": 257,
    "priceEur": 14900
@@ -252,7 +251,6 @@
    "finalDrive": "chain",
    "powerKw": 128,
    "weightKg": 220,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1420,
    "topSpeedKmh": 301
   },
@@ -292,7 +290,6 @@
    "finalDrive": "chain",
    "powerKw": 128,
    "weightKg": 213,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1430,
    "co2GKm": 131,
    "consumptionL100Km": 5.7,
@@ -357,8 +354,8 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (de): MV Agusta F4 1000 S",
-    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_1000_S",
+    "name": "Wikipedia (de): MV Agusta F4 1000 SENNA",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_1000_SENNA",
     "license": "CC-BY-SA-4.0"
    }
   ]

@@ -89,9 +89,8 @@
    "powerKw": 66,
    "torqueNm": 92,
    "weightKg": 248,
-   "dryWeightKg": 240,
-   "seatHeightMm": 780,
    "wheelbaseMm": 1490,
+   "tankL": 16.8,
    "co2GKm": 125,
    "consumptionL100Km": 5.4,
    "topSpeedKmh": 180,
@@ -986,6 +985,7 @@
    "weightKg": 137,
    "seatHeightMm": 793,
    "wheelbaseMm": 1310,
+   "tankL": 13,
    "topSpeedKmh": 110,
    "priceEur": 3598
   },
@@ -1265,7 +1265,9 @@
    "finalDrive": "chain",
    "powerKw": 88,
    "weightKg": 194,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1380,
+   "tankL": 18,
    "topSpeedKmh": 265,
    "priceEur": 13990
   },
@@ -1552,7 +1554,6 @@
    "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 232,
-   "seatHeightMm": 870,
    "wheelbaseMm": 1575,
    "tankL": 18.9,
    "co2GKm": 109,
@@ -1858,6 +1859,11 @@
     "name": "Wikipedia (ja): ホンダ・CRF",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCRF",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/crf250l",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1910,6 +1916,11 @@
     "name": "Wikipedia (de): Honda CRF 250 L",
     "url": "https://de.wikipedia.org/wiki/Honda_CRF_250_L",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/crf250l-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2167,7 +2178,6 @@
    "powerKw": 62,
    "weightKg": 338,
    "wheelbaseMm": 1650,
-   "tankL": 19.3,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 195,
@@ -2767,7 +2777,6 @@
    "finalDrive": "chain",
    "powerKw": 7.2,
    "weightKg": 104,
-   "seatHeightMm": 754,
    "wheelbaseMm": 1200,
    "tankL": 5.5,
    "co2GKm": 34,
@@ -2894,7 +2903,7 @@
    "powerKw": 35,
    "torqueNm": 61,
    "weightKg": 215,
-   "dryWeightKg": 196,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1530,
    "tankL": 14.1,
    "co2GKm": 86,
@@ -3090,8 +3099,7 @@
    "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 217,
-   "dryWeightKg": 196,
-   "seatHeightMm": 830,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1525,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
@@ -3120,6 +3128,11 @@
     "name": "Wikipedia (fr): Honda NC700",
     "url": "https://fr.wikipedia.org/wiki/Honda_NC700",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/nc750s-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -3185,7 +3198,7 @@
    "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 220,
-   "seatHeightMm": 800,
+   "seatHeightMm": 802,
    "wheelbaseMm": 1535,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
@@ -3214,6 +3227,11 @@
     "name": "Wikipedia (de): Honda NC 750 X",
     "url": "https://de.wikipedia.org/wiki/Honda_NC_750_X",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/nc750x",
+    "license": "Cita con enlace"
    }
   ]
  },

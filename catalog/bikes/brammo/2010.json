@@ -9,7 +9,6 @@
   "fuel": "electric",
   "specs": {
    "finalDrive": "chain",
-   "seatHeightMm": 800,
    "wheelbaseMm": 1470,
    "topSpeedKmh": 177,
    "priceEur": 15367

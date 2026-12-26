@@ -847,6 +847,7 @@
    "dryWeightKg": 180,
    "seatHeightMm": 845,
    "wheelbaseMm": 1420,
+   "tankL": 18.5,
    "topSpeedKmh": 295,
    "priceEur": 17990
   },
@@ -1479,7 +1480,6 @@
    "powerKw": 92,
    "torqueNm": 101,
    "weightKg": 210,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1420,
    "tankL": 18,
    "topSpeedKmh": 273,
@@ -1525,7 +1525,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 98,
-   "torqueNm": 116.6,
    "weightKg": 209,
    "dryWeightKg": 185,
    "seatHeightMm": 830,

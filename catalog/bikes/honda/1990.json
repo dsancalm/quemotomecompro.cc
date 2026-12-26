@@ -87,7 +87,10 @@
    "finalDrive": "chain",
    "powerKw": 42,
    "weightKg": 175,
-   "wheelbaseMm": 1390
+   "dryWeightKg": 168,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1390,
+   "tankL": 11
   },
   "registrations": 574,
   "sources": [
@@ -229,8 +232,8 @@
    "finalDrive": "chain",
    "powerKw": 72,
    "weightKg": 262,
-   "dryWeightKg": 246,
-   "seatHeightMm": 790,
+   "dryWeightKg": 235,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1540,
    "tankL": 22,
    "topSpeedKmh": 222
@@ -688,6 +691,7 @@
    "dryWeightKg": 232,
    "seatHeightMm": 780,
    "wheelbaseMm": 1500,
+   "tankL": 22,
    "topSpeedKmh": 235
   },
   "registrations": 824,
@@ -788,8 +792,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 121,
-   "weightKg": 240,
+   "weightKg": 251,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1490,
+   "tankL": 22,
    "topSpeedKmh": 290
   },
   "registrations": 641,
@@ -842,8 +848,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 112,
-   "weightKg": 260,
+   "weightKg": 251,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1490,
+   "tankL": 24,
    "topSpeedKmh": 290
   },
   "registrations": 624,
@@ -1059,8 +1067,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 91,
-   "weightKg": 213,
+   "weightKg": 206,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1420,
+   "tankL": 18,
    "topSpeedKmh": 253
   },
   "registrations": 1419,
@@ -1103,8 +1113,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 94,
-   "weightKg": 212,
+   "weightKg": 200,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1420,
+   "tankL": 18,
    "topSpeedKmh": 268
   },
   "registrations": 1412,
@@ -1362,11 +1374,6 @@
    {
     "name": "Wikipedia (en): Honda CN250",
     "url": "https://en.wikipedia.org/wiki/Honda_CN250",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Honda CN 250 Helix",
-    "url": "https://de.wikipedia.org/wiki/Honda_CN_250_Helix",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1665,7 +1672,8 @@
    "cooling": "liquid",
    "finalDrive": "belt",
    "powerKw": 14,
-   "weightKg": 157,
+   "weightKg": 162,
+   "dryWeightKg": 149,
    "seatHeightMm": 725,
    "wheelbaseMm": 1450,
    "tankL": 12,
@@ -1904,6 +1912,7 @@
    "dryWeightKg": 300,
    "seatHeightMm": 735,
    "wheelbaseMm": 1690,
+   "tankL": 20,
    "topSpeedKmh": 180
   },
   "registrations": 455,
@@ -3359,8 +3368,10 @@
    "engineLayout": "v",
    "finalDrive": "chain",
    "powerKw": 45,
-   "weightKg": 192,
+   "weightKg": 182,
+   "seatHeightMm": 755,
    "wheelbaseMm": 1370,
+   "tankL": 15,
    "topSpeedKmh": 195
   },
   "registrations": 119,
@@ -3398,8 +3409,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 74,
-   "weightKg": 226,
+   "weightKg": 246,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1470,
+   "tankL": 18,
    "topSpeedKmh": 239
   },
   "registrations": 2762,
@@ -3561,8 +3574,10 @@
    "engineLayout": "v",
    "finalDrive": "chain",
    "powerKw": 24,
-   "weightKg": 172,
-   "wheelbaseMm": 1510
+   "weightKg": 205,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1510,
+   "tankL": 11
   },
   "registrations": 7,
   "sources": [
@@ -4047,7 +4062,6 @@
    "powerKw": 81,
    "torqueNm": 88,
    "weightKg": 214,
-   "dryWeightKg": 193,
    "seatHeightMm": 810,
    "wheelbaseMm": 1430,
    "tankL": 16,
@@ -4368,6 +4382,7 @@
    "weightKg": 277,
    "seatHeightMm": 838,
    "wheelbaseMm": 1560,
+   "tankL": 25,
    "topSpeedKmh": 200,
    "priceEur": 12642
   },

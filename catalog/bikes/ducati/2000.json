@@ -39,8 +39,10 @@
    "finalDrive": "chain",
    "powerKw": 113,
    "weightKg": 196,
+   "dryWeightKg": 173,
    "seatHeightMm": 820,
    "wheelbaseMm": 1430,
+   "tankL": 15.5,
    "topSpeedKmh": 275
   },
   "registrations": 263,
@@ -1046,7 +1048,6 @@
    "powerKw": 91,
    "weightKg": 213,
    "dryWeightKg": 199,
-   "seatHeightMm": 780,
    "wheelbaseMm": 1420,
    "topSpeedKmh": 265
   },
@@ -1096,8 +1097,7 @@
    "finalDrive": "chain",
    "powerKw": 100,
    "weightKg": 213,
-   "dryWeightKg": 177,
-   "seatHeightMm": 800,
+   "dryWeightKg": 199,
    "wheelbaseMm": 1420,
    "topSpeedKmh": 270
   },
@@ -1120,8 +1120,8 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (fr): Ducati 999 Monster",
-    "url": "https://fr.wikipedia.org/wiki/Ducati_999_Monster",
+    "name": "Wikipedia (fr): Ducati 999",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_999",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1221,10 +1221,7 @@
    "finalDrive": "chain",
    "powerKw": 133,
    "weightKg": 201,
-   "dryWeightKg": 171,
-   "seatHeightMm": 830,
    "wheelbaseMm": 1430,
-   "tankL": 15,
    "topSpeedKmh": 297,
    "priceEur": 71000
   },
@@ -1247,8 +1244,8 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (fr): Ducati Desmosedici RR",
-    "url": "https://fr.wikipedia.org/wiki/Ducati_Desmosedici_RR",
+    "name": "Wikipedia (fr): Ducati Desmosedici GP",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_Desmosedici_GP",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1325,7 +1322,7 @@
    "powerKw": 62,
    "weightKg": 200,
    "dryWeightKg": 179,
-   "seatHeightMm": 855,
+   "seatHeightMm": 845,
    "wheelbaseMm": 1460,
    "tankL": 12.4,
    "topSpeedKmh": 215,
@@ -1396,7 +1393,9 @@
    "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 188,
+   "seatHeightMm": 850,
    "wheelbaseMm": 1460,
+   "tankL": 16,
    "topSpeedKmh": 205,
    "priceEur": 10050
   },
@@ -1437,7 +1436,6 @@
    "powerKw": 55,
    "torqueNm": 76.5,
    "weightKg": 190,
-   "seatHeightMm": 825,
    "wheelbaseMm": 1410,
    "tankL": 8.5
   },
@@ -2009,9 +2007,12 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 2,
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 89,
    "weightKg": 206,
+   "dryWeightKg": 177,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1440,
    "topSpeedKmh": 245
   },
@@ -2027,6 +2028,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 999 Monster",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_999_Monster",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (de): Ducati Monster",
@@ -2091,7 +2097,6 @@
    "finalDrive": "chain",
    "powerKw": 63,
    "weightKg": 223,
-   "seatHeightMm": 850,
    "wheelbaseMm": 1460,
    "topSpeedKmh": 210,
    "priceEur": 13500
@@ -2159,13 +2164,13 @@
    "displacementCc": 992,
    "cylinders": 2,
    "engineLayout": "v",
-   "cooling": "air",
+   "finalDrive": "chain",
    "powerKw": 61,
    "torqueNm": 91.2,
    "weightKg": 201,
-   "dryWeightKg": 181,
+   "dryWeightKg": 179,
+   "seatHeightMm": 825,
    "wheelbaseMm": 1420,
-   "tankL": 15,
    "topSpeedKmh": 215,
    "priceEur": 16300
   },
@@ -2183,8 +2188,8 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Ducati PaulSmart 1000 LE",
-    "url": "https://en.wikipedia.org/wiki/Ducati_PaulSmart_1000_LE",
+    "name": "Wikipedia (en): Ducati SportClassic",
+    "url": "https://en.wikipedia.org/wiki/Ducati_SportClassic",
     "license": "CC-BY-SA-4.0"
    }
   ]

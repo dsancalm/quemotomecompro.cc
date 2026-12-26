@@ -808,10 +808,11 @@
    "finalDrive": "chain",
    "powerKw": 80,
    "torqueNm": 90.8,
-   "weightKg": 205,
+   "weightKg": 208,
    "dryWeightKg": 195,
    "seatHeightMm": 790,
    "wheelbaseMm": 1410,
+   "tankL": 17,
    "topSpeedKmh": 249
   },
   "registrations": 481,

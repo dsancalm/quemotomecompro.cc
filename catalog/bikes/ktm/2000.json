@@ -1147,8 +1147,6 @@
    "finalDrive": "chain",
    "powerKw": 72,
    "weightKg": 200,
-   "dryWeightKg": 190,
-   "seatHeightMm": 965,
    "wheelbaseMm": 1580,
    "topSpeedKmh": 200
   },

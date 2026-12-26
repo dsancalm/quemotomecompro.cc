@@ -294,6 +294,20 @@ describe('toBikes', () => {
     expect(tankOf([...two, inLanguage('fr', 15)])).toBe(15);
     // El redondeo no es una contradicción.
     expect(tankOf([inLanguage('en', 17), inLanguage('de', 16.8)])).toBe(17);
+    // La de Japón solo cuenta si las demás callan o no se ponen de acuerdo.
+    expect(tankOf([inLanguage('en', 17), inLanguage('ja', 15)])).toBe(17);
+    expect(tankOf([...two, inLanguage('ja', 15)])).toBe(15);
+    expect(tankOf([inLanguage('ja', 15)])).toBe(15);
+  });
+
+  it('un asiento un centímetro más alto es una contradicción, y no un redondeo', () => {
+    const seatOf = (seatHeightMm: number) =>
+      toBikes({ dgt: [row()], rdw: [] }, [
+        article({ yearFrom: 2020, specs: { seatHeightMm: 845 } }),
+        article({ language: 'de', yearFrom: 2020, specs: { seatHeightMm } }),
+      ])[0]?.specs.seatHeightMm;
+    expect(seatOf(855)).toBeUndefined();
+    expect(seatOf(850)).toBe(845);
   });
 
   it('una R 80 no se queda con el motor de la R 100', () => {

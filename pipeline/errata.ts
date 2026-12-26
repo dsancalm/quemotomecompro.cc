@@ -8,6 +8,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'aprilia-caponord-1200-rally-2015': ['co2GKm', 'consumptionL100Km'],
   'aprilia-rsv4-2009': ['torqueNm'],
   'aprilia-shiver-750-2007': ['co2GKm', 'consumptionL100Km'],
+  // La RSV 1000 R, con el mismo motor, da 107.
+  'aprilia-tuono-1000-2007': ['torqueNm'],
   // Lleva sumado al conductor: vacía pesa 174.
   'bajaj-pulsar-ns400z-2025': ['weightKg'],
   'bmw-f-800-gs-2008': ['seatHeightMm'],
@@ -35,6 +37,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'honda-xl600v-transalp-1991': ['engineLayout'],
   'hyosung-comet-2010': ['priceEur'],
   'indian-chief-2004': ['powerKw'],
+  // La GPz400 era de aire y la GPZ400R, de agua: el registro no dice cuál es.
+  'kawasaki-gpz400-1992': ['cooling'],
   // El mismo que en 2015 y 2016, sin impuestos.
   'kawasaki-klx250-2009': ['priceEur'],
   'kawasaki-zxr400-1991': ['topSpeedKmh'],
@@ -44,7 +48,13 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'moto-morini-corsaro-1200-2005': ['priceEur'],
   'norton-commander-1988': ['tankL'],
   'piaggio-zip-1995-70cc': ['powerKw'],
+  // Hasta 2006 era de aire y aceite.
+  'suzuki-bandit-650-2005': ['cooling'],
+  'suzuki-bandit-650-s-2005': ['cooling'],
+  'suzuki-bandit-650-s-2006': ['cooling'],
   'suzuki-gn125-1991': ['powerKw'],
+  // Entre 25 y 85 kW: el nombre junta varias.
+  'suzuki-gsx-600-1993': ['powerKw'],
   // La de agua llegó en 1992.
   'suzuki-gsx-r750-1990': ['cooling'],
   'suzuki-intruder-1500-lc-1997': ['finalDrive'],
@@ -60,13 +70,17 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'triumph-daytona-955i-2003': ['torqueNm'],
   'triumph-scrambler-900-2020': ['cooling'],
   'triumph-speed-four-2001': ['torqueNm'],
+  // Es el de la de 2006 con ABS.
+  'yamaha-fjr1300-2001': ['weightKg', 'dryWeightKg'],
+  'yamaha-fjr1300-2003': ['weightKg', 'dryWeightKg'],
   'yamaha-fzr600r-1994': ['topSpeedKmh'],
   // La Tracer se matriculó con el mismo nombre y pesa 19 kg más.
   'yamaha-mt-09-2015': ['weightKg'],
-  // La correa llegó en 2012.
+  // En las dos TMAX 500: la correa llegó en 2012.
   'yamaha-tmax-500-2001': ['finalDrive'],
-  // La correa llegó en 2012.
   'yamaha-tmax-500-2004': ['finalDrive'],
+  // El propio artículo dice que lleva correa.
+  'yamaha-vity-125-2014': ['finalDrive'],
   'yamaha-xjr400-1993': ['tankL'],
   'yamaha-xt500-1990': ['powerKw'],
   'yamaha-xv1600a-wild-star-1999': ['weightKg', 'dryWeightKg'],

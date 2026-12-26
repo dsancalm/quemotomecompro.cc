@@ -16,7 +16,6 @@
    "powerKw": 72,
    "weightKg": 234,
    "dryWeightKg": 215,
-   "seatHeightMm": 785,
    "wheelbaseMm": 1440,
    "topSpeedKmh": 220,
    "priceEur": 9998
@@ -294,7 +293,6 @@
    "powerKw": 22,
    "torqueNm": 34.7,
    "weightKg": 130,
-   "seatHeightMm": 920,
    "wheelbaseMm": 1440,
    "tankL": 9,
    "topSpeedKmh": 135
@@ -784,7 +782,6 @@
   "specs": {
    "displacementCc": 600,
    "cylinders": 4,
-   "powerKw": 85,
    "weightKg": 188,
    "wheelbaseMm": 1400,
    "topSpeedKmh": 177
@@ -920,10 +917,11 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 75,
-   "weightKg": 215,
+   "weightKg": 196,
    "dryWeightKg": 156,
    "seatHeightMm": 810,
-   "wheelbaseMm": 1440
+   "wheelbaseMm": 1440,
+   "tankL": 17
   },
   "registrations": 56,
   "photo": {
@@ -1731,10 +1729,9 @@
    "finalDrive": "chain",
    "powerKw": 129,
    "weightKg": 250,
-   "dryWeightKg": 220,
    "seatHeightMm": 805,
    "wheelbaseMm": 1490,
-   "tankL": 21,
+   "tankL": 22,
    "topSpeedKmh": 300
   },
   "registrations": 849,
@@ -1808,6 +1805,7 @@
    "powerKw": 47,
    "weightKg": 257,
    "wheelbaseMm": 1620,
+   "tankL": 13,
    "topSpeedKmh": 170
   },
   "registrations": 2105,
@@ -1845,7 +1843,6 @@
    "powerKw": 50,
    "torqueNm": 114,
    "weightKg": 321,
-   "seatHeightMm": 678,
    "wheelbaseMm": 1700,
    "topSpeedKmh": 175
   },
@@ -2178,7 +2175,9 @@
    "finalDrive": "chain",
    "powerKw": 15,
    "weightKg": 139,
-   "wheelbaseMm": 1450
+   "seatHeightMm": 680,
+   "wheelbaseMm": 1450,
+   "tankL": 14
   },
   "registrations": 56,
   "photo": {
@@ -2438,7 +2437,6 @@
    "powerKw": 52,
    "weightKg": 187,
    "dryWeightKg": 165,
-   "seatHeightMm": 805,
    "wheelbaseMm": 1420,
    "priceEur": 6935
   },
@@ -2554,7 +2552,6 @@
    "powerKw": 99,
    "weightKg": 232,
    "dryWeightKg": 197,
-   "seatHeightMm": 826,
    "wheelbaseMm": 1400,
    "tankL": 17,
    "topSpeedKmh": 250
@@ -2680,7 +2677,6 @@
    "powerKw": 45,
    "torqueNm": 73.2,
    "weightKg": 238,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1560,
    "tankL": 19.5,
    "topSpeedKmh": 157

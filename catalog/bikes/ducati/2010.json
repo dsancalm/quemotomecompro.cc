@@ -2488,7 +2488,7 @@
    "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 192,
-   "seatHeightMm": 790,
+   "seatHeightMm": 798,
    "wheelbaseMm": 1450,
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
@@ -2517,6 +2517,11 @@
     "name": "Wikipedia (de): Ducati Scrambler 800",
     "url": "https://de.wikipedia.org/wiki/Ducati_Scrambler_800",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/scrambler-2019",
+    "license": "Cita con enlace"
    }
   ]
  },

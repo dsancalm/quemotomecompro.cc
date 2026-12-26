@@ -107,27 +107,25 @@ describe('dataFor', () => {
     expect(dataFor(bike, found)[0]?.specs).toEqual({ finalDrive: 'shaft' });
   });
 
-  it('de la Wikipedia japonesa no toma las cifras de cuando limitaban la potencia', () => {
-    const japanese = article({ language: 'ja' });
-    expect(specsFrom(japanese)).toEqual({ cooling: 'liquid' });
-    const modern = { yearFrom: 2014, yearTo: 2016 };
-    const [found] = dataFor(
-      { ...bike, ...modern },
-      articlesFor(indexArticles([{ ...japanese, ...modern }]), {
-        brand: 'Yamaha',
-        name: 'YZF-R1',
-      }),
-    );
-    expect(found?.specs).toHaveProperty('seatHeightMm', 813);
+  it('no toma el par de la Wikipedia japonesa de cuando allí se limitaba la potencia', () => {
+    const specs = { seatHeightMm: 813, torqueNm: 84 };
+    const japanese = article({ language: 'ja', specs });
+    expect(specsFrom(japanese)).toEqual({ seatHeightMm: 813 });
+    const years = { yearFrom: 2014, yearTo: 2016 };
+    const index = indexArticles([{ ...japanese, ...years }]);
+    const model = { brand: 'Yamaha', name: 'YZF-R1' };
+    const [modern] = dataFor({ ...bike, ...years }, articlesFor(index, model));
+    expect(modern?.specs).toEqual(specs);
   });
 
-  it('un artículo con un solo año dice cuándo se presentó, no cuándo acabó', () => {
+  it('de un artículo con un solo año solo hereda lo que no cambia', () => {
+    // La R6 de 1999 no dice qué asiento lleva la que se vendió hasta 2002.
     const presented = article({ yearFrom: 1998, yearTo: 1998 });
-    expect(specsFrom(presented)).toHaveProperty('seatHeightMm');
-    // La KTM 250 de 1984 era de aire y con otro motor.
+    expect(specsFrom(presented)).toEqual({ cooling: 'liquid' });
     const old = { ...presented, yearFrom: 1984, yearTo: 1984 };
-    expect(specsFrom({ ...old, displacementCc: 975 })).toBeUndefined();
     expect(specsFrom(old)).toEqual({ cooling: 'liquid' });
+    // La KTM 250 de 1984 era de aire y con otro motor.
+    expect(specsFrom({ ...old, displacementCc: 975 })).toBeUndefined();
   });
 
   it('completa la ficha de unos años con la de toda la serie del mismo artículo', () => {

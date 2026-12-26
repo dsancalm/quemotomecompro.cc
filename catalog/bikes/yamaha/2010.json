@@ -1767,7 +1767,6 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "finalDrive": "chain",
    "powerKw": 6.4,
    "weightKg": 110,
    "wheelbaseMm": 1250,
@@ -2254,6 +2253,7 @@
    "weightKg": 186,
    "seatHeightMm": 815,
    "wheelbaseMm": 1405,
+   "tankL": 14,
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 200,
@@ -2309,6 +2309,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 84.6,
+   "torqueNm": 93.6,
    "weightKg": 195,
    "seatHeightMm": 810,
    "wheelbaseMm": 1440,

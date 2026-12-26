@@ -100,12 +100,11 @@ const lastingOf = (specs: Specs): Specs =>
 const endOf = ({ yearFrom, yearTo }: Article) =>
   yearTo === yearFrom ? undefined : yearTo;
 
-/**
- * Hasta julio de 2007 los fabricantes japoneses limitaban la potencia en su
- * mercado: las cifras de su Wikipedia no son las de la moto que llegó a Europa.
- */
-const isDomestic = ({ language, yearFrom = 0 }: Article) =>
-  language === 'ja' && yearFrom < 2008;
+/** Hasta julio de 2007 los fabricantes japoneses limitaban la potencia, y con ella el par, en su mercado. */
+const figuresOf = ({ language, yearFrom = 0, specs }: Article): Specs => {
+  const { torqueNm: _, ...rest } = specs;
+  return language === 'ja' && yearFrom < 2008 ? rest : specs;
+};
 
 interface Description {
   article: Article;
@@ -122,8 +121,7 @@ export function dataFor(
     yearTo: endOf(article) ?? bike.yearTo,
   });
   /** Qué parte de los años de una y otra coinciden: negativa si ninguno. */
-  const overlap = (article: Article) => {
-    const { yearFrom, yearTo } = periodOf(article);
+  const overlap = ({ yearFrom = 0, yearTo = bike.yearTo }: Article) => {
     const shared = span({
       yearFrom: Math.max(bike.yearFrom, yearFrom),
       yearTo: Math.min(bike.yearTo, yearTo),
@@ -140,7 +138,8 @@ export function dataFor(
     .filter(
       ({ article }) =>
         article.yearFrom &&
-        overlap(article) > 0 &&
+        periodOf(article).yearFrom <= bike.yearTo &&
+        periodOf(article).yearTo >= bike.yearFrom &&
         sameEngine(bike.specs.displacementCc, article.displacementCc) &&
         (article.yearTo !== article.yearFrom ||
           !isLater(article) ||
@@ -165,12 +164,11 @@ export function dataFor(
           other.title === article.title &&
           other.language === article.language &&
           periodOf(other).yearFrom <= periodOf(article).yearFrom &&
-          periodOf(other).yearTo >= periodOf(article).yearTo,
+          (other.yearTo ?? bike.yearTo) >= periodOf(article).yearTo,
       );
       const lasting = lastingOf({ ...series?.article.specs, ...article.specs });
-      const isExact = !base && !isLater(article) && !isDomestic(article);
-      if (isExact && overlap(article) >= SAME_PERIOD)
-        return { article, specs: { ...lasting, ...article.specs } };
+      if (!base && !isLater(article) && overlap(article) >= SAME_PERIOD)
+        return { article, specs: { ...lasting, ...figuresOf(article) } };
       return { article, specs: lasting };
     });
 }

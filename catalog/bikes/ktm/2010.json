@@ -82,6 +82,11 @@
     "name": "Wikipedia (es): KTM 1090 Adventure",
     "url": "https://es.wikipedia.org/wiki/KTM_1090_Adventure",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/1090-adventure-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -143,7 +148,6 @@
    "torqueNm": 125,
    "weightKg": 230,
    "dryWeightKg": 212,
-   "seatHeightMm": 890,
    "wheelbaseMm": 1540,
    "tankL": 23.1,
    "co2GKm": 117,
@@ -638,6 +642,11 @@
     "name": "Wikipedia (de): KTM 1290 Super Duke GT",
     "url": "https://de.wikipedia.org/wiki/KTM_1290_Super_Duke_GT",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/1290-super-duke-gt",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -739,7 +748,6 @@
    "powerKw": 19,
    "torqueNm": 19.3,
    "weightKg": 132,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1370,
    "topSpeedKmh": 129,
    "priceEur": 4654
@@ -1023,6 +1031,7 @@
    "powerKw": 32,
    "torqueNm": 35.3,
    "weightKg": 163,
+   "dryWeightKg": 149,
    "seatHeightMm": 800,
    "wheelbaseMm": 1357,
    "tankL": 13.5,

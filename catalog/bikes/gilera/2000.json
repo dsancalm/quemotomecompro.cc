@@ -61,7 +61,9 @@
    "cylinders": 1,
    "powerKw": 30,
    "weightKg": 262,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1550,
+   "tankL": 12,
    "co2GKm": 87,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 142,
@@ -84,6 +86,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ジレラ・フォコ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%AC%E3%83%A9%E3%83%BB%E3%83%95%E3%82%A9%E3%82%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

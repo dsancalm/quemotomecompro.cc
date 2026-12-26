@@ -270,7 +270,6 @@
    "finalDrive": "chain",
    "powerKw": 87,
    "weightKg": 275,
-   "seatHeightMm": 790,
    "wheelbaseMm": 1510
   },
   "registrations": 6,
@@ -416,7 +415,9 @@
    "finalDrive": "chain",
    "powerKw": 85,
    "weightKg": 264,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1520,
+   "tankL": 21,
    "topSpeedKmh": 230,
    "priceEur": 14290
   },
@@ -514,7 +515,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 71,
-   "weightKg": 196,
+   "weightKg": 195,
    "dryWeightKg": 176,
    "seatHeightMm": 790,
    "wheelbaseMm": 1420,
@@ -568,7 +569,9 @@
    "finalDrive": "chain",
    "powerKw": 75,
    "weightKg": 205,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1440,
+   "tankL": 19,
    "topSpeedKmh": 230,
    "priceEur": 8499
   },
@@ -736,6 +739,7 @@
    "finalDrive": "chain",
    "powerKw": 8.3,
    "weightKg": 128,
+   "dryWeightKg": 115,
    "seatHeightMm": 792,
    "wheelbaseMm": 1270,
    "tankL": 13,
@@ -760,8 +764,8 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (fr): Honda CBF",
-    "url": "https://fr.wikipedia.org/wiki/Honda_CBF",
+    "name": "Wikipedia (fr): Honda CBF 125",
+    "url": "https://fr.wikipedia.org/wiki/Honda_CBF_125",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -862,7 +866,6 @@
    "finalDrive": "chain",
    "powerKw": 42,
    "weightKg": 209,
-   "dryWeightKg": 188,
    "seatHeightMm": 770,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 187
@@ -1125,7 +1128,7 @@
    "weightKg": 252,
    "seatHeightMm": 810,
    "wheelbaseMm": 1490,
-   "tankL": 23,
+   "tankL": 24,
    "topSpeedKmh": 290
   },
   "registrations": 333,
@@ -1177,9 +1180,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 10,
-   "weightKg": 124,
+   "weightKg": 136,
    "seatHeightMm": 793,
    "wheelbaseMm": 1300,
+   "tankL": 13,
    "topSpeedKmh": 110,
    "priceEur": 2698
   },
@@ -1259,7 +1263,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 86,
-   "weightKg": 197,
+   "weightKg": 198,
    "dryWeightKg": 157,
    "seatHeightMm": 823,
    "wheelbaseMm": 1400,
@@ -2282,7 +2286,6 @@
    "powerKw": 14,
    "torqueNm": 21,
    "weightKg": 195,
-   "seatHeightMm": 719,
    "wheelbaseMm": 1550,
    "tankL": 12.1,
    "topSpeedKmh": 120
@@ -3383,6 +3386,7 @@
    "dryWeightKg": 200,
    "seatHeightMm": 826,
    "wheelbaseMm": 1410,
+   "tankL": 18,
    "topSpeedKmh": 278
   },
   "registrations": 640,
@@ -3426,7 +3430,6 @@
    "powerKw": 78,
    "torqueNm": 88,
    "weightKg": 214,
-   "dryWeightKg": 193,
    "seatHeightMm": 810,
    "wheelbaseMm": 1430,
    "tankL": 16,

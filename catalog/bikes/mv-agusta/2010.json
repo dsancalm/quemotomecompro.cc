@@ -143,7 +143,6 @@
    "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 184,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1380,
    "topSpeedKmh": 245,
    "priceEur": 11690
@@ -194,7 +193,6 @@
    "finalDrive": "chain",
    "powerKw": 81,
    "weightKg": 199,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1400,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
@@ -554,7 +552,6 @@
    "dryWeightKg": 173,
    "seatHeightMm": 805,
    "wheelbaseMm": 1380,
-   "tankL": 16,
    "topSpeedKmh": 260,
    "priceEur": 13989
   },

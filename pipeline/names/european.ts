@@ -223,7 +223,7 @@ export const european: ModelRules = {
     [/^ST[ -]?4 ?S\b/, 'ST4S', 'sport-touring'],
     [/^(ST[ -]?4|S2)\b/, 'ST4', 'sport-touring'],
 
-    [/^(MONSTER )?S4[ -]?RS/, 'Monster S4RS', 'naked'],
+    [/^(MONSTER )?S4[ -]?RS|^999 MONSTER/, 'Monster S4RS', 'naked'],
     [/^(MONSTER )?S4[ -]?R/, 'Monster S4R', 'naked'],
     [/^(MONSTER )?S4\b/, 'Monster S4', 'naked'],
     // «M4» son todas las Monster de 2002: el motor de 916 cc solo lo lleva la S4.

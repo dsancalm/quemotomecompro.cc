@@ -225,7 +225,6 @@
    "finalDrive": "chain",
    "powerKw": 28,
    "weightKg": 196,
-   "dryWeightKg": 180,
    "seatHeightMm": 795,
    "wheelbaseMm": 1410,
    "co2GKm": 99,
@@ -249,6 +248,11 @@
     "name": "Wikipedia (es): Benelli TNT300A",
     "url": "https://es.wikipedia.org/wiki/Benelli_TNT300A",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/benelli/bn-302",
+    "license": "Cita con enlace"
    }
   ]
  },

@@ -284,7 +284,7 @@
    "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 243,
-   "seatHeightMm": 785,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1450,
    "co2GKm": 103,
    "consumptionL100Km": 4.5,
@@ -318,6 +318,11 @@
     "name": "Wikipedia (de): Triumph Bonneville T120",
     "url": "https://de.wikipedia.org/wiki/Triumph_Bonneville_T120",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/bonneville-t120",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -588,7 +593,6 @@
    "dryWeightKg": 320,
    "seatHeightMm": 740,
    "wheelbaseMm": 1700,
-   "tankL": 24,
    "topSpeedKmh": 193,
    "priceEur": 18790
   },
@@ -1611,7 +1615,6 @@
    "powerKw": 40.44,
    "torqueNm": 80,
    "weightKg": 215,
-   "seatHeightMm": 750,
    "wheelbaseMm": 1415,
    "tankL": 12,
    "co2GKm": 87,
@@ -1665,7 +1668,7 @@
    "powerKw": 47.8,
    "torqueNm": 80,
    "weightKg": 215,
-   "seatHeightMm": 750,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1415,
    "tankL": 12,
    "co2GKm": 89,
@@ -1700,6 +1703,11 @@
     "name": "Wikipedia (de): Triumph Street Twin",
     "url": "https://de.wikipedia.org/wiki/Triumph_Street_Twin",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/street-twin-2019",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2370,10 +2378,8 @@
    "finalDrive": "shaft",
    "powerKw": 100.74,
    "weightKg": 259,
-   "dryWeightKg": 242,
    "seatHeightMm": 840,
    "wheelbaseMm": 1530,
-   "tankL": 20,
    "topSpeedKmh": 210,
    "priceEur": 16888
   },
@@ -2605,7 +2611,6 @@
    "finalDrive": "shaft",
    "powerKw": 98.5,
    "weightKg": 315,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1542,
    "co2GKm": 146,
    "consumptionL100Km": 6.3,

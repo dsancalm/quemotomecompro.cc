@@ -903,6 +903,11 @@
     "name": "Wikipedia (es): Kawasaki Versys",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Versys",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/versys-1000",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -962,6 +967,11 @@
     "name": "Wikipedia (es): Kawasaki Versys",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Versys",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/versys-1000",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1321,6 +1331,7 @@
    "weightKg": 221,
    "seatHeightMm": 790,
    "wheelbaseMm": 1470,
+   "tankL": 14,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 170,
@@ -1376,9 +1387,11 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 104.5,
+   "torqueNm": 98.5,
    "weightKg": 221,
    "seatHeightMm": 820,
    "wheelbaseMm": 1440,
+   "tankL": 18.9,
    "co2GKm": 151,
    "consumptionL100Km": 6.6,
    "topSpeedKmh": 237,
@@ -1469,6 +1482,11 @@
     "name": "Wikipedia (de): Kawasaki Z 1000 SX",
     "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_1000_SX",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z1000sx-2019",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1486,6 +1504,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 11,
+   "torqueNm": 11.7,
    "weightKg": 147,
    "seatHeightMm": 815,
    "wheelbaseMm": 1330,

@@ -100,11 +100,13 @@ function withoutOddities(
   });
 }
 
-/** Lo que separa dos medidas de la misma moto por el redondeo o las unidades. */
-const SAME_VALUE = 1.05;
-const isSame = (a: unknown, b: unknown) =>
+/** Lo que separa dos medidas de la misma moto por el redondeo o las unidades; en el asiento, 8 mm. */
+const SAME_VALUE = 1.02;
+const SAME_SEAT = 1.01;
+const isSame = (name: keyof Specs, a: unknown, b: unknown) =>
   typeof a === 'number' && typeof b === 'number'
-    ? Math.max(a, b) <= Math.min(a, b) * SAME_VALUE
+    ? Math.max(a, b) <=
+      Math.min(a, b) * (name === 'seatHeightMm' ? SAME_SEAT : SAME_VALUE)
     : a === b;
 
 /** Lo que dice la mayoría de los idiomas: si dos se contradicen, ninguno es de fiar. */
@@ -113,7 +115,8 @@ function agreed(descriptions: Specs[]): Specs {
     SPEC_KEYS.flatMap((name) => {
       const values = descriptions.flatMap((specs) => specs[name] ?? []);
       const value = values.find(
-        (a) => values.filter((b) => isSame(a, b)).length * 2 > values.length,
+        (a) =>
+          values.filter((b) => isSame(name, a, b)).length * 2 > values.length,
       );
       return value === undefined ? [] : [[name, value]];
     }),
@@ -129,7 +132,15 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
       const matching = dataFor({ yearFrom, yearTo, specs: measures }, articles);
       const categorized = matching.find(({ article }) => article.category);
       const category = model.category ?? categorized?.article.category;
-      const described = agreed(matching.map(({ specs }) => specs));
+      // La japonesa describe la de su mercado, con otro asiento y depósito: solo
+      // cuenta si las demás callan o no se ponen de acuerdo.
+      const inEurope = matching.filter(
+        ({ article }) => article.language !== 'ja',
+      );
+      const described = {
+        ...agreed(matching.map(({ specs }) => specs)),
+        ...agreed(inEurope.map(({ specs }) => specs)),
+      };
       if (described.weightKg && yearFrom < RELIABLE_WEIGHT)
         delete measures.weightKg;
       const registries = new Set(

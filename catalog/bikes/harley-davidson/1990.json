@@ -590,9 +590,7 @@
    "finalDrive": "belt",
    "powerKw": 35,
    "weightKg": 245,
-   "seatHeightMm": 675,
    "wheelbaseMm": 1620,
-   "tankL": 18.9,
    "topSpeedKmh": 145
   },
   "registrations": 518,
@@ -629,9 +627,7 @@
    "finalDrive": "belt",
    "powerKw": 41,
    "weightKg": 302,
-   "seatHeightMm": 675,
    "wheelbaseMm": 1620,
-   "tankL": 18.9,
    "topSpeedKmh": 130
   },
   "registrations": 793,

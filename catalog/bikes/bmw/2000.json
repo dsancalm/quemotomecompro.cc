@@ -408,7 +408,6 @@
    "torqueNm": 86,
    "weightKg": 204,
    "dryWeightKg": 182,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1470,
    "tankL": 16,
    "topSpeedKmh": 221,
@@ -1239,7 +1238,6 @@
    "powerKw": 129,
    "weightKg": 254,
    "dryWeightKg": 228,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1590,
    "topSpeedKmh": 285,
    "priceEur": 20679
@@ -1341,7 +1339,6 @@
    "torqueNm": 101.7,
    "weightKg": 253,
    "dryWeightKg": 229,
-   "seatHeightMm": 840,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 192,
    "priceEur": 14167
@@ -1516,7 +1513,6 @@
    "torqueNm": 98,
    "weightKg": 279,
    "dryWeightKg": 255,
-   "seatHeightMm": 845,
    "wheelbaseMm": 1480,
    "tankL": 25.2,
    "topSpeedKmh": 202,
@@ -1822,6 +1818,11 @@
     "name": "Wikipedia (es): BMW R1200 RT",
     "url": "https://es.wikipedia.org/wiki/BMW_R1200_RT",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-rt",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1963,9 +1964,7 @@
    "powerKw": 146,
    "torqueNm": 113,
    "weightKg": 204,
-   "seatHeightMm": 832,
    "wheelbaseMm": 1438,
-   "tankL": 17,
    "co2GKm": 156,
    "consumptionL100Km": 6.8,
    "topSpeedKmh": 299,
