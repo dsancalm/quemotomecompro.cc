@@ -106,9 +106,10 @@
   }
 }
 
+/* Sin fundido: a medio entrar, el texto ya se tiene que leer. */
 @keyframes card {
   from {
-    opacity: 0.25;
+    scale: 0.94;
     translate: 0 3.5rem;
   }
 }

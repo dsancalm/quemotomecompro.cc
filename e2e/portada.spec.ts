@@ -45,7 +45,7 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
 
 test('una ficha lleva a compararla con otra parecida', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
-  await expect(page.getByText('Carnet mínimo')).toBeVisible();
+  await expect(page.getByText('Carnet de moto mínimo')).toBeVisible();
   await page
     .getByRole('link', { name: /^Compararlas/ })
     .first()
