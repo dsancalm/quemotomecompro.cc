@@ -91,6 +91,12 @@ const GASOLINE_ONLY: (keyof Specs)[] = [
 export const isInapplicable = (key: keyof Specs, fuel: Bike['fuel']) =>
   fuel === 'electric' && GASOLINE_ONLY.includes(key);
 
+export const FUEL_NAMES: Record<Bike['fuel'], string> = {
+  gasoline: 'gasolina',
+  electric: 'eléctrica',
+  diesel: 'diésel',
+};
+
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];
 
 export const specLabel = (key: keyof Specs) => SPECS[key].label;

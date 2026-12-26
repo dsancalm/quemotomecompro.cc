@@ -14,6 +14,7 @@ const CATEGORIES = [
   'trial',
   'supermoto',
 ] as const;
+export type Category = (typeof CATEGORIES)[number];
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const between = (min: number, max: number) => z.number().min(min).max(max);
@@ -111,7 +112,6 @@ export const bikeSchema = z
 
 export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
-export type Category = (typeof CATEGORIES)[number];
 
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & { photo?: string };
