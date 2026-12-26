@@ -1,6 +1,8 @@
 import type { CSSProperties } from 'react';
+import { versionOf } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
 import { SPEC_KEYS, specLabel } from '~/catalog/specs';
-import { fullName, yearRange } from '~/search/bikes';
+import { fullName, withEstimates, yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
 import BikePicture from './BikePicture';
 
@@ -12,12 +14,18 @@ interface Props {
 /** Cada cifra como fracción de la mayor de su fila, para dibujarla. */
 function sharesOf(label: string, bikes: Comparison['bikes']) {
   const key = SPEC_KEYS.find((spec) => specLabel(spec) === label);
-  const values = bikes.map(({ specs }) => key && specs[key]);
+  const values = bikes.map(withEstimates).map(({ specs }) => key && specs[key]);
   const numbers = values.filter((value) => typeof value === 'number');
   if (numbers.length < 2) return [];
   const highest = Math.max(...numbers);
   return values.map((value) => ((value as number | undefined) ?? 0) / highest);
 }
+
+/** Dos generaciones del mismo modelo solo se distinguen por los años. */
+const columnName = (bike: IndexedBike, bikes: IndexedBike[]) =>
+  bikes.filter(({ model }) => model === bike.model).length > 1
+    ? `${bike.model} ${versionOf(bike)}`
+    : bike.model;
 
 export default function ComparisonTable({ result, baseUrl }: Props) {
   if (!result.bikes.length) return null;
@@ -53,7 +61,9 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
           {result.rows.map(({ label, values, best }) => {
             // Sin una mejor que otra, la barra no diría nada.
             const shares = best.length ? sharesOf(label, result.bikes) : [];
-            const isLessBetter = (shares[best[0] ?? -1] ?? 1) < 1;
+            // Gana también quien casi empata: la mayor solo se queda fuera si gana la menor.
+            const isLessBetter =
+              shares.length > 0 && !best.some((index) => shares[index] === 1);
             return (
               <tr key={label}>
                 <th scope="row">
@@ -66,7 +76,7 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
                   <td
                     key={bike.id}
                     data-best={best.includes(index)}
-                    data-model={bike.model}
+                    data-model={columnName(bike, result.bikes)}
                     className="first-letter:uppercase"
                   >
                     {best.includes(index) ? (

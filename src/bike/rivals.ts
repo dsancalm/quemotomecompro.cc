@@ -13,7 +13,8 @@ const areComparable = (a: Bike, b: Bike) => {
     const [one, other] = [a.specs[key], b.specs[key]];
     return one && other ? Math.max(one / other, other / one) : [];
   });
-  return ratios.length > 0 && Math.max(...ratios) <= MAX_RATIO;
+  // Con un solo dato en común, el parecido sería una suposición.
+  return ratios.length > 1 && Math.max(...ratios) <= MAX_RATIO;
 };
 
 const distance = (a: Bike, b: Bike) =>

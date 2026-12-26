@@ -57,12 +57,21 @@ describe('rivalsOf', () => {
   });
 
   it('una moto con datos de menos no pasa por ser la más parecida', () => {
-    const partial = bike('Benelli', { specs: { weightKg: 190 } });
+    const partial = bike('Benelli', {
+      specs: { displacementCc: 650, weightKg: 190 },
+    });
     expect(brandsFor([partial, bike('Honda')])).toEqual(['Honda', 'Benelli']);
   });
 
+  it('no llama parecida a la que solo comparte un dato con ella', () => {
+    const known = bike('Benelli', { specs: { displacementCc: 650 } });
+    expect(brandsFor([known])).toEqual([]);
+  });
+
   it('una de 50 no compite con una de 1000, ni otra de la que no se sabe nada', () => {
-    const small = bike('Aprilia', { specs: { displacementCc: 50 } });
+    const small = bike('Aprilia', {
+      specs: { displacementCc: 50, powerKw: 50, weightKg: 190 },
+    });
     expect(brandsFor([small, bike('Benelli', { specs: {} })])).toEqual([]);
   });
 });
