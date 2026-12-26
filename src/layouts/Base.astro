@@ -36,14 +36,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image">
     <script is:inline>
       // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
+      const card = 'li:has(img), figure:has(img)';
       function pair(url, transition) {
         const { pathname } = new URL(url);
         const link = [...document.querySelectorAll('main a')].find(
-          (a) => a.pathname === pathname && a.closest('li, figure')?.querySelector('img'),
+          (a) => a.pathname === pathname && a.closest(card),
         );
         if (!link) return;
         const own = document.querySelector('.shot');
-        const photo = link.closest('li, figure').querySelector('img');
+        const photo = link.closest(card).querySelector('img');
         const { viewTransitionName } = photo.style;
         if (own) own.style.viewTransitionName = 'none';
         photo.style.viewTransitionName = 'shot';

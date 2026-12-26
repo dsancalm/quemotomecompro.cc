@@ -19,6 +19,17 @@ export default defineConfig({
   base: siteUrl.pathname,
   trailingSlash: 'always',
   prefetch: true,
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'none'",
+        "form-action 'self'",
+      ],
+    },
+  },
   integrations: [react()],
   fonts: [
     {

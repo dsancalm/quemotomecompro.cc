@@ -224,8 +224,8 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
   .pictured {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 2.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(clamp(9rem, 40vw, 17rem), 1fr));
+    gap: 2.75rem clamp(0.75rem, 2vw, 1.5rem);
     margin-top: 2rem;
   }
 
