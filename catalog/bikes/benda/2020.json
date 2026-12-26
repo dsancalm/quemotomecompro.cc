@@ -1,0 +1,346 @@
+[
+ {
+  "id": "benda-302-2025",
+  "brand": "Benda",
+  "model": "302",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "powerKw": 22.5,
+   "weightKg": 175,
+   "wheelbaseMm": 1420,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-chinchilla-2022",
+  "brand": "Benda",
+  "model": "CHINCHILLA",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.2,
+   "weightKg": 164,
+   "wheelbaseMm": 1420,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-chinchilla-350-2026",
+  "brand": "Benda",
+  "model": "CHINCHILLA 350",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 343,
+   "powerKw": 25,
+   "weightKg": 195,
+   "wheelbaseMm": 1485,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5
+  },
+  "registrations": 52,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-chinchilla-500-2024",
+  "brand": "Benda",
+  "model": "CHINCHILLA 500",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 476,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 215,
+   "seatHeightMm": 705,
+   "wheelbaseMm": 1550,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 129,
+   "priceEur": 7202
+  },
+  "registrations": 397,
+  "photo": {
+   "file": "benda-chinchilla500.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benda_Chinchilla_500_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/benda/chinchilla-500",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "benda-darkflag-500-2026",
+  "brand": "Benda",
+  "model": "DARKFLAG 500",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 496,
+   "cylinders": 4,
+   "powerKw": 35,
+   "weightKg": 260,
+   "wheelbaseMm": 1586,
+   "co2GKm": 140,
+   "consumptionL100Km": 6.1,
+   "topSpeedKmh": 129,
+   "priceEur": 9699
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-lfc700-2024",
+  "brand": "Benda",
+  "model": "LFC700",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 676,
+   "powerKw": 58,
+   "weightKg": 287,
+   "wheelbaseMm": 1720,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-lfc700-2025",
+  "brand": "Benda",
+  "model": "LFC700",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 677,
+   "cylinders": 4,
+   "powerKw": 63,
+   "weightKg": 287,
+   "wheelbaseMm": 1720,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 160,
+   "priceEur": 14290
+  },
+  "registrations": 283,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-napoleon-125-2026",
+  "brand": "Benda",
+  "model": "NAPOLEON 125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.3,
+   "weightKg": 195,
+   "wheelbaseMm": 1545,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 407,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-napoleon-250-2025",
+  "brand": "Benda",
+  "model": "NAPOLEON 250",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "powerKw": 19,
+   "weightKg": 195,
+   "wheelbaseMm": 1540,
+   "co2GKm": 71,
+   "consumptionL100Km": 3.1
+  },
+  "registrations": 97,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-napoleon-500-2024",
+  "brand": "Benda",
+  "model": "NAPOLEON 500",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 476,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 215,
+   "seatHeightMm": 695,
+   "wheelbaseMm": 1550,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 129,
+   "priceEur": 7999
+  },
+  "registrations": 345,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/benda/napoleon-500-2024",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "benda-v-cruise-2025",
+  "brand": "Benda",
+  "model": "V-CRUISE",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.3,
+   "weightKg": 164,
+   "wheelbaseMm": 1420,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 224,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benda-v302c-2026",
+  "brand": "Benda",
+  "model": "V302C",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 298,
+   "powerKw": 22.5,
+   "weightKg": 175,
+   "wheelbaseMm": 1420,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
+  },
+  "registrations": 37,
+  "photo": {
+   "file": "benda-v302c.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway-Benda_V302C_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "lifan-hl110gy-e-2007",
+  "brand": "Lifan",
+  "model": "HL110GY-E",
+  "yearFrom": 2007,
+  "yearTo": 2015,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 107,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 79,
+   "wheelbaseMm": 920,
+   "priceEur": 1203
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,93 @@
+[
+ {
+  "id": "orcal-sk01-125-2021",
+  "brand": "Orcal",
+  "model": "SK01 125",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.8,
+   "weightKg": 159,
+   "wheelbaseMm": 1410,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "orcal-sk01-125-2022",
+  "brand": "Orcal",
+  "model": "SK01 125",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.2,
+   "weightKg": 159,
+   "wheelbaseMm": 1410,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 90,
+   "priceEur": 3143
+  },
+  "registrations": 301,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "orcal-sk03-300-2020",
+  "brand": "Orcal",
+  "model": "SK03 300",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 20.5,
+   "weightKg": 163,
+   "wheelbaseMm": 1410,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 129,
+   "priceEur": 3440
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

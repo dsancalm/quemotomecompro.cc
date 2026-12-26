@@ -1,0 +1,848 @@
+[
+ {
+  "id": "moto-guzzi-1000-s-1990",
+  "brand": "Moto Guzzi",
+  "model": "1000 S",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 60,
+   "weightKg": 222,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi 1000 S",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_1000_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-1000-sp-iii-1990",
+  "brand": "Moto Guzzi",
+  "model": "1000 SP III",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 237,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi 1000 SP",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_1000_SP",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-1100-sport-1994",
+  "brand": "Moto Guzzi",
+  "model": "1100 Sport",
+  "yearFrom": 1994,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 66,
+   "weightKg": 240,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 220
+  },
+  "registrations": 99,
+  "photo": {
+   "file": "motoguzzi-1100sport.webp",
+   "author": "Pieroweert",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_1100_Sport.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-750-targa-1990",
+  "brand": "Moto Guzzi",
+  "model": "750 Targa",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 34,
+   "weightKg": 187,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-850-t5-1998",
+  "brand": "Moto Guzzi",
+  "model": "850 T5",
+  "yearFrom": 1998,
+  "yearTo": 1998,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 844,
+   "cylinders": 2,
+   "powerKw": 39,
+   "weightKg": 267,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "motoguzzi-850t5.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_850_T5.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1100-1994",
+  "brand": "Moto Guzzi",
+  "model": "California 1100",
+  "yearFrom": 1994,
+  "yearTo": 2012,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 277,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 200,
+   "priceEur": 13944
+  },
+  "registrations": 1062,
+  "photo": {
+   "file": "motoguzzi-california1100.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_1100_EV_2001_(15272418352).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/moto-guzzi/california-1100",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-1993",
+  "brand": "Moto Guzzi",
+  "model": "California",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 48,
+   "weightKg": 263,
+   "wheelbaseMm": 1570
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi California",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_California",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi California",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_California",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-iii-1990",
+  "brand": "Moto Guzzi",
+  "model": "California III",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 48,
+   "weightKg": 279,
+   "wheelbaseMm": 1580
+  },
+  "registrations": 352,
+  "photo": {
+   "file": "motoguzzi-californiaiii.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_III,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_III",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-california-iii-1993",
+  "brand": "Moto Guzzi",
+  "model": "California III",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 52,
+   "weightKg": 277,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 200,
+  "photo": {
+   "file": "motoguzzi-californiaiii.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_III,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi California III",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_California_III",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-daytona-1000-1992",
+  "brand": "Moto Guzzi",
+  "model": "Daytona 1000",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 68,
+   "weightKg": 240,
+   "seatHeightMm": 730,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 224
+  },
+  "registrations": 29,
+  "photo": {
+   "file": "motoguzzi-daytona1000.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Daytona_1000_1992.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Daytona",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Daytona",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-daytona-1000-1996",
+  "brand": "Moto Guzzi",
+  "model": "Daytona 1000",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 75,
+   "weightKg": 249,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "motoguzzi-daytona1000.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Daytona_1000_1992.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Daytona",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Daytona",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-le-mans-1000-1990",
+  "brand": "Moto Guzzi",
+  "model": "Le Mans 1000",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 60,
+   "weightKg": 222,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 210
+  },
+  "registrations": 47,
+  "photo": {
+   "file": "motoguzzi-lemans1000.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Le_Mans_1000_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi Le Mans",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Le_Mans",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Le Mans 1000",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Le_Mans_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-mille-gt-1990",
+  "brand": "Moto Guzzi",
+  "model": "Mille GT",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 48,
+   "weightKg": 237,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "motoguzzi-millegt.webp",
+   "author": "Rolf Kammeyer, Hameln",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Mille_GT_1991.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Mille GT",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Mille_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-nevada-750-1991",
+  "brand": "Moto Guzzi",
+  "model": "Nevada 750",
+  "yearFrom": 1991,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 204,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 126,
+  "photo": {
+   "file": "motoguzzi-nevada750.webp",
+   "author": "CheminduCret",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Nevada_750_Club_1998-1999.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-ntx-650-1990",
+  "brand": "Moto Guzzi",
+  "model": "NTX 650",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 643,
+   "cylinders": 2,
+   "powerKw": 33,
+   "weightKg": 204,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-ntx-750-1990",
+  "brand": "Moto Guzzi",
+  "model": "NTX 750",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 34,
+   "weightKg": 187,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi NTX",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_NTX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-ntx-750-1995",
+  "brand": "Moto Guzzi",
+  "model": "NTX 750",
+  "yearFrom": 1995,
+  "yearTo": 1995,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 34,
+   "weightKg": 203,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi NTX",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_NTX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-quota-1000-1992",
+  "brand": "Moto Guzzi",
+  "model": "Quota 1000",
+  "yearFrom": 1992,
+  "yearTo": 1998,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 949,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 51,
+   "weightKg": 267,
+   "seatHeightMm": 870,
+   "wheelbaseMm": 1620,
+   "tankL": 20
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi Quota",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Quota",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-quota-1100-es-1998",
+  "brand": "Moto Guzzi",
+  "model": "Quota 1100 ES",
+  "yearFrom": 1998,
+  "yearTo": 2004,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 51,
+   "weightKg": 267,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 190
+  },
+  "registrations": 23,
+  "photo": {
+   "file": "motoguzzi-quota1100es.webp",
+   "author": "Befrac",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Quota_1100_ES.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-strada-750-1994",
+  "brand": "Moto Guzzi",
+  "model": "Strada 750",
+  "yearFrom": 1994,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 34,
+   "weightKg": 202,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 19,
+  "photo": {
+   "file": "motoguzzi-strada750.webp",
+   "author": "Arrivisto",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_750_Strada_(red).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi 750 Strada",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_750_Strada",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Strada 750",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Strada_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v10-centauro-1997",
+  "brand": "Moto Guzzi",
+  "model": "V10 Centauro",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 992,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 70,
+   "weightKg": 252,
+   "seatHeightMm": 720,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 52,
+  "photo": {
+   "file": "motoguzzi-v10centauro.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V10_Centauro_1997.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V10 Centauro",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V10_Centauro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v11-sport-1999",
+  "brand": "Moto Guzzi",
+  "model": "V11 Sport",
+  "yearFrom": 1999,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 67,
+   "weightKg": 253,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 220,
+   "priceEur": 13349
+  },
+  "registrations": 173,
+  "photo": {
+   "file": "motoguzzi-v11sport.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V11_Sport_Rosso_Mandello_2001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V11",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V11",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v35-florida-1991",
+  "brand": "Moto Guzzi",
+  "model": "V35 Florida",
+  "yearFrom": 1991,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 2,
+   "powerKw": 24,
+   "weightKg": 177,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v65-1990",
+  "brand": "Moto Guzzi",
+  "model": "V65",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 643,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 38,
+   "weightKg": 172,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "motoguzzi-v65.webp",
+   "author": "Eugenio Di Gioia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_guzzi_v65_sp.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V65",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V65",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v65-florida-1990",
+  "brand": "Moto Guzzi",
+  "model": "V65 Florida",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 643,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 202,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

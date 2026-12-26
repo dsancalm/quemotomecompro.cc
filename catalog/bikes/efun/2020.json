@@ -1,0 +1,80 @@
+[
+ {
+  "id": "efun-deer-100-2025",
+  "brand": "Efun",
+  "model": "Deer 100",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "rangeKm": 131
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-lion-2025",
+  "brand": "Efun",
+  "model": "Lion",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "rangeKm": 290
+  },
+  "registrations": 382,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-money-75-2021",
+  "brand": "Efun",
+  "model": "Money 75",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1255,
+   "rangeKm": 82
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "efun-tiger-100-2021",
+  "brand": "Efun",
+  "model": "Tiger 100",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1510,
+   "rangeKm": 170
+  },
+  "registrations": 570,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

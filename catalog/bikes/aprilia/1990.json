@@ -1,0 +1,730 @@
+[
+ {
+  "id": "aprilia-af1-125-1990",
+  "brand": "Aprilia",
+  "model": "AF1 125",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 18,
+   "weightKg": 127,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 36,
+  "photo": {
+   "file": "aprilia-af1125.webp",
+   "author": "Joost J. Bakker from IJmuiden",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_AF1_125_FUTURA_1990.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia AF1 125",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_AF1_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia AF1",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_AF1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-area-51-1998",
+  "brand": "Aprilia",
+  "model": "Area 51",
+  "yearFrom": 1998,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Aprilia Area 51",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Area_51",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-classic-125-1997",
+  "brand": "Aprilia",
+  "model": "Classic 125",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 148,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 103
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-etx-6-35-1990",
+  "brand": "Aprilia",
+  "model": "ETX 6.35",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "powerKw": 22,
+   "weightKg": 165,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-habana-125-1999",
+  "brand": "Aprilia",
+  "model": "Habana 125",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.5,
+   "weightKg": 120,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 91
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "aprilia-habana125.webp",
+   "author": "Patrik Tschudin",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Habana_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-leonardo-125-1996",
+  "brand": "Aprilia",
+  "model": "Leonardo 125",
+  "yearFrom": 1996,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 143,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 100
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-leonardo-150-1997",
+  "brand": "Aprilia",
+  "model": "Leonardo 150",
+  "yearFrom": 1997,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 143,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 106
+  },
+  "registrations": 38,
+  "photo": {
+   "file": "aprilia-leonardo150.webp",
+   "author": "Cfstar1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Leonardo_150.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-leonardo-250-1999",
+  "brand": "Aprilia",
+  "model": "Leonardo 250",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 156,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 120
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-mojito-1999",
+  "brand": "Aprilia",
+  "model": "Mojito",
+  "yearFrom": 1999,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49
+  },
+  "photo": {
+   "file": "aprilia-mojito.webp",
+   "author": "Anne-Sophie",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Mojito_Custom.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Aprilia Mojito",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_Mojito",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-moto-6-5-1995",
+  "brand": "Aprilia",
+  "model": "Moto 6.5",
+  "yearFrom": 1995,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 31,
+   "weightKg": 190,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1470,
+   "topSpeedKmh": 150
+  },
+  "registrations": 255,
+  "photo": {
+   "file": "aprilia-moto65.webp",
+   "author": "Silosarg",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Moto_6.5_1995_Barber.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Moto 6.5",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Moto_6.5",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-pegaso-650-1993",
+  "brand": "Aprilia",
+  "model": "Pegaso 650",
+  "yearFrom": 1993,
+  "yearTo": 1996,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 187,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 66,
+  "photo": {
+   "file": "aprilia-pegaso650.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Pegaso_650_Trail_2008_(14595674397).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-pegaso-650-1997",
+  "brand": "Aprilia",
+  "model": "Pegaso 650",
+  "yearFrom": 1997,
+  "yearTo": 2008,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "powerKw": 36,
+   "weightKg": 207,
+   "seatHeightMm": 817,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 155
+  },
+  "registrations": 368,
+  "photo": {
+   "file": "aprilia-pegaso650.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Pegaso_650_Trail_2008_(14595674397).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia Pegaso 650",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_Pegaso_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-red-rose-125-1991",
+  "brand": "Aprilia",
+  "model": "Red Rose 125",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 20,
+   "weightKg": 140,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "aprilia-redrose125.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Red_Rose_125_20210816_094218.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs-125-1992",
+  "brand": "Aprilia",
+  "model": "RS 125",
+  "yearFrom": 1992,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 22,
+   "torqueNm": 19,
+   "weightKg": 137,
+   "dryWeightKg": 127,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1350,
+   "tankL": 14,
+   "topSpeedKmh": 120
+  },
+  "registrations": 378,
+  "photo": {
+   "file": "aprilia-rs125.webp",
+   "author": "Bumper12",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Aprilia_RS125_GP_Replica.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RS125",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS 125",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs-250-1995",
+  "brand": "Aprilia",
+  "model": "RS 250",
+  "yearFrom": 1995,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "torqueNm": 39.7,
+   "weightKg": 162,
+   "dryWeightKg": 141,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1360,
+   "topSpeedKmh": 187
+  },
+  "registrations": 385,
+  "photo": {
+   "file": "aprilia-rs250.webp",
+   "author": "Shohei ninomiya",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RS250_reggiani_campion_model_1995.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RS250",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RS 250",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RS_250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rs50-1992",
+  "brand": "Aprilia",
+  "model": "RS50",
+  "yearFrom": 1992,
+  "yearTo": 2020,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49.9,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "dryWeightKg": 90,
+   "seatHeightMm": 810,
+   "tankL": 13
+  },
+  "photo": {
+   "file": "aprilia-rs50.webp",
+   "author": "Momko2610",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_50_Tetsuya.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Aprilia RS50",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RS50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-rsv-mille-1998",
+  "brand": "Aprilia",
+  "model": "RSV Mille",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 87,
+   "torqueNm": 103,
+   "weightKg": 210,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1420,
+   "tankL": 21,
+   "topSpeedKmh": 265
+  },
+  "registrations": 549,
+  "photo": {
+   "file": "aprilia-rsvmille.webp",
+   "author": "Calreyn88",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_Aprilia_RSV_1000_Mille.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia RSV Mille",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia RSV Mille",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_RSV_Mille",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-125-1999",
+  "brand": "Aprilia",
+  "model": "Scarabeo 125",
+  "yearFrom": 1999,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 157,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-scarabeo-150-1999",
+  "brand": "Aprilia",
+  "model": "Scarabeo 150",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 151,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 157,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "aprilia-scarabeo150.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Scarabeo_150i.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sl-1000-falco-1999",
+  "brand": "Aprilia",
+  "model": "SL 1000 Falco",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 87,
+   "torqueNm": 93.6,
+   "weightKg": 222,
+   "dryWeightKg": 190,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 255
+  },
+  "registrations": 269,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Aprilia SL1000 Falco",
+    "url": "https://en.wikipedia.org/wiki/Aprilia_SL1000_Falco",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Aprilia SL 1000 Falco",
+    "url": "https://de.wikipedia.org/wiki/Aprilia_SL_1000_Falco",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-125-1999",
+  "brand": "Aprilia",
+  "model": "SR 125",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 119,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 101
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-150-1999",
+  "brand": "Aprilia",
+  "model": "SR 150",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 117,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 109
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "aprilia-sr-50-1996",
+  "brand": "Aprilia",
+  "model": "SR 50",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cylinders": 1,
+   "powerKw": 3.5,
+   "weightKg": 96,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "aprilia-sr50.webp",
+   "author": "Chalkocat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Aprilia_SR50.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

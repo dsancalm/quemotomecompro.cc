@@ -1,0 +1,392 @@
+[
+ {
+  "id": "cyclone-carrera-125-2025",
+  "brand": "Cyclone",
+  "model": "CARRERA 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9.3,
+   "weightKg": 141,
+   "wheelbaseMm": 1340,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 135,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-ls-z-2024",
+  "brand": "Cyclone",
+  "model": "LS-Z",
+  "yearFrom": 2024,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.5,
+   "weightKg": 149,
+   "wheelbaseMm": 1350,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-ls-z-2025",
+  "brand": "Cyclone",
+  "model": "LS-Z",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 149,
+   "wheelbaseMm": 1350,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 386,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-ra125-plus-2025",
+  "brand": "Cyclone",
+  "model": "RA125 PLUS",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 153,
+   "wheelbaseMm": 1525,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 295,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-ra2-2025",
+  "brand": "Cyclone",
+  "model": "RA2",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9,
+   "weightKg": 144,
+   "wheelbaseMm": 1380,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rt1-2025",
+  "brand": "Cyclone",
+  "model": "RT1",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.6,
+   "weightKg": 142,
+   "wheelbaseMm": 1337,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 327,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rt2-2025",
+  "brand": "Cyclone",
+  "model": "RT2",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 289,
+   "powerKw": 17.6,
+   "weightKg": 183,
+   "wheelbaseMm": 1400,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rt3s-2025",
+  "brand": "Cyclone",
+  "model": "RT3S",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 289,
+   "powerKw": 17.6,
+   "weightKg": 201,
+   "wheelbaseMm": 1525,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rx1-2024",
+  "brand": "Cyclone",
+  "model": "RX1",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 175,
+   "wheelbaseMm": 1375,
+   "co2GKm": 68,
+   "consumptionL100Km": 3
+  },
+  "registrations": 109,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rx1-pro-2025",
+  "brand": "Cyclone",
+  "model": "RX1 PRO",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 164,
+   "wheelbaseMm": 1375,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 289,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rx2-2026",
+  "brand": "Cyclone",
+  "model": "RX2",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 162,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1405,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 647,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/cyclone/rx2",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rx401-2024",
+  "brand": "Cyclone",
+  "model": "RX401",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 401,
+   "powerKw": 27,
+   "weightKg": 215,
+   "wheelbaseMm": 1410,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-rx600-2025",
+  "brand": "Cyclone",
+  "model": "RX600",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "powerKw": 43.5,
+   "weightKg": 227,
+   "wheelbaseMm": 1425,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 222,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-sr600-3a-2026",
+  "brand": "Cyclone",
+  "model": "SR600-3A",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 549,
+   "powerKw": 43.5,
+   "weightKg": 211,
+   "wheelbaseMm": 1510,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-sr600-3b-2026",
+  "brand": "Cyclone",
+  "model": "SR600-3B",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 549,
+   "powerKw": 35,
+   "weightKg": 211,
+   "wheelbaseMm": 1510,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 18,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "cyclone-sr650-2025",
+  "brand": "Cyclone",
+  "model": "SR650",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "powerKw": 52,
+   "weightKg": 244,
+   "wheelbaseMm": 1450,
+   "co2GKm": 98,
+   "consumptionL100Km": 4.3
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

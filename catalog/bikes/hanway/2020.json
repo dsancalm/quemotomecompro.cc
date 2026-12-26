@@ -1,0 +1,101 @@
+[
+ {
+  "id": "hanway-furious-125-2022",
+  "brand": "Hanway",
+  "model": "Furious 125",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 132,
+   "wheelbaseMm": 1375,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 148,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-gf-125-2021",
+  "brand": "Hanway",
+  "model": "GF 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 149,
+   "wheelbaseMm": 1400,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 141,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-muscle-125-2020",
+  "brand": "Hanway",
+  "model": "Muscle 125",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 118,
+   "wheelbaseMm": 1320,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 55,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "hanway-pista-125-2021",
+  "brand": "Hanway",
+  "model": "Pista 125",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 149,
+   "wheelbaseMm": 1375,
+   "co2GKm": 41,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 164,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

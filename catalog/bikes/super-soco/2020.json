@@ -1,0 +1,251 @@
+[
+ {
+  "id": "super-soco-citi-2026",
+  "brand": "Super Soco",
+  "model": "Citi",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 107
+  },
+  "registrations": 261,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-cpx-2022",
+  "brand": "Super Soco",
+  "model": "CPx",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1366,
+   "rangeKm": 137,
+   "topSpeedKmh": 90,
+   "priceEur": 4905
+  },
+  "registrations": 978,
+  "photo": {
+   "file": "supersoco-cpx.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Super_Soco_CPX.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-cpx-pro-2023",
+  "brand": "Super Soco",
+  "model": "CPx Pro",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1366,
+   "rangeKm": 100,
+   "topSpeedKmh": 105,
+   "priceEur": 4299
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-f01-2023",
+  "brand": "Super Soco",
+  "model": "F01",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 70
+  },
+  "registrations": 83,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-stash-2025",
+  "brand": "Super Soco",
+  "model": "Stash",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1400,
+   "rangeKm": 80,
+   "topSpeedKmh": 120,
+   "priceEur": 6199
+  },
+  "registrations": 57,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-tc-2021",
+  "brand": "Super Soco",
+  "model": "TC",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1307,
+   "rangeKm": 49
+  },
+  "registrations": 69,
+  "photo": {
+   "file": "supersoco-tc.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Super_Soco_TC.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-tc-max-2022",
+  "brand": "Super Soco",
+  "model": "TC Max",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1347,
+   "rangeKm": 92
+  },
+  "registrations": 672,
+  "photo": {
+   "file": "supersoco-tcmax.webp",
+   "author": "Sebleouf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_-_Super_Soco_TC_Max_(sept_2023).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-tc-wanderer-2022",
+  "brand": "Super Soco",
+  "model": "TC Wanderer",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1320,
+   "rangeKm": 50
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-ts-street-hunter-2021",
+  "brand": "Super Soco",
+  "model": "TS Street Hunter",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1323,
+   "rangeKm": 52
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "super-soco-tsx-2021",
+  "brand": "Super Soco",
+  "model": "TSx",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1320,
+   "rangeKm": 49
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

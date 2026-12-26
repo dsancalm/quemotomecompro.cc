@@ -1,0 +1,88 @@
+[
+ {
+  "id": "ecooter-e2-2020",
+  "brand": "Ecooter",
+  "model": "E2",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1300,
+   "rangeKm": 78,
+   "topSpeedKmh": 75,
+   "priceEur": 3899
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "ecooter-e2m-2020",
+  "brand": "Ecooter",
+  "model": "E2M",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1300,
+   "rangeKm": 86
+  },
+  "registrations": 105,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ecooter-e3-2023",
+  "brand": "Ecooter",
+  "model": "E3",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1380,
+   "rangeKm": 148
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ecooter-e5-2021",
+  "brand": "Ecooter",
+  "model": "E5",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 148
+  },
+  "registrations": 115,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

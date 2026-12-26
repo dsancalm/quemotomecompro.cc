@@ -1,0 +1,3314 @@
+[
+ {
+  "id": "kawasaki-1000gtr-1990",
+  "brand": "Kawasaki",
+  "model": "1000GTR",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 997,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 301,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 190
+  },
+  "registrations": 235,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Concours",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Concours",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki 1000 GTR",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_1000_GTR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GTR 1000",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GTR_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-1000gtr-1996",
+  "brand": "Kawasaki",
+  "model": "1000GTR",
+  "yearFrom": 1996,
+  "yearTo": 1998,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 997,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 72,
+   "weightKg": 301,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 195
+  },
+  "registrations": 66,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Concours",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Concours",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki 1000 GTR",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_1000_GTR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GTR 1000",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GTR_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-1000gtr-1999",
+  "brand": "Kawasaki",
+  "model": "1000GTR",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 72,
+   "weightKg": 310,
+   "wheelbaseMm": 1560
+  },
+  "registrations": 124,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Concours",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Concours",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki 1000 GTR",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_1000_GTR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GTR 1000",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GTR_1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ar80k-1992",
+  "brand": "Kawasaki",
+  "model": "AR80K",
+  "yearFrom": 1992,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 79.44,
+   "cooling": "liquid",
+   "tankL": 8
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki AR80K",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_AR80K",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-1000-1990",
+  "brand": "Kawasaki",
+  "model": "Eliminator 1000",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 997,
+   "cylinders": 4,
+   "powerKw": 81,
+   "weightKg": 251,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-125-1998",
+  "brand": "Kawasaki",
+  "model": "Eliminator 125",
+  "yearFrom": 1998,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 148,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "kawasaki-eliminator125.webp",
+   "author": "Museo8bits",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Eliminator_125_DSC00126.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-250-1990",
+  "brand": "Kawasaki",
+  "model": "Eliminator 250",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "powerKw": 30,
+   "weightKg": 167,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-250-1992",
+  "brand": "Kawasaki",
+  "model": "Eliminator 250",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "powerKw": 20,
+   "weightKg": 167,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 109,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-250-1998",
+  "brand": "Kawasaki",
+  "model": "Eliminator 250",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 252,
+   "cylinders": 2,
+   "powerKw": 22,
+   "weightKg": 169,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 145
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-600-1990",
+  "brand": "Kawasaki",
+  "model": "Eliminator 600",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 592,
+   "cylinders": 4,
+   "powerKw": 55,
+   "weightKg": 218,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-eliminator-600-1995",
+  "brand": "Kawasaki",
+  "model": "Eliminator 600",
+  "yearFrom": 1995,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 592,
+   "cylinders": 4,
+   "powerKw": 45,
+   "weightKg": 224,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-en500-1990",
+  "brand": "Kawasaki",
+  "model": "EN500",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 37,
+   "weightKg": 207,
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 170
+  },
+  "registrations": 587,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 500",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-en500-1997",
+  "brand": "Kawasaki",
+  "model": "EN500",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 37,
+   "weightKg": 221,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 34,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 500",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-en500-1998",
+  "brand": "Kawasaki",
+  "model": "EN500",
+  "yearFrom": 1998,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "powerKw": 34,
+   "weightKg": 221,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 24,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 500",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-er-5-1996",
+  "brand": "Kawasaki",
+  "model": "ER-5",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "torqueNm": 45.2,
+   "weightKg": 200,
+   "dryWeightKg": 174,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1430,
+   "tankL": 16,
+   "topSpeedKmh": 180
+  },
+  "registrations": 522,
+  "photo": {
+   "file": "kawasaki-er5.webp",
+   "author": "Brandmeister",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ER-5,_Warsaw.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ER-5",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ER-5",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ER-5",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ER-5",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki ER-5",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_ER-5",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki ER5",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_ER5",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-estrella-1994",
+  "brand": "Kawasaki",
+  "model": "Estrella",
+  "yearFrom": 1994,
+  "yearTo": 2001,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 13,
+   "torqueNm": 19,
+   "weightKg": 156,
+   "wheelbaseMm": 1420,
+   "tankL": 13,
+   "topSpeedKmh": 120
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "kawasaki-estrella.webp",
+   "author": "Priwo",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-Estrella-01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Estrella",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Estrella",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Estrella",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Estrella",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpx600r-1990",
+  "brand": "Kawasaki",
+  "model": "GPX600R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 592,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 63,
+   "weightKg": 212,
+   "dryWeightKg": 195,
+   "seatHeightMm": 755,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 467,
+  "photo": {
+   "file": "kawasaki-gpx600r.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX600R_Oxford.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 600R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_600R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki GPZ 600 R",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_GPZ_600_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpx600r-1996",
+  "brand": "Kawasaki",
+  "model": "GPX600R",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 592,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "weightKg": 212,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "kawasaki-gpx600r.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX600R_Oxford.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 600R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_600R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki GPZ 600 R",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_GPZ_600_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpx750r-1990",
+  "brand": "Kawasaki",
+  "model": "GPX750R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "torqueNm": 68.6,
+   "weightKg": 220,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1460,
+   "tankL": 21
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "kawasaki-gpx750r.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX_750R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GPX 750 R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GPX_750_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・GPX750R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBGPX750R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz1100-1995",
+  "brand": "Kawasaki",
+  "model": "GPZ1100",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1052,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 95,
+   "torqueNm": 88.3,
+   "weightKg": 274,
+   "dryWeightKg": 242,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 228
+  },
+  "registrations": 80,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・GPZ1100",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBGPZ1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz1100-1995-1152cc",
+  "brand": "Kawasaki",
+  "model": "GPZ1100",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1152,
+   "engineLayout": "inline",
+   "torqueNm": 100.3,
+   "weightKg": 268,
+   "dryWeightKg": 242,
+   "seatHeightMm": 790,
+   "tankL": 21.9
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki GPZ1100ABS",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_GPZ1100ABS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz400-1992",
+  "brand": "Kawasaki",
+  "model": "GPZ400",
+  "yearFrom": 1992,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "powerKw": 40,
+   "weightKg": 207,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 43,
+  "photo": {
+   "file": "kawasaki-gpz400.webp",
+   "author": "Rikita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ400R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz500s-1990",
+  "brand": "Kawasaki",
+  "model": "GPZ500S",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 197,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 198
+  },
+  "registrations": 355,
+  "photo": {
+   "file": "kawasaki-gpz500s.webp",
+   "author": "Amux",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ_500_S_1994_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 500R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_500R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki GPZ 500",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_GPZ_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GPZ 500 S",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GPZ_500_S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki GPZ 500 S",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_GPZ_500_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz500s-1994",
+  "brand": "Kawasaki",
+  "model": "GPZ500S",
+  "yearFrom": 1994,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 207,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 196
+  },
+  "registrations": 252,
+  "photo": {
+   "file": "kawasaki-gpz500s.webp",
+   "author": "Amux",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ_500_S_1994_red.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 500R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_500R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki GPZ 500",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_GPZ_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki GPZ 500 S",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_GPZ_500_S",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki GPZ 500 S",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_GPZ_500_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz600r-1990",
+  "brand": "Kawasaki",
+  "model": "GPZ600R",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 592,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 60,
+   "weightKg": 221,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 51,
+  "photo": {
+   "file": "kawasaki-gpz600r.webp",
+   "author": "39keisyR",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAWASAKI_GPZ_600_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 600R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_600R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki GPZ 600 R",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_GPZ_600_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gpz900r-1990",
+  "brand": "Kawasaki",
+  "model": "GPZ900R",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 908,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 81,
+   "weightKg": 235,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 152,
+  "photo": {
+   "file": "kawasaki-gpz900r.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ900R_Ninja_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki GPZ900R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_GPZ900R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki GPZ 900 R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_GPZ_900_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gt550-1990",
+  "brand": "Kawasaki",
+  "model": "GT550",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 4,
+   "powerKw": 41,
+   "weightKg": 208,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 142,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gt550-1993",
+  "brand": "Kawasaki",
+  "model": "GT550",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 4,
+   "powerKw": 44,
+   "weightKg": 208,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 28,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gt550-1994",
+  "brand": "Kawasaki",
+  "model": "GT550",
+  "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 4,
+   "powerKw": 44,
+   "weightKg": 228,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-gt750-1992",
+  "brand": "Kawasaki",
+  "model": "GT750",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 738,
+   "cylinders": 4,
+   "powerKw": 51,
+   "weightKg": 250,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kdx125-1992",
+  "brand": "Kawasaki",
+  "model": "KDX125",
+  "yearFrom": 1992,
+  "yearTo": 1994,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 122,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kdx125-1995",
+  "brand": "Kawasaki",
+  "model": "KDX125",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 127,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 80
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kdx200-1990",
+  "brand": "Kawasaki",
+  "model": "KDX200",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 26.5,
+   "weightKg": 107,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kdx250-1991",
+  "brand": "Kawasaki",
+  "model": "KDX250",
+  "yearFrom": 1991,
+  "yearTo": 1998,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 26,
+   "weightKg": 139,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 83,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kle500-1991",
+  "brand": "Kawasaki",
+  "model": "KLE500",
+  "yearFrom": 1991,
+  "yearTo": 1998,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "torqueNm": 41,
+   "weightKg": 204,
+   "dryWeightKg": 181,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1510,
+   "tankL": 15,
+   "topSpeedKmh": 190
+  },
+  "registrations": 263,
+  "photo": {
+   "file": "kawasaki-kle500.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KLE500",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLE500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki KLE 500",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki KLE 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLE500",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLE500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kle500-1999",
+  "brand": "Kawasaki",
+  "model": "KLE500",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 498,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "weightKg": 205,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 168
+  },
+  "registrations": 36,
+  "photo": {
+   "file": "kawasaki-kle500.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KLE500",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLE500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki KLE 500",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLE500",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLE500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr250-1990",
+  "brand": "Kawasaki",
+  "model": "KLR250",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 21,
+   "weightKg": 141,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 23,
+  "photo": {
+   "file": "kawasaki-klr250.webp",
+   "author": "Jorgelavander",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_klr_250_d8_1991_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr600-1990",
+  "brand": "Kawasaki",
+  "model": "KLR600",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 564,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 137,
+   "wheelbaseMm": 1470
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "kawasaki-klr600.webp",
+   "author": "Giorgio Violino",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLR600.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr650-1990",
+  "brand": "Kawasaki",
+  "model": "KLR650",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "weightKg": 185,
+   "dryWeightKg": 159,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 157
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "kawasaki-klr650.webp",
+   "author": "Carsamar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KLR650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki KLR650",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr650-1996",
+  "brand": "Kawasaki",
+  "model": "KLR650",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 31,
+   "weightKg": 193,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 157
+  },
+  "registrations": 39,
+  "photo": {
+   "file": "kawasaki-klr650.webp",
+   "author": "Carsamar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KLR650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki KLR650",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klr650-tengai-1990",
+  "brand": "Kawasaki",
+  "model": "KLR650 Tengai",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 191,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 162
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klx250-1993",
+  "brand": "Kawasaki",
+  "model": "KLX250",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 18,
+   "torqueNm": 21,
+   "weightKg": 136,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1440,
+   "tankL": 7.7
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "kawasaki-klx250.webp",
+   "author": "Los688",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:JGSDF_reconnaissance_bicycle_(Kawasaki_KLX250)_20120408-01.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・KLX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBKLX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klx300r-1997",
+  "brand": "Kawasaki",
+  "model": "KLX300R",
+  "yearFrom": 1997,
+  "yearTo": 2007,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 128,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 26,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klx650-1993",
+  "brand": "Kawasaki",
+  "model": "KLX650",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "powerKw": 33,
+   "weightKg": 177,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 157
+  },
+  "registrations": 102,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-klx650r-1993",
+  "brand": "Kawasaki",
+  "model": "KLX650R",
+  "yearFrom": 1993,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 651,
+   "cylinders": 1,
+   "weightKg": 147,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kmx125-1999",
+  "brand": "Kawasaki",
+  "model": "KMX125",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 125,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "kawasaki-kmx125.webp",
+   "author": "Irochris96",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KMX_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KMX",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KMX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kr-1-1990",
+  "brand": "Kawasaki",
+  "model": "KR-1",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 40,
+   "weightKg": 153,
+   "dryWeightKg": 123,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1360,
+   "tankL": 16
+  },
+  "registrations": 96,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KR-1/KR-1S",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KR-1%2FKR-1S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kr-1s-1990",
+  "brand": "Kawasaki",
+  "model": "KR-1S",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "powerKw": 43,
+   "weightKg": 146,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 190
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "kawasaki-kr1s.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KR-1S_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kx100-1996",
+  "brand": "Kawasaki",
+  "model": "KX100",
+  "yearFrom": 1996,
+  "yearTo": 2026,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99,
+   "cooling": "liquid",
+   "dryWeightKg": 77,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki KX100",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KX100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kx125-1990",
+  "brand": "Kawasaki",
+  "model": "KX125",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "weightKg": 117,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki KX125",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_KX125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kx250-1990",
+  "brand": "Kawasaki",
+  "model": "KX250",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 26,
+   "weightKg": 109,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 23,
+  "photo": {
+   "file": "kawasaki-kx250.webp",
+   "author": "halseike",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KX_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kx250-1997",
+  "brand": "Kawasaki",
+  "model": "KX250",
+  "yearFrom": 1997,
+  "yearTo": 2005,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 58,
+  "photo": {
+   "file": "kawasaki-kx250.webp",
+   "author": "halseike",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KX_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-kz305-csr-1990",
+  "brand": "Kawasaki",
+  "model": "KZ305 CSR",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 306,
+   "cylinders": 2,
+   "powerKw": 22,
+   "weightKg": 159,
+   "wheelbaseMm": 1360
+  },
+  "registrations": 49,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ltd-450-1990",
+  "brand": "Kawasaki",
+  "model": "LTD 450",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 454,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 201,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 119,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-6r-1995",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-6R",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 79,
+   "torqueNm": 66,
+   "weightKg": 200,
+   "dryWeightKg": 167,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1400,
+   "tankL": 17,
+   "topSpeedKmh": 240
+  },
+  "registrations": 1265,
+  "photo": {
+   "file": "kawasaki-ninjazx6r.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-6R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-6R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-6R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-7r-1996",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-7R",
+  "yearFrom": 1996,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 90,
+   "torqueNm": 78.5,
+   "weightKg": 233,
+   "dryWeightKg": 203,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 246
+  },
+  "registrations": 531,
+  "photo": {
+   "file": "kawasaki-ninjazx7r.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-7R,_1997.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-7R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-7R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZX-7R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZX-7R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-7rr-1996",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-7RR",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "powerKw": 90,
+   "weightKg": 239,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-9r-1994",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-9R",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 102,
+   "weightKg": 250,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 245
+  },
+  "registrations": 353,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-9R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-9R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-9r-1996",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-9R",
+  "yearFrom": 1996,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 102,
+   "weightKg": 232,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 275
+  },
+  "registrations": 188,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-9R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-9R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-zx-9r-1998",
+  "brand": "Kawasaki",
+  "model": "Ninja ZX-9R",
+  "yearFrom": 1998,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 106,
+   "weightKg": 209,
+   "dryWeightKg": 183,
+   "wheelbaseMm": 1420,
+   "tankL": 20,
+   "topSpeedKmh": 276
+  },
+  "registrations": 1281,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-9R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZX-9R",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZX-9R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-super-sherpa-1997",
+  "brand": "Kawasaki",
+  "model": "Super Sherpa",
+  "yearFrom": 1997,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cooling": "air",
+   "weightKg": 128,
+   "seatHeightMm": 831
+  },
+  "photo": {
+   "file": "kawasaki-supersherpa.webp",
+   "author": "Fcwatcher",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_super-sherpa_2006.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki Super Sherpa",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Super_Sherpa",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-1990",
+  "brand": "Kawasaki",
+  "model": "VN1500",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 51,
+   "weightKg": 292,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 316,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-1994",
+  "brand": "Kawasaki",
+  "model": "VN1500",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 292,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 172
+  },
+  "registrations": 132,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-1996",
+  "brand": "Kawasaki",
+  "model": "VN1500",
+  "yearFrom": 1996,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 292,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 28,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-1997",
+  "brand": "Kawasaki",
+  "model": "VN1500",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 317,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 165
+  },
+  "registrations": 64,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-classic-1996",
+  "brand": "Kawasaki",
+  "model": "VN1500 Classic",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 47,
+   "weightKg": 317,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1660,
+   "tankL": 19,
+   "topSpeedKmh": 182
+  },
+  "registrations": 626,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・VN1500バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBVN1500%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-classic-tourer-1998",
+  "brand": "Kawasaki",
+  "model": "VN1500 Classic Tourer",
+  "yearFrom": 1998,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 357,
+   "wheelbaseMm": 1660,
+   "topSpeedKmh": 154
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-drifter-1999",
+  "brand": "Kawasaki",
+  "model": "VN1500 Drifter",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 325,
+   "wheelbaseMm": 1650,
+   "topSpeedKmh": 182
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "kawasaki-vn1500drifter.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500_Drifter_DSCF0364.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn750-1990",
+  "brand": "Kawasaki",
+  "model": "VN750",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 48,
+   "weightKg": 248,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 511,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Vulcan 750",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Vulcan_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 750",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn800-1995",
+  "brand": "Kawasaki",
+  "model": "VN800",
+  "yearFrom": 1995,
+  "yearTo": 1996,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 41,
+   "weightKg": 245,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 150,
+   "priceEur": 8621
+  },
+  "registrations": 331,
+  "photo": {
+   "file": "kawasaki-vn800.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 800",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn800-1997",
+  "brand": "Kawasaki",
+  "model": "VN800",
+  "yearFrom": 1997,
+  "yearTo": 2001,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 41,
+   "weightKg": 261,
+   "dryWeightKg": 225,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 179
+  },
+  "registrations": 531,
+  "photo": {
+   "file": "kawasaki-vn800.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 800",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn800-classic-1996",
+  "brand": "Kawasaki",
+  "model": "VN800 Classic",
+  "yearFrom": 1996,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 41,
+   "weightKg": 261,
+   "dryWeightKg": 225,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1600,
+   "topSpeedKmh": 167
+  },
+  "registrations": 1187,
+  "photo": {
+   "file": "kawasaki-vn800classic.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011060405_Kawasaki_VN_800_Classic_Frontansicht_Nikon-P500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 800",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn800-drifter-1999",
+  "brand": "Kawasaki",
+  "model": "VN800 Drifter",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 805,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "powerKw": 42,
+   "weightKg": 267,
+   "dryWeightKg": 225,
+   "seatHeightMm": 735,
+   "wheelbaseMm": 1610,
+   "topSpeedKmh": 170
+  },
+  "registrations": 178,
+  "photo": {
+   "file": "kawasaki-vn800drifter.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800_Drifter_%22General_Lee%22.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki Vulcan 800",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Vulcan_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vulcan-1996",
+  "brand": "Kawasaki",
+  "model": "VULCAN",
+  "yearFrom": 1996,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 318,
+   "wheelbaseMm": 1660
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "kawasaki-vulcan.webp",
+   "author": "Cupcub",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Kawasaki_Vulcan_1500_Meanstreak.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-w650-1999",
+  "brand": "Kawasaki",
+  "model": "W650",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 676,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "torqueNm": 54,
+   "weightKg": 212,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1450,
+   "tankL": 14,
+   "topSpeedKmh": 178
+  },
+  "registrations": 254,
+  "photo": {
+   "file": "kawasaki-w650.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki W 650",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_W_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki W650",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_W650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・W",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBW",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-w650-1999-399cc",
+  "brand": "Kawasaki",
+  "model": "W650",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "weightKg": 216,
+   "dryWeightKg": 195,
+   "tankL": 15
+  },
+  "photo": {
+   "file": "kawasaki-w650.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Kawasaki W650",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_W650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z1000-police-1990",
+  "brand": "Kawasaki",
+  "model": "Z1000 Police",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 76,
+   "weightKg": 243,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z1000-police-1991",
+  "brand": "Kawasaki",
+  "model": "Z1000 Police",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 76,
+   "weightKg": 277,
+   "wheelbaseMm": 1540
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zephyr-1100-1992",
+  "brand": "Kawasaki",
+  "model": "Zephyr 1100",
+  "yearFrom": 1992,
+  "yearTo": 1998,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1062,
+   "cylinders": 4,
+   "powerKw": 68,
+   "weightKg": 253,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 215
+  },
+  "registrations": 144,
+  "photo": {
+   "file": "kawasaki-zephyr1100.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_1100_DSCF0739.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zephyr-550-1990",
+  "brand": "Kawasaki",
+  "model": "Zephyr 550",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 4,
+   "powerKw": 35,
+   "weightKg": 207,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 151
+  },
+  "registrations": 187,
+  "photo": {
+   "file": "kawasaki-zephyr550.webp",
+   "author": "Christopher Hofmann (user.cwh)",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_550.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zephyr-550-1995",
+  "brand": "Kawasaki",
+  "model": "Zephyr 550",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 553,
+   "cylinders": 4,
+   "powerKw": 37,
+   "weightKg": 207,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 182
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "kawasaki-zephyr550.webp",
+   "author": "Christopher Hofmann (user.cwh)",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_550.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zephyr-750-1991",
+  "brand": "Kawasaki",
+  "model": "Zephyr 750",
+  "yearFrom": 1991,
+  "yearTo": 1999,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 738,
+   "cylinders": 4,
+   "powerKw": 51,
+   "weightKg": 224,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 203
+  },
+  "registrations": 194,
+  "photo": {
+   "file": "kawasaki-zephyr750.webp",
+   "author": "Foto-dus",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-Zephyr-750-DSC_2023_Kopie.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zr-7-1999",
+  "brand": "Kawasaki",
+  "model": "ZR-7",
+  "yearFrom": 1999,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 739,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 56,
+   "torqueNm": 62,
+   "weightKg": 202,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1460,
+   "tankL": 22,
+   "topSpeedKmh": 211,
+   "priceEur": 7296
+  },
+  "registrations": 261,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZR-7",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZR-7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZR-7",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZR-7",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zrx1100-1997",
+  "brand": "Kawasaki",
+  "model": "ZRX1100",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1052,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "torqueNm": 94,
+   "weightKg": 245,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1450,
+   "tankL": 20,
+   "topSpeedKmh": 217
+  },
+  "registrations": 378,
+  "photo": {
+   "file": "kawasaki-zrx1100.webp",
+   "author": "b10lm from Burtonsville, United States",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Kawasaki_ZRX_1100.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ZRX1100",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ZRX1100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZRX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZRX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zx-10-1990",
+  "brand": "Kawasaki",
+  "model": "ZX-10",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 997,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 101,
+   "weightKg": 261,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 260
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Tomcat ZX-10",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Tomcat_ZX-10",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr400-1990",
+  "brand": "Kawasaki",
+  "model": "ZXR400",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 36,
+   "weightKg": 189,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1390,
+   "tankL": 16
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "kawasaki-zxr400.webp",
+   "author": "de:Benutzer:Cover",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-zxr400-L4-gruen-wei%C3%9F-blau.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ZXR400",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ZXR400",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZXR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZXR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr400-1991",
+  "brand": "Kawasaki",
+  "model": "ZXR400",
+  "yearFrom": 1991,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 48,
+   "weightKg": 185,
+   "dryWeightKg": 163,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1390,
+   "tankL": 16
+  },
+  "registrations": 467,
+  "photo": {
+   "file": "kawasaki-zxr400.webp",
+   "author": "de:Benutzer:Cover",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-zxr400-L4-gruen-wei%C3%9F-blau.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ZXR400",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ZXR400",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZXR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZXR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr750-1990",
+  "brand": "Kawasaki",
+  "model": "ZXR750",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 748,
+   "cylinders": 4,
+   "powerKw": 79,
+   "weightKg": 240,
+   "wheelbaseMm": 1460
+  },
+  "registrations": 115,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr750-1991",
+  "brand": "Kawasaki",
+  "model": "ZXR750",
+  "yearFrom": 1991,
+  "yearTo": 1992,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 74,
+   "weightKg": 232,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 237
+  },
+  "registrations": 314,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr750-1993",
+  "brand": "Kawasaki",
+  "model": "ZXR750",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 89,
+   "weightKg": 241,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 245
+  },
+  "registrations": 544,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zxr750r-1990",
+  "brand": "Kawasaki",
+  "model": "ZXR750R",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 89,
+   "weightKg": 227,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 239
+  },
+  "registrations": 75,
+  "photo": {
+   "file": "kawasaki-zxr750r.webp",
+   "author": "Huetchen",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZXR_750_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zz-r1100-1990",
+  "brand": "Kawasaki",
+  "model": "ZZ-R1100",
+  "yearFrom": 1990,
+  "yearTo": 2001,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1052,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 108,
+   "torqueNm": 106.8,
+   "weightKg": 274,
+   "dryWeightKg": 249,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 270
+  },
+  "registrations": 1008,
+  "photo": {
+   "file": "kawasaki-zzr1100.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZR1100.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja ZX-11",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-11",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki ZZR 1100",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_ZZR_1100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZZR1100",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZZR1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zz-r250-1990",
+  "brand": "Kawasaki",
+  "model": "ZZ-R250",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 26,
+   "weightKg": 177,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 76,
+  "photo": {
+   "file": "kawasaki-zzr250.webp",
+   "author": "Glenn J. Mason from Edinburgh, Scotland",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZR_250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZZR250",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZZR250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zz-r400-1990",
+  "brand": "Kawasaki",
+  "model": "ZZ-R400",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 43,
+   "weightKg": 200,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ZZ-R400",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ZZ-R400",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZZR400",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZZR400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-zz-r600-1990",
+  "brand": "Kawasaki",
+  "model": "ZZ-R600",
+  "yearFrom": 1990,
+  "yearTo": 2005,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "torqueNm": 64,
+   "weightKg": 220,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1430,
+   "tankL": 18,
+   "topSpeedKmh": 240
+  },
+  "registrations": 1620,
+  "photo": {
+   "file": "kawasaki-zzr600.webp",
+   "author": "Superlangzaam at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZ-R_600.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki ZX-6 and ZZR600",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_ZX-6_and_ZZR600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki ZZR",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_ZZR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki ZZR 600",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_ZZR_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ZZR600",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZZR600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

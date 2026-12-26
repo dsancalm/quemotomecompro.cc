@@ -1,0 +1,261 @@
+[
+ {
+  "id": "husqvarna-sm-125-1999",
+  "brand": "Husqvarna",
+  "model": "SM 125",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 127,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-350-1990",
+  "brand": "Husqvarna",
+  "model": "TE 350",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "weightKg": 122,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-410-1996",
+  "brand": "Husqvarna",
+  "model": "TE 410",
+  "yearFrom": 1996,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 24,
+   "weightKg": 142,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-510-1990",
+  "brand": "Husqvarna",
+  "model": "TE 510",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 503,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-610-1990",
+  "brand": "Husqvarna",
+  "model": "TE 610",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "weightKg": 123,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 118,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-te-610-1998",
+  "brand": "Husqvarna",
+  "model": "TE 610",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 576,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 123,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 145
+  },
+  "registrations": 81,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-125-1990",
+  "brand": "Husqvarna",
+  "model": "WR 125",
+  "yearFrom": 1990,
+  "yearTo": 2002,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 102,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-250-1990",
+  "brand": "Husqvarna",
+  "model": "WR 250",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-250-1993",
+  "brand": "Husqvarna",
+  "model": "WR 250",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-250-1999",
+  "brand": "Husqvarna",
+  "model": "WR 250",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 125,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husqvarna-wr-360-1992",
+  "brand": "Husqvarna",
+  "model": "WR 360",
+  "yearFrom": 1992,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "cylinders": 1,
+   "weightKg": 125,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

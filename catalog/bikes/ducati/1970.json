@@ -1,0 +1,25 @@
+[
+ {
+  "id": "ducati-supersport-ss-1972",
+  "brand": "Ducati",
+  "model": "Supersport SS",
+  "yearFrom": 1972,
+  "yearTo": 2007,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 904,
+   "engineLayout": "v",
+   "torqueNm": 77,
+   "dryWeightKg": 198,
+   "seatHeightMm": 820
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Ducati Supersport",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Supersport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,461 @@
+[
+ {
+  "id": "gilera-dna-125-2001",
+  "brand": "Gilera",
+  "model": "DNA 125",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 137,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-dna-180-2001",
+  "brand": "Gilera",
+  "model": "DNA 180",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 182,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 137,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 118
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-fuoco-500-2007",
+  "brand": "Gilera",
+  "model": "Fuoco 500",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 1,
+   "powerKw": 30,
+   "torqueNm": 46.5,
+   "weightKg": 262,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1550,
+   "tankL": 12,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 142,
+   "priceEur": 9138
+  },
+  "registrations": 155,
+  "photo": {
+   "file": "gilera-fuoco500.webp",
+   "author": "giant mice kill rabbits",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Fuoco_500_2008_demon_black.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ジレラ・フォコ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%AC%E3%83%A9%E3%83%BB%E3%83%95%E3%82%A9%E3%82%B3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-gp-800-2008",
+  "brand": "Gilera",
+  "model": "GP 800",
+  "yearFrom": 2008,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 839,
+   "cylinders": 2,
+   "powerKw": 51,
+   "weightKg": 257,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 193
+  },
+  "registrations": 75,
+  "photo": {
+   "file": "gilera-gp800.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_GP800.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-gp-800-2009",
+  "brand": "Gilera",
+  "model": "GP 800",
+  "yearFrom": 2009,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 839,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 262,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 193,
+   "priceEur": 9448
+  },
+  "registrations": 120,
+  "photo": {
+   "file": "gilera-gp800.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_GP800.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-ice-2001",
+  "brand": "Gilera",
+  "model": "Ice",
+  "yearFrom": 2001,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "dryWeightKg": 86,
+   "seatHeightMm": 780
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Gilera Ice",
+    "url": "https://en.wikipedia.org/wiki/Gilera_Ice",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nexus-2006",
+  "brand": "Gilera",
+  "model": "Nexus",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 188,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "gilera-nexus.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Nexus_in_Fisciano_(SA).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nexus-2008",
+  "brand": "Gilera",
+  "model": "Nexus",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 183,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 125,
+   "priceEur": 5498
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "gilera-nexus.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Nexus_in_Fisciano_(SA).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nexus-500-2003",
+  "brand": "Gilera",
+  "model": "Nexus 500",
+  "yearFrom": 2003,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 459,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 216,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 165,
+   "priceEur": 6599
+  },
+  "registrations": 119,
+  "photo": {
+   "file": "gilera-nexus500.webp",
+   "author": "Museo8bits",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Nexus_500_DSC00127.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-125-2004",
+  "brand": "Gilera",
+  "model": "Runner 125",
+  "yearFrom": 2004,
+  "yearTo": 2014,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 108,
+   "priceEur": 4459
+  },
+  "registrations": 95,
+  "photo": {
+   "file": "gilera-runner125.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_125_SP.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-200-2002",
+  "brand": "Gilera",
+  "model": "Runner 200",
+  "yearFrom": 2002,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 120
+  },
+  "registrations": 174,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-200-2006",
+  "brand": "Gilera",
+  "model": "Runner 200",
+  "yearFrom": 2006,
+  "yearTo": 2012,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 145,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 120,
+   "priceEur": 4458
+  },
+  "registrations": 147,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-2000",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 2000,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 182,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 135,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 130
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-2001",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 182,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 135,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 130
+  },
+  "registrations": 63,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-stalker-2004",
+  "brand": "Gilera",
+  "model": "Stalker",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 93,
+   "wheelbaseMm": 1260,
+   "topSpeedKmh": 45
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "gilera-stalker.webp",
+   "author": "Krzysztof Maria Różański, ( Upior polnocy )",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Stalker_50-Jelonka.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

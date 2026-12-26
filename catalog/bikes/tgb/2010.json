@@ -1,0 +1,96 @@
+[
+ {
+  "id": "tgb-bellavita-125-2015",
+  "brand": "TGB",
+  "model": "Bellavita 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.99,
+   "weightKg": 149,
+   "wheelbaseMm": 1375
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tgb-express-125-2014",
+  "brand": "TGB",
+  "model": "Express 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.4,
+   "weightKg": 119,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 300,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tgb-x-motion-125-2014",
+  "brand": "TGB",
+  "model": "X-Motion 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 8.4,
+   "weightKg": 174,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 133,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "tgb-x-motion-300-2015",
+  "brand": "TGB",
+  "model": "X-Motion 300",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 263,
+   "powerKw": 17.2,
+   "weightKg": 194,
+   "wheelbaseMm": 1500,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4
+  },
+  "registrations": 27,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

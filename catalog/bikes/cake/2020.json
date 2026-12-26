@@ -1,0 +1,29 @@
+[
+ {
+  "id": "cake-kalk-2021",
+  "brand": "Cake",
+  "model": "KALK&",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1309,
+   "rangeKm": 86,
+   "topSpeedKmh": 90,
+   "priceEur": 9715
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,204 @@
+[
+ {
+  "id": "bajaj-dominar-400-2024",
+  "brand": "Bajaj",
+  "model": "Dominar 400",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "powerKw": 29.4,
+   "weightKg": 192,
+   "wheelbaseMm": 1453,
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 280,
+  "photo": {
+   "file": "bajaj-dominar400.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Dominar_400_green,_Aug_2026_04.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-freedom-125-ng04-2024",
+  "brand": "Bajaj",
+  "model": "Freedom 125 NG04",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Freedom 125 NG04",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Freedom_125_NG04",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-n125-2026",
+  "brand": "Bajaj",
+  "model": "Pulsar N125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.82,
+   "weightKg": 126,
+   "wheelbaseMm": 1290,
+   "co2GKm": 43,
+   "consumptionL100Km": 1.9
+  },
+  "registrations": 91,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-n250-2021",
+  "brand": "Bajaj",
+  "model": "Pulsar N250",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249.5,
+   "cooling": "oil",
+   "torqueNm": 21.5,
+   "seatHeightMm": 795,
+   "tankL": 14
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Pulsar N250",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Pulsar_N250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns125-2024",
+  "brand": "Bajaj",
+  "model": "Pulsar NS125",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.3,
+   "weightKg": 148,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1363,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 881,
+  "photo": {
+   "file": "bajaj-pulsarns125.webp",
+   "author": "Kolomoiskii",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_Ns_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns200-2026",
+  "brand": "Bajaj",
+  "model": "Pulsar NS200",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 200,
+   "cooling": "liquid",
+   "powerKw": 18,
+   "weightKg": 160,
+   "wheelbaseMm": 1363,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 162,
+  "photo": {
+   "file": "bajaj-pulsarns200.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Pulsar_NS200_red,_Oct_2026_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Bajaj Pulsar NS200",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Pulsar_NS200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-pulsar-ns400z-2025",
+  "brand": "Bajaj",
+  "model": "Pulsar NS400Z",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 373,
+   "powerKw": 29.4,
+   "weightKg": 249,
+   "seatHeightMm": 807,
+   "wheelbaseMm": 1344,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 354,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns400z-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ }
+]

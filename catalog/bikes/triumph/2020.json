@@ -1,0 +1,1853 @@
+[
+ {
+  "id": "triumph-bonneville-bobber-tfc-2020",
+  "brand": "Triumph",
+  "model": "Bonneville Bobber TFC",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 237,
+   "wheelbaseMm": 1510,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 177,
+   "priceEur": 22400
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-bobber-tfc-2025",
+  "brand": "Triumph",
+  "model": "Bonneville Bobber TFC",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "powerKw": 57.5,
+   "weightKg": 237,
+   "wheelbaseMm": 1510,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 179,
+   "priceEur": 22595
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-bonneville-t100-2021",
+  "brand": "Triumph",
+  "model": "Bonneville T100",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 900,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 47.8,
+   "weightKg": 228,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1450,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 172,
+   "priceEur": 13195
+  },
+  "registrations": 594,
+  "photo": {
+   "file": "triumph-bonnevillet100.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Bonneville_T100_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Bonneville T100",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Bonneville_T100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Bonneville T100 LC",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Bonneville_T100_LC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-660-2024",
+  "brand": "Triumph",
+  "model": "Daytona 660",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 201,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1425,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 216,
+   "priceEur": 10695
+  },
+  "registrations": 377,
+  "photo": {
+   "file": "triumph-daytona660.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Triumph_Daytona_660.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/daytona-660",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-daytona-moto2-765-2020",
+  "brand": "Triumph",
+  "model": "Daytona Moto2 765",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 765,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "powerKw": 95.6,
+   "torqueNm": 80,
+   "weightKg": 185,
+   "wheelbaseMm": 1379,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 253,
+   "priceEur": 21365
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "triumph-daytonamoto2765.webp",
+   "author": "Lamb Chop Rides",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_765_Daytona_Moto2.png"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona Moto2 765",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_Moto2_765",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-3-gt-2025",
+  "brand": "Triumph",
+  "model": "Rocket 3 GT",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2458,
+   "cylinders": 3,
+   "powerKw": 133.9,
+   "weightKg": 320,
+   "wheelbaseMm": 1677,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 222,
+   "priceEur": 30995
+  },
+  "registrations": 68,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-3-r-2024",
+  "brand": "Triumph",
+  "model": "Rocket 3 R",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2458,
+   "cylinders": 3,
+   "powerKw": 133.9,
+   "weightKg": 317,
+   "wheelbaseMm": 1677,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 222,
+   "priceEur": 29995
+  },
+  "registrations": 138,
+  "photo": {
+   "file": "triumph-rocket3r.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Triumph_Rocket_3_R_in_Matte_Silver_Ice,_front_right.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-rocket-3-tfc-2020",
+  "brand": "Triumph",
+  "model": "Rocket 3 TFC",
+  "yearFrom": 2020,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 2458,
+   "cylinders": 3,
+   "powerKw": 133.9,
+   "weightKg": 316,
+   "wheelbaseMm": 1680,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 222,
+   "priceEur": 33900
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-1200-x-2023",
+  "brand": "Triumph",
+  "model": "Scrambler 1200 X",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "powerKw": 66.2,
+   "weightKg": 228,
+   "wheelbaseMm": 1525,
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 176,
+   "priceEur": 16945
+  },
+  "registrations": 123,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-400-x-2024",
+  "brand": "Triumph",
+  "model": "Scrambler 400 X",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 29.4,
+   "weightKg": 179,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1418,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 145,
+   "priceEur": 7095
+  },
+  "registrations": 1081,
+  "photo": {
+   "file": "triumph-scrambler400x.webp",
+   "author": "Rouv1505",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph-Scrambler-400-X.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Scrambler 400 X",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Scrambler_400_X",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-400-xc-2025",
+  "brand": "Triumph",
+  "model": "Scrambler 400 XC",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "powerKw": 29.4,
+   "weightKg": 186,
+   "wheelbaseMm": 1418,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 145,
+   "priceEur": 8345
+  },
+  "registrations": 155,
+  "photo": {
+   "file": "triumph-scrambler400xc.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Scrambler_400_XC_2027.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-scrambler-900-2020",
+  "brand": "Triumph",
+  "model": "Scrambler 900",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 900,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 47.8,
+   "weightKg": 223,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1445,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 164,
+   "priceEur": 12645
+  },
+  "registrations": 395,
+  "photo": {
+   "file": "triumph-scrambler900.webp",
+   "author": "Vauxford",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Triumph_Scrambler_900.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Scrambler",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/scrambler-900",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-400-2024",
+  "brand": "Triumph",
+  "model": "Speed 400",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 29.4,
+   "weightKg": 170,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1377,
+   "tankL": 13,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 145,
+   "priceEur": 6395
+  },
+  "registrations": 1256,
+  "photo": {
+   "file": "triumph-speed400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_400.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Speed 400",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Speed_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1200-rr-2022",
+  "brand": "Triumph",
+  "model": "Speed Triple 1200 RR",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 132.4,
+   "weightKg": 199,
+   "wheelbaseMm": 1439,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 245,
+   "priceEur": 23150
+  },
+  "registrations": 135,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1200-rs-2021",
+  "brand": "Triumph",
+  "model": "Speed Triple 1200 RS",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 132.4,
+   "weightKg": 198,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1445,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 245,
+   "priceEur": 20350
+  },
+  "registrations": 402,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/speed-triple-1200-rs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-1200-rx-2025",
+  "brand": "Triumph",
+  "model": "Speed Triple 1200 RX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 134.6,
+   "weightKg": 199,
+   "wheelbaseMm": 1445,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 270,
+   "priceEur": 23995
+  },
+  "registrations": 35,
+  "photo": {
+   "file": "triumph-speedtriple1200rx.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_Triple_1200_RX_Brno_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-twin-1200-2025",
+  "brand": "Triumph",
+  "model": "Speed Twin 1200",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77.2,
+   "weightKg": 216,
+   "wheelbaseMm": 1413,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 209,
+   "priceEur": 16945
+  },
+  "registrations": 99,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Twin 1200",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_1200",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-twin-1200-rs-2025",
+  "brand": "Triumph",
+  "model": "Speed Twin 1200 RS",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "powerKw": 77.2,
+   "weightKg": 216,
+   "wheelbaseMm": 1414,
+   "co2GKm": 104,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 209,
+   "priceEur": 19095
+  },
+  "registrations": 90,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-twin-900-2022",
+  "brand": "Triumph",
+  "model": "Speed Twin 900",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 900,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 47.8,
+   "weightKg": 216,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1450,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 177,
+   "priceEur": 11445
+  },
+  "registrations": 939,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Twin 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/speed-twin-900",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-765-moto2-2023",
+  "brand": "Triumph",
+  "model": "Street Triple 765 Moto2",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 765,
+   "cylinders": 3,
+   "powerKw": 95.6,
+   "weightKg": 188,
+   "wheelbaseMm": 1397,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 235,
+   "priceEur": 17795
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-rs-2023",
+  "brand": "Triumph",
+  "model": "Street Triple RS",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 765,
+   "cylinders": 3,
+   "powerKw": 95.6,
+   "weightKg": 188,
+   "seatHeightMm": 836,
+   "wheelbaseMm": 1399,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 235,
+   "priceEur": 14795
+  },
+  "registrations": 1095,
+  "photo": {
+   "file": "triumph-streettriplers.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Street_Triple_798_RS.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/street-triple-rs-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-rx-2025",
+  "brand": "Triumph",
+  "model": "Street Triple RX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 765,
+   "cylinders": 3,
+   "powerKw": 95.6,
+   "weightKg": 188,
+   "wheelbaseMm": 1397,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 235,
+   "priceEur": 15895
+  },
+  "registrations": 100,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-triple-s-2020",
+  "brand": "Triumph",
+  "model": "Street Triple S",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 187,
+   "wheelbaseMm": 1410,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 182,
+   "priceEur": 10200
+  },
+  "registrations": 264,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-street-twin-2021",
+  "brand": "Triumph",
+  "model": "Street Twin",
+  "yearFrom": 2021,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 900,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 47.8,
+   "weightKg": 216,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1450,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 170,
+   "priceEur": 10589
+  },
+  "registrations": 480,
+  "photo": {
+   "file": "triumph-streettwin.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Triumph_Street_Twin_in_Athens_on_9-21-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Twin 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/street-twin",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tf-250-e-2025",
+  "brand": "Triumph",
+  "model": "TF 250-E",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 117,
+   "wheelbaseMm": 1498,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 92,
+   "priceEur": 11395
+  },
+  "registrations": 87,
+  "photo": {
+   "file": "triumph-tf250e.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_TF_250-E_EICMA_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tf-450-e-2025",
+  "brand": "Triumph",
+  "model": "TF 450-E",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "cylinders": 1,
+   "weightKg": 119,
+   "wheelbaseMm": 1498,
+   "co2GKm": 69,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 102,
+   "priceEur": 11995
+  },
+  "registrations": 85,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thruxton-400-2026",
+  "brand": "Triumph",
+  "model": "Thruxton 400",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "powerKw": 30.9,
+   "weightKg": 176,
+   "wheelbaseMm": 1376,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-thruxton-rs-2020",
+  "brand": "Triumph",
+  "model": "Thruxton RS",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1200,
+   "cylinders": 2,
+   "powerKw": 77.2,
+   "weightKg": 216,
+   "wheelbaseMm": 1415,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 217,
+   "priceEur": 19595
+  },
+  "registrations": 157,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1200-gt-2022",
+  "brand": "Triumph",
+  "model": "Tiger 1200 GT",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 110.4,
+   "weightKg": 240,
+   "wheelbaseMm": 1560,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 202,
+   "priceEur": 20699
+  },
+  "registrations": 37,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1200-gt-explorer-2022",
+  "brand": "Triumph",
+  "model": "Tiger 1200 GT Explorer",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 110.4,
+   "weightKg": 255,
+   "wheelbaseMm": 1560,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 202,
+   "priceEur": 25895
+  },
+  "registrations": 298,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1200-gt-pro-2022",
+  "brand": "Triumph",
+  "model": "Tiger 1200 GT Pro",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 110.4,
+   "weightKg": 245,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1560,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 202,
+   "priceEur": 23799
+  },
+  "registrations": 543,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-gt-pro-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1200-rally-explorer-2022",
+  "brand": "Triumph",
+  "model": "Tiger 1200 Rally Explorer",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 110.4,
+   "weightKg": 261,
+   "wheelbaseMm": 1560,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 202,
+   "priceEur": 27095
+  },
+  "registrations": 238,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-1200-rally-pro-2022",
+  "brand": "Triumph",
+  "model": "Tiger 1200 Rally Pro",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1160,
+   "cylinders": 3,
+   "powerKw": 110.4,
+   "weightKg": 249,
+   "seatHeightMm": 875,
+   "wheelbaseMm": 1560,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 202,
+   "priceEur": 24750
+  },
+  "registrations": 303,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-rally-pro-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-850-sport-2021",
+  "brand": "Triumph",
+  "model": "Tiger 850 Sport",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 62.5,
+   "weightKg": 216,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1556,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 180,
+   "priceEur": 12900
+  },
+  "registrations": 335,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-850-sport",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-gt-2020",
+  "brand": "Triumph",
+  "model": "Tiger 900 GT",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 216,
+   "wheelbaseMm": 1556,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 193,
+   "priceEur": 14975
+  },
+  "registrations": 506,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-gt-2024",
+  "brand": "Triumph",
+  "model": "Tiger 900 GT",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 79.5,
+   "weightKg": 219,
+   "wheelbaseMm": 1556,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 193,
+   "priceEur": 18639
+  },
+  "registrations": 108,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-gt-pro-2020",
+  "brand": "Triumph",
+  "model": "Tiger 900 GT Pro",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 216,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1556,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 193,
+   "priceEur": 17100
+  },
+  "registrations": 1262,
+  "photo": {
+   "file": "triumph-tiger900gtpro.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900_GT_Pro_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-900-gt-pro-2020",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-gt-pro-2024",
+  "brand": "Triumph",
+  "model": "Tiger 900 GT Pro",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 79.5,
+   "weightKg": 222,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1556,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 193,
+   "priceEur": 18495
+  },
+  "registrations": 1173,
+  "photo": {
+   "file": "triumph-tiger900gtpro.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900_GT_Pro_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-900-gt-pro-2024",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-rally-2020",
+  "brand": "Triumph",
+  "model": "Tiger 900 Rally",
+  "yearFrom": 2020,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 216,
+   "wheelbaseMm": 1551,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 193,
+   "priceEur": 16100
+  },
+  "registrations": 223,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-rally-pro-2020",
+  "brand": "Triumph",
+  "model": "Tiger 900 Rally Pro",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 70,
+   "weightKg": 216,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1551,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 193,
+   "priceEur": 17700
+  },
+  "registrations": 839,
+  "photo": {
+   "file": "triumph-tiger900rallypro.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900_Rally_Pro.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-900-rally-pro-2020",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-900-rally-pro-2024",
+  "brand": "Triumph",
+  "model": "Tiger 900 Rally Pro",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 888,
+   "cylinders": 3,
+   "powerKw": 79.5,
+   "weightKg": 228,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1551,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 193,
+   "priceEur": 19395
+  },
+  "registrations": 593,
+  "photo": {
+   "file": "triumph-tiger900rallypro.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900_Rally_Pro.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/tiger-900-rally-pro-2024",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-sport-660-2022",
+  "brand": "Triumph",
+  "model": "Tiger Sport 660",
+  "yearFrom": 2022,
+  "yearTo": 2025,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 3,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 59.6,
+   "torqueNm": 64,
+   "weightKg": 206,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1418,
+   "tankL": 17.2,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 196,
+   "priceEur": 10495
+  },
+  "registrations": 1670,
+  "photo": {
+   "file": "triumph-tigersport660.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Triumph_Tiger_Sport_660.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger Sport 660",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Sport_660",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-sport-660-2026",
+  "brand": "Triumph",
+  "model": "Tiger Sport 660",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 3,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "weightKg": 211,
+   "wheelbaseMm": 1418,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 203,
+   "priceEur": 11145
+  },
+  "registrations": 225,
+  "photo": {
+   "file": "triumph-tigersport660.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Triumph_Tiger_Sport_660.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger Sport 660",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Sport_660",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tiger-sport-800-2025",
+  "brand": "Triumph",
+  "model": "Tiger Sport 800",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 84,
+   "weightKg": 213,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1424,
+   "tankL": 18.6,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 219,
+   "priceEur": 13395
+  },
+  "registrations": 633,
+  "photo": {
+   "file": "triumph-tigersport800.webp",
+   "author": "Rootberto",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_Sport_800.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger Sport 800",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Sport_800",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-tracker-400-2026",
+  "brand": "Triumph",
+  "model": "Tracker 400",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 398,
+   "cylinders": 1,
+   "powerKw": 30.9,
+   "weightKg": 173,
+   "wheelbaseMm": 1371,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 160,
+   "priceEur": 7295
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trident-660-2021",
+  "brand": "Triumph",
+  "model": "Trident 660",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 59.6,
+   "weightKg": 189,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1401,
+   "tankL": 14,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 196,
+   "priceEur": 9145
+  },
+  "registrations": 2793,
+  "photo": {
+   "file": "triumph-trident660.webp",
+   "author": "PackMecEng",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Triumph_Trident_660.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Trident",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Trident",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Trident 660",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Trident_660",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-trident-800-2026",
+  "brand": "Triumph",
+  "model": "Trident 800",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 3,
+   "powerKw": 84.6,
+   "weightKg": 198,
+   "wheelbaseMm": 1402,
+   "co2GKm": 109,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 219,
+   "priceEur": 10945
+  },
+  "registrations": 188,
+  "photo": {
+   "file": "triumph-trident800.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_800_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

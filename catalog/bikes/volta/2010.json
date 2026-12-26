@@ -1,0 +1,60 @@
+[
+ {
+  "id": "volta-bcn-2016",
+  "brand": "Volta",
+  "model": "BCN",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1450,
+   "rangeKm": 93,
+   "priceEur": 9065
+  },
+  "registrations": 43,
+  "photo": {
+   "file": "volta-bcn.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volta_BCN_City_2016_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "volta-motorbikes-2019",
+  "brand": "Volta",
+  "model": "MOTORBIKES",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1450,
+   "rangeKm": 84
+  },
+  "registrations": 43,
+  "photo": {
+   "file": "volta-motorbikes.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volta_Motorbikes_a.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "can-am-ryker-600-2019",
+  "brand": "Can-Am",
+  "model": "Ryker 600",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "powerKw": 37.3,
+   "weightKg": 285,
+   "wheelbaseMm": 1709,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5
+  },
+  "registrations": 94,
+  "photo": {
+   "file": "canam-ryker600.webp",
+   "author": "Tjhiggin",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Can-Am_Ryker_600.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "can-am-ryker-900-2019",
+  "brand": "Can-Am",
+  "model": "Ryker 900",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "engineLayout": "inline",
+   "powerKw": 61.1,
+   "weightKg": 295,
+   "seatHeightMm": 599,
+   "wheelbaseMm": 1709,
+   "tankL": 20,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2
+  },
+  "registrations": 117,
+  "photo": {
+   "file": "canam-ryker900.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Can-Am_Ryker_Sport_900_ACE_-_1.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Can-Am Ryker",
+    "url": "https://fr.wikipedia.org/wiki/Can-Am_Ryker",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "can-am-ryker-rally-2019",
+  "brand": "Can-Am",
+  "model": "Ryker Rally",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 899,
+   "powerKw": 61.1,
+   "weightKg": 312,
+   "wheelbaseMm": 1709,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "can-am-spyder-f3-2015",
+  "brand": "Can-Am",
+  "model": "Spyder F3",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1330,
+   "powerKw": 83,
+   "weightKg": 428,
+   "wheelbaseMm": 1709,
+   "co2GKm": 155,
+   "consumptionL100Km": 6.7
+  },
+  "registrations": 256,
+  "photo": {
+   "file": "canam-spyderf3.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Can-Am_Spyder_F3-S.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "can-am-spyder-rt-2016",
+  "brand": "Can-Am",
+  "model": "Spyder RT",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1330,
+   "powerKw": 85,
+   "weightKg": 498,
+   "wheelbaseMm": 1709,
+   "co2GKm": 155,
+   "consumptionL100Km": 6.7
+  },
+  "registrations": 208,
+  "photo": {
+   "file": "canam-spyderrt.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Can-Am_Spyder_RT_Limited.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

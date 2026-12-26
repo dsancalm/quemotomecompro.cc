@@ -1,0 +1,141 @@
+[
+ {
+  "id": "gilera-fuoco-500-lt-2014",
+  "brand": "Gilera",
+  "model": "Fuoco 500 LT",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "powerKw": 29.5,
+   "weightKg": 262,
+   "wheelbaseMm": 1550,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 310,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nexus-125-2015",
+  "brand": "Gilera",
+  "model": "Nexus 125",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 183,
+   "wheelbaseMm": 1515
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-nexus-300-2015",
+  "brand": "Gilera",
+  "model": "Nexus 300",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 16.1,
+   "weightKg": 188,
+   "wheelbaseMm": 1515
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-125-2015",
+  "brand": "Gilera",
+  "model": "Runner 125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 145,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 108,
+   "priceEur": 1175
+  },
+  "registrations": 38,
+  "photo": {
+   "file": "gilera-runner125.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_125_SP.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-2013",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 2013,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 198,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 145,
+   "wheelbaseMm": 1340,
+   "priceEur": 4599
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

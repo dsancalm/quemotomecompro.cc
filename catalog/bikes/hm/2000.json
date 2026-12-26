@@ -1,0 +1,256 @@
+[
+ {
+  "id": "hm-f-230-2004",
+  "brand": "HM",
+  "model": "F 230",
+  "yearFrom": 2004,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 223,
+   "cylinders": 1,
+   "powerKw": 14,
+   "weightKg": 118,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-250-2004",
+  "brand": "HM",
+  "model": "F 250",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 114,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-250-2006",
+  "brand": "HM",
+  "model": "F 250",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 107,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2002",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2002,
+  "yearTo": 2002,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 38,
+   "weightKg": 115,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2003",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2003,
+  "yearTo": 2003,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 122,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2004",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 115,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2006",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2006,
+  "yearTo": 2006,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 127,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 38,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2007",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2007,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 132,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-f-450-2008",
+  "brand": "HM",
+  "model": "F 450",
+  "yearFrom": 2008,
+  "yearTo": 2008,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 114,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-fj-2009",
+  "brand": "HM",
+  "model": "FJ",
+  "yearFrom": 2009,
+  "yearTo": 2011,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 21,
+   "weightKg": 116,
+   "wheelbaseMm": 1490,
+   "priceEur": 8989
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "hm-hf-450-2008",
+  "brand": "HM",
+  "model": "HF 450",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 18,
+   "weightKg": 132,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

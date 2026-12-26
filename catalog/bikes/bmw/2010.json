@@ -1,26 +1,2184 @@
 [
-  {
-    "id": "bmw-r-1250-gs-2018",
-    "brand": "BMW",
-    "model": "R 1250 GS",
-    "yearFrom": 2018,
-    "yearTo": 2024,
-    "category": "adventure",
-    "fuel": "gasoline",
-    "specs": {
-      "displacementCc": 1254,
-      "cylinders": 2,
-      "weightKg": 249,
-      "wheelbaseMm": 1510,
-      "topSpeedKmh": 219
-    },
-    "registrations": 3116,
-    "sources": [
-      {
-        "name": "RDW Open Data (Gekentekende voertuigen)",
-        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-        "license": "PDM-1.0"
-      }
-    ]
-  }
+ {
+  "id": "bmw-c-400-gt-2019",
+  "brand": "BMW",
+  "model": "C 400 GT",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "powerKw": 25,
+   "weightKg": 214,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1565,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 139,
+   "priceEur": 10955
+  },
+  "registrations": 7137,
+  "photo": {
+   "file": "bmw-c400gt.webp",
+   "author": "Kaule79",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C_400_GT_-_Javagr%C3%BCn_metallic.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW C 400 GT",
+    "url": "https://de.wikipedia.org/wiki/BMW_C_400_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c-400-x-2018",
+  "brand": "BMW",
+  "model": "C 400 X",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 350,
+   "cylinders": 1,
+   "powerKw": 25,
+   "weightKg": 206,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1560,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 139,
+   "priceEur": 9894
+  },
+  "registrations": 4863,
+  "photo": {
+   "file": "bmw-c400x.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW C 400 X",
+    "url": "https://de.wikipedia.org/wiki/BMW_C_400_X",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c-600-sport-2012",
+  "brand": "BMW",
+  "model": "C 600 Sport",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "torqueNm": 66.4,
+   "weightKg": 249,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1605,
+   "tankL": 16,
+   "topSpeedKmh": 175,
+   "priceEur": 13157
+  },
+  "registrations": 593,
+  "photo": {
+   "file": "bmw-c600sport.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C600_Sport_2023-08-02.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW C600 Sport and C650GT",
+    "url": "https://en.wikipedia.org/wiki/BMW_C600_Sport_and_C650GT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW C 600 Sport",
+    "url": "https://de.wikipedia.org/wiki/BMW_C_600_Sport",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c600-sport",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c-650-gt-2012",
+  "brand": "BMW",
+  "model": "C 650 GT",
+  "yearFrom": 2012,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 44,
+   "weightKg": 261,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1595,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 175,
+   "priceEur": 13442
+  },
+  "registrations": 3298,
+  "photo": {
+   "file": "bmw-c650gt.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-05_BMW_C650GT.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW C 650 GT",
+    "url": "https://de.wikipedia.org/wiki/BMW_C_650_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c-650-sport-2015",
+  "brand": "BMW",
+  "model": "C 650 Sport",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 647,
+   "cylinders": 2,
+   "powerKw": 44,
+   "weightKg": 249,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1600,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 177,
+   "priceEur": 13497
+  },
+  "registrations": 4810,
+  "photo": {
+   "file": "bmw-c650sport.webp",
+   "author": "Jakub \"Flyz1\" Maciejewski",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C650_Sport_(MSP16)-resized.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c-650-sport-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-c-evolution-2014",
+  "brand": "BMW",
+  "model": "C evolution",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "finalDrive": "belt",
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1610,
+   "rangeKm": 160,
+   "topSpeedKmh": 129,
+   "priceEur": 16054
+  },
+  "registrations": 953,
+  "photo": {
+   "file": "bmw-cevolution.webp",
+   "author": "Bergfalke2",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C_Evolution_2014-05-25.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW C evolution",
+    "url": "https://fr.wikipedia.org/wiki/BMW_C_evolution",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c-evolution",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-700-gs-2012",
+  "brand": "BMW",
+  "model": "F 700 GS",
+  "yearFrom": 2012,
+  "yearTo": 2018,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 55,
+   "weightKg": 209,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1590,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 192,
+   "priceEur": 10977
+  },
+  "registrations": 3370,
+  "photo": {
+   "file": "bmw-f700gs.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F700GS_Polizia.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 700 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_700_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/f-700-gs-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-750-gs-2018",
+  "brand": "BMW",
+  "model": "F 750 GS",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 57,
+   "torqueNm": 83,
+   "weightKg": 227,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1559,
+   "tankL": 15,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 190,
+   "priceEur": 13151
+  },
+  "registrations": 6583,
+  "photo": {
+   "file": "bmw-f750gs.webp",
+   "author": "Stuetze9",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_750_GS,_Baujahr_2018,_drei_Farbvarianten_(16.07.2019).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F750GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_F750GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 750 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_750_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-gs-adventure-2013",
+  "brand": "BMW",
+  "model": "F 800 GS Adventure",
+  "yearFrom": 2013,
+  "yearTo": 2019,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 63,
+   "weightKg": 229,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1590,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 193,
+   "priceEur": 15837
+  },
+  "registrations": 1538,
+  "photo": {
+   "file": "bmw-f800gsadventure.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_800_GS_Adventure_2013.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 800 GS Adventure",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_GS_Adventure",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-800-gt-2013",
+  "brand": "BMW",
+  "model": "F 800 GT",
+  "yearFrom": 2013,
+  "yearTo": 2020,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 798,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 66,
+   "torqueNm": 86,
+   "weightKg": 214,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1520,
+   "tankL": 15,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 224,
+   "priceEur": 13451
+  },
+  "registrations": 1975,
+  "photo": {
+   "file": "bmw-f800gt.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_800_GT_2013.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F800GT",
+    "url": "https://en.wikipedia.org/wiki/BMW_F800GT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 800 GT",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_800_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-850-gs-2018",
+  "brand": "BMW",
+  "model": "F 850 GS",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 70,
+   "torqueNm": 92,
+   "weightKg": 233,
+   "seatHeightMm": 860,
+   "wheelbaseMm": 1593,
+   "tankL": 15,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 210,
+   "priceEur": 16525
+  },
+  "registrations": 4907,
+  "photo": {
+   "file": "bmw-f850gs.webp",
+   "author": "Stuetze9",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_850_GS,_Baujahr_2018_(2019-04-14).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F850GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_F850GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 850 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_850_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 850 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_850_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW F850 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_F850_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-850-gs-adventure-2019",
+  "brand": "BMW",
+  "model": "F 850 GS Adventure",
+  "yearFrom": 2019,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 853,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 248,
+   "seatHeightMm": 875,
+   "wheelbaseMm": 1593,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 197,
+   "priceEur": 18151
+  },
+  "registrations": 2396,
+  "photo": {
+   "file": "bmw-f850gsadventure.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F850GS_Adventure_Rallye_2020.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/f-850-gs-adventure",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-900-r-2019",
+  "brand": "BMW",
+  "model": "F 900 R",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 895,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 77,
+   "weightKg": 211,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1518,
+   "tankL": 13,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 216,
+   "priceEur": 11834
+  },
+  "registrations": 7409,
+  "photo": {
+   "file": "bmw-f900r.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F900R_Motosalon_Brno_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F900R",
+    "url": "https://en.wikipedia.org/wiki/BMW_F900R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW F 900 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_F_900_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 900 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_900_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW F900R",
+    "url": "https://es.wikipedia.org/wiki/BMW_F900R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-f-900-xr-2019",
+  "brand": "BMW",
+  "model": "F 900 XR",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 895,
+   "cylinders": 2,
+   "powerKw": 77,
+   "weightKg": 219,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1530,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 216,
+   "priceEur": 16255
+  },
+  "registrations": 6099,
+  "photo": {
+   "file": "bmw-f900xr.webp",
+   "author": "Lothar Spurzem",
+   "license": "CC-BY-SA-3.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_900_XR,_Heck_(2024-05-04_Sp_ret).JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/f-900-xr",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-310-gs-2017",
+  "brand": "BMW",
+  "model": "G 310 GS",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 313,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 25,
+   "torqueNm": 28,
+   "weightKg": 175,
+   "seatHeightMm": 835,
+   "wheelbaseMm": 1420,
+   "tankL": 11,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 143,
+   "priceEur": 6705
+  },
+  "registrations": 2595,
+  "photo": {
+   "file": "bmw-g310gs.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G310_GS_2023-04.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW G 310 GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_G_310_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW G 310 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_G_310_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-310-r-2017",
+  "brand": "BMW",
+  "model": "G 310 R",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 313,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 25,
+   "torqueNm": 28,
+   "weightKg": 159,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1380,
+   "tankL": 11,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 143,
+   "priceEur": 5649
+  },
+  "registrations": 2323,
+  "photo": {
+   "file": "bmw-g310r.webp",
+   "author": "Erluw",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G_310_R.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW G 310 R",
+    "url": "https://en.wikipedia.org/wiki/BMW_G_310_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-g-650-gs-2011",
+  "brand": "BMW",
+  "model": "G 650 GS",
+  "yearFrom": 2011,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 652,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "torqueNm": 60,
+   "weightKg": 192,
+   "dryWeightKg": 175,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "tankL": 14,
+   "topSpeedKmh": 170,
+   "priceEur": 8399
+  },
+  "registrations": 635,
+  "photo": {
+   "file": "bmw-g650gs.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G_650_GS_Modell_2013.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW G650GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_G650GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW G 650 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_G_650_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW G 650 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_G_650_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-hp4-2012",
+  "brand": "BMW",
+  "model": "HP4",
+  "yearFrom": 2012,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 142,
+   "weightKg": 199,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 299,
+   "priceEur": 27498
+  },
+  "registrations": 83,
+  "photo": {
+   "file": "bmw-hp4.webp",
+   "author": "Klaus Nahr",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_HP4.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW HP4 Race",
+    "url": "https://en.wikipedia.org/wiki/BMW_HP4_Race",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW HP4",
+    "url": "https://de.wikipedia.org/wiki/BMW_HP4",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1600-b-2017",
+  "brand": "BMW",
+  "model": "K 1600 B",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1649,
+   "cylinders": 6,
+   "powerKw": 118,
+   "weightKg": 336,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1620,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 200,
+   "priceEur": 31715
+  },
+  "registrations": 490,
+  "photo": {
+   "file": "bmw-k1600b.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1600B_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/k-1600-b",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1600-gt-2011",
+  "brand": "BMW",
+  "model": "K 1600 GT",
+  "yearFrom": 2011,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1649,
+   "cylinders": 6,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 118,
+   "weightKg": 334,
+   "dryWeightKg": 295,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1620,
+   "tankL": 24,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 250,
+   "priceEur": 28761
+  },
+  "registrations": 2330,
+  "photo": {
+   "file": "bmw-k1600gt.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_K_1600_GT_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1600",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW K 1600 GT/GTL",
+    "url": "https://fr.wikipedia.org/wiki/BMW_K_1600_GT%2FGTL",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 1600 GT",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_1600_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-k-1600-gtl-2010",
+  "brand": "BMW",
+  "model": "K 1600 GTL",
+  "yearFrom": 2010,
+  "yearTo": 2026,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1649,
+   "cylinders": 6,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
+   "powerKw": 118,
+   "weightKg": 350,
+   "seatHeightMm": 750,
+   "wheelbaseMm": 1620,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 220,
+   "priceEur": 28960
+  },
+  "registrations": 1445,
+  "photo": {
+   "file": "bmw-k1600gtl.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Exiting_on_Grey_BMW_K1600GTL_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K1600",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/k-1600-gtl",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-2010",
+  "brand": "BMW",
+  "model": "R 1200 GS",
+  "yearFrom": 2010,
+  "yearTo": 2012,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 229,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 215,
+   "priceEur": 18148
+  },
+  "registrations": 1729,
+  "photo": {
+   "file": "bmw-r1200gs.webp",
+   "author": "Michael Kramer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS K25",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_K25",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-gs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-2013",
+  "brand": "BMW",
+  "model": "R 1200 GS",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "weightKg": 238,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 219,
+   "priceEur": 20168
+  },
+  "registrations": 5616,
+  "photo": {
+   "file": "bmw-r1200gs.webp",
+   "author": "Michael Kramer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS K50",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_K50",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-2017",
+  "brand": "BMW",
+  "model": "R 1200 GS",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "weightKg": 244,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1507,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 219,
+   "priceEur": 22081
+  },
+  "registrations": 4364,
+  "photo": {
+   "file": "bmw-r1200gs.webp",
+   "author": "Michael Kramer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 GS",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS K50",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_K50",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-gs-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-adventure-2010",
+  "brand": "BMW",
+  "model": "R 1200 GS Adventure",
+  "yearFrom": 2010,
+  "yearTo": 2013,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 256,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 203,
+   "priceEur": 20931
+  },
+  "registrations": 1778,
+  "photo": {
+   "file": "bmw-r1200gsadventure.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS Adventure K255",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_Adventure_K255",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-gs-adventure-2014",
+  "brand": "BMW",
+  "model": "R 1200 GS Adventure",
+  "yearFrom": 2014,
+  "yearTo": 2019,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "weightKg": 260,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1510,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 213,
+   "priceEur": 24154
+  },
+  "registrations": 7915,
+  "photo": {
+   "file": "bmw-r1200gsadventure.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 GS Adventure K51",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_GS_Adventure_K51",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-r-2015",
+  "brand": "BMW",
+  "model": "R 1200 R",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "weightKg": 231,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1515,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 230,
+   "priceEur": 17364
+  },
+  "registrations": 1492,
+  "photo": {
+   "file": "bmw-r1200r.webp",
+   "author": "Jeffrey M Dean",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_bmw_r1200r.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200R",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 1200 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_1200_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 R K53",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_R_K53",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-r-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-rs-2015",
+  "brand": "BMW",
+  "model": "R 1200 RS",
+  "yearFrom": 2015,
+  "yearTo": 2019,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "torqueNm": 125,
+   "weightKg": 236,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1540,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 228,
+   "priceEur": 18791
+  },
+  "registrations": 1605,
+  "photo": {
+   "file": "bmw-r1200rs.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200RS_front.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200RS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-rs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1200-rt-2014",
+  "brand": "BMW",
+  "model": "R 1200 RT",
+  "yearFrom": 2014,
+  "yearTo": 2021,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 92,
+   "torqueNm": 120,
+   "weightKg": 274,
+   "dryWeightKg": 229,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1490,
+   "tankL": 25,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 225,
+   "priceEur": 23900
+  },
+  "registrations": 3972,
+  "photo": {
+   "file": "bmw-r1200rt.webp",
+   "author": "Sebastian Koppehel",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:German_Red_Cross_BMW_R_1200_RT_(K52)_at_Hamburg_Marathon_2019_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200RT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 RT K52",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_RT_K52",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW R1200 RT",
+    "url": "https://es.wikipedia.org/wiki/BMW_R1200_RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-rt-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1250-gs-2018",
+  "brand": "BMW",
+  "model": "R 1250 GS",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1254,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 100,
+   "torqueNm": 143,
+   "weightKg": 249,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1514,
+   "tankL": 20,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 219,
+   "priceEur": 26315
+  },
+  "registrations": 11879,
+  "photo": {
+   "file": "bmw-r1250gs.webp",
+   "author": "Lothar Spurzem",
+   "license": "CC-BY-SA-3.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_GS_(2024-04-29_Sp).JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1250GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1250GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1250 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1250_GS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1250-gs-adventure-2018",
+  "brand": "BMW",
+  "model": "R 1250 GS Adventure",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1254,
+   "cylinders": 2,
+   "powerKw": 100,
+   "weightKg": 268,
+   "seatHeightMm": 890,
+   "wheelbaseMm": 1504,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 213,
+   "priceEur": 27661
+  },
+  "registrations": 12013,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1250-gs-adventure",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1250-r-2019",
+  "brand": "BMW",
+  "model": "R 1250 R",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1254,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 100,
+   "weightKg": 239,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1515,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 230,
+   "priceEur": 20939
+  },
+  "registrations": 1166,
+  "photo": {
+   "file": "bmw-r1250r.webp",
+   "author": "Riddler3123",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_R_.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1250 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1250_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1250-r-2023",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1250-rs-2019",
+  "brand": "BMW",
+  "model": "R 1250 RS",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1254,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 100,
+   "torqueNm": 142.4,
+   "weightKg": 243,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1530,
+   "tankL": 18,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 228,
+   "priceEur": 21492
+  },
+  "registrations": 1844,
+  "photo": {
+   "file": "bmw-r1250rs.webp",
+   "author": "Lothar Spurzem",
+   "license": "CC-BY-SA-3.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_RS,_re._Seite_(2024-04-29_Sp).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1250RS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1250RS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1250 RS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1250_RS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-1250-rt-2018",
+  "brand": "BMW",
+  "model": "R 1250 RT",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1254,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 100,
+   "weightKg": 279,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1490,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 225,
+   "priceEur": 27389
+  },
+  "registrations": 5584,
+  "photo": {
+   "file": "bmw-r1250rt.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:06-2024_BMW_R1250_RT_front.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1250 RT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1250_RT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1250-rt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-ninet-2014",
+  "brand": "BMW",
+  "model": "R nineT",
+  "yearFrom": 2014,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "torqueNm": 100.7,
+   "weightKg": 222,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1490,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 217,
+   "priceEur": 17304
+  },
+  "registrations": 2209,
+  "photo": {
+   "file": "bmw-rninet.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_nineT_(2014).png"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R nineT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R nineT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-ninet-pure-2017",
+  "brand": "BMW",
+  "model": "R nineT Pure",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 219,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1490,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 217,
+   "priceEur": 16241
+  },
+  "registrations": 920,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-ninet-pure",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-ninet-racer-2017",
+  "brand": "BMW",
+  "model": "R nineT Racer",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "powerKw": 81,
+   "weightKg": 220,
+   "wheelbaseMm": 1495,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 217,
+   "priceEur": 16520
+  },
+  "registrations": 259,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-ninet-scrambler-2016",
+  "brand": "BMW",
+  "model": "R nineT Scrambler",
+  "yearFrom": 2016,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 220,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1530,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 217,
+   "priceEur": 16278
+  },
+  "registrations": 1850,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R nineT Scrambler",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_nineT_Scrambler",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-r-ninet-urban-g-s-2017",
+  "brand": "BMW",
+  "model": "R nineT Urban G/S",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1170,
+   "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 221,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1530,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 217,
+   "priceEur": 16700
+  },
+  "registrations": 864,
+  "photo": {
+   "file": "bmw-rnineturbangs.webp",
+   "author": "Peter Campbell",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_Nine_T_Urban_GS_motorcycle.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R nineT Urban G/S",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_nineT_Urban_G%2FS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-s-1000-r-2014",
+  "brand": "BMW",
+  "model": "S 1000 R",
+  "yearFrom": 2014,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 121,
+   "torqueNm": 112,
+   "weightKg": 205,
+   "seatHeightMm": 814,
+   "wheelbaseMm": 1450,
+   "tankL": 17.5,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 255,
+   "priceEur": 17718
+  },
+  "registrations": 2088,
+  "photo": {
+   "file": "bmw-s1000r.webp",
+   "author": "dzejdzej",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000R_(K47).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW S1000R",
+    "url": "https://en.wikipedia.org/wiki/BMW_S1000R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW S 1000 R",
+    "url": "https://fr.wikipedia.org/wiki/BMW_S_1000_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW S 1000 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bmw-s-1000-rr-2019",
+  "brand": "BMW",
+  "model": "S 1000 RR",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 154,
+   "weightKg": 197,
+   "seatHeightMm": 832,
+   "wheelbaseMm": 1457,
+   "co2GKm": 149,
+   "consumptionL100Km": 6.5,
+   "topSpeedKmh": 306,
+   "priceEur": 23725
+  },
+  "registrations": 2328,
+  "photo": {
+   "file": "bmw-s1000rr.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000RR_right.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW S1000RR",
+    "url": "https://en.wikipedia.org/wiki/BMW_S1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW S 1000 RR",
+    "url": "https://fr.wikipedia.org/wiki/BMW_S_1000_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/s-1000-rr",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "bmw-s-1000-xr-2015",
+  "brand": "BMW",
+  "model": "S 1000 XR",
+  "yearFrom": 2015,
+  "yearTo": 2023,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 999,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 121,
+   "weightKg": 228,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1555,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
+   "topSpeedKmh": 250,
+   "priceEur": 21379
+  },
+  "registrations": 5791,
+  "photo": {
+   "file": "bmw-s1000xr.webp",
+   "author": "Andrew Napier",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_S_1000_XR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW S1000XR",
+    "url": "https://en.wikipedia.org/wiki/BMW_S1000XR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW S 1000 XR",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_XR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
 ]

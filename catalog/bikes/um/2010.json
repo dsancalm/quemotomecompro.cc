@@ -1,0 +1,388 @@
+[
+ {
+  "id": "um-chill-125-2019",
+  "brand": "UM",
+  "model": "Chill 125",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.2,
+   "weightKg": 112,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1335,
+   "co2GKm": 36,
+   "consumptionL100Km": 1.6
+  },
+  "registrations": 328,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/chill-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-adventure-125-2017",
+  "brand": "UM",
+  "model": "DSR Adventure 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1415,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 111,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-adventure-tt-125-2017",
+  "brand": "UM",
+  "model": "DSR Adventure TT 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 136,
+   "seatHeightMm": 760,
+   "wheelbaseMm": 1435,
+   "co2GKm": 76,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 538,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-adventure-tt-2021",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-ex-125-2017",
+  "brand": "UM",
+  "model": "DSR EX 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "seatHeightMm": 910,
+   "wheelbaseMm": 1425,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 490,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-ex-2020",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-dsr-sm-125-2017",
+  "brand": "UM",
+  "model": "DSR SM 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 126,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-naked-125-2019",
+  "brand": "UM",
+  "model": "Naked 125",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 136,
+   "wheelbaseMm": 1350,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-commando-125-2017",
+  "brand": "UM",
+  "model": "Renegade Commando 125",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.7,
+   "weightKg": 172,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1530,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 90,
+   "priceEur": 5671
+  },
+  "registrations": 558,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/renegade-commando",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-commando-classic-125-2017",
+  "brand": "UM",
+  "model": "Renegade Commando Classic 125",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.7,
+   "weightKg": 172,
+   "wheelbaseMm": 1530,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 426,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-scrambler-classic-125-2017",
+  "brand": "UM",
+  "model": "Renegade Scrambler Classic 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1335,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 146,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-scrambler-sport-125-2017",
+  "brand": "UM",
+  "model": "Renegade Scrambler Sport 125",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1310,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-sport-s-125-2017",
+  "brand": "UM",
+  "model": "Renegade Sport S 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.9,
+   "weightKg": 172,
+   "wheelbaseMm": 1530,
+   "co2GKm": 42,
+   "consumptionL100Km": 1.8
+  },
+  "registrations": 94,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-sport-z-125-2019",
+  "brand": "UM",
+  "model": "Renegade Sport Z 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 145,
+   "wheelbaseMm": 1410,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 219,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "um-renegade-vegas-125-2018",
+  "brand": "UM",
+  "model": "Renegade Vegas 125",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.7,
+   "weightKg": 172,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1530,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 310,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/renegade-vegas-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "um-xtreet-rc-125-2019",
+  "brand": "UM",
+  "model": "Xtreet RC 125",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 133,
+   "wheelbaseMm": 1335,
+   "co2GKm": 46,
+   "consumptionL100Km": 2
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

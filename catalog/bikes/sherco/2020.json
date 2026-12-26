@@ -1,0 +1,115 @@
+[
+ {
+  "id": "sherco-st-125-2020",
+  "brand": "Sherco",
+  "model": "ST 125",
+  "yearFrom": 2020,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 7.7,
+   "weightKg": 78,
+   "wheelbaseMm": 1325,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sherco-st-250-2024",
+  "brand": "Sherco",
+  "model": "ST 250",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 72,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 15,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sherco-st-250-2026",
+  "brand": "Sherco",
+  "model": "ST 250",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "weightKg": 72,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sherco-st-300-2023",
+  "brand": "Sherco",
+  "model": "ST 300",
+  "yearFrom": 2023,
+  "yearTo": 2024,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 72,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 98,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sherco-st-300-2025",
+  "brand": "Sherco",
+  "model": "ST 300",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 72,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 48,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

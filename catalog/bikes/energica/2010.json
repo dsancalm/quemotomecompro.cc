@@ -1,0 +1,99 @@
+[
+ {
+  "id": "energica-ego-2015",
+  "brand": "Energica",
+  "model": "Ego",
+  "yearFrom": 2015,
+  "yearTo": 2023,
+  "category": "sport",
+  "fuel": "electric",
+  "specs": {
+   "finalDrive": "chain",
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1480,
+   "rangeKm": 194,
+   "topSpeedKmh": 240,
+   "priceEur": 32610
+  },
+  "registrations": 25,
+  "photo": {
+   "file": "energica-ego.webp",
+   "author": "Jan Ainali",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Energica_Ego_Fully_Charged_Europe_2022_01.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): MotoE",
+    "url": "https://fr.wikipedia.org/wiki/MotoE",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "energica-eva-2016",
+  "brand": "Energica",
+  "model": "Eva",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1490,
+   "rangeKm": 108,
+   "topSpeedKmh": 200,
+   "priceEur": 32670
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "energica-eva-esseesse9-2018",
+  "brand": "Energica",
+  "model": "Eva EsseEsse9",
+  "yearFrom": 2018,
+  "yearTo": 2024,
+  "category": "naked",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1490,
+   "rangeKm": 194,
+   "topSpeedKmh": 200,
+   "priceEur": 28339
+  },
+  "registrations": 56,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

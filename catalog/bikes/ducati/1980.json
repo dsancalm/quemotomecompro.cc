@@ -1,0 +1,27 @@
+[
+ {
+  "id": "ducati-350ss-1989",
+  "brand": "Ducati",
+  "model": "350SS",
+  "yearFrom": 1989,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 349,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "dryWeightKg": 169,
+   "seatHeightMm": 770,
+   "tankL": 17.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Ducati Supersport",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Supersport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,673 @@
+[
+ {
+  "id": "moto-guzzi-1200-sport-2007",
+  "brand": "Moto Guzzi",
+  "model": "1200 Sport",
+  "yearFrom": 2007,
+  "yearTo": 2009,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 78,
+   "weightKg": 257,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "motoguzzi-1200sport.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Moto_Guzzi_-_1200_Sport_8V_ABS_Corsa_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi 1200 Sport",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_1200_Sport",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-bellagio-940-2007",
+  "brand": "Moto Guzzi",
+  "model": "Bellagio 940",
+  "yearFrom": 2007,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 936,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 55,
+   "weightKg": 237,
+   "wheelbaseMm": 1560,
+   "co2GKm": 121,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 200,
+   "priceEur": 12489
+  },
+  "registrations": 82,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Bellagio",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Bellagio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Bellagio",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Bellagio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-1100-2005",
+  "brand": "Moto Guzzi",
+  "model": "Breva 1100",
+  "yearFrom": 2005,
+  "yearTo": 2008,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "shaft",
+   "powerKw": 63,
+   "weightKg": 255,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 210,
+   "priceEur": 12881
+  },
+  "registrations": 40,
+  "photo": {
+   "file": "motoguzzi-breva1100.webp",
+   "author": "CheminduCret",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Breva_V_1100_(2005)_with_original_touring_accessories.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Breva",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Breva",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-750-2003",
+  "brand": "Moto Guzzi",
+  "model": "Breva 750",
+  "yearFrom": 2003,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 36,
+   "weightKg": 201,
+   "dryWeightKg": 182,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1440,
+   "tankL": 17,
+   "topSpeedKmh": 170,
+   "priceEur": 8720
+  },
+  "registrations": 161,
+  "photo": {
+   "file": "motoguzzi-breva750.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Breva_750_-_2003.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi Breva",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Breva",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Breva 750",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Breva_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-norge-1200-sport-2006",
+  "brand": "Moto Guzzi",
+  "model": "Breva / Norge / 1200 Sport",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "powerKw": 68,
+   "weightKg": 261,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 220,
+   "priceEur": 14490
+  },
+  "registrations": 95,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-norge-1200-sport-2006-1064cc",
+  "brand": "Moto Guzzi",
+  "model": "Breva / Norge / 1200 Sport",
+  "yearFrom": 2006,
+  "yearTo": 2010,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 63,
+   "weightKg": 248,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 210,
+   "priceEur": 12881
+  },
+  "registrations": 115,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-norge-1200-sport-2006-877cc",
+  "brand": "Moto Guzzi",
+  "model": "Breva / Norge / 1200 Sport",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 877,
+   "cylinders": 2,
+   "powerKw": 54,
+   "weightKg": 248,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 185,
+   "priceEur": 10900
+  },
+  "registrations": 42,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-breva-norge-1200-sport-2008",
+  "brand": "Moto Guzzi",
+  "model": "Breva / Norge / 1200 Sport",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "powerKw": 68,
+   "weightKg": 248,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 220,
+   "priceEur": 11991
+  },
+  "registrations": 140,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-griso-1100-2006",
+  "brand": "Moto Guzzi",
+  "model": "Griso 1100",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 240,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 195,
+   "priceEur": 14690
+  },
+  "registrations": 106,
+  "photo": {
+   "file": "motoguzzi-griso1100.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Moto_Guzzi_Griso_1100(1).JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-griso-1200-8v-2008",
+  "brand": "Moto Guzzi",
+  "model": "Griso 1200 8V",
+  "yearFrom": 2008,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "powerKw": 78,
+   "weightKg": 244,
+   "wheelbaseMm": 1550,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 210,
+   "priceEur": 14395
+  },
+  "registrations": 28,
+  "photo": {
+   "file": "motoguzzi-griso12008v.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Griso_1200_8v.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-griso-2006",
+  "brand": "Moto Guzzi",
+  "model": "Griso",
+  "yearFrom": 2006,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 877,
+   "cylinders": 2,
+   "finalDrive": "shaft",
+   "powerKw": 55,
+   "weightKg": 240,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1550,
+   "priceEur": 12584
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "motoguzzi-griso.webp",
+   "author": "Xabi Rome-Hérault",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Moto_Guzzi_Griso_10V_SE_Tenni_green.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Griso",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Griso",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-griso-2007",
+  "brand": "Moto Guzzi",
+  "model": "Griso",
+  "yearFrom": 2007,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "finalDrive": "shaft",
+   "powerKw": 81,
+   "weightKg": 244,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1550,
+   "topSpeedKmh": 230,
+   "priceEur": 14488
+  },
+  "registrations": 72,
+  "photo": {
+   "file": "motoguzzi-griso.webp",
+   "author": "Xabi Rome-Hérault",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Moto_Guzzi_Griso_10V_SE_Tenni_green.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Griso",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Griso",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-nevada-750-2004",
+  "brand": "Moto Guzzi",
+  "model": "Nevada 750",
+  "yearFrom": 2004,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 191,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 155,
+   "priceEur": 9121
+  },
+  "registrations": 62,
+  "photo": {
+   "file": "motoguzzi-nevada750.webp",
+   "author": "CheminduCret",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Nevada_750_Club_1998-1999.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-norge-2006",
+  "brand": "Moto Guzzi",
+  "model": "Norge",
+  "yearFrom": 2006,
+  "yearTo": 2012,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 68,
+   "weightKg": 261,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 220,
+   "priceEur": 11057
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "motoguzzi-norge.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Moto_Guzzi_-_Norge_GT_8V_ABS_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Norge",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Norge",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Moto Guzzi Norge",
+    "url": "https://es.wikipedia.org/wiki/Moto_Guzzi_Norge",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-stelvio-1200-2008",
+  "brand": "Moto Guzzi",
+  "model": "Stelvio 1200",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1151,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 77,
+   "weightKg": 265,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 220
+  },
+  "registrations": 113,
+  "photo": {
+   "file": "motoguzzi-stelvio1200.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Moto_Guzzi_Stelvio_(2008)_1200_4V,_BMW_R1250,_Sept_2026_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi Stelvio",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (en): Moto Guzzi Stelvio",
+    "url": "https://en.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi Stelvio",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_Stelvio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v11-le-mans-2001",
+  "brand": "Moto Guzzi",
+  "model": "V11 Le Mans",
+  "yearFrom": 2001,
+  "yearTo": 2005,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1064,
+   "cylinders": 2,
+   "powerKw": 67,
+   "weightKg": 246,
+   "wheelbaseMm": 1490,
+   "priceEur": 13610
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "motoguzzi-v11lemans.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V11_Le_Mans_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-2008",
+  "brand": "Moto Guzzi",
+  "model": "V7",
+  "yearFrom": 2008,
+  "yearTo": 2015,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 36,
+   "weightKg": 198,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 155,
+   "priceEur": 8990
+  },
+  "registrations": 128,
+  "photo": {
+   "file": "motoguzzi-v7.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MOTO_GUZZI_v7_tokyo_motorcycle_show_2014.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Moto Guzzi V7",
+    "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V7 (2008)",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V7_(2008)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "moto-guzzi-v7-classic-2008",
+  "brand": "Moto Guzzi",
+  "model": "V7 Classic",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 744,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 198,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 155,
+   "priceEur": 8688
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "motoguzzi-v7classic.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_MOTO_GUZZI_V7_CLASSIC._ITALIAN_V_TWIN..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

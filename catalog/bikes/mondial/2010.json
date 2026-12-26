@@ -1,0 +1,167 @@
+[
+ {
+  "id": "mondial-hps-2017",
+  "brand": "Mondial",
+  "model": "HPS",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 133,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1360,
+   "co2GKm": 70,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 99,
+   "priceEur": 4430
+  },
+  "registrations": 2044,
+  "photo": {
+   "file": "mondial-hps.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_FB_Mondial_HPS_125_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mondial/hps-125-cbs",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "mondial-hps-2018",
+  "brand": "Mondial",
+  "model": "HPS",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 149,
+   "wheelbaseMm": 1360,
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 120,
+   "priceEur": 6736
+  },
+  "registrations": 140,
+  "photo": {
+   "file": "mondial-hps.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_FB_Mondial_HPS_125_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-smx-125-enduro-2017",
+  "brand": "Mondial",
+  "model": "SMX 125 Enduro",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 197,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-smx-125-motard-2017",
+  "brand": "Mondial",
+  "model": "SMX 125 Motard",
+  "yearFrom": 2017,
+  "yearTo": 2024,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
+  },
+  "registrations": 84,
+  "photo": {
+   "file": "mondial-smx125motard.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FB_Mondial_SMX_125_Motard.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mondial-sport-classic-125-2019",
+  "brand": "Mondial",
+  "model": "Sport Classic 125",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10,
+   "weightKg": 133,
+   "wheelbaseMm": 1360,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 135,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

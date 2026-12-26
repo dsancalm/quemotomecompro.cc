@@ -1,0 +1,3885 @@
+[
+ {
+  "id": "yamaha-drag-star-1997",
+  "brand": "Yamaha",
+  "model": "Drag Star",
+  "yearFrom": 1997,
+  "yearTo": 2002,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "powerKw": 29,
+   "weightKg": 242,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "yamaha-dragstar.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_DragStar.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-drag-star-1999",
+  "brand": "Yamaha",
+  "model": "Drag Star",
+  "yearFrom": 1999,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1063,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 231,
+   "wheelbaseMm": 1640
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "yamaha-dragstar.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_DragStar.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-dt125-1990",
+  "brand": "Yamaha",
+  "model": "DT125",
+  "yearFrom": 1990,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 17,
+   "weightKg": 119,
+   "seatHeightMm": 915,
+   "wheelbaseMm": 1410,
+   "tankL": 9.5,
+   "topSpeedKmh": 103
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "yamaha-dt125.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1990_Yamaha_DT_125R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha DT125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DT125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha 125 DT",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_125_DT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha DT 125",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_DT_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-dt200-1990",
+  "brand": "Yamaha",
+  "model": "DT200",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 195,
+   "cylinders": 1,
+   "powerKw": 24.6,
+   "weightKg": 127,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "yamaha-dt200.webp",
+   "author": "Eu",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_DT200_1997.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-dt80-1990",
+  "brand": "Yamaha",
+  "model": "DT80",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 79,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 7,
+   "weightKg": 110,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 80
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "yamaha-dt80.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_DT80_LC2.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha DT 80 LC",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_DT_80_LC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fj1200-1990",
+  "brand": "Yamaha",
+  "model": "FJ1200",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1188,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 92,
+   "weightKg": 266,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1490,
+   "tankL": 24,
+   "topSpeedKmh": 228
+  },
+  "registrations": 499,
+  "photo": {
+   "file": "yamaha-fj1200.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Yamaha_FJ1200A.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FJ",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FJ",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FJ",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FJ",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fj600-1990",
+  "brand": "Yamaha",
+  "model": "FJ600",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "powerKw": 53,
+   "weightKg": 215,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XJ600",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XJ600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz400-1990",
+  "brand": "Yamaha",
+  "model": "FZ400",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "weightKg": 194
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz400-fazer-1999",
+  "brand": "Yamaha",
+  "model": "FZ400 Fazer",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "powerKw": 39,
+   "weightKg": 206,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 46,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz600-1990",
+  "brand": "Yamaha",
+  "model": "FZ600",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "weightKg": 209,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz750-1990",
+  "brand": "Yamaha",
+  "model": "FZ750",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 79,
+   "weightKg": 236,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 32,
+  "photo": {
+   "file": "yamaha-fz750.webp",
+   "author": "Sami Hasib",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZ750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZ750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZ750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FZ 750",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FZ_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz750-1991",
+  "brand": "Yamaha",
+  "model": "FZ750",
+  "yearFrom": 1991,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 239,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 236
+  },
+  "registrations": 78,
+  "photo": {
+   "file": "yamaha-fz750.webp",
+   "author": "Sami Hasib",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZ750.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZ750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZ750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FZ 750",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FZ_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr1000-1990",
+  "brand": "Yamaha",
+  "model": "FZR1000",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 107,
+   "torqueNm": 106.9,
+   "weightKg": 236,
+   "dryWeightKg": 209,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1460,
+   "tankL": 19,
+   "topSpeedKmh": 262
+  },
+  "registrations": 500,
+  "photo": {
+   "file": "yamaha-fzr1000.webp",
+   "author": "Kuro8124",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_FZR1000_1991.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZR1000",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZR1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha FZR1000",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_FZR1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・FZR1000",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBFZR1000",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr400-1990",
+  "brand": "Yamaha",
+  "model": "FZR400",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 35,
+   "torqueNm": 42,
+   "weightKg": 185,
+   "dryWeightKg": 157,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1400,
+   "tankL": 18
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZR400",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZR400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr400rr-1990",
+  "brand": "Yamaha",
+  "model": "FZR400RR",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 49,
+   "torqueNm": 42,
+   "weightKg": 185,
+   "dryWeightKg": 157,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1370,
+   "tankL": 18
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZR400",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZR400",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・FZR400",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBFZR400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr600-1990",
+  "brand": "Yamaha",
+  "model": "FZR600",
+  "yearFrom": 1990,
+  "yearTo": 1996,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 67,
+   "torqueNm": 65.7,
+   "weightKg": 201,
+   "dryWeightKg": 181,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1420,
+   "tankL": 18,
+   "topSpeedKmh": 230
+  },
+  "registrations": 568,
+  "photo": {
+   "file": "yamaha-fzr600.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Yamaha_FZR600.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZR600",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZR600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha FZR600",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_FZR600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr600r-1994",
+  "brand": "Yamaha",
+  "model": "FZR600R",
+  "yearFrom": 1994,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "weightKg": 213,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 408,
+  "photo": {
+   "file": "yamaha-fzr600r.webp",
+   "author": "Scirocco Scala",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZR600R_(4JH).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FZR 600 R (4JH)",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FZR_600_R_(4JH)",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzr750r-1990",
+  "brand": "Yamaha",
+  "model": "FZR750R",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 89,
+   "weightKg": 217,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "yamaha-fzr750r.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1989_Yamaha_FZR750R_(OW01).JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzs600-fazer-1998",
+  "brand": "Yamaha",
+  "model": "FZS600 Fazer",
+  "yearFrom": 1998,
+  "yearTo": 2004,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 217,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 213
+  },
+  "registrations": 3499,
+  "photo": {
+   "file": "yamaha-fzs600fazer.webp",
+   "author": "MAbbey",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZS600_Fazer_2003_Blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzx750-1990",
+  "brand": "Yamaha",
+  "model": "FZX750",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 64,
+   "weightKg": 233,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 47,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha Fazer",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_Fazer",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fzx750-1993",
+  "brand": "Yamaha",
+  "model": "FZX750",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 69,
+   "weightKg": 233,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 24,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha Fazer",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_Fazer",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-gts1000-1992",
+  "brand": "Yamaha",
+  "model": "GTS1000",
+  "yearFrom": 1992,
+  "yearTo": 1999,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "torqueNm": 106,
+   "weightKg": 274,
+   "dryWeightKg": 251,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1490,
+   "tankL": 20,
+   "topSpeedKmh": 228
+  },
+  "registrations": 258,
+  "photo": {
+   "file": "yamaha-gts1000.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Yamaha_GTS1000A.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha GTS1000",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_GTS1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha GTS 1000",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_GTS_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha GTS 1000",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_GTS_1000",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・GTS1000/A",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBGTS1000%2FA",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-majesty-125-1998",
+  "brand": "Yamaha",
+  "model": "Majesty 125",
+  "yearFrom": 1998,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 8,
+   "weightKg": 144,
+   "seatHeightMm": 710,
+   "wheelbaseMm": 1480,
+   "tankL": 8,
+   "topSpeedKmh": 100
+  },
+  "registrations": 53,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・マジェスティ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%9E%E3%82%B8%E3%82%A7%E3%82%B9%E3%83%86%E3%82%A3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-majesty-250-1996",
+  "brand": "Yamaha",
+  "model": "Majesty 250",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 15,
+   "torqueNm": 23.5,
+   "weightKg": 158,
+   "dryWeightKg": 147,
+   "seatHeightMm": 700,
+   "wheelbaseMm": 1500,
+   "tankL": 11,
+   "topSpeedKmh": 120
+  },
+  "registrations": 237,
+  "photo": {
+   "file": "yamaha-majesty250.webp",
+   "author": "Neruru",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MAJESTY_250_2007_Model_JBK-SG20J_DeepRedMetalic_K,_Japan.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・マジェスティ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%9E%E3%82%B8%E3%82%A7%E3%82%B9%E3%83%86%E3%82%A3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-rd350-1990",
+  "brand": "Yamaha",
+  "model": "RD350",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 347,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 46,
+   "weightKg": 166,
+   "wheelbaseMm": 1390,
+   "topSpeedKmh": 192
+  },
+  "registrations": 44,
+  "photo": {
+   "file": "yamaha-rd350.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_YAMAHA_RD_350_LC._TWO_STROKE_TWIN..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha RD 350 YPVS",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_RD_350_YPVS",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-slider-1999",
+  "brand": "Yamaha",
+  "model": "Slider",
+  "yearFrom": 1999,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha Slider",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Slider",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sr125-1993",
+  "brand": "Yamaha",
+  "model": "SR125",
+  "yearFrom": 1993,
+  "yearTo": 2003,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 9,
+   "weightKg": 113,
+   "seatHeightMm": 745,
+   "wheelbaseMm": 1290
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "yamaha-sr125.webp",
+   "author": "Kuro8124",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_SR125.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha SR 125",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_SR_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sr500-1990",
+  "brand": "Yamaha",
+  "model": "SR500",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 20,
+   "weightKg": 170,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 135
+  },
+  "registrations": 21,
+  "photo": {
+   "file": "yamaha-sr500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_SR500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha SR400 et SR500",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_SR400_et_SR500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha SR 500",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_SR_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・SR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBSR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sr500-1993",
+  "brand": "Yamaha",
+  "model": "SR500",
+  "yearFrom": 1993,
+  "yearTo": 1998,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 17,
+   "weightKg": 177,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 130
+  },
+  "registrations": 107,
+  "photo": {
+   "file": "yamaha-sr500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_SR500.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha SR400 et SR500",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_SR400_et_SR500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha SR 500",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_SR_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・SR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBSR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-srx600-1990",
+  "brand": "Yamaha",
+  "model": "SRX600",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 608,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 183,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 81,
+  "photo": {
+   "file": "yamaha-srx600.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_SRX_600.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha SRX",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_SRX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-szr660-1996",
+  "brand": "Yamaha",
+  "model": "SZR660",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 659,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "weightKg": 182,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 180
+  },
+  "registrations": 145,
+  "photo": {
+   "file": "yamaha-szr660.webp",
+   "author": "Bike-didi62",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_SZR_660.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha SZR660",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_SZR660",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha SZR 660",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_SZR_660",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tdm850-1991",
+  "brand": "Yamaha",
+  "model": "TDM850",
+  "yearFrom": 1991,
+  "yearTo": 2003,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 849,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 59,
+   "torqueNm": 80,
+   "weightKg": 232,
+   "dryWeightKg": 201,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1480,
+   "tankL": 20,
+   "topSpeedKmh": 200,
+   "priceEur": 9750
+  },
+  "registrations": 2277,
+  "photo": {
+   "file": "yamaha-tdm850.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Yamaha_TDM_850,_June_2026_02.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TDM850",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TDM850",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha TDM",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha TDM",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha TDM",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_TDM",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TDM",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTDM",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tdr125-1991",
+  "brand": "Yamaha",
+  "model": "TDR125",
+  "yearFrom": 1991,
+  "yearTo": 2001,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 135,
+   "dryWeightKg": 128,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1410,
+   "tankL": 11,
+   "topSpeedKmh": 105
+  },
+  "registrations": 21,
+  "photo": {
+   "file": "yamaha-tdr125.webp",
+   "author": "Marcin Białek",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TDR_125_2012.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha TDR",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_TDR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tdr250-1990",
+  "brand": "Yamaha",
+  "model": "TDR250",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 144,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1390,
+   "tankL": 14,
+   "topSpeedKmh": 187
+  },
+  "registrations": 15,
+  "photo": {
+   "file": "yamaha-tdr250.webp",
+   "author": "Il cacciatore at English Wikipedia",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TDR250.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TDR 250",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TDR_250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha TDR",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_TDR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-trx850-1996",
+  "brand": "Yamaha",
+  "model": "TRX850",
+  "yearFrom": 1996,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 849,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 61,
+   "torqueNm": 85.4,
+   "weightKg": 202,
+   "dryWeightKg": 190,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1440,
+   "tankL": 18,
+   "topSpeedKmh": 215
+  },
+  "registrations": 409,
+  "photo": {
+   "file": "yamaha-trx850.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Yamaha_TRX850.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TRX850",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TRX850",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha TRX",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_TRX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TRX850",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTRX850",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tt350-1990",
+  "brand": "Yamaha",
+  "model": "TT350",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "cylinders": 1,
+   "powerKw": 23,
+   "weightKg": 130,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tt600-1990",
+  "brand": "Yamaha",
+  "model": "TT600",
+  "yearFrom": 1990,
+  "yearTo": 2001,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 170,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 145
+  },
+  "registrations": 44,
+  "photo": {
+   "file": "yamaha-tt600.webp",
+   "author": "photo Momcilo Stokanovic",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TT_600.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tt600r-1997",
+  "brand": "Yamaha",
+  "model": "TT600R",
+  "yearFrom": 1997,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "powerKw": 32,
+   "weightKg": 155,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 155
+  },
+  "registrations": 175,
+  "photo": {
+   "file": "yamaha-tt600r.webp",
+   "author": "Tobias2033",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TT600R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ttr250-1993",
+  "brand": "Yamaha",
+  "model": "TTR250",
+  "yearFrom": 1993,
+  "yearTo": 2006,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cooling": "air",
+   "weightKg": 124,
+   "dryWeightKg": 113,
+   "seatHeightMm": 914
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha TTR250",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TTR250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tw125-1999",
+  "brand": "Yamaha",
+  "model": "TW125",
+  "yearFrom": 1999,
+  "yearTo": 2005,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 132,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 102,
+   "priceEur": 2718
+  },
+  "registrations": 228,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tw200-1991",
+  "brand": "Yamaha",
+  "model": "TW200",
+  "yearFrom": 1991,
+  "yearTo": 2013,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 196,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 12,
+   "torqueNm": 15.7,
+   "weightKg": 127,
+   "dryWeightKg": 118,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1340,
+   "tankL": 7,
+   "priceEur": 2780
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "yamaha-tw200.webp",
+   "author": "Justin Rocha",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TW200_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TW200",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TW200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TW",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTW",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tzr125-1990",
+  "brand": "Yamaha",
+  "model": "TZR125",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 22,
+   "weightKg": 136,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 120
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "yamaha-tzr125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TZR_125,_1989.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tzr250-1990",
+  "brand": "Yamaha",
+  "model": "TZR250",
+  "yearFrom": 1990,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 2,
+   "powerKw": 37,
+   "weightKg": 145,
+   "dryWeightKg": 127,
+   "wheelbaseMm": 1380,
+   "topSpeedKmh": 186
+  },
+  "registrations": 48,
+  "photo": {
+   "file": "yamaha-tzr250.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Yamaha_TZR250R_(3rd_gen).JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TZR250",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TZR250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tzr80-1995",
+  "brand": "Yamaha",
+  "model": "TZR80",
+  "yearFrom": 1995,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 74,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 109,
+   "wheelbaseMm": 1320,
+   "topSpeedKmh": 45
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-v-max-1990",
+  "brand": "Yamaha",
+  "model": "V-MAX",
+  "yearFrom": 1990,
+  "yearTo": 2007,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1198,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 107,
+   "weightKg": 286,
+   "dryWeightKg": 271,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1590,
+   "tankL": 15,
+   "topSpeedKmh": 232
+  },
+  "registrations": 1147,
+  "photo": {
+   "file": "yamaha-vmax.webp",
+   "author": "Banan van Dyk",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Yamaha_Vmax.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha VMAX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_VMAX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Vmax",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Vmax",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・VMAX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBVMAX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr400f-1998",
+  "brand": "Yamaha",
+  "model": "WR400F",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 27,
+   "weightKg": 137,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 155,
+  "photo": {
+   "file": "yamaha-wr400f.webp",
+   "author": "R Walker",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_WR_400F_2000.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xc125-beluga-1990",
+  "brand": "Yamaha",
+  "model": "XC125 Beluga",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 113,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600-1990",
+  "brand": "Yamaha",
+  "model": "XJ600",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 53,
+   "weightKg": 215,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 116,
+  "photo": {
+   "file": "yamaha-xj600.webp",
+   "author": "Photograph taken by Triddle ;",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-XJ600-1996.triddle.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XJ600",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XJ600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XJ 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XJ_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XJ 600",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XJ_600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600-1991",
+  "brand": "Yamaha",
+  "model": "XJ600",
+  "yearFrom": 1991,
+  "yearTo": 1994,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 48,
+   "weightKg": 215,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 191,
+  "photo": {
+   "file": "yamaha-xj600.webp",
+   "author": "Photograph taken by Triddle ;",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-XJ600-1996.triddle.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XJ600",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XJ600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XJ 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XJ_600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600-1995",
+  "brand": "Yamaha",
+  "model": "XJ600",
+  "yearFrom": 1995,
+  "yearTo": 1997,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 209,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "yamaha-xj600.webp",
+   "author": "Photograph taken by Triddle ;",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-XJ600-1996.triddle.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XJ 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XJ_600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600n-1993",
+  "brand": "Yamaha",
+  "model": "XJ600N",
+  "yearFrom": 1993,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 209,
+   "seatHeightMm": 775,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 170
+  },
+  "registrations": 92,
+  "photo": {
+   "file": "yamaha-xj600n.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ausfahrt_Rund_ums_Schloss_2017,_Yamaha_XJ600N_Bild_1.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XJ 600 N/S Diversion",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XJ_600_N%2FS_Diversion",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600s-diversion-1991",
+  "brand": "Yamaha",
+  "model": "XJ600S Diversion",
+  "yearFrom": 1991,
+  "yearTo": 1995,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 4,
+   "powerKw": 45,
+   "weightKg": 204,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 170
+  },
+  "registrations": 1643,
+  "photo": {
+   "file": "yamaha-xj600sdiversion.webp",
+   "author": "Sven Pauli",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Yamaha_XJ600S_Diversion.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj600s-diversion-1996",
+  "brand": "Yamaha",
+  "model": "XJ600S Diversion",
+  "yearFrom": 1996,
+  "yearTo": 2004,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 45,
+   "weightKg": 220,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 182
+  },
+  "registrations": 1536,
+  "photo": {
+   "file": "yamaha-xj600sdiversion.webp",
+   "author": "Sven Pauli",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Yamaha_XJ600S_Diversion.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj700-1990",
+  "brand": "Yamaha",
+  "model": "XJ700",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 696,
+   "cylinders": 4,
+   "powerKw": 53,
+   "weightKg": 231,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj750-1990",
+  "brand": "Yamaha",
+  "model": "XJ750",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 64,
+   "weightKg": 247,
+   "wheelbaseMm": 1550
+  },
+  "registrations": 11,
+  "photo": {
+   "file": "yamaha-xj750.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_YAMAHA_XJ750_MAXIM..jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj900f-1990",
+  "brand": "Yamaha",
+  "model": "XJ900F",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 891,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 249,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 77,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj900f-1991",
+  "brand": "Yamaha",
+  "model": "XJ900F",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 891,
+   "cylinders": 4,
+   "powerKw": 67,
+   "weightKg": 249,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 215
+  },
+  "registrations": 551,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj900s-diversion-1994",
+  "brand": "Yamaha",
+  "model": "XJ900S Diversion",
+  "yearFrom": 1994,
+  "yearTo": 2004,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 892,
+   "cylinders": 4,
+   "powerKw": 66,
+   "weightKg": 252,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 208
+  },
+  "registrations": 2889,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xjr1200-1995",
+  "brand": "Yamaha",
+  "model": "XJR1200",
+  "yearFrom": 1995,
+  "yearTo": 1999,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1188,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 72,
+   "torqueNm": 91.2,
+   "weightKg": 255,
+   "dryWeightKg": 232,
+   "seatHeightMm": 790,
+   "wheelbaseMm": 1500,
+   "tankL": 21,
+   "topSpeedKmh": 210
+  },
+  "registrations": 387,
+  "photo": {
+   "file": "yamaha-xjr1200.webp",
+   "author": "Shohei ninomiya",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_XJR1200.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XJR1200",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XJR1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XJR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXJR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xjr1300-1999",
+  "brand": "Yamaha",
+  "model": "XJR1300",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1251,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "weightKg": 245,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1500,
+   "tankL": 21,
+   "topSpeedKmh": 210,
+   "priceEur": 9325
+  },
+  "registrations": 643,
+  "photo": {
+   "file": "yamaha-xjr1300.webp",
+   "author": "Hoepfi5 at de.wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XJR_1300_Jg._2003.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XJR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXJR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xjr400-1993",
+  "brand": "Yamaha",
+  "model": "XJR400",
+  "yearFrom": 1993,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "torqueNm": 35,
+   "weightKg": 195,
+   "dryWeightKg": 175,
+   "seatHeightMm": 780
+  },
+  "photo": {
+   "file": "yamaha-xjr400.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995_Yamaha_XJR400.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha XJR400",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XJR400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xs400-1990",
+  "brand": "Yamaha",
+  "model": "XS400",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 34,
+   "weightKg": 194,
+   "wheelbaseMm": 1380
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "yamaha-xs400.webp",
+   "author": "Fmaschek Felix Maschek, Hamburg",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XS-400.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XS 400",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XS_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt250-1990",
+  "brand": "Yamaha",
+  "model": "XT250",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 128,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 24,
+  "photo": {
+   "file": "yamaha-xt250.webp",
+   "author": "Chin Yu Chu",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT250_(Brunei_2024).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt350-1990",
+  "brand": "Yamaha",
+  "model": "XT350",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 23,
+   "weightKg": 138,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "yamaha-xt350.webp",
+   "author": "MKFI",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_350.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT 350",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_350",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 350",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_350",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt350-1991",
+  "brand": "Yamaha",
+  "model": "XT350",
+  "yearFrom": 1991,
+  "yearTo": 2000,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 346,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 23,
+   "weightKg": 138,
+   "dryWeightKg": 121,
+   "seatHeightMm": 855,
+   "wheelbaseMm": 1420,
+   "tankL": 12,
+   "topSpeedKmh": 135
+  },
+  "registrations": 62,
+  "photo": {
+   "file": "yamaha-xt350.webp",
+   "author": "MKFI",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_350.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT 350",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_350",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 350",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_350",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt500-1990",
+  "brand": "Yamaha",
+  "model": "XT500",
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 43,
+   "weightKg": 145,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "yamaha-xt500.webp",
+   "author": "PSParrot",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Smart_Yamaha_XT500_(_supermoto%27d_)_-_Kop_Hill_Climb_2014_(15186711428).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt600e-1990",
+  "brand": "Yamaha",
+  "model": "XT600E",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 160,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 150
+  },
+  "registrations": 156,
+  "photo": {
+   "file": "yamaha-xt600e.webp",
+   "author": "Starfireaw11",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Australian_Army_Yamaha_XT600EB.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 600",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XT600",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XT600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt600e-1991",
+  "brand": "Yamaha",
+  "model": "XT600E",
+  "yearFrom": 1991,
+  "yearTo": 1996,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 33,
+   "weightKg": 175,
+   "wheelbaseMm": 1450,
+   "topSpeedKmh": 141
+  },
+  "registrations": 399,
+  "photo": {
+   "file": "yamaha-xt600e.webp",
+   "author": "Starfireaw11",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Australian_Army_Yamaha_XT600EB.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 600",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XT600",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XT600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt600e-1997",
+  "brand": "Yamaha",
+  "model": "XT600E",
+  "yearFrom": 1997,
+  "yearTo": 2004,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 29,
+   "weightKg": 183,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 165,
+   "priceEur": 5809
+  },
+  "registrations": 684,
+  "photo": {
+   "file": "yamaha-xt600e.webp",
+   "author": "Starfireaw11",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Australian_Army_Yamaha_XT600EB.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT 600",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 600",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XT600",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XT600",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt600z-tenere-1990",
+  "brand": "Yamaha",
+  "model": "XT600Z Ténéré",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 595,
+   "cylinders": 1,
+   "powerKw": 34,
+   "weightKg": 192,
+   "wheelbaseMm": 1460,
+   "topSpeedKmh": 131
+  },
+  "registrations": 54,
+  "photo": {
+   "file": "yamaha-xt600ztenere.webp",
+   "author": "Suroc",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT600Z_Tenere_1VJ.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xtz660-tenere-1991",
+  "brand": "Yamaha",
+  "model": "XTZ660 Ténéré",
+  "yearFrom": 1991,
+  "yearTo": 2001,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 35,
+   "torqueNm": 57,
+   "weightKg": 195,
+   "dryWeightKg": 171,
+   "seatHeightMm": 865,
+   "wheelbaseMm": 1500,
+   "tankL": 20,
+   "topSpeedKmh": 160
+  },
+  "registrations": 202,
+  "photo": {
+   "file": "yamaha-xtz660tenere.webp",
+   "author": "Kevin.B",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arm%C3%A9e_de_terre_-_Yamaha_XTZ660_T%C3%A9n%C3%A9r%C3%A9_(14_juillet_2023).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XTZ 660",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XTZ_660",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XTZ 660 Ténéré",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XTZ_660_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XTZ 660",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XTZ_660",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xtz750-super-tenere-1990",
+  "brand": "Yamaha",
+  "model": "XTZ750 Super Ténéré",
+  "yearFrom": 1990,
+  "yearTo": 1998,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 51,
+   "torqueNm": 66.4,
+   "weightKg": 233,
+   "dryWeightKg": 203,
+   "seatHeightMm": 865,
+   "wheelbaseMm": 1540,
+   "tankL": 26,
+   "topSpeedKmh": 180
+  },
+  "registrations": 395,
+  "photo": {
+   "file": "yamaha-xtz750supertenere.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1989_Yamaha_XTZ750_Super_T%C3%A9n%C3%A9r%C3%A9.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XTZ 750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XTZ_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XTZ 750 Super Ténéré",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XTZ_750_Super_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XTZ 750 Super Ténéré",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XTZ_750_Super_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XTZ 750",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XTZ_750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv1000-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV1000 Virago",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 981,
+   "cylinders": 2,
+   "powerKw": 47,
+   "weightKg": 242,
+   "wheelbaseMm": 1540
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv1100-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV1100 Virago",
+  "yearFrom": 1990,
+  "yearTo": 2005,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1063,
+   "cylinders": 2,
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 45,
+   "weightKg": 240,
+   "dryWeightKg": 221,
+   "seatHeightMm": 715,
+   "wheelbaseMm": 1530,
+   "tankL": 16.8,
+   "topSpeedKmh": 185
+  },
+  "registrations": 480,
+  "photo": {
+   "file": "yamaha-xv1100virago.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_Yamaha_XV1100_Virago.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV1100",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV1100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha Virago 1100",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_Virago_1100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha Virago 1100",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_Virago_1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv125-virago-1997",
+  "brand": "Yamaha",
+  "model": "XV125 Virago",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 7,
+   "weightKg": 147,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XV 125 Virago",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XV_125_Virago",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv125-virago-1998",
+  "brand": "Yamaha",
+  "model": "XV125 Virago",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 2,
+   "finalDrive": "chain",
+   "powerKw": 8,
+   "weightKg": 147,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 107
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XV 125 Virago",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XV_125_Virago",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv1600a-wild-star-1999",
+  "brand": "Yamaha",
+  "model": "XV1600A Wild Star",
+  "yearFrom": 1999,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1602,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "belt",
+   "powerKw": 46,
+   "torqueNm": 134,
+   "seatHeightMm": 710,
+   "wheelbaseMm": 1690,
+   "tankL": 20,
+   "topSpeedKmh": 175
+  },
+  "registrations": 780,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV1600A",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV1600A",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XV1600ロードスター",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXV1600%E3%83%AD%E3%83%BC%E3%83%89%E3%82%B9%E3%82%BF%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv250-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV250 Virago",
+  "yearFrom": 1990,
+  "yearTo": 2000,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "powerKw": 16,
+   "weightKg": 149,
+   "dryWeightKg": 137,
+   "wheelbaseMm": 1490,
+   "topSpeedKmh": 120
+  },
+  "registrations": 236,
+  "photo": {
+   "file": "yamaha-xv250virago.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XV_250_Virago_DSCF3962.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV250",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV250",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv500-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV500 Virago",
+  "yearFrom": 1990,
+  "yearTo": 1990,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 493,
+   "cylinders": 2,
+   "powerKw": 36,
+   "weightKg": 192,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "yamaha-xv500virago.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XV_500_Virago_in_Brienz.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv535-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV535 Virago",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 535,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 34,
+   "weightKg": 195,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 160
+  },
+  "registrations": 1272,
+  "photo": {
+   "file": "yamaha-xv535virago.webp",
+   "author": "Jacek Halicki",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Yamaha_XV_535_Virago.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV535",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV535",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha Virago 535",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_Virago_535",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv535-virago-1996",
+  "brand": "Yamaha",
+  "model": "XV535 Virago",
+  "yearFrom": 1996,
+  "yearTo": 1999,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 535,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 32,
+   "weightKg": 202,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 144
+  },
+  "registrations": 231,
+  "photo": {
+   "file": "yamaha-xv535virago.webp",
+   "author": "Jacek Halicki",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Yamaha_XV_535_Virago.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV535",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV535",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha Virago 535",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_Virago_535",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv700-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV700 Virago",
+  "yearFrom": 1990,
+  "yearTo": 1991,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 699,
+   "cylinders": 2,
+   "powerKw": 42,
+   "weightKg": 220,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv750-virago-1990",
+  "brand": "Yamaha",
+  "model": "XV750 Virago",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 44,
+   "weightKg": 242,
+   "wheelbaseMm": 1530,
+   "topSpeedKmh": 176
+  },
+  "registrations": 1366,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XV750",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XV750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv750-virago-1995",
+  "brand": "Yamaha",
+  "model": "XV750 Virago",
+  "yearFrom": 1995,
+  "yearTo": 1998,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 40,
+   "weightKg": 234,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 170
+  },
+  "registrations": 523,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XV750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XV750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha XV750",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_XV750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvs1100-drag-star-1999",
+  "brand": "Yamaha",
+  "model": "XVS1100 Drag Star",
+  "yearFrom": 1999,
+  "yearTo": 2009,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1063,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "powerKw": 45,
+   "torqueNm": 85,
+   "weightKg": 282,
+   "seatHeightMm": 690,
+   "wheelbaseMm": 1650,
+   "tankL": 17.5,
+   "topSpeedKmh": 167
+  },
+  "registrations": 2359,
+  "photo": {
+   "file": "yamaha-xvs1100dragstar.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009073101_Yamaha_XVS_1100_Drag_Star.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha DragStar 1100",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DragStar_1100",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvs650-drag-star-1997",
+  "brand": "Yamaha",
+  "model": "XVS650 Drag Star",
+  "yearFrom": 1997,
+  "yearTo": 1997,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 29,
+   "weightKg": 227,
+   "wheelbaseMm": 1610,
+   "topSpeedKmh": 145
+  },
+  "registrations": 626,
+  "photo": {
+   "file": "yamaha-xvs650dragstar.webp",
+   "author": "Sven Boisen",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XVS650_Dragstar.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha DragStar 650",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DragStar_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha 650 Dragstar",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_650_Dragstar",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvs650-drag-star-1998",
+  "brand": "Yamaha",
+  "model": "XVS650 Drag Star",
+  "yearFrom": 1998,
+  "yearTo": 2009,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 649,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
+   "powerKw": 29,
+   "weightKg": 242,
+   "dryWeightKg": 214,
+   "seatHeightMm": 695,
+   "wheelbaseMm": 1630,
+   "tankL": 16,
+   "topSpeedKmh": 155
+  },
+  "registrations": 2510,
+  "photo": {
+   "file": "yamaha-xvs650dragstar.webp",
+   "author": "Sven Boisen",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XVS650_Dragstar.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha DragStar 650",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_DragStar_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha 650 Dragstar",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_650_Dragstar",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvz1300-venture-royale-1990",
+  "brand": "Yamaha",
+  "model": "XVZ1300 Venture Royale",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1294,
+   "cylinders": 4,
+   "powerKw": 75,
+   "weightKg": 362,
+   "wheelbaseMm": 1630
+  },
+  "registrations": 61,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvz1300a-royal-star-1996",
+  "brand": "Yamaha",
+  "model": "XVZ1300A Royal Star",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1294,
+   "cylinders": 4,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
+   "powerKw": 54,
+   "weightKg": 330,
+   "seatHeightMm": 715,
+   "wheelbaseMm": 1700,
+   "tankL": 18,
+   "topSpeedKmh": 170
+  },
+  "registrations": 427,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Royal Star",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Royal_Star",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・ロイヤルスター",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%AD%E3%82%A4%E3%83%A4%E3%83%AB%E3%82%B9%E3%82%BF%E3%83%BC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvz1300tf-royal-star-venture-1999",
+  "brand": "Yamaha",
+  "model": "XVZ1300TF Royal Star Venture",
+  "yearFrom": 1999,
+  "yearTo": 2007,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1294,
+   "cylinders": 4,
+   "powerKw": 70,
+   "weightKg": 401,
+   "wheelbaseMm": 1710,
+   "topSpeedKmh": 179
+  },
+  "registrations": 56,
+  "photo": {
+   "file": "yamaha-xvz1300tfroyalstarventure.webp",
+   "author": "kolochkov",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XVZ1300TF_Royal_Star_Venture_2005.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-y125z-1998",
+  "brand": "Yamaha",
+  "model": "Y125Z",
+  "yearFrom": 1998,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.3,
+   "cooling": "air",
+   "torqueNm": 18.1,
+   "dryWeightKg": 101,
+   "seatHeightMm": 752,
+   "tankL": 5.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha Y125Z",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Y125Z",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yx600-radian-1990",
+  "brand": "Yamaha",
+  "model": "YX600 Radian",
+  "yearFrom": 1990,
+  "yearTo": 1994,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 598,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 45,
+   "weightKg": 204,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 148,
+  "photo": {
+   "file": "yamaha-yx600radian.webp",
+   "author": "Vegasmeat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1989_Yamaha_YX600_Radian.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YX600 Radian",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YX600_Radian",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YX600ラディアン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYX600%E3%83%A9%E3%83%87%E3%82%A3%E3%82%A2%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz250-1991",
+  "brand": "Yamaha",
+  "model": "YZ250",
+  "yearFrom": 1991,
+  "yearTo": 1999,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 47,
+   "weightKg": 112,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZ250",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha YZ",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_YZ",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz400f-1998",
+  "brand": "Yamaha",
+  "model": "YZ400F",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "powerKw": 30,
+   "weightKg": 132,
+   "dryWeightKg": 113,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 36,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZ450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz426f-1999",
+  "brand": "Yamaha",
+  "model": "YZ426F",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 426,
+   "cylinders": 1,
+   "powerKw": 30,
+   "weightKg": 132,
+   "seatHeightMm": 998,
+   "wheelbaseMm": 1500,
+   "tankL": 8,
+   "topSpeedKmh": 140
+  },
+  "registrations": 79,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZ450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-1998",
+  "brand": "Yamaha",
+  "model": "YZF",
+  "yearFrom": 1998,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 110,
+   "weightKg": 197,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 285
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r1-1998",
+  "brand": "Yamaha",
+  "model": "YZF-R1",
+  "yearFrom": 1998,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 110,
+   "torqueNm": 113,
+   "weightKg": 203,
+   "dryWeightKg": 179,
+   "seatHeightMm": 856,
+   "wheelbaseMm": 1400,
+   "tankL": 17,
+   "topSpeedKmh": 271
+  },
+  "registrations": 1321,
+  "photo": {
+   "file": "yamaha-yzfr1.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R1",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha YZF-R1",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R1",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R1",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r6-1999",
+  "brand": "Yamaha",
+  "model": "YZF-R6",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 88,
+   "weightKg": 195,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1380,
+   "tankL": 17,
+   "priceEur": 11397
+  },
+  "registrations": 2459,
+  "photo": {
+   "file": "yamaha-yzfr6.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R6",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha YZF-R6",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF-R 6",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R_6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha YZF-R6",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R6",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R6",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r7-1999",
+  "brand": "Yamaha",
+  "model": "YZF-R7",
+  "yearFrom": 1999,
+  "yearTo": 2001,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78,
+   "weightKg": 214,
+   "wheelbaseMm": 1400
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "yamaha-yzfr7.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Yamaha_YZF-R7.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R7",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R7",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R7",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R7",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf1000r-thunderace-1996",
+  "brand": "Yamaha",
+  "model": "YZF1000R Thunderace",
+  "yearFrom": 1996,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 107,
+   "torqueNm": 106.2,
+   "weightKg": 232,
+   "dryWeightKg": 197,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1430,
+   "tankL": 20,
+   "topSpeedKmh": 268
+  },
+  "registrations": 665,
+  "photo": {
+   "file": "yamaha-yzf1000rthunderace.webp",
+   "author": "Bal118",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF1000R_ThunderAce.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Thunderace",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Thunderace",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF1000Rサンダーエース",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF1000R%E3%82%B5%E3%83%B3%E3%83%80%E3%83%BC%E3%82%A8%E3%83%BC%E3%82%B9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf600r-thundercat-1996",
+  "brand": "Yamaha",
+  "model": "YZF600R Thundercat",
+  "yearFrom": 1996,
+  "yearTo": 2004,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 74,
+   "torqueNm": 65.6,
+   "weightKg": 212,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1420,
+   "tankL": 19,
+   "topSpeedKmh": 233
+  },
+  "registrations": 1691,
+  "photo": {
+   "file": "yamaha-yzf600rthundercat.webp",
+   "author": "Angelmonera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF600R_Thundercat_1998.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Thundercat",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Thundercat",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF 600 R Thundercat",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF_600_R_Thundercat",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF600Rサンダーキャット",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF600R%E3%82%B5%E3%83%B3%E3%83%80%E3%83%BC%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf750r-1993",
+  "brand": "Yamaha",
+  "model": "YZF750R",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 92,
+   "torqueNm": 80.4,
+   "weightKg": 224,
+   "dryWeightKg": 196,
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1420,
+   "tankL": 19,
+   "topSpeedKmh": 254
+  },
+  "registrations": 439,
+  "photo": {
+   "file": "yamaha-yzf750r.webp",
+   "author": "Pathfinder1969 ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_Yamaha_YZF750R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf750r-1998",
+  "brand": "Yamaha",
+  "model": "YZF750R",
+  "yearFrom": 1998,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 92,
+   "weightKg": 237,
+   "wheelbaseMm": 1430
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "yamaha-yzf750r.webp",
+   "author": "Pathfinder1969 ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1996_Yamaha_YZF750R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF750",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF750",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf750sp-1993",
+  "brand": "Yamaha",
+  "model": "YZF750SP",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "powerKw": 92,
+   "weightKg": 217,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 260
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

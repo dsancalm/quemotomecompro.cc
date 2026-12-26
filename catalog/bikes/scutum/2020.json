@@ -1,0 +1,25 @@
+[
+ {
+  "id": "scutum-s01-plus-2021",
+  "brand": "Scutum",
+  "model": "S01+",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1430,
+   "rangeKm": 133,
+   "topSpeedKmh": 99,
+   "priceEur": 8273
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

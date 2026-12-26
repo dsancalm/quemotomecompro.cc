@@ -1,0 +1,348 @@
+[
+ {
+  "id": "royal-enfield-bullet-500-2015",
+  "brand": "Royal Enfield",
+  "model": "Bullet 500",
+  "yearFrom": 2015,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 20.3,
+   "weightKg": 187,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1370,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 132,
+   "priceEur": 5590
+  },
+  "registrations": 142,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Bullet \"Classic\" 500",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Bullet_%22Classic%22_500",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-electra-2010",
+  "brand": "Royal Enfield",
+  "model": "Bullet Electra",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 20.3,
+   "weightKg": 187,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 132,
+   "priceEur": 6450
+  },
+  "registrations": 44,
+  "photo": {
+   "file": "royalenfield-bulletelectra.webp",
+   "author": "Pinakpani",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_Electra_350,_pure_black_model_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-bullet-trials-500-2019",
+  "brand": "Royal Enfield",
+  "model": "Bullet Trials 500",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "cylinders": 1,
+   "powerKw": 20.3,
+   "weightKg": 192,
+   "wheelbaseMm": 1360,
+   "co2GKm": 70,
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 128,
+   "priceEur": 6849
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-continental-gt-2013",
+  "brand": "Royal Enfield",
+  "model": "Continental GT",
+  "yearFrom": 2013,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 535,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 21.4,
+   "torqueNm": 43.4,
+   "weightKg": 184,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1360,
+   "tankL": 13.5,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 137,
+   "priceEur": 6985
+  },
+  "registrations": 360,
+  "photo": {
+   "file": "royalenfield-continentalgt.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT-pic1.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Continental GT 535",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Continental_GT_535",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Continental GT",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Continental_GT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Continental GT",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Continental_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-continental-gt-650-2019",
+  "brand": "Royal Enfield",
+  "model": "Continental GT 650",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 34.9,
+   "torqueNm": 51.5,
+   "weightKg": 212,
+   "dryWeightKg": 198,
+   "seatHeightMm": 804,
+   "wheelbaseMm": 1398,
+   "tankL": 12.5,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 164,
+   "priceEur": 8799
+  },
+  "registrations": 850,
+  "photo": {
+   "file": "royalenfield-continentalgt650.webp",
+   "author": "Kiranpawar3210",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT_650.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Continental GT 650",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Continental_GT_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Continental GT",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Continental_GT",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-himalayan-2017",
+  "brand": "Royal Enfield",
+  "model": "Himalayan",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 411,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 18.02,
+   "weightKg": 192,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1465,
+   "tankL": 17,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 127,
+   "priceEur": 5949
+  },
+  "registrations": 2151,
+  "photo": {
+   "file": "royalenfield-himalayan.webp",
+   "author": "John Wilson",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Royal_Enfield_Himalayan_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Himalayan",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Himalayan",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Himalayan",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Himalayan",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "royal-enfield-interceptor-650-2019",
+  "brand": "Royal Enfield",
+  "model": "Interceptor 650",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 648,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
+   "powerKw": 34.9,
+   "torqueNm": 52,
+   "weightKg": 217,
+   "dryWeightKg": 202,
+   "seatHeightMm": 804,
+   "wheelbaseMm": 1398,
+   "tankL": 13.7,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 164,
+   "priceEur": 7849
+  },
+  "registrations": 1948,
+  "photo": {
+   "file": "royalenfield-interceptor650.webp",
+   "author": "Mojmir Churavy",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Interceptor_650_Jinonice_A.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Royal Enfield Interceptor 650",
+    "url": "https://en.wikipedia.org/wiki/Royal_Enfield_Interceptor_650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Royal Enfield Interceptor",
+    "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Interceptor",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield 650",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_650",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

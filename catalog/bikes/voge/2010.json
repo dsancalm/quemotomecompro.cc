@@ -1,0 +1,132 @@
+[
+ {
+  "id": "voge-300ac-2019",
+  "brand": "Voge",
+  "model": "300AC",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 170,
+   "wheelbaseMm": 1360,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 128,
+   "priceEur": 4650
+  },
+  "registrations": 107,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "voge-300r-2019",
+  "brand": "Voge",
+  "model": "300R",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 19,
+   "weightKg": 170,
+   "wheelbaseMm": 1350,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 128,
+   "priceEur": 4150
+  },
+  "registrations": 78,
+  "photo": {
+   "file": "voge-300r.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loncin_Voge_Brivido_300R.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "voge-300rr-2019",
+  "brand": "Voge",
+  "model": "300RR",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 19,
+   "weightKg": 170,
+   "wheelbaseMm": 1350,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 29,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "voge-500r-2019",
+  "brand": "Voge",
+  "model": "500R",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 471,
+   "cylinders": 2,
+   "powerKw": 32,
+   "weightKg": 198,
+   "wheelbaseMm": 1445,
+   "co2GKm": 85,
+   "consumptionL100Km": 3.7,
+   "topSpeedKmh": 160,
+   "priceEur": 6150
+  },
+  "registrations": 152,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

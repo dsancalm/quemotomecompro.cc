@@ -1,0 +1,36 @@
+[
+ {
+  "id": "torrot-muvi-2017",
+  "brand": "Torrot",
+  "model": "Muvi",
+  "yearFrom": 2017,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "electric",
+  "specs": {
+   "cooling": "air",
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1289,
+   "rangeKm": 71
+  },
+  "registrations": 2371,
+  "photo": {
+   "file": "torrot-muvi.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrot_Muvi_Executive_2017.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Torrot Muvi",
+    "url": "https://es.wikipedia.org/wiki/Torrot_Muvi",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

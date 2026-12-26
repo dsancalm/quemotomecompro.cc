@@ -1,0 +1,137 @@
+[
+ {
+  "id": "trs-one-125-2019",
+  "brand": "TRS",
+  "model": "One 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 104,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "trs-one-250-2017",
+  "brand": "TRS",
+  "model": "One 250",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 248,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 270,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "trs-one-280-2016",
+  "brand": "TRS",
+  "model": "One 280",
+  "yearFrom": 2016,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 272,
+   "cylinders": 1,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "priceEur": 3845
+  },
+  "registrations": 214,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "trs-one-300-2016",
+  "brand": "TRS",
+  "model": "One 300",
+  "yearFrom": 2016,
+  "yearTo": 2017,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 115,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "trs-one-300-2018",
+  "brand": "TRS",
+  "model": "One 300",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "cylinders": 1,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 67,
+   "consumptionL100Km": 2.9,
+   "topSpeedKmh": 75,
+   "priceEur": 3845
+  },
+  "registrations": 534,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "id": "stark-varg-2025",
+  "brand": "Stark",
+  "model": "Varg",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1499,
+   "rangeKm": 117,
+   "topSpeedKmh": 129,
+   "priceEur": 14190
+  },
+  "registrations": 903,
+  "photo": {
+   "file": "stark-varg.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stark_Future_-_VARG.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,212 @@
+[
+ {
+  "id": "letbe-flygon-2025",
+  "brand": "Letbe",
+  "model": "FLYGON",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.8,
+   "weightKg": 150,
+   "wheelbaseMm": 1365,
+   "co2GKm": 45,
+   "consumptionL100Km": 2
+  },
+  "registrations": 89,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-flygon-2026",
+  "brand": "Letbe",
+  "model": "FLYGON",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 219,
+   "powerKw": 12.8,
+   "weightKg": 150,
+   "wheelbaseMm": 1365,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 45,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-hj125t-5b-2026",
+  "brand": "Letbe",
+  "model": "HJ125T-5B",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.1,
+   "weightKg": 140,
+   "wheelbaseMm": 1335,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 153,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-island-2025",
+  "brand": "Letbe",
+  "model": "ISLAND",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 137,
+   "wheelbaseMm": 1315,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 314,
+  "photo": {
+   "file": "letbe-island.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Island.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-lb150t-2a-2026",
+  "brand": "Letbe",
+  "model": "LB150T-2A",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 150,
+   "powerKw": 10.5,
+   "weightKg": 137,
+   "wheelbaseMm": 1315,
+   "co2GKm": 47,
+   "consumptionL100Km": 2
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-mecha-2026",
+  "brand": "Letbe",
+  "model": "MECHA",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9,
+   "weightKg": 145,
+   "wheelbaseMm": 1323,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1
+  },
+  "registrations": 38,
+  "photo": {
+   "file": "letbe-mecha.webp",
+   "author": "Cimapowert1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Mecha.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-s125-2025",
+  "brand": "Letbe",
+  "model": "S125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 6.3,
+   "weightKg": 108,
+   "wheelbaseMm": 1275,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 394,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "letbe-velocity-2025",
+  "brand": "Letbe",
+  "model": "VELOCITY",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 9,
+   "weightKg": 138,
+   "wheelbaseMm": 1450,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2
+  },
+  "registrations": 149,
+  "photo": {
+   "file": "letbe-velocity.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Letbe_Velocity.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

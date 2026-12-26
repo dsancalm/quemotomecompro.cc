@@ -1,0 +1,22 @@
+[
+ {
+  "id": "ebroh-e-f10-2019",
+  "brand": "Ebroh",
+  "model": "E-F10",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1345,
+   "rangeKm": 117
+  },
+  "registrations": 119,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

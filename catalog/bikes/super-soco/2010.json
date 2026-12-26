@@ -1,0 +1,22 @@
+[
+ {
+  "id": "super-soco-vx-2-2019",
+  "brand": "Super Soco",
+  "model": "VX-2",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1410,
+   "rangeKm": 53
+  },
+  "registrations": 8,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

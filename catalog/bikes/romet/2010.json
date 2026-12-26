@@ -1,0 +1,46 @@
+[
+ {
+  "id": "romet-white-city-2015",
+  "brand": "Romet",
+  "model": "WHITE CITY",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.6,
+   "weightKg": 111,
+   "wheelbaseMm": 1340
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "romet-zk125-2015",
+  "brand": "Romet",
+  "model": "ZK125",
+  "yearFrom": 2015,
+  "yearTo": 2017,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 108,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

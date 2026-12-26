@@ -1,0 +1,449 @@
+[
+ {
+  "id": "mv-agusta-brutale-1078-rr-2008",
+  "brand": "MV Agusta",
+  "model": "Brutale 1078 RR",
+  "yearFrom": 2008,
+  "yearTo": 2012,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1078,
+   "cylinders": 4,
+   "powerKw": 108,
+   "weightKg": 210,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 245,
+   "priceEur": 17700
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-1090-rr-2009",
+  "brand": "MV Agusta",
+  "model": "Brutale 1090 RR",
+  "yearFrom": 2009,
+  "yearTo": 2019,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1078,
+   "cylinders": 4,
+   "powerKw": 108,
+   "weightKg": 210,
+   "wheelbaseMm": 1440,
+   "co2GKm": 179,
+   "consumptionL100Km": 7.8,
+   "topSpeedKmh": 265,
+   "priceEur": 21700
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-2004",
+  "brand": "MV Agusta",
+  "model": "Brutale",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 93,
+   "weightKg": 205,
+   "dryWeightKg": 185,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1400,
+   "tankL": 19
+  },
+  "registrations": 3,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): MV Agusta Brutale",
+    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Brutale",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-750-s-2004",
+  "brand": "MV Agusta",
+  "model": "Brutale 750 S",
+  "yearFrom": 2004,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 93,
+   "weightKg": 210,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 251
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "mvagusta-brutale750s.webp",
+   "author": "Maysy",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_750S_F4_2003_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta Brutale 750 S",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_Brutale_750_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-910-2005",
+  "brand": "MV Agusta",
+  "model": "Brutale 910",
+  "yearFrom": 2005,
+  "yearTo": 2010,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 909,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "weightKg": 210,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 257,
+   "priceEur": 14900
+  },
+  "registrations": 103,
+  "photo": {
+   "file": "mvagusta-brutale910.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_910R_2008_(16660947630).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta Brutale 910",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_Brutale_910",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-989-r-2008",
+  "brand": "MV Agusta",
+  "model": "Brutale 989 R",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 982,
+   "cylinders": 4,
+   "powerKw": 104,
+   "weightKg": 208,
+   "wheelbaseMm": 1410,
+   "priceEur": 14900
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "mvagusta-brutale989r.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_989R.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-brutale-990-r-2009",
+  "brand": "MV Agusta",
+  "model": "Brutale 990 R",
+  "yearFrom": 2009,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 104,
+   "weightKg": 210,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 265,
+   "priceEur": 13990
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-1000-2004",
+  "brand": "MV Agusta",
+  "model": "F4 1000",
+  "yearFrom": 2004,
+  "yearTo": 2008,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 128,
+   "weightKg": 220,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 301
+  },
+  "registrations": 156,
+  "photo": {
+   "file": "mvagusta-f41000.webp",
+   "author": "MVParker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_1000S.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta F4 1000 S",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_1000_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-1000-2009",
+  "brand": "MV Agusta",
+  "model": "F4 1000",
+  "yearFrom": 2009,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 128,
+   "weightKg": 213,
+   "wheelbaseMm": 1430,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 305,
+   "priceEur": 21500
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "mvagusta-f41000.webp",
+   "author": "MVParker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_1000S.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-1000-tamburini-2005",
+  "brand": "MV Agusta",
+  "model": "F4 1000 Tamburini",
+  "yearFrom": 2005,
+  "yearTo": 2006,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 127,
+   "weightKg": 213,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 307
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "mvagusta-f41000tamburini.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F4-1000_Tamburini_(1).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-750-2002",
+  "brand": "MV Agusta",
+  "model": "F4 750",
+  "yearFrom": 2002,
+  "yearTo": 2009,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 749,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 105,
+   "weightKg": 210,
+   "wheelbaseMm": 1410,
+   "topSpeedKmh": 255
+  },
+  "registrations": 219,
+  "photo": {
+   "file": "mvagusta-f4750.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_MV_Agusta_F4_750S.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta F4 750 S",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_750_S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-rr-2007",
+  "brand": "MV Agusta",
+  "model": "F4 RR",
+  "yearFrom": 2007,
+  "yearTo": 2010,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 134,
+   "weightKg": 216,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 249
+  },
+  "registrations": 24,
+  "photo": {
+   "file": "mvagusta-f4rr.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_MV_Agusta_Corsacorte_RR_F4.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mv-agusta-f4-rr-312-2008",
+  "brand": "MV Agusta",
+  "model": "F4 RR 312",
+  "yearFrom": 2008,
+  "yearTo": 2015,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1078,
+   "cylinders": 4,
+   "powerKw": 140,
+   "weightKg": 215,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 312,
+   "priceEur": 21999
+  },
+  "registrations": 30,
+  "photo": {
+   "file": "mvagusta-f4rr312.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F4_1078_RR_312_(9104355218).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

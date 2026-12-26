@@ -1,0 +1,319 @@
+[
+ {
+  "id": "kove-350rr-2026",
+  "brand": "Kove",
+  "model": "350RR",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 344,
+   "powerKw": 35,
+   "weightKg": 164,
+   "wheelbaseMm": 1374,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8
+  },
+  "registrations": 78,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kove-450-rally-2024",
+  "brand": "Kove",
+  "model": "450 Rally",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "powerKw": 31,
+   "weightKg": 155,
+   "seatHeightMm": 960,
+   "wheelbaseMm": 1475,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 170,
+   "priceEur": 11699
+  },
+  "registrations": 725,
+  "photo": {
+   "file": "kove-450rally.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_450_Rally_EX_-_EICMA_2024.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kove/450-rally",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kove-450rr-2026",
+  "brand": "Kove",
+  "model": "450RR",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 443,
+   "powerKw": 49,
+   "weightKg": 165,
+   "wheelbaseMm": 1385,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kove-625x-2026",
+  "brand": "Kove",
+  "model": "625X",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 581,
+   "powerKw": 46,
+   "weightKg": 221,
+   "wheelbaseMm": 1492,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 221,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kove-625x-max-2026",
+  "brand": "Kove",
+  "model": "625X Max",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 581,
+   "powerKw": 46,
+   "weightKg": 221,
+   "wheelbaseMm": 1492,
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8
+  },
+  "registrations": 35,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kove-800x-2025",
+  "brand": "Kove",
+  "model": "800X",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 69.5,
+   "weightKg": 190,
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 210,
+   "priceEur": 11449
+  },
+  "registrations": 32,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kove-800x-gt-2026",
+  "brand": "Kove",
+  "model": "800X GT",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 69.5,
+   "weightKg": 195,
+   "seatHeightMm": 826,
+   "wheelbaseMm": 1520,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 210,
+   "priceEur": 11999
+  },
+  "registrations": 705,
+  "photo": {
+   "file": "kove-800xgt.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_800X_GT.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kove/800x-gt",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kove-800x-pro-2024",
+  "brand": "Kove",
+  "model": "800X Pro",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "powerKw": 69.5,
+   "weightKg": 190,
+   "seatHeightMm": 875,
+   "wheelbaseMm": 1520,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7
+  },
+  "registrations": 2130,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kove/800x-pro",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kove-800x-rally-2025",
+  "brand": "Kove",
+  "model": "800X Rally",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 799,
+   "cylinders": 2,
+   "powerKw": 69.5,
+   "weightKg": 176,
+   "seatHeightMm": 895,
+   "wheelbaseMm": 1545,
+   "co2GKm": 108,
+   "consumptionL100Km": 4.7,
+   "topSpeedKmh": 180,
+   "priceEur": 13449
+  },
+  "registrations": 420,
+  "photo": {
+   "file": "kove-800xrally.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_800X_Rally_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kove/800x-rally",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "kove-nk-125-r-2024",
+  "brand": "Kove",
+  "model": "NK 125 R",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.2,
+   "weightKg": 135,
+   "wheelbaseMm": 1370,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3
+  },
+  "registrations": 215,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

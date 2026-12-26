@@ -1,0 +1,324 @@
+[
+ {
+  "id": "mash-belena-125-2023",
+  "brand": "Mash",
+  "model": "Belena 125",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.1,
+   "weightKg": 159,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 95,
+   "priceEur": 3274
+  },
+  "registrations": 63,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-belena-300-2023",
+  "brand": "Mash",
+  "model": "Belena 300",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 276,
+   "cylinders": 1,
+   "powerKw": 17.5,
+   "weightKg": 184,
+   "wheelbaseMm": 1560,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 125,
+   "priceEur": 4274
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-125-2022",
+  "brand": "Mash",
+  "model": "Black Seven 125",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9,
+   "topSpeedKmh": 101,
+   "priceEur": 4458
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-125-2025",
+  "brand": "Mash",
+  "model": "Black Seven 125",
+  "yearFrom": 2025,
+  "yearTo": 2025,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 137,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 101,
+   "priceEur": 3774
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-side-force-2021",
+  "brand": "Mash",
+  "model": "Side Force",
+  "yearFrom": 2021,
+  "yearTo": 2024,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 445,
+   "powerKw": 21,
+   "weightKg": 342,
+   "wheelbaseMm": 1520,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-six-hundred-2021",
+  "brand": "Mash",
+  "model": "Six Hundred",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "powerKw": 29.4,
+   "weightKg": 181,
+   "wheelbaseMm": 1420,
+   "co2GKm": 90,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 150,
+   "priceEur": 5958
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-tt40-2020",
+  "brand": "Mash",
+  "model": "TT40",
+  "yearFrom": 2020,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 397,
+   "cylinders": 1,
+   "powerKw": 20.2,
+   "weightKg": 167,
+   "wheelbaseMm": 1430,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 115,
+   "priceEur": 4499
+  },
+  "registrations": 18,
+  "photo": {
+   "file": "mash-tt40.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_TT40_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-x-ride-2021",
+  "brand": "Mash",
+  "model": "X-Ride",
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1400,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
+   "topSpeedKmh": 101,
+   "priceEur": 4274
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-x-ride-650-2020",
+  "brand": "Mash",
+  "model": "X-Ride 650",
+  "yearFrom": 2020,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "powerKw": 29.1,
+   "weightKg": 177,
+   "wheelbaseMm": 1470,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
+   "topSpeedKmh": 150,
+   "priceEur": 6846
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-x-ride-650-2023",
+  "brand": "Mash",
+  "model": "X-Ride 650",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "powerKw": 29,
+   "weightKg": 180,
+   "wheelbaseMm": 1510,
+   "co2GKm": 93,
+   "consumptionL100Km": 4,
+   "topSpeedKmh": 150,
+   "priceEur": 6127
+  },
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

@@ -1,27 +1,3107 @@
 [
-  {
-    "id": "yamaha-mt-07-2014",
-    "brand": "Yamaha",
-    "model": "MT-07",
-    "yearFrom": 2014,
-    "yearTo": 2023,
-    "category": "naked",
-    "fuel": "gasoline",
-    "specs": {
-      "displacementCc": 689,
-      "cylinders": 2,
-      "powerKw": 55,
-      "weightKg": 182,
-      "wheelbaseMm": 1400,
-      "topSpeedKmh": 207
-    },
-    "registrations": 2580,
-    "sources": [
-      {
-        "name": "RDW Open Data (Gekentekende voertuigen)",
-        "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-        "license": "PDM-1.0"
-      }
-    ]
-  }
+ {
+  "id": "yamaha-bw-s-125-2010",
+  "brand": "Yamaha",
+  "model": "BW's 125",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "belt",
+   "powerKw": 7,
+   "weightKg": 121,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1290,
+   "tankL": 4.9,
+   "priceEur": 2498
+  },
+  "registrations": 41,
+  "photo": {
+   "file": "yamaha-bws125.webp",
+   "author": "Cosmic Console",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_BWS_125_motorcycle.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Zuma 125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Zuma_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・BW'S",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBBW'S",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-d-elight-115-2013",
+  "brand": "Yamaha",
+  "model": "D'elight 115",
+  "yearFrom": 2013,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 114,
+   "cylinders": 1,
+   "powerKw": 5,
+   "weightKg": 98,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 83,
+   "priceEur": 2520
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-d-elight-115-2014",
+  "brand": "Yamaha",
+  "model": "D'elight 115",
+  "yearFrom": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 114,
+   "cylinders": 1,
+   "powerKw": 5.3,
+   "weightKg": 98,
+   "wheelbaseMm": 1250,
+   "topSpeedKmh": 83,
+   "priceEur": 2498
+  },
+  "registrations": 1511,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-d-elight-125-2017",
+  "brand": "Yamaha",
+  "model": "D'elight 125",
+  "yearFrom": 2017,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6.2,
+   "weightKg": 101,
+   "wheelbaseMm": 1275,
+   "co2GKm": 43,
+   "consumptionL100Km": 1.9,
+   "topSpeedKmh": 87,
+   "priceEur": 2798
+  },
+  "registrations": 6061,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fazer8-2010",
+  "brand": "Yamaha",
+  "model": "Fazer8",
+  "yearFrom": 2010,
+  "yearTo": 2014,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 779,
+   "cylinders": 4,
+   "powerKw": 78,
+   "weightKg": 220,
+   "wheelbaseMm": 1460,
+   "priceEur": 10298
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fz8-2010",
+  "brand": "Yamaha",
+  "model": "FZ8",
+  "yearFrom": 2010,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 779,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78.1,
+   "torqueNm": 69.4,
+   "weightKg": 216,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1460,
+   "tankL": 17,
+   "topSpeedKmh": 225,
+   "priceEur": 9999
+  },
+  "registrations": 1289,
+  "photo": {
+   "file": "yamaha-fz8.webp",
+   "author": "PeteCaz",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Yamaha_FZ8.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha FZ8",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_FZ8",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha Fazer",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_Fazer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha FZ 8",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_FZ_8",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・FZ8",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBFZ8",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-majesty-s-2014",
+  "brand": "Yamaha",
+  "model": "Majesty S",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.8,
+   "weightKg": 148,
+   "wheelbaseMm": 1405
+  },
+  "registrations": 1291,
+  "photo": {
+   "file": "yamaha-majestys.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MAJESTY_S.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-03-2016",
+  "brand": "Yamaha",
+  "model": "MT-03",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 30.9,
+   "torqueNm": 30,
+   "weightKg": 168,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1380,
+   "tankL": 14,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 170,
+   "priceEur": 5998
+  },
+  "registrations": 2264,
+  "photo": {
+   "file": "yamaha-mt03.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Yamaha_MT-03,_June_2025_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-03",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-03",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-25",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-25",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-07-2014",
+  "brand": "Yamaha",
+  "model": "MT-07",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 689,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "torqueNm": 68,
+   "weightKg": 183,
+   "dryWeightKg": 164,
+   "seatHeightMm": 805,
+   "wheelbaseMm": 1400,
+   "tankL": 14,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 207,
+   "priceEur": 7599
+  },
+  "registrations": 34787,
+  "photo": {
+   "file": "yamaha-mt07.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Yamaha_MT-07_in_Mat_Light_Gray_Met,_front_right.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-07",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-07",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-07",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-07",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-07",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-07",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-07",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-07",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-09-2013",
+  "brand": "Yamaha",
+  "model": "MT-09",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 85,
+   "weightKg": 191,
+   "dryWeightKg": 177,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1440,
+   "tankL": 14,
+   "topSpeedKmh": 210,
+   "priceEur": 9498
+  },
+  "registrations": 839,
+  "photo": {
+   "file": "yamaha-mt09.webp",
+   "author": "Kuro202",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-09",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-09",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-09",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-09",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-09",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-09-2015",
+  "brand": "Yamaha",
+  "model": "MT-09",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 88,
+   "dryWeightKg": 177,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1440,
+   "tankL": 14,
+   "topSpeedKmh": 210,
+   "priceEur": 10997
+  },
+  "registrations": 5149,
+  "photo": {
+   "file": "yamaha-mt09.webp",
+   "author": "Kuro202",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-09",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-09",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-09",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-09",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-09",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-09-2017",
+  "brand": "Yamaha",
+  "model": "MT-09",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 87,
+   "weightKg": 193,
+   "dryWeightKg": 177,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1440,
+   "tankL": 14,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 10299
+  },
+  "registrations": 3364,
+  "photo": {
+   "file": "yamaha-mt09.webp",
+   "author": "Kuro202",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-09",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-09",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-09",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-09",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-09-sp-2018",
+  "brand": "Yamaha",
+  "model": "MT-09 SP",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "powerKw": 84.6,
+   "weightKg": 193,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1440,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 11598
+  },
+  "registrations": 1229,
+  "photo": {
+   "file": "yamaha-mt09sp.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09_SP.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/mt-09-sp-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-10-2016",
+  "brand": "Yamaha",
+  "model": "MT-10",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 118,
+   "torqueNm": 112,
+   "weightKg": 210,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1400,
+   "tankL": 17,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 245,
+   "priceEur": 15598
+  },
+  "registrations": 1732,
+  "photo": {
+   "file": "yamaha-mt10.webp",
+   "author": "Rikita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-10.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha MT-10",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-10",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-10",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-10",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-10",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-10",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-10-sp-2017",
+  "brand": "Yamaha",
+  "model": "MT-10 SP",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 118,
+   "weightKg": 212,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1400,
+   "co2GKm": 178,
+   "consumptionL100Km": 7.7,
+   "topSpeedKmh": 245,
+   "priceEur": 18599
+  },
+  "registrations": 647,
+  "photo": {
+   "file": "yamaha-mt10sp.webp",
+   "author": "Kenneth Allen",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-10_SP_motorbike,_Ballycastle_-_geograph.org.uk_-_8346519.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/mt-10-sp",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-125-2014",
+  "brand": "Yamaha",
+  "model": "MT-125",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 141,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1325,
+   "co2GKm": 48,
+   "consumptionL100Km": 2.1,
+   "topSpeedKmh": 116,
+   "priceEur": 5699
+  },
+  "registrations": 10273,
+  "photo": {
+   "file": "yamaha-mt125.webp",
+   "author": "AVMOTO",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_MT-125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha MT-125",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_MT-125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/mt-125-2025",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-mt-15-2018",
+  "brand": "Yamaha",
+  "model": "MT-15",
+  "yearFrom": 2018,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cooling": "liquid",
+   "torqueNm": 14.1,
+   "seatHeightMm": 810,
+   "tankL": 10
+  },
+  "photo": {
+   "file": "yamaha-mt15.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Yamaha_MT-15.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha MT-15",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-15",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-niken-2018",
+  "brand": "Yamaha",
+  "model": "Niken",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 87,
+   "weightKg": 263,
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1510,
+   "tankL": 18,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 17098
+  },
+  "registrations": 121,
+  "photo": {
+   "file": "yamaha-niken.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris-Nice_2021,_Yamaha_Niken_(2).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・NIKEN",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNIKEN",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-niken-gt-2019",
+  "brand": "Yamaha",
+  "model": "Niken GT",
+  "yearFrom": 2019,
+  "yearTo": 2022,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "powerKw": 84.6,
+   "weightKg": 267,
+   "wheelbaseMm": 1510,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 18196
+  },
+  "registrations": 201,
+  "photo": {
+   "file": "yamaha-nikengt.webp",
+   "author": "Llann Wé²",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:W9749_Yamaha_Niken_GT_Landreau_Briace_ACAL2026_20260607_144458822PXL.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-nmax-125-2015",
+  "brand": "Yamaha",
+  "model": "NMAX 125",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 9,
+   "torqueNm": 12,
+   "weightKg": 131,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1340,
+   "tankL": 6.6,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 99,
+   "priceEur": 3398
+  },
+  "registrations": 69316,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha NMAX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_NMAX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・NMAX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNMAX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-nmax-155-2018",
+  "brand": "Yamaha",
+  "model": "NMAX 155",
+  "yearFrom": 2018,
+  "yearTo": 2025,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 11.1,
+   "torqueNm": 14,
+   "weightKg": 128,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1350,
+   "tankL": 6.6,
+   "topSpeedKmh": 105,
+   "priceEur": 3699
+  },
+  "registrations": 330,
+  "photo": {
+   "file": "yamaha-nmax155.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Yamaha_NMAX_155_ABS_(20200810)_01.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・NMAX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNMAX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-rd500-2016",
+  "brand": "Yamaha",
+  "model": "RD500",
+  "yearFrom": 2016,
+  "yearTo": 2019,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 499,
+   "powerKw": 64.2,
+   "weightKg": 200,
+   "wheelbaseMm": 1375
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-scr950-2017",
+  "brand": "Yamaha",
+  "model": "SCR950",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 942,
+   "cylinders": 2,
+   "powerKw": 40,
+   "weightKg": 252,
+   "wheelbaseMm": 1575,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 168,
+   "priceEur": 10997
+  },
+  "registrations": 185,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sr400-2014",
+  "brand": "Yamaha",
+  "model": "SR400",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 17.1,
+   "weightKg": 174,
+   "wheelbaseMm": 1410,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 128,
+   "priceEur": 6499
+  },
+  "registrations": 85,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha SR 400",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_SR_400",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ss-125-2010",
+  "brand": "Yamaha",
+  "model": "SS 125",
+  "yearFrom": 2010,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123.7,
+   "cooling": "air",
+   "seatHeightMm": 795,
+   "tankL": 13.6
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha SS 125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_SS_125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-sz-rr-2015",
+  "brand": "Yamaha",
+  "model": "SZ RR",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149,
+   "cooling": "air",
+   "seatHeightMm": 800,
+   "tankL": 14
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha SZ RR",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_SZ_RR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-t-150-2015",
+  "brand": "Yamaha",
+  "model": "T-150",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 149.7,
+   "cooling": "liquid",
+   "weightKg": 115,
+   "seatHeightMm": 780
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha T-150",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_T-150",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tenere-700-2019",
+  "brand": "Yamaha",
+  "model": "Ténéré 700",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 689,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "torqueNm": 68,
+   "weightKg": 205,
+   "seatHeightMm": 875,
+   "wheelbaseMm": 1595,
+   "tankL": 16,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 186,
+   "priceEur": 12499
+  },
+  "registrations": 13712,
+  "photo": {
+   "file": "yamaha-tenere700.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_T%C3%A9n%C3%A9r%C3%A9_700_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Ténéré 700",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_T%C3%A9n%C3%A9r%C3%A9_700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Ténéré 700",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_T%C3%A9n%C3%A9r%C3%A9_700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・テネレ700",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%86%E3%83%8D%E3%83%AC700",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tmax-530-2012",
+  "brand": "Yamaha",
+  "model": "TMAX 530",
+  "yearFrom": 2012,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 530,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "belt",
+   "powerKw": 34.2,
+   "torqueNm": 52.3,
+   "weightKg": 216,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1575,
+   "tankL": 15,
+   "co2GKm": 122,
+   "consumptionL100Km": 5.3,
+   "topSpeedKmh": 161,
+   "priceEur": 11999
+  },
+  "registrations": 12346,
+  "photo": {
+   "file": "yamaha-tmax530.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_tmax_530_YCP.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha TMAX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_TMAX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・TMAX",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBTMAX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tmax-560-2019",
+  "brand": "Yamaha",
+  "model": "TMAX 560",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 562,
+   "cylinders": 2,
+   "powerKw": 35,
+   "weightKg": 220,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1575,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 165,
+   "priceEur": 15599
+  },
+  "registrations": 12824,
+  "photo": {
+   "file": "yamaha-tmax560.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_TMAX_560_Tech_MAX.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tmax-25-aniversario",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-700-2016",
+  "brand": "Yamaha",
+  "model": "Tracer 700",
+  "yearFrom": 2016,
+  "yearTo": 2022,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 689,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "powerKw": 55,
+   "weightKg": 195,
+   "seatHeightMm": 840,
+   "wheelbaseMm": 1450,
+   "tankL": 17,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 200,
+   "priceEur": 9398
+  },
+  "registrations": 5405,
+  "photo": {
+   "file": "yamaha-tracer700.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-06-19_Yamaha_700_Tracer,_Baujahr_2017,_blau_(02).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Tracer 700",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Tracer_700",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-900-2017",
+  "brand": "Yamaha",
+  "model": "Tracer 900",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "weightKg": 210,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1440,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 11598
+  },
+  "registrations": 1334,
+  "photo": {
+   "file": "yamaha-tracer900.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_900_in_Athens_on_11-2-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Tracer 900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 900",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09 Tracer",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09_Tracer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トレーサー9",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tracer-900-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-900-2018",
+  "brand": "Yamaha",
+  "model": "Tracer 900",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "weightKg": 214,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1500,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 11899
+  },
+  "registrations": 740,
+  "photo": {
+   "file": "yamaha-tracer900.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_900_in_Athens_on_11-2-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Tracer 900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 900",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09 Tracer",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09_Tracer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トレーサー9",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tracer-900-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-900-2019",
+  "brand": "Yamaha",
+  "model": "Tracer 900",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 87.4,
+   "weightKg": 214,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1500,
+   "tankL": 18,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 11899
+  },
+  "registrations": 650,
+  "photo": {
+   "file": "yamaha-tracer900.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_900_in_Athens_on_11-2-2023.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Tracer 900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 900",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha MT-09 Tracer",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_MT-09_Tracer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トレーサー9",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-900-gt-2018",
+  "brand": "Yamaha",
+  "model": "Tracer 900 GT",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "powerKw": 84.6,
+   "weightKg": 215,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1500,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
+   "topSpeedKmh": 210,
+   "priceEur": 13738
+  },
+  "registrations": 3352,
+  "photo": {
+   "file": "yamaha-tracer900gt.webp",
+   "author": "MicP89",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_900_GT.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tracer-900-gt-2018-2019",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tricity-125-2014",
+  "brand": "Yamaha",
+  "model": "Tricity 125",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 8.1,
+   "torqueNm": 12,
+   "weightKg": 152,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1310,
+   "tankL": 7.2,
+   "topSpeedKmh": 88,
+   "priceEur": 3999
+  },
+  "registrations": 1404,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トリシティ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AA%E3%82%B7%E3%83%86%E3%82%A3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tricity-125-2017",
+  "brand": "Yamaha",
+  "model": "Tricity 125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "finalDrive": "belt",
+   "powerKw": 9,
+   "torqueNm": 12,
+   "weightKg": 164,
+   "seatHeightMm": 765,
+   "wheelbaseMm": 1350,
+   "tankL": 7.2,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4,
+   "topSpeedKmh": 92,
+   "priceEur": 3999
+  },
+  "registrations": 1553,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トリシティ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AA%E3%82%B7%E3%83%86%E3%82%A3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tricity-155-2018",
+  "brand": "Yamaha",
+  "model": "Tricity 155",
+  "yearFrom": 2018,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 155,
+   "cylinders": 1,
+   "powerKw": 11.1,
+   "weightKg": 165,
+   "wheelbaseMm": 1350,
+   "topSpeedKmh": 98,
+   "priceEur": 4898
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr125r-2015",
+  "brand": "Yamaha",
+  "model": "WR125R",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 133,
+   "wheelbaseMm": 1430,
+   "topSpeedKmh": 105,
+   "priceEur": 4199
+  },
+  "registrations": 281,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha WR 125 R",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_WR_125_R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr250f-2018",
+  "brand": "Yamaha",
+  "model": "WR250F",
+  "yearFrom": 2018,
+  "yearTo": 2018,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 119,
+   "wheelbaseMm": 1480,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "priceEur": 11249
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha WR250F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_WR250F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr450f-2013",
+  "brand": "Yamaha",
+  "model": "WR450F",
+  "yearFrom": 2013,
+  "yearTo": 2014,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 129,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 94,
+   "priceEur": 10498
+  },
+  "registrations": 43,
+  "photo": {
+   "file": "yamaha-wr450f.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha WR450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr450f-2015",
+  "brand": "Yamaha",
+  "model": "WR450F",
+  "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 129,
+   "wheelbaseMm": 1475,
+   "topSpeedKmh": 94,
+   "priceEur": 10498
+  },
+  "registrations": 57,
+  "photo": {
+   "file": "yamaha-wr450f.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha WR450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr450f-2016",
+  "brand": "Yamaha",
+  "model": "WR450F",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 123,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 94,
+   "priceEur": 10497
+  },
+  "registrations": 27,
+  "photo": {
+   "file": "yamaha-wr450f.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha WR450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-wr450f-2017",
+  "brand": "Yamaha",
+  "model": "WR450F",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "weightKg": 129,
+   "wheelbaseMm": 1480,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 100,
+   "priceEur": 9890
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "yamaha-wr450f.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha WR450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_WR450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-x-city-125-2014",
+  "brand": "Yamaha",
+  "model": "X-City 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 10.76,
+   "weightKg": 167,
+   "wheelbaseMm": 1455
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "yamaha-xcity125.webp",
+   "author": "Ma8473844",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XCity125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xenter-125-2013",
+  "brand": "Yamaha",
+  "model": "Xenter 125",
+  "yearFrom": 2013,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9.2,
+   "weightKg": 142,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1385,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 98,
+   "priceEur": 3599
+  },
+  "registrations": 3588,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/x-enter-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xj6-diversion-f-2010",
+  "brand": "Yamaha",
+  "model": "XJ6 Diversion F",
+  "yearFrom": 2010,
+  "yearTo": 2017,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 600,
+   "cylinders": 4,
+   "powerKw": 57,
+   "weightKg": 220,
+   "wheelbaseMm": 1440,
+   "priceEur": 8998
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xmax-125-2011",
+  "brand": "Yamaha",
+  "model": "XMAX 125",
+  "yearFrom": 2011,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 173,
+   "wheelbaseMm": 1540,
+   "topSpeedKmh": 110,
+   "priceEur": 4841
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xmax-125-2014",
+  "brand": "Yamaha",
+  "model": "XMAX 125",
+  "yearFrom": 2014,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.5,
+   "weightKg": 175,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1525,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "topSpeedKmh": 110,
+   "priceEur": 4704
+  },
+  "registrations": 21200,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/x-max-125-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xmax-300-2017",
+  "brand": "Yamaha",
+  "model": "XMAX 300",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "cylinders": 1,
+   "powerKw": 20.6,
+   "weightKg": 180,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1540,
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 138,
+   "priceEur": 7198
+  },
+  "registrations": 25580,
+  "photo": {
+   "file": "yamaha-xmax300.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_XMAX_300_Connected.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/xmax-300",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xmax-400-2013",
+  "brand": "Yamaha",
+  "model": "XMAX 400",
+  "yearFrom": 2013,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 394,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 23.18,
+   "weightKg": 214,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1565,
+   "topSpeedKmh": 150,
+   "priceEur": 6999
+  },
+  "registrations": 3609,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XMax",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XMax",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/x-max-400",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xmax-400-2017",
+  "brand": "Yamaha",
+  "model": "XMAX 400",
+  "yearFrom": 2017,
+  "yearTo": 2022,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 395,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 24.5,
+   "weightKg": 210,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1565,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 150,
+   "priceEur": 7499
+  },
+  "registrations": 5118,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XMax",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XMax",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/x-max-400-2018",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xsr700-2016",
+  "brand": "Yamaha",
+  "model": "XSR700",
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 689,
+   "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 55,
+   "torqueNm": 68,
+   "weightKg": 186,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1405,
+   "tankL": 14,
+   "topSpeedKmh": 200,
+   "priceEur": 8498
+  },
+  "registrations": 728,
+  "photo": {
+   "file": "yamaha-xsr700.webp",
+   "author": "Zac56105",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Yamaha_XSR700_parked_near_a_bicycle_2018.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XSR700",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XSR700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XSR 700",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XSR_700",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xsr700-2017",
+  "brand": "Yamaha",
+  "model": "XSR700",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 689,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 54,
+   "torqueNm": 68,
+   "weightKg": 186,
+   "seatHeightMm": 815,
+   "wheelbaseMm": 1405,
+   "tankL": 14,
+   "co2GKm": 100,
+   "consumptionL100Km": 4.3,
+   "topSpeedKmh": 200,
+   "priceEur": 8599
+  },
+  "registrations": 3664,
+  "photo": {
+   "file": "yamaha-xsr700.webp",
+   "author": "Zac56105",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Yamaha_XSR700_parked_near_a_bicycle_2018.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XSR700",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XSR700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XSR700",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXSR700",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xsr900-2016",
+  "brand": "Yamaha",
+  "model": "XSR900",
+  "yearFrom": 2016,
+  "yearTo": 2021,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 847,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 84.6,
+   "torqueNm": 93.6,
+   "weightKg": 195,
+   "seatHeightMm": 810,
+   "wheelbaseMm": 1440,
+   "tankL": 14,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
+   "topSpeedKmh": 210,
+   "priceEur": 10998
+  },
+  "registrations": 1246,
+  "photo": {
+   "file": "yamaha-xsr900.webp",
+   "author": "O1dm0n",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Yamaha_XSR900.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XSR900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XSR900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XSR900",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXSR900",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xt1200z-super-tenere-2010",
+  "brand": "Yamaha",
+  "model": "XT1200Z Super Ténéré",
+  "yearFrom": 2010,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
+   "powerKw": 82.4,
+   "torqueNm": 114.1,
+   "weightKg": 265,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1540,
+   "tankL": 23,
+   "co2GKm": 138,
+   "consumptionL100Km": 6,
+   "topSpeedKmh": 210,
+   "priceEur": 16498
+  },
+  "registrations": 2021,
+  "photo": {
+   "file": "yamaha-xt1200zsupertenere.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XT1200Z Super Ténéré",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha XT1200Z Super Ténéré",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha XT 1200 Z Super Ténéré",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_1200_Z_Super_T%C3%A9n%C3%A9r%C3%A9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XT1200Zスーパーテネレ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXT1200Z%E3%82%B9%E3%83%BC%E3%83%91%E3%83%BC%E3%83%86%E3%83%8D%E3%83%AC",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv950-2013",
+  "brand": "Yamaha",
+  "model": "XV950",
+  "yearFrom": 2013,
+  "yearTo": 2021,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 942,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "belt",
+   "powerKw": 38.3,
+   "weightKg": 251,
+   "seatHeightMm": 691,
+   "wheelbaseMm": 1570,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 163,
+   "priceEur": 9999
+  },
+  "registrations": 1357,
+  "photo": {
+   "file": "yamaha-xv950.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XV_950,_Steve_McQueen.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Bolt",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_Bolt",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・ボルト",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%9C%E3%83%AB%E3%83%88",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xv950-racer-2015",
+  "brand": "Yamaha",
+  "model": "XV950 Racer",
+  "yearFrom": 2015,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 942,
+   "cylinders": 2,
+   "powerKw": 38.3,
+   "weightKg": 251,
+   "wheelbaseMm": 1570,
+   "priceEur": 10699
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-xvs1300-custom-2011",
+  "brand": "Yamaha",
+  "model": "XVS1300 Custom",
+  "yearFrom": 2011,
+  "yearTo": 2018,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1304,
+   "cylinders": 2,
+   "powerKw": 53,
+   "weightKg": 293,
+   "wheelbaseMm": 1760,
+   "topSpeedKmh": 175,
+   "priceEur": 12499
+  },
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ybr125-2012",
+  "brand": "Yamaha",
+  "model": "YBR125",
+  "yearFrom": 2012,
+  "yearTo": 2017,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "air",
+   "finalDrive": "chain",
+   "powerKw": 7.5,
+   "weightKg": 126,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 97,
+   "priceEur": 2999
+  },
+  "registrations": 1963,
+  "photo": {
+   "file": "yamaha-ybr125.webp",
+   "author": "Tatawidepine",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR125ED_JPN_2014_model_Feb_22_2017.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YBR125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YBR125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha YBR 125",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_YBR_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YBR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYBR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/ybr-125-14",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ybr125-custom-2014",
+  "brand": "Yamaha",
+  "model": "YBR125 Custom",
+  "yearFrom": 2014,
+  "yearTo": 2016,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.5,
+   "weightKg": 130,
+   "wheelbaseMm": 1290
+  },
+  "registrations": 355,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-ys125-2017",
+  "brand": "Yamaha",
+  "model": "YS125",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 7.8,
+   "weightKg": 129,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1320,
+   "co2GKm": 46,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 97,
+   "priceEur": 3861
+  },
+  "registrations": 1995,
+  "photo": {
+   "file": "yamaha-ys125.webp",
+   "author": "Ashley Pomeroy",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YS125_4227.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/ys125-2017",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz450f-2010",
+  "brand": "Yamaha",
+  "model": "YZ450F",
+  "yearFrom": 2010,
+  "yearTo": 2013,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449
+  },
+  "photo": {
+   "file": "yamaha-yz450f.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZ450F_2010-1_Yamaha_Communication_Plaza.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZ450F",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ450F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz450fx-2016",
+  "brand": "Yamaha",
+  "model": "YZ450FX",
+  "yearFrom": 2016,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "cooling": "liquid",
+   "finalDrive": "chain"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZ450FX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ450FX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yz450fx-2019",
+  "brand": "Yamaha",
+  "model": "YZ450FX",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 450,
+   "weightKg": 116,
+   "seatHeightMm": 955,
+   "tankL": 8.3
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZ450FX",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ450FX",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r1-2015",
+  "brand": "Yamaha",
+  "model": "YZF-R1",
+  "yearFrom": 2015,
+  "yearTo": 2025,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 147.1,
+   "weightKg": 200,
+   "seatHeightMm": 855,
+   "wheelbaseMm": 1405,
+   "co2GKm": 159,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 285,
+   "priceEur": 21599
+  },
+  "registrations": 1391,
+  "photo": {
+   "file": "yamaha-yzfr1.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha YZF-R1",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R1",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R1",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/yzf-r1-2020",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r125-2019",
+  "brand": "Yamaha",
+  "model": "YZF-R125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 11,
+   "weightKg": 142,
+   "seatHeightMm": 825,
+   "wheelbaseMm": 1325,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 120,
+   "priceEur": 6698
+  },
+  "registrations": 3712,
+  "photo": {
+   "file": "yamaha-yzfr125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R125",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF-R 125",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R_125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R125",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R125",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/yzf-r-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r1m-2017",
+  "brand": "Yamaha",
+  "model": "YZF-R1M",
+  "yearFrom": 2017,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "powerKw": 147.1,
+   "weightKg": 202,
+   "wheelbaseMm": 1405,
+   "co2GKm": 159,
+   "consumptionL100Km": 6.9,
+   "topSpeedKmh": 285,
+   "priceEur": 28598
+  },
+  "registrations": 183,
+  "photo": {
+   "file": "yamaha-yzfr1m.webp",
+   "author": "Jakub \"Flyz1\" Maciejewski",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R1_(MSP15).JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r25-2014",
+  "brand": "Yamaha",
+  "model": "YZF-R25",
+  "yearFrom": 2014,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "torqueNm": 30,
+   "seatHeightMm": 780,
+   "tankL": 14.3
+  },
+  "photo": {
+   "file": "yamaha-yzfr25.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Yamaha_YZF-R25.JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R25",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R25",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r3-2015",
+  "brand": "Yamaha",
+  "model": "YZF-R3",
+  "yearFrom": 2015,
+  "yearTo": 2026,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 321,
+   "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 30.9,
+   "weightKg": 169,
+   "seatHeightMm": 780,
+   "wheelbaseMm": 1380,
+   "tankL": 14,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1,
+   "topSpeedKmh": 177,
+   "priceEur": 6499
+  },
+  "registrations": 1431,
+  "photo": {
+   "file": "yamaha-yzfr3.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Yamaha_YZF-R3_right.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R3",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha YZF-R3",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_YZF-R3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha YZF-R3",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R3",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R3",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-yzf-r6-2017",
+  "brand": "Yamaha",
+  "model": "YZF-R6",
+  "yearFrom": 2017,
+  "yearTo": 2021,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 87.1,
+   "weightKg": 190,
+   "seatHeightMm": 850,
+   "wheelbaseMm": 1375,
+   "tankL": 17,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 261,
+   "priceEur": 15598
+  },
+  "registrations": 326,
+  "photo": {
+   "file": "yamaha-yzfr6.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha YZF-R6",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha YZF-R6",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Yamaha YZF-R6",
+    "url": "https://es.wikipedia.org/wiki/Yamaha_YZF-R6",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・YZF-R6",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBYZF-R6",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
 ]

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "ride-classic-125-2014",
+  "brand": "Ride",
+  "model": "CLASSIC 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.3,
+   "weightKg": 115,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 300,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ride-race-125-2014",
+  "brand": "Ride",
+  "model": "RACE 125",
+  "yearFrom": 2014,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7.2,
+   "weightKg": 108,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 290,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ride-zento-125-2015",
+  "brand": "Ride",
+  "model": "ZENTO 125",
+  "yearFrom": 2015,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.4,
+   "weightKg": 132,
+   "wheelbaseMm": 1260
+  },
+  "registrations": 418,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

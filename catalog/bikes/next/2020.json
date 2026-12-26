@@ -1,0 +1,143 @@
+[
+ {
+  "id": "next-mojito-2022",
+  "brand": "Next",
+  "model": "MOJITO",
+  "yearFrom": 2022,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 820,
+   "wheelbaseMm": 1335,
+   "rangeKm": 114,
+   "topSpeedKmh": 80,
+   "priceEur": 3499
+  },
+  "registrations": 559,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/next/mojito",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "next-nx-cross-125i-2025",
+  "brand": "Next",
+  "model": "NX CROSS 125I",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 10.6,
+   "weightKg": 145,
+   "wheelbaseMm": 1330,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 282,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "next-nx-plus-2023",
+  "brand": "Next",
+  "model": "NX PLUS",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1330,
+   "rangeKm": 146
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "next-nx2-125i-2025",
+  "brand": "Next",
+  "model": "NX2 125I",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 7,
+   "weightKg": 140,
+   "wheelbaseMm": 1400,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
+  },
+  "registrations": 254,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "next-ovega-2023",
+  "brand": "Next",
+  "model": "OVEGA",
+  "yearFrom": 2023,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1480,
+   "rangeKm": 125
+  },
+  "registrations": 178,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "next-v5-2025",
+  "brand": "Next",
+  "model": "V5",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1480,
+   "rangeKm": 125
+  },
+  "registrations": 64,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

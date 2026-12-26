@@ -1,0 +1,112 @@
+[
+ {
+  "id": "montesa-cota-310-1990",
+  "brand": "Montesa",
+  "model": "Cota 310",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 258,
+   "cylinders": 1,
+   "weightKg": 92,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 13,
+  "photo": {
+   "file": "montesa-cota310.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_Cota_310_1989_c.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "montesa-cota-311-1992",
+  "brand": "Montesa",
+  "model": "Cota 311",
+  "yearFrom": 1992,
+  "yearTo": 1993,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 258,
+   "cylinders": 1,
+   "weightKg": 91,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "montesa-cota311.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabino_Renales_Montesa_Cota_311_Petra_1992.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "montesa-cota-314-r-1994",
+  "brand": "Montesa",
+  "model": "Cota 314 R",
+  "yearFrom": 1994,
+  "yearTo": 1996,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 261,
+   "cylinders": 1,
+   "weightKg": 89,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 12,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "montesa-cota-315-r-1997",
+  "brand": "Montesa",
+  "model": "Cota 315 R",
+  "yearFrom": 1997,
+  "yearTo": 2000,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 250,
+   "cylinders": 1,
+   "weightKg": 87,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "montesa-cota315r.webp",
+   "author": "Montesita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_Cota_315_R_2000_249cc_a.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

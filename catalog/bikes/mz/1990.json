@@ -1,0 +1,216 @@
+[
+ {
+  "id": "mz-500-r-1993",
+  "brand": "MZ",
+  "model": "500 R",
+  "yearFrom": 1993,
+  "yearTo": 1997,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 494,
+   "cylinders": 1,
+   "powerKw": 20,
+   "weightKg": 165,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 8,
+  "photo": {
+   "file": "mz-500r.webp",
+   "author": "Verein der Freunde und Förderer der Wehrtechnischen Studiensammlung Koblenz e. V.",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_500_RA_in_Wehrtechnische_Studiensammlung_Koblenz-Archiv-Siegfried-Mueller.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-baghira-1998",
+  "brand": "MZ",
+  "model": "Baghira",
+  "yearFrom": 1998,
+  "yearTo": 2003,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 37,
+   "weightKg": 176,
+   "dryWeightKg": 158,
+   "seatHeightMm": 930,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 12,
+  "photo": {
+   "file": "mz-baghira.webp",
+   "author": "Markscheider",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_Baghira_Enduro.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): MZ Baghira/Mastiff",
+    "url": "https://fr.wikipedia.org/wiki/MZ_Baghira%2FMastiff",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-150-1990",
+  "brand": "MZ",
+  "model": "ETZ 150",
+  "yearFrom": 1990,
+  "yearTo": 1993,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 143,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 121,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 105
+  },
+  "registrations": 3,
+  "photo": {
+   "file": "mz-etz150.webp",
+   "author": "Kamil Tomczak",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_ETZ_150_1990.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-251-1990",
+  "brand": "MZ",
+  "model": "ETZ 251",
+  "yearFrom": 1990,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 243,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 150,
+   "wheelbaseMm": 1340
+  },
+  "registrations": 59,
+  "photo": {
+   "file": "mz-etz251.webp",
+   "author": "Ch vik",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_ETZ_251,_Bj._1991.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-etz-301-1992",
+  "brand": "MZ",
+  "model": "ETZ 301",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 291,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 132,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "mz-etz301.webp",
+   "author": "Bilderguru22",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:110424_03_MZ_ETZ301.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-skorpion-sport-1994",
+  "brand": "MZ",
+  "model": "Skorpion Sport",
+  "yearFrom": 1994,
+  "yearTo": 1999,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 196,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 79,
+  "photo": {
+   "file": "mz-skorpionsport.webp",
+   "author": "elenchos from Seattle, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_Skorpion_Sport.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mz-skorpion-tour-1994",
+  "brand": "MZ",
+  "model": "Skorpion Tour",
+  "yearFrom": 1994,
+  "yearTo": 1998,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 196,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

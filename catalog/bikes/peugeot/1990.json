@@ -1,0 +1,154 @@
+[
+ {
+  "id": "peugeot-elyseo-125-1999",
+  "brand": "Peugeot",
+  "model": "Elyseo 125",
+  "yearFrom": 1999,
+  "yearTo": 2003,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 144,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-elyseo-1999",
+  "brand": "Peugeot",
+  "model": "Elyseo",
+  "yearFrom": 1999,
+  "yearTo": 2002,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 117,
+   "wheelbaseMm": 1350
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-speedfight-100-1998",
+  "brand": "Peugeot",
+  "model": "Speedfight 100",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 138,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 86
+  },
+  "registrations": 60,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-speedfight-1996",
+  "brand": "Peugeot",
+  "model": "Speedfight",
+  "yearFrom": 1996,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50
+  },
+  "photo": {
+   "file": "peugeot-speedfight.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024031305_Kleinroller_Peugeot_Speedfight_3.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Peugeot Speedfight",
+    "url": "https://en.wikipedia.org/wiki/Peugeot_Speedfight",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-sv-125-1992",
+  "brand": "Peugeot",
+  "model": "SV 125",
+  "yearFrom": 1992,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 106,
+   "wheelbaseMm": 1270
+  },
+  "registrations": 35,
+  "photo": {
+   "file": "peugeot-sv125.webp",
+   "author": "Zornfeld",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_SV125_restauriert_mit_angefertigter_Aluminiumverkleidung.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "peugeot-vivacity-100-1999",
+  "brand": "Peugeot",
+  "model": "Vivacity 100",
+  "yearFrom": 1999,
+  "yearTo": 2004,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 100,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 104,
+   "wheelbaseMm": 1250
+  },
+  "registrations": 41,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

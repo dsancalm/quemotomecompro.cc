@@ -1,0 +1,101 @@
+[
+ {
+  "id": "bajaj-chetak-1993",
+  "brand": "Bajaj",
+  "model": "Chetak",
+  "yearFrom": 1993,
+  "yearTo": 1995,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 145,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 103,
+   "wheelbaseMm": 1200
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "bajaj-chetak.webp",
+   "author": "Kiran Jonnalagadda",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Chetak.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-kawasaki-caliber-1998",
+  "brand": "Bajaj",
+  "model": "Kawasaki Caliber",
+  "yearFrom": 1998,
+  "yearTo": 2006,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 111,
+   "torqueNm": 12,
+   "tankL": 14
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Kawasaki Caliber",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Kawasaki_Caliber",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-legend-1999",
+  "brand": "Bajaj",
+  "model": "Legend",
+  "yearFrom": 1999,
+  "yearTo": 2006,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 145,
+   "torqueNm": 11.3,
+   "dryWeightKg": 115,
+   "tankL": 5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Legend",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Legend",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bajaj-sunny-1990",
+  "brand": "Bajaj",
+  "model": "Sunny",
+  "yearFrom": 1990,
+  "yearTo": 2000,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "dryWeightKg": 63,
+   "tankL": 3.5
+  },
+  "photo": {
+   "file": "bajaj-sunny.webp",
+   "author": "Mohylek",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_sunny.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Bajaj Sunny",
+    "url": "https://en.wikipedia.org/wiki/Bajaj_Sunny",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

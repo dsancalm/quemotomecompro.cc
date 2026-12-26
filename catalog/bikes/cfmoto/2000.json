@@ -1,0 +1,75 @@
+[
+ {
+  "id": "cfmoto-e-charm-2006",
+  "brand": "CFMoto",
+  "model": "E-Charm",
+  "yearFrom": 2006,
+  "yearTo": 2007,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 152,
+   "cylinders": 1,
+   "powerKw": 7,
+   "weightKg": 128,
+   "wheelbaseMm": 1390
+  },
+  "registrations": 7,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-v3-2006",
+  "brand": "CFMoto",
+  "model": "V3",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 176,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 100
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "cfmoto-v5-2006",
+  "brand": "CFMoto",
+  "model": "V5",
+  "yearFrom": 2006,
+  "yearTo": 2011,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 149,
+   "wheelbaseMm": 1500
+  },
+  "registrations": 6,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ }
+]

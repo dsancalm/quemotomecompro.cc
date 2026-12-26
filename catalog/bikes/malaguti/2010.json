@@ -1,0 +1,209 @@
+[
+ {
+  "id": "malaguti-dune-125-2019",
+  "brand": "Malaguti",
+  "model": "Dune 125",
+  "yearFrom": 2019,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1425,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 185,
+  "photo": {
+   "file": "malaguti-dune125.webp",
+   "author": "Cagivissima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Dune_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-dune-x-125-2019",
+  "brand": "Malaguti",
+  "model": "Dune X 125",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 136,
+   "wheelbaseMm": 1435,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-madison-300-2019",
+  "brand": "Malaguti",
+  "model": "Madison 300",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 16.1,
+   "weightKg": 188,
+   "wheelbaseMm": 1520,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 110,
+   "priceEur": 4750
+  },
+  "registrations": 127,
+  "photo": {
+   "file": "malaguti-madison300.webp",
+   "author": "Darkflag752",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Madison_300_2020.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-monte-pro-125-2019",
+  "brand": "Malaguti",
+  "model": "Monte Pro 125",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 130,
+   "wheelbaseMm": 1335,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 66,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-rst-125-2019",
+  "brand": "Malaguti",
+  "model": "RST 125",
+  "yearFrom": 2019,
+  "yearTo": 2023,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 148,
+   "wheelbaseMm": 1345,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 67,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-xsm-125-2019",
+  "brand": "Malaguti",
+  "model": "XSM 125",
+  "yearFrom": 2019,
+  "yearTo": 2025,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 105,
+  "photo": {
+   "file": "malaguti-xsm125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_XSM_125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "malaguti-xtm-125-2019",
+  "brand": "Malaguti",
+  "model": "XTM 125",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 11,
+   "weightKg": 124,
+   "wheelbaseMm": 1425,
+   "co2GKm": 59,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 242,
+  "photo": {
+   "file": "malaguti-xtm125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_XTM_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

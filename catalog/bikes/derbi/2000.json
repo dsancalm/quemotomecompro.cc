@@ -1,0 +1,215 @@
+[
+ {
+  "id": "derbi-boulevard-125-2009",
+  "brand": "Derbi",
+  "model": "Boulevard 125",
+  "yearFrom": 2009,
+  "yearTo": 2018,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 7.65,
+   "weightKg": 121,
+   "wheelbaseMm": 1340,
+   "topSpeedKmh": 94,
+   "priceEur": 2089
+  },
+  "registrations": 31,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-gp1-125-2008",
+  "brand": "Derbi",
+  "model": "GP1 125",
+  "yearFrom": 2008,
+  "yearTo": 2011,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 144,
+   "wheelbaseMm": 1370,
+   "topSpeedKmh": 100
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-gp1-250-2006",
+  "brand": "Derbi",
+  "model": "GP1 250",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 15,
+   "weightKg": 144,
+   "wheelbaseMm": 1370
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-gpr-125-2005",
+  "brand": "Derbi",
+  "model": "GPR 125",
+  "yearFrom": 2005,
+  "yearTo": 2012,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 11,
+   "weightKg": 131,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 120,
+   "priceEur": 4999
+  },
+  "registrations": 14,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi GPR",
+    "url": "https://en.wikipedia.org/wiki/Derbi_GPR",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-mulhacen-125-2008",
+  "brand": "Derbi",
+  "model": "Mulhacén 125",
+  "yearFrom": 2008,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 122,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 28,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-mulhacen-659-2006",
+  "brand": "Derbi",
+  "model": "Mulhacén 659",
+  "yearFrom": 2006,
+  "yearTo": 2018,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 660,
+   "cylinders": 1,
+   "powerKw": 35,
+   "weightKg": 173,
+   "wheelbaseMm": 1390,
+   "priceEur": 7998
+  },
+  "registrations": 17,
+  "photo": {
+   "file": "derbi-mulhacen659.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derbi_Mulhacen_659_Hot_Bob_2007.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "derbi-senda-sm-125-2004",
+  "brand": "Derbi",
+  "model": "Senda SM 125",
+  "yearFrom": 2004,
+  "yearTo": 2011,
+  "category": "supermoto",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 8,
+   "weightKg": 118,
+   "wheelbaseMm": 1420,
+   "topSpeedKmh": 101,
+   "priceEur": 4481
+  },
+  "registrations": 6,
+  "photo": {
+   "file": "derbi-sendasm125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derbi_Senda_DRD_125_4T_4V_SM.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Derbi Senda",
+    "url": "https://en.wikipedia.org/wiki/Derbi_Senda",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

@@ -1,0 +1,279 @@
+[
+ {
+  "id": "honda-cb450dx-k-1989",
+  "brand": "Honda",
+  "model": "CB450DX-K",
+  "yearFrom": 1989,
+  "yearTo": 1992,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 447,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CB450DX-K",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB450DX-K",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cbr250f-1986",
+  "brand": "Honda",
+  "model": "CBR250F",
+  "yearFrom": 1986,
+  "yearTo": 2000,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "torqueNm": 24,
+   "weightKg": 153,
+   "tankL": 14
+  },
+  "photo": {
+   "file": "honda-cbr250f.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR250_Four_in_the_Honda_Collection_Hall..JPG"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CBR250F",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR250F",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cd200-roadmaster-1980",
+  "brand": "Honda",
+  "model": "CD200 RoadMaster",
+  "yearFrom": 1980,
+  "yearTo": 2007,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 194,
+   "cooling": "air",
+   "dryWeightKg": 122,
+   "seatHeightMm": 744,
+   "tankL": 10.5
+  },
+  "photo": {
+   "file": "honda-cd200roadmaster.webp",
+   "author": "Samihasib",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Roadmaster_CD200_(1980).jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CD200 RoadMaster",
+    "url": "https://en.wikipedia.org/wiki/Honda_CD200_RoadMaster",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-cd250u-1988",
+  "brand": "Honda",
+  "model": "CD250U",
+  "yearFrom": 1988,
+  "yearTo": 1993,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 233,
+   "cooling": "air",
+   "seatHeightMm": 770,
+   "tankL": 10
+  },
+  "photo": {
+   "file": "honda-cd250u.webp",
+   "author": "SG2012",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CD250U-K_(1992)_-_29843841311.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda CD250U",
+    "url": "https://en.wikipedia.org/wiki/Honda_CD250U",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-dio-af18-series-1988",
+  "brand": "Honda",
+  "model": "Dio AF18 Series",
+  "yearFrom": 1988,
+  "yearTo": 1992,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "weightKg": 68,
+   "dryWeightKg": 63,
+   "seatHeightMm": 700,
+   "tankL": 4.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Dio",
+    "url": "https://en.wikipedia.org/wiki/Honda_Dio",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gyro-up-1985",
+  "brand": "Honda",
+  "model": "Gyro UP",
+  "yearFrom": 1985,
+  "yearTo": 2008,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "weightKg": 110,
+   "dryWeightKg": 105,
+   "seatHeightMm": 755
+  },
+  "photo": {
+   "file": "honda-gyroup.webp",
+   "author": "Ypy31",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Collection_Hall_Honda_Gyro_Up.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Gyro",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gyro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-gyro-x-1982",
+  "brand": "Honda",
+  "model": "Gyro X",
+  "yearFrom": 1982,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "weightKg": 100,
+   "dryWeightKg": 95,
+   "seatHeightMm": 735,
+   "tankL": 5
+  },
+  "photo": {
+   "file": "honda-gyrox.webp",
+   "author": "Ypy31",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Collection_Hall_Honda_Gyro_X.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda Gyro",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gyro",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-nh-series-1983",
+  "brand": "Honda",
+  "model": "NH series",
+  "yearFrom": 1983,
+  "yearTo": 1994,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "cooling": "air"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda NH series",
+    "url": "https://en.wikipedia.org/wiki/Honda_NH_series",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-ns125-1986",
+  "brand": "Honda",
+  "model": "NS125",
+  "yearFrom": 1986,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124.5,
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "seatHeightMm": 780
+  },
+  "photo": {
+   "file": "honda-ns125.webp",
+   "author": "Rikita",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_NS125R.jpg"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda NS125",
+    "url": "https://en.wikipedia.org/wiki/Honda_NS125",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-sh50-h-and-k-models-1984",
+  "brand": "Honda",
+  "model": "SH50 H and K models",
+  "yearFrom": 1984,
+  "yearTo": 1996,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 49,
+   "cooling": "air",
+   "finalDrive": "belt",
+   "dryWeightKg": 71,
+   "seatHeightMm": 750,
+   "tankL": 4.5
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda SH50",
+    "url": "https://en.wikipedia.org/wiki/Honda_SH50",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-xr100r-1985",
+  "brand": "Honda",
+  "model": "XR100R",
+  "yearFrom": 1985,
+  "yearTo": 2005,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 99,
+   "cooling": "oil"
+  },
+  "sources": [
+   {
+    "name": "Wikipedia (en): Honda XR100R",
+    "url": "https://en.wikipedia.org/wiki/Honda_XR100R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ }
+]

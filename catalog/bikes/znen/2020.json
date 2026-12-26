@@ -1,0 +1,74 @@
+[
+ {
+  "id": "znen-falcon-125-2025",
+  "brand": "Znen",
+  "model": "FALCON 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 5.2,
+   "weightKg": 118,
+   "wheelbaseMm": 1365,
+   "co2GKm": 70,
+   "consumptionL100Km": 3
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "znen-nvh-2025",
+  "brand": "Znen",
+  "model": "NVH",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.4,
+   "weightKg": 126,
+   "wheelbaseMm": 1340,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6
+  },
+  "registrations": 30,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "znen-p45-2025",
+  "brand": "Znen",
+  "model": "P45",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.5,
+   "weightKg": 142,
+   "wheelbaseMm": 1330,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4
+  },
+  "registrations": 44,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

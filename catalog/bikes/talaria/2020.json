@@ -1,0 +1,89 @@
+[
+ {
+  "id": "talaria-komodo-2025",
+  "brand": "Talaria",
+  "model": "KOMODO",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1380,
+   "rangeKm": 75,
+   "topSpeedKmh": 95,
+   "priceEur": 6990
+  },
+  "registrations": 278,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "talaria-tl2500ye-a-xxx-2025",
+  "brand": "Talaria",
+  "model": "TL2500YE-A,XXX",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1250,
+   "rangeKm": 76
+  },
+  "registrations": 19,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "talaria-tl4000ye-a-2024",
+  "brand": "Talaria",
+  "model": "TL4000YE-A",
+  "yearFrom": 2024,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1250,
+   "rangeKm": 90
+  },
+  "registrations": 62,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "talaria-xxx-2024",
+  "brand": "Talaria",
+  "model": "XXX",
+  "yearFrom": 2024,
+  "yearTo": 2025,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1250,
+   "rangeKm": 61
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]
