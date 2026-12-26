@@ -54,7 +54,7 @@ const withoutNicknames = (text: string) =>
     .replace(/\b([1-9])oo\b/g, '$100')
     // Salvo que la X sea de la moto: "CB 500 X de 2019", "NC 750 X usada 2018", "NC 750 X con 58 CV".
     .replace(
-      /(?<=\d[a-z]*) x (?!(?:a|al|ano|con|de|del|desde|en|entre|hasta|maximo|minimo|para|por|unos|y)\b|[a-z]+ (?:(?:19|[2-9]\d)\d\d\b|\d+ ?(?:cv|kw|kg|km|kilos|euros|€)))(?=[a-z]+[ -]?\d)/g,
+      /(?<=\d[a-z]*) x (?!(?:a[12]?|al|ano|carnet|con|consumo|de|del|desde|en|entre|hasta|km|maximo|mid[eo]|minimo|para|por|tiene|unos|y)\b|[a-z]+ (?:(?:19|[2-9]\d)\d\d\b|\d+ ?(?:cv|kw|kg|km|kilos|euros|€)))(?=[a-z]+[ -]?\d)/g,
       ' vs ',
     )
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')

@@ -24,35 +24,42 @@ const PERSONAL_AGE = new RegExp(
 const datedByBike =
   (catalog: IndexedBike[]) =>
   (text: string): string => {
-    const brands = brandsIn(catalog).map(brandPattern);
+    const brands = brandsIn(catalog).map(
+      (name) => new RegExp(brandPattern(name)),
+    );
     const isName = (word: string) =>
-      /[a-z]/.test(word) &&
-      !/^(?:cm|kg|kilos|euros)$/.test(word) &&
+      !/^\d*(?:cm|m|kg|kilos|km|kw|\d)$/.test(word) &&
       !isFiller(word) &&
-      (/\d/.test(word) ||
-        brands.some((brand) => new RegExp(brand).test(word)) ||
+      (/[a-z]\d|\d[a-z]/.test(word) ||
+        brands.some((brand) => brand.test(word)) ||
         isModelWord(word, catalog));
-    const words = (before: string) => before.match(/[a-z\d]+/g) ?? [];
     return text.replace(
-      /\b(que tenga|que tiene|(?:de|con)(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de|(?:con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia)|conduciendo|montando)\b)/g,
-      (all, link: string, age: string, at: number) => {
-        const before = text.slice(0, at).trimEnd();
-        const made = `| de ${THIS_YEAR - Number(age)}`;
-        if (!link.startsWith('que')) {
-          const [name = '', ...rest] = words(
-            before.replace(/^(?:(?:busco|quiero|una?) )+/, ''),
+      /\bque (?:tenga|tiene)(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|o|de|con|conduciendo|montando)\b)/g,
+      (all, age: string, at: number) => {
+        const before = text
+          .slice(0, at)
+          .trimEnd()
+          .replace(
+            / para (?:(?:la|el|ir|a) )*(?:ciudad|viaj[a-z]+|carretera|campo|diario|autovia|autopista|trabaj[a-z]+|dos)$/,
+            '',
           );
-          return isName(name) && rest.length < 3 && !rest.includes('para')
-            ? made
-            : all;
-        }
-        const isMeasure =
+        const isBike =
           /\b(?:50|125|(?:[2-9]\d\d|\d{4})(?: ?(?:kg|kilos|euros|€))?)$|\b\d+ ?(?:cc|cv|caballos)$/.test(
             before,
+          ) ||
+          /\b(?!(?:de|para)\b)[a-z]{2,}[ -]\d{1,2}$/.test(before) ||
+          (before.match(/[a-z\d]+/g) ?? []).slice(-2).some(isName);
+        const isSomeone =
+          /\bpara(?: [a-z]+){1,2},?$|\b(?:hij|nin|niet|sobrin|herman|chic|cri|nen|novi|prim|amig)[oa]s?(?: [a-z]+)?,?$/.test(
+            before,
           );
-        if (!isMeasure && !words(before).slice(-2).some(isName)) return all;
+        if (!isBike || isSomeone || before.length < 3) return all;
         // La que ya se tiene no es la que se busca.
-        return /\btengo una? [^|,;]*$/.test(before) ? '' : made;
+        return /\b(?:tengo una?|mi) (?:(?! (?:y|pero|quiero|busco)\b)[^|,;])*$/.test(
+          before,
+        )
+          ? ''
+          : `| de ${THIS_YEAR - Number(age)}`;
       },
     );
   };
@@ -311,8 +318,8 @@ const rejectOutgrown = (text: string, brands: string) =>
 /** Reescribe el texto para que cada regla se pueda leer por separado. */
 export function rephrase(text: string, catalog: IndexedBike[]): string {
   const steps = [
-    datedByBike(catalog),
     datedByAge,
+    datedByBike(catalog),
     withoutOtherNumbers,
     spellOutDisplacement,
     withoutOtherBikes,

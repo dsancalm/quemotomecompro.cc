@@ -763,6 +763,7 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       ['nc 750 x usada 2024', 'Año 2024'],
       ['nc 750 x entre 2020 y 2024', 'Años: 2020-2024'],
       ['nc 750 x con 58 cv', 'Potencia'],
+      ['nc 750 x a2', 'Carnet A2'],
     ] as const) {
       const { criteria } = recommend(query, catalog);
       expect(criteria).toContain('Modelo: «nc 750 x»');
@@ -786,7 +787,6 @@ describe('la misma palabra no siempre dice lo mismo', () => {
   it('los años son de la moto si se nombran justo después', () => {
     for (const query of [
       'z900 que tenga 5 años',
-      'z900 de 5 años',
       'yamaha pequeña que tenga 5 años',
       'scooter de 300 que tenga 5 años',
     ])
@@ -801,10 +801,25 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'moto para cuando mi hija tenga 14 años',
       'moto para un adolescente que tenga 14 años',
       'moto para lucas que tiene 8 años',
+      'moto para una niña de 30 kilos que tiene 8 años',
       'tengo una hija, tiene 12 años, busco moto para ella',
       'tengo una hija que tiene 14 años y quiere una moto',
     ])
       expect(criteriaFor(query)).toEqual(['La más ligera']);
+  });
+
+  it('un límite de años no se toma por el año exacto', () => {
+    const catalog = [like('Honda', 'Trail', { yearTo: 2026 }), ...testBikes];
+    for (const query of [
+      'trail de menos de 5 años',
+      'z900 de 5 años como mucho',
+      'z900 que tenga 5 años o menos',
+    ])
+      expect(recommend(query, catalog).criteria).toContain(`Desde ${YEAR - 5}`);
+    expect(
+      recommend('tengo una z900 y quiero una honda que tenga 5 años', catalog)
+        .criteria,
+    ).toContain(`Año ${YEAR - 5}`);
   });
 
   it('ni los de la moto que ya se tiene ni los de su dueño se buscan', () => {

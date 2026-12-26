@@ -217,7 +217,7 @@ export class Reader {
       return { min: Math.min(a, b), max: Math.max(a, b) };
     }
     const single = this.take(
-      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:del? |el |la |ano |l )*)?(?<![a-z\\d.])(?!(?<!\\b(?:ano|del|antes de|anterior(?:es)? a) )19[0-2])${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(o mas (?:nuev|modern)[ao]s?|${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
+      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:del? |el |la |ano |l )*)?(?<![a-z\\d.])(?!(?<!\\b(?:ano|del|antes de|anterior(?:es)? a) )19(?:00|23))${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(o mas (?:nuev|modern)[ao]s?|${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
     );
     if (!single) return undefined;
     const value = Number(single[5]);
