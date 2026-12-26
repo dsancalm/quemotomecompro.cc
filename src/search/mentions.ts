@@ -17,6 +17,8 @@ import { atoms, joinList, normalize } from './text';
 interface Mentions {
   /** Las motos citadas, en el orden del texto y con repetidas. */
   bikes: IndexedBike[];
+  /** El año que se dice de cada una. */
+  years: (number | undefined)[];
   /** Lo que se ha supuesto o no se ha encontrado, para decírselo al usuario. */
   notices: string[];
   /** Nombres que no están en el catálogo. */
@@ -33,6 +35,7 @@ interface Mentions {
 
 const noMentions = (): Mentions => ({
   bikes: [],
+  years: [],
   notices: [],
   unknown: [],
   ambiguous: [],
@@ -47,6 +50,7 @@ const UNIT =
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
 const MEASURES = new RegExp(
   [
+    `\\bentre (?:(?:el|los) )?${YEAR} y (?:(?:el|los) )?${YEAR}\\b|\\bdel? ${YEAR} al? ${YEAR}\\b|\\b${YEAR}-${YEAR}\\b`,
     `(?:\\b(?:entre|de) (?!${YEAR} )\\d[\\d.]*(?: ?(?:cc|${UNIT}))? (?:y|a) |\\b\\d+-)\\d[\\d.]* ?(?:cc\\b|${UNIT})`,
     '\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b',
     `(?:\\b(?:deposito|autonomia|asiento|sillin|pese|haga) (?:de |a )?)?${limited(`\\b\\d+(?:\\.\\d+)? ?${UNIT}`)}`,
@@ -129,6 +133,7 @@ function readMentions(
     found.last = `${normalize(likeliest.brand)} ${match.name}`;
     const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
+    found.years.push(year);
     const name = `la ${fullName(bike)}`;
     const version = missingVersion(match);
     if (version)
@@ -184,6 +189,24 @@ function chooseGeneration(
     ({ registrations = 0 }) => registrations >= minimum,
   );
   return latest ?? likeliest;
+}
+
+/** "CBR600RR o R6 de 2006": el año del final vale para todas. */
+function shareYear(found: Mentions, catalog: IndexedBike[]): void {
+  const year = found.years.at(-1);
+  if (!year || found.years.filter(Boolean).length > 1) return;
+  const dated = found.bikes.at(-1);
+  found.bikes = found.bikes.map((bike) => {
+    if (dated && modelKey(bike) === modelKey(dated)) return bike;
+    const inYear = generationsOf(bike, catalog).find((one) =>
+      isFrom(one, year),
+    );
+    if (!inYear)
+      found.notices.push(
+        `No tengo la ${fullName(bike)} de ${year}: uso la de ${yearRange(bike)}.`,
+      );
+    return inYear ?? bike;
+  });
 }
 
 const clean = (text: string) =>
@@ -264,6 +287,7 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }
+  shareYear(found, catalog);
   const ambiguous = [...new Set(found.ambiguous)];
   if (ambiguous.length)
     found.notices.push(

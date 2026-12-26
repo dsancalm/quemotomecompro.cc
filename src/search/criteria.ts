@@ -26,7 +26,7 @@ export interface Criterion {
   isOffRoad?: true;
   /** Pide motos de unos años concretos. */
   isPeriod?: true;
-  /** Es una época sin fechas: "moderna". */
+  /** Se dice sin cifras ("moderna", "grande"): si además se da la cifra, manda ella. */
   isVague?: true;
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */

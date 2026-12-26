@@ -94,8 +94,8 @@ describe('lo que se entiende de una descripción', () => {
   it.each([
     ['mi hijo de 16 anos', ['Carnet A1, por la edad']],
     ['estilo clasico', ['Tipo: clásica']],
-    ['maxitrail', ['Cilindrada: desde 900 cc', 'Tipo: trail']],
-    ['scooter grande', ['Cilindrada: desde 250 cc', 'Tipo: scooter']],
+    ['maxitrail', ['Tipo: trail', 'Cilindrada: desde 900 cc']],
+    ['scooter grande', ['Tipo: scooter', 'Cilindrada: desde 250 cc']],
     ['maxiscooter de 500', ['Tipo: scooter', 'Cilindrada: de 450 a 550 cc']],
     ['no quiero maxiscooter', ['Que no sea scooter']],
     ['con marchas', ['Con marchas: que no sea scooter']],
@@ -752,7 +752,7 @@ describe('lo que se entiende de una descripción', () => {
   it('dice que no puede descartar un uso', () => {
     const { criteria, summary } = recommend('trail que no sea para viajar');
     expect(criteria).toEqual(['Tipo: trail']);
-    expect(summary.join()).toContain('el rechazo de «Viajes»');
+    expect(summary.join()).toContain('No sé descartar motos por «Viajes»');
   });
 
   it('dice que no ha entendido un modelo que no está, en vez de dar otro parecido', () => {
@@ -763,8 +763,8 @@ describe('lo que se entiende de una descripción', () => {
   });
 
   it('dice lo que no ha entendido', () => {
-    expect(recommend('naked amarilla').summary.at(-1)).toBe(
-      'No he entendido «amarilla».',
+    expect(recommend('naked molona').summary.at(-1)).toBe(
+      'No he entendido «molona».',
     );
     expect(recommend('quiero una naked, gracias').summary.join()).not.toContain(
       'No he entendido',
@@ -825,6 +825,23 @@ describe('lo que se entiende de una descripción', () => {
       'una naked, no me convence tanto xyzw potente',
     );
     expect(criteria).toEqual(['Tipo: naked']);
-    expect(summary.join(' ')).toContain('el rechazo de «Potente»');
+    expect(summary.join(' ')).toContain('No sé descartar motos por «Potente»');
+  });
+
+  it.each([
+    [
+      'maxiscooter de mínimo 400cc',
+      ['Cilindrada: desde 400 cc', 'Tipo: scooter'],
+    ],
+    [
+      'tengo el A2 pero en un año me saco el A',
+      ['Carnet A2', 'Potencia propia del A2'],
+    ],
+    ['naked sin mucha potencia', ['Tipo: naked', 'Potencia tranquila']],
+    ['me da miedo correr', ['Potencia tranquila']],
+    ['naked o sport', ['Tipo: naked o deportiva']],
+    ['par de 60 Nm a menos de 6.000 vueltas', ['Par motor: desde 60 Nm']],
+  ])('lo concreto manda sobre lo vago: «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
   });
 });

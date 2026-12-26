@@ -1,5 +1,6 @@
 import type { Category, IndexedBike } from '~/catalog/schema';
 import {
+  anyLicence,
   type Criterion,
   isElectric,
   isNoneOf,
@@ -46,6 +47,8 @@ export interface Request {
   named: IndexedBike[] | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
+  /** Preferencias rechazadas: no se sabe qué se quiere en su lugar. */
+  refused: string[];
   /** Lo que no se ha entendido. */
   ignored: string[];
   /** Los rechazos que no se han entendido: más graves, porque la respuesta puede ser la contraria. */
@@ -98,7 +101,7 @@ function readCategories(reader: Reader): Criterion[] {
 
 function readRules(reader: Reader) {
   const criteria: Criterion[] = [];
-  const unsupported: string[] = [];
+  const refused: string[] = [];
   const electric = reader.takeWish('(?<!arranque )\\belectric[ao]s?\\b');
   if (electric)
     criteria.push(electric === 'wanted' ? isElectric : not(isElectric));
@@ -111,9 +114,10 @@ function readRules(reader: Reader) {
     // Rechazar una preferencia no dice qué se prefiere; rechazar un dato concreto, sí.
     const facts = wanted.filter(({ required }) => required);
     criteria.push(...facts.map(not));
-    if (!facts.length) unsupported.push(`el rechazo de «${wanted[0]?.label}»`);
+    if (!facts.length)
+      refused.push(...wanted.slice(0, 1).map(({ label }) => label));
   }
-  return { criteria, unsupported };
+  return { criteria, refused };
 }
 
 /** Un número corto tras el nombre es parte de él, salvo que cuente algo. */
@@ -252,34 +256,51 @@ function read(
   const rejected = readRejectedNumbers(reader);
   const criteria = [
     ...(reference?.criteria ?? []),
+    ...(reference?.inherited ?? []),
     ...readQuantities(reader),
     ...unwantedKinds,
     ...rejected,
     ...readCategories(reader),
   ];
-  const { criteria: ruled, unsupported } = readRules(reader);
+  const { criteria: ruled, refused } = readRules(reader);
   criteria.push(...ruled, ...readRider(reader));
-  unsupported.push(
+  const unsupported = [
     ...(reference?.unknown ?? []),
     ...UNSUPPORTED.filter(([pattern]) =>
       reader.takeAll(pattern, REJECTION),
     ).map(([, name]) => name),
-  );
+  ];
   const { unwanted, ...names } = readNames(reader, catalog);
   criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
-  criteria.push(...readBareNumbers(reader, criteria));
+  criteria.push(
+    ...readBareNumbers(
+      reader,
+      criteria.filter(({ isVague }) => !isVague),
+    ),
+  );
   // Una eléctrica "de 125" es su equivalente: no tiene cilindrada que comprobar.
   const size = criteria.findIndex(({ spec }) => spec === 'displacementCc');
   if (size >= 0 && criteria.includes(isElectric)) {
     criteria.splice(size, 1);
     unsupported.push('a qué cilindrada equivale cada eléctrica');
   }
-  // "Casi nueva, del 2022 para arriba": mandan los años que se dicen.
-  const isDated = criteria.some(
-    ({ isPeriod, isVague }) => isPeriod && !isVague,
+  // "Casi nueva, del 2022 para arriba" y "maxiscooter de más de 400": manda la cifra.
+  const isExplained = (vague: Criterion) =>
+    criteria.some(
+      (other) =>
+        !other.isVague &&
+        other.spec === vague.spec &&
+        other.isPeriod === vague.isPeriod,
+    );
+  // "Tengo el A2 y en un año me saco el A": hoy manda el A2.
+  const isLimited = criteria.some(
+    ({ required, label }) => required && label.startsWith('Carnet'),
   );
   const wanted = joinChoices(
-    criteria.filter(({ isVague }) => !(isVague && isDated)),
+    criteria.filter(
+      (it) =>
+        !(it.isVague && isExplained(it)) && !(it === anyLicence && isLimited),
+    ),
   );
   const doubts = reader.doubts();
   const version = names.named && missingVersion(names.named);
@@ -292,6 +313,7 @@ function read(
     ),
     criteria: wanted.filter(({ label }, i) => labels.indexOf(label) === i),
     unsupported,
+    refused,
     ignored: [
       ...meaningful(reader.rest, wanted).filter(
         (words) => !doubts.some((doubt) => doubt.includes(words)),

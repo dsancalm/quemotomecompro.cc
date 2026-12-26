@@ -118,6 +118,13 @@ const LIKE =
 const BEFORE_REFERENCE = new RegExp(
   `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
 );
+/** "Más barata que la Super Duke": lo que se pide ya es respecto a otra. */
+const COMPARED = '\\b(?:mas|menos) [a-z]+(?: [a-z]+)? que (?:la|el|una?|mi)\\b';
+const NEXT_REFERENCE = new RegExp(COMPARED);
+const PREVIOUS_REFERENCE = new RegExp(
+  `^.*${COMPARED}[^,.;|]*?(?:,| pero| y)(?= )`,
+);
+
 const PERCEIVED =
   '(?:es|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
 
@@ -133,6 +140,10 @@ const SIMILAR_SIZE = 0.35;
 
 export interface Reference {
   criteria: Criterion[];
+  /** Lo que se supone que debe seguir pareciéndose a ella. */
+  inherited: Criterion[];
+  /** Cuántas motos se usan de medida. */
+  count: number;
   /** Lo que se quiere cambiar de ella y su ficha no dice. */
   unknown: string[];
   /** El texto sin la moto de referencia ni lo que se pide respecto a ella. */
@@ -174,10 +185,15 @@ export function readReference(
 
   const role = BEFORE_REFERENCE.exec(lead);
   const { like, detail = '', own, replaced } = role?.groups ?? {};
-  let before = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
+  const introduction = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
+  const [earlier = ''] = PREVIOUS_REFERENCE.exec(introduction) ?? [];
+  let before = introduction.slice(earlier.length);
   // El año de la que ya se tiene no es el de la que se busca.
-  let after = text
-    .slice(model.end)
+  const following = text.slice(model.end);
+  const nextReference = following.search(NEXT_REFERENCE);
+  const others = nextReference < 0 ? '' : following.slice(nextReference);
+  let after = following
+    .slice(0, following.length - others.length)
     .replace(/^ *(?:del? )?(?:ano )?(?:19|20)\d\d\b/, '');
   const isAlsoValid = !like && OR_SIMILAR.test(after);
   const isLike = Boolean(like) || isAlsoValid;
@@ -188,10 +204,13 @@ export function readReference(
   const isQuestion = /^[^,.;|]*[?] *$/.test(after);
 
   const criteria: Criterion[] = [];
+  const inherited: Criterion[] = [];
   const unknown: string[] = [];
   const { specs } = withEstimates(bike);
   const name = `la ${fullName(bike)}`;
   const changed = new Set<NumericSpec>();
+  /** Con más motor cabe esperar otra cilindrada. */
+  let isBigger = false;
   let isCriticized = false;
   for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
     if (changed.has(spec)) continue;
@@ -209,6 +228,8 @@ export function readReference(
     after = after.replace(wish, ' | ');
     before = before.replace(wish, ' | ');
     changed.add(spec);
+    isBigger ||=
+      direction > 0 && (spec === 'powerKw' || spec === 'topSpeedKmh');
     const value = specs[spec];
     if (value === undefined) {
       unknown.push(`«${specLabel(spec)}» de ${name}`);
@@ -251,27 +272,26 @@ export function readReference(
   if (!isCriticized && !isLike && !replaced && !(isContrasted && isChanged))
     return undefined;
 
-  const others = `${before} ${after}`;
+  const wishes = `${earlier} ${before} ${after} ${others}`;
   // De la moto que se tiene solo se sabe que se quiere cambiar.
   if (!(own || replaced) || isCriticized || isLike) {
     const isTyped = CATEGORY_WORDS.some(([, words]) =>
-      new RegExp(`\\b(?:${words})\\b`).test(others),
+      new RegExp(`\\b(?:${words})\\b`).test(wishes),
     );
-    if (bike.category && !isTyped) criteria.push(isOneOf([bike.category]));
+    if (bike.category && !isTyped) inherited.push(isOneOf([bike.category]));
     const { displacementCc: size } = specs;
     if (
       size &&
       !changed.has('displacementCc') &&
-      !changed.has('powerKw') &&
-      !changed.has('topSpeedKmh') &&
+      !isBigger &&
       !/\d{3} ?cc|\bde \d{3,4}\b(?! ?(?:€|euros))|\bcilindrada\b|\ba-?[12]\b/.test(
-        others,
+        wishes,
       )
     ) {
       const [min, max] = [1 - SIMILAR_SIZE, 1 + SIMILAR_SIZE].map(
         (factor) => Math.round((size * factor) / 10) * 10,
       );
-      criteria.push(
+      inherited.push(
         within(
           'displacementCc',
           { min: min ?? size, max: max ?? size },
@@ -287,9 +307,14 @@ export function readReference(
         catalog.filter((other) => modelKey(other) === modelKey(bike)),
       ),
     );
+  const rest = `${earlier} ${before} | ${isAlsoValid ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;
+  // "Más potente que la Z900 pero más barata que la Super Duke".
+  const next = readReference(rest, catalog);
   return {
-    criteria,
-    unknown,
-    rest: `${before} | ${isAlsoValid ? after.replace(OR_SIMILAR, ' | ') : after}`,
+    criteria: [...criteria, ...(next?.criteria ?? [])],
+    inherited: inherited.length ? inherited : (next?.inherited ?? []),
+    unknown: [...unknown, ...(next?.unknown ?? [])],
+    count: 1 + (next?.count ?? 0),
+    rest: next?.rest ?? rest,
   };
 }

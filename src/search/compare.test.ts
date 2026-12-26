@@ -521,11 +521,11 @@ describe('comparar', () => {
   });
 
   it('dice lo que se pide en la comparativa y no puede responder', () => {
-    const { summary } = compare('z900 vs cb650r roja, cual es mas fiable');
+    const { summary } = compare('z900 vs cb650r molona, cual es mas fiable');
     expect(summary).toContain(
       'No puedo tener en cuenta la fiabilidad: el catálogo no lo recoge.',
     );
-    expect(summary).toContain('No he entendido «roja».');
+    expect(summary).toContain('No he entendido «molona».');
     // El nombre que no se encuentra se avisa una sola vez.
     expect(compare('z900 vs xk999').summary.join(' ')).not.toContain(
       'No he entendido',
@@ -559,7 +559,7 @@ describe('comparar', () => {
       'z900 2018 vs cb650r que no gaste mucho y sea ligera',
     ).summary.join(' ');
     expect(summary).toContain('Para «Consumo bajo» y «Ligera» encaja mejor');
-    expect(summary).not.toContain('el rechazo de');
+    expect(summary).not.toContain('No sé descartar');
   });
 
   it('no elige ninguna si falta el dato que decide', () => {
@@ -788,5 +788,24 @@ describe('comparar', () => {
     ]);
     expect(electrics.bikes).toHaveLength(2);
     expect(electrics.rows.map(({ label }) => label)).not.toContain('Cilindros');
+  });
+
+  it('el año del final vale para todas las comparadas', () => {
+    const { bikes, summary } = compare('z900 o mt07 de 2018');
+    expect(bikes.map(({ yearFrom }) => yearFrom <= 2018)).toEqual([true, true]);
+    expect(summary.join()).not.toContain('No tengo');
+  });
+
+  it('«más potente que la X y más barata que la Y» no las compara', () => {
+    expect(
+      answer('más potente que la mt07 y más barata que la z900', testBikes)
+        .kind,
+    ).toBe('recommendation');
+  });
+
+  it('un rango de años no son dos motos', () => {
+    expect(
+      answer('honda de unos 650 cc entre 2020 y 2023', testBikes).kind,
+    ).toBe('recommendation');
   });
 });

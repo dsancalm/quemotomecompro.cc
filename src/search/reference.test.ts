@@ -6,9 +6,9 @@ const criteriaFor = (query: string) => recommend(query).criteria;
 describe('con otra moto como medida', () => {
   it('«como la X» busca el mismo tipo y una cilindrada cercana, sin la X', () => {
     expect(criteriaFor('algo como la mt07')).toEqual([
+      'Que no sea «mt07»',
       'Tipo: naked',
       'Cilindrada parecida a la de la Yamaha MT-07: de 450 a 930 cc',
-      'Que no sea «mt07»',
     ]);
     expect(matching('algo como la mt07')).toEqual(
       expect.arrayContaining(['CB500F', 'CB650R']),
@@ -29,6 +29,19 @@ describe('con otra moto como medida', () => {
     const { criteria } = recommend(query);
     expect(criteria).toContainEqual(expect.stringContaining(label));
     expect(criteria).toContainEqual(expect.stringMatching(/^Que no sea «/));
+  });
+
+  it.each([
+    'más potente que la mt07 y más barata que la z900',
+    'más barata que la z900 y más potente que la mt07',
+  ])('«%s» mide con cada una lo suyo', (query) => {
+    const { criteria } = recommend(query);
+    expect(criteria).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Más potente que la Yamaha MT-07'),
+        expect.stringContaining('Más barata que la Kawasaki Z900'),
+      ]),
+    );
   });
 
   it('«que no sea más alta» admite la misma altura', () => {

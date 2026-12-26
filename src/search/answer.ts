@@ -14,6 +14,7 @@ import {
   type Recommendation,
   recommend,
 } from './recommend';
+import { readReference } from './reference';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
 
@@ -60,14 +61,18 @@ function tryCompare(
   const isAsked = /\b(?:contra|frente al?|compar[a-z]*|diferencias?)\b/.test(
     text,
   );
+  const isVersus = /\b(?:vs|versus)\b/.test(text);
   const isComparison =
     bikes.length > 1 ||
-    /\b(?:vs|versus)\b/.test(text) ||
+    isVersus ||
     (isAsked && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
+  // "Más potente que la Z900 y más barata que la Super Duke" no las compara.
+  const measures = readReference(text, catalog)?.count ?? 0;
+  if (!isAsked && !isVersus && measures >= bikes.length) return undefined;
 
   const request = interpret(rest.join(` |${REJECTION} `), []);
-  const { criteria, unsupported } = request;
+  const { criteria } = request;
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [
     ...new Set(bikes.map((bike) => fromPeriod(bike, period, catalog))),
@@ -83,7 +88,7 @@ function tryCompare(
     comparison.summary.splice(1, 0, chooseFor(criteria, compared));
   comparison.summary.splice(1, 0, ...explainDoubts(request));
   comparison.summary.push(
-    ...explainLimits({ unsupported, ignored }),
+    ...explainLimits({ ...request, ignored }),
     ...new Set(notices),
   );
   if (distinct.length > MAX_COMPARED) {

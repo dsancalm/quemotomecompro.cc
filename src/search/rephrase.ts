@@ -69,6 +69,11 @@ const withoutOtherNumbers = (text: string) =>
       /\b\d+ ?(?:€|euros)? (?=(?:al|por|cada) (?:mes|ano|semana)\b)|(?<=\b(?:seguro|mantenimiento|cuotas?)(?: (?:que|no|de|hasta|menos|mas|maximo|cueste))* )\d+ ?(?:€|euros)/g,
       '| ',
     )
+    // El par "a 6000 vueltas".
+    .replace(
+      /(?:\b(?:(?:a|por) )?(?:(?:menos|mas|debajo|encima) de )?(?:las |unas )?)?\b\d{3,5} ?(?:rpm|vueltas|revoluciones)\b/g,
+      '| revoluciones |',
+    )
     .replace(AGE, '|')
     .replace(
       /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?/g,
@@ -91,7 +96,7 @@ const spellOutDisplacement = (text: string) =>
     .replace(
       /(?<!\b(?:no|sin|ni|ningun[oa]?|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b(?!(?: de)? \d)/g,
       (words) =>
-        words.includes('trail') ? 'trail desde 900 cc' : 'scooter desde 250 cc',
+        words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )
     // Más de 125 excluye las de 125: son las que piden otro carnet.
     .replace(

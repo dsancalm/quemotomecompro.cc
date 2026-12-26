@@ -38,6 +38,10 @@ const withoutDoubts = (text: string) =>
 
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. El orden importa. */
 const PLAIN: [RegExp, string][] = [
+  [
+    /(?<=\b(?:una?|motos?|tipo|o|y) )sport(?= *(?:$|[,.;|]|(?:para|de|con|que|o|y)\b))/g,
+    'deportiva',
+  ],
   [/\bpal\b/g, 'para el'],
   [/\bpa\b/g, 'para'],
   [/\btacos\b/g, 'anos'],
@@ -68,6 +72,10 @@ const PLAIN: [RegExp, string][] = [
   [
     /\b(?:(?:al principio|primero|antes) )?(?:estaba )?(?:pens(?:aba|e|ando)|queria|miraba|mirando|iba (?:a por|buscando)|habia pensado)\b[^.;|]*?,? (?=(?:pero|aunque|y) (?:(?:al final|ahora|creo que|casi) )*(?:mejor|prefiero|quiero|busco|me gusta))/g,
     '| ',
+  ],
+  [
+    /\b(?:me da (?:mucho |algo de |un poco de )?miedo|no (?:me gusta|quiero)) (?:correr|ir rapido|la velocidad)\b/g,
+    'no corra mucho',
   ],
   // Los miedos y lo que cansa también son rechazos.
   [
@@ -100,6 +108,14 @@ const PLAIN: [RegExp, string][] = [
   [
     /\b(motos?|trails?|nakeds?|customs?|scooters?|deportivas?) media(?:na|s)?\b(?! cilindrada)/g,
     '$1 media cilindrada',
+  ],
+  [
+    /\b(customs?|nakeds?|deportivas?|touring) gord[ao]s?\b/g,
+    '$1 gran cilindrada',
+  ],
+  [
+    /\bno (?:(?:quiero|que|sea|una?|las|me gustan?) )*automatic[ao]s?\b/g,
+    'con marchas',
   ],
   [/\ben (?:primavera|verano|otono|invierno)\b/g, ''],
   [/\bpoquisim([oa])\b/g, 'muy poc$1'],

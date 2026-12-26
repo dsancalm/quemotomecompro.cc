@@ -204,7 +204,16 @@ export function recommend(
     criteria: labels,
     total,
     candidates,
-    summary: summarize(request, candidates, total),
+    summary: summarize(
+      request,
+      candidates,
+      total,
+      // Puede que cumplan, pero falta el dato que lo dice.
+      distinct.filter(
+        ({ distance, misses }) =>
+          distance && !misses.some((miss) => miss.startsWith('No cumple')),
+      ).length,
+    ),
   };
 }
 
@@ -354,8 +363,14 @@ export const explainDoubts = ({ doubts }: Pick<Request, 'doubts'>) =>
 /** Lo que se pide y no se puede responder, para no callarlo. */
 export const explainLimits = ({
   unsupported,
+  refused,
   ignored,
-}: Pick<Request, 'unsupported' | 'ignored'>): string[] => [
+}: Pick<Request, 'unsupported' | 'refused' | 'ignored'>): string[] => [
+  ...(refused.length
+    ? [
+        `No sé descartar motos por ${joinList(refused.map((label) => `«${label}»`))}: compruébalo en cada una.`,
+      ]
+    : []),
   ...(unsupported.length
     ? [
         `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
@@ -370,6 +385,7 @@ function summarize(
   request: Request,
   candidates: Candidate[],
   total: number,
+  uncertain: number,
 ): string[] {
   const { criteria, named } = request;
   const [first, ...others] = candidates;
@@ -382,21 +398,42 @@ function summarize(
       ...explainLimits(request),
     ];
   const summary = explainDoubts(request);
-  const isWhole = ![request.doubts, request.ignored, request.unsupported].some(
-    ({ length }) => length,
-  );
+  const isWhole = ![
+    request.doubts,
+    request.ignored,
+    request.unsupported,
+    request.refused,
+  ].some(({ length }) => length);
   const noun = named ? 'moto' : 'modelo';
-  if (criteria.some(({ required }) => required))
+  // Las preferencias no descartan: decir que todas "cumplen" sería falso.
+  const wishes = criteria.filter(({ required, weight, isExtreme }) =>
+    Boolean(!required && (weight || isExtreme)),
+  );
+  if (criteria.some(({ required }) => required)) {
+    const met = wishes.length
+      ? `los requisitos${isWhole ? '' : ' que he entendido'}`
+      : isWhole
+        ? 'todo lo que pides'
+        : 'lo que he entendido';
     summary.push(
       total
-        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${isWhole ? 'todo lo que pides' : 'lo que he entendido'}.`
+        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${met}.`
         : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
     );
-  else if (named)
+    if (total > 1 && wishes.length)
+      summary.push(
+        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna: solo ${wishes.length > 1 ? 'deciden' : 'decide'} el orden.`,
+      );
+  }
+  if (named && !criteria.some(({ required }) => required))
     summary.push(
       `${formatNumber(total)} ${total === 1 ? 'moto coincide' : 'motos coinciden'} con ese nombre.`,
     );
 
+  if (total && uncertain)
+    summary.push(
+      `De ${uncertain === 1 ? 'otro' : `otros ${formatNumber(uncertain)}`} me falta algún dato para saberlo.`,
+    );
   if (total > candidates.length)
     summary.push(
       `Muestro ${candidates.length} de ${formatNumber(total)}: primero, las que mejor encajan y más fáciles son de encontrar.`,

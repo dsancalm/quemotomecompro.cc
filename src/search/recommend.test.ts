@@ -168,8 +168,8 @@ describe('recomendar', () => {
   it.each([
     ['deportiva que no tenga carenado', '«no tenga carenado»'],
     [
-      'naked, no me gusta ir en una moto roja',
-      '«no me gusta ir en una moto roja»',
+      'naked, no me gusta ir en una moto molona',
+      '«no me gusta ir en una moto molona»',
     ],
     ['naked sin electrónica', '«sin electronica»'],
   ])(
@@ -620,5 +620,19 @@ describe('recomendar', () => {
     expect(modelsFor('honda', catalog)[0]).toBe('CBR500R');
     // Quien pide una época no quiere que se penalice por antigua.
     expect(modelsFor('honda de los 90', catalog)[0]).toBe('CBR600F');
+  });
+
+  it('una preferencia ordena, pero no se cuenta como cumplida', () => {
+    const { summary } = recommend('naked que no pese mucho');
+    expect(summary[0]).toMatch(/cumplen los requisitos\.$/);
+    expect(summary[1]).toBe(
+      '«Ligera» no descarta ninguna: solo decide el orden.',
+    );
+  });
+
+  it('dice de cuántas falta el dato para saber si cumplen', () => {
+    expect(recommend('menos de 210 kg').summary.join(' ')).toMatch(
+      /De otr(?:o|os \d+) me falta algún dato para saberlo/,
+    );
   });
 });

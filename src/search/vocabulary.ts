@@ -15,6 +15,7 @@ import {
   suits,
   within,
 } from './criteria';
+import type { Range } from './reader';
 
 // 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre,
 // y 'classic' antes que 'naked' porque una "naked retro" es una clásica.
@@ -86,6 +87,12 @@ const THE_MOST =
 const NOT_THAN =
   '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
 
+/** Un tamaño dicho sin cifras. */
+const aboutSize = (range: Range, label: string): Criterion => ({
+  ...within('displacementCc', range, label),
+  isVague: true,
+});
+
 export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
@@ -131,11 +138,13 @@ export const RULES: Rule[] = [
     '\\b(?:tetracilindric[ao]s?|(?:cuatro|4) cilindros)\\b',
     [equals('cylinders', 4, 'Cuatro cilindros')],
   ],
+  ['\\b(?:seis|6) cilindros\\b', [equals('cylinders', 6, 'Seis cilindros')]],
+  ['\\ben linea\\b', [equals('engineLayout', 'inline', 'Motor en línea')]],
   ['\\bboxer\\b', [equals('engineLayout', 'boxer', 'Motor bóxer')]],
   ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
   ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
   [
-    '\\b(?:refrigera[a-z]* )?(?:liquida|(?:por|de) (?:agua|liquido))\\b',
+    '\\b(?:refrigera[a-z]* )?(?:liquida|(?:por|(?<!motos? )de) (?:agua|liquido))\\b',
     [equals('cooling', 'liquid', 'Refrigeración líquida')],
   ],
   [
@@ -157,7 +166,7 @@ export const RULES: Rule[] = [
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
-    '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil(?:it)?[ao]s?\\b|\\bsuavecit[ao]s?\\b|\\bsuav(?:es?|it[ao]s?)\\b',
+    '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\b(?:no|sin) (?:[a-z]+ ){0,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil(?:it)?[ao]s?\\b|\\bsuavecit[ao]s?\\b|\\bsuav(?:es?|it[ao]s?)\\b',
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
@@ -187,7 +196,7 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
+    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -223,25 +232,22 @@ export const RULES: Rule[] = [
   ],
   [
     '\\b(?:gran(?:des?)?|alta) cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmotor (?:gord|grand)[aeo]\\b|\\bmucha cilindrada\\b',
-    [within('displacementCc', { min: 750 }, 'Gran cilindrada: desde 750 cc')],
+    [aboutSize({ min: 750 }, 'Gran cilindrada: desde 750 cc')],
   ],
   [
     '\\bmotos? (?:muy |bien |mas )?(?:grandes?|gord[ao]s?)\\b|\\| *grande\\b',
-    [within('displacementCc', { min: 500 }, 'Moto grande: desde 500 cc')],
+    [aboutSize({ min: 500 }, 'Moto grande: desde 500 cc')],
   ],
+  // Los pone `rephrase` en lugar de "maxitrail" y "maxiscooter".
+  ['\\bmaxi900\\b', [aboutSize({ min: 900 }, 'Cilindrada: desde 900 cc')]],
+  ['\\bmaxi250\\b', [aboutSize({ min: 250 }, 'Cilindrada: desde 250 cc')]],
   [
     '\\bmedia cilindrada\\b|\\bcilindrada media\\b',
-    [
-      within(
-        'displacementCc',
-        { min: 400, max: 800 },
-        'Cilindrada media: de 400 a 800 cc',
-      ),
-    ],
+    [aboutSize({ min: 400, max: 800 }, 'Cilindrada media: de 400 a 800 cc')],
   ],
   [
     '\\b(?:poca|baja|pequena) cilindrada\\b|\\bcilindrada (?:baja|pequena)\\b',
-    [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
+    [aboutSize({ max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
     '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b',
@@ -312,7 +318,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcurvas\\b|\\brevirad[ao]s?\\b|\\b(?:puertos? |carreteras? )(?:de )?montana\\b|\\bpuertos?\\b|(?<!macbor )\\bmontanas?\\b|\\b(?:la|por|de) sierra\\b',
+    '\\bcurv(?:as|ear|eo)\\b|\\brevirad[ao]s?\\b|\\b(?:puertos? |carreteras? )(?:de )?montana\\b|\\bpuertos?\\b|(?<!macbor )\\bmontanas?\\b|\\b(?:la|por|de) sierra\\b',
     [
       suits('Curvas', {
         naked: 1,
@@ -341,7 +347,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\ba dos\\b|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -385,10 +391,16 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\baceleracion\\b', 'la aceleración'],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
+  [
+    '\\bcolor(?:es)?\\b|\\b(?:roj|negr|blanc|amarill)[ao]s?\\b|\\b(?:azul|verde|gris|naranja)(?:es|s)?\\b',
+    'el color',
+  ],
+  // Lo pone `rephrase` en lugar de "a 6000 rpm".
+  ['\\brevoluciones\\b', 'las revoluciones del motor'],
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
   [
-    '\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de crucero\\b',
+    '\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de (?:crucero|traccion)\\b|\\bquick ?shifter\\b|\\bpunos calefactables\\b',
     'el equipamiento',
   ],
   [

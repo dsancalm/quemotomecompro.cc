@@ -173,6 +173,7 @@ const QUANTITIES: Quantity[] = [
     unit: 'nm(?: de par)?\\b',
     symbol: 'Nm',
     exact: atLeast,
+    before: '(?:\\bpar (?:motor )?(?:de )?)?',
   },
   {
     spec: 'torqueNm',
