@@ -87,7 +87,7 @@ const span = ({ yearFrom, yearTo }: Period) => yearTo - yearFrom + 1;
 /** Una ficha que abarca varias generaciones, o parte de una, no dice de cuál son sus cifras. */
 const SAME_PERIOD = 0.4;
 /** Lo que no suele cambiar mientras el motor es el mismo. */
-export const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
+const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
 
 const lastingOf = (specs: Specs): Specs =>
   Object.fromEntries(

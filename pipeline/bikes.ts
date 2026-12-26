@@ -55,7 +55,7 @@ const RELIABLE_WEIGHT = 2005;
 
 /** Con menos parte de las unidades, un motor que no cuadra con el nombre es una errata. */
 const ODD_ENGINE = 0.1;
-/** Ni con tan pocas, aunque la moto también sea rara. */
+/** Con tan pocas basta el nombre, aunque la moto también sea rara. */
 const ODD_UNITS = 9;
 /** Lo que suma el conductor en un peso anotado con él encima. */
 const RIDER_KG = { min: 65, max: 90 };
@@ -78,9 +78,11 @@ function withoutOddities(
   const isOdd = ({ measures, units }: Generation) => {
     const cc = measures.displacementCc;
     if (!cc || !main) return false;
-    if (units > Math.max(sum(most) * ODD_ENGINE, ODD_UNITS)) return false;
+    const isFew = units <= sum(most) * ODD_ENGINE;
     const isHalf = Math.abs(cc * 2 - main) <= main * 0.015;
-    return isHalf || (isNominal(nominal, main) && !isNominal(nominal, cc));
+    if (isHalf && isFew) return true;
+    const isMisnamed = isNominal(nominal, main) && !isNominal(nominal, cc);
+    return isMisnamed && (isFew || units <= ODD_UNITS);
   };
   const kept = generations.filter((generation) => !isOdd(generation));
   return kept.map((generation) => {

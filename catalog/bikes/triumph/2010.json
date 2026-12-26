@@ -1540,7 +1540,6 @@
    "cylinders": 3,
    "powerKw": 83.1,
    "weightKg": 187,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1410,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
@@ -1558,11 +1557,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/triumph/street-triple-s-a2-2017",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1579,6 +1573,7 @@
    "cylinders": 3,
    "powerKw": 35,
    "weightKg": 187,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1410,
    "co2GKm": 105,
    "consumptionL100Km": 4.6,
@@ -1596,6 +1591,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/triumph/street-triple-s-a2-2017",
+    "license": "Cita con enlace"
    }
   ]
  },

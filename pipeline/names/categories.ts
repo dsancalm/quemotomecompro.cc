@@ -193,7 +193,6 @@ const MODELS: Partial<Record<Category, string[]>> = {
     'Harley-Davidson FXS',
     'Harley-Davidson Freewheeler',
     'Honda VT250C',
-    'Kawasaki KZ1000',
     'Kawasaki 454 LTD',
     'Kawasaki VULCAN',
     'Lifan LF250-B',

@@ -89,6 +89,9 @@ describe('plausible', () => {
     expect(speedOf(160, 33, 'custom')).toBe(160);
     // Limitada para otro carnet.
     expect(speedOf(80, 21, 'sport')).toBeUndefined();
+    // Con 49 cc lo que está mal es la potencia, y no los 45 km/h.
+    const moped = { displacementCc: 49, powerKw: 12, topSpeedKmh: 45 };
+    expect(plausible(moped)).toEqual({ displacementCc: 49, topSpeedKmh: 45 });
   });
 
   it('no calcula un consumo de ciclomotor para una moto grande', () => {

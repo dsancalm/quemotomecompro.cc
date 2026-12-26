@@ -119,7 +119,6 @@ export function plausible(
   const {
     displacementCc: cc = 0,
     powerKw = 0,
-    topSpeedKmh = 0,
     priceEur = 0,
     co2GKm,
     dryWeightKg = 0,
@@ -128,8 +127,6 @@ export function plausible(
     torqueNm,
   } = specs;
   if (specs.cylinders === 1) delete specs.engineLayout;
-  if (topSpeedKmh && !isPlausibleSpeed(topSpeedKmh, powerKw, category))
-    delete specs.topSpeedKmh;
   if (weightKg - dryWeightKg <= tankL * FUEL_KG_PER_L) delete specs.dryWeightKg;
   if (cc) {
     if (powerKw > cc * MAX_KW_PER_CC || isRestricted(category, powerKw, cc))
@@ -142,5 +139,9 @@ export function plausible(
       specs.consumptionL100Km = Math.round(co2GKm * LITRES_PER_CO2 * 10) / 10;
     else delete specs.co2GKm;
   }
+  // Al final: una potencia que era una errata no desmiente la velocidad.
+  const { topSpeedKmh, powerKw: kw = 0 } = specs;
+  if (topSpeedKmh && !isPlausibleSpeed(topSpeedKmh, kw, category))
+    delete specs.topSpeedKmh;
   return specs;
 }

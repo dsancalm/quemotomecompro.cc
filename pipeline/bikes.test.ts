@@ -233,6 +233,21 @@ describe('toBikes', () => {
     expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([649]);
   });
 
+  it('una moto rara con la mitad de cilindrada sigue si su nombre no la desmiente', () => {
+    const x9 = { brand: 'PIAGGIO', model: 'M23', year: 2001 };
+    const bikes = toBikes(
+      {
+        dgt: [],
+        rdw: [
+          row({ ...x9, displacementCc: 249, units: 40 }),
+          row({ ...x9, displacementCc: 124, units: 8 }),
+        ],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([249, 124]);
+  });
+
   it('una sola fila mal escrita no arrastra las de otra moto', () => {
     const bob = { brand: 'HARLEY-DAVIDSON', year: 2020 };
     const bikes = toBikes(

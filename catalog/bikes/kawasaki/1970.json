@@ -29,7 +29,6 @@
   "model": "KZ1000",
   "yearFrom": 1977,
   "yearTo": 2005,
-  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1015,
