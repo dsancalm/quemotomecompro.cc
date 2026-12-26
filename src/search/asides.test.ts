@@ -514,6 +514,75 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
     expect(labels.join()).toMatch(/Más ligera que la Kawasaki Z900/);
   });
 
+  it.each(
+    [
+      'mi hermano tiene una mt07',
+      'en la autoescuela me dejaron la mt07',
+      'la mt07 me ha salido mala',
+      'la mt07 me tiene harto',
+      'la mt07 me la han tirado al suelo',
+      'la mt07 no me vale para dos',
+      'mi mt07 tiene 20 años',
+      'voy en mt07 al curro',
+      'he vendido la mt07',
+      'me han robado la mt07 y no quiero otra igual',
+      'fui feliz con mi mt07',
+      'con la mt07 iba hecho un cuatro',
+      'la mia es una mt07',
+      'la ultima una mt07',
+      'he llevado z900 y mt07',
+    ].flatMap((told) => [
+      `quiero una trail de menos de 200 kilos, ${told}`,
+      `${told}, quiero una trail de menos de 200 kilos`,
+    ]),
+  )('«%s»: contar algo de una moto no es pedirla', (query) => {
+    const labels = recommend(query).criteria;
+    expect(labels).toContain('Tipo: trail');
+    expect(labels.join()).not.toMatch(/Modelo/);
+  });
+
+  it.each(
+    [
+      'siempre he ido en scooter',
+      'ahora llevo scooter',
+      'comparto una scooter con mi hermano',
+      'me canse de mi scooter',
+      'la scooter la uso solo para el curro',
+    ].flatMap((told) => [
+      `quiero una trail, ${told}`,
+      `${told}, quiero una trail`,
+    ]),
+  )('«%s»: el tipo de la que se tiene no se pide', (query) => {
+    expect(recommend(query).criteria).toEqual(['Tipo: trail']);
+  });
+
+  it.each(
+    Object.entries({
+      'no quiero custom, naked': 'mi mujer odia las custom, naked',
+      'no quiero honda, naked': 'le tengo mania a las honda, naked',
+      'no quiero naked, 90 cv': '90 cv, las naked no son lo mio',
+      'no quiero custom, clasica':
+        'le gustan las clasicas y le horrorizan las custom',
+      'no quiero cadena, naked': 'soy de los que odian la cadena, naked',
+      'no quiero tetracilindrica, naked':
+        'naked, me aburren las tetracilindricas',
+      'naked de mas de 90 cv': 'naked, con 90 cv me quedaria corto',
+      'naked de hasta 90 cv': 'naked, con 90 cv voy sobrado',
+      'naked de menos de 200 cv': 'naked, que no sea una bestia de 200',
+      'naked de 3 cilindros': 'naked, sin perder los 3 cilindros',
+      'naked hasta 7000 euros, hasta 70 cv':
+        'naked, no quiero pasarme de 7000 euros ni de 70 cv',
+      'naked de 60 cv': 'naked de 60 cv, y que valga para a2 no hace falta',
+      'touring que no sea la goldwing': 'touring sin ser una goldwing',
+      'moto con marchas': 'quiero cambiar mi vespa por algo con marchas',
+      'naked, refrigeracion liquida':
+        'naked, la moto de aire me asa las piernas, quiero refrigeracion liquida',
+      'naked entre 1990 y 2003': 'naked de los 90 o principios de los 2000',
+      'naked de mas de 160 cv':
+        'naked de mas de 160 cv para darme un capricho a los 50',
+    }),
+  )('«%s» y «%s» piden lo mismo', expectSame);
+
   it('quien pierde una y quiere otra igual busca esa', () => {
     expect(
       recommend('se me ha quemado la mt07, quiero otra igual').criteria,

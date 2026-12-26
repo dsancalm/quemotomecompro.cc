@@ -29,7 +29,7 @@ import {
   splitBrand,
 } from './names';
 import { isRejected, isRejectedAfter } from './reader';
-import { CATEGORY_WORDS } from './vocabulary';
+import { TYPE as ANY_TYPE, CATEGORY_WORDS } from './vocabulary';
 
 type Change = [
   spec: NumericSpec,
@@ -229,9 +229,10 @@ const isAbout = (value: number | undefined, wanted: number, margin = 0.1) =>
 const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?(mi|la) $/;
 /** "La Duke 390 me vibra mucho": quien se queja de ella la tiene. */
 export const ANNOYS =
-  /^ (?:ya )?(?:se )?me (?!l[ao]s?\b|ha\b|han\b|gusta|encanta|mola|flipa|tienta|apasiona|enamora|pierde|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
-const WISH =
-  /(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\b/;
+  /^ (?:ya )?(?:se )?me (?!l[ao]s?\b|tiene\b|ha\b|han\b|gusta|encanta|mola|flipa|tienta|apasiona|enamora|pierde|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
+const WISH = new RegExp(
+  `(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\\b|[,.;|]+ ?(?=(?:una? )?${ANY_TYPE}\\b)`,
+);
 
 /** "Mi Z900 es una naked, busco una trail": lo que se cuenta de la que se tiene no se pide. */
 export function introduceOwn(text: string, catalog: IndexedBike[]): string {
@@ -622,6 +623,11 @@ export function readReference(
       size &&
       // Quien tiene una y dice el tipo que busca no pide que sea del mismo tamaño.
       !(isTyped && (own || replaced) && !isLike) &&
+      !(
+        isTyped &&
+        isCriticized &&
+        /\bmas de \d+ (?:cv|caballos)\b/.test(wishes)
+      ) &&
       !changed.has('displacementCc') &&
       !/\d{3} ?cc|\bentre \d{3,4} y \d{3,4}\b(?! ?(?:€|euros|kg|kilos))|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
         wishes,

@@ -40,6 +40,8 @@ describe('comparar', () => {
   it.each([
     ['peso 100 kg, mt07 o z900', ['MT-07', 'Z900']],
     ['tengo un dilema: mt07 o z900', ['MT-07', 'Z900']],
+    ['mi mujer prefiere la mt07 y yo la z900', ['MT-07', 'Z900']],
+    ['he probado la mt07 y la z900 y no me decido', ['MT-07', 'Z900']],
   ])('«%s» compara las dos', (query, models) => {
     expect(compared(query)).toEqual(models);
   });

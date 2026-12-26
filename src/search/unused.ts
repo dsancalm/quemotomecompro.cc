@@ -10,7 +10,7 @@ import { CATEGORY_WORDS } from './vocabulary';
 const ABOUT_SOMETHING_ELSE = [
   // "Mido 1'60", "1 metro 65" y "soy de 1,70 y 75 kg".
   /\b[12] ?(?:\.|'|m|metros?|con)? ?(?:y )?\d\d\b(?! ?(?:cc|cv|€))(?:[ ,]*(?:y )?(?:peso )?\d+ ?(?:kg|kilos))?/g,
-  /\btengo \d\d(?= *[,;])/g,
+  /\btengo \d\d(?= *[,;])|\b(?:a|por) (?:mis|los) [3-8]\d(?= *(?:$|[,.;|]))/g,
   /\bex de\b[^,.;|]*|\b\d\d (?:palos|tacos|primaveras|castanas)\b/g,
   /\b(?:peso|pesa|aguante) \d+|\b\d+ ?(?:kg|kilos) de (?:piloto|peso mio)\b/g,
   /\b(?:carnet|saque|a-?[12]? desde)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
