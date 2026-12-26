@@ -73,4 +73,4 @@ npx wrangler deploy
 
 ## Licencia
 
-Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas y con las matrículas tapadas, conservan la licencia de su fuente, anotada en cada ficha.
+Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas y con las matrículas tapadas, y los recortes de `src/assets/eras/`, acreditados en `src/home/eras.ts`, conservan la licencia de su fuente, anotada en cada ficha y junto a cada foto.

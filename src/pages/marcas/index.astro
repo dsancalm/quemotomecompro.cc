@@ -76,7 +76,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
   }
 
   .letter {
-    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-size: min(clamp(2rem, 3.6vw, 3.25rem), 11vw);
     color: var(--color-muted-foreground);
   }
 
@@ -84,7 +84,7 @@ const letters = Map.groupBy(brands, ({ brand }) =>
     display: flex;
     flex-wrap: wrap;
     gap: 0 0.9em;
-    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    font-size: min(clamp(2rem, 3.6vw, 3.25rem), 11vw);
 
     a {
       display: inline-block;

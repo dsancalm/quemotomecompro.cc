@@ -204,7 +204,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
 
     h2 {
-      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-size: min(clamp(2.5rem, 6vw, 5.5rem), 13vw);
 
       &::first-letter {
         text-transform: uppercase;

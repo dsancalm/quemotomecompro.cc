@@ -140,7 +140,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
             bike.photo ? (
               <figure>
                 <img src={photoUrl} alt={name} width={size?.width} height={size?.height} class="shot photo-edge" fetchpriority="high">
-                <figcaption class="mt-3 text-sm text-muted-foreground wrap-anywhere">
+                <figcaption class="mt-3 text-sm text-muted-foreground">
                   Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
                 </figcaption>
               </figure>
