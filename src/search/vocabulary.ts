@@ -155,7 +155,7 @@ export const RULES: Rule[] = [
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) potencia\\b|\\bcorra mucho\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) potencia\\b|\\bcorra mucho\\b|\\bque corra\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   ['\\b(?:mucho|buen) par\\b', [prefer('torqueNm', 120, 40, 'Mucho par')]],
@@ -207,7 +207,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\brepart[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti)\\b|\\bdiario\\b',
+    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b',
     [
       suits('Ciudad', {
         scooter: 1,

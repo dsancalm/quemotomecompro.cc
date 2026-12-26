@@ -105,6 +105,8 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['para dos', ['Llevar pasajero']],
     ['moto de reparto', ['Ciudad', 'Ágil entre el tráfico']],
+    ['ir y volver del trabajo', ['Ciudad', 'Ágil entre el tráfico']],
+    ['naked que corra', ['Tipo: naked', 'Potente']],
     ['limitable a2', ['Limitable a A2']],
     ['limitable para el carnet a2', ['Limitable a A2']],
     ['de los 80', ['Años: 1980-1989']],
