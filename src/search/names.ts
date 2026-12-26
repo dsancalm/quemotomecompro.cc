@@ -300,6 +300,12 @@ export function findModel(
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
       if (length === 1 && !hasBrand && isEverydayWord(words, start)) continue;
+      // "Con 300 cc más" no cita la 300 CC.
+      if (
+        span.at(-1) === 'cc' &&
+        /^(?:mas|menos)$/.test(words[start + length] ?? '')
+      )
+        continue;
       if (numbers && /^\d+$/.test(span.join('')) && isPartOfOther(start))
         continue;
       // "Zontes 125 U" es un nombre; "una 125", no.

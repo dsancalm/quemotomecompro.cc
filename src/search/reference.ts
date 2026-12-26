@@ -129,18 +129,126 @@ const CHANGES: Change[] = [
   ],
 ];
 
-/** "Con 30 CV más". */
+/** "Con 30 CV más", "10 kilos menos de peso", "un 20 % más potencia". */
 const STEP =
-  /\b(?:(?:con|que tenga|que pese|que cueste|y|pero|de|unos|al menos) )*(\d{1,4}) ?(cv|caballos|kg|kilos|cc|euros|€) (mas|menos)\b(?: (?<quality>barat|liger|car|pesad|potent|grande)[aeo]?s?\b)?(?! de\b)/;
+  /\b(?:(?:con|que (?:tenga|pese|cueste|gaste|consuma)|(?:el )?asiento|y|pero|de|unos|un|al menos|por lo menos|(?:como )?(?:minimo|maximo|mucho|poco)|hasta) )*(?<amount>\d{1,4}(?:\.\d+)?|medio) ?(?<unit>cv|caballos|kg|kilos|cc|euros|€|cm|centimetros|litros?|%) (?<way>mas|menos)\b(?: (?<quality>barat|liger|car|pesad|potent|grande|baj|alt)[aeo]?s?\b)?(?: (?:de )?(?<about>potencia|caballos|cv|peso|precio|consumo|deposito|asiento|altura(?: de asiento)?|cilindrada|par|autonomia)\b)?(?! de\b)/;
+/** "El doble de potencia", "que pese la mitad". */
+const FACTOR =
+  /\b(?:(?:con|a|por|y|pero) )*(?:que (?<verb>pese|cueste|gaste|consuma) )?(?:el |la )?(?<factor>doble|triple|mitad)\b(?: de (?<about>potencia|caballos|cv|peso|precio|consumo|deposito|cilindrada|par|autonomia)\b)?/;
+const VERBS: Record<string, string> = {
+  pese: 'peso',
+  cueste: 'precio',
+  gaste: 'consumo',
+  consuma: 'consumo',
+};
+const FACTORS: Record<string, number> = { doble: 2, triple: 3, mitad: 0.5 };
 const UNITS: Record<string, NumericSpec> = {
   cv: 'powerKw',
   caballos: 'powerKw',
+  potencia: 'powerKw',
   kg: 'weightKg',
   kilos: 'weightKg',
+  peso: 'weightKg',
+  pese: 'weightKg',
   cc: 'displacementCc',
+  cilindrada: 'displacementCc',
   euros: 'priceEur',
   '€': 'priceEur',
+  precio: 'priceEur',
+  cueste: 'priceEur',
+  cm: 'seatHeightMm',
+  centimetros: 'seatHeightMm',
+  asiento: 'seatHeightMm',
+  altura: 'seatHeightMm',
+  'altura de asiento': 'seatHeightMm',
+  litro: 'consumptionL100Km',
+  litros: 'consumptionL100Km',
+  consumo: 'consumptionL100Km',
+  gaste: 'consumptionL100Km',
+  consuma: 'consumptionL100Km',
+  deposito: 'tankL',
+  par: 'torqueNm',
+  autonomia: 'rangeKm',
 };
+
+interface Shift {
+  /** Lo escrito, para no volver a leerlo. */
+  written: string;
+  spec: NumericSpec;
+  label: string;
+  /** La cifra a la que se llega desde la de la moto citada. */
+  from: (value: number) => number;
+  isMore: boolean;
+  isFactor: boolean;
+}
+
+function readShift(text: string): Shift | undefined {
+  const step = STEP.exec(text);
+  if (step) {
+    const {
+      amount = '',
+      unit = '',
+      way,
+      quality = '',
+      about,
+    } = step.groups ?? {};
+    const spec = UNITS[about ?? unit];
+    if (!spec) return undefined;
+    // "2000 euros más barata" son 2000 menos.
+    const isMore = (way === 'mas') !== /^(?:barat|liger|baj)/.test(quality);
+    const sign = isMore ? 1 : -1;
+    const figure = amount === 'medio' ? 0.5 : Number(amount);
+    const change =
+      spec === 'powerKw'
+        ? figure / CV_PER_KW
+        : spec === 'seatHeightMm'
+          ? figure * 10
+          : figure;
+    return {
+      written: step[0],
+      spec,
+      label: `${amount.replace('.', ',')} ${/^c[va]/.test(unit) ? 'CV' : unit} ${isMore ? 'más' : 'menos'}`,
+      from: (value) =>
+        unit === '%'
+          ? value * (1 + (sign * figure) / 100)
+          : value + sign * change,
+      isMore,
+      isFactor: false,
+    };
+  }
+  const times = FACTOR.exec(text);
+  const { verb = '', about = verb, factor = '' } = times?.groups ?? {};
+  const spec = UNITS[about];
+  const by = FACTORS[factor];
+  if (!times || !spec || !by) return undefined;
+  return {
+    written: times[0],
+    spec,
+    label: `${factor === 'mitad' ? 'La' : 'El'} ${factor} de ${VERBS[about] ?? about}`,
+    from: (value) => value * by,
+    isMore: by > 1,
+    isFactor: true,
+  };
+}
+
+/** "Al menos 20 CV más" y "como mucho 10 kilos más" cierran por un lado; "10 kilos menos", por los dos. */
+function rangeAround(
+  { written, spec, isMore }: Shift,
+  current: number,
+  target: number,
+): { min: number; max?: number } {
+  if (/\b(?:menos|poco|minimo)\b.*\d/.test(written))
+    return isMore ? { min: target } : { min: 0, max: target };
+  if (/\b(?:mucho|maximo|hasta)\b/.test(written))
+    return isMore ? { min: 0, max: target } : { min: target, max: current };
+  // El margen no llega a la moto citada: "10 kilos menos" no admite una igual.
+  const over = target * alikeFor(spec);
+  const short = Math.min(over, Math.abs(target - current) / 2);
+  return {
+    min: target - (isMore ? short : over),
+    max: target + (isMore ? over : short),
+  };
+}
 
 /** "Con el mismo par", "el mismo peso o menos". */
 const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
@@ -156,6 +264,9 @@ const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
   ['priceEur', 'precio', '(?:car|barat)[ao]s?'],
 ];
 const ALIKE = 0.1;
+/** Siete centímetros de asiento sí se notan. */
+const alikeFor = (spec: NumericSpec) =>
+  spec === 'seatHeightMm' ? 0.03 : ALIKE;
 const BETTER_LOW: NumericSpec[] = [
   'weightKg',
   'consumptionL100Km',
@@ -359,6 +470,8 @@ export function readReference(
   let after = following
     .slice(0, following.length - others.length)
     .replace(YEAR, '')
+    // "Tengo una Z900 de 125 CV y quiero 30 más".
+    .replace(/^ (?:de|con) \d{2,3} (?:cv|caballos)\b(?=,| y| pero)/, '')
     .replace(
       isAbout(bike.specs.displacementCc, Number(ownSize)) ? SIZE : '',
       '',
@@ -403,8 +516,14 @@ export function readReference(
   const isAlternative =
     isLiked && /^[^.;|]*\bpero (?!\||(?:no )?(?:la|el) [a-z]*\d)/.test(after);
   const isLike = Boolean(like) || isAlsoValid || isAlternative;
+  const shift = readShift(after) ?? readShift(before);
+  // "La MT-07 con 20 kilos menos".
+  const isShifted = /^con (?:un |unos )?\d/.test(shift?.written ?? '');
   const isContrasted =
-    role || isLike || /^ *,?(?:[^,.;|]*,)? *pero\b/.test(after);
+    role ||
+    isLike ||
+    /^ *(?:,?(?:[^,.;|]*,)? *pero\b)/.test(after) ||
+    isShifted;
 
   // "¿La Z900 consume mucho?" pregunta por ella.
   const isQuestion = /^[^,.;|]*[?] *$/.test(after);
@@ -426,33 +545,31 @@ export function readReference(
   /** Con más motor cabe esperar más cilindrada, pero no el triple. */
   let isStronger = false;
   let isCriticized = false;
-  const [step, amount, unit = '', way, quality = ''] =
-    STEP.exec(after) ?? STEP.exec(before) ?? [];
-  // "2000 euros más barata" son 2000 menos.
-  const isMore = (way === 'mas') !== /^(?:barat|liger)/.test(quality);
-  const stepped = UNITS[unit];
-  const current = stepped && specs[stepped];
-  if (step && stepped) {
-    after = after.replace(step, ' | ');
-    before = before.replace(step, ' | ');
-    changed.add(stepped);
-    isStronger = stepped === 'powerKw' && isMore;
-    if (current === undefined)
-      unknown.push(`«${specLabel(stepped)}» de ${name}`);
-    else {
-      const change = Number(amount) / (stepped === 'powerKw' ? CV_PER_KW : 1);
-      const target = Math.round(current + (isMore ? change : -change));
-      // El margen no llega a la moto citada: "10 kilos menos" no admite una igual.
-      const short = Math.min(target * ALIKE, change / 2);
-      const over = target * ALIKE;
+  const current = shift && specs[shift.spec];
+  const target = shift && current && shift.from(current);
+  if (shift) {
+    after = after.replace(shift.written, ' | ');
+    before = before.replace(shift.written, ' | ');
+    changed.add(shift.spec);
+    // Con el doble o la mitad ya no se busca una moto de su tamaño.
+    if (shift.isFactor) changed.add('displacementCc');
+    isStronger = shift.spec === 'powerKw' && shift.isMore;
+    if (target === undefined)
+      unknown.push(`«${specLabel(shift.spec)}» de ${name}`);
+    else if (current) {
+      // Nada pesa 200 kilos menos que la MT-07: ninguna lo cumple, y se dice.
+      const isPossible = target > 0;
+      const range = isPossible
+        ? rangeAround(shift, current, target)
+        : { min: 0, max: 0 };
+      const limit = !range.max ? 'desde' : range.min ? 'unos' : 'hasta';
+      const figure =
+        target < 100 ? Math.round(target * 10) / 10 : Math.round(target);
       criteria.push(
         within(
-          stepped,
-          {
-            min: target - (isMore ? short : over),
-            max: target + (isMore ? over : short),
-          },
-          `${amount} ${/^c[va]/.test(unit) ? 'CV' : unit} ${isMore ? 'más' : 'menos'} que ${name}: unos ${formatSpec(stepped, { [stepped]: target })}`,
+          shift.spec,
+          range,
+          `${shift.label} que ${name}: ${isPossible ? `${limit} ${formatSpec(shift.spec, { [shift.spec]: figure })}` : 'no hay ninguna'}`,
         ),
       );
     }
@@ -532,8 +649,7 @@ export function readReference(
       continue;
     }
     const { bit, more, less } = wished.groups ?? {};
-    // Siete centímetros de asiento sí se notan.
-    const alike = spec === 'seatHeightMm' ? 0.03 : ALIKE;
+    const alike = alikeFor(spec);
     // "El mismo peso o algo más" admite menos; "la misma potencia o algo más", no.
     const isUpTo = less || (bit && BETTER_LOW.includes(spec));
     criteria.push(
@@ -618,9 +734,10 @@ export function readReference(
   const wishes = `${earlier} ${before} ${after} ${others}`;
   // De la moto que se tiene solo se sabe que se quiere cambiar.
   const isAnyKind =
-    Boolean(role?.groups?.than) &&
-    !isCriticized &&
-    /^ *(?:una? )?motos?\b/.test(before);
+    shift?.isFactor ||
+    (Boolean(role?.groups?.than) &&
+      !isCriticized &&
+      /^ *(?:una? )?motos?\b/.test(before));
   const isSameKind =
     !(own || replaced || isAnyKind) || isCriticized || isLike || isNewer;
   if (

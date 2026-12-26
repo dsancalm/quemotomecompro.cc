@@ -340,6 +340,35 @@ describe('con otra moto como medida', () => {
     }
   });
 
+  it.each([
+    ['como la mt07 con 10 kilos menos de peso', '10 kilos menos', 'unos 1'],
+    ['la mt07 con un 20% menos de peso', '20 % menos', 'unos 1'],
+    ['al menos 20 cv mas que la mt07', '20 CV más', 'desde '],
+    ['como mucho 10 kilos mas que la mt07', '10 kilos más', 'hasta 19'],
+    ['como la mt07 con 3 cm menos de asiento', '3 cm menos', 'unos 775 mm'],
+    ['como la mt07 que gaste medio litro menos', 'medio litro menos', 'unos 3'],
+    ['como la mt07 con 300 cc mas', '300 cc más', 'unos 989 cc'],
+    ['el doble de potencia que la mt07', 'El doble de potencia', 'unos 1'],
+    ['algo que pese la mitad que la r1250gs', 'La mitad de peso', 'unos 12'],
+  ])('«%s» se mide con ella', (query, change, figure) => {
+    expect(criteriaFor(query)[0]).toMatch(
+      new RegExp(`^${change} que la .*: ${figure}`),
+    );
+    expect(criteriaFor(query).join()).not.toContain('Modelo');
+  });
+
+  it('avisa si lo que se resta es más de lo que pesa', () => {
+    const { total, criteria } = recommend('como la mt07 con 200 kilos menos');
+    expect(total).toBe(0);
+    expect(criteria[0]).toMatch(/200 kilos menos .*no hay ninguna/);
+  });
+
+  it('los caballos de la que se tiene no son los que se piden', () => {
+    expect(
+      criteriaFor('tengo una z900 de 125 cv y quiero 30 cv mas').join(),
+    ).not.toContain('Potencia: ');
+  });
+
   it('«una X pero en otro tipo» se parece a la X', () => {
     expect(criteriaFor('una mt07 pero en trail')).toEqual(
       expect.arrayContaining([
