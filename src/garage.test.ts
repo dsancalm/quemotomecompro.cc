@@ -48,9 +48,9 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(button('Z650').ariaPressed).toBe('false');
   (document.querySelector('[data-remove="MT-07"]') as HTMLElement).click();
   expect(button('MT-07').ariaPressed).toBe('false');
-  expect(document.body.hasAttribute('data-parked')).toBe(true);
+  expect(document.documentElement.hasAttribute('data-parked')).toBe(true);
   (document.querySelector('[data-empty]') as HTMLElement).click();
-  expect(document.body.hasAttribute('data-parked')).toBe(false);
+  expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
 });
 
 it('la que se quita de una comparativa sale también de la barra', () => {
@@ -67,7 +67,7 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
   expect(button('MT-07').ariaPressed).toBe('true');
   localStorage.setItem('garage', '{no es JSON');
   dispatchEvent(new Event('storage'));
-  expect(document.body.hasAttribute('data-parked')).toBe(false);
+  expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
 });
 
 it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
@@ -88,7 +88,7 @@ it('si el navegador no deja guardar, junta motos igualmente', () => {
   button('Z650').click();
   expect(go().textContent).toBe('Comparar 2');
   (document.querySelector('[data-empty]') as HTMLElement).click();
-  expect(document.body.hasAttribute('data-parked')).toBe(false);
+  expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
   setItem.mockRestore();
   getItem.mockRestore();
 });

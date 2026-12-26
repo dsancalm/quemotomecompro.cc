@@ -252,25 +252,40 @@ const price = formatSpec('priceEur', bike.specs);
   const sections = [...document.querySelectorAll<HTMLElement>('[data-paint]')];
   const wide = matchMedia('(min-width: 64rem)');
   const own = text?.textContent ?? '';
+  const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const BLANK = 'inset(0 100% -20% 0)';
+  const WHOLE = 'inset(0 0 -20% 0)';
   let isPending = false;
+  let isPainting = false;
 
-  function repaint() {
+  async function repaint() {
     isPending = false;
+    if (isPainting) return;
     const line = innerHeight * (wide.matches ? 0.55 : 0.74);
     const read = sections.findLast(
       (section) => section.getBoundingClientRect().top < line,
     );
     const next = read?.dataset.paint ?? own;
     if (!paint || !text || text.textContent === next) return;
+    const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    isPainting = true;
+    if (!isCalm)
+      await paint.animate(
+        { clipPath: [WHOLE, 'inset(0 0 -20% 100%)'] },
+        { duration: 140, easing: 'ease-in' },
+      ).finished;
     const { viewBox, middle } = paintBox(next);
     paint.setAttribute('viewBox', viewBox);
     text.setAttribute('x', `${middle}`);
     text.textContent = next;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      paint.animate(
-        { clipPath: ['inset(0 100% -20% 0)', 'inset(0 0 -20% 0)'] },
-        { duration: 550, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      );
+    if (!isCalm)
+      await paint.animate(
+        { clipPath: [BLANK, WHOLE] },
+        { duration: 380, easing: EASE },
+      ).finished;
+    isPainting = false;
+    // Mientras se pintaba se ha podido llegar a otro apartado.
+    repaint();
   }
   addEventListener(
     'scroll',
@@ -296,7 +311,8 @@ const price = formatSpec('priceEur', bike.specs);
     display: flex;
     flex-direction: column;
     align-self: start;
-    height: calc(100svh - var(--tray));
+    /* Lo que ocupa la barra de comparar, aunque aún no esté: al salir no encoge la escena. */
+    height: calc(100svh - 5rem);
     min-height: 35rem;
     max-height: 62rem;
     /* La foto pasa por detrás de la cabecera. */
@@ -329,11 +345,9 @@ const price = formatSpec('priceEur', bike.specs);
     :global(.shot) {
       inset-inline: 11%;
       bottom: 17cqh;
-    }
-
-    :global(.shot img) {
       view-transition-name: bike;
     }
+
   }
 
   /* Sin moto que aparcar, casi todo es suelo. */
@@ -379,7 +393,7 @@ const price = formatSpec('priceEur', bike.specs);
 
     h2 {
       padding-bottom: 0.625rem;
-      border-bottom: 6px solid var(--floor);
+      border-bottom: 2px solid var(--color-foreground);
       font-size: 1.875rem;
     }
 

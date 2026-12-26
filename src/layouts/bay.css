@@ -92,8 +92,12 @@
   }
 
   .shot {
+    /* La moto aparca donde las líneas de su plaza la esperan, no en el centro del hueco. */
+    --aside: calc((var(--vanish) - 50%) * var(--lean, 0.15));
+
     position: absolute;
-    inset: auto 7% calc(var(--depth) * 0.3);
+    inset: auto calc(9% - var(--aside)) calc(var(--depth) * 0.3)
+      calc(9% + var(--aside));
     height: var(--tall);
     pointer-events: none;
 
@@ -149,7 +153,6 @@
     padding: 0.875rem 1rem 0 0.375rem;
 
     h3 {
-      min-height: 2.9rem;
       font-size: 1.25rem;
       font-weight: 700;
       line-height: 1.15;
@@ -176,12 +179,17 @@
       }
     }
 
-    > :not(h3, .compare, .action) {
+    > :not(h3, .years, .compare) {
       grid-column: 1 / -1;
+    }
+
+    > .compare {
+      grid-area: 1 / 2 / span 2;
     }
   }
 
   .years {
+    grid-column: 1;
     color: var(--color-muted-foreground);
     font-size: 0.9375rem;
   }
@@ -275,6 +283,17 @@
     }
   }
 
+  /* Con las plazas estrechas, el botón es solo el signo. */
+  @media (max-width: 80rem) {
+    .four .compare {
+      padding: 0;
+
+      span {
+        display: none;
+      }
+    }
+  }
+
   @media (max-width: 48rem) {
     .bays {
       --depth: 6.5rem;
@@ -308,16 +327,8 @@
       }
     }
 
-    /* A media pantalla, el botón es solo el signo y las cifras se explican por su unidad. */
+    /* A media pantalla, las cifras se explican por su unidad. */
     .small {
-      .compare {
-        padding: 0;
-
-        span {
-          display: none;
-        }
-      }
-
       .figures {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -349,18 +360,18 @@
 
       .arriving .plane {
         animation-name: raise;
-        animation-timing-function: linear;
+        animation-timing-function: ease-out;
         animation-fill-mode: both;
         animation-timeline: --near;
-        animation-range: entry 10% cover 40%;
+        animation-range: entry 10% entry 90%;
       }
 
       .arriving .shot {
         animation-name: park;
-        animation-timing-function: linear;
+        animation-timing-function: ease-out;
         animation-fill-mode: both;
         animation-timeline: --near;
-        animation-range: entry 0% cover 36%;
+        animation-range: entry 10% entry 90%;
       }
     }
   }

@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { catalogVersion } from '~/pages/catalogo.json';
 import { MAX_COMPARED } from '~/search/compare';
 import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
@@ -49,9 +50,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
       @media (prefers-reduced-motion: no-preference) {
         @view-transition {
           navigation: auto;
+          types: page;
         }
       }
     </style>
+    {/* Los scripts sin fichero van antes que la política de seguridad, que Astro pone al final de <head>. */}
     <script is:inline>
       // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
       const card = 'li:has(.shot)';
@@ -67,12 +70,12 @@ const url = new URL(Astro.url.pathname, Astro.site);
         const link = links.includes(pressed)
           ? pressed
           : links.find((a) => {
-              const { top, bottom } = a.closest(card).getBoundingClientRect();
-              return bottom > 0 && top < innerHeight;
+              const { top, bottom, left, right } = a.closest(card).getBoundingClientRect();
+              return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
             });
         if (!link) return;
-        const own = document.querySelector('.scene .shot img');
-        const photo = link.closest(card).querySelector('.shot img');
+        const own = document.querySelector('.scene .shot');
+        const photo = link.closest(card).querySelector('.shot');
         const { viewTransitionName } = photo.style;
         if (own) own.style.viewTransitionName = 'none';
         photo.style.viewTransitionName = 'bike';
@@ -86,10 +89,16 @@ const url = new URL(Astro.url.pathname, Astro.site);
       });
       addEventListener('pagereveal', ({ viewTransition }) => {
         const from = window.navigation?.activation?.from;
+        // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
+        if (viewTransition) document.documentElement.dataset.toured = '';
         // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
         if (viewTransition && from && !document.querySelector('.scene'))
           pair(from.url, viewTransition);
       });
+      // Antes de pintar: si no, la barra aparecería tarde en cada página.
+      try {
+        document.documentElement.toggleAttribute('data-parked', JSON.parse(localStorage.garage).length > 0);
+      } catch {}
     </script>
     <slot name="head" />
   </head>
@@ -124,7 +133,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
       <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>
-    <aside class="tray" aria-label="Motos para comparar" data-base={base}>
+    <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}catalogo.json?v=${catalogVersion}`}>
       <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
       <a href={base}>Comparar</a>
       <button type="button" data-empty>Vaciar</button>

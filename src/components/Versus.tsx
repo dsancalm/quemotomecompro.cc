@@ -90,7 +90,11 @@ export default function Versus({
       baseUrl,
       chosen.map((bike) => ({ id: bike.id, name: fullName(bike) })),
     );
-  const [, verdict, ...details] = summary;
+  const [, ...said] = summary;
+  const verdict = said.find((one) => one.startsWith('Elige '));
+  // Las cifras ya están en la tabla; lo que falta o se estima, no.
+  const notices = said.filter((one) => /^(Sin datos|La autonomía)/.test(one));
+  const prose = said.filter((one) => one !== verdict && !notices.includes(one));
 
   return (
     <section
@@ -133,12 +137,21 @@ export default function Versus({
         <div className="judgement">
           {verdict && <p className="verdict">{verdict}</p>}
           <div>
-            {details.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {notices.map((notice) => (
+              <p key={notice}>{notice}</p>
             ))}
+            {prose.length > 0 && (
+              <details>
+                <summary>Leer el resumen con todas las cifras</summary>
+                {prose.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </details>
+            )}
           </div>
         </div>
       )}
+      <ComparisonTable bikes={bikes} rows={rows} />
       {bikes.length < MAX_COMPARED && (
         <Adder
           key={bikes.length}
@@ -146,7 +159,6 @@ export default function Versus({
           onAdd={(bike) => onNavigate(urlOf([...bikes, bike]))}
         />
       )}
-      <ComparisonTable bikes={bikes} rows={rows} />
     </section>
   );
 }

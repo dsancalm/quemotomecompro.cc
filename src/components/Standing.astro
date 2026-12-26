@@ -22,7 +22,7 @@ const barsPath = (bars: number[]) =>
 <dl>
   {
     standings.map(({ key, text, bars, own }) => (
-      <div>
+      <div data-paint={formatSpec(key, specs)?.replace(/ \(.*/, '')}>
         <dt>{specLabel(key)}</dt>
         <dd><b>{formatSpec(key, specs)}</b></dd>
         <dd>

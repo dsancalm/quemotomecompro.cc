@@ -13,8 +13,14 @@ interface Props {
 
 function Shadow({ cutout }: { cutout: Cutout }) {
   const [width, height, x1, y1, x2, y2] = cutout;
-  const middle = `${(x1 + x2) / 2} ${(y1 + y2) / 2}`;
   const slope = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+  const length = Math.hypot(x2 - x1, y2 - y1);
+  // Una ancha y suave bajo la moto y otra oscura donde pisa cada rueda.
+  const pools = [
+    [(x1 + x2) / 2, (y1 + y2) / 2, length * 0.64, height * 0.1, 0.55],
+    [x1, y1, length * 0.18, height * 0.03, 1],
+    [x2, y2, length * 0.18, height * 0.03, 1],
+  ];
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
@@ -22,12 +28,16 @@ function Shadow({ cutout }: { cutout: Cutout }) {
       aria-hidden="true"
       className="shadow-cast"
     >
-      <ellipse
-        rx={Math.hypot(x2 - x1, y2 - y1) * 0.64}
-        ry={height * 0.1}
-        transform={`translate(${middle}) rotate(${slope.toFixed(1)})`}
-        fill="url(#shadow)"
-      />
+      {pools.map(([x, y, rx, ry, opacity]) => (
+        <ellipse
+          key={x}
+          rx={rx?.toFixed(1)}
+          ry={ry?.toFixed(1)}
+          opacity={opacity}
+          transform={`translate(${x} ${y}) rotate(${slope.toFixed(1)})`}
+          fill="url(#shadow)"
+        />
+      ))}
     </svg>
   );
 }
@@ -42,7 +52,12 @@ export default function BikeShot({
   const { photo } = bike;
   const kind = !photo ? 'shot stencil' : photo.cutout ? 'shot' : 'shot framed';
   return (
-    <span className={kind}>
+    <span
+      className={kind}
+      style={
+        isTravelling ? { viewTransitionName: `bike-${bike.id}` } : undefined
+      }
+    >
       {photo?.cutout && <Shadow cutout={photo.cutout} />}
       <img
         src={
@@ -53,9 +68,6 @@ export default function BikeShot({
         alt={photo ? fullName(bike) : ''}
         loading={isEager ? undefined : 'lazy'}
         decoding="async"
-        style={
-          isTravelling ? { viewTransitionName: `bike-${bike.id}` } : undefined
-        }
       />
     </span>
   );

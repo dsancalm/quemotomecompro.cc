@@ -53,7 +53,7 @@ export default function Bay({
         />
       </div>
       <div className="sign">
-        <h3 className="wrap-anywhere">
+        <h3 className="wrap-break-word">
           <a href={`${baseUrl}motos/${bike.id}/`}>
             <span>{bike.brand}</span> {bike.model}
           </a>

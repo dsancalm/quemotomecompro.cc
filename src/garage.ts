@@ -5,11 +5,13 @@ import { MAX_COMPARED } from './search/compare';
 interface Parked {
   id: string;
   name: string;
+  /** Ruta de su foto, o de la silueta de su tipo. */
   photo?: string | undefined;
 }
 
 const KEY = 'garage';
 const NOTICE_MS = 5000;
+const FLIGHT_MS = 620;
 /** Sin permiso para guardar, la comparativa dura lo que la página. */
 let unsaved: Parked[] = [];
 
@@ -52,18 +54,19 @@ export function markButtons(parked = read()) {
 }
 
 /** La moto vuela de donde está a su hueco de la barra. */
-function fly(from: Element, to: Element) {
+function fly(from: HTMLImageElement, to: Element) {
+  const photo = to.querySelector('img');
   const start = from.getBoundingClientRect();
-  const end = to.getBoundingClientRect();
+  const end = (photo ?? to).getBoundingClientRect();
   // Con la primera moto, la barra todavía está subiendo.
   const tray = to.closest('.tray')?.getBoundingClientRect().bottom ?? 0;
   const rising = Math.max(0, tray - innerHeight);
   // Hasta que llega, su hueco sigue vacío.
-  const parked = to.firstElementChild?.animate(
-    { opacity: [0, 0] },
-    { duration: 600 },
-  );
-  const scale = end.height / start.height;
+  const parked = photo?.animate({ opacity: [0, 0] }, { duration: FLIGHT_MS });
+  // La moto no llena su caja: se compara lo que se ve de ella en cada sitio.
+  const visible = ({ width, height }: DOMRect) =>
+    Math.min(width / from.naturalWidth, height / from.naturalHeight);
+  const scale = visible(end) / visible(start);
   const ghost = from.cloneNode() as HTMLImageElement;
   ghost.alt = '';
   ghost.className = 'ghost';
@@ -72,22 +75,25 @@ function fly(from: Element, to: Element) {
     top: `${start.top}px`,
     width: `${start.width}px`,
     height: `${start.height}px`,
-    viewTransitionName: 'none',
   });
   document.body.append(ghost);
   const x = end.left + (end.width - start.width * scale) / 2 - start.left;
-  const y = end.top - rising - start.top;
+  const y = end.bottom - start.height * scale - rising - start.top;
   ghost
     .animate(
       [
-        { transform: 'none' },
+        { transform: 'none', easing: 'ease-out' },
         {
-          transform: `translate(${x * 0.4}px, ${Math.min(y * 0.15, 0) - 30}px) scale(${(1 + scale) / 1.7})`,
-          offset: 0.35,
+          transform: 'translate(0, -28px) scale(1.04)',
+          offset: 0.25,
+          easing: 'cubic-bezier(0.5, 0, 0.2, 1)',
         },
-        { transform: `translate(${x}px, ${y}px) scale(${scale})` },
+        {
+          transform: `translate(${x}px, ${y}px) scale(${scale})`,
+          filter: photo ? getComputedStyle(photo).filter : 'none',
+        },
       ],
-      { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      FLIGHT_MS,
     )
     .finished.finally(() => {
       ghost.remove();
@@ -117,7 +123,7 @@ export function openGarage(tray: HTMLElement) {
       button.ariaLabel = `Quitar ${bike.name}`;
       if (bike.photo) {
         const photo = new Image();
-        photo.src = `${base}photos/${bike.photo}`;
+        photo.src = `${base}${bike.photo}`;
         photo.alt = '';
         button.append(photo);
       } else button.append(bike.name);
@@ -128,13 +134,16 @@ export function openGarage(tray: HTMLElement) {
       space.replaceChildren(button);
     });
     const isReady = parked.length > 1;
+    // La comparativa lo va a necesitar: que ya esté al llegar.
+    if (isReady && tray.dataset.catalog)
+      fetch(tray.dataset.catalog, { priority: 'low' }).catch(() => {});
     go?.toggleAttribute('data-waiting', !isReady);
     if (go) {
       go.textContent = isReady ? `Comparar ${parked.length}` : 'Falta otra';
       if (isReady) go.href = versusUrl(base, parked);
       else go.removeAttribute('href');
     }
-    document.body.toggleAttribute('data-parked', parked.length > 0);
+    document.documentElement.toggleAttribute('data-parked', parked.length > 0);
     markButtons(parked);
   }
 
@@ -167,24 +176,51 @@ export function openGarage(tray: HTMLElement) {
     const next = [...parked, { id, name, photo }];
     write(next);
     draw(next);
+    if (!parked.length) slide('up');
     say(`${name}, ${next.length} de ${spaces.length} para comparar`);
-    const shot = button.closest('.bay, .pinned')?.querySelector('.shot img');
+    const shot = button
+      .closest('.bay, .pinned')
+      ?.querySelector<HTMLImageElement>('.shot img');
     const space = spaces[parked.length];
-    if (shot && space && !isCalm()) fly(shot, space);
+    if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
+  }
+
+  /** La barra sube con la primera moto y baja con la última. */
+  function slide(way: 'up' | 'down') {
+    if (isCalm()) return;
+    return tray.animate(
+      { translate: ['0 100%', '0'] },
+      {
+        duration: 320,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        direction: way === 'up' ? 'normal' : 'reverse',
+      },
+    ).finished;
+  }
+
+  function empty() {
+    write([]);
+    markButtons([]);
+    // Mientras baja se puede apartar otra: se dibuja lo que haya al llegar.
+    const isDown = slide('down');
+    if (isDown) isDown.then(() => draw());
+    else draw();
   }
 
   function remove(id: string) {
     const parked = read();
     const next = parked.filter((bike) => bike.id !== id);
-    write(next);
-    draw(next);
+    if (next.length) {
+      write(next);
+      draw(next);
+    } else empty();
     say(`${parked.find((bike) => bike.id === id)?.name}, fuera`);
   }
 
   /** El botón pulsado ya no está: el foco sigue en la barra o vuelve a la página. */
   function leave() {
     const next =
-      tray.querySelector<HTMLElement>('[data-remove]') ??
+      (read().length && tray.querySelector<HTMLElement>('[data-remove]')) ||
       document.querySelector('main');
     next?.focus({ preventScroll: true });
   }
@@ -197,10 +233,26 @@ export function openGarage(tray: HTMLElement) {
       remove(button.dataset.remove);
       leave();
     } else if (button?.dataset.empty !== undefined) {
-      write([]);
-      draw([]);
+      empty();
       say('No queda ninguna moto apartada');
       leave();
+    }
+  });
+  // En la portada, el buscador enseña la comparativa sin salir y las motos van de la barra a su plaza.
+  go.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !go.href) return;
+    const isTaken = !dispatchEvent(
+      new CustomEvent('versus', { detail: go.href, cancelable: true }),
+    );
+    if (!isTaken) return;
+    event.preventDefault();
+    for (const photo of tray.querySelectorAll('img')) {
+      const name = `bike-${photo.closest('button')?.dataset.remove}`;
+      // Un nombre repetido anula el viaje de todas: la de la barra manda.
+      for (const shot of document.querySelectorAll<HTMLElement>('.shot'))
+        if (shot.style.viewTransitionName === name)
+          shot.style.viewTransitionName = 'none';
+      photo.style.viewTransitionName = name;
     }
   });
   // Otra pestaña, o la página que el navegador guardó al salir.

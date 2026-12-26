@@ -19,6 +19,8 @@ interface Props {
 
 const { brand, bikes } = Astro.props;
 const base = import.meta.env.BASE_URL;
+/** Las demás de cada tipo esperan plegadas. */
+const SHOWN = 6;
 
 const demand = (versions: Bike[]) =>
   versions.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
@@ -86,30 +88,38 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     types.map(({ id, type, name, pictured, listed }) => (
       <section id={id} class={`type type-${type}`}>
         <div class="heading"><h2>{name}</h2></div>
-        {pictured.length > 0 && (
-          <ul class="bays four small">
-            {pictured.map(({ model, versions, shown }) => (
-              shown && (
-                <Bay bike={indexBike(shown)} baseUrl={base}>
-                  {versions.length > 1 && (
-                    <details>
-                      <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>
-                      <ul class="versions">
-                        {versions.map((bike) => (
-                          <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                </Bay>
-              )
-            ))}
-          </ul>
-        )}
+        {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
+          const bays = (
+            <ul class="bays four small arriving">
+              {models.map(({ model, versions, shown }) => (
+                shown && (
+                  <Bay bike={indexBike(shown)} baseUrl={base}>
+                    {versions.length > 1 && (
+                      <details>
+                        <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>
+                        <ul class="versions">
+                          {versions.map((bike) => (
+                            <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </Bay>
+                )
+              ))}
+            </ul>
+          );
+          return index ? (
+            <details class="more">
+              <summary>{models.length} {models.length === 1 ? 'modelo' : 'modelos'} más<span class="sr-only"> de {name}</span></summary>
+              {bays}
+            </details>
+          ) : bays;
+        })}
         {listed.length > 0 && (
-          <div class="listed">
-            {pictured.length > 0 && <h3>Sin foto todavía</h3>}
-            <ul>
+          <details class="more" open={!pictured.length}>
+            <summary>{listed.length} sin foto todavía<span class="sr-only">: {name}</span></summary>
+            <ul class="listed">
               {listed.map(({ model, versions }) => (
                 <li>
                   <b class="wrap-anywhere">{model}</b>
@@ -121,7 +131,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )}
       </section>
     ))
@@ -137,6 +147,11 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       margin-top: 0.5rem;
       font-size: 1.1875rem;
     }
+  }
+
+  /* Hasta 170 plazas: solo se mueven las motos. */
+  .arriving :global(.plane) {
+    animation: none;
   }
 
   .tabs {
@@ -196,7 +211,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Hay marcas con trescientos modelos: plazas pequeñas y sin cifras. */
+  /* Hay marcas con trescientos modelos: plazas pequeñas y solo cilindrada y potencia. */
   .type :global(.bays) {
     --depth: 6.5rem;
     --air: 5rem;
@@ -204,9 +219,10 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
     row-gap: 1.75rem;
 
-    :global(.figures),
     :global(h3 span),
-    :global(.compare span) {
+    :global(.compare span),
+    :global(.figures dt),
+    :global(.figures > :nth-child(n + 3)) {
       display: none;
     }
 
@@ -214,8 +230,9 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       padding: 0;
     }
 
-    :global(h3) {
-      min-height: 2.75rem;
+    :global(.figures dd) {
+      font-size: 1.0625rem;
+      font-weight: 400;
     }
   }
 
@@ -225,6 +242,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
       :global(.bay) {
         --vanish: calc((3 - var(--column)) * 100%);
+        --lean: 0.08;
       }
       :global(.bay:nth-child(6n + 1)) {
         --column: 0;
@@ -260,21 +278,30 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     font-size: 0.9375rem;
   }
 
+  .more {
+    margin-top: 1rem;
+    padding-inline: var(--gutter);
+
+    > summary {
+      font-size: 1.125rem;
+      font-weight: 600;
+      list-style-position: inside;
+    }
+
+    > :global(.bays) {
+      margin-inline: calc(var(--gutter) * -1);
+    }
+
+    + .more {
+      margin-top: 0;
+    }
+  }
+
   .listed {
-    padding: 2rem var(--gutter) 0;
+    columns: 4 14rem;
+    column-gap: 2rem;
 
-    h3 {
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    > ul {
-      columns: 4 14rem;
-      column-gap: 2rem;
-      margin-top: 0.5rem;
-    }
-
-    > ul > li {
+    > li {
       padding-top: 0.625rem;
       border-bottom: 1px solid var(--color-border);
       break-inside: avoid;

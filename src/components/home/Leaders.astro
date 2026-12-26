@@ -28,8 +28,9 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
       ))
     }
   </fieldset>
-  {
-    types.map(({ type, title, query, total, bikes }) => (
+  <div class="panels">
+    {
+      types.map(({ type, title, query, total, bikes }) => (
       <div class={`panel showcase type-${type}`} data-type={type}>
         <ol class="bays four small" aria-label={title}>
           {bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={index + 1} />)}
@@ -38,22 +39,63 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
           <a href={`${base}?${new URLSearchParams({ q: query })}`} class="solid">Buscar entre las {formatNumber(total)}</a>
         </p>
       </div>
-    ))
-  }
+      ))
+    }
+  </div>
 </section>
 
 <script>
   // Sin JavaScript se ven todos los tipos, uno debajo de otro.
   const section = document.querySelector<HTMLElement>('.leaders');
-  section?.addEventListener('change', ({ target }) => {
-    section.dataset.shown = (target as HTMLInputElement).value;
-    show();
-  });
-  function show() {
-    const chosen = section?.querySelector<HTMLInputElement>('input:checked')?.value;
-    for (const panel of section?.querySelectorAll<HTMLElement>('.panel') ?? [])
-      panel.hidden = panel.dataset.type !== chosen;
+  const panels = [...(section?.querySelectorAll<HTMLElement>('.panel') ?? [])];
+  const LEAN = '7rem';
+  const MOST_WAIT_MS = 400;
+  let asked: HTMLElement | undefined;
+  let shown: HTMLElement | undefined;
+
+  async function show() {
+    const type = section?.querySelector<HTMLInputElement>('input:checked')?.value;
+    const next = panels.find((panel) => panel.dataset.type === type);
+    asked = next;
+    if (!next) return;
+    const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (shown && !isCalm) {
+      // El tipo anterior se queda debajo hasta que el nuevo lo tapa, ya con sus motos.
+      const photos = [...next.querySelectorAll('img')];
+      for (const photo of photos) photo.loading = 'eager';
+      await Promise.race([
+        Promise.allSettled(photos.map((photo) => photo.decode())),
+        new Promise((resolve) => setTimeout(resolve, MOST_WAIT_MS)),
+      ]);
+      if (asked !== next) return;
+    }
+    const before = shown;
+    shown = next;
+    for (const panel of panels) {
+      panel.hidden = panel !== next && (isCalm || panel !== before);
+      panel.inert = panel !== next;
+      panel.classList.toggle('over', panel === next);
+    }
+    if (!before || isCalm) return;
+    const timing = { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+    next.querySelectorAll('.shot').forEach((shot, index) => {
+      shot.animate(
+        { translate: ['-45% 0', '0 0'] },
+        { ...timing, delay: index * 50, fill: 'backwards' },
+      );
+    });
+    await next.animate(
+      {
+        clipPath: [
+          `polygon(0 0, 0 0, -${LEAN} 100%, -${LEAN} 100%)`,
+          `polygon(0 0, calc(100% + ${LEAN}) 0, 100% 100%, -${LEAN} 100%)`,
+        ],
+      },
+      timing,
+    ).finished;
+    if (shown === next) before.hidden = true;
   }
+  section?.addEventListener('change', show);
   show();
 </script>
 
@@ -126,6 +168,23 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     }
   }
 
+  /* Con JavaScript, todos en el mismo sitio. */
+  @media (scripting: enabled) {
+    .panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .panel {
+      grid-area: 1 / 1;
+    }
+
+    .over {
+      z-index: 1;
+    }
+  }
+
   .panel {
     --air: 8.875rem;
 
@@ -161,19 +220,4 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     }
   }
 
-  /* Al cambiar de tipo, el suelo se repinta de lado a lado. */
-  @media (prefers-reduced-motion: no-preference) {
-    .leaders[data-shown] .panel {
-      animation: repaint 0.6s var(--ease-park);
-    }
-  }
-
-  @keyframes repaint {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0);
-    }
-  }
 </style>

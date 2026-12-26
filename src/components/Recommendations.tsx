@@ -5,6 +5,7 @@ import { markButtons } from '~/garage';
 import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
 import Bay from './Bay';
+import CompareButton from './CompareButton';
 import { transition } from './transition';
 
 interface Props {
@@ -82,6 +83,11 @@ export default function Recommendations({ result, baseUrl }: Props) {
   useEffect(() => markButtons());
   const { candidates, criteria } = result;
   const sorted = sortBy(candidates, order);
+  const isMixed = new Set(candidates.map(({ bike }) => bike.category)).size > 1;
+  // Lo que se ha pedido ordenar, junto al nombre.
+  const columns = order
+    ? [order, ...COLUMNS.filter((key) => key !== order)]
+    : COLUMNS;
 
   return (
     <>
@@ -143,9 +149,13 @@ export default function Recommendations({ result, baseUrl }: Props) {
                 <thead>
                   <tr>
                     <th scope="col">Moto</th>
-                    <th scope="col">Tipo</th>
-                    {COLUMNS.map((key) => (
-                      <th key={key} scope="col">
+                    {isMixed && (
+                      <th scope="col" className="text-left max-md:hidden">
+                        Tipo
+                      </th>
+                    )}
+                    {columns.map((key) => (
+                      <th key={key} scope="col" data-order={key === order}>
                         {HEADS[key]}
                       </th>
                     ))}
@@ -155,14 +165,19 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   {sorted.map(({ bike }) => (
                     <tr key={bike.id}>
                       <th scope="row">
-                        <a href={`${baseUrl}motos/${bike.id}/`}>
-                          {fullName(bike)} <small>{yearRange(bike)}</small>
-                        </a>
+                        <div>
+                          <CompareButton bike={bike} name={fullName(bike)} />
+                          <a href={`${baseUrl}motos/${bike.id}/`}>
+                            {fullName(bike)} <small>{yearRange(bike)}</small>
+                          </a>
+                        </div>
                       </th>
-                      <td className="first-letter:uppercase">
-                        {bike.category && CATEGORY_NAMES[bike.category]}
-                      </td>
-                      {COLUMNS.map((key) => (
+                      {isMixed && (
+                        <td className="text-left first-letter:uppercase max-md:hidden">
+                          {bike.category && CATEGORY_NAMES[bike.category]}
+                        </td>
+                      )}
+                      {columns.map((key) => (
                         <td key={key} data-order={key === order}>
                           {figureOf(key, bike)?.value ?? 'Sin dato'}
                         </td>

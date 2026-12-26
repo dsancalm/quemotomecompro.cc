@@ -183,7 +183,7 @@
       font-weight: 600;
 
       &:first-child {
-        border-top: 3px solid var(--color-primary);
+        border-top: 2px solid var(--color-foreground);
       }
     }
   }
@@ -271,6 +271,7 @@
       --air: 6.5rem;
       --tall: 11.25rem;
       --vanish: calc((2.5 - var(--column)) * 100%);
+      --lean: 0.1;
 
       grid-column: span 12;
     }
@@ -324,6 +325,21 @@
         display: none;
       }
     }
+
+    @media (max-width: 80rem) {
+      .bay:nth-child(n + 4) .compare {
+        padding: 0;
+
+        span {
+          display: none;
+        }
+      }
+    }
+
+    .bay:nth-child(n + 4) .figures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
   }
 
   .reasons {
@@ -365,15 +381,26 @@
       position: sticky;
       left: 0;
       padding-left: 0;
-      background: var(--color-background);
-    }
-
-    :is(th, td):nth-child(-n + 2) {
+      background: var(--color-background) padding-box;
       text-align: left;
     }
 
+    th > div {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .compare {
+      padding: 0;
+
+      span {
+        display: none;
+      }
+    }
+
     thead th {
-      border-bottom: 6px solid var(--color-primary);
+      border-bottom: 2px solid var(--color-foreground);
       color: var(--color-muted-foreground);
       font-weight: 400;
     }
@@ -391,6 +418,7 @@
     }
 
     [data-order="true"] {
+      color: var(--color-foreground);
       font-weight: 700;
     }
   }
@@ -409,6 +437,7 @@
 
     .bay {
       --vanish: calc((var(--bikes) / 2 - var(--column)) * 100%);
+      --lean: 0.2;
     }
 
     .bay:nth-child(1) {
@@ -430,12 +459,12 @@
     }
 
     .sign h3 {
-      min-height: 0;
       font-size: 1.625rem;
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .shot {
+      /* Las que llegan desde la barra de comparar ya vienen rodando. */
+      :root:not([data-flown]) & .shot {
         animation: roll-in 0.8s var(--ease-park) backwards;
       }
 
@@ -453,7 +482,7 @@
     grid-template-columns: minmax(0, 22rem) auto;
     justify-content: start;
     gap: 0.25rem 0.5rem;
-    padding: 2rem var(--gutter) 0;
+    padding: 2rem var(--gutter) 4.5rem;
 
     label,
     p {
@@ -493,10 +522,15 @@
       align-content: start;
       gap: 0.75rem;
     }
+
+    summary {
+      padding-block: 0.625rem;
+      cursor: pointer;
+    }
   }
 
   .facts {
-    padding-block: 4rem 4.5rem;
+    padding-block: 2.5rem 0;
 
     .heading {
       justify-content: space-between;
@@ -531,7 +565,7 @@
     }
 
     thead :is(th, td) {
-      border-bottom: 6px solid var(--color-primary);
+      border-bottom: 2px solid var(--color-foreground);
       font-size: 1.25rem;
       line-height: 1.15;
       vertical-align: bottom;
@@ -638,7 +672,7 @@
 
       li,
       li:first-child {
-        border-top: 3px solid var(--color-primary);
+        border-top: 2px solid var(--color-foreground);
       }
     }
   }
@@ -646,8 +680,8 @@
   @media (max-width: 48rem) {
     /* La columna fija deja sitio a las cifras. */
     .results .sheet th:first-child {
-      min-width: 7.5rem;
-      max-width: 7.5rem;
+      min-width: 10.5rem;
+      max-width: 10.5rem;
       white-space: normal;
 
       small {
@@ -657,6 +691,34 @@
 
     .ask-box textarea {
       font-size: 1.125rem;
+    }
+
+    /* Con los resultados delante, la caja se encoge a una línea. */
+    :root[data-searching] {
+      .ask label,
+      .ask-box button span,
+      .ask-box > span:not([data-near="true"]) {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .ask-box {
+        textarea {
+          grid-column: 1;
+          padding-block: 0.625rem;
+        }
+
+        button {
+          grid-area: 1 / 2;
+          align-self: end;
+          min-height: 2.75rem;
+          margin: 0.125rem;
+          padding-inline: 0.875rem;
+        }
+      }
     }
 
     .examples {
@@ -738,11 +800,18 @@
         }
       }
 
-      .bay:nth-child(n + 3) .compare {
-        padding: 0;
+      .bay:nth-child(3) {
+        .compare {
+          padding: 0;
 
-        span {
-          display: none;
+          span {
+            display: none;
+          }
+        }
+
+        .figures {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
         }
       }
     }

@@ -1,7 +1,8 @@
+import { drawingFor } from '~/catalog/drawings';
 import type { IndexedBike } from '~/catalog/schema';
 
 interface Props {
-  bike: Pick<IndexedBike, 'id' | 'photo'>;
+  bike: Pick<IndexedBike, 'id' | 'photo' | 'category' | 'fuel'>;
   name: string;
 }
 
@@ -15,7 +16,11 @@ export default function CompareButton({ bike, name }: Props) {
       aria-label={`Comparar ${name}`}
       data-compare={bike.id}
       data-name={name}
-      data-photo={bike.photo?.file}
+      data-photo={
+        bike.photo
+          ? `photos/${bike.photo.file}`
+          : `illustrations/${drawingFor(bike)}`
+      }
     >
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path className="add" d="M10 4v12M4 10h12" />

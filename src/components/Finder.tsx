@@ -33,13 +33,17 @@ const TITLE = '¿Qué moto me compro?';
 
 /** Deja terminar primero lo que se ve al llegar. */
 const WARM_UP_MS = 2500;
+const NOTICEABLE_MS = 150;
 
 /** La portada deja sitio a la respuesta. */
 const render = (update: () => void, isSearching: boolean) =>
   transition(() => {
     update();
-    document.documentElement.toggleAttribute('data-searching', isSearching);
-  });
+    const page = document.documentElement;
+    page.toggleAttribute('data-searching', isSearching);
+    // Al volver a la portada, sus motos ya están aparcadas.
+    page.toggleAttribute('data-toured', true);
+  }, 'page');
 
 export default function Finder({ indexUrl, baseUrl }: Props) {
   const [query, setQuery] = useState('');
@@ -74,13 +78,16 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const asked = location.search;
     searched.current = asked;
     setQuery(text);
-    setStatus('loading');
+    // Con el catálogo ya cargado no llega a verse «Buscando…».
+    const waiting = setTimeout(() => setStatus('loading'), NOTICEABLE_MS);
     let bikes: IndexedBike[];
     try {
       bikes = await loadCatalog();
     } catch {
       if (location.search === asked) setStatus('failed');
       return;
+    } finally {
+      clearTimeout(waiting);
     }
     // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
     if (location.search !== asked) return;
@@ -137,6 +144,14 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
         setStatus('idle');
       }, false);
     }
+    /** La barra de comparar cede su enlace, y sus fotos viajan a las plazas. */
+    function handleVersus(event: Event) {
+      event.preventDefault();
+      document.documentElement.dataset.flown = '';
+      visit((event as CustomEvent<string>).detail)
+        // Redibuja la barra: sus fotos ya no viajan.
+        .finally(() => dispatchEvent(new Event('storage')));
+    }
     /** El navegador restaura el desplazamiento antes de que haya resultados. */
     function saveScroll() {
       history.replaceState({ ...history.state, scrollY }, '');
@@ -155,11 +170,13 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     // Al recargar, lo guardado en `pagehide` se pierde.
     addEventListener('beforeunload', saveScroll);
     addEventListener('popstate', handlePopState);
+    addEventListener('versus', handleVersus);
     return () => {
       clearTimeout(warmUp);
       removeEventListener('pagehide', saveScroll);
       removeEventListener('beforeunload', saveScroll);
       removeEventListener('popstate', handlePopState);
+      removeEventListener('versus', handleVersus);
     };
   }, []);
 
@@ -175,7 +192,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     <>
       <form onSubmit={handleSubmit} className="ask">
         <label htmlFor="query">
-          Describe la moto o compara hasta cuatro con «vs»
+          Describe tu moto o compara varias con «vs»
         </label>
         <div className="ask-box">
           <textarea
@@ -203,12 +220,15 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
               event.currentTarget.form?.requestSubmit();
             }}
           />
-          <span id="query-length">
+          <span
+            id="query-length"
+            data-near={query.length > MAX_QUERY_LENGTH * 0.8}
+          >
             {query.length}/{MAX_QUERY_LENGTH}
             <span className="sr-only"> caracteres</span>
           </span>
           <button type="submit">
-            Buscar
+            <span>Buscar</span>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M3 10h13M11 5l5 5-5 5" />
             </svg>
@@ -255,7 +275,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           {shown?.kind === 'comparison' && shown.bikes.length > 1 ? (
             <>
               <h1>{joinNames(shown.bikes)}</h1>
-              <p>{shown.summary[0]}</p>
+              <p className="sr-only">{shown.summary[0]}</p>
             </>
           ) : (
             shown && <h1>{shown.summary[0]}</h1>

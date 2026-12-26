@@ -21,7 +21,8 @@ export default defineConfig({
   site: siteUrl.origin,
   base: siteUrl.pathname,
   trailingSlash: 'always',
-  prefetch: true,
+  // Al empezar a pulsar un enlace, su página ya se pide.
+  prefetch: { prefetchAll: true, defaultStrategy: 'tap' },
   security: {
     csp: {
       directives: [

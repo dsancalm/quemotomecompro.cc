@@ -10,9 +10,9 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <div class="walk">
+  <h2 id="walk" class="md:sr-only">Diez motos, de 1990 a 2025</h2>
   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado. */}
   <section class="track" tabindex="0" aria-labelledby="walk">
-    <h2 id="walk" class="sr-only">Diez motos de 1990 a 2025, por orden de año</h2>
     <ol class="bays mixed showcase">
       {Astro.props.bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={`${bike.yearFrom}`} isEager={index === 0} />)}
     </ol>
@@ -44,6 +44,10 @@ const base = import.meta.env.BASE_URL;
 <style>
   .walk {
     overflow: hidden;
+  }
+
+  h2 {
+    padding: 1.75rem var(--gutter) 0;
   }
 
   .track {
@@ -138,18 +142,18 @@ const base = import.meta.env.BASE_URL;
 
   @media (prefers-reduced-motion: no-preference) {
     /* Al llegar, cada moto entra rodando y frena en su plaza. */
-    ol :global(.shot) {
-      animation: drive-in 1.1s var(--ease-park) backwards;
+    :global(:root:not([data-toured])) ol :global(.shot) {
+      animation: drive-in 0.8s var(--ease-park) backwards;
     }
 
-    ol :global(.bay:nth-child(2) .shot) {
-      animation-delay: 0.09s;
+    :global(:root:not([data-toured])) ol :global(.bay:nth-child(2) .shot) {
+      animation-delay: 0.06s;
     }
-    ol :global(.bay:nth-child(3) .shot) {
+    :global(:root:not([data-toured])) ol :global(.bay:nth-child(3) .shot) {
+      animation-delay: 0.12s;
+    }
+    :global(:root:not([data-toured])) ol :global(.bay:nth-child(n + 4) .shot) {
       animation-delay: 0.18s;
-    }
-    ol :global(.bay:nth-child(n + 4) .shot) {
-      animation-delay: 0.27s;
     }
 
     /*
