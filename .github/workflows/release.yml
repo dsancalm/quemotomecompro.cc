@@ -41,7 +41,9 @@ jobs:
           node pipeline/build.ts
 
       - run: npm test
-      - run: npm run build
+      # También construye la web, que se publica después en dist/.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
 
       - name: Guardar el catálogo en main
         run: |
@@ -62,10 +64,11 @@ jobs:
           if [ -z "$changes" ]; then echo 'Sin cambios desde la última release'; exit 0; fi
           next=$(node scripts/next-version.ts "$last" <<< "$changes")
           # Los asientos citados ya van en cada ficha, con su enlace.
-          tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json catalog
+          tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json README.md catalog
           tar -czf "web-$next.tar.gz" THIRD-PARTY-NOTICES.md -C dist .
           gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
-            --generate-notes --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
+            --notes "Catálogo con los datos disponibles el $(date +%d-%m-%Y)." --generate-notes \
+            --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
 
       # Un push con el token de Actions no lanza otros workflows.
       - run: gh workflow run ci.yml --ref main
