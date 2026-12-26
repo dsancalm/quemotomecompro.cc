@@ -2,7 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   formatSpec,
-  GASOLINE_ONLY,
+  isInapplicable,
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
@@ -37,7 +37,6 @@ interface Metric extends Figure {
   best: string;
   /** Completa "si buscas ...": "más potencia". */
   reason: string;
-  higherIsBetter: boolean;
 }
 
 const METRICS: Metric[] = [
@@ -150,9 +149,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       return {
         label: specLabel(key),
         values: bikes.map(({ specs, fuel }) =>
-          fuel === 'electric' && GASOLINE_ONLY.includes(key)
-            ? NOT_APPLICABLE
-            : formatSpec(key, specs),
+          isInapplicable(key, fuel) ? NOT_APPLICABLE : formatSpec(key, specs),
         ),
         best: metric ? winners(metric, bikes) : [],
       };
@@ -228,9 +225,10 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
 function lacks(bike: IndexedBike, metric: Metric): boolean {
   if (metric.spec === 'dryWeightKg') return false;
   if (metric.spec === 'weightKg' && bike.specs.dryWeightKg) return false;
-  if (metric.spec === 'consumptionL100Km' && bike.fuel === 'electric')
-    return false;
-  return bike.specs[metric.spec] === undefined;
+  return (
+    bike.specs[metric.spec] === undefined &&
+    !isInapplicable(metric.spec, bike.fuel)
+  );
 }
 
 /** Las motos a las que les falta lo mismo van en una sola frase. */

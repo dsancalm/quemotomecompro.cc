@@ -1,4 +1,4 @@
-import type { Category, Specs } from './schema';
+import type { Bike, Category, Specs } from './schema';
 
 export const CV_PER_KW = 1.35962;
 export const { format: formatNumber } = new Intl.NumberFormat('es-ES', {
@@ -78,8 +78,7 @@ export const CATEGORY_NAMES: Record<Category, string> = {
   supermoto: 'supermoto',
 };
 
-/** Lo que una eléctrica no tiene. */
-export const GASOLINE_ONLY: (keyof Specs)[] = [
+const GASOLINE_ONLY: (keyof Specs)[] = [
   'displacementCc',
   'cylinders',
   'engineLayout',
@@ -87,6 +86,10 @@ export const GASOLINE_ONLY: (keyof Specs)[] = [
   'consumptionL100Km',
   'co2GKm',
 ];
+
+/** Lo que una eléctrica no tiene no es un dato que falte. */
+export const isInapplicable = (key: keyof Specs, fuel: Bike['fuel']) =>
+  fuel === 'electric' && GASOLINE_ONLY.includes(key);
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];
 

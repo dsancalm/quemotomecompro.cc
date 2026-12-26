@@ -39,17 +39,17 @@ interface Estimate {
   value: (bike: IndexedBike) => number | undefined;
 }
 
-/**
- * Valores aproximados para ordenar las motos cuya ficha no trae el dato. Nunca
- * se muestran ni cuentan como dato. El consumo sale de un ajuste lineal sobre
- * las fichas que sí lo traen (error medio de 0,9 l/100 km).
- */
+/** Ajuste lineal sobre las fichas que sí traen el consumo: error medio de 0,9 l/100 km. */
 function guessConsumption({ specs }: IndexedBike): number | undefined {
   const { powerKw, displacementCc } = specs;
   if (powerKw) return 2.9 + 0.04 * powerKw;
   return displacementCc && 2.6 + 0.0033 * displacementCc;
 }
 
+/**
+ * Valores aproximados para ordenar las motos cuya ficha no trae el dato. Nunca
+ * se muestran ni cuentan como dato.
+ */
 export const ESTIMATES: Partial<Record<NumericSpec, Estimate>> = {
   powerKw: {
     basis: 'el tipo de moto y la cilindrada',

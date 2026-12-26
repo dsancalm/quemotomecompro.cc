@@ -1,4 +1,4 @@
-import { YEAR } from './reader';
+import { MAX, MIN, YEAR } from './reader';
 
 /**
  * Lo único que cabe entre un "no" y el límite que niega: en "que no sea BMW de menos de 9000" se niega otra cosa.
@@ -330,11 +330,41 @@ const PLAIN: [RegExp, string][] = [
   [/\bmenos (?=(?:potente|rapid|alt)[ao]?s?\b)/g, 'poco '],
 ];
 
+const LAST_LIMIT = new RegExp(
+  `\\b(\\d+) ?(cc|cv|caballos|kw|kg|kilos|euros|€)((?: como minimo| o mas)?,? ?(?:(?:y|pero|e) )?(?:que )?(?:${MAX}|${MIN}) ?)(\\d+)(?![\\d.]| ?[a-z€])`,
+  'g',
+);
+
+const FIRST_LIMIT = new RegExp(
+  `\\b((?:${MIN}) (?!${YEAR} )(\\d+))( (?:y|pero) (?:${MAX}) (\\d+) ?(cc|cv|caballos|kw|kg|kilos|euros|€)(?![a-z]))`,
+  'g',
+);
+
+/** Tan distintos no son dos límites de lo mismo. */
+const isFarFrom = (a: string, b: string) =>
+  Number(a) > Number(b) * 4 || Number(a) * 4 < Number(b);
+
+/** "Al menos 70 cv pero no más de 100": el segundo límite va en la misma unidad, salvo que parezca un precio o un año. */
+const repeatUnits = (text: string) =>
+  text
+    .replace(FIRST_LIMIT, (all, first, value, rest, limit, unit) =>
+      isFarFrom(limit, value) ? all : `${first} ${unit}${rest}`,
+    )
+    .replace(LAST_LIMIT, (all, value, unit, link, limit) => {
+      const isPrice = Number(limit) > 1500 && !/€|euros/.test(unit);
+      const isYear = new RegExp(`^${YEAR}$`).test(limit);
+      return isPrice || isYear || isFarFrom(limit, value)
+        ? all
+        : `${value} ${unit}${link}${limit} ${unit}`;
+    });
+
 /** Deja una sola forma de pedir, rechazar y limitar, para que las demás reglas no tengan que saberlas todas. */
 export const clarify = (text: string) =>
-  PLAIN.reduce(
-    (plain, [pattern, replacement]) => plain.replace(pattern, replacement),
-    withoutDoubts(text),
-  )
-    .replace(/ +/g, ' ')
-    .trim();
+  repeatUnits(
+    PLAIN.reduce(
+      (plain, [pattern, replacement]) => plain.replace(pattern, replacement),
+      withoutDoubts(text),
+    )
+      .replace(/ +/g, ' ')
+      .trim(),
+  );

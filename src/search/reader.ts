@@ -42,6 +42,15 @@ const NOT =
 export const REJECTED_AFTER =
   'no(?: me (?:gustan?|convencen?|interesan?))? ?(?=[,.;|]|$)';
 
+/** Si lo que precede al nombre de una moto dice que no se quiere. */
+export const isRejected = (before: string) =>
+  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+    before,
+  );
+
+export const isRejectedAfter = (after: string) =>
+  new RegExp(`^${REJECTED_AFTER}`).test(after);
+
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
   constructor(public rest: string) {}
@@ -66,9 +75,14 @@ export class Reader {
   /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
   takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
     if (this.takeRejected(pattern)) return 'rejected';
-    if (!this.take(pattern)) return undefined;
+    return this.takeAll(pattern) ? 'wanted' : undefined;
+  }
+
+  /** Saca todas las veces que aparece y dice si había alguna. */
+  takeAll(pattern: string): boolean {
+    const isFound = this.take(pattern) !== undefined;
     while (this.take(pattern));
-    return 'wanted';
+    return isFound;
   }
 
   /** Una cantidad con su unidad, aunque sus límites vayan sueltos: "más de 600 cc y menos de 900 cc". */

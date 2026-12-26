@@ -7,12 +7,10 @@ import {
   findBrands,
   findModel,
   generationsOf,
-  isRejected,
-  isRejectedAfter,
   modelKey,
   withoutBrand,
 } from './names';
-import { limited } from './reader';
+import { isRejected, isRejectedAfter, limited, YEAR } from './reader';
 import { atoms, joinList, normalize } from './text';
 
 interface Mentions {
@@ -43,9 +41,16 @@ const noMentions = (): Mentions => ({
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
 const PARTS = /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= pero\b))/;
+const UNIT =
+  '(?:€|(?:cv|kw|kg|cm(?: de asiento)?|mm|km/h|km(?: de autonomia| sin repostar)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)';
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
 const MEASURES = new RegExp(
-  `\\b(?:entre|de) \\d+(?: ?cc)? (?:y|a) \\d+ ?cc\\b|\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b|(?:\\b(?:deposito|autonomia) (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:€|(?:cv|kw|kg|cm|mm|km/h|km(?: de autonomia)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)')}|(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b`,
+  [
+    `(?:\\b(?:entre|de) (?!${YEAR} )\\d[\\d.]*(?: ?(?:cc|${UNIT}))? (?:y|a) |\\b\\d+-)\\d[\\d.]* ?(?:cc\\b|${UNIT})`,
+    '\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b',
+    `(?:\\b(?:deposito|autonomia|asiento|sillin|pese|haga) (?:de |a )?)?${limited(`\\b\\d+(?:\\.\\d+)? ?${UNIT}`)}`,
+    '(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b',
+  ].join('|'),
   'g',
 );
 const LOOKS_LIKE_YEAR = /^(?:19|20)\d\d$/;

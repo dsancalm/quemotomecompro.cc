@@ -65,6 +65,20 @@ describe('buscar por nombre', () => {
     expect(modelsFor('macbor montana', catalog)).toEqual(['Montana XR5']);
   });
 
+  it('una marca que es también parte de un modelo ajeno no se busca aparte', () => {
+    const catalog = [
+      like('Mash', 'X-Ride 650', {}),
+      like('Mash', 'Six Hundred', {}),
+      like('Ride', 'Classic 125', {}),
+    ];
+    expect(modelsFor('mash x-ride 650', catalog)).toEqual(['X-Ride 650']);
+  });
+
+  it('el apellido histórico de una moto no es otra moto', () => {
+    const catalog = [...testBikes, like('Triumph', 'Speed Four', {})];
+    expect(modelsFor('cb 500 four', catalog)).toEqual(['CB500F']);
+  });
+
   it('un destino no es un modelo', () => {
     expect(matching('trail para viajar por africa')).toContain('V-Strom 650');
   });

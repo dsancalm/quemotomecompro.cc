@@ -476,6 +476,15 @@ describe('recomendar', () => {
     });
   });
 
+  it.each(['naked comoda y confortable', 'naked de 100 nm de par'])(
+    'en «%s» no dice que no entiende lo que ya ha leído',
+    (query) => {
+      expect(recommend(query).summary.join(' ')).not.toContain(
+        'No he entendido',
+      );
+    },
+  );
+
   it.each(['hola que tal', '¿?', ''])(
     'no inventa resultados para «%s»',
     (query) => {

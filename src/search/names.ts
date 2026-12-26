@@ -1,8 +1,7 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { demandFor, THIS_YEAR } from './bikes';
 import { isFiller } from './filler';
-import { REJECTED_AFTER } from './reader';
-import { atoms } from './text';
+import { atoms, normalize } from './text';
 
 interface Name {
   text: string;
@@ -131,16 +130,28 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
 export const brandsIn = (catalog: IndexedBike[]) =>
   namesIn(catalog).brands.map(([brand]) => brand);
 
-export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
-  namesIn(catalog)
-    .brands.filter(([, pattern]) => pattern.test(text))
-    .map(([brand]) => brand);
+export function findBrands(text: string, catalog: IndexedBike[]): string[] {
+  const found = namesIn(catalog).brands.filter(([, pattern]) =>
+    pattern.test(text),
+  );
+  const brands = found.map(([brand]) => brand);
+  if (brands.length < 2) return brands;
+  // "Mash X-Ride" y "Harley-Davidson LiveWire" no citan también las marcas Ride y LiveWire.
+  const isModelOfAnother = ([name, pattern]: [string, RegExp]) =>
+    catalog.some(
+      ({ brand, model }) =>
+        brand !== name &&
+        brands.includes(brand) &&
+        pattern.test(normalize(model)),
+    );
+  return found.filter((it) => !isModelOfAnother(it)).map(([brand]) => brand);
+}
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure africa alex alto america aventura base bike black california carrera cc centro chopper
-  city classic cm cosa country cross custom cv dark delivery dream edition electric enduro estrella evo
-  express fast final flash florida free freedom fun futura gold good gran grand habana high hybrid icon
+  `abs adventure africa alex alto america aventura base bike black cafe california carrera cc centro chopper
+  city classic cm country cross custom cv dark delivery dream edition electric enduro estrella evo
+  express fast final flash florida four free freedom fun futura gold good grand habana high hybrid icon
   ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
   monte motion naked nevada new night one over pan paso passion performance pista plus police pro
   race racing rally red replica retro rider road scooter silver smart special speed sport sports
@@ -271,15 +282,6 @@ export function findModel(
     }
   return undefined;
 }
-
-/** Si lo que precede al nombre de una moto dice que no se quiere. */
-export const isRejected = (before: string) =>
-  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
-    before,
-  );
-
-export const isRejectedAfter = (after: string) =>
-  new RegExp(`^${REJECTED_AFTER}`).test(after);
 
 /** La marca con la que acaba el texto y lo que la precede. */
 export function splitBrand(

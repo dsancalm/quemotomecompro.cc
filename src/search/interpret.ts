@@ -16,8 +16,6 @@ import {
   findBrands,
   findModel,
   isOfBrands,
-  isRejected,
-  isRejectedAfter,
   splitBrand,
 } from './names';
 import {
@@ -27,7 +25,7 @@ import {
   readYears,
   sizeOrYear,
 } from './quantities';
-import { Reader } from './reader';
+import { isRejected, isRejectedAfter, Reader } from './reader';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import {
@@ -222,7 +220,7 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const { criteria: ruled, unsupported } = readRules(reader);
   criteria.push(...ruled, ...readRider(reader));
   unsupported.push(
-    ...UNSUPPORTED.filter(([pattern]) => reader.take(pattern)).map(
+    ...UNSUPPORTED.filter(([pattern]) => reader.takeAll(pattern)).map(
       ([, name]) => name,
     ),
   );

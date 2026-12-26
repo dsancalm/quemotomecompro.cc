@@ -1,42 +1,12 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
 import { brandPattern, brandsIn } from './names';
-import { MAX, MIN, YEAR } from './reader';
 import { CATEGORY_WORDS } from './vocabulary';
 
 /** Los 15, 16 y 17 años de quien conduce dicen qué carnet puede tener; los de carnet o los de la moto, no. */
 const YOUNG_AGE =
   '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[567] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin|con|conduciendo|montando|llevando)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
-
-const LAST_LIMIT = new RegExp(
-  `\\b(\\d+) ?(cc|cv|caballos|kw|kg|kilos|euros|€)((?: como minimo| o mas)?,? ?(?:(?:y|pero|e) )?(?:que )?(?:${MAX}|${MIN}) ?)(\\d+)(?![\\d.]| ?[a-z€])`,
-  'g',
-);
-
-const FIRST_LIMIT = new RegExp(
-  `\\b((?:${MIN}) (?!${YEAR} )(\\d+))( (?:y|pero) (?:${MAX}) (\\d+) ?(cc|cv|caballos|kw|kg|kilos|euros|€)(?![a-z]))`,
-  'g',
-);
-
-/** "Al menos 70 cv pero no más de 100": el segundo límite va en la misma unidad, salvo que parezca un precio o un año. */
-const repeatUnits = (text: string) =>
-  text
-    .replace(FIRST_LIMIT, (all, first, value, rest, limit, unit) =>
-      Number(limit) > Number(value) * 4 || Number(limit) * 4 < Number(value)
-        ? all
-        : `${first} ${unit}${rest}`,
-    )
-    .replace(LAST_LIMIT, (all, value, unit, link, limit) => {
-      const isPrice = Number(limit) > 1500 && !/€|euros/.test(unit);
-      const isYear = new RegExp(`^${YEAR}$`).test(limit);
-      return isPrice ||
-        isYear ||
-        Number(limit) > Number(value) * 4 ||
-        Number(limit) * 4 < Number(value)
-        ? all
-        : `${value} ${unit}${link}${limit} ${unit}`;
-    });
 
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
 const datedByAge = (text: string) =>
@@ -185,7 +155,6 @@ function rejectWorse(text: string, names: string): string {
 /** Reescribe el texto para que cada regla se pueda leer por separado. */
 export function rephrase(text: string, catalog: IndexedBike[]): string {
   const steps = [
-    repeatUnits,
     datedByAge,
     withoutOtherNumbers,
     spellOutDisplacement,
@@ -194,18 +163,24 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
   ];
   const types = CATEGORY_WORDS.map(([, words]) => words).join('|');
   const brands = brandsIn(catalog).map(brandPattern).join('|');
-  const names = `${types}|${brands}`;
+  const names = [types, brands].filter(Boolean).join('|');
   const readable = rejectWorse(
     steps.reduce((written, step) => step(written), text),
     names,
   );
   // "No quiero custom y una Yamaha" pide la Yamaha: con "y", la lista es de una sola cosa.
-  return [
-    [types, 'ni|y|o'],
-    [brands, 'ni|y|o'],
-    [names, 'ni'],
-  ].reduce(
-    (written, [items = '', last = '']) => spreadNegation(written, items, last),
-    readable,
+  return (
+    [
+      [types, 'ni|y|o'],
+      [brands, 'ni|y|o'],
+      [names, 'ni'],
+    ]
+      // Al comparar no hay marcas, y una lista vacía encajaría con cualquier texto.
+      .filter(([items]) => items)
+      .reduce(
+        (written, [items = '', last = '']) =>
+          spreadNegation(written, items, last),
+        readable,
+      )
   );
 }

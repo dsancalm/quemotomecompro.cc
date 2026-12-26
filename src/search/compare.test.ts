@@ -438,6 +438,12 @@ describe('comparar', () => {
     ['consumo de menos de 5 l/100', 'Consumo: hasta 5 l/100 km'],
     ['mas de 300 km de autonomia', 'Autonomía: desde 300 km'],
     ['autonomia de mas de 300 km', 'Autonomía: desde 300 km'],
+    ['asiento a 82 cm', 'Altura del asiento: hasta 82 cm'],
+    ['entre 90 y 120 cv', 'Potencia: de 90 a 120 CV'],
+    ['90-120 cv', 'Potencia: de 90 a 120 CV'],
+    ['que pese 120 kg', 'Peso en orden de marcha: hasta 120 kg'],
+    ['que haga 400 km sin repostar', 'Autonomía: desde 400 km'],
+    ['al menos 90 cv pero no mas de 120', 'Potencia: de 90 a 120 CV'],
   ])('al comparar no pierde el límite de «%s»', (wish, criterion) => {
     const summary = compare(`z900 2018 vs cb650r con ${wish}`).summary;
     expect(summary.join(' ')).toContain(`Para «${criterion}»`);
@@ -465,6 +471,7 @@ describe('comparar', () => {
     ['MT-07 vs Z900 hasta 2000€', 'hasta 2000 €'],
     ['Z900 vs CB650R 8000', 'hasta 8000 €'],
     ['Z900 vs MT-07 y 9 mil euros', 'hasta 9000 €'],
+    ['Z900 vs MT-07 de 5000 a 9000 euros', 'de 5000 a 9000 €'],
   ])('en «%s» el precio no es parte del nombre', (query, price) => {
     const { bikes, summary } = compare(query);
     expect(bikes).toHaveLength(2);
@@ -524,6 +531,14 @@ describe('comparar', () => {
     expect(
       compare('cb650r vs z900 la mas potente').summary.join(' '),
     ).toContain('encaja mejor la Kawasaki Z900');
+  });
+
+  it('lo que sigue a «que no gaste mucho y» se pide, no se rechaza', () => {
+    const summary = compare(
+      'z900 2018 vs cb650r que no gaste mucho y sea ligera',
+    ).summary.join(' ');
+    expect(summary).toContain('Para «Consumo bajo» y «Ligera» encaja mejor');
+    expect(summary).not.toContain('el rechazo de');
   });
 
   it('no elige ninguna si falta el dato que decide', () => {
