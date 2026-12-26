@@ -45,8 +45,8 @@ const biggest = brands
   <div class="entry">
     <h1 class="tour">Hay {indexed.length} motos aparcadas. <span>¿Cuál te llevas?</span></h1>
     <Finder client:load {indexUrl} baseUrl={base} />
-    <div class="tour types"><Types {types} /></div>
-    <div class="tour walk"><Walk bikes={pick(WALK)} /></div>
+    <div class="tour by-type"><Types {types} /></div>
+    <div class="tour by-year"><Walk bikes={pick(WALK)} /></div>
   </div>
   <div class="tour rest">
     <Leaders {types} />
@@ -89,18 +89,18 @@ const biggest = brands
       padding-left: var(--gutter);
     }
 
-    .types {
+    .by-type {
       grid-area: 2 / 2;
       padding-right: var(--gutter);
     }
 
     :global(.answer),
-    .walk {
+    .by-year {
       grid-column: 1 / -1;
       min-width: 0;
     }
 
-    .walk {
+    .by-year {
       margin-top: 1rem;
     }
 
@@ -115,11 +115,11 @@ const biggest = brands
         padding-right: var(--gutter);
       }
 
-      .walk {
+      .by-year {
         margin-top: 0;
       }
 
-      .types {
+      .by-type {
         grid-area: auto;
         order: 1;
         padding: 1.25rem var(--gutter) 0;

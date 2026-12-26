@@ -8,7 +8,7 @@ interface Shortcut {
   title: string;
   query: string;
   total: number;
-  /** Las primeras del resultado que tienen foto. */
+  /** Las primeras del resultado. */
   bikes: IndexedBike[];
 }
 
@@ -67,10 +67,7 @@ function open(title: string, query: string, catalog: IndexedBike[]): Shortcut {
   if (found.kind !== 'recommendation')
     throw new Error(`«${query}» ya no es una búsqueda`);
   const { total, candidates } = found;
-  const bikes = candidates
-    .map(({ bike }) => bike)
-    .filter(({ photo }) => photo?.cutout)
-    .slice(0, SHOWN);
+  const bikes = candidates.map(({ bike }) => bike).slice(0, SHOWN);
   return { title, query, total, bikes };
 }
 
