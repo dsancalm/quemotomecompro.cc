@@ -14,6 +14,7 @@ const CATEGORIES = [
   'trial',
   'supermoto',
 ] as const;
+export type Category = (typeof CATEGORIES)[number];
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
 const between = (min: number, max: number) => z.number().min(min).max(max);

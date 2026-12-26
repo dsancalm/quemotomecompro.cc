@@ -1,8 +1,5 @@
-import AxeBuilder from '@axe-core/playwright';
-import { expect, type Page, test } from '@playwright/test';
-
-const violations = async (page: Page) =>
-  (await new AxeBuilder({ page }).analyze()).violations;
+import { expect, test } from '@playwright/test';
+import { violations } from './axe';
 
 test('compara dos motos y abre la ficha de una', async ({ page }) => {
   await page.goto('./');
@@ -14,7 +11,7 @@ test('compara dos motos y abre la ficha de una', async ({ page }) => {
   await expect(
     page.getByRole('heading', { level: 1, name: 'Kawasaki Z900' }),
   ).toBeVisible();
-  await expect(page.getByText('948 cc')).toBeVisible();
+  await expect(page.getByText('948 cc', { exact: true })).toBeVisible();
   expect(await violations(page)).toEqual([]);
 });
 

@@ -1,4 +1,4 @@
-import type { Specs } from './schema';
+import type { Bike, Category, Specs } from './schema';
 
 const CV_PER_KW = 1.35962;
 const number = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
@@ -56,6 +56,27 @@ const SPECS: SpecFormat = {
     label: 'Precio de tarifa en Países Bajos',
     format: withUnit('€'),
   },
+};
+
+export const CATEGORY_NAMES: Record<Category, string> = {
+  naked: 'naked',
+  sport: 'deportiva',
+  'sport-touring': 'sport-turismo',
+  touring: 'touring',
+  adventure: 'trail',
+  custom: 'custom',
+  classic: 'clásica',
+  scooter: 'scooter',
+  enduro: 'enduro',
+  cross: 'cross',
+  trial: 'trial',
+  supermoto: 'supermoto',
+};
+
+export const FUEL_NAMES: Record<Bike['fuel'], string> = {
+  gasoline: 'gasolina',
+  electric: 'eléctrica',
+  diesel: 'diésel',
 };
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];
