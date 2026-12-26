@@ -1,0 +1,76 @@
+name: Release
+
+# La DGT publica cada mes las matriculaciones del anterior a mediados de mes.
+on:
+  schedule:
+    - cron: "30 4 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # No busca fotos: hay que mirar cada una antes de publicarla.
+      # Solo pide lo que falta. Si una fuente falla o tarda, se guarda lo que ya
+      # se ha bajado, la web conserva sus motos y el mes siguiente continúa.
+      - id: catalogo
+        run: npm run catalog:data
+        timeout-minutes: 60
+        continue-on-error: true
+      - if: steps.catalogo.outcome == 'failure'
+        run: |
+          echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
+          node pipeline/build.ts
+
+      - run: npm test
+      # También construye la web, que se publica después en dist/.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+      - name: Guardar el catálogo en main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add catalog
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'chore: actualizar el catálogo'
+          # Si main ha avanzado, el push falla: no se publica nada sin probar.
+          git push origin HEAD:main
+
+      - name: Publicar la prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          changes=$(git log --format=%s "${last:+$last..}HEAD")
+          if [ -z "$changes" ]; then echo 'Sin cambios desde la última release'; exit 0; fi
+          next=$(node scripts/next-version.ts "$last" <<< "$changes")
+          # Los asientos citados ya van en cada ficha, con su enlace.
+          tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json README.md catalog
+          tar -czf "web-$next.tar.gz" THIRD-PARTY-NOTICES.md -C dist .
+          gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
+            --notes "Catálogo con los datos disponibles el $(date +%d-%m-%Y)." --generate-notes \
+            --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
+
+      # Un push con el token de Actions no lanza otros workflows.
+      - run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
