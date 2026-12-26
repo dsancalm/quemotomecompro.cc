@@ -47,6 +47,11 @@ const TITLE = '¿Qué moto me compro?';
 const WARM_UP_MS = 2500;
 const NOTICEABLE_MS = 150;
 
+/** Al volver, el navegador restaura el desplazamiento antes de que haya resultados. */
+function saveScroll() {
+  history.replaceState({ ...history.state, scrollY }, '');
+}
+
 /** La portada deja sitio a la respuesta. */
 function render(update: () => void, isSearching: boolean) {
   const page = document.documentElement;
@@ -121,7 +126,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const exact = [...ids]
       .flatMap((id) => bikes.find((bike) => bike.id === id) ?? [])
       .slice(0, MAX_COMPARED);
-    const found = exact.length > 1 ? compare(exact) : answer(text, bikes);
+    // Si alguna ya no tiene esa dirección, el texto la encuentra por su nombre.
+    const isWhole = exact.length === Math.min(ids.size, MAX_COMPARED);
+    const found =
+      isWhole && exact.length > 1 ? compare(exact) : answer(text, bikes);
     document.title =
       found.kind === 'comparison' && found.bikes.length > 1
         ? joinNames(found.bikes)
@@ -137,7 +145,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
   /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
   async function visit(url: string) {
     const { search: asked } = new URL(url, location.href);
-    if (location.search !== asked) history.pushState(null, '', url);
+    if (location.search !== asked) {
+      saveScroll();
+      history.pushState(null, '', url);
+    }
     // Cierra el teclado del móvil y deja el tabulador ante los resultados.
     output.current?.focus({ preventScroll: true });
     await painted();
@@ -158,17 +169,23 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       const shared = new URLSearchParams(location.search).get('q')?.trim();
       return shared && search(shared.slice(0, MAX_QUERY_LENGTH));
     }
-    function handlePopState() {
+    async function handlePopState() {
       // Un enlace a otra parte de la página (#datos) también pasa por aquí.
       if (location.search === searched.current) return;
-      if (searchFromUrl()) return;
-      searched.current = '';
-      document.title = TITLE;
-      render(() => {
-        setQuery('');
-        setResult(undefined);
-        setStatus('idle');
-      }, false);
+      const { search: asked } = location;
+      const top = history.state?.scrollY ?? 0;
+      const restored = searchFromUrl();
+      if (!restored) {
+        searched.current = '';
+        document.title = TITLE;
+      }
+      await (restored ||
+        render(() => {
+          setQuery('');
+          setResult(undefined);
+          setStatus('idle');
+        }, false));
+      if (location.search === asked) scrollTo({ top, behavior: 'instant' });
     }
     /** La barra de comparar cede su enlace, y sus fotos viajan a la comparativa. */
     function handleVersus(event: Event) {
@@ -177,10 +194,6 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       visit((event as CustomEvent<string>).detail)
         // Redibuja la barra: sus fotos ya no viajan.
         .finally(() => dispatchEvent(new Event('storage')));
-    }
-    /** El navegador restaura el desplazamiento antes de que haya resultados. */
-    function saveScroll() {
-      history.replaceState({ ...history.state, scrollY }, '');
     }
     // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
     const scrolled = history.state?.scrollY;

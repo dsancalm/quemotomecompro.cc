@@ -68,6 +68,30 @@ test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await expect(page.getByRole('textbox')).toHaveValue('naked');
 });
 
+// La comparativa es más corta: sin guardarlo, se perdería el punto de lectura.
+for (const path of ['./', './?q=naked'])
+  test(`Atrás desde la comparativa de la barra vuelve a donde se leía en ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    if (path !== './') await expect(page.locator('.ranked')).toBeVisible();
+    const buttons = page.locator('main [data-compare]');
+    await buttons.nth(0).click();
+    await buttons.nth(1).click();
+    await page.evaluate(() => scrollTo(0, 3000));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+    const scrolled = await page.evaluate(() => scrollY);
+    await page.getByRole('link', { name: 'Comparar 2' }).click();
+    await expect(page.locator('.versus')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await page.goBack();
+    await expect(page.locator('.versus')).toBeHidden();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
+    await page.goForward();
+    await expect(page.locator('.versus')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  });
+
 for (const [name, query, content] of [
   ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No encuentro/],
   ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparo/],

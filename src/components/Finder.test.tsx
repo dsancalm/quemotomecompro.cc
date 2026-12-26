@@ -191,6 +191,23 @@ describe('Finder', () => {
     expect(new URLSearchParams(location.search).getAll('id')).toEqual([]);
   });
 
+  it('una moto guardada que ha cambiado de dirección se encuentra por su nombre', async () => {
+    history.replaceState(
+      null,
+      '',
+      '/?q=Kawasaki Z900 vs Honda CB650R vs Yamaha MT-07&id=kawasaki-z900-2025&id=honda-cb650r-2019&id=yamaha-mt-07-1999',
+    );
+    start(async () => Response.json(toColumns(testBikes)));
+    await screen.findByRole('table');
+    expect(
+      screen.getAllByRole('columnheader').map(({ textContent }) => textContent),
+    ).toEqual([
+      expect.stringContaining('Z900'),
+      expect.stringContaining('CB650R'),
+      expect.stringContaining('MT-07'),
+    ]);
+  });
+
   it('una dirección con más de cuatro motos compara cuatro', async () => {
     const ids = testBikes.slice(0, 5).map(({ id }) => ['id', id]);
     const asked = new URLSearchParams([['q', 'muchas'], ...ids]);
