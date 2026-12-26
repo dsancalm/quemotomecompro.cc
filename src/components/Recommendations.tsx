@@ -52,7 +52,7 @@ function Reasons({
   const reasons = facts.filter(
     (fact) =>
       !shared.includes(fact.toLowerCase()) &&
-      !figures.some((figure) => fact.startsWith(figure)),
+      !figures.some((figure) => fact.includes(figure)),
   );
   return (
     <>
@@ -90,6 +90,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
   const { candidates, criteria } = result;
   const sorted = sortBy(candidates, order);
   const isMixed = new Set(candidates.map(({ bike }) => bike.category)).size > 1;
+  const isPartial = candidates.some(({ misses }) => misses.length > 0);
   // Lo que se ha pedido ordenar, junto al nombre.
   const columns = order
     ? [order, ...COLUMNS.filter((key) => key !== order)]
@@ -165,10 +166,15 @@ export default function Recommendations({ result, baseUrl }: Props) {
                         {HEADS[key]}
                       </th>
                     ))}
+                    {isPartial && (
+                      <th scope="col" className="text-left">
+                        Pegas
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
-                  {sorted.map(({ bike }) => (
+                  {sorted.map(({ bike, misses }) => (
                     <tr key={bike.id}>
                       <th scope="row">
                         <div>
@@ -191,6 +197,9 @@ export default function Recommendations({ result, baseUrl }: Props) {
                           {figureOf(key, bike)?.value ?? 'Sin dato'}
                         </td>
                       ))}
+                      {isPartial && (
+                        <td className="text-left">{misses.join('; ')}</td>
+                      )}
                     </tr>
                   ))}
                 </tbody>

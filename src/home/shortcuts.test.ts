@@ -24,6 +24,14 @@ describe('atajos de la portada', () => {
     }
   });
 
+  it('cada lista va ordenada por la cifra que enseña', () => {
+    for (const { title, figure, bikes } of listShortcuts(indexed)) {
+      const sign = figure === 'powerKw' ? -1 : 1;
+      const figures = bikes.map(({ specs }) => sign * Number(specs[figure]));
+      expect(figures, title).toEqual(figures.toSorted((a, b) => a - b));
+    }
+  });
+
   // El buscador puede dejar de entender una de las frases, que van escritas a mano.
   it('todas las de una lista tienen la cifra que se enseña', () => {
     for (const { title, figure, bikes } of listShortcuts(indexed)) {

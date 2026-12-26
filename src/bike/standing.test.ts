@@ -19,7 +19,7 @@ describe('standingsOf', () => {
   });
 
   it('cerca del medio no presume de nada, y la primera no gana a todas', () => {
-    expect(standingOf(200)?.text).toMatch(/^En la media/);
+    expect(standingOf(203)?.text).toMatch(/^En la media/);
     const many = Array.from({ length: 300 }, () => peers).flat();
     expect(standingOf(150, many)?.text).toMatch(/^Más ligera que el 99 %/);
   });
@@ -27,6 +27,8 @@ describe('standingsOf', () => {
   it('señala la barra en la que cae la moto', () => {
     expect(standingOf(151)?.own).toBe(0);
     expect(standingOf(250)?.own).toBe(39);
+    // La barra más alta llega arriba del todo y ninguna se sale.
+    expect(Math.max(...(standingOf(151)?.bars ?? []))).toBe(1);
   });
 
   it('una moto descomunal no aplasta el dibujo de las demás', () => {
@@ -35,7 +37,7 @@ describe('standingsOf', () => {
   });
 
   it('con pocas motos de su tipo no la compara', () => {
-    expect(standingOf(200, peers.slice(0, 10))).toBeUndefined();
+    expect(standingOf(200, peers.slice(0, 19))).toBeUndefined();
     expect(standingsOf({ specs: { powerKw: 50 } }, undefined)).toEqual([]);
   });
 });

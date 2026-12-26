@@ -1,6 +1,7 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
+import { fullName, yearRange } from '~/search/bikes';
 import { compare, MAX_COMPARED } from '~/search/compare';
 import Recommendations from './Recommendations';
 import { transition } from './transition';
@@ -25,9 +26,14 @@ const ORDER = /^(La que mejor encaja|Después,)/;
 const isEmpty = (found: Answer) =>
   !(found.kind === 'comparison' ? found.bikes : found.candidates).length;
 
+/** Con la marca y los años si no, se leería dos veces lo mismo: «CBR600RR o CBR600RR». */
 const joinNames = (bikes: IndexedBike[]) =>
   bikes
-    .map(({ model }) => model)
+    .map((bike) =>
+      bikes.filter(({ model }) => model === bike.model).length > 1
+        ? `${fullName(bike)} de ${yearRange(bike)}`
+        : bike.model,
+    )
     .join(', ')
     .replace(/, (?=[^,]*$)/, ' o ');
 
@@ -51,7 +57,7 @@ const render = (update: () => void, isSearching: boolean) =>
 
 export default function Finder({ indexUrl, baseUrl }: Props) {
   const [query, setQuery] = useState('');
-  const [result, setResult] = useState<Answer>();
+  const [result, setResult] = useState<Answer & { asked: string }>();
   const [bikes, setBikes] = useState<IndexedBike[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
@@ -110,7 +116,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
     await render(() => {
       setBikes(bikes);
-      setResult(found);
+      setResult({ ...found, asked });
       setStatus('idle');
     }, true);
   }
@@ -184,6 +190,12 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       removeEventListener('versus', handleVersus);
     };
   }, []);
+
+  // Fuera de la comparativa que abrió la barra, las motos vuelven a entrar rodando.
+  useEffect(() => {
+    if (result?.kind !== 'comparison')
+      delete document.documentElement.dataset.flown;
+  }, [result]);
 
   // Los resultados anteriores se quedan hasta que llegan los nuevos: así las fotos viajan.
   const shown = status === 'failed' ? undefined : result;
@@ -303,11 +315,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           )}
         </div>
         {shown?.kind === 'recommendation' && (
-          <Recommendations
-            key={shown.summary.join()}
-            result={shown}
-            baseUrl={baseUrl}
-          />
+          <Recommendations key={shown.asked} result={shown} baseUrl={baseUrl} />
         )}
         {shown?.kind === 'comparison' && (
           <Versus

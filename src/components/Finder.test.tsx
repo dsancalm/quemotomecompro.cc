@@ -93,11 +93,12 @@ describe('Finder', () => {
     ).toBeNull();
   });
 
-  it('Intro no busca mientras se compone una palabra', () => {
+  it('ni componer una palabra ni Mayús+Intro buscan', () => {
     start();
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'nake' } });
     fireEvent.keyDown(box, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(box, { key: 'Enter', shiftKey: true });
     expect(location.search).toBe('');
   });
 
@@ -128,6 +129,33 @@ describe('Finder', () => {
         .getAllByText(/^Sin datos/)
         .every((line) => !line.closest('details')),
     ).toBe(true);
+    // Las cifras ya están en la tabla: el texto que las repite, sí.
+    const figures = screen.getByText(/es la más potente/);
+    expect(figures.closest('details')).toBeTruthy();
+  });
+
+  it('lo que se pregunta se contesta antes que el veredicto general', async () => {
+    start();
+    search('z900 vs cb650r, cuál pesa menos');
+    await screen.findByRole('table');
+    expect(document.querySelector('.verdict')?.textContent).toMatch(
+      /^Para «La más ligera» encaja mejor la Honda CB650R/,
+    );
+    const choice = screen.getByText(/^Elige /);
+    expect(choice.closest('details')).toBeNull();
+  });
+
+  it('el título distingue dos generaciones del mismo modelo', async () => {
+    history.replaceState(
+      null,
+      '',
+      '/?q=z900 vs z900&id=kawasaki-z900-2017&id=kawasaki-z900-2025',
+    );
+    start(async () => Response.json(testBikes));
+    await screen.findByRole('table');
+    expect(document.title).toBe(
+      'Kawasaki Z900 de 2017-2024 o Kawasaki Z900 de 2025-2026',
+    );
   });
 
   it('dice qué motos de la comparativa no ha encontrado', async () => {
@@ -163,6 +191,7 @@ describe('Finder', () => {
     start(async () => Response.json(testBikes));
     await screen.findByRole('table');
     expect(screen.getAllByRole('columnheader')).toHaveLength(4);
+    expect(screen.queryByLabelText('Añadir otra moto')).toBeNull();
   });
 
   it('en los resultados se ve cuáles están ya apartadas', async () => {
@@ -180,6 +209,11 @@ describe('Finder', () => {
     start();
     search('moto de 600');
     expect(await screen.findByText(/No cumple: Cilindrada/)).toBeTruthy();
+    // En la tabla, sin decirlo pasarían por ser lo que se ha pedido.
+    fireEvent.click(screen.getByRole('radio', { name: 'Tabla' }));
+    expect(
+      screen.getByRole('cell', { name: /No cumple: Cilindrada/ }),
+    ).toBeTruthy();
   });
 
   it('añade y quita motos de la comparativa, y de la barra, sin recargar', async () => {
@@ -193,7 +227,7 @@ describe('Finder', () => {
     start(async () => Response.json(testBikes));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
-    fireEvent.change(box, { target: { value: 'mt-07' } });
+    fireEvent.change(box, { target: { value: 'Yamaha MT07' } });
     fireEvent.click(screen.getByRole('button', { name: 'Añadir' }));
     const remove = await screen.findByRole('link', {
       name: 'Quitar Kawasaki Z900',
@@ -202,6 +236,7 @@ describe('Finder', () => {
     expect(ids()).toHaveLength(3);
     const [z900, ...others] = ids();
     expect(z900).toMatch(/z900/);
+    expect(others).toContain('yamaha-mt-07-2014');
     expect(inTray()).toEqual(ids());
     fireEvent.click(remove);
     await vi.waitFor(() => expect(ids()).toEqual(others));
@@ -210,6 +245,58 @@ describe('Finder', () => {
     await vi.waitFor(() =>
       expect(screen.queryByRole('link', { name: /^Quitar/ })).toBeNull(),
     );
+  });
+
+  it('de las motos que se pueden añadir, ofrece antes la más matriculada', async () => {
+    start(async () => Response.json(testBikes));
+    search('z900 vs cb650r');
+    const box = await screen.findByLabelText('Añadir otra moto');
+    fireEvent.change(box, { target: { value: 'xyz' } });
+    expect(screen.getByText(/^No la encuentro/)).toBeTruthy();
+    fireEvent.change(box, { target: { value: 'honda' } });
+    const offered = [...document.querySelectorAll('datalist option')].map(
+      (option) => option.getAttribute('value'),
+    );
+    expect(offered[0]).toBe('Honda SH125AD, 2012-2026, 125 cc');
+    // La que ya se compara no se puede repetir.
+    expect(offered.join()).not.toContain('CB650R');
+    // Elegir una de la lista la añade sin pulsar el botón.
+    fireEvent.change(box, { target: { value: offered[1] } });
+    await vi.waitFor(() =>
+      expect(new URLSearchParams(location.search).getAll('id')[2]).toBe(
+        'honda-cb500f-2013',
+      ),
+    );
+  });
+
+  it('al añadir «r1» ofrece la R1 antes que otra más vendida que también lo lleva', async () => {
+    start(async () =>
+      Response.json(
+        testBikes.map((bike) =>
+          bike.model === 'YZF-R125' ? { ...bike, registrations: 99999 } : bike,
+        ),
+      ),
+    );
+    search('z900 vs cb650r');
+    const box = await screen.findByLabelText('Añadir otra moto');
+    fireEvent.change(box, { target: { value: 'r1' } });
+    expect(document.querySelector('datalist option')).toHaveProperty(
+      'value',
+      expect.stringMatching(/^Yamaha YZF-R1,/),
+    );
+  });
+
+  it('las motos que llegan de la barra solo dejan de entrar rodando esa vez', async () => {
+    const { dataset } = document.documentElement;
+    start();
+    const detail =
+      '/?q=z900 vs cb650r&id=kawasaki-z900-2025&id=honda-cb650r-2019';
+    dispatchEvent(new CustomEvent('versus', { detail, cancelable: true }));
+    await screen.findByRole('list', { name: 'Motos comparadas' });
+    expect(dataset.flown).toBe('');
+    search('kawasaki');
+    await screen.findByRole('list', { name: 'Motos recomendadas' });
+    expect(dataset.flown).toBeUndefined();
   });
 
   it('abre la comparativa que pide la barra sin salir de la página', async () => {
@@ -253,6 +340,30 @@ describe('Finder', () => {
     for (const { textContent } of cards) expect(textContent).toContain('l/100');
   });
 
+  it('cada moto no repite lo que cumplen todas ni una cifra que ya se ve', async () => {
+    start(async () => Response.json(testBikes));
+    search('custom y mido 1,60');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Asiento' }));
+    const text = document.querySelector('.card')?.textContent;
+    expect(text?.match(/690 mm/g)).toHaveLength(1);
+    expect(text).not.toMatch(/tipo custom/i);
+    // Ya se ven las primeras, por orden: solo hace falta decirlo en voz alta.
+    expect(screen.getByText(/^La que mejor encaja/).className).toBe('sr-only');
+  });
+
+  it('otra búsqueda empieza por las que mejor encajan, aunque la respuesta sea igual', async () => {
+    start(async () => Response.json(testBikes));
+    search('naked');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Precio' }));
+    search('una naked');
+    await vi.waitFor(() =>
+      expect(
+        (screen.getByRole('radio', { name: 'Encaje' }) as HTMLInputElement)
+          .checked,
+      ).toBe(true),
+    );
+  });
+
   it('al volver a la búsqueda, la tabla sigue con la más potente delante', async () => {
     start(async () => Response.json(testBikes));
     search('naked');
@@ -261,6 +372,7 @@ describe('Finder', () => {
     cleanup();
     start(async () => Response.json(testBikes));
     const table = await screen.findByRole('table');
+    expect(table.querySelectorAll('thead th')[1]?.textContent).toBe('CV');
     const powers = [...table.querySelectorAll('td[data-order="true"]')]
       .map((cell) => Number(cell.textContent))
       .filter(Number.isFinite);
@@ -270,7 +382,10 @@ describe('Finder', () => {
 
   it('busca con un ejemplo y con la tecla Intro', async () => {
     start();
-    fireEvent.click(screen.getByRole('link', { name: 'Z900 vs CB650R' }));
+    const example = screen.getByRole('link', { name: 'Z900 vs CB650R' });
+    // Con Ctrl se abre en otra pestaña.
+    expect(fireEvent.click(example, { ctrlKey: true })).toBe(true);
+    fireEvent.click(example);
     await screen.findByRole('table');
     const box = screen.getByRole('textbox');
     fireEvent.change(box, { target: { value: 'honda' } });

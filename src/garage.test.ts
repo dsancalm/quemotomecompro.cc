@@ -114,6 +114,16 @@ it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () 
   vi.useRealTimers();
 });
 
+it('un aviso repetido no se va con el tiempo del anterior', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  for (const name of NAMES) button(name).click();
+  vi.advanceTimersByTime(4000);
+  button('Trident 660').click();
+  vi.advanceTimersByTime(4000);
+  expect(voice()).toContain('Quita una');
+  vi.useRealTimers();
+});
+
 it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const animate = () => ({ finished: Promise.resolve() });
@@ -137,19 +147,20 @@ it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
 });
 
 it('si el navegador no deja guardar, junta motos igualmente', () => {
-  const setItem = vi
-    .spyOn(Storage.prototype, 'setItem')
-    .mockImplementation(() => {
+  // Con un espía no basta: happy-dom sigue llamando al método que ya usó antes.
+  const storage = localStorage;
+  vi.stubGlobal('localStorage', {
+    getItem: () => null,
+    setItem() {
       throw new Error('sin permiso');
-    });
-  const getItem = vi.spyOn(Storage.prototype, 'getItem').mockReturnValue(null);
+    },
+  });
   button('MT-07').click();
   button('Z650').click();
   expect(go().textContent).toBe('Comparar 2');
   (document.querySelector('[data-empty]') as HTMLElement).click();
   expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
-  setItem.mockRestore();
-  getItem.mockRestore();
+  vi.stubGlobal('localStorage', storage);
 });
 
 it('la comparativa se abre sin recargar solo si alguien la atiende', () => {

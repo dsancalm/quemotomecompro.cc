@@ -40,6 +40,7 @@ describe('rivalsOf', () => {
         bike('Yamaha', { id: 'otra' }),
         withoutPhoto,
         bike('KTM', { yearFrom: 2021, yearTo: 2024 }),
+        bike('Ducati', { yearFrom: 2000, yearTo: 2009 }),
       ]),
     ).toEqual([]);
   });
@@ -48,6 +49,13 @@ describe('rivalsOf', () => {
     expect(
       brandsFor([bike('Honda'), bike('Honda', { id: 'h2' }), bike('Suzuki')]),
     ).toEqual(['Honda', 'Suzuki']);
+  });
+
+  it('enseña cuatro como mucho: las que caben en una fila', () => {
+    const peers = ['Honda', 'Suzuki', 'KTM', 'BMW', 'Ducati'];
+    expect(brandsFor(peers.map((brand) => bike(brand)))).toEqual(
+      peers.slice(0, 4),
+    );
   });
 
   it('entre dos iguales gana la más matriculada', () => {

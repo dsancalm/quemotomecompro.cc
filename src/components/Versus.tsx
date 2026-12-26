@@ -19,8 +19,12 @@ interface Props {
 
 const OFFERED = 12;
 
-const plain = (text: string) =>
-  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** Con «mt07» y «vstrom» se encuentran la MT-07 y la V-Strom. */
+const squash = (text: string) =>
+  text
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/[^a-z\d]/g, '');
 const describe = (bike: IndexedBike) => `${fullName(bike)}, ${versionOf(bike)}`;
 
 function Adder({
@@ -32,14 +36,25 @@ function Adder({
 }) {
   const [text, setText] = useState('');
   const id = useId();
-  const words = plain(text).split(/\s+/).filter(Boolean);
+  const words = text.split(/\s+/).map(squash).filter(Boolean);
+  /** Palabras que están tal cual: con «r1», la YZF-R1 va antes que la SR125. */
+  const exact = (bike: IndexedBike) => {
+    const parts = describe(bike)
+      .split(/[^\p{L}\d]+/u)
+      .map(squash);
+    return words.filter((word) => parts.includes(word)).length;
+  };
   const offered = words.length
     ? catalog
         .filter((bike) => {
-          const name = plain(describe(bike));
+          const name = squash(describe(bike));
           return words.every((word) => name.includes(word));
         })
-        .sort((a, b) => (b.registrations ?? 0) - (a.registrations ?? 0))
+        .sort(
+          (a, b) =>
+            exact(b) - exact(a) ||
+            (b.registrations ?? 0) - (a.registrations ?? 0),
+        )
         .slice(0, OFFERED)
     : [];
 
@@ -92,16 +107,15 @@ export default function Versus({
       chosen.map((bike) => ({ id: bike.id, name: fullName(bike) })),
     );
   const [, ...said] = summary;
-  const verdict = said.find((one) => one.startsWith('Elige '));
+  // Si se ha preguntado algo («¿cuál pesa menos?»), eso se contesta primero.
+  const verdict =
+    said.find((one) => one.startsWith('Para «')) ??
+    said.find((one) => one.startsWith('Elige '));
   // Las cifras ya están en la tabla; lo que falta o se estima, no.
-  const figures = compare(bikes).summary;
-  const prose = said.filter(
-    (one) =>
-      one !== verdict &&
-      figures.includes(one) &&
-      !/^(Sin datos|La autonomía)/.test(one),
+  const prose = compare(bikes).summary.find(
+    (one) => !/^(Comparo|Elige|Sin datos|La autonomía) /.test(one),
   );
-  const notices = said.filter((one) => one !== verdict && !prose.includes(one));
+  const notices = said.filter((one) => one !== verdict && one !== prose);
 
   const adder = bikes.length < MAX_COMPARED && (
     <Adder
@@ -163,12 +177,10 @@ export default function Versus({
             {notices.map((notice) => (
               <p key={notice}>{notice}</p>
             ))}
-            {prose.length > 0 && (
+            {prose && (
               <details>
                 <summary>Leer el resumen con todas las cifras</summary>
-                {prose.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+                <p>{prose}</p>
               </details>
             )}
           </div>
