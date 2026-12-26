@@ -82,11 +82,6 @@
     "name": "Wikipedia (es): KTM 1090 Adventure",
     "url": "https://es.wikipedia.org/wiki/KTM_1090_Adventure",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/1090-adventure-2017",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -101,6 +96,8 @@
   "specs": {
    "displacementCc": 1050,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 235,
    "wheelbaseMm": 1581,
@@ -120,6 +117,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (es): KTM 1090 Adventure",
+    "url": "https://es.wikipedia.org/wiki/KTM_1090_Adventure",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -195,6 +197,9 @@
   "specs": {
    "displacementCc": 1195,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 110,
    "weightKg": 235,
    "seatHeightMm": 890,
@@ -219,6 +224,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 1190 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_1190_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 1190 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_1190_Adventure",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -321,6 +336,11 @@
    {
     "name": "Wikipedia (fr): KTM 125 Duke",
     "url": "https://fr.wikipedia.org/wiki/KTM_125_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 125 Duke",
+    "url": "https://de.wikipedia.org/wiki/KTM_125_Duke",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -443,6 +463,9 @@
   "specs": {
    "displacementCc": 1301,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 118,
    "weightKg": 245,
    "seatHeightMm": 880,
@@ -471,6 +494,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): KTM 1290 Super Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 1290 Super Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ktm/1290-super-adventure-r-2023",
     "license": "Cita con enlace"
@@ -488,6 +521,9 @@
   "specs": {
    "displacementCc": 1301,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 118,
    "weightKg": 245,
    "seatHeightMm": 849,
@@ -501,6 +537,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 1290 Super Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 1290 Super Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -520,6 +566,9 @@
   "specs": {
    "displacementCc": 1301,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 118,
    "weightKg": 252,
    "wheelbaseMm": 1540,
@@ -532,6 +581,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 1290 Super Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 1290 Super Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_1290_Super_Adventure",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -579,11 +638,6 @@
     "name": "Wikipedia (de): KTM 1290 Super Duke GT",
     "url": "https://de.wikipedia.org/wiki/KTM_1290_Super_Duke_GT",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/1290-super-duke-gt",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -687,7 +741,6 @@
    "weightKg": 132,
    "seatHeightMm": 810,
    "wheelbaseMm": 1370,
-   "tankL": 10.2,
    "topSpeedKmh": 129,
    "priceEur": 4654
   },
@@ -814,6 +867,8 @@
   "specs": {
    "displacementCc": 293,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "weightKg": 115,
    "seatHeightMm": 960,
    "wheelbaseMm": 1471,
@@ -839,6 +894,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 300",
+    "url": "https://en.wikipedia.org/wiki/KTM_300",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -939,6 +999,11 @@
     "name": "Wikipedia (fr): KTM 390 Duke",
     "url": "https://fr.wikipedia.org/wiki/KTM_390_Duke",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 390 Duke",
+    "url": "https://de.wikipedia.org/wiki/KTM_390_Duke",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -958,7 +1023,6 @@
    "powerKw": 32,
    "torqueNm": 35.3,
    "weightKg": 163,
-   "dryWeightKg": 149,
    "seatHeightMm": 800,
    "wheelbaseMm": 1357,
    "tankL": 13.5,
@@ -988,6 +1052,16 @@
    {
     "name": "Wikipedia (en): KTM 390 series",
     "url": "https://en.wikipedia.org/wiki/KTM_390_series",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 390 Duke",
+    "url": "https://fr.wikipedia.org/wiki/KTM_390_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 390 Duke",
+    "url": "https://de.wikipedia.org/wiki/KTM_390_Duke",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1248,6 +1322,7 @@
   "specs": {
    "displacementCc": 690,
    "cylinders": 1,
+   "finalDrive": "chain",
    "powerKw": 51.5,
    "weightKg": 160,
    "wheelbaseMm": 1450,
@@ -1265,6 +1340,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 690 Duke",
+    "url": "https://fr.wikipedia.org/wiki/KTM_690_Duke",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1279,6 +1359,7 @@
   "specs": {
    "displacementCc": 693,
    "cylinders": 1,
+   "finalDrive": "chain",
    "powerKw": 55.2,
    "weightKg": 162,
    "wheelbaseMm": 1480,
@@ -1298,6 +1379,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 690 Duke",
+    "url": "https://fr.wikipedia.org/wiki/KTM_690_Duke",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1567,6 +1653,7 @@
   "specs": {
    "displacementCc": 799,
    "cylinders": 2,
+   "engineLayout": "inline",
    "powerKw": 70,
    "weightKg": 210,
    "seatHeightMm": 830,
@@ -1587,6 +1674,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 790 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_790_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 790 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_790_Adventure",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1638,61 +1735,6 @@
    {
     "name": "Wikipedia (en): KTM 790 Duke",
     "url": "https://en.wikipedia.org/wiki/KTM_790_Duke",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-990-adventure-2012",
-  "brand": "KTM",
-  "model": "990 Adventure",
-  "yearFrom": 2012,
-  "yearTo": 2015,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1000,
-   "cylinders": 2,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 85,
-   "weightKg": 220,
-   "wheelbaseMm": 1590,
-   "topSpeedKmh": 220,
-   "priceEur": 15699
-  },
-  "registrations": 70,
-  "photo": {
-   "file": "ktm-990adventure.webp",
-   "author": "F Dekkers",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): KTM 990 Adventure",
-    "url": "https://en.wikipedia.org/wiki/KTM_990_Adventure",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): KTM 990 Adventure",
-    "url": "https://de.wikipedia.org/wiki/KTM_990_Adventure",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (es): KTM 990 Adventure",
-    "url": "https://es.wikipedia.org/wiki/KTM_990_Adventure",
     "license": "CC-BY-SA-4.0"
    }
   ]

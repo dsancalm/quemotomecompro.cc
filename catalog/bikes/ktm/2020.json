@@ -871,6 +871,7 @@
   "specs": {
    "displacementCc": 889,
    "cylinders": 2,
+   "engineLayout": "inline",
    "powerKw": 77,
    "weightKg": 215,
    "wheelbaseMm": 1528,
@@ -890,6 +891,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 890 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_890_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 890 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_890_Adventure",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

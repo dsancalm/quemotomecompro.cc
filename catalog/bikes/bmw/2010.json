@@ -571,6 +571,9 @@
   "specs": {
    "displacementCc": 853,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 248,
    "seatHeightMm": 875,
@@ -597,6 +600,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW F850GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_F850GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW F 850 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_F_850_GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): BMW F850 GS",
+    "url": "https://es.wikipedia.org/wiki/BMW_F850_GS",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -779,6 +797,7 @@
   "specs": {
    "displacementCc": 313,
    "cylinders": 1,
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 25,
    "torqueNm": 28,
@@ -812,6 +831,11 @@
    {
     "name": "Wikipedia (en): BMW G 310 R",
     "url": "https://en.wikipedia.org/wiki/BMW_G_310_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW G 310 R",
+    "url": "https://de.wikipedia.org/wiki/BMW_G_310_R",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -935,6 +959,8 @@
   "specs": {
    "displacementCc": 1649,
    "cylinders": 6,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
    "powerKw": 118,
    "weightKg": 336,
    "seatHeightMm": 750,
@@ -963,6 +989,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): BMW K1600",
+    "url": "https://en.wikipedia.org/wiki/BMW_K1600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/bmw/k-1600-b",
     "license": "Cita con enlace"
@@ -985,10 +1016,9 @@
    "finalDrive": "shaft",
    "powerKw": 118,
    "weightKg": 334,
-   "dryWeightKg": 295,
+   "dryWeightKg": 296,
    "seatHeightMm": 810,
    "wheelbaseMm": 1620,
-   "tankL": 24,
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 250,
@@ -1044,8 +1074,10 @@
    "finalDrive": "shaft",
    "powerKw": 118,
    "weightKg": 350,
+   "dryWeightKg": 296,
    "seatHeightMm": 750,
    "wheelbaseMm": 1620,
+   "tankL": 26.5,
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 220,
@@ -1607,6 +1639,9 @@
   "specs": {
    "displacementCc": 1254,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 100,
    "weightKg": 268,
    "seatHeightMm": 890,
@@ -1627,6 +1662,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1250GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1250GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1250 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1250_GS",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1860,6 +1905,8 @@
   "specs": {
    "displacementCc": 1170,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
    "powerKw": 81,
    "weightKg": 219,
    "seatHeightMm": 805,
@@ -1882,6 +1929,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): BMW R nineT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R nineT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/bmw/r-ninet-pure",
     "license": "Cita con enlace"
@@ -1899,6 +1956,8 @@
   "specs": {
    "displacementCc": 1170,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "finalDrive": "shaft",
    "powerKw": 81,
    "weightKg": 220,
    "wheelbaseMm": 1495,
@@ -1918,6 +1977,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R nineT",
+    "url": "https://en.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R nineT",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_nineT",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2023,13 +2092,13 @@
    "displacementCc": 999,
    "cylinders": 4,
    "engineLayout": "inline",
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 121,
    "torqueNm": 112,
    "weightKg": 205,
    "seatHeightMm": 814,
    "wheelbaseMm": 1450,
-   "tankL": 17.5,
    "co2GKm": 154,
    "consumptionL100Km": 6.7,
    "topSpeedKmh": 255,
@@ -2119,6 +2188,11 @@
    {
     "name": "Wikipedia (fr): BMW S 1000 RR",
     "url": "https://fr.wikipedia.org/wiki/BMW_S_1000_RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW S 1000 RR",
+    "url": "https://de.wikipedia.org/wiki/BMW_S_1000_RR",
     "license": "CC-BY-SA-4.0"
    },
    {

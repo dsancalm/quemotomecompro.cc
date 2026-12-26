@@ -787,8 +787,13 @@
   "specs": {
    "displacementCc": 1252,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 112,
+   "torqueNm": 127.4,
    "weightKg": 245,
+   "dryWeightKg": 229,
+   "seatHeightMm": 813,
    "wheelbaseMm": 1585,
    "co2GKm": 129,
    "consumptionL100Km": 5.6,
@@ -806,6 +811,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Harley-Davidson Pan America",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -820,6 +830,8 @@
   "specs": {
    "displacementCc": 1252,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 112,
    "weightKg": 299,
    "wheelbaseMm": 1590,
@@ -839,6 +851,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Harley-Davidson Pan America",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -853,6 +870,8 @@
   "specs": {
    "displacementCc": 1252,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 112,
    "weightKg": 258,
    "seatHeightMm": 825,
@@ -881,6 +900,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Harley-Davidson Pan America",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/harley-davidson/pan-america-1250-special",
     "license": "Cita con enlace"
@@ -898,6 +922,8 @@
   "specs": {
    "displacementCc": 1252,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 112,
    "weightKg": 246,
    "wheelbaseMm": 1580,
@@ -917,6 +943,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Harley-Davidson Pan America",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_Pan_America",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

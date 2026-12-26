@@ -71,8 +71,7 @@
    "tankL": 22,
    "co2GKm": 143,
    "consumptionL100Km": 6.2,
-   "topSpeedKmh": 246,
-   "priceEur": 14601
+   "topSpeedKmh": 246
   },
   "registrations": 696,
   "photo": {
@@ -263,8 +262,7 @@
    "tankL": 16,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 205,
-   "priceEur": 6075
+   "topSpeedKmh": 205
   },
   "registrations": 1672,
   "photo": {
@@ -388,6 +386,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki KLE 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Kawasaki KLE500",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_KLE500",
     "license": "CC-BY-SA-4.0"
@@ -410,8 +413,7 @@
    "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 195,
-   "wheelbaseMm": 1510,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1510
   },
   "registrations": 48,
   "photo": {
@@ -434,6 +436,11 @@
    {
     "name": "Wikipedia (fr): Kawasaki KLE 500",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki KLE 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_KLE_500",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -486,6 +493,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki KLE 500",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_KLE_500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Kawasaki KLE500",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_KLE500",
     "license": "CC-BY-SA-4.0"
@@ -531,6 +543,16 @@
    {
     "name": "Wikipedia (fr): Kawasaki KLR650",
     "url": "https://fr.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Kawasaki KLR650",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_KLR650",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・KLR650",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBKLR650",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -584,8 +606,7 @@
    "powerKw": 16,
    "weightKg": 138,
    "wheelbaseMm": 1430,
-   "topSpeedKmh": 105,
-   "priceEur": 3763
+   "topSpeedKmh": 105
   },
   "registrations": 259,
   "photo": {
@@ -628,8 +649,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 73,
    "consumptionL100Km": 3.2,
-   "topSpeedKmh": 130,
-   "priceEur": 7998
+   "topSpeedKmh": 130
   },
   "registrations": 53,
   "sources": [
@@ -713,8 +733,7 @@
    "seatHeightMm": 775,
    "wheelbaseMm": 1400,
    "tankL": 17,
-   "topSpeedKmh": 160,
-   "priceEur": 3979
+   "topSpeedKmh": 160
   },
   "registrations": 232,
   "photo": {
@@ -733,6 +752,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja 250R",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_250R",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (es): Kawasaki Ninja 250R",
@@ -849,6 +873,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-10R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Kawasaki Ninja ZX-10R",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
     "license": "CC-BY-SA-4.0"
@@ -875,8 +904,7 @@
    "seatHeightMm": 825,
    "wheelbaseMm": 1420,
    "tankL": 17,
-   "topSpeedKmh": 298,
-   "priceEur": 12433
+   "topSpeedKmh": 298
   },
   "registrations": 231,
   "photo": {
@@ -902,6 +930,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-10R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (es): Kawasaki Ninja ZX-10R",
     "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_ZX-10R",
     "license": "CC-BY-SA-4.0"
@@ -923,7 +956,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 131,
-   "torqueNm": 134,
    "weightKg": 247,
    "dryWeightKg": 210,
    "seatHeightMm": 810,
@@ -1058,6 +1090,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-6R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
     "license": "CC-BY-SA-4.0"
@@ -1107,6 +1144,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-6R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
     "license": "CC-BY-SA-4.0"
@@ -1132,7 +1174,7 @@
    "seatHeightMm": 815,
    "wheelbaseMm": 1410,
    "topSpeedKmh": 262,
-   "priceEur": 9182
+   "priceEur": 11898
   },
   "registrations": 487,
   "photo": {
@@ -1239,8 +1281,7 @@
    "seatHeightMm": 845,
    "wheelbaseMm": 1420,
    "tankL": 19,
-   "topSpeedKmh": 185,
-   "priceEur": 6243
+   "topSpeedKmh": 185
   },
   "registrations": 1479,
   "photo": {
@@ -1292,9 +1333,7 @@
    "finalDrive": "shaft",
    "powerKw": 54,
    "weightKg": 306,
-   "seatHeightMm": 700,
-   "wheelbaseMm": 1670,
-   "tankL": 17
+   "wheelbaseMm": 1670
   },
   "registrations": 9,
   "photo": {
@@ -1364,6 +1403,8 @@
   "specs": {
    "displacementCc": 1471,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 53,
    "weightKg": 309,
    "wheelbaseMm": 1710
@@ -1374,6 +1415,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・VN1500バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBVN1500%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1452,6 +1498,8 @@
   "specs": {
    "displacementCc": 1553,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 49,
    "weightKg": 329,
    "wheelbaseMm": 1680,
@@ -1469,6 +1517,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki VN 1600",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_VN_1600",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1483,6 +1536,8 @@
   "specs": {
    "displacementCc": 1553,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 49,
    "weightKg": 368,
    "wheelbaseMm": 1690
@@ -1493,6 +1548,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki VN 1600",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_VN_1600",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1507,6 +1567,8 @@
   "specs": {
    "displacementCc": 1553,
    "cylinders": 2,
+   "engineLayout": "v",
+   "finalDrive": "shaft",
    "powerKw": 54,
    "weightKg": 324,
    "wheelbaseMm": 1710,
@@ -1518,6 +1580,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki VN 1600",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_VN_1600",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1534,8 +1601,7 @@
    "cylinders": 2,
    "powerKw": 61,
    "weightKg": 362,
-   "wheelbaseMm": 1670,
-   "priceEur": 14797
+   "wheelbaseMm": 1670
   },
   "registrations": 8,
   "photo": {
@@ -1566,8 +1632,7 @@
    "powerKw": 55,
    "weightKg": 345,
    "wheelbaseMm": 1670,
-   "topSpeedKmh": 175,
-   "priceEur": 10988
+   "topSpeedKmh": 175
   },
   "registrations": 31,
   "sources": [
@@ -1592,8 +1657,7 @@
    "powerKw": 54,
    "weightKg": 382,
    "wheelbaseMm": 1670,
-   "topSpeedKmh": 160,
-   "priceEur": 13156
+   "topSpeedKmh": 160
   },
   "registrations": 58,
   "photo": {
@@ -1629,8 +1693,7 @@
    "powerKw": 54,
    "weightKg": 406,
    "wheelbaseMm": 1670,
-   "topSpeedKmh": 160,
-   "priceEur": 16174
+   "topSpeedKmh": 160
   },
   "registrations": 36,
   "sources": [
@@ -1696,12 +1759,13 @@
   "specs": {
    "displacementCc": 2053,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 69,
    "weightKg": 380,
    "wheelbaseMm": 1740,
    "co2GKm": 141,
-   "consumptionL100Km": 6.1,
-   "priceEur": 12433
+   "consumptionL100Km": 6.1
   },
   "registrations": 23,
   "sources": [
@@ -1714,6 +1778,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki VN 2000",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_VN_2000",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1838,8 +1907,7 @@
    "wheelbaseMm": 1645,
    "tankL": 20,
    "co2GKm": 79,
-   "consumptionL100Km": 3.4,
-   "priceEur": 9297
+   "consumptionL100Km": 3.4
   },
   "registrations": 25,
   "photo": {
@@ -1890,8 +1958,7 @@
    "seatHeightMm": 681,
    "wheelbaseMm": 1650,
    "tankL": 20,
-   "topSpeedKmh": 160,
-   "priceEur": 6914
+   "topSpeedKmh": 160
   },
   "registrations": 562,
   "photo": {
@@ -1929,11 +1996,13 @@
   "specs": {
    "displacementCc": 903,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 37,
    "weightKg": 278,
    "wheelbaseMm": 1650,
-   "topSpeedKmh": 160,
-   "priceEur": 7056
+   "topSpeedKmh": 160
   },
   "registrations": 157,
   "photo": {
@@ -1947,6 +2016,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Kawasaki Vulcan 900 Classic",
+    "url": "https://fr.wikipedia.org/wiki/Kawasaki_Vulcan_900_Classic",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・バルカン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%90%E3%83%AB%E3%82%AB%E3%83%B3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1965,12 +2044,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 93,
-   "torqueNm": 92.7,
    "weightKg": 221,
    "dryWeightKg": 198,
    "seatHeightMm": 820,
    "wheelbaseMm": 1420,
-   "tankL": 18,
    "topSpeedKmh": 245,
    "priceEur": 11373
   },
@@ -2024,12 +2101,10 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 92,
-   "torqueNm": 98.7,
    "weightKg": 228,
    "dryWeightKg": 198,
    "seatHeightMm": 820,
    "wheelbaseMm": 1450,
-   "tankL": 18.5,
    "topSpeedKmh": 240,
    "priceEur": 11302
   },
@@ -2082,7 +2157,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 78,
+   "powerKw": 81,
    "torqueNm": 78,
    "weightKg": 226,
    "dryWeightKg": 195,
@@ -2142,11 +2217,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 81,
-   "torqueNm": 75,
    "weightKg": 215,
    "seatHeightMm": 805,
    "wheelbaseMm": 1430,
-   "tankL": 18,
    "topSpeedKmh": 235,
    "priceEur": 8232
   },
@@ -2189,10 +2262,8 @@
    "engineLayout": "inline",
    "finalDrive": "chain",
    "powerKw": 56,
-   "torqueNm": 61,
-   "weightKg": 209,
+   "weightKg": 226,
    "wheelbaseMm": 1450,
-   "tankL": 22,
    "topSpeedKmh": 205
   },
   "registrations": 182,
@@ -2257,9 +2328,7 @@
    "torqueNm": 109.4,
    "weightKg": 247,
    "dryWeightKg": 223,
-   "seatHeightMm": 790,
    "wheelbaseMm": 1470,
-   "tankL": 19,
    "topSpeedKmh": 242
   },
   "registrations": 120,
@@ -2371,7 +2440,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 112,
-   "torqueNm": 124.5,
    "weightKg": 270,
    "dryWeightKg": 236,
    "seatHeightMm": 800,

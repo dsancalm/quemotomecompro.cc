@@ -10,6 +10,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 64,
    "weightKg": 237,
    "wheelbaseMm": 1510,
@@ -29,6 +31,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville Bobber",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_Bobber",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -43,6 +50,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 57.5,
    "weightKg": 237,
    "wheelbaseMm": 1510,
@@ -62,6 +71,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville Bobber",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_Bobber",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -218,6 +232,9 @@
   "specs": {
    "displacementCc": 2458,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 133.9,
    "weightKg": 320,
    "wheelbaseMm": 1677,
@@ -237,6 +254,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket 3",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -251,6 +278,9 @@
   "specs": {
    "displacementCc": 2458,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 133.9,
    "weightKg": 317,
    "wheelbaseMm": 1677,
@@ -276,6 +306,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket 3",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -290,6 +330,9 @@
   "specs": {
    "displacementCc": 2458,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 133.9,
    "weightKg": 316,
    "wheelbaseMm": 1680,
@@ -309,6 +352,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket 3",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -680,6 +733,11 @@
     "name": "Wikipedia (en): Triumph Speed Twin 1200",
     "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_1200",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Speed Twin",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Speed_Twin",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -694,6 +752,9 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 77.2,
    "weightKg": 216,
    "wheelbaseMm": 1414,
@@ -713,6 +774,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Twin 1200",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Speed Twin",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Speed_Twin",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -873,9 +944,9 @@
   ]
  },
  {
-  "id": "triumph-street-triple-s-2020",
+  "id": "triumph-street-triple-s-a2-2020",
   "brand": "Triumph",
-  "model": "Street Triple S",
+  "model": "Street Triple S A2",
   "yearFrom": 2020,
   "yearTo": 2022,
   "category": "naked",
@@ -917,6 +988,7 @@
    "displacementCc": 900,
    "cylinders": 2,
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 47.8,
    "weightKg": 216,
    "seatHeightMm": 765,
@@ -947,6 +1019,11 @@
    {
     "name": "Wikipedia (en): Triumph Speed Twin 900",
     "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Twin_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Twin",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Twin",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1062,6 +1139,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 77.2,
    "weightKg": 216,
    "wheelbaseMm": 1415,
@@ -1081,6 +1160,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Thruxton 1200",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Thruxton_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1311,6 +1395,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 216,
    "wheelbaseMm": 1556,
@@ -1330,6 +1417,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1344,6 +1441,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 79.5,
    "weightKg": 219,
    "wheelbaseMm": 1556,
@@ -1363,6 +1463,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1377,6 +1487,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 216,
    "seatHeightMm": 810,
@@ -1405,6 +1518,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/tiger-900-gt-pro-2020",
     "license": "Cita con enlace"
@@ -1422,6 +1545,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 79.5,
    "weightKg": 222,
    "seatHeightMm": 820,
@@ -1450,6 +1576,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/tiger-900-gt-pro-2024",
     "license": "Cita con enlace"
@@ -1467,6 +1603,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 216,
    "wheelbaseMm": 1551,
@@ -1486,6 +1625,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1500,6 +1649,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 216,
    "seatHeightMm": 850,
@@ -1528,6 +1680,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/tiger-900-rally-pro-2020",
     "license": "Cita con enlace"
@@ -1545,6 +1707,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 79.5,
    "weightKg": 228,
    "seatHeightMm": 860,
@@ -1571,6 +1736,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 900 (2020)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_900_(2020)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Tiger",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Tiger",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1772,6 +1947,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 59.6,
+   "torqueNm": 64,
    "weightKg": 189,
    "seatHeightMm": 805,
    "wheelbaseMm": 1401,
@@ -1798,6 +1974,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Trident 660",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Trident_660",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (fr): Triumph Trident",

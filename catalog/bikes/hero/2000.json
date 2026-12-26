@@ -245,27 +245,6 @@
   ]
  },
  {
-  "id": "hero-karizma-zmr-2009",
-  "brand": "Hero",
-  "model": "Karizma ZMR",
-  "yearFrom": 2009,
-  "yearTo": 2020,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 223,
-   "cooling": "oil",
-   "tankL": 15.3
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Hero Karizma ZMR",
-    "url": "https://en.wikipedia.org/wiki/Hero_Karizma_ZMR",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "hero-passion-2001",
   "brand": "Hero",
   "model": "Passion",

@@ -10,8 +10,12 @@
   "specs": {
    "displacementCc": 996,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 227,
+   "dryWeightKg": 185,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1460
   },
   "registrations": 3,
@@ -26,6 +30,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Voxan Black Magic",
+    "url": "https://fr.wikipedia.org/wiki/Voxan_Black_Magic",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

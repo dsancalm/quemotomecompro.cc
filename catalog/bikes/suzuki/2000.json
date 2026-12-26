@@ -64,7 +64,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 135,
-   "torqueNm": 146,
    "weightKg": 255,
    "dryWeightKg": 235,
    "seatHeightMm": 805,
@@ -580,6 +579,9 @@
   "specs": {
    "displacementCc": 656,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 227,
    "wheelbaseMm": 1440,
@@ -597,6 +599,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -611,6 +618,9 @@
   "specs": {
    "displacementCc": 656,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 232,
    "wheelbaseMm": 1470,
@@ -628,6 +638,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -642,6 +657,9 @@
   "specs": {
    "displacementCc": 656,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 63,
    "weightKg": 232,
    "wheelbaseMm": 1470,
@@ -659,6 +677,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_650",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -673,6 +696,9 @@
   "specs": {
    "displacementCc": 656,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 63,
    "weightKg": 250,
    "seatHeightMm": 795,
@@ -697,6 +723,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 650",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_650",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1256,9 +1287,7 @@
    "finalDrive": "chain",
    "powerKw": 35,
    "weightKg": 199,
-   "seatHeightMm": 790,
    "wheelbaseMm": 1410,
-   "tankL": 20,
    "topSpeedKmh": 170
   },
   "registrations": 131,
@@ -1351,12 +1380,11 @@
    "displacementCc": 988,
    "cylinders": 4,
    "engineLayout": "inline",
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 118,
    "weightKg": 195,
-   "seatHeightMm": 830,
    "wheelbaseMm": 1410,
-   "tankL": 18,
    "topSpeedKmh": 285
   },
   "registrations": 897,
@@ -1365,6 +1393,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 1000",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_1000",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (ja): スズキ・GSX-R1000",
@@ -1571,6 +1604,7 @@
   "specs": {
    "displacementCc": 749,
    "cylinders": 4,
+   "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 104,
@@ -1595,6 +1629,16 @@
     "name": "Wikipedia (en): Suzuki GSX-R750",
     "url": "https://en.wikipedia.org/wiki/Suzuki_GSX-R750",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1609,6 +1653,7 @@
   "specs": {
    "displacementCc": 750,
    "cylinders": 4,
+   "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 110,
@@ -1642,6 +1687,16 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/suzuki/gsx-r-750",
     "license": "Cita con enlace"
@@ -1663,12 +1718,10 @@
    "cooling": "oil",
    "finalDrive": "chain",
    "powerKw": 78,
-   "torqueNm": 126,
    "weightKg": 256,
    "dryWeightKg": 228,
    "seatHeightMm": 790,
    "wheelbaseMm": 1520,
-   "tankL": 22,
    "topSpeedKmh": 225
   },
   "registrations": 574,
@@ -1883,7 +1936,6 @@
    "weightKg": 262,
    "seatHeightMm": 805,
    "wheelbaseMm": 1480,
-   "tankL": 21,
    "co2GKm": 157,
    "consumptionL100Km": 6.8,
    "topSpeedKmh": 295,
@@ -2130,11 +2182,9 @@
    "finalDrive": "shaft",
    "powerKw": 92,
    "weightKg": 345,
-   "seatHeightMm": 700,
+   "dryWeightKg": 321,
+   "seatHeightMm": 705,
    "wheelbaseMm": 1710,
-   "tankL": 19,
-   "co2GKm": 106,
-   "consumptionL100Km": 4.6,
    "topSpeedKmh": 210,
    "priceEur": 16959
   },
@@ -2324,7 +2374,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 41,
    "weightKg": 127,
    "wheelbaseMm": 1490
   },
@@ -2543,7 +2592,7 @@
   "brand": "Suzuki",
   "model": "SV1000",
   "yearFrom": 2003,
-  "yearTo": 2007,
+  "yearTo": 2009,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -2560,7 +2609,7 @@
    "tankL": 17,
    "topSpeedKmh": 225
   },
-  "registrations": 133,
+  "registrations": 142,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2581,30 +2630,6 @@
     "name": "Wikipedia (de): Suzuki SV 1000",
     "url": "https://de.wikipedia.org/wiki/Suzuki_SV_1000",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "suzuki-sv1000-2008",
-  "brand": "Suzuki",
-  "model": "SV1000",
-  "yearFrom": 2008,
-  "yearTo": 2009,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 996,
-   "cylinders": 2,
-   "powerKw": 78,
-   "weightKg": 215,
-   "wheelbaseMm": 1450
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },
@@ -2858,6 +2883,11 @@
    {
     "name": "Wikipedia (fr): Suzuki DL 650 V-Strom",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_DL_650_V-Strom",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki DL 650 V-Strom",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_DL_650_V-Strom",
     "license": "CC-BY-SA-4.0"
    }
   ]

@@ -89,9 +89,9 @@
    "powerKw": 66,
    "torqueNm": 92,
    "weightKg": 248,
+   "dryWeightKg": 240,
    "seatHeightMm": 780,
    "wheelbaseMm": 1490,
-   "tankL": 16.8,
    "co2GKm": 125,
    "consumptionL100Km": 5.4,
    "topSpeedKmh": 180,
@@ -486,50 +486,6 @@
   ]
  },
  {
-  "id": "honda-cb600f-hornet-2016",
-  "brand": "Honda",
-  "model": "CB600F Hornet",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 599,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 75,
-   "weightKg": 198,
-   "topSpeedKmh": 230,
-   "priceEur": 8999
-  },
-  "registrations": 7,
-  "photo": {
-   "file": "honda-cb600fhornet.webp",
-   "author": "Nacka78",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB600F_Hornet_1998_PC34.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Honda Hornet",
-    "url": "https://fr.wikipedia.org/wiki/Honda_Hornet",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "honda-cb650f-2014",
   "brand": "Honda",
   "model": "CB650F",
@@ -876,6 +832,9 @@
   "specs": {
    "displacementCc": 999,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 133,
    "weightKg": 210,
    "wheelbaseMm": 1410,
@@ -899,6 +858,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000RR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -913,6 +882,9 @@
   "specs": {
    "displacementCc": 1000,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 141,
    "weightKg": 195,
    "wheelbaseMm": 1405,
@@ -938,6 +910,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000RR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -952,6 +934,9 @@
   "specs": {
    "displacementCc": 1000,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 141,
    "weightKg": 194,
    "wheelbaseMm": 1410,
@@ -971,6 +956,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CBR1000RR",
+    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -988,11 +983,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 9.8,
-   "torqueNm": 10,
    "weightKg": 137,
    "seatHeightMm": 793,
    "wheelbaseMm": 1310,
-   "tankL": 13,
    "topSpeedKmh": 110,
    "priceEur": 3598
   },
@@ -1084,31 +1077,6 @@
    {
     "name": "Wikipedia (ja): ホンダ・CBR250R",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR250R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-cbr250r-2011-294cc",
-  "brand": "Honda",
-  "model": "CBR250R",
-  "yearFrom": 2011,
-  "yearTo": 2026,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293.52
-  },
-  "photo": {
-   "file": "honda-cbr250r-2011.webp",
-   "author": "Douglas Paul Perkins",
-   "license": "CC-BY-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR250R_2011_right.jpg"
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Honda CBR250R, CBR300R, and CB300F",
-    "url": "https://en.wikipedia.org/wiki/Honda_CBR250R%2C_CBR300R%2C_and_CB300F",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1296,11 +1264,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 88,
-   "torqueNm": 64,
    "weightKg": 194,
-   "seatHeightMm": 820,
    "wheelbaseMm": 1380,
-   "tankL": 18,
    "topSpeedKmh": 265,
    "priceEur": 13990
   },
@@ -1500,6 +1465,7 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 34,
    "torqueNm": 43.2,
    "weightKg": 191,
@@ -1531,6 +1497,11 @@
    {
     "name": "Wikipedia (en): Honda CMX500 Rebel",
     "url": "https://en.wikipedia.org/wiki/Honda_CMX500_Rebel",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CMX 500 Rebel",
+    "url": "https://de.wikipedia.org/wiki/Honda_CMX_500_Rebel",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1629,6 +1600,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 243,
    "seatHeightMm": 900,
@@ -1649,6 +1623,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CRF1000L",
+    "url": "https://en.wikipedia.org/wiki/Honda_CRF1000L",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CRF 1000 L Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_CRF_1000_L_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1721,6 +1705,9 @@
   "specs": {
    "displacementCc": 1084,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 75,
    "weightKg": 250,
    "seatHeightMm": 850,
@@ -1741,6 +1728,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CRF 1100 L Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_CRF_1100_L_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1866,11 +1858,6 @@
     "name": "Wikipedia (ja): ホンダ・CRF",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCRF",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/crf250l",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -1886,6 +1873,7 @@
    "displacementCc": 250,
    "cylinders": 1,
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 18.2,
    "weightKg": 146,
    "seatHeightMm": 875,
@@ -1919,9 +1907,9 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/crf250l-2017",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): Honda CRF 250 L",
+    "url": "https://de.wikipedia.org/wiki/Honda_CRF_250_L",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2179,6 +2167,7 @@
    "powerKw": 62,
    "weightKg": 338,
    "wheelbaseMm": 1650,
+   "tankL": 19.3,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 195,
@@ -2596,6 +2585,8 @@
   "specs": {
    "displacementCc": 1833,
    "cylinders": 6,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
    "powerKw": 93,
    "weightKg": 385,
    "wheelbaseMm": 1695,
@@ -2615,6 +2606,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Gold Wing",
+    "url": "https://en.wikipedia.org/wiki/Honda_Gold_Wing",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2898,7 +2894,7 @@
    "powerKw": 35,
    "torqueNm": 61,
    "weightKg": 215,
-   "seatHeightMm": 790,
+   "dryWeightKg": 196,
    "wheelbaseMm": 1530,
    "tankL": 14.1,
    "co2GKm": 86,
@@ -3094,7 +3090,8 @@
    "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 217,
-   "seatHeightMm": 790,
+   "dryWeightKg": 196,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1525,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
@@ -3123,11 +3120,6 @@
     "name": "Wikipedia (fr): Honda NC700",
     "url": "https://fr.wikipedia.org/wiki/Honda_NC700",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/nc750s-2017",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -3142,6 +3134,8 @@
   "specs": {
    "displacementCc": 745,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 227,
    "wheelbaseMm": 1520,
@@ -3167,6 +3161,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Honda NC700",
+    "url": "https://fr.wikipedia.org/wiki/Honda_NC700",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -3186,7 +3185,7 @@
    "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 220,
-   "seatHeightMm": 802,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1535,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
@@ -3215,11 +3214,6 @@
     "name": "Wikipedia (de): Honda NC 750 X",
     "url": "https://de.wikipedia.org/wiki/Honda_NC_750_X",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/nc750x",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -3818,6 +3812,11 @@
    {
     "name": "Wikipedia (en): Honda Crossrunner",
     "url": "https://en.wikipedia.org/wiki/Honda_Crossrunner",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda VFR 800 X Crossrunner",
+    "url": "https://de.wikipedia.org/wiki/Honda_VFR_800_X_Crossrunner",
     "license": "CC-BY-SA-4.0"
    },
    {

@@ -520,14 +520,19 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
-    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
+    "name": "Wikipedia (de): Kawasaki Ninja ZX-6R",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r-2026",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (es): Kawasaki Ninja ZX-6R",
+    "url": "https://es.wikipedia.org/wiki/Kawasaki_Ninja_ZX-6R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -590,12 +595,10 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 12.9,
-   "torqueNm": 19,
    "weightKg": 143,
    "dryWeightKg": 133,
    "seatHeightMm": 745,
    "wheelbaseMm": 1420,
-   "tankL": 12,
    "co2GKm": 58,
    "consumptionL100Km": 2.5,
    "topSpeedKmh": 113,

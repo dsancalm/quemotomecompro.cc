@@ -14,7 +14,6 @@
    "finalDrive": "chain",
    "powerKw": 20.3,
    "weightKg": 187,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1370,
    "co2GKm": 67,
    "consumptionL100Km": 2.9,
@@ -40,8 +39,8 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (de): Royal Enfield Bullet \"Classic\" 500",
-    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Bullet_%22Classic%22_500",
+    "name": "Wikipedia (de): Royal Enfield Bullet 500 EFI",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Bullet_500_EFI",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -246,9 +245,9 @@
    "finalDrive": "chain",
    "powerKw": 18.02,
    "weightKg": 192,
+   "dryWeightKg": 182,
    "seatHeightMm": 800,
    "wheelbaseMm": 1465,
-   "tankL": 17,
    "co2GKm": 74,
    "consumptionL100Km": 3.2,
    "topSpeedKmh": 127,
@@ -280,6 +279,11 @@
    {
     "name": "Wikipedia (fr): Royal Enfield Himalayan",
     "url": "https://fr.wikipedia.org/wiki/Royal_Enfield_Himalayan",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Royal Enfield Himalayan",
+    "url": "https://de.wikipedia.org/wiki/Royal_Enfield_Himalayan",
     "license": "CC-BY-SA-4.0"
    }
   ]

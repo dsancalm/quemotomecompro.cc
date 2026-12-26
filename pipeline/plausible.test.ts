@@ -31,6 +31,23 @@ describe('dropRowTypos', () => {
       ).not.toHaveProperty('wheelbaseMm');
   });
 
+  it('quita la distancia entre ejes que ni una Monkey tiene', () => {
+    const wheelbaseOf = (wheelbaseMm: number) =>
+      dropRowTypos(row({ displacementCc: 599, wheelbaseMm })).wheelbaseMm;
+    expect(wheelbaseOf(500)).toBeUndefined();
+    expect(wheelbaseOf(900)).toBe(900);
+  });
+
+  it('no publica un precio de Kawasaki de cuando unos iban sin impuestos', () => {
+    const priceOf = (extra: Partial<Observation>) =>
+      dropRowTypos(
+        row({ brand: 'KAWASAKI', year: 2014, priceEur: 7122, ...extra }),
+      ).priceEur;
+    expect(priceOf({})).toBeUndefined();
+    expect(priceOf({ year: 2017 })).toBe(7122);
+    expect(priceOf({ brand: 'YAMAHA' })).toBe(7122);
+  });
+
   it('no publica como kW los 15 CV de una 125 con límite A1', () => {
     const clean = dropRowTypos(row({ displacementCc: 125, powerKw: 15 }));
     expect(clean).not.toHaveProperty('powerKw');
@@ -58,6 +75,20 @@ describe('plausible', () => {
     // Una 450 de rally pesa 170 kg de verdad.
     const rally = { displacementCc: 449, weightKg: 170 };
     expect(plausible(rally, false, 'enduro')).toEqual(rally);
+  });
+
+  it('quita la velocidad que no cuadra con la potencia', () => {
+    const speedOf = (
+      topSpeedKmh: number,
+      powerKw: number,
+      category: 'custom' | 'sport',
+    ) => plausible({ topSpeedKmh, powerKw }, false, category).topSpeedKmh;
+    expect(speedOf(180, 33, 'custom')).toBeUndefined();
+    // Una deportiva carenada sí llega, con menos aire que frenar.
+    expect(speedOf(180, 33, 'sport')).toBe(180);
+    expect(speedOf(160, 33, 'custom')).toBe(160);
+    // Limitada para otro carnet.
+    expect(speedOf(80, 21, 'sport')).toBeUndefined();
   });
 
   it('no calcula un consumo de ciclomotor para una moto grande', () => {

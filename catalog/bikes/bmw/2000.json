@@ -693,6 +693,7 @@
    "displacementCc": 1170,
    "cylinders": 2,
    "engineLayout": "boxer",
+   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 77,
    "torqueNm": 101.7,
@@ -1334,6 +1335,7 @@
    "displacementCc": 1130,
    "cylinders": 2,
    "engineLayout": "boxer",
+   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 62,
    "torqueNm": 101.7,
@@ -1556,6 +1558,9 @@
   "specs": {
    "displacementCc": 1170,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 45,
    "weightKg": 263,
    "wheelbaseMm": 1650,
@@ -1567,6 +1572,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1200C",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1200C",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1200 C",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1200_C",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1948,7 +1963,6 @@
    "powerKw": 146,
    "torqueNm": 113,
    "weightKg": 204,
-   "dryWeightKg": 170,
    "seatHeightMm": 832,
    "wheelbaseMm": 1438,
    "tankL": 17,

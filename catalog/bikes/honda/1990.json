@@ -86,12 +86,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 42,
-   "torqueNm": 39.2,
    "weightKg": 175,
-   "dryWeightKg": 168,
-   "seatHeightMm": 775,
-   "wheelbaseMm": 1390,
-   "tankL": 11
+   "wheelbaseMm": 1390
   },
   "registrations": 574,
   "sources": [
@@ -232,7 +228,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 72,
-   "torqueNm": 84.3,
    "weightKg": 262,
    "dryWeightKg": 246,
    "seatHeightMm": 790,
@@ -592,6 +587,9 @@
   "specs": {
    "displacementCc": 747,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "air",
+   "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 217,
    "wheelbaseMm": 1500
@@ -608,6 +606,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CB750 and CR750",
+    "url": "https://en.wikipedia.org/wiki/Honda_CB750_and_CR750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Honda CB750",
+    "url": "https://es.wikipedia.org/wiki/Honda_CB750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・CB750",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCB750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -675,7 +688,6 @@
    "dryWeightKg": 232,
    "seatHeightMm": 780,
    "wheelbaseMm": 1500,
-   "tankL": 22,
    "topSpeedKmh": 235
   },
   "registrations": 824,
@@ -776,10 +788,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 121,
-   "weightKg": 251,
-   "seatHeightMm": 810,
+   "weightKg": 240,
    "wheelbaseMm": 1490,
-   "tankL": 22,
    "topSpeedKmh": 290
   },
   "registrations": 641,
@@ -832,10 +842,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 112,
-   "weightKg": 251,
-   "seatHeightMm": 810,
+   "weightKg": 260,
    "wheelbaseMm": 1490,
-   "tankL": 24,
    "topSpeedKmh": 290
   },
   "registrations": 624,
@@ -1051,10 +1059,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 91,
-   "weightKg": 206,
-   "seatHeightMm": 800,
+   "weightKg": 213,
    "wheelbaseMm": 1420,
-   "tankL": 18,
    "topSpeedKmh": 253
   },
   "registrations": 1419,
@@ -1097,10 +1103,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 94,
-   "weightKg": 200,
-   "seatHeightMm": 800,
+   "weightKg": 212,
    "wheelbaseMm": 1420,
-   "tankL": 18,
    "topSpeedKmh": 268
   },
   "registrations": 1412,
@@ -1194,6 +1198,7 @@
    "displacementCc": 747,
    "cylinders": 4,
    "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 59,
    "weightKg": 232,
    "wheelbaseMm": 1470
@@ -1357,6 +1362,11 @@
    {
     "name": "Wikipedia (en): Honda CN250",
     "url": "https://en.wikipedia.org/wiki/Honda_CN250",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CN 250 Helix",
+    "url": "https://de.wikipedia.org/wiki/Honda_CN_250_Helix",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1655,9 +1665,7 @@
    "cooling": "liquid",
    "finalDrive": "belt",
    "powerKw": 14,
-   "torqueNm": 23.5,
-   "weightKg": 162,
-   "dryWeightKg": 149,
+   "weightKg": 157,
    "seatHeightMm": 725,
    "wheelbaseMm": 1450,
    "tankL": 12,
@@ -1767,6 +1775,11 @@
    {
     "name": "Wikipedia (de): Honda GB 500 Clubman",
     "url": "https://de.wikipedia.org/wiki/Honda_GB_500_Clubman",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・GB",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBGB",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1891,7 +1904,6 @@
    "dryWeightKg": 300,
    "seatHeightMm": 735,
    "wheelbaseMm": 1690,
-   "tankL": 20,
    "topSpeedKmh": 180
   },
   "registrations": 455,
@@ -2180,8 +2192,7 @@
    "finalDrive": "chain",
    "powerKw": 21,
    "weightKg": 134,
-   "wheelbaseMm": 1360,
-   "topSpeedKmh": 80
+   "wheelbaseMm": 1360
   },
   "registrations": 5,
   "photo": {
@@ -2306,13 +2317,14 @@
    "displacementCc": 249,
    "cylinders": 2,
    "engineLayout": "v",
+   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 34,
-   "torqueNm": 35.3,
-   "weightKg": 157,
-   "seatHeightMm": 770,
+   "weightKg": 150,
+   "dryWeightKg": 132,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1360,
-   "tankL": 16,
+   "tankL": 17.2,
    "priceEur": 5199
   },
   "registrations": 34,
@@ -2329,8 +2341,13 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Honda NSR250",
-    "url": "https://en.wikipedia.org/wiki/Honda_NSR250",
+    "name": "Wikipedia (en): Honda NSR250R",
+    "url": "https://en.wikipedia.org/wiki/Honda_NSR250R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NSR 250",
+    "url": "https://de.wikipedia.org/wiki/Honda_NSR_250",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -3126,6 +3143,7 @@
   "model": "VF1100S Sabre",
   "yearFrom": 1990,
   "yearTo": 1991,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1098,
@@ -3250,6 +3268,7 @@
   "specs": {
    "displacementCc": 748,
    "cylinders": 4,
+   "finalDrive": "shaft",
    "weightKg": 251,
    "wheelbaseMm": 1660,
    "topSpeedKmh": 204
@@ -3266,6 +3285,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda Magna",
+    "url": "https://en.wikipedia.org/wiki/Honda_Magna",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -3335,11 +3359,8 @@
    "engineLayout": "v",
    "finalDrive": "chain",
    "powerKw": 45,
-   "torqueNm": 39.2,
-   "weightKg": 182,
-   "seatHeightMm": 755,
+   "weightKg": 192,
    "wheelbaseMm": 1370,
-   "tankL": 15,
    "topSpeedKmh": 195
   },
   "registrations": 119,
@@ -3377,11 +3398,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 74,
-   "torqueNm": 64.7,
-   "weightKg": 246,
-   "seatHeightMm": 800,
+   "weightKg": 226,
    "wheelbaseMm": 1470,
-   "tankL": 18,
    "topSpeedKmh": 239
   },
   "registrations": 2762,
@@ -3457,6 +3475,11 @@
    {
     "name": "Wikipedia (de): Honda VFR 750 R",
     "url": "https://de.wikipedia.org/wiki/Honda_VFR_750_R",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ホンダ・VFR",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBVFR",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -3538,11 +3561,8 @@
    "engineLayout": "v",
    "finalDrive": "chain",
    "powerKw": 24,
-   "torqueNm": 34.3,
-   "weightKg": 205,
-   "seatHeightMm": 770,
-   "wheelbaseMm": 1510,
-   "tankL": 11
+   "weightKg": 172,
+   "wheelbaseMm": 1510
   },
   "registrations": 7,
   "sources": [
@@ -4024,7 +4044,7 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 78,
+   "powerKw": 81,
    "torqueNm": 88,
    "weightKg": 214,
    "dryWeightKg": 193,
@@ -4346,7 +4366,6 @@
    "powerKw": 69,
    "torqueNm": 98,
    "weightKg": 277,
-   "dryWeightKg": 244,
    "seatHeightMm": 838,
    "wheelbaseMm": 1560,
    "topSpeedKmh": 200,

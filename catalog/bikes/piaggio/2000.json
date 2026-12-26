@@ -757,42 +757,6 @@
   ]
  },
  {
-  "id": "piaggio-x9-2001",
-  "brand": "Piaggio",
-  "model": "X9",
-  "yearFrom": 2001,
-  "yearTo": 2006,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "powerKw": 11,
-   "weightKg": 179,
-   "wheelbaseMm": 1500
-  },
-  "registrations": 5,
-  "photo": {
-   "file": "piaggio-x9.webp",
-   "author": "@markheybo",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_X9.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Piaggio X9",
-    "url": "https://en.wikipedia.org/wiki/Piaggio_X9",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "piaggio-x9-500-2001",
   "brand": "Piaggio",
   "model": "X9 500",
@@ -1004,8 +968,7 @@
    "cylinders": 1,
    "powerKw": 15,
    "weightKg": 94,
-   "wheelbaseMm": 1200,
-   "topSpeedKmh": 45
+   "wheelbaseMm": 1200
   },
   "registrations": 21,
   "photo": {
@@ -1128,8 +1091,7 @@
    "cylinders": 1,
    "powerKw": 12,
    "weightKg": 101,
-   "wheelbaseMm": 1210,
-   "topSpeedKmh": 45
+   "wheelbaseMm": 1210
   },
   "registrations": 22,
   "photo": {
@@ -1158,8 +1120,7 @@
    "displacementCc": 49,
    "cylinders": 1,
    "weightKg": 86,
-   "wheelbaseMm": 1180,
-   "topSpeedKmh": 45
+   "wheelbaseMm": 1180
   },
   "registrations": 8,
   "photo": {

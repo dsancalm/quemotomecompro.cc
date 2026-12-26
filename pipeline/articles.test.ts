@@ -84,6 +84,63 @@ describe('dataFor', () => {
     expect(found[0]?.article.yearFrom).toBe(1998);
   });
 
+  it('lo que no cambia lo hereda del modelo del que deriva, y sus cifras no', () => {
+    expect(specsFrom(article({}), 'YZF-R1 SP GT')).toEqual({
+      cooling: 'liquid',
+    });
+  });
+
+  it('no hereda del nombre de una familia que ha tenido varios motores', () => {
+    const family = article({ names: ['Yamaha Tracer'] });
+    expect(specsFrom(family, 'Tracer 9 GT')).toBeUndefined();
+  });
+
+  it('el nombre que solo dice el texto del artículo también vale', () => {
+    const explorer = article({
+      title: 'Triumph Tiger Explorer',
+      brand: 'Triumph',
+      names: ['Triumph Tiger Explorer'],
+      specs: { finalDrive: 'shaft' },
+    });
+    const model = { brand: 'Triumph', name: 'Tiger 1200 XR' };
+    const found = articlesFor(indexArticles([explorer]), model);
+    expect(dataFor(bike, found)[0]?.specs).toEqual({ finalDrive: 'shaft' });
+  });
+
+  it('de la Wikipedia japonesa no toma las cifras de cuando limitaban la potencia', () => {
+    const japanese = article({ language: 'ja' });
+    expect(specsFrom(japanese)).toEqual({ cooling: 'liquid' });
+    const modern = { yearFrom: 2014, yearTo: 2016 };
+    const [found] = dataFor(
+      { ...bike, ...modern },
+      articlesFor(indexArticles([{ ...japanese, ...modern }]), {
+        brand: 'Yamaha',
+        name: 'YZF-R1',
+      }),
+    );
+    expect(found?.specs).toHaveProperty('seatHeightMm', 813);
+  });
+
+  it('un artículo con un solo año dice cuándo se presentó, no cuándo acabó', () => {
+    const presented = article({ yearFrom: 1998, yearTo: 1998 });
+    expect(specsFrom(presented)).toHaveProperty('seatHeightMm');
+    // La KTM 250 de 1984 era de aire y con otro motor.
+    const old = { ...presented, yearFrom: 1984, yearTo: 1984 };
+    expect(specsFrom({ ...old, displacementCc: 975 })).toBeUndefined();
+    expect(specsFrom(old)).toEqual({ cooling: 'liquid' });
+  });
+
+  it('completa la ficha de unos años con la de toda la serie del mismo artículo', () => {
+    const series = article({ yearFrom: 1990, yearTo: 2010 });
+    const years = article({ specs: { seatHeightMm: 820 } });
+    const model = { brand: 'Yamaha', name: 'YZF-R1' };
+    const found = articlesFor(indexArticles([years, series]), model);
+    expect(dataFor(bike, found)[0]?.specs).toEqual({
+      seatHeightMm: 820,
+      cooling: 'liquid',
+    });
+  });
+
   it('un artículo sin año final no describe la moto de años después', () => {
     const { yearTo: _, ...open } = article({ yearFrom: 1993 });
     expect(specsFrom(open)).toEqual({ cooling: 'liquid' });

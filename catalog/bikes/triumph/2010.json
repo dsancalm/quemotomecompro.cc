@@ -139,6 +139,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 56.6,
    "weightKg": 249,
    "wheelbaseMm": 1510,
@@ -158,6 +160,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Bonneville Bobber",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_Bobber",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -276,9 +283,8 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 59,
-   "torqueNm": 97.6,
    "weightKg": 243,
-   "seatHeightMm": 790,
+   "seatHeightMm": 785,
    "wheelbaseMm": 1450,
    "co2GKm": 103,
    "consumptionL100Km": 4.5,
@@ -312,11 +318,6 @@
     "name": "Wikipedia (de): Triumph Bonneville T120",
     "url": "https://de.wikipedia.org/wiki/Triumph_Bonneville_T120",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/triumph/bonneville-t120",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -386,6 +387,9 @@
   "specs": {
    "displacementCc": 675,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 186,
    "wheelbaseMm": 1420,
@@ -398,6 +402,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 675",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Daytona 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 675",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -412,6 +431,9 @@
   "specs": {
    "displacementCc": 675,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 94,
    "weightKg": 184,
    "wheelbaseMm": 1380,
@@ -431,6 +453,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Daytona 675",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Daytona 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Triumph Daytona 675",
+    "url": "https://es.wikipedia.org/wiki/Triumph_Daytona_675",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -445,6 +482,9 @@
   "specs": {
    "displacementCc": 2458,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 122.8,
    "weightKg": 320,
    "wheelbaseMm": 1675,
@@ -464,6 +504,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket 3",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -478,6 +528,9 @@
   "specs": {
    "displacementCc": 2458,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 122.8,
    "weightKg": 317,
    "wheelbaseMm": 1675,
@@ -503,6 +556,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket 3",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_3",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -575,6 +638,9 @@
   "specs": {
    "displacementCc": 2294,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 123,
    "weightKg": 367,
    "wheelbaseMm": 1700,
@@ -592,6 +658,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -606,6 +687,9 @@
   "specs": {
    "displacementCc": 2294,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 108.5,
    "weightKg": 367,
    "wheelbaseMm": 1695,
@@ -631,6 +715,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -798,75 +897,6 @@
   "brand": "Triumph",
   "model": "Speed Triple R",
   "yearFrom": 2012,
-  "yearTo": 2013,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1050,
-   "cylinders": 3,
-   "powerKw": 99.3,
-   "weightKg": 212,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 248,
-   "priceEur": 17290
-  },
-  "registrations": 64,
-  "photo": {
-   "file": "triumph-speedtripler.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Speed_Triple_R_-_001.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "triumph-speed-triple-r-2014",
-  "brand": "Triumph",
-  "model": "Speed Triple R",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1050,
-   "cylinders": 3,
-   "powerKw": 78.1,
-   "weightKg": 212,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 248,
-   "priceEur": 16190
-  },
-  "registrations": 45,
-  "photo": {
-   "file": "triumph-speedtripler.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Speed_Triple_R_-_001.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "triumph-speed-triple-r-2016",
-  "brand": "Triumph",
-  "model": "Speed Triple R",
-  "yearFrom": 2016,
   "yearTo": 2019,
   "category": "naked",
   "fuel": "gasoline",
@@ -875,13 +905,13 @@
    "cylinders": 3,
    "powerKw": 103,
    "weightKg": 216,
-   "wheelbaseMm": 1450,
+   "wheelbaseMm": 1445,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 250,
-   "priceEur": 16400
+   "priceEur": 16800
   },
-  "registrations": 176,
+  "registrations": 285,
   "photo": {
    "file": "triumph-speedtripler.webp",
    "author": "Thesupermat",
@@ -912,6 +942,8 @@
   "specs": {
    "displacementCc": 1050,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 110,
    "weightKg": 208,
    "wheelbaseMm": 1445,
@@ -937,6 +969,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Triple",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Triple",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -951,6 +988,8 @@
   "specs": {
    "displacementCc": 1050,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 103,
    "weightKg": 216,
    "wheelbaseMm": 1450,
@@ -970,6 +1009,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Triple",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Triple",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -984,6 +1028,8 @@
   "specs": {
    "displacementCc": 1050,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 110,
    "weightKg": 211,
    "wheelbaseMm": 1450,
@@ -1003,6 +1049,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Speed Triple",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Speed_Triple",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1289,6 +1340,11 @@
     "name": "Wikipedia (fr): Triumph Street Triple",
     "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Triple 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Triple_675",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1393,6 +1449,9 @@
   "specs": {
    "displacementCc": 675,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 78.1,
    "weightKg": 182,
    "wheelbaseMm": 1480,
@@ -1405,6 +1464,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Street Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Triple 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Triple_675",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1419,6 +1488,9 @@
   "specs": {
    "displacementCc": 675,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 78.1,
    "weightKg": 182,
    "wheelbaseMm": 1410,
@@ -1438,6 +1510,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Street Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Triple 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Triple_675",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1446,22 +1528,22 @@
   "brand": "Triumph",
   "model": "Street Triple S",
   "yearFrom": 2017,
-  "yearTo": 2019,
+  "yearTo": 2020,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 660,
+   "displacementCc": 765,
    "cylinders": 3,
-   "powerKw": 35,
+   "powerKw": 83.1,
    "weightKg": 187,
    "seatHeightMm": 810,
    "wheelbaseMm": 1410,
-   "co2GKm": 105,
-   "consumptionL100Km": 4.6,
-   "topSpeedKmh": 182,
-   "priceEur": 10200
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
+   "topSpeedKmh": 241,
+   "priceEur": 10425
   },
-  "registrations": 542,
+  "registrations": 108,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1481,25 +1563,25 @@
   ]
  },
  {
-  "id": "triumph-street-triple-s-2017-765cc",
+  "id": "triumph-street-triple-s-a2-2017",
   "brand": "Triumph",
-  "model": "Street Triple S",
+  "model": "Street Triple S A2",
   "yearFrom": 2017,
-  "yearTo": 2020,
+  "yearTo": 2019,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 765,
+   "displacementCc": 660,
    "cylinders": 3,
-   "powerKw": 83.1,
+   "powerKw": 35,
    "weightKg": 187,
    "wheelbaseMm": 1410,
-   "co2GKm": 112,
-   "consumptionL100Km": 4.9,
-   "topSpeedKmh": 241,
-   "priceEur": 10425
+   "co2GKm": 105,
+   "consumptionL100Km": 4.6,
+   "topSpeedKmh": 182,
+   "priceEur": 10200
   },
-  "registrations": 108,
+  "registrations": 542,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1529,6 +1611,7 @@
    "powerKw": 40.44,
    "torqueNm": 80,
    "weightKg": 215,
+   "seatHeightMm": 750,
    "wheelbaseMm": 1415,
    "tankL": 12,
    "co2GKm": 87,
@@ -1578,10 +1661,11 @@
    "displacementCc": 900,
    "cylinders": 2,
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 47.8,
    "torqueNm": 80,
    "weightKg": 215,
-   "seatHeightMm": 760,
+   "seatHeightMm": 750,
    "wheelbaseMm": 1415,
    "tankL": 12,
    "co2GKm": 89,
@@ -1613,9 +1697,9 @@
     "license": "CC-BY-SA-4.0"
    },
    {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/triumph/street-twin-2019",
-    "license": "Cita con enlace"
+    "name": "Wikipedia (de): Triumph Street Twin",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Twin",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1685,6 +1769,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 71.5,
    "weightKg": 222,
    "seatHeightMm": 810,
@@ -1713,6 +1799,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (de): Triumph Thruxton 1200",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Thruxton_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/thruxton-1200-r",
     "license": "Cita con enlace"
@@ -1730,6 +1821,8 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 80,
    "weightKg": 216,
    "wheelbaseMm": 1405,
@@ -1749,6 +1842,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Thruxton 1200",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Thruxton_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1763,6 +1861,7 @@
   "specs": {
    "displacementCc": 1700,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 69,
    "weightKg": 348,
    "wheelbaseMm": 1660,
@@ -1780,6 +1879,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird (2009)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_(2009)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1794,6 +1898,7 @@
   "specs": {
    "displacementCc": 1700,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 72.1,
    "weightKg": 380,
    "wheelbaseMm": 1664,
@@ -1813,6 +1918,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird (2009)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_(2009)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1827,6 +1937,7 @@
   "specs": {
    "displacementCc": 1700,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 72.1,
    "weightKg": 339,
    "wheelbaseMm": 1615,
@@ -1846,6 +1957,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird (2009)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_(2009)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1860,6 +1976,7 @@
   "specs": {
    "displacementCc": 1700,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 72,
    "weightKg": 339,
    "wheelbaseMm": 1620,
@@ -1879,6 +1996,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird (2009)",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_(2009)",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1942,6 +2064,9 @@
   "specs": {
    "displacementCc": 1215,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 103.8,
    "weightKg": 265,
    "seatHeightMm": 835,
@@ -1970,6 +2095,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Triumph Tiger Explorer",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-xc-2018",
     "license": "Cita con enlace"
@@ -1987,6 +2117,9 @@
   "specs": {
    "displacementCc": 1215,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 103.8,
    "weightKg": 265,
    "seatHeightMm": 835,
@@ -2013,6 +2146,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger Explorer",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -2176,6 +2314,8 @@
   "specs": {
    "displacementCc": 800,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 70,
    "weightKg": 222,
    "seatHeightMm": 810,
@@ -2196,6 +2336,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger 800",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger 800",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_800",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -2220,8 +2370,10 @@
    "finalDrive": "shaft",
    "powerKw": 100.74,
    "weightKg": 259,
+   "dryWeightKg": 242,
    "seatHeightMm": 840,
    "wheelbaseMm": 1530,
+   "tankL": 20,
    "topSpeedKmh": 210,
    "priceEur": 16888
   },
@@ -2266,6 +2418,9 @@
   "specs": {
    "displacementCc": 1215,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 102.4,
    "weightKg": 270,
    "seatHeightMm": 837,
@@ -2288,6 +2443,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Triumph Tiger Explorer",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger Explorer",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/tiger-explorer-xc",
     "license": "Cita con enlace"
@@ -2305,6 +2470,9 @@
   "specs": {
    "displacementCc": 1215,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 102.4,
    "weightKg": 270,
    "seatHeightMm": 837,
@@ -2325,6 +2493,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Tiger Explorer",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Tiger Explorer",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Tiger_Explorer",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -2422,8 +2600,12 @@
   "specs": {
    "displacementCc": 1215,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 98.5,
    "weightKg": 315,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1542,
    "co2GKm": 146,
    "consumptionL100Km": 6.3,
@@ -2447,6 +2629,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Trophy SE",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Trophy_SE",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

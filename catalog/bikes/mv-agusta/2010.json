@@ -143,6 +143,7 @@
    "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 184,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1380,
    "topSpeedKmh": 245,
    "priceEur": 11690
@@ -193,6 +194,7 @@
    "finalDrive": "chain",
    "powerKw": 81,
    "weightKg": 199,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1400,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
@@ -218,6 +220,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (de): MV Agusta Brutale 800",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_Brutale_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (fr): MV Agusta Brutale",
     "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Brutale",
     "license": "CC-BY-SA-4.0"
@@ -235,6 +242,9 @@
   "specs": {
    "displacementCc": 798,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 103,
    "weightKg": 184,
    "wheelbaseMm": 1380,
@@ -254,6 +264,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta Brutale 800",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_Brutale_800",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -268,6 +283,9 @@
   "specs": {
    "displacementCc": 798,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 103,
    "weightKg": 199,
    "wheelbaseMm": 1400,
@@ -287,6 +305,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta Brutale 800",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_Brutale_800",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -531,6 +554,7 @@
    "dryWeightKg": 173,
    "seatHeightMm": 805,
    "wheelbaseMm": 1380,
+   "tankL": 16,
    "topSpeedKmh": 260,
    "priceEur": 13989
   },
@@ -545,6 +569,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): MV Agusta F3",
+    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_F3",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Wikipedia (de): MV Agusta F3",
@@ -614,6 +643,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 798,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 108,
    "weightKg": 199,
    "wheelbaseMm": 1380,
@@ -626,6 +657,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta F3 series",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_F3_series",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -957,6 +993,9 @@
   "specs": {
    "displacementCc": 798,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 81,
    "weightKg": 237,
    "wheelbaseMm": 1445,
@@ -982,6 +1021,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Turismo Veloce",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): MV Agusta Turismo Veloce 800",
+    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce_800",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -995,6 +1044,9 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 798,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 81,
    "weightKg": 228,
    "wheelbaseMm": 1445,
@@ -1007,6 +1059,16 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (en): MV Agusta Turismo Veloce",
+    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): MV Agusta Turismo Veloce 800",
+    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce_800",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

@@ -10,9 +10,14 @@
   "specs": {
    "displacementCc": 1043,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 104.5,
    "weightKg": 193,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1390,
+   "tankL": 19,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 249,
@@ -35,6 +40,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota KB4",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_KB4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -49,9 +59,14 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 147.1,
    "weightKg": 233,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1460,
+   "tankL": 22,
    "topSpeedKmh": 267,
    "priceEur": 46977
   },
@@ -67,6 +82,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota Tera",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_Tera",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

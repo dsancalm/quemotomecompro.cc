@@ -80,7 +80,9 @@
    "displacementCc": 346,
    "powerKw": 21.2,
    "weightKg": 279,
+   "dryWeightKg": 257,
    "wheelbaseMm": 1580,
+   "tankL": 15,
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
@@ -90,6 +92,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Quadro 4",
+    "url": "https://fr.wikipedia.org/wiki/Quadro_4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -105,7 +112,9 @@
    "displacementCc": 346,
    "powerKw": 22.9,
    "weightKg": 281,
+   "dryWeightKg": 257,
    "wheelbaseMm": 1580,
+   "tankL": 15,
    "co2GKm": 105,
    "consumptionL100Km": 4.6
   },
@@ -115,6 +124,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Quadro 4",
+    "url": "https://fr.wikipedia.org/wiki/Quadro_4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

@@ -1,10 +1,10 @@
 import type { Bike, Specs } from '../src/catalog/schema.ts';
+import { SPEC_KEYS } from '../src/catalog/specs.ts';
 import {
   type ArticleIndex,
   articlesFor,
   dataFor,
   indexArticles,
-  LASTING,
 } from './articles.ts';
 import { type Generation, sameEngine, toGenerations } from './generations.ts';
 import {
@@ -55,6 +55,8 @@ const RELIABLE_WEIGHT = 2005;
 
 /** Con menos parte de las unidades, un motor que no cuadra con el nombre es una errata. */
 const ODD_ENGINE = 0.1;
+/** Ni con tan pocas, aunque la moto también sea rara. */
+const ODD_UNITS = 9;
 /** Lo que suma el conductor en un peso anotado con él encima. */
 const RIDER_KG = { min: 65, max: 90 };
 /** En una grande, solo los 75 kg de la norma: otra versión también puede pesar más. */
@@ -65,13 +67,18 @@ function withoutOddities(
   name: string,
   generations: Generation[],
 ): Generation[] {
-  const nominal = Number(name.match(/\d{2,4}/)?.[0]);
+  const number = name.match(/\d{2,4}/)?.[0];
+  // Las BMW antiguas llevan la décima parte: «R 80» es de 800.
+  const nominal =
+    Number(number) *
+    (/^R \d{2,3}\b/.test(name) && Number(number) <= 100 ? 10 : 1);
   const units = Map.groupBy(generations, (g) => g.measures.displacementCc ?? 0);
   const [main = 0, most = []] =
     [...units].sort(([, a], [, b]) => sum(b) - sum(a))[0] ?? [];
   const isOdd = ({ measures, units }: Generation) => {
     const cc = measures.displacementCc;
-    if (!cc || !main || units > sum(most) * ODD_ENGINE) return false;
+    if (!cc || !main) return false;
+    if (units > Math.max(sum(most) * ODD_ENGINE, ODD_UNITS)) return false;
     const isHalf = Math.abs(cc * 2 - main) <= main * 0.015;
     return isHalf || (isNominal(nominal, main) && !isNominal(nominal, cc));
   };
@@ -93,6 +100,26 @@ function withoutOddities(
   });
 }
 
+/** Lo que separa dos medidas de la misma moto por el redondeo o las unidades. */
+const SAME_VALUE = 1.05;
+const isSame = (a: unknown, b: unknown) =>
+  typeof a === 'number' && typeof b === 'number'
+    ? Math.max(a, b) <= Math.min(a, b) * SAME_VALUE
+    : a === b;
+
+/** Lo que dice la mayoría de los idiomas: si dos se contradicen, ninguno es de fiar. */
+function agreed(descriptions: Specs[]): Specs {
+  return Object.fromEntries(
+    SPEC_KEYS.flatMap((name) => {
+      const values = descriptions.flatMap((specs) => specs[name] ?? []);
+      const value = values.find(
+        (a) => values.filter((b) => isSame(a, b)).length * 2 > values.length,
+      );
+      return value === undefined ? [] : [[name, value]];
+    }),
+  );
+}
+
 function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
   const minimum = model.known ? MIN_UNITS.known : MIN_UNITS.unknown;
   const articles = articlesFor(index, model);
@@ -102,16 +129,7 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
       const matching = dataFor({ yearFrom, yearTo, specs: measures }, articles);
       const categorized = matching.find(({ article }) => article.category);
       const category = model.category ?? categorized?.article.category;
-      const described: Specs = Object.assign(
-        {},
-        ...matching.toReversed().map(({ specs }) => specs),
-      );
-      // Si dos idiomas se contradicen, ninguno es de fiar.
-      for (const name of LASTING)
-        if (
-          new Set(matching.flatMap(({ specs }) => specs[name] ?? [])).size > 1
-        )
-          delete described[name];
+      const described = agreed(matching.map(({ specs }) => specs));
       if (described.weightKg && yearFrom < RELIABLE_WEIGHT)
         delete measures.weightKg;
       const registries = new Set(
@@ -149,6 +167,17 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
     });
 }
 
+/** Los nombres sin regla quedan en mayúsculas; el artículo sabe cómo se escriben. */
+function nameOf(brand: string, text: string, year: number, cc?: number) {
+  const { name, known, category } = resolveModel(brand, text, year, cc);
+  const nominal = Number(name.match(/\b\d{3,4}$/)?.[0]);
+  const contradicts = nominal && cc && !isNominal(nominal, cc);
+  return {
+    name: known && !contradicts ? name : withoutBrand(brand, text),
+    category,
+  };
+}
+
 /** Modelos que no se matricularon ni en España ni en Países Bajos. */
 function fromArticle(article: Article): Bike[] {
   const { brand, yearFrom, yearTo = LAST_YEAR, displacementCc } = article;
@@ -156,13 +185,19 @@ function fromArticle(article: Article): Bike[] {
   if (article.language !== 'en') return [];
   if (!brand || !title || !yearFrom || yearTo < FIRST_YEAR) return [];
   if (yearFrom > LAST_YEAR) return [];
-  const model = resolveModel(brand, title, yearFrom);
-  // Los nombres sin regla quedan en mayúsculas; el artículo sabe cómo se escriben.
-  const nominal = Number(model.name.match(/\b\d{3,4}$/)?.[0]);
-  const contradicts =
-    nominal && displacementCc && !isNominal(nominal, displacementCc);
-  const name =
-    model.known && !contradicts ? model.name : withoutBrand(brand, title);
+  // «SR400 & SR500» con 499 cc describe la segunda: el nombre lo dice la cilindrada.
+  const model = [...article.names, ...title.split(' & ')]
+    .map((text) => nameOf(brand, text, yearFrom, displacementCc))
+    .find(({ name }, i) => {
+      const nominal = Number(name.match(/\d{3,4}(?=\D*$)/)?.[0]);
+      if (!nominal || !displacementCc) return i === 0;
+      return (
+        isNominal(nominal, displacementCc) ||
+        sameEngine(nominal, displacementCc)
+      );
+    });
+  if (!model) return [];
+  const { name } = model;
   // «Shadow V-twin/ NC26 200cc/ Steed» son varias motos en una ficha.
   if (/\/ /.test(name)) return [];
   const category = model.category ?? article.category;
@@ -220,9 +255,15 @@ export function toBikes(
         sameEngine(specs.displacementCc, bike.specs.displacementCc),
     );
   };
+  // La Karizma ZMR tiene dos artículos con la misma ficha.
+  const seen = new Set<string>();
+  const isRepeated = ({ brand, yearFrom, yearTo, specs }: Bike) => {
+    const key = JSON.stringify([brand, yearFrom, yearTo, specs]);
+    return seen.has(key) || !seen.add(key);
+  };
   const elsewhere = articles
     .flatMap(fromArticle)
-    .filter((bike) => !isRegistered(bike));
+    .filter((bike) => !isRegistered(bike) && !isRepeated(bike));
   return withUniqueIds(
     [...registered, ...elsewhere].filter(
       ({ specs }) => Object.keys(specs).length,

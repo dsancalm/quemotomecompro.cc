@@ -36,8 +36,7 @@
    "powerKw": 103,
    "weightKg": 205,
    "wheelbaseMm": 1450,
-   "topSpeedKmh": 250,
-   "priceEur": 7990
+   "topSpeedKmh": 250
   },
   "registrations": 155,
   "photo": {
@@ -65,8 +64,10 @@
   "specs": {
    "displacementCc": 1187,
    "cylinders": 2,
+   "finalDrive": "chain",
    "powerKw": 87,
    "weightKg": 217,
+   "seatHeightMm": 875,
    "wheelbaseMm": 1490,
    "topSpeedKmh": 210,
    "priceEur": 14989
@@ -83,6 +84,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Morini Granpasso 1200",
+    "url": "https://de.wikipedia.org/wiki/Moto_Morini_Granpasso_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

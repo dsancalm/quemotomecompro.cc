@@ -284,6 +284,60 @@ describe('toBikes', () => {
     expect(bike?.specs).toHaveProperty('finalDrive', 'chain');
   });
 
+  it('entre tres idiomas vale lo que dicen dos', () => {
+    const inLanguage = (language: Article['language'], tankL: number) =>
+      article({ language, yearFrom: 2020, specs: { tankL } });
+    const tankOf = (articles: Article[]) =>
+      toBikes({ dgt: [row()], rdw: [] }, articles)[0]?.specs.tankL;
+    const two = [inLanguage('en', 17), inLanguage('de', 15)];
+    expect(tankOf(two)).toBeUndefined();
+    expect(tankOf([...two, inLanguage('fr', 15)])).toBe(15);
+    // El redondeo no es una contradicción.
+    expect(tankOf([inLanguage('en', 17), inLanguage('de', 16.8)])).toBe(17);
+  });
+
+  it('una R 80 no se queda con el motor de la R 100', () => {
+    const bmw = { brand: 'BMW', model: 'R 80 GS', year: 1991 };
+    const bikes = toBikes(
+      {
+        dgt: [],
+        rdw: [
+          row({ ...bmw, displacementCc: 797 }),
+          row({ ...bmw, displacementCc: 980, units: 3 }),
+        ],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([797]);
+  });
+
+  it('un artículo con dos motos da nombre a la de su cilindrada', () => {
+    const yamaha = {
+      title: 'Yamaha SR400 & SR500',
+      brand: 'Yamaha',
+      names: ['Yamaha SR400 & SR500'],
+      yearFrom: 1990,
+      specs: { cooling: 'air' as const },
+    };
+    const namesOf = (displacementCc: number) =>
+      toBikes(none, [article({ ...yamaha, displacementCc })]).map(
+        ({ model }) => model,
+      );
+    expect(namesOf(499)).toEqual(['SR500']);
+    expect(namesOf(293)).toEqual([]);
+  });
+
+  it('no repite la moto que tiene dos artículos con la misma ficha', () => {
+    const karizma = (title: string) =>
+      article({ title, brand: 'Hero', names: [title], displacementCc: 223 });
+    expect(
+      toBikes(none, [
+        karizma('Hero Karizma ZMR'),
+        karizma('Hero Honda Karizma ZMR'),
+      ]),
+    ).toHaveLength(1);
+  });
+
   it('no publica una moto sin nombre ni una ficha sin datos', () => {
     const rows = [row({ model: 'N/A' }), row({ model: '---' })];
     const empty = article({ names: ['Bajaj Kub'], brand: 'Bajaj', specs: {} });

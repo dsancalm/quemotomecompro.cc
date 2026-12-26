@@ -16,7 +16,6 @@
    "powerKw": 54,
    "weightKg": 230,
    "dryWeightKg": 220,
-   "seatHeightMm": 750,
    "wheelbaseMm": 1520,
    "tankL": 15,
    "topSpeedKmh": 179
@@ -749,6 +748,7 @@
   "specs": {
    "displacementCc": 885,
    "cylinders": 3,
+   "finalDrive": "chain",
    "powerKw": 51,
    "weightKg": 243,
    "wheelbaseMm": 1520,
@@ -760,6 +760,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_900",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -774,6 +779,7 @@
   "specs": {
    "displacementCc": 885,
    "cylinders": 3,
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 240,
    "wheelbaseMm": 1540
@@ -784,6 +790,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Thunderbird 900",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Thunderbird_900",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

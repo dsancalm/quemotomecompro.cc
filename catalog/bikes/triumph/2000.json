@@ -72,8 +72,7 @@
    "cylinders": 2,
    "powerKw": 45,
    "weightKg": 249,
-   "wheelbaseMm": 1650,
-   "topSpeedKmh": 195
+   "wheelbaseMm": 1650
   },
   "registrations": 50,
   "photo": {
@@ -177,11 +176,11 @@
   "specs": {
    "displacementCc": 790,
    "cylinders": 2,
-   "engineLayout": "inline",
-   "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 45,
+   "torqueNm": 59.7,
    "weightKg": 230,
+   "dryWeightKg": 205,
    "seatHeightMm": 770,
    "wheelbaseMm": 1500,
    "tankL": 17,
@@ -201,8 +200,8 @@
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Triumph Bonneville",
-    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville",
+    "name": "Wikipedia (en): Triumph Bonneville 790",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Bonneville_790",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -612,7 +611,6 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "powerKw": 108,
-   "torqueNm": 89.5,
    "weightKg": 219,
    "dryWeightKg": 205,
    "seatHeightMm": 815,
@@ -755,6 +753,9 @@
   "specs": {
    "displacementCc": 2294,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 103,
    "weightKg": 350,
    "wheelbaseMm": 1700,
@@ -774,6 +775,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -788,6 +804,9 @@
   "specs": {
    "displacementCc": 2294,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 78,
    "weightKg": 395,
    "wheelbaseMm": 1710,
@@ -813,6 +832,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Triumph Rocket III",
+    "url": "https://en.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Rocket III",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Rocket III",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Rocket_III",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -883,7 +917,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 72,
-   "torqueNm": 55.6,
    "weightKg": 204,
    "dryWeightKg": 170,
    "seatHeightMm": 810,
@@ -1140,6 +1173,9 @@
   "specs": {
    "displacementCc": 955,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 79,
    "weightKg": 237,
    "wheelbaseMm": 1480,
@@ -1157,6 +1193,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Sprint",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1171,6 +1212,9 @@
   "specs": {
    "displacementCc": 955,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 88,
    "weightKg": 230,
    "wheelbaseMm": 1470
@@ -1187,6 +1231,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Triumph Sprint",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Sprint",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1378,7 +1427,10 @@
   "specs": {
    "displacementCc": 675,
    "cylinders": 3,
-   "powerKw": 78,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 78.1,
    "weightKg": 182,
    "seatHeightMm": 805,
    "wheelbaseMm": 1410,
@@ -1406,6 +1458,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (fr): Triumph Street Triple",
+    "url": "https://fr.wikipedia.org/wiki/Triumph_Street_Triple",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Triumph Street Triple 675",
+    "url": "https://de.wikipedia.org/wiki/Triumph_Street_Triple_675",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/triumph/street-triple-r",
     "license": "Cita con enlace"
@@ -1424,6 +1486,7 @@
    "displacementCc": 865,
    "cylinders": 2,
    "engineLayout": "inline",
+   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 50.1,
    "torqueNm": 72,

@@ -784,6 +784,9 @@
   "specs": {
    "displacementCc": 1084,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 75,
    "weightKg": 253,
    "wheelbaseMm": 1570,
@@ -803,6 +806,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CRF 1100 L Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_CRF_1100_L_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1184,6 +1192,9 @@
   "specs": {
    "displacementCc": 745,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 43.1,
    "weightKg": 224,
    "seatHeightMm": 802,
@@ -1210,6 +1221,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NC 750 X",
+    "url": "https://de.wikipedia.org/wiki/Honda_NC_750_X",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1389,9 +1405,11 @@
    "cylinders": 1,
    "finalDrive": "belt",
    "powerKw": 9.6,
+   "torqueNm": 12,
    "weightKg": 138,
    "seatHeightMm": 799,
    "wheelbaseMm": 1350,
+   "tankL": 7,
    "co2GKm": 50,
    "consumptionL100Km": 2.2,
    "topSpeedKmh": 98,
@@ -1419,11 +1437,6 @@
     "name": "Wikipedia (ja): ホンダ・SH125i",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBSH125i",
     "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/honda/sh125i",
-    "license": "Cita con enlace"
    }
   ]
  },
