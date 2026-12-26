@@ -176,7 +176,7 @@ export default function Versus({
       )}
       {/* Con una sola, lo primero es poner la otra. */}
       {bikes.length === 1 && adder}
-      <ComparisonTable bikes={bikes} rows={rows} />
+      <ComparisonTable bikes={bikes} rows={rows} baseUrl={baseUrl} />
       {bikes.length > 1 && adder}
     </section>
   );

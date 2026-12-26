@@ -66,6 +66,23 @@ const url = new URL(Astro.url.pathname, Astro.site);
         [tile, 'field'],
         [tile.querySelector('.shot'), 'bike'],
       ];
+      // La caja de la moto, justo de su tamaño: las de dos páginas tienen huecos distintos y se verían dos motos.
+      function hug(shot, transition) {
+        const drawn = shot?.querySelector('.shadow-cast')?.viewBox.baseVal;
+        if (!drawn) return;
+        const { offsetLeft, offsetTop, offsetWidth, offsetHeight, style } = shot;
+        const scale = Math.min(offsetWidth / drawn.width, offsetHeight / drawn.height);
+        const width = drawn.width * scale;
+        const height = drawn.height * scale;
+        style.inset = 'auto';
+        style.left = `${offsetLeft + (offsetWidth - width) / 2}px`;
+        style.top = `${offsetTop + offsetHeight - height}px`;
+        style.width = `${width}px`;
+        style.height = `${height}px`;
+        transition.finished.finally(() => {
+          for (const part of ['inset', 'width', 'height']) style.removeProperty(part);
+        });
+      }
       function pair(url, transition) {
         const links = [...document.querySelectorAll('main a')].filter(
           (a) => a.href === url && a.closest(card),
@@ -81,6 +98,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
         if (!link || !url.includes('/motos/')) return;
         const own = document.querySelector('.scene .tile');
         const place = link.closest(card);
+        hug(place.querySelector('.shot'), transition);
         const before = [
           // Las demás de la lista se quedan en su página: con nombre propio, flotarían sobre la nueva.
           ...[...document.querySelectorAll('.shot')]
@@ -98,15 +116,21 @@ const url = new URL(Astro.url.pathname, Astro.site);
         });
       }
       addEventListener('pageswap', ({ viewTransition, activation }) => {
-        if (viewTransition && activation?.entry) pair(activation.entry.url, viewTransition);
+        if (!viewTransition) return;
+        hug(document.querySelector('.scene .shot'), viewTransition);
+        if (activation?.entry) pair(activation.entry.url, viewTransition);
       });
       addEventListener('pagereveal', ({ viewTransition }) => {
         const from = window.navigation?.activation?.from;
+        if (!viewTransition) return;
         // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
-        if (viewTransition) document.documentElement.dataset.toured = '';
+        document.documentElement.dataset.toured = '';
+        // Los resultados tardan un momento en volver: no hay adónde llevar la moto.
+        if (document.querySelector('[data-searching] .reply:empty')) viewTransition.skipTransition();
+        const own = document.querySelector('.scene .shot');
         // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
-        if (viewTransition && from && !document.querySelector('.scene'))
-          pair(from.url, viewTransition);
+        if (own) hug(own, viewTransition);
+        else if (from) pair(from.url, viewTransition);
       });
       // Antes de pintar: si no, la barra aparecería tarde en cada página.
       try {

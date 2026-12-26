@@ -369,7 +369,7 @@
       grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
     }
 
-    .tile,
+    .cards .tile,
     h3 a::after {
       height: var(--tall);
       aspect-ratio: auto;
@@ -394,7 +394,7 @@
 
     @media (prefers-reduced-motion: no-preference) {
       /* Las que llegan desde la barra de comparar ya vienen de viaje. */
-      :root:not([data-flown]) & .shot {
+      :root:not([data-flown]) & .cards .shot {
         animation: roll-in 0.8s var(--ease-glide) backwards;
       }
 
@@ -471,15 +471,17 @@
       table-layout: fixed;
     }
 
-    /* Los nombres de las motos no se pierden al bajar; donde se desplaza de lado, no se puede. */
-    .sheet:has([data-bikes="2"]) {
+    /* Los nombres de las motos no se pierden al bajar. */
+    .sheet {
       overflow: visible;
     }
 
-    @media (min-width: 48.01rem) {
-      .sheet {
-        overflow: visible;
-      }
+    /* La foto solo hace falta en el móvil, donde el dato no tiene columna y todo va más junto. */
+    .tile {
+      display: none;
+      height: 3.25rem;
+      margin-bottom: 0.375rem;
+      aspect-ratio: auto;
     }
 
     th,
@@ -628,7 +630,7 @@
       }
     }
 
-    .controls fieldset:first-child legend {
+    .controls fieldset:last-child legend {
       display: none;
     }
   }
@@ -682,9 +684,15 @@
       padding-block: 1rem;
     }
 
-    /* Los órdenes, en su propia fila: si no, solo asomarían dos. */
-    .controls fieldset:first-child {
-      flex: 1 0 100%;
+    /* Los órdenes se deslizan hasta el borde; cómo verlos se queda a mano. */
+    .controls {
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      padding-right: 0;
+
+      fieldset:first-child {
+        flex: none;
+      }
     }
 
     .ranked {
@@ -791,19 +799,68 @@
         margin-left: 0.25rem;
       }
 
+      /* Con tres o cuatro, el nombre del dato va encima: así caben todas. */
       table:is([data-bikes="3"], [data-bikes="4"]) {
-        width: 36rem;
+        &,
+        tbody {
+          display: block;
+        }
 
-        &[data-bikes="3"] {
-          width: 29rem;
+        thead {
+          display: contents;
+        }
+
+        tr {
+          display: grid;
+          grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+          border-bottom: 1px solid var(--color-border);
+        }
+
+        thead tr {
+          position: sticky;
+          top: 0;
+          z-index: 1;
+          border: 0;
+        }
+
+        thead td {
+          display: none;
+        }
+
+        .tile {
+          display: block;
+        }
+
+        th,
+        td {
+          padding: 0.125rem 0.5rem 0.625rem 0;
+          border: 0;
+        }
+
+        thead th {
+          position: static;
+          padding-top: 0.5rem;
+          font-size: 1.0625rem;
+          vertical-align: top;
+
+          :is(span:not([class]), small) {
+            font-size: 0.875rem;
+          }
         }
 
         tbody th {
-          position: sticky;
-          left: 0;
-          width: 6.5rem;
-          background: var(--color-background);
+          grid-column: 1 / -1;
+          width: auto;
+          padding-block: 0.625rem 0;
         }
+
+        [data-best="true"] {
+          background: none;
+        }
+      }
+
+      table[data-bikes="4"] td {
+        font-size: 1rem;
       }
     }
   }

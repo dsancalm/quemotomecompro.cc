@@ -8,6 +8,8 @@ interface Props {
   isEager?: boolean;
   /** Viaja a su nuevo sitio al reordenar. Solo una vez por moto en la página. */
   isTravelling?: boolean;
+  /** Al bajar, una luz de estudio le recorre la carrocería. */
+  isLit?: boolean;
   /** Vacío donde su nombre va escrito al lado. */
   alt?: string;
 }
@@ -49,6 +51,7 @@ export default function BikeShot({
   baseUrl,
   isEager = false,
   isTravelling = false,
+  isLit = false,
   alt = '',
 }: Props) {
   const { photo } = bike;
@@ -68,6 +71,11 @@ export default function BikeShot({
           loading={isEager ? undefined : 'lazy'}
           decoding="async"
         />
+        {isLit && photo?.cutout && (
+          <span className="glint" aria-hidden="true">
+            <img src={`${baseUrl}${pictureOf(bike)}`} alt="" decoding="async" />
+          </span>
+        )}
       </span>
     </span>
   );

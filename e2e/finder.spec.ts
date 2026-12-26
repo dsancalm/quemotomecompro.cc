@@ -79,19 +79,20 @@ for (const [name, query, content] of [
     expect(cut).toEqual([]);
   });
 
-test('la tabla desplazada conserva los nombres de los datos', async ({
+// Con la tabla más ancha que el móvil, la moto que falta no se ve ni se echa de menos.
+test('en el móvil caben las cuatro motos y sus nombres no se pierden al bajar', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('./?q=z900 vs cb650r vs mt07 vs r1250gs');
-  const region = page.getByRole('region', { name: 'Tabla comparativa' });
-  const scrolled = await region.evaluate((table) => {
-    table.scrollLeft = 999;
-    return table.scrollLeft;
-  });
-  expect(scrolled).toBeGreaterThan(0);
-  const label = region.getByRole('rowheader', { name: 'Potencia' });
-  expect((await label.boundingBox())?.x).toBeGreaterThanOrEqual(0);
+  const table = page.getByRole('table');
+  await table
+    .getByRole('rowheader', { name: 'Carnet' })
+    .scrollIntoViewIfNeeded();
+  const names = table.getByRole('columnheader');
+  await expect(names).toHaveCount(4);
+  for (const name of await names.all())
+    await expect(name).toBeInViewport({ ratio: 1 });
 });
 
 test('Intro lleva el foco a los resultados', async ({ page }) => {

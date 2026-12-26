@@ -95,7 +95,15 @@ export function typeShortcuts(catalog: IndexedBike[]) {
 }
 
 export const listShortcuts = (catalog: IndexedBike[]) =>
-  LISTS.map(({ title, query, figure }) => ({
-    figure,
-    ...open(title, query, catalog),
-  }));
+  LISTS.map(({ title, query, figure }) => {
+    const { bikes, ...list } = open(title, query, catalog);
+    // En potencia manda la más alta; en lo demás, la más baja.
+    const sign = figure === 'powerKw' ? -1 : 1;
+    return {
+      figure,
+      ...list,
+      bikes: bikes.toSorted(
+        (a, b) => sign * ((a.specs[figure] ?? 0) - (b.specs[figure] ?? 0)),
+      ),
+    };
+  });

@@ -108,6 +108,20 @@ export default function Recommendations({ result, baseUrl }: Props) {
           </h2>
           <div className="controls">
             <fieldset>
+              <legend className="sr-only">Vista</legend>
+              {['Fotos', 'Tabla'].map((label, index) => (
+                <label key={label} className="pick">
+                  <input
+                    type="radio"
+                    name="view"
+                    checked={isTable === Boolean(index)}
+                    onChange={() => setIsTable(Boolean(index))}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <fieldset>
               <legend>Ordenar por</legend>
               {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
                 ({ key, label }) => (
@@ -122,20 +136,6 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   </label>
                 ),
               )}
-            </fieldset>
-            <fieldset>
-              <legend className="sr-only">Vista</legend>
-              {['Fotos', 'Tabla'].map((label, index) => (
-                <label key={label} className="pick">
-                  <input
-                    type="radio"
-                    name="view"
-                    checked={isTable === Boolean(index)}
-                    onChange={() => setIsTable(Boolean(index))}
-                  />
-                  <span>{label}</span>
-                </label>
-              ))}
             </fieldset>
           </div>
           {isTable ? (

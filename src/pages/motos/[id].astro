@@ -104,7 +104,7 @@ const price = formatSpec('priceEur', bike.specs);
 >
   <article class={`pinned tone-${indexedBike.photo?.cutout?.[6] ?? 'grey'}`}>
     <div class="scene">
-      <BikeShot bike={indexedBike} baseUrl={base} isEager alt={photo ? name : ''} />
+      <BikeShot bike={indexedBike} baseUrl={base} isEager isLit alt={photo ? name : ''} />
       <p class="credit">
         {
           photo
@@ -144,6 +144,14 @@ const price = formatSpec('priceEur', bike.specs);
         {licence && <div><dt>Carnet</dt><dd>{licence}</dd></div>}
       </dl>
       <CompareButton bike={indexedBike} {name} />
+      {
+        standings.length > 0 && (
+          <section class="standings">
+            <h2 class="sr-only">Entre las {peers}</h2>
+            <Standing {standings} specs={bike.specs} />
+          </section>
+        )
+      }
 
       {
         groupsOf(bike).map(({ title, rows }) => (
@@ -162,14 +170,6 @@ const price = formatSpec('priceEur', bike.specs);
             )}
           </section>
         ))
-      }
-      {
-        standings.length > 0 && (
-          <section>
-            <h2>Entre las {peers}</h2>
-            <Standing {standings} specs={bike.specs} />
-          </section>
-        )
       }
       <section>
         <h2>Años y precio</h2>
@@ -313,7 +313,12 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     section {
+      position: relative;
       padding-top: 3.25rem;
+    }
+
+    .standings {
+      padding-top: 1.25rem;
     }
 
     h2 {
@@ -481,12 +486,42 @@ const price = formatSpec('priceEur', bike.specs);
         height: 34svh;
         min-height: 15rem;
       }
+
+      /* Con su color por detrás de la cabecera. */
+      &:not(:has(:global(.tone-photo), :global(.tone-drawing))) {
+        height: calc(50svh + 4rem);
+        margin-top: -4rem;
+
+        :global(.shot) {
+          inset: 4.5rem 6% 13%;
+        }
+      }
     }
 
     .papers {
       position: relative;
       padding: 1.25rem var(--gutter) 2.5rem;
       background: var(--color-background);
+    }
+
+    /* Al subir los datos, la moto se aleja entera en vez de perder las ruedas. */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: scroll()) {
+        .scene :global(.tile:not(.tone-photo) > .shot) {
+          transform-origin: 50% 100%;
+          animation-name: retreat;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-timeline: scroll(root);
+          animation-range: 0 50svh;
+        }
+      }
+    }
+  }
+
+  @keyframes retreat {
+    to {
+      transform: translateY(-46svh) scale(0.22);
     }
   }
 </style>

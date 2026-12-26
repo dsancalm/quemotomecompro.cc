@@ -1,12 +1,17 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
+import BikeShot from './BikeShot';
+
+// En el móvil la tabla se coloca como una rejilla, y Safari deja entonces de leerla como tabla.
+const as = (role: string) => ({ role });
 
 /** Todos los datos, uno por fila, con lo mejor de cada una señalado. */
 export default function ComparisonTable({
   bikes,
   rows,
-}: Pick<Comparison, 'bikes' | 'rows'>) {
+  baseUrl,
+}: Pick<Comparison, 'bikes' | 'rows'> & { baseUrl: string }) {
   const isSame = (values: (string | undefined)[]) => new Set(values).size === 1;
   return (
     <div className="facts">
@@ -25,12 +30,13 @@ export default function ComparisonTable({
         // biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado.
         tabIndex={0}
       >
-        <table data-bikes={bikes.length}>
+        <table {...as('table')} data-bikes={bikes.length}>
           <thead>
-            <tr>
+            <tr {...as('row')}>
               <td />
               {bikes.map((bike) => (
-                <th key={bike.id} scope="col">
+                <th key={bike.id} scope="col" {...as('columnheader')}>
+                  <BikeShot bike={bike} baseUrl={baseUrl} />
                   <Name bike={bike} />
                 </th>
               ))}
@@ -38,16 +44,20 @@ export default function ComparisonTable({
           </thead>
           <tbody>
             {rows.map(({ label, values, best }) => (
-              <tr key={label} data-same={isSame(values)}>
-                <th scope="row">{label}</th>
+              <tr key={label} {...as('row')} data-same={isSame(values)}>
+                <th scope="row" {...as('rowheader')}>
+                  {label}
+                </th>
                 {bikes.map(({ id }, index) => (
                   <td
                     key={id}
+                    {...as('cell')}
                     data-best={best.includes(index)}
                     data-missing={values[index] === undefined}
                     className="first-letter:uppercase"
                   >
-                    {values[index] ?? 'Sin dato'}
+                    {values[index]?.replace(/ (?=k[Wm])/g, '\u00a0') ??
+                      'Sin dato'}
                     {best.includes(index) && (
                       <>
                         <svg viewBox="0 0 20 20" aria-hidden="true">

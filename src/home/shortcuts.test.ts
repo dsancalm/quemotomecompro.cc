@@ -10,7 +10,7 @@ describe('atajos de la portada', () => {
     }
   });
 
-  // La portada dice que son las más vistas: no puede ser mentira.
+  // La portada dice que son las más matriculadas: no puede ser mentira.
   it('en cada tipo van delante las más matriculadas', () => {
     for (const { type, bikes } of typeShortcuts(indexed)) {
       const counts = bikes.map(({ registrations = 0 }) => registrations);

@@ -80,6 +80,10 @@ function fly(from: HTMLImageElement, to: Element) {
   const scale = visible(end) / visible(start);
   const ghost = from.cloneNode() as HTMLImageElement;
   ghost.alt = '';
+  // No puede estar en dos sitios: vuelve cuando la otra ha llegado.
+  from
+    .closest('.shot')
+    ?.animate({ opacity: [0, 0, 1], offset: [0, 0.72, 1] }, FLIGHT_MS + 240);
   ghost.className = 'ghost';
   Object.assign(ghost.style, {
     left: `${start.left}px`,

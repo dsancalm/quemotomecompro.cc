@@ -14,7 +14,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 
 <section class="leaders" aria-labelledby="leaders">
   <div class="heading">
-    <h2 id="leaders">Las más vistas de cada tipo</h2>
+    <h2 id="leaders">Las más matriculadas de cada tipo</h2>
     <p>Por matriculaciones en España y Países Bajos</p>
   </div>
   <fieldset>
@@ -95,7 +95,14 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     ).finished;
     if (shown === next) before.hidden = true;
   }
-  section?.addEventListener('change', show);
+  section?.addEventListener('change', ({ target }) => {
+    (target as Element).parentElement?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+    show();
+  });
   show();
   // Al volver atrás, el navegador recupera el tipo elegido.
   addEventListener('pageshow', show);

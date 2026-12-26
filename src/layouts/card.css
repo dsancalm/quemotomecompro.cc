@@ -4,7 +4,7 @@
  */
 @layer components {
   .tone-red {
-    --tone: #ee9184;
+    --tone: #e4705f;
     --deep: #b3231b;
   }
   .tone-orange {
@@ -84,6 +84,20 @@
 
     .tone-drawing > & img {
       opacity: 0.6;
+    }
+  }
+
+  /* La misma foto con más luz, vista por una rendija inclinada que cruza la moto. */
+  .glint {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform: translateX(-100%);
+    mask-image: linear-gradient(100deg, #0000 32%, #000 50%, #0000 68%);
+
+    img {
+      transform: translateX(100%);
+      filter: brightness(1.75) saturate(0.9);
     }
   }
 
@@ -264,6 +278,31 @@
         animation-range: entry 0% entry 100%;
       }
     }
+
+    @supports (animation-timeline: scroll()) {
+      .glint,
+      .glint img {
+        animation-name: sweep;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 40svh;
+      }
+
+      /* La rendija se mueve; la foto que hay detrás, no. */
+      .glint img {
+        animation-direction: reverse;
+      }
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
   }
 }
 

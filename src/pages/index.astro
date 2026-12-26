@@ -53,7 +53,7 @@ const biggest = brands
     </noscript>
     <Finder client:load {indexUrl} baseUrl={base} />
     <div class="tour cover">
-      <BikeShot bike={cover} baseUrl={base} isEager />
+      <BikeShot bike={cover} baseUrl={base} isEager isLit />
       <div>
         <a href={`${base}motos/${cover.id}/`} class="link">{fullName(cover)}, de {cover.yearFrom}</a>
         <Credit bike={cover} />
@@ -194,7 +194,8 @@ const biggest = brands
   @media (prefers-reduced-motion: no-preference) {
     /* Entra rodando y frena; al bajar, se queda atrás y la página la tapa. */
     :global(:root:not([data-toured])) .cover :global(.shot) {
-      animation: drive-in 1s var(--ease-glide) backwards;
+      transform-origin: 14% 100%;
+      animation: drive-in 1.25s backwards;
     }
 
     /* La sombra no sale antes que la moto. */
@@ -215,9 +216,19 @@ const biggest = brands
     }
   }
 
+  /* Al frenar se hunde la horquilla, y vuelve. */
   @keyframes drive-in {
     from {
       transform: translateX(70vw);
+      animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+    66% {
+      transform: rotate(-1.6deg);
+      animation-timing-function: ease-in-out;
+    }
+    86% {
+      transform: rotate(0.4deg);
+      animation-timing-function: ease-in-out;
     }
   }
 
@@ -233,6 +244,7 @@ const biggest = brands
 
   .rest {
     position: relative;
+    padding-top: 2px;
     background: var(--color-background);
     padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
 
