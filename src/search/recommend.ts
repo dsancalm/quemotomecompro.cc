@@ -420,9 +420,13 @@ function summarize(
         ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${met}.`
         : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
     );
+    if (total && uncertain)
+      summary.push(
+        `De ${formatNumber(uncertain)} más me falta algún dato para saberlo.`,
+      );
     if (total > 1 && wishes.length)
       summary.push(
-        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna: solo ${wishes.length > 1 ? 'deciden' : 'decide'} el orden.`,
+        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto: solo ${wishes.length > 1 ? 'deciden' : 'decide'} el orden.`,
       );
   }
   if (named && !criteria.some(({ required }) => required))
@@ -430,10 +434,6 @@ function summarize(
       `${formatNumber(total)} ${total === 1 ? 'moto coincide' : 'motos coinciden'} con ese nombre.`,
     );
 
-  if (total && uncertain)
-    summary.push(
-      `De ${uncertain === 1 ? 'otro' : `otros ${formatNumber(uncertain)}`} me falta algún dato para saberlo.`,
-    );
   if (total > candidates.length)
     summary.push(
       `Muestro ${candidates.length} de ${formatNumber(total)}: primero, las que mejor encajan y más fáciles son de encontrar.`,
