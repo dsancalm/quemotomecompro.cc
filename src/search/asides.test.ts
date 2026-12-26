@@ -698,3 +698,79 @@ it('una versión del mismo tipo tampoco es una alternativa', () => {
   const { candidates } = recommend('alternativas a la mt09', catalog);
   expect(candidates.map(({ bike }) => bike.model)).not.toContain('MT-09 SP');
 });
+
+describe('de quien cuenta su caso', () => {
+  const criteriaOf = (query: string) => recommend(query).criteria.join(' · ');
+
+  it('no se busca la moto de la que se queja o que descarta', () => {
+    for (const query of [
+      'la z900 me esta matando la espalda, quiero una trail',
+      'la z900 me la vendieron como ligera, quiero una trail',
+      'yo con mi z900, ya vale, tengo el A2, quiero una trail',
+      'tengo el A2 y la z900 me parece lenta, que me recomendais? una trail',
+      'quiero bobber o custom baja, he mirado la z900 y es cara',
+    ]) {
+      expect(criteriaOf(query)).not.toMatch(/Modelo|Marca/);
+      expect(criteriaOf(query)).toMatch(/Tipo: (?:trail|custom)/);
+    }
+  });
+
+  it('ni la marca de la que se despide', () => {
+    for (const query of [
+      'somos de yamaha de toda la vida, pero ahora busco una trail de otra marca',
+      'me gusta la estetica de las yamaha pero no me fio, busco una trail',
+    ])
+      expect(criteriaOf(query)).toBe('Que no sea Yamaha · Tipo: trail');
+  });
+
+  it('sus años y los de su carnet no son datos de la moto', () => {
+    expect(criteriaOf('a los 50 quiero una clasica')).toBe('Tipo: clásica');
+    expect(criteriaOf('tengo 15 años de moto, quiero una naked')).toBe(
+      'Tipo: naked',
+    );
+    expect(
+      criteriaOf('tengo moto de 50, quiero una trail de 125'),
+    ).not.toContain('45');
+    expect(
+      criteriaOf('el A2 me caduca en junio y paso al A, quiero una naked'),
+    ).toBe(criteriaOf('tengo el A, quiero una naked'));
+  });
+
+  it('viajar en pareja cuenta aunque se diga al hablar de otra moto', () => {
+    expect(
+      criteriaOf('voy con mi mujer en una z900, queremos una trail'),
+    ).toContain('Llevar pasajero');
+  });
+
+  it('decir que no se quiere la cadena no es pedirla', () => {
+    expect(
+      criteriaOf(
+        'una trail con cardan porque estoy hasta el gorro de la cadena',
+      ),
+    ).toMatch(/Transmisión por cardán.*No: Transmisión por cadena/);
+  });
+});
+
+it('pide lo mismo dicho de otra forma', () => {
+  const same: [string, string][] = [
+    ['trail que no sea mas cara de 10000', 'trail de 10000 euros como mucho'],
+    ['trail con bastante par', 'trail con mucho par'],
+    ['algo parecido a una vespa', 'un scooter'],
+    ['una naked, puede ser scooter o no', 'una naked'],
+    ['clasica, aire', 'clasica refrigerada por aire'],
+    [
+      'hermana pequeña de la z900',
+      'algo como la z900 pero con menos cilindrada',
+    ],
+    [
+      'trail con autonomia, 400 km por lo menos',
+      'trail con autonomia de mas de 400 km',
+    ],
+  ];
+  for (const [query, plain] of same)
+    expect(recommend(query).criteria, query).toEqual(recommend(plain).criteria);
+});
+
+it('dice que «divertida» no se puede medir', () => {
+  expect(recommend('naked divertida').summary.join(' ')).toContain('divertida');
+});

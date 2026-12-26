@@ -112,6 +112,8 @@ interface CatalogNames {
   words: Set<string>;
   /** Todos los modelos seguidos: descarta de una vez lo que no está en ninguno. */
   models: string;
+  /** Las marcas, sin espacios ni guiones. */
+  brandWords: Set<string>;
 }
 
 const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
@@ -123,6 +125,7 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
   const models = new Set(catalog.map((bike) => nameOf(bike).text));
   const result: CatalogNames = {
     brands: brands.map((brand) => [brand, new RegExp(brandPattern(brand))]),
+    brandWords: new Set(brands.map((brand) => atoms(brand).join(''))),
     words: new Set(catalog.flatMap(({ model }) => atoms(model))),
     models: [...models].join(' '),
   };
@@ -219,9 +222,7 @@ export function findModel(
     isShort = false,
   }: Options = {},
 ): ModelMatch | undefined {
-  const { models, brands: allBrands } = namesIn(catalog);
-  const isBrand = (word: string) =>
-    allBrands.some(([brand]) => atoms(brand).join('') === word);
+  const { models, brandWords } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
   const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|[|,;]|\.(?= |$)/g)];
@@ -233,7 +234,9 @@ export function findModel(
   // "Hero Honda" y "Bajaj Kawasaki" llevan otra marca en el nombre: "una Honda" no las cita.
   const isDistinctive = (word: string) =>
     hasBrand ||
-    (word.length >= shortest && !COMMON_WORDS.has(word) && !isBrand(word));
+    (word.length >= shortest &&
+      !COMMON_WORDS.has(word) &&
+      !brandWords.has(word));
 
   // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
   const isPartOfOther = (start: number) => {

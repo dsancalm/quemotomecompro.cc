@@ -530,6 +530,71 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /(?<=^|[,.;|] ?)(la [^,.;|]{2,25}?) y (la [^,.;|]{2,25}?) no(?: me (?:gustan|convencen)| las quiero)?(?= *(?:$|[,.;|]))/g,
     'no quiero $1 ni $2',
   ],
+  [
+    /\b(?:que )?no (?:sea|salga) mas cara (?:de|que) (\d+)\b(?: ?(?:€|euros))?/g,
+    'como mucho $1 euros',
+  ],
+  [/\bbastante par\b/g, 'mucho par'],
+  [/\bcon menos asiento\b/g, 'con el asiento mas bajo'],
+  [
+    /\b(?:la )?hermana pequena de (la [^,.;|]*?)(?=$|[,.;|]| (?:para|con|que)\b)/g,
+    'algo como $1 pero con menos cilindrada',
+  ],
+  [
+    /\b(?:algo )?(?:parecid[oa] a|tipo|como) (?:(?:la|una) )?vespa(?= *(?:$|[,.;|]|pero\b))/g,
+    'scooter',
+  ],
+  [
+    /\btipo (?!harley)(?=[^,.;|]* pero (?:que sea )?(?:japones|italian|europe|american|alemana|inglesa))/g,
+    'parecida a ',
+  ],
+  [
+    /\bllevo desde (?:hace \d+ anos|(?:19|20)\d\d) con (?:la|una) (?:misma )?(?=[a-z\d])/g,
+    'tengo una ',
+  ],
+  [/\bmi (?:moto )?actual es (?=una )/g, 'tengo '],
+  [/\byo (?:voy )?con mi (?=(?:[a-z]+ )?[a-z\d]+,)/g, 'tengo una '],
+  [
+    /(?<=^|[,.;|] ?(?:y |pero )?)la ([^,.;|]{2,25}?) me (?:esta (?:matando|destrozando|dejando)|la vendieron)\b[^,.;|]*/g,
+    'tengo una $1',
+  ],
+  [/\bllevo toda la vida (?:con|en) (?!una? |la )[^,.;|]*(?=[,.;|])/g, ''],
+  [/\b(?:tengo|llevo) \d+ anos (?:de|en) motos?\b/g, ''],
+  [/\btengo (?:una )?moto de (?:49|50)(?: ?cc)?\b/g, ''],
+  [/(?<=, ?)aire(?= *(?:$|,))/g, 'refrigerada por aire'],
+  [
+    /,? ?\bporque (?:estoy |ya )*(?:hasta [a-z ]+? de|hart[oa] de|cansad[oa] de|no (?:quiero|soporto|aguanto)) la cadena\b/g,
+    ', no quiero cadena',
+  ],
+  [
+    /\b(?:el )?a-?2 (?:me |se )?(?:caduca|acaba|termina|vence)[^,.;|]*? y (?:paso al (?:carnet )?a|carnet a)\b(?!-?\d)/g,
+    'tengo el carnet a',
+  ],
+  [/(?<=\bcarnet a, .*\b(?:tengo|llevo) una [a-z\d -]{2,20}) limitada\b/g, ''],
+  [/\bbobber (?:o|y) (?=custom\b)|(?<=\bcustom) (?:o|y) bobber\b/g, ''],
+  [/\bkm de pistas?\b(?! de carreras)/g, 'km por el campo'],
+  [
+    /\bme gustan las (?:cafe racer|scrambler)s?(?: y (?:las )?(?:cafe racer|scrambler)s?)?\b/g,
+    'quiero una cafe racer',
+  ],
+  [new RegExp(`\\b(?:puede ser |que sea |sea )?${TYPE} o no\\b`, 'g'), ''],
+  [
+    /\bautonomia,? (?:de )?(\d{3}) ?km (?:por lo menos|al menos|(?:como )?minimo)\b/g,
+    'autonomia de mas de $1 km',
+  ],
+  [/\b(?:es |son )?demasiado (?:racing|radical|deportiva)\b/g, ''],
+  [
+    new RegExp(
+      `\\bse (?:marea|queja|cansa|duerme) (?:en|de) la ${TYPE}\\b`,
+      'g',
+    ),
+    '',
+  ],
+  [/(?<=, )en la [^,.;|]{2,20}? me (?:doy|duele|dejo|clavo)[^,.;|]*$/g, ''],
+  [
+    /\bhe probado (la [^,.;|]*?) y (la [^,.;|]*?) y (?:las dos )?me parec[a-z]* (?:muy )?(?:sos|abur|fe|pesad|lent|car)[a-z]*/g,
+    'no quiero $1 ni $2',
+  ],
   [/\bla (?:mia|nuestra) es (?=una? )/g, 'tengo '],
   [/\btenemos (?=(?:una?|la) )/g, 'tengo '],
   [/\b(tengo|tuve|tenia) ya (?=una? )/g, '$1 '],
@@ -558,7 +623,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/\bpor los (?:\d0|(?:trei|cuare|cincue|sese)nta)(?= *[,.;|])/g, ''],
   [
-    /(?<!\d )\ba (?:mis|los) (?:[3-8]\d|(?:trei|cuare|cincue|sese)nta)(?= *(?:$|[,.;|]|anos\b))/g,
+    /(?<!\d )\ba (?:mis|los) (?:[3-8]\d|(?:trei|cuare|cincue|sese)nta)(?= *(?:$|[,.;|]|(?:anos|quiero|busco|me)\b))/g,
     '',
   ],
   [

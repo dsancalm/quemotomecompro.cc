@@ -12,11 +12,11 @@ import { TYPE } from './vocabulary';
 
 /** Donde se deja de contar y se pide: "..., quiero algo", "... pero busco una trail". */
 const ASKS = new RegExp(
-  `(?:(?:^|[,.;:|?]) ?|\\b(?:pero|y|asi que) )(?:(?:yo|ahora|ya|hoy|me|hay|que|una?|algun[ao]?|otr[ao]s?|existe|tambien|dame) )*(?:quiero|quiere|busca|busco|necesito|queremos|buscamos|necesitamos|gustaria|apetece|toca|falta(?! (?:potencia|fuerza|chicha|motor|par|chispa|altura|sitio|espacio))|opciones|(?<=\\bque )motos?|pillarme|algo|alternativas?|cojo|pillo|compro|${TYPE})\\b`,
+  `(?:(?:^|[,.;:|?]) ?|\\b(?:pero|y|asi que) )(?:(?:yo|ahora|ya|hoy|me|hay|que|una?|algun[ao]?|otr[ao]s?|existe|tambien|dame|dime) )*(?:quiero|quiere|busca|busco|necesito|queremos|buscamos|necesitamos|gustaria|apetece|toca|falta(?! (?:potencia|fuerza|chicha|motor|par|chispa|altura|sitio|espacio))|opciones|(?<=\\bque )motos?|pillarme|algo|alternativas?|recomend[a-z]*|cojo|pillo|compro|${TYPE})\\b`,
 );
 /** Lo que se dice de una moto para no comprarla, o de quién es. */
 const DISMISSED =
-  /\b(?:aburr[a-z]*|unica|miedo|sos[ao]s?|pero|fe[ao]|pareci[oa]|probe|probado|prestaron|alquile|queja|quejo|duele|accidente|burrada|arrepiento|no|ni|nada|locura|armario|jubilar|regal[a-z]*|ofrec[a-z]*|vende|deja(?:do)?|se (?:ha )?(?:quedo|pillado|comprado)|he (?:ido|hecho|llegado)|fue|sentir|muy|demasiado|mucho)\b/;
+  /\b(?:aburr[a-z]*|unica|miedo|sos[ao]s?|pero|fe[ao]|pareci[oa]|probe|probado|prestaron|alquile|queja|quejo|duele|accidente|burrada|arrepiento|no|ni|nada|locura|armario|jubilar|regal[a-z]*|ofrec[a-z]*|vende|deja(?:do)?|se (?:ha )?(?:quedo|pillado|comprado)|he (?:ido|hecho|llegado)|fue|sentir|muy|demasiado|mucho|lent[ao]|es car[ao]|vendieron)\b/;
 /** "Más ligera", "50 kilos menos": se mide con la que se ha citado. */
 const RELATIVE_WISH =
   /(?<!\b(?:la|el|lo|las|los|que) )\b(?:mas|menos)\b(?! (?:de|que|no|como)\b| ?\d)/;
@@ -41,19 +41,19 @@ const IS_OWN =
   /\b(?:tengo(?! (?:pasta|dinero|presupuesto))|tenia|tuve(?! un (?:accidente|susto|percance))|llevo una?|vengo de|vend[io]|paso de|cambi[a-z]*|dejo|robaron|robado)\b[^,.;|]*$|(?<!\b(?:volver|sentir|echo de menos)\b.*)\bmi $/;
 /** Lo que no deja de contar aunque se diga hablando de otra moto. */
 const OF_THE_RIDER =
-  /\b(?:mido |mi )?1\.\d\d?\b|\ba-?[12]\b|\bcarnet (?:[ab]|de coche)\b|\bhasta \d+ cv\b|\b(?:no llego(?: bien)?(?: al suelo)?|llegar (?:bien )?al suelo)\b/g;
+  /\b(?:mido |mi )?1\.\d\d?\b|\ba-?[12]\b|\bcarnet (?:[ab]|de coche)\b|\bhasta \d+ cv\b|\bcon mi (?:pareja|mujer|marido|novi[oa]|chic[oa]|senora)\b|\bpara dos\b|\b(?:no llego(?: bien)?(?: al suelo)?|llegar (?:bien )?al suelo)\b/g;
 
 /** Desde la última coma; la de «1.88» no cuenta. */
 const CLAUSE = /(?:[^,.;|]|\.(?=\d))*$/;
 
 /** "Mi hermano lleva una Honda", "las Harley me parecen caras": se habla de la marca sin pedirla. */
 const TOLD_OF_BRAND =
-  /\b(?:mis?|su|tien[ae]n?|tengo|tenia(?:mos)?|tuve|llev(?:o|a|an|aba|aban|amos|ado)|van?|voy|hay|vengo|vendo|vendi|trabaja|taller|concesionario|fan|ofrecen?|regalan?|vende|hered[eo]|aprendi|autoescuela|h[ae]|probad[oa]|probe|jubil[a-z]*|cambi[a-z]*|alquil[a-z]*|dicen?|recomiendan?|precio de|tira para atras|sali(?:o|eron)|corren?|gustan?|deja|quedo|es|son|me (?:parec|aburr|da|cans|quit|rob)[a-z]*|robado|cans[eao][a-z]*|hart[oa]|repito|vuelvo|se)\b/;
+  /\b(?:mis?|su|tien[ae]n?|tengo|tenia(?:mos)?|tuve|llev(?:o|a|an|aba|aban|amos|ado)|van?|voy|hay|vengo|vendo|vendi|trabaja|taller|concesionario|fan|ofrecen?|regalan?|vende|hered[eo]|aprendi|autoescuela|h[ae]|probad[oa]|probe|jubil[a-z]*|cambi[a-z]*|alquil[a-z]*|dicen?|recomiendan?|precio de|tira para atras|sali(?:o|eron)|corren?|gustan?|deja|quedo|es|son|me (?:parec|aburr|da|cans|quit|rob)[a-z]*|robado|cans[eao][a-z]*|hart[oa]|esta|era|somos|anda|vend[a-z]*|repito|vuelvo|se)\b/;
 /** Por lo que se dice de ella, además, no se quiere. */
 const REFUSED =
   /\b(?:no (?:me (?!lleg)[a-z]+|repito|vuelvo)|car[ao]s|carisim[ao]s?|fe[ao]s?|pesad[ao]s?|sos[ao]s?|mal[ao]s?|rana|rompen?|aburr[a-z]*|miedo|decepcion[a-z]*|atras|regal[a-z]*|vende|ofrecen?|cambi[a-z]* de)\b/;
 const KEEPS_BRAND =
-  /\b(?:seguir|sigo|fiel|repetir|mism[ao] marca|otra marca|no (?:quiero )?cambiar de marca)\b/;
+  /\b(?:seguir|sigo|fiel|repetir|mism[ao] marca|no (?:quiero )?cambiar de marca)\b/;
 const NEXT_WISH =
   /([,.;|](?!\d)| (?=(?:y|pero|asi que) (?:(?:yo|ahora|ya|hoy|me) )*(?:quiero|busco|necesito|gustaria|apetece|prefiero)\b))/;
 
@@ -76,7 +76,7 @@ function dismissBrand(text: string, brands: string[]): string {
     // "Las Yamaha no me gustan" ya se lee como un rechazo.
     !/\b(?:no|ni|nada|menos|fuera|descart[a-z]*|excepto|quitando|sin)\b/.test(
       clause.replace(
-        /\b(?:no (?=(?:tira|tengo|repito|vuelvo|corre|puedo|llego)\b)|ni (?=me\b))/,
+        /\bpero no me [a-z]+|\b(?:no (?=(?:tira|tengo|repito|vuelvo|corre|puedo|llego)\b)|ni (?=me\b))/,
         '',
       ),
     ) &&
@@ -91,7 +91,9 @@ function dismissBrand(text: string, brands: string[]): string {
             '',
             ...ofTheRider(clause),
             ...names.flatMap(([brand, name]) =>
-              name.test(clause) && REFUSED.test(clause) && !name.test(wished)
+              name.test(clause) &&
+              (REFUSED.test(clause) || /\botra marca\b/.test(text)) &&
+              !name.test(wished)
                 ? `que no sea ${brand}`
                 : [],
             ),
@@ -149,6 +151,7 @@ function dismissLast(
     /\b(?:no|ni|como|que|entre) (?:quiero |busco |sea )?(?:la|una?)? *$/.test(
       lead,
     ) ||
+    /\bno quiero\b/.test(lead) ||
     IS_MEASURE.test(lead) ||
     LIKED.test(told.replace(/\bno (?:me [a-z]+|quiero)/, '')) ||
     findModel(told, catalog) ||
