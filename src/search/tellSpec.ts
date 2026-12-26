@@ -28,14 +28,19 @@ export function tellSpec(
   for (const [spec, words] of ASKED_SPECS) {
     const [, before, after] =
       new RegExp(
-        `^[¿ ]*(?:(?:que|cual es|cuant[oa]s?|ficha tecnica|el|la|de) )*(?:${words}) ${ABOUT}([^,.;|?]+)[ ?]*$|^(?:(?:la|una) )?([^,.;|?]+?) (?:de )?(?:${words})[ ?]*$`,
+        `^[¿ ]*(?:(?:que|cual es|cuant[oa]s?|ficha tecnica|el|la|de) )*(?:${words}) ${ABOUT}([^,.;|?]+)[ ?]*$|^(?:(?:la|una) )?([^,.;|?]+?) (?:de )?(?:(?:que|cuant[oa]s?) )?(?:${words})(?: (?:tiene|da|hace))?[ ?]*$`,
       ).exec(text) ?? [];
     const name = before ?? after;
     if (!name || /\b(?:pero|con|sin|no|que|mas|menos|mejor)\b/.test(name))
       continue;
     const request = interpret(joinExactName(name, catalog), catalog);
     const { criteria, ignored, named, unsupported } = request;
-    if (!named || criteria.length || ignored.length || unsupported.length)
+    if (
+      !named ||
+      criteria.some(({ isPeriod }) => !isPeriod) ||
+      ignored.length ||
+      unsupported.length
+    )
       continue;
     const found = recommend(request, catalog);
     const [first] = found.candidates;

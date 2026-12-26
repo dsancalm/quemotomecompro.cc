@@ -264,6 +264,20 @@ function bestAt(
   return best.length < bikes.length ? best : [];
 }
 
+/** La que gana por tan poco que en la tabla es un empate: "¿cuál pesa menos?" merece respuesta. */
+function narrowly(
+  { metric, isExtreme }: Partial<Criterion> = {},
+  bikes: IndexedBike[],
+): IndexedBike[] {
+  if (!metric || !isExtreme) return [];
+  const figureOf = ({ specs }: IndexedBike) => specs[metric.spec] ?? 0;
+  const best = Math[metric.higherIsBetter ? 'max' : 'min'](
+    ...bikes.map(figureOf),
+  );
+  const leaders = bikes.filter((bike) => figureOf(bike) === best);
+  return leaders.length === 1 ? leaders : [];
+}
+
 /** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
 export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const bikes = cited.map(withEstimates);
@@ -326,7 +340,17 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         ...(met.length
           ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
           : []),
-        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
+        ...(even.length
+          ? [
+              `Para ${list(even)} no hay una que destaque${
+                even.length === 1
+                  ? narrowly(even[0], bikes).map(
+                      (bike) => `: por poco, la ${nameOf(bike)}`,
+                    )
+                  : ''
+              }.`,
+            ]
+          : []),
       ].join(' ');
     }
     const names = best

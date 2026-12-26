@@ -286,6 +286,16 @@ const soften = (criterion: Criterion): Criterion => {
   };
 };
 
+/** "Naked, Ducati que ni me la enseñen": la duda es sobre Ducati, y tampoco se puede pedir. */
+const withSubject = (doubt: string, text: string) => {
+  const [before = ''] = text.split(doubt);
+  const [subject = ''] =
+    /(?<=[,;|] ?(?:(?:y|pero) )?)(?!(?:una?|algo|alguna|otra|y|pero|quiero|busco|que|para|con|de)\b)(?:[a-z\d-]+ ){1,3}$/.exec(
+      before,
+    ) ?? [];
+  return subject + doubt;
+};
+
 /**
  * Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer
  * marcas y modelos. El orden importa: cada paso lee lo que han dejado los anteriores.
@@ -296,11 +306,12 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const request = read(readable, reference, catalog);
   if (!request.doubts.length) return request;
   // Lo que se niega sin que se entienda no puede contar como si se pidiera.
-  const certain = request.doubts.reduce(
+  const doubts = request.doubts.map((doubt) => withSubject(doubt, readable));
+  const certain = doubts.reduce(
     (rest, doubt) => rest.replace(doubt, '|'),
     readable,
   );
-  return { ...read(certain, reference, catalog), doubts: request.doubts };
+  return { ...read(certain, reference, catalog), doubts };
 }
 
 function read(

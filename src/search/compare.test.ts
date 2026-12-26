@@ -545,6 +545,13 @@ describe('comparar', () => {
     ]);
   });
 
+  it('«¿la X pesa más que la Z?» las compara', () => {
+    expect(compared('la z900 pesa mas que la cb650r?')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
   it('un dato suelto pregunta cuál gana en él', () => {
     const asked = (query: string) => compare(query).summary[1];
     expect(asked('z900 vs mt07, consumo')).toBe(
@@ -608,7 +615,9 @@ describe('comparar', () => {
     );
     expect(
       compare('prueba 1 vs prueba 2, la mas ligera', catalog).summary.join(' '),
-    ).toContain('Para «La más ligera» no hay una que destaque.');
+    ).toContain(
+      'Para «La más ligera» no hay una que destaque: por poco, la Honda Prueba 2.',
+    );
   });
 
   it('con dos superlativos dice cuál gana en cada uno', () => {

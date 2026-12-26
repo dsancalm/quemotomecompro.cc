@@ -87,6 +87,10 @@ const withoutOtherNumbers = (text: string) =>
       '| revoluciones |',
     )
     .replace(AGE, '|')
+    .replace(
+      /\bpesamos (?:unos )?\d{2,3}(?: ?(?:kg|kilos))?(?: (?:y|o) (?:unos )?\d{2,3}(?: ?(?:kg|kilos))?)?/g,
+      '| pesopiloto |',
+    )
     // "Mido 1,75, 80 kg": lo que pesa quien conduce, no la moto.
     .replace(
       /(?<=(?:\b[12]\.\d\d?|\bmetros?|\bmid[oe])\b[^|]*)(?<!\b(?:de|a|hasta|max|maximo|minimo|unos|pese|mas|menos|supere|pase) )\b(?:pes[oa] (?:unos )?)?(?:[4-9]\d|1[0-3]\d) ?(?:kg|kilos)\b(?! (?:como |de |o )?(?:max|mucho|menos|mas|min))/g,

@@ -32,7 +32,7 @@ const EMPTY_NEGATION =
   /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:(?:un )?problema|(?:algo )?(?:imprescindible|obligatorio|necesario|indispensable|fundamental|excluyente))|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
 const LIMITS =
-  /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|cilindros? o|solo)\b/;
+  /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|cilindros? o|solo|anos)\b/;
 
 /** "1,60", "160" y "1.6" son la misma cifra escrita de otra forma. */
 const digitsOf = (number: string) =>

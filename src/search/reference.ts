@@ -116,7 +116,7 @@ const CHANGES: Change[] = [
     -1,
     'De menos cilindrada',
     'mas pequen[ao]|menos cilindrada|(?:no muy|no tan) grande',
-    '(?:muy |demasiado )?grande',
+    '(?:muy |demasiado )?(?:grande|enorme|gigante|gigantesca|inmensa)|(?:mucha|demasiada) moto',
   ],
 ];
 

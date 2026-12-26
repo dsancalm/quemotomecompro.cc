@@ -233,7 +233,7 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|moto|muy|sea) facil(?:it[ao])?\\b',
+    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|motos?|muy|sea) facil(?:it[ao])?\\b|(?<!\\b(?:pistas?|caminos?) )\\bfacil(?:es)?\\b(?= *(?:$|[,.;|]))',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -401,6 +401,8 @@ export const RULES: Rule[] = [
 ];
 
 export const UNSUPPORTED: [string, string][] = [
+  // Lo pone `clarify` en lugar de "salvo que sea eléctrica".
+  ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
   ['\\binfantil(?:es)?\\b', 'la edad (con menos de 15 años no hay carnet)'],
   // Lo pone `rephrase` en lugar de "como la mt07".

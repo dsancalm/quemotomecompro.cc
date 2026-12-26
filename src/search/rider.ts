@@ -48,8 +48,14 @@ const lightweight = (weight: number) =>
 const forTallRider = (label: string) =>
   prefer('seatHeightMm', 880, 780, label, 3);
 
-/** De dos estaturas cuenta la de quien habla y, si no se sabe, la más baja. */
-function readHeights(reader: Reader): number | undefined {
+/** De dos estaturas cuenta la de quien habla; si no se sabe o la llevan los dos, la más baja. */
+function readHeights(
+  reader: Reader,
+): [height: number | undefined, which?: string] {
+  const isShared =
+    /\b(?:(?:llevar|conducir|usar|coger|para) (?:los|las) dos|ambos|compart[a-z]*|entre los dos)\b/.test(
+      reader.rest,
+    );
   const [, mine] = /\byo (?:mido )?(?=\d|un|metro)(.*)/.exec(reader.rest) ?? [];
   const own = mine && readHeight(new Reader(mine));
   const heights: number[] = [];
@@ -58,15 +64,18 @@ function readHeights(reader: Reader): number | undefined {
     if (!height) break;
     heights.push(height);
   }
-  return own || (heights.length ? Math.min(...heights) : undefined);
+  if (heights.length < 2) return [heights[0]];
+  return own && !isShared
+    ? [own, ', la tuya']
+    : [Math.min(...heights), ', la menor'];
 }
 
 export function readRider(reader: Reader): Criterion[] {
-  const height = readHeights(reader);
+  const [height, which = ''] = readHeights(reader);
   const isSmall = reader.takeWish(SMALL) === 'wanted';
   const isTall = reader.takeWish(TALL) === 'wanted';
   if (height) {
-    const label = `Estatura de ${(height / 100).toFixed(2).replace('.', ',')} m`;
+    const label = `Estatura de ${(height / 100).toFixed(2).replace('.', ',')} m${which}`;
     // A partir de aquí se llega a casi cualquier moto: importa más ir holgado.
     if (height >= 180) return [forTallRider(`${label}: asiento alto`)];
     const seat = reachableSeat(height);

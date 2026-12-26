@@ -158,6 +158,10 @@ const GROUPS = [
     'naked, honda ni de coña',
     'naked, no quiero saber nada de honda',
     'naked, la honda no la quiero ni regalada',
+    'naked, y honda que ni aparezca',
+    'naked, honda es la unica marca que no quiero',
+    'naked, honda excluida',
+    'naked, la honda no me dice nada',
   ],
   [
     'trail sin cadena',
@@ -171,6 +175,25 @@ const GROUPS = [
     'clasica, mejor triumph',
     'clasica de triumph, pero no es imprescindible',
   ],
+  [
+    'touring, si puede ser con cardan',
+    'touring, preferiria cardan aunque no es imprescindible',
+    'touring, por cardan mejor que por cadena',
+  ],
+  [
+    'naked de 80 a 110 cv',
+    'naked, no bajo de 80 cv ni subo de 110',
+    'naked, mas de 110 cv no quiero, menos de 80 tampoco',
+  ],
+  ['naked hasta 100 cv', 'naked, el tope son 100 cv'],
+  ['naked de 1995 a 1999', 'naked de antes del 2000 pero no anterior al 95'],
+  ['naked facil de llevar', 'busco naked facil'],
+  ['naked de 500 cc', 'nunca he cogido moto grande, naked de 500 cc'],
+  ['4 cilindros o 6 cilindros', 'de 6 cilindros o 4'],
+  [
+    'tengo una mt07, busco mas potencia',
+    'la que tengo es una mt07, busco mas potencia',
+  ],
   ['trail', 'trail, no es necesario que lleve cardan'],
   ['la mas potente monocilindrica', 'monocilindrica mas potente'],
   ['la naked de 1000 mas potente', 'naked de 1000 mas potente'],
@@ -179,7 +202,6 @@ const GROUPS = [
   ['carnet a, naked', 'paso del a2 al a, naked'],
   ['carnet a2, naked', 'a2 desde 2024, naked'],
   ['moto de cross', 'moto de cross para mi hijo de 15 años'],
-  ['mido 1,60', 'mi novio mide 1,85 y yo 1,60', 'mido entre 1,60 y 1,65'],
   ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
 ];
 
@@ -214,6 +236,14 @@ describe('lo que se pide no se lee al revés', () => {
       ],
     ],
     [
+      'mi novio mide 1,85 y yo 1,60',
+      ['Estatura de 1,60 m, la tuya: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
+      'yo mido 1,80 y mi hijo 1,60, la vamos a llevar los dos',
+      ['Estatura de 1,60 m, la menor: asiento hasta 780 mm', 'Peso contenido'],
+    ],
+    [
       'carnet de coche desde el año pasado',
       ['Carnet de coche con menos de 3 años: solo ciclomotores'],
     ],
@@ -241,6 +271,22 @@ describe('lo que se pide no se lee al revés', () => {
       recommend('moto de 450 cc, si puede ser enduro', bikes).candidates[0]
         ?.bike.model,
     ).toBe('CRF450');
+  });
+
+  it('un rechazo que no entiende no deja pedida la marca', () => {
+    const { criteria, summary } = recommend(
+      'naked, honda que ni me la enseñen',
+    );
+    expect(criteria).toEqual(['Tipo: naked']);
+    expect(summary.join(' ')).toContain('«honda que ni me la ensenen»');
+  });
+
+  it('una excepción a lo que se descarta no se lee como otro descarte', () => {
+    const { criteria, summary } = recommend(
+      'no quiero scooter, salvo que sea electrico',
+    );
+    expect(criteria).toEqual(['Que no sea scooter']);
+    expect(summary.join(' ')).toContain('las excepciones a lo que descartas');
   });
 
   it('Kawasaki llama VN a la Vulcan de 900', () => {

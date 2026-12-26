@@ -103,7 +103,7 @@ const WOULD: Record<string, string> = {
 };
 
 const UNWANTED =
-  '(?:no (?:quiero|quisiera) (?:saber nada|ni ver(?:l[ao]s?)?)|no l[ao]s? (?:quiero|puedo)(?: ni (?:ver|regalad[ao]s?|en pintura))?|no me hacen? (?:(?:mucha|ninguna) )?gracia|me (?:da|dan) (?:pereza|miedo|asco|repelus)|ni de cona|ni agua|(?<!\\b(?:de|ir|salir|viajar|viajes|rutas?|campo) )fuera)(?= *(?:$|[,.;|]))';
+  '(?:no (?:quiero|quisiera) (?:saber nada|ni ver(?:l[ao]s?)?)|no l[ao]s? (?:quiero|puedo)(?: ni (?:ver|regalad[ao]s?|en [a-z]+|de [a-z]+|loc[oa]))?|me (?:da|dan) (?:pereza|miedo|asco|repelus)|ni de cona|ni agua|ni (?:aparezca|asome|se acerque|me l[ao] nombres?|mentarl[ao]|mencionarl[ao]|mirarl[ao])n?|(?:excluid|vetad|prohibid|eliminad|tachad|desterrad)[ao]s?|aparte|(?<!\\b(?:de|ir|salir|viajar|viajes|rutas?|campo) )fuera)(?= *(?:$|[,.;|]))';
 const DRIVE = '(?:cadena|cardan|correa)';
 /** Lo que cambia al subir o bajar. */
 const STEPS: Record<string, [up: string, down: string]> = {
@@ -120,10 +120,66 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     (verb) => WOULD[verb] ?? verb,
   ],
   [/\bpesan? (?=(?:menos|mas) de \d{3}\b)/g, 'pese '],
+  // "KTM es la única marca que no quiero", "lo único que no quiero es una KTM".
+  [
+    /\b(?:l[ao]s? |una? )?([a-z\d-]+) es l[ao] unic[ao](?: marca| moto| tipo)? que no (?:quiero|me gusta)\b/g,
+    'no quiero $1',
+  ],
+  [
+    /\bl[ao] unic[ao](?: marca| moto| tipo| cosa)? que no (?:quiero|me gusta) (?:es|son)\b/g,
+    'no quiero',
+  ],
+  [/\bno quiero otr[ao] (?!cosa\b|marca\b)/g, 'no quiero '],
+  [
+    /\b(?:el |mi )?(tope|limite|maximo|minimo) (?:son|es|seria|esta en|serian) (?:de )?(?:los |unos )?(?=\d)/g,
+    (_, word) => `${word === 'minimo' ? 'minimo' : 'maximo'} `,
+  ],
+  // "Más de 150 CV no quiero, menos de 100 tampoco".
+  [
+    /\b((?:mas|menos) de \d+ ?(cv|caballos|kg|kilos|cc|euros|€) no\b[^,.;|]*?),? (?:y |ni )?((?:mas|menos) de \d+) tampoco\b/g,
+    '$1, $3 $2 no',
+  ],
+  [
+    /\b(no|ni) (bajo|subo|paso) de (?=\d)/g,
+    (_, no, verb = '') =>
+      `${no} ${{ bajo: 'baje', subo: 'suba' }[verb] ?? 'pase'} de `,
+  ],
+  [
+    /\b(?:la que (?:tengo|llevo|conduzco)(?: ahora| actualmente)? es|mi moto(?: actual| de ahora)? es|(?:ahora |actualmente )(?:conduzco|monto|voy con|uso)) (?=(?:una?|la) )/g,
+    'tengo ',
+  ],
+  [
+    /(?<!\bda )\b(?:igual que|identica a|clavada a|calcada a|lo mismo que) (?=(?:la|el|una?|mi)\b[^,.;|]*,? pero\b)/g,
+    'como ',
+  ],
+  // "Por correa mejor que por cadena".
+  [
+    new RegExp(
+      `\\b(?:(?:por|con|de) (${DRIVE}),? mejor que|(?:prefiero|mejor) (?:(?:por|con|de) )?(${DRIVE}) (?:que|a)) (?:(?:por|con|de) )?(?:la )?${DRIVE}\\b`,
+      'g',
+    ),
+    (_, first, second) => `, si puede ser ${first ?? second},`,
+  ],
+  [
+    /\b(\d) cilindros (o|y) (\d)\b(?! ?(?:cil|cc|cv|\d|mil|anos|litros|euros|€|plazas))/g,
+    '$1 cilindros o $3 cilindros',
+  ],
+  [/\bmas de (?=(?:caballos|cv|potencia|par|motor)\b)/g, 'mas '],
+  [
+    /\b(\d{2,4}) ([a-z]{3,}) (vs|contra) (?:la )?(\d{2,4})(?= *(?:$|[?,.;|]))/g,
+    '$1 $2 $3 $4 $2',
+  ],
   // "De cadena no quiero saber nada", "Honda ni de coña".
   [
     /\bno quiero (?:saber nada|(?:ni )?oir hablar)(?: mas)? (?:del?|con)\b/g,
     'no quiero',
+  ],
+  [
+    new RegExp(
+      `(?<=(?:^|[,.;|]) ?(?:(?:y|pero) )?)(?:(?:de|a|con|por) )?((?:(?!(?:y|o|e|u|ni|no|que|pero|tengo|quiero|busco|para)\\b)[a-z\\d-]+ ){1,4}?),? ?(?:es que |que )?${UNWANTED}`,
+      'g',
+    ),
+    'no quiero $1',
   ],
   [
     new RegExp(
@@ -132,6 +188,11 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     ),
     (_, names = '') =>
       `no quiero ${names.replace(/ (?:y|o|ni) (?:(?:de|a|con|por) )?/, ' ni ')}`,
+  ],
+  // "La Honda no me dice nada".
+  [
+    /(?<=(?:^|[,.;|]) ?(?:(?:y|pero) )?(?:(?!(?:y|o|e|u|ni|que|pero|ya|pues|si|yo|porque|aunque|como|dinero|peso|altura|mujer|marido|novi[oa]|padres?|madre)\b)[a-z\d-]+ ){1,5})no me (?!(?:import|importari|molest|disgust|desagrad|preocup|sobr|lleg|alcanz|dej|cuest|cab|gust|convenc|interes|v|val|sirv|d)[ae]n?\b)[a-z]+[ae]n?(?: [a-z]+){0,4}(?= *(?:$|[,.;|]))/g,
+    'no',
   ],
   [
     /\bde (?:l[ao]s? )?([a-z\d-]+) (?:y|o|ni) (?:de )?(?:l[ao]s? )?([a-z\d-]+),? (?:nada|no)(?= *(?:$|[,.;|]))/g,
@@ -160,7 +221,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       /si puede ser|a (?:poder ser|ser posible)|preferi/.test(wish)
         ? wish
         : wish.replace(
-            /(?:^|(?<= ))(?:me gustaria (?:que )?)?((?:con|que (?:sea|fuera|tenga|lleve)|sea|de) [^,.;|]*)$/,
+            /(?:^|(?<= ))(?:me gustaria (?:que )?|prefiero |quiero )?((?:(?<=(?:gustaria|que|prefiero|quiero) )|(?:con|que (?:sea|fuera|tenga|lleve)|sea|de) )[^,.;|]*)$/,
             ', si puede ser $1',
           ),
   ],
@@ -188,6 +249,24 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/(\d ?(?:km|kms|kilometros)) (?=autonomia\b)/g, '$1 de '],
   [/\baguant[ea] (?=\d+ ?(?:km|kms|kilometros)\b)/g, 'haga '],
+  // "La Hornet 750 o la vieja 600", "¿la 390 Duke pesa más que la 125?".
+  [
+    /\b(o|y|vs|contra) (?:la|una) (?:viej|antigu|nuev|actual|anterior)[ao]? (?=\d{2,4}\b)/g,
+    '$1 la ',
+  ],
+  [
+    /^[¿ ]*(?:la|el|una) ([^,.;|]*\d[^,.;|]*?) (es|pesa|gasta|consume|corre|cuesta|tiene) (mas|menos)( [a-z]+)? que (?:la|el|una) (\d{2,4})[ ?]*$/g,
+    '$1 vs $5, la que $3 $2$4',
+  ],
+  [
+    /\b(pese|gaste|consuma) lo mismo que (?=(?:la|el|una?|mi)\b)/g,
+    (_, verb) => `con el mismo ${verb === 'pese' ? 'peso' : 'consumo'} que `,
+  ],
+  [/\b(anterior|posterior)(es)? al? (?=9\d\b)/g, '$1$2 a 19'],
+  [
+    /\b(?:una )?(?:motos? )?que no (?:se )?pued[ae] (?=(?:limitar|llevar)\b)(?<=\bno (?:quiero|busco) .*)/g,
+    '| que se pueda ',
+  ],
   // Quien ya se saca el A no busca una de A2.
   [/\b(?:me )?pas(?:o|ar|arme) del? a-?2 al? a\b/g, 'tengo el carnet a, '],
   [
@@ -507,6 +586,11 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /(?:\b(?:estoy |por)?hart[oa] )de (?:engrasar|limpiar|tensar)(?:la)?\b/g,
     '',
   ],
+  // Las excepciones no se saben aplicar: se dice.
+  [
+    /(?<=\b(?:no|sin|nada|ni|nunca)\b.*?),? (?:salvo|excepto|a menos|a no ser|menos)(?: que (?:sea|pese|tenga|gaste|cueste|lleve)| si (?:es|pes[ae]|tiene|gasta|cuesta|lleva))\b[^,.;|]*/g,
+    ' | excepcionante',
+  ],
   [/\bcon par\b(?! (?:de|como|igual|superior))/g, 'con mucho par'],
   // "Máximo 75 CV y 200 kg" son dos máximos.
   [
@@ -654,7 +738,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     'que no sea carenada',
   ],
   [
-    /\b(?:me gustan? )?(?:la |las |una )?(vespa|harley)s?\b([^.;|]*?)\balg(?:o|una) (?:asi|parecid[ao]|similar|por el estilo)\b/g,
+    /\b(?:me gustan? )?(?:la |las |una )?(vespa|harley)s?\b([^.;|]*?)\b(?:alg(?:o|una) (?:asi|parecid[ao]|similar|por el estilo)|(?<=o )(?:similar|parecid[ao]))\b/g,
     // "Una Vespa o algo así" también admite la Vespa.
     (_, brand, link) =>
       `${brand === 'vespa' ? 'scooter' : 'custom'}${link === ' o ' ? `, a ser posible ${brand}` : ` que no sea ${brand}`}, `,
@@ -992,7 +1076,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\b(teng[oa]|tiene) (\d\d anos) y (?=una? )/g, '$1 $2, $1 '],
   // Lo que se ha tenido no es lo que se busca.
   [
-    /\b(?:nunca |no |ya )?he (?:tenido|llevado|probado|montado|conducido)\b(?:(?!\b(?:y|pero) (?!(?:una?|la|en)\b))[^,.;|])*/g,
+    /\b(?:nunca |no |ya )?he (?:tenido|llevado|probado|montado|conducido|cogido|pillado|manejado|usado)\b(?:(?!\b(?:y|pero) (?!(?:una?|la|en)\b))[^,.;|])*/g,
     '| ',
   ],
 
