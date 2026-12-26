@@ -1,5 +1,6 @@
 ---
 import { indexed } from '~/catalog';
+import { pictureOf } from '~/catalog/drawings';
 import type { IndexedBike } from '~/catalog/schema';
 import { Credit } from '~/components/BikeCard';
 import BikeShot from '~/components/BikeShot';
@@ -38,13 +39,14 @@ const biggest = brands
   description="Encuentra tu moto entre las que se han vendido de 1990 a 2026 o compara hasta cuatro."
 >
   <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
+  <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
   <script slot="head" is:inline>
     // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
     if (new URLSearchParams(location.search).get('q')?.trim()) {
       document.documentElement.dataset.searching = '';
       // Y el catálogo se pide ya, sin esperar a que arranque el buscador.
       document.getElementById('catalogo').rel = 'preload';
-    }
+    } else document.getElementById('portada').rel = 'preload';
   </script>
   <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
     <h1 class="tour">¿Qué moto me compro?</h1>
@@ -53,7 +55,8 @@ const biggest = brands
     </noscript>
     <Finder client:load {indexUrl} baseUrl={base} />
     <div class="tour cover">
-      <BikeShot bike={cover} baseUrl={base} isEager isLit />
+      {/* Sin prisa: con una búsqueda en la URL no se ve, y se pediría antes que los resultados. */}
+      <BikeShot bike={cover} baseUrl={base} isLit />
       <div>
         <a href={`${base}motos/${cover.id}/`} class="link">{fullName(cover)}, de {cover.yearFrom}</a>
         <Credit bike={cover} />
@@ -212,6 +215,11 @@ const biggest = brands
         animation-fill-mode: both;
         animation-timeline: scroll(root);
         animation-range: 0 90svh;
+
+        /* Retrasada, la página taparía el enlace enfocado. */
+        &:has(:focus-visible) {
+          animation: none;
+        }
       }
     }
   }

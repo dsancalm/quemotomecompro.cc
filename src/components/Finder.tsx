@@ -31,7 +31,8 @@ const joinNames = (bikes: IndexedBike[]) =>
     .join(', ')
     .replace(/, (?=[^,]*$)/, ' o ');
 
-const LINE_LENGTH = 34;
+/** Lo que cabe en un móvil estrecho: de menos, la segunda línea saldría cortada. */
+const LINE_LENGTH = 22;
 const TITLE = '¿Qué moto me compro?';
 
 /** Deja terminar primero lo que se ve al llegar. */
@@ -279,7 +280,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           )}
           {isVersus ? (
             <>
-              <h1>{joinNames(shown.bikes)}</h1>
+              {/* El carácter invisible evita que «MT-07» se parta por el guion. */}
+              <h1>{joinNames(shown.bikes).replaceAll('-', '-\u2060')}</h1>
               <p className="sr-only">{shown.summary[0]}</p>
             </>
           ) : (

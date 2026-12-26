@@ -55,6 +55,15 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
 });
 
+it('un doble toque en Vaciar no se lleva lo que Deshacer devuelve', () => {
+  const emptyAll = document.querySelector('[data-empty]') as HTMLElement;
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  emptyAll.click();
+  emptyAll.click();
+  (document.querySelector('.notice button') as HTMLElement).click();
+  expect(go().textContent).toBe('Comparar 2');
+});
+
 it('la que se añade a la comparativa de la barra no se pierde al salir', () => {
   const added = { id: 'SV650', name: 'SV650', photo: 'photos/sv650.webp' };
   for (const name of NAMES.slice(0, 2)) button(name).click();

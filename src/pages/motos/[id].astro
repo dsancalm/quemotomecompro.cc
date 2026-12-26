@@ -417,6 +417,11 @@ const price = formatSpec('priceEur', bike.specs);
     @media (min-width: 40rem) and (max-width: 64rem) {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
+
+    /* Con la letra muy ampliada, tres en fila se pisarían. */
+    @media (max-width: 19.99rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .rows div {

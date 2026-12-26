@@ -45,6 +45,10 @@
       @media (max-width: 23.99rem) {
         --tray: 8rem;
       }
+
+      @media (max-width: 23.99rem) and (max-height: 20rem) {
+        --tray: 0px;
+      }
     }
 
     /* Con la comparativa delante sobra la barra. */
@@ -623,6 +627,11 @@
       > a {
         flex: 1;
       }
+    }
+
+    /* Con la página muy ampliada taparía más de la mitad: espera al final. */
+    @media (max-width: 23.99rem) and (max-height: 20rem) {
+      position: static;
     }
   }
 

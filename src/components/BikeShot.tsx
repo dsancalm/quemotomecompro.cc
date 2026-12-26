@@ -74,7 +74,12 @@ export default function BikeShot({
         />
         {isLit && photo?.cutout && (
           <span className="glint" aria-hidden="true">
-            <img src={`${baseUrl}${pictureOf(bike)}`} alt="" decoding="async" />
+            <img
+              src={`${baseUrl}${pictureOf(bike)}`}
+              alt=""
+              loading={isEager ? undefined : 'lazy'}
+              decoding="async"
+            />
           </span>
         )}
       </span>
