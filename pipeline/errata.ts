@@ -30,6 +30,9 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // La mitad son S4R matriculadas como «MONSTER».
   'ducati-monster-1000-2005': ['powerKw'],
   'ducati-multistrada-950-2016': ['cooling'],
+  // La de 2021 da 157,5 kW y 299 km/h.
+  'ducati-panigale-v4-sp-2022': ['powerKw', 'topSpeedKmh'],
+  'harley-davidson-cross-bones-2012': ['powerKw'],
   'harley-davidson-street-750-2014': ['seatHeightMm'],
   'honda-crf450r-2002': ['seatHeightMm'],
   'honda-dn-01-2008': ['seatHeightMm'],
@@ -52,6 +55,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Es el de una sola moto importada, y supera al de la DTX 350.
   'kymco-dtx-125-2022': ['priceEur'],
   'moto-morini-corsaro-1200-2005': ['priceEur'],
+  'mv-agusta-f4-r-2013': ['topSpeedKmh'],
   'norton-commander-1988': ['tankL'],
   'piaggio-zip-1995-70cc': ['powerKw'],
   // Hasta 2006 era de aire y aceite.
@@ -66,6 +70,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'suzuki-intruder-1500-lc-1997': ['finalDrive'],
   // Es de aire y aceite.
   'suzuki-gsx1100f-1990': ['cooling'],
+  'suzuki-gsx600f-2003': ['topSpeedKmh'],
   'suzuki-intruder-m1800r-2006': ['co2GKm', 'consumptionL100Km'],
   'suzuki-rm-z250-2006': ['powerKw'],
   'suzuki-rm250-1990': ['powerKw'],
