@@ -67,6 +67,7 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
                     key={bike.id}
                     data-best={best.includes(index)}
                     data-model={bike.model}
+                    className="first-letter:uppercase"
                   >
                     {best.includes(index) ? (
                       <strong>

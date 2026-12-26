@@ -74,5 +74,13 @@ export const ERAS = Object.entries(CREDITS).map(([id, credit]) => {
   return { id, credit, image: image.default };
 });
 
+/** Las que llevan su nombre en el mapa de peso y potencia. */
+export const LANDMARKS = [
+  'honda-pcx125-2021',
+  'yamaha-mt-07-2014',
+  'bmw-r-1300-gs-2023',
+  'ducati-panigale-v4-2018',
+];
+
 /** Las dos que abren la comparativa de la portada; no se repiten en los años. */
 export const DUEL = ['honda-cbr900rr-fireblade-1992', 'yamaha-yzf-r1-1998'];

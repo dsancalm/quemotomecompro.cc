@@ -141,6 +141,7 @@ const sizes = 'max(100vw, 178svh)';
     /* Al llegar, los faros tardan en encender, como los de verdad. */
     .lamp {
       animation: ignite 1.3s 0.25s backwards;
+      transition: opacity 0.5s, scale 0.7s var(--ease-brake);
     }
 
     /* Al bajar, el fondo se queda atrás y los moteros se echan encima. */
@@ -228,7 +229,7 @@ const sizes = 'max(100vw, 178svh)';
     );
     mix-blend-mode: screen;
     opacity: 0.55;
-    transition: opacity 0.5s, scale 0.7s var(--ease-brake);
+    transition: opacity 0.5s;
   }
 
   .lamp-left {

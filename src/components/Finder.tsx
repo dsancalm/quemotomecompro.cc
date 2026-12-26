@@ -38,6 +38,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
   const output = useRef<HTMLDivElement>(null);
+  /** La búsqueda de la URL que se está viendo. */
+  const searched = useRef('');
   const catalog = useRef<Promise<IndexedBike[]>>(undefined);
 
   function loadCatalog() {
@@ -60,6 +62,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
 
   async function search(text: string) {
     const asked = location.search;
+    searched.current = asked;
     setQuery(text);
     setStatus('loading');
     let bikes: IndexedBike[];
@@ -102,7 +105,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       return shared && search(shared.slice(0, MAX_QUERY_LENGTH));
     }
     function handlePopState() {
+      // Un enlace a otra parte de la página (#datos) también pasa por aquí.
+      if (location.search === searched.current) return;
       if (searchFromUrl()) return;
+      searched.current = '';
       render(() => {
         setQuery('');
         setResult(undefined);
@@ -129,7 +135,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     };
   }, []);
 
-  const shown = status === 'idle' ? result : undefined;
+  // Los resultados anteriores se quedan hasta que llegan los nuevos: así las fotos viajan.
+  const shown = status === 'failed' ? undefined : result;
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
@@ -138,7 +145,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="ask">
+      <form onSubmit={handleSubmit} className="ask wrap">
         <label htmlFor="query" className="text-lg font-semibold">
           Describe la moto que buscas o compara hasta cuatro
         </label>
@@ -169,6 +176,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           />
           <span id="query-length" className="ask-length">
             {query.length}/{MAX_QUERY_LENGTH}
+            <span className="sr-only"> caracteres</span>
           </span>
           <button type="submit" className="display ask-button">
             Buscar
@@ -199,7 +207,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           aria-live="polite"
           className="wrap wrap-anywhere outline-none"
         >
-          {status === 'loading' && (
+          {status === 'loading' && !result && (
             <p className="lane display text-3xl">Buscando…</p>
           )}
           {status === 'failed' && (

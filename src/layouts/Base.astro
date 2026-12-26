@@ -35,13 +35,20 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url}>
     <meta property="og:image" content={new URL(image, Astro.site)}>
     <meta name="twitter:card" content="summary_large_image">
+    {/* Desde la hoja de estilos, a veces el navegador lo mira antes de haberla leído. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script is:inline>
       // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
       const card = 'li:has(img), figure:has(img)';
       function pair(url, transition) {
-        const { pathname } = new URL(url);
         const link = [...document.querySelectorAll('main a')].find(
-          (a) => a.pathname === pathname && a.closest(card),
+          (a) => a.href === url && a.closest(card),
         );
         if (!link) return;
         const own = document.querySelector('.shot');
@@ -59,7 +66,9 @@ const url = new URL(Astro.url.pathname, Astro.site);
       });
       addEventListener('pagereveal', ({ viewTransition }) => {
         const from = window.navigation?.activation?.from;
-        if (viewTransition && from) pair(from.url, viewTransition);
+        // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
+        if (viewTransition && from && !document.querySelector('.shot'))
+          pair(from.url, viewTransition);
       });
     </script>
     <slot name="head" />
@@ -89,7 +98,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     </main>
     <footer class="border-t border-border">
       <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-muted-foreground">
-        <p>Una web de moteros, sin anuncios ni ánimo de lucro.</p>
+        <p>Sin anuncios ni ánimo de lucro.</p>
         <a href={`${base}avisos.txt`} class="link inline-block py-2.5">Licencias de terceros</a>
       </div>
     </footer>

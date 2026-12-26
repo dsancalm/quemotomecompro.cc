@@ -21,16 +21,11 @@
   --ease-brake: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@view-transition {
-  navigation: auto;
-}
-
 @layer base {
   html {
     scroll-padding-top: 5rem;
     color-scheme: dark;
     background: var(--color-background);
-    accent-color: var(--color-primary);
   }
 
   body {
@@ -139,10 +134,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

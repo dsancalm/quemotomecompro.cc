@@ -1,4 +1,5 @@
 ---
+import { iconOf } from '~/bike/icon';
 import { catalog } from '~/catalog';
 import { brandSlug } from '~/catalog/names';
 import { toIndexed } from '~/catalog/store';
@@ -10,10 +11,7 @@ const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
   .map(([brand, bikes]) => ({
     brand,
     count: bikes.length,
-    /** La más matriculada de las que tienen foto. */
-    icon: bikes
-      .filter(({ photo }) => photo)
-      .sort((a, b) => (b.registrations ?? 0) - (a.registrations ?? 0))[0],
+    icon: iconOf(bikes),
   }))
   .sort((a, b) => a.brand.localeCompare(b.brand, 'es'));
 const most = Math.max(...brands.map(({ count }) => count));

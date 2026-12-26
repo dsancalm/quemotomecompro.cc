@@ -1,4 +1,5 @@
 ---
+import { iconOf } from '~/bike/icon';
 import { catalog } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
@@ -54,18 +55,22 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
         ),
     };
   });
-/** La que da la cara por la marca: la más matriculada de las que tienen foto. */
-const icon = bikes
-  .filter(({ photo }) => photo)
-  .sort((a, b) => demand([b]) - demand([a]))[0];
-const isOnlyModel = new Set(bikes.map(({ model }) => model)).size === 1;
+const icon = iconOf(bikes);
+const modelCount = new Set(bikes.map(({ model }) => model)).size;
+const isOnlyModel = modelCount === 1;
+const total = [
+  modelCount > 1 && `${modelCount} modelos en`,
+  bikes.length > 1 ? `${bikes.length} fichas` : 'Una ficha',
+]
+  .filter(Boolean)
+  .join(' ');
 const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
 const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 ---
 
 <Base
   title={`Motos ${brand}: modelos y fichas técnicas`}
-  description={`Fichas técnicas de las motos ${brand} del catálogo (${bikes.length}), con sus años y su cilindrada.`}
+  description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
 >
   <header class="top">
     {icon?.photo && <Ambient photoUrl={`${base}photos/${icon.photo.file}`} />}
@@ -73,12 +78,12 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       <div>
         <h1 class="display wrap-anywhere"><span class="kicker">Motos</span>{' '}<span class:list={['name', { long: brand.length > 9 }]}>{brand}</span></h1>
         <p class="mt-6 text-2xl font-semibold">
-          {bikes.length === 1 ? 'Una ficha' : `${bikes.length} fichas`}, {from === to ? from : `de ${from} a ${to}`}
+          {total}, {from === to ? from : `de ${from} a ${to}`}
         </p>
       </div>
       <div>
         {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon)} baseUrl={base} />}
-        {icon && !isOnlyModel && <p class="mt-1 text-sm text-muted-foreground">{icon.model}, {versionOf(icon)}</p>}
+        {icon && !isOnlyModel && <p class="mt-1 text-sm text-muted-foreground">{icon.model}</p>}
         {!icon && bikes[0] && <Illustration bike={bikes[0]} />}
       </div>
     </div>
@@ -89,7 +94,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         <ul class="wrap">
           {types.map(({ id, name, count }) => (
             <li>
-              <a href={`#${id}`}><b class="inline-block font-semibold first-letter:uppercase">{name}</b> <span>{count}</span></a>
+              <a href={`#${id}`}><b class="inline-block font-semibold first-letter:uppercase">{name}</b> <span>{count}<span class="sr-only"> {count === 1 ? 'modelo' : 'modelos'}</span></span></a>
             </li>
           ))}
         </ul>
@@ -117,7 +122,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
         )}
         {listed.length > 0 && (
           <>
-            {pictured.length > 0 && <h3 class="mt-14 text-xl font-semibold">Sin foto libre todavía</h3>}
+            {pictured.length > 0 && <h3 class="mt-14 text-xl font-semibold">Sin foto todavía</h3>}
             <ul class="listed">
               {listed.map(({ model, versions }) => (
                 <li>
@@ -277,6 +282,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
     ul {
       display: flex;
+      position: relative;
       gap: 0.5rem 0.75rem;
       padding-right: 3rem;
       overflow-x: auto;

@@ -26,11 +26,7 @@ const duelUrl = (rival: Bike) =>
 <section class="wrap rivals">
   <h2 class="display text-4xl sm:text-6xl">Ponla cara a cara</h2>
   <p class="mt-4 max-w-xl text-lg text-muted-foreground">
-    {
-      rivals.length > 1
-        ? 'Las de otras marcas que se vendían a la vez y más se le parecen en cilindrada, potencia y peso.'
-        : 'De otra marca, a la venta en los mismos años y parecida en cilindrada, potencia y peso.'
-    }
+    De otras marcas y de los mismos años, parecidas en cilindrada, potencia y peso. Solo salen motos con foto.
   </p>
   <ul>
     {
@@ -41,7 +37,7 @@ const duelUrl = (rival: Bike) =>
             <a href={`${base}motos/${rival.id}/`}>{fullName(rival)}</a>
           </h3>
           <p class="mt-1 text-muted-foreground">
-            {[yearRange(rival), formatSpec('powerKw', rival.specs), formatSpec('weightKg', rival.specs)].filter(Boolean).join(' · ')}
+            {[yearRange(rival), formatSpec('powerKw', rival.specs), formatSpec('weightKg', rival.specs)].filter(Boolean).join(', ')}
           </p>
           <a href={duelUrl(rival)} class="link inline-block py-2 text-lg font-semibold">
             Compararlas<span class="sr-only">: {fullName(bike)} y {fullName(rival)}</span>

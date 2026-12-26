@@ -6,6 +6,7 @@ import {
   CV_PER_KW,
   formatNumber,
 } from '~/catalog/specs';
+import { LANDMARKS } from '~/home/eras';
 import { fullName } from '~/search/bikes';
 
 interface Props {
@@ -14,22 +15,11 @@ interface Props {
 
 const WIDTH = 1000;
 const HEIGHT = 640;
-const KG = { from: 60, to: 460, step: 100 };
-const CV = { from: 0, to: 230, step: 50 };
-const LANDMARKS = [
-  'honda-pcx125-2021',
-  'yamaha-mt-07-2014',
-  'bmw-r-1300-gs-2023',
-  'ducati-panigale-v4-2018',
-];
+const KG = { from: 60, to: 460, ticks: [100, 200, 300, 400] };
+const CV = { from: 0, to: 230, ticks: [50, 100, 150, 200] };
 
 const x = (kg: number) => ((kg - KG.from) / (KG.to - KG.from)) * WIDTH;
 const y = (cv: number) => HEIGHT - ((cv - CV.from) / (CV.to - CV.from)) * HEIGHT;
-const ticks = ({ from, to, step }: typeof KG) =>
-  Array.from(
-    { length: Math.floor((to - from) / step) + 1 },
-    (_, index) => Math.ceil(from / step) * step + index * step,
-  ).filter((tick) => tick > from && tick <= to);
 const median = (values: number[]) =>
   values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
 
@@ -69,7 +59,7 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
     <div class="lead">
       <h2 class="display title">Cada punto es una moto</h2>
       <p class="mt-5 max-w-xl text-xl text-muted-foreground">
-        {formatNumber(visible.length)} fichas con el peso y la potencia a la vista. Elige un tipo y compáralo con el resto.
+        {formatNumber(visible.length)} motos situadas por peso y potencia. Elige un tipo y compáralo con el resto.
       </p>
     </div>
     <fieldset class="types">
@@ -85,11 +75,11 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
     </fieldset>
     <div class="chart">
       <svg viewBox={`-80 -20 ${WIDTH + 100} ${HEIGHT + 80}`} role="img" aria-label="Peso y potencia de las motos del catálogo, por tipo">
-        {ticks(CV).map((tick) => (
+        {CV.ticks.map((tick) => (
           <path d={`M0 ${y(tick)}H${WIDTH}`} class="grid-line" />
           <text x="-12" y={y(tick) + 7} text-anchor="end">{tick}</text>
         ))}
-        {ticks(KG).map((tick) => (
+        {KG.ticks.map((tick) => (
           <text x={x(tick)} y={HEIGHT + 42} text-anchor="middle">{tick}{tick === 400 ? ' kg' : ''}</text>
         ))}
         <text x="-12" y="4" text-anchor="end">CV</text>
@@ -105,7 +95,7 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
         {
           types.map(({ category, name, plural, count, kg, cv }) => (
             <p data-type={category}>
-              {formatNumber(count)} {plural}. La mitad pesa {formatNumber(kg)} kg o menos y la mitad da {cv} CV o menos.{' '}
+              {formatNumber(count)} {plural}. La mitad no pasa de {formatNumber(kg)} kg; la mitad, de {cv} CV.{' '}
               <a href={`${import.meta.env.BASE_URL}?${new URLSearchParams({ q: name })}`} class="link">Buscar {plural}</a>
             </p>
           ))
@@ -138,7 +128,7 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
       font-size: 1.75rem;
       color: var(--color-muted-foreground);
       cursor: pointer;
-      transition: color 0.2s, translate 0.3s var(--ease-brake);
+      transition: color 0.2s;
 
       &:has(:checked) {
         color: var(--color-primary);

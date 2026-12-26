@@ -1,6 +1,6 @@
 import type { IndexedBike } from '~/catalog/schema';
-import { formatSpec } from '~/catalog/specs';
 import { fullName, yearRange } from '~/search/bikes';
+import { factOf } from '~/search/criteria';
 import type { Recommendation } from '~/search/recommend';
 import BikePicture from './BikePicture';
 
@@ -18,10 +18,7 @@ const FIGURES = [
 
 /** La primera se enseña en grande: con sus cifras aunque no se hayan pedido. */
 const withFigures = (bike: IndexedBike, facts: string[]) => [
-  ...new Set([
-    ...facts,
-    ...FIGURES.flatMap((key) => formatSpec(key, bike.specs) ?? []),
-  ]),
+  ...new Set([...facts, ...FIGURES.flatMap((key) => factOf(key)(bike) ?? [])]),
 ];
 
 export default function Recommendations({ result, baseUrl }: Props) {
@@ -46,12 +43,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
         <ol aria-label="Motos recomendadas" className="picks">
           {result.candidates.map(({ bike, facts, misses }, index) => (
             <li key={bike.id} className="pick">
-              <BikePicture
-                bike={bike}
-                baseUrl={baseUrl}
-                className="pick-photo"
-                isTravelling
-              />
+              <BikePicture bike={bike} baseUrl={baseUrl} isTravelling />
               <div>
                 <h2 className="display pick-name">
                   <a

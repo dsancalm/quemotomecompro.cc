@@ -9,7 +9,14 @@ test('ninguna página incumple su política de contenido', async ({ page }) => {
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  for (const path of ['./', './?q=z900 vs cb650r', './marcas/', './404.html']) {
+  for (const path of [
+    './',
+    './?q=z900 vs cb650r',
+    './marcas/',
+    './marcas/honda/',
+    './motos/kawasaki-z900-2017/',
+    './404.html',
+  ]) {
     await page.goto(path);
     await page.waitForLoadState('networkidle');
   }
@@ -25,6 +32,35 @@ test('con el tabulador se ve siempre la moto enfocada de los años', async ({
     await links.nth(index).focus();
     await expect(links.nth(index)).toBeInViewport();
   }
+});
+
+test('un clic en una moto de los años la abre', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En el móvil la pista se arrastra con el dedo.');
+  await page.goto('./');
+  const link = page.locator('.eras h3 a').nth(3);
+  await link.scrollIntoViewIfNeeded();
+  // La pista corre dos píxeles de lado por cada uno de página.
+  await link.evaluate((a) =>
+    scrollBy(0, (a.getBoundingClientRect().x - 1000) / 2),
+  );
+  await expect(link).toBeInViewport();
+  const box = await link.boundingBox();
+  if (!box) throw new Error('El enlace no se ve');
+  await page.mouse.move(box.x + 20, box.y + 10);
+  // Entre apretar y soltar la página no puede moverse bajo el puntero.
+  await page.mouse.down();
+  await page.waitForTimeout(150);
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/motos\/triumph-speed-triple/);
+});
+
+test('ir a otra parte de la portada no borra lo escrito', async ({ page }) => {
+  await page.goto('./');
+  const box = page.getByRole('textbox');
+  await box.fill('naked para');
+  await page.getByRole('link', { name: 'Los datos' }).click();
+  await expect(page).toHaveURL(/#datos$/);
+  await expect(box).toHaveValue('naked para');
 });
 
 test('con menos movimiento no se anima nada y no falta nada', async ({
@@ -45,7 +81,7 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
 
 test('una ficha lleva a compararla con otra parecida', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
-  await expect(page.getByText('Carnet de moto mínimo')).toBeVisible();
+  await expect(page.getByText('Carnet mínimo')).toBeVisible();
   await page
     .getByRole('link', { name: /^Compararlas/ })
     .first()

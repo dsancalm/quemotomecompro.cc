@@ -22,7 +22,7 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
       <div class="intro">
         <h2 id="eras-title" class="display">Treinta y siete años de carretera</h2>
         <p class="mt-6 max-w-md text-xl text-chrome-muted">
-          De 1990 a 2026, por año de primera matriculación. La foto puede ser de un año posterior de la misma generación.
+          Cada moto, en el año en que se empezó a matricular: pudo fabricarse antes. La foto puede ser de un año posterior de la misma generación.
         </p>
       </div>
       <ol class="track">
@@ -36,7 +36,7 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
                   <a href={`${import.meta.env.BASE_URL}motos/${bike.id}/`}>{bike.brand} {bike.model}</a>
                 </h3>
                 <p class="mt-1 text-lg">
-                  {[yearRange(bike), formatSpec('powerKw', bike.specs), formatSpec('weightKg', bike.specs)].filter(Boolean).join(' · ')}
+                  {[yearRange(bike), formatSpec('powerKw', bike.specs), formatSpec('weightKg', bike.specs)].filter(Boolean).join(', ')}
                 </p>
                 <CutoutCredit credit={credit} />
               </div>
@@ -53,8 +53,10 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
   const eras = document.querySelector<HTMLElement>('.eras');
   const belt = eras?.querySelector<HTMLElement>('.belt');
   belt?.addEventListener('focusin', ({ target }) => {
-    const stop = (target as HTMLElement).closest('li');
-    if (!eras || !stop) return;
+    const link = target as HTMLElement;
+    const stop = link.closest('li');
+    // Con el ratón no: la página se movería bajo el puntero y el clic se perdería.
+    if (!eras || !stop || !link.matches(':focus-visible')) return;
     if (getComputedStyle(belt).animationName === 'none')
       return stop.scrollIntoView({ inline: 'start', block: 'nearest' });
     const { top } = eras.getBoundingClientRect();

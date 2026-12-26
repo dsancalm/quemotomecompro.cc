@@ -157,14 +157,15 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
       {standings.length > 0 && <Sheet {...sheet} />}
       <aside>
         <section class="licence">
-          <h2 class="text-xl font-semibold">Carnet de moto mínimo</h2>
+          <h2 class="text-xl font-semibold">Carnet mínimo</h2>
           {licence && <p class="display">{licence}</p>}
           <p class="text-muted-foreground">
             {
               licence
-                ? 'Calculado con la potencia, el peso y la cilindrada de esta ficha, sin contar si está limitada. Confírmalo en la ficha técnica de la moto que vayas a comprar.'
-                : 'Faltan datos para calcularlo. Míralo en la ficha técnica de la moto que vayas a comprar.'
+                ? 'Calculado con la potencia, el peso y la cilindrada de esta ficha. Confírmalo en los papeles de la moto que vayas a comprar.'
+                : 'Faltan datos para calcularlo. Míralo en los papeles de la moto que vayas a comprar.'
             }
+            {licence === 'A' && ' No cuenta si está limitada.'}
             {licence === 'A1' && ' En España también vale el carnet B con tres años de antigüedad.'}
           </p>
         </section>
