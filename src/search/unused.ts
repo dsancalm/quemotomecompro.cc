@@ -1,0 +1,124 @@
+import type { IndexedBike } from '~/catalog/schema';
+import { CATEGORY_NAMES } from '~/catalog/specs';
+import type { Request } from './interpret';
+import { findBrands } from './names';
+import { explainDoubts, explainLimits } from './recommend';
+import { joinList, normalize } from './text';
+import { CATEGORY_WORDS } from './vocabulary';
+
+/** Lo que no habla de la moto que se busca: la de antes, edades, trayectos, el peso de quien conduce. */
+const ABOUT_SOMETHING_ELSE = [
+  // "Mido 1'60", "1 metro 65" y "soy de 1,70 y 75 kg".
+  /\b[12] ?(?:\.|'|m|metros?|con)? ?(?:y )?\d\d\b(?! ?(?:cc|cv|€))(?:[ ,]*(?:y )?(?:peso )?\d+ ?(?:kg|kilos))?/g,
+  /\b(?:peso|pesa|aguante) \d+|\b\d+ ?(?:kg|kilos) de (?:piloto|peso mio)\b/g,
+  /\b(?:carnet|saque)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional|autovia|carretera) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
+  /\b(?:tengo|tenia|tuve|vengo de|vend[io]|cambio de|cambiar|llevo|llevaba|he (?:tenido|llevado)|antes|pensaba en|jubilar|mi)\b(?! (?:de )?\d)[^,.;|]*?(?=[,.;|]| (?:y|pero|ahora|por|a) |$)/g,
+  /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
+  /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|%)(?![a-z])/g,
+  /\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,
+];
+
+const NEGATION =
+  /\b(?:no|ni|sin|nada|nunca|tampoco|ningun[oa]?|salvo|excepto|evitar|huyo|paso de)\b/;
+/** Con estas palabras, un "no" puede querer decir lo contrario. */
+const TOLERANCE =
+  /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
+/** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
+const EMPTY_NEGATION =
+  /\b(?:no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
+/** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
+const LIMITS =
+  /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|solo)\b/;
+
+/** "1,60", "160" y "1.6" son la misma cifra escrita de otra forma. */
+const digitsOf = (number: string) =>
+  number.replace(/\D/g, '').replace(/^0+|0+$/g, '');
+
+function isNumberTold(number: string, told: string): boolean {
+  const value = Number(number);
+  const numbers = told.match(/\d+(?:\.\d+)?/g) ?? [];
+  const ranges = [...told.matchAll(/(\d+(?:\.\d+)?)(?: a |-)(\d+(?:\.\d+)?)/g)];
+  // "Del 98" y "antes de 2000": hasta 1999.
+  return [value, 1900 + value].some(
+    (year) =>
+      numbers.some((other) => Math.abs(Number(other) - year) <= 1) ||
+      numbers.some((other) => digitsOf(other) === digitsOf(number)) ||
+      ranges.some(([, min, max]) => Number(min) <= year && year <= Number(max)),
+  );
+}
+
+/**
+ * La última red: lo que se ha escrito y no aparece ni en los criterios ni en los
+ * avisos se ha perdido por el camino, y hay que decirlo.
+ */
+export function findUnused(
+  written: string,
+  request: Request,
+  labels: string[],
+  catalog: IndexedBike[],
+): string[] {
+  const text = ABOUT_SOMETHING_ELSE.reduce(
+    (rest, pattern) => rest.replace(pattern, ' | '),
+    written,
+  );
+  const told = normalize(
+    [
+      ...labels,
+      ...explainDoubts(request),
+      ...explainLimits(request),
+      request.name,
+      request.misfit,
+    ].join(' ; '),
+  );
+  const squashed = told.replace(/[ -]/g, '');
+  const numbers = (text.match(/(?<![\d.])\d+(?:\.\d+)?/g) ?? []).filter(
+    (number) =>
+      Number(number) >= 10 &&
+      !isNumberTold(number, told) &&
+      // Los 35 kW o 48 CV del A2, y la cilindrada a la que equivale una eléctrica.
+      !(/^(?:35|4[78])$/.test(number) && told.includes('a2')) &&
+      !told.includes('equivale'),
+  );
+  const brands = findBrands(text, catalog).filter(
+    (brand) =>
+      !told.includes(normalize(brand)) &&
+      // "Que no sea la Yamaha MT-07" se cuenta con el modelo.
+      !text
+        .split(normalize(brand))
+        .slice(1)
+        .some((rest) => {
+          const [next = ''] = /[a-z\d-]+/.exec(rest) ?? [];
+          return /\d/.test(next) && squashed.includes(next.replaceAll('-', ''));
+        }),
+  );
+  const types = CATEGORY_WORDS.flatMap(([category, words]) => {
+    const name = normalize(CATEGORY_NAMES[category]).replace(/a$/, '');
+    const [word] = new RegExp(`\\b(?:${words})\\b`).exec(text) ?? [];
+    const isTold =
+      told.includes(name) ||
+      told.includes(word ?? '') ||
+      // "Naked retro" es una clásica.
+      (category === 'naked' && told.includes('clasic'));
+    return word && !isTold ? [word] : [];
+  });
+  const lost = [...numbers, ...brands, ...types];
+  const excluded = labels.filter((label) => /^(?:Que no sea|No:)/.test(label));
+  const isRefusal = NEGATION.test(text.replace(EMPTY_NEGATION, ' '));
+  return [
+    ...(excluded.length && TOLERANCE.test(written)
+      ? [
+          `He entendido lo que no quieres así: ${joinList(excluded.map((label) => `«${label}»`))}. Si querías decir otra cosa, escríbelo de otra forma.`,
+        ]
+      : []),
+    ...(lost.length
+      ? [
+          `Ojo, no he usado ${joinList(lost.map((word) => `«${word}»`))} de tu frase: comprueba que lo que te propongo te vale.`,
+        ]
+      : []),
+    ...(isRefusal && !LIMITS.test(told)
+      ? [
+          'Ojo, he leído un «no» en tu frase, pero no he descartado nada por él: comprueba que lo que te propongo lo respeta.',
+        ]
+      : []),
+  ];
+}

@@ -95,6 +95,17 @@ const aboutSize = (range: Range, label: string): Criterion => ({
   isVague: true,
 });
 
+const layoutV = equals('engineLayout', 'v', 'Motor en V');
+/** Si la ficha no lo dice, a veces lo dice el nombre: "Panigale V4". */
+const inV: Criterion = {
+  ...layoutV,
+  score: (bike) =>
+    layoutV.score(bike) ?? (/\bV[24]\b/.test(bike.model) ? 1 : undefined),
+};
+
+/** Cualquier palabra que nombra un tipo de moto. */
+export const TYPE = `(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+
 export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
@@ -143,7 +154,7 @@ export const RULES: Rule[] = [
   ['\\b(?:seis|6) cilindros\\b', [equals('cylinders', 6, 'Seis cilindros')]],
   ['\\ben linea\\b', [equals('engineLayout', 'inline', 'Motor en línea')]],
   ['\\bboxer\\b', [equals('engineLayout', 'boxer', 'Motor bóxer')]],
-  ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
+  ['\\b(?:motor )?en v\\b', [inV]],
   ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
   [
     '\\b(?:refrigera[a-z]* )?(?:liquida|(?:por|(?<!motos? )de) (?:agua|liquido))\\b',

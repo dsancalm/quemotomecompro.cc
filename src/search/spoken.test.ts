@@ -117,6 +117,65 @@ describe('frases de motero', () => {
     expect(recommend(query).criteria).toContain(criterion);
   });
 
+  it('«y que no sea…» detrás de un deseo sigue siendo un rechazo', () => {
+    const { criteria, candidates } = recommend(
+      'naked a poder ser de menos de 200 kg y que no sea yamaha',
+    );
+    expect(criteria).toEqual(
+      expect.arrayContaining([
+        'Que no sea Yamaha',
+        'Peso en orden de marcha: menos de 200 kg, si puede ser',
+      ]),
+    );
+    expect(candidates.map(({ bike }) => bike.brand)).not.toContain('Yamaha');
+  });
+
+  it('dos nombres con una sola cifra la comparten', () => {
+    const catalog = [
+      like('Honda', 'NSR125R', { specs: { displacementCc: 125 } }),
+      like('Honda', 'NSR250R', {
+        registrations: 9000,
+        specs: { displacementCc: 249 },
+      }),
+      like('Aprilia', 'RS 125', { specs: { displacementCc: 125 } }),
+    ];
+    expect(recommend('tipo nsr o rs 125', catalog).criteria.join()).toContain(
+      'parecida a la de la Honda NSR125R',
+    );
+  });
+
+  it('una V4 lo es también si solo lo dice su nombre', () => {
+    const catalog = [
+      like('Ducati', 'Panigale V4', { specs: { cylinders: 4 } }),
+      like('Honda', 'CB650R', {
+        specs: { cylinders: 4, engineLayout: 'inline' },
+      }),
+    ];
+    expect(recommend('una v4', catalog).total).toBe(1);
+  });
+
+  it.each([
+    [
+      'sport turismo, pero tampoco me importa que sea trail',
+      'Tipo: sport-turismo o trail',
+    ],
+    ['trail con buena autonomia, mas de 400 km', 'Autonomía: más de 400 km'],
+    ['minimo 150 burros', 'Potencia: desde 150 CV'],
+    ['de finales de los 90 o principios de los 2000', 'Años: 1996-2003'],
+    ['que pase de 280 por hora', 'Velocidad máxima: más de 280 km/h'],
+    ['menos de 4,5 a los 100', 'Consumo: menos de 4,5 l/100 km'],
+    [
+      'naked de 70 cv y que tampoco pase de 200 kg',
+      'Peso en orden de marcha: hasta 200 kg',
+    ],
+    ['no tanto una deportiva como una sport turismo', 'Tipo: sport-turismo'],
+    ['a2 que luego se pueda deslimitar', 'Limitable a A2'],
+    ['con carnet de coche que corra lo maximo posible', 'La más rápida'],
+    ['quiero jubilar mi mt-07 por algo mas moderno', 'Tipo: naked'],
+  ])('«%s»: «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toContain(criterion);
+  });
+
   it('un par redondeado en kgm incluye el que pone la ficha', () => {
     const catalog = [like('Honda', 'A', { specs: { torqueNm: 107.5 } })];
     expect(recommend('con 11 kgm de par', catalog).total).toBe(1);

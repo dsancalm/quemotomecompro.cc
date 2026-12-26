@@ -141,6 +141,10 @@ const OTHER_BRAND =
 const OR_SIMILAR =
   /\b(?:o |que hay |hay |busco |quiero )?(?:algo |alguna |otra |una )?(?:parecid[oa]s?|similar(?:es)?|del (?:mismo )?(?:estilo|rollo|tipo)|por el estilo|alternativas?|sustitut[ao]|relevo|recambio)\b/;
 
+/** Dos nombres de letras y una sola cifra. */
+const SHARED_NUMBER =
+  /(?<=\b(?:tipo|estilo|como) (?:una? |la )?)([a-z]{2,}) o (?:una? |la )?([a-z]{2,}) (\d{3,4})\b/;
+
 /** Un 1 % más de potencia no es "más potente". */
 const NOTICEABLE = 1.03;
 
@@ -169,6 +173,12 @@ export function readReference(
   /** Cuántas más se citan como ejemplo de lo mismo. */
   examples = 0,
 ): Reference | undefined {
+  // "Tipo NSR o RS 125": la cifra vale para las dos.
+  text = text.replace(SHARED_NUMBER, (all, first, second, number) =>
+    findModel(`${first} ${number}`, catalog)
+      ? `${first} ${number} o ${second} ${number}`
+      : all,
+  );
   const brands = findBrands(text, catalog);
   // Las marcas se tapan sin mover el resto: "una Honda como la MT-07".
   const nameless = brands.reduce(
@@ -324,7 +334,8 @@ export function readReference(
     inherited.push(isNotOfBrand(bike.brand));
   }
   const newer = /\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
-  if (newer.test(`${before} | ${after}`)) {
+  const isNewer = newer.test(`${before} | ${after}`);
+  if (isNewer) {
     before = before.replace(newer, ' | ');
     after = after.replace(newer, ' | ');
     criteria.push(
@@ -340,7 +351,7 @@ export function readReference(
 
   const wishes = `${earlier} ${before} ${after} ${others}`;
   // De la moto que se tiene solo se sabe que se quiere cambiar.
-  if (!(own || replaced) || isCriticized || isLike) {
+  if (!(own || replaced) || isCriticized || isLike || isNewer) {
     const isTyped = CATEGORY_WORDS.some(([, words]) =>
       new RegExp(`\\b(?:${words})\\b`).test(wishes),
     );

@@ -17,7 +17,8 @@ import {
 import { readReference } from './reference';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
-import { CATEGORY_WORDS } from './vocabulary';
+import { findUnused } from './unused';
+import { TYPE } from './vocabulary';
 
 export const MAX_QUERY_LENGTH = 200;
 
@@ -49,11 +50,13 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bkawa\b/g, 'kawasaki')
+    .replace(/\bbusa\b/g, 'hayabusa')
     .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
     .replace(/\bsas\b/g, 'super adventure s')
     .replace(/(?<=\bv-?strom \d+) dl\b/g, '')
     // La ADV350 de Honda sí se llama así.
     .replace(/(?<=\b(?:ktm|gs|\d{3,4}) ?)adv\b/g, 'adventure')
+    .replace(/(?<=\bfazer(?: 600)?) s2\b/g, '')
     .replace(/\bfazer(?: 600)?(?= fz6\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
     .replace(/\bdl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
@@ -76,7 +79,6 @@ const fromPeriod = (
 const FORMER_BIKE =
   /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo|he tenido) (?:una?|la|mi) (?!duda)[^.;|]*?(?:[,.]| y| pero)(?= (?:ahora|dudo|estoy|quiero|busco|no se)\b)/;
 
-const TYPE = `(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
 /** "Una café racer o scrambler" son tipos, aunque haya modelos que se llamen así. */
 const CHOICE_OF_TYPES = new RegExp(
   `(?<!\\bducati )\\b${TYPE} (?:o|y|u|e) (?:una? )?${TYPE}\\b`,
@@ -150,27 +152,33 @@ function tryCompare(
   return comparison;
 }
 
-function respond(written: string, catalog: IndexedBike[]): Answer {
+function respond(
+  written: string,
+  query: string,
+  catalog: IndexedBike[],
+): Answer {
   const text = joinExactName(written, catalog);
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
   const request = interpret(text, catalog);
   // "naked vs trail" compara tipos, no modelos: se responde como descripción.
-  return comparison?.summary.length && !request.criteria.length
-    ? comparison
-    : recommend(request, catalog);
+  if (comparison?.summary.length && !request.criteria.length) return comparison;
+  const recommendation = recommend(request, catalog);
+  recommendation.summary.unshift(
+    ...findUnused(query, request, recommendation.criteria, catalog),
+  );
+  return recommendation;
 }
 
 export function answer(query: string, catalog: IndexedBike[]): Answer {
-  const written = clarify(
-    withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH))),
-  );
+  const original = normalize(query.slice(0, MAX_QUERY_LENGTH));
+  const written = clarify(withoutNicknames(original));
   const { ignored, doubts } = interpret(
     joinExactName(written, catalog),
     catalog,
   );
   const { text, notices } = fixTypos(written, [...ignored, ...doubts], catalog);
-  const result = respond(text, catalog);
+  const result = respond(text, original, catalog);
   result.summary.push(...notices);
   return result;
 }

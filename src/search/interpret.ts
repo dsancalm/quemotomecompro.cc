@@ -241,10 +241,11 @@ const meaningful = (rest: string, criteria: Criterion[]) => {
 };
 
 const IF_POSSIBLE =
-  '(?:si (?:puede ser|es posible)|a (?:poder ser|ser posible)|preferible?mente|preferentemente|idealmente)';
+  '(?:mejor si|si (?:puede ser|es posible)|a (?:poder ser|ser posible)|preferible?mente|preferentemente|idealmente)';
+const NOT_WISHED = ' (?:pero|y (?:que )?(?:no|sin)|ni|sin)\\b';
 /** "Si puede ser, con cardán" y "con cardán a ser posible". */
 const WISH_AFTER = new RegExp(
-  `\\b${IF_POSSIBLE}\\b,?((?:(?! pero\\b)[^,.;|])*[a-z\\d](?:(?! pero\\b)[^,.;|])*)`,
+  `\\b${IF_POSSIBLE}\\b,?((?:(?!${NOT_WISHED})[^,.;|])*[a-z\\d](?:(?!${NOT_WISHED})[^,.;|])*)`,
 );
 const WISH_BEFORE = new RegExp(
   `(?:^|[,.;|]|\\b(?:y|pero|con|que)\\b)((?:(?! (?:y|pero|con|que)\\b)[^,.;|])*),? ${IF_POSSIBLE}\\b`,
@@ -301,6 +302,7 @@ function read(
         .filter(({ label }) => !must.criteria.some((it) => it.label === label))
         .map(soften),
     ],
+    excludedBrands: [...must.excludedBrands, ...wished.excludedBrands],
     unsupported: [...must.unsupported, ...wished.unsupported],
     refused: [...must.refused, ...wished.refused],
     ignored: [...must.ignored, ...wished.ignored],

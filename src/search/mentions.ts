@@ -229,7 +229,7 @@ const SAME_IN_OTHER_YEAR =
 
 /** "Duke 125 o 390", "MT-07 o la 09" y "CB500F o X": la segunda hereda el nombre de la primera. */
 const SHORT_FOR_ANOTHER =
-  /^ *(?:la |una |de )*(\d{1,4}|[b-df-hj-np-tv-xz][a-z]?)(?= *$| (?:para|con|que|de|me|en|cual)\b)/;
+  /^ *(?:la |una |de )*(\d{1,4}|\d{3,4} (?:rr?|sp?|gt|x|f)|v[24]|[b-df-hj-np-tv-xz][a-z]?)(?= *$| (?:para|con|que|de|me|en|cual)\b)/;
 
 /** El trozo con el nombre entero, si así es una moto distinta del catálogo. */
 function spellOut(
@@ -239,7 +239,11 @@ function spellOut(
 ): string {
   const [, short] = SHORT_FOR_ANOTHER.exec(part) ?? [];
   if (!last || !short) return part;
-  const sameKind = /\d/.test(short) ? /\d+(?=[^\d]*$)/ : /[a-z]+$/;
+  const sameKind = /^v\d/.test(short)
+    ? /v\d+$/
+    : /\d/.test(short)
+      ? /\d+(?=[^\d]*$)/
+      : /[a-z]+$/;
   for (const name of [
     last.replace(sameKind, short),
     // La Monster 937 se llama "Monster" a secas: el número va suelto.

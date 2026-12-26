@@ -316,8 +316,8 @@ describe('lo que se entiende de una descripción', () => {
   });
 
   it.each([
-    ['que no llegue a 5000 euros', [`${PRICE}: hasta 5000 €`]],
-    ['que no llegue a 200 kg', ['Peso en orden de marcha: hasta 200 kg']],
+    ['que no llegue a 5000 euros', [`${PRICE}: menos de 5000 €`]],
+    ['que no llegue a 200 kg', ['Peso en orden de marcha: menos de 200 kg']],
     [
       'que alcance el suelo midiendo 1,60',
       ['Estatura de 1,60 m: asiento hasta 780 mm', 'Peso contenido'],
