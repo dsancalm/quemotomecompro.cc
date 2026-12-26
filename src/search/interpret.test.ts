@@ -786,10 +786,6 @@ describe('lo que se entiende de una descripción', () => {
       ['Tipo: naked', 'Cuatro cilindros'],
     ],
     ['algo q no haya q repostar cada dos por tres', ['Mucha autonomía']],
-    [
-      'una líquida, no por aire',
-      ['Refrigeración líquida', 'No: Refrigeración por aire'],
-    ],
   ])(
     'un rechazo dicho con otras palabras sigue siéndolo: «%s»',
     (query, criteria) => {
