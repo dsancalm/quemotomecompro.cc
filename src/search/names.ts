@@ -108,6 +108,8 @@ export function isOfBrands(brands: string[]): (bike: IndexedBike) => boolean {
 
 interface CatalogNames {
   brands: [brand: string, pattern: RegExp][];
+  /** Las palabras sueltas de los modelos. */
+  words: Set<string>;
   /** Todos los modelos seguidos: descarta de una vez lo que no está en ninguno. */
   models: string;
 }
@@ -121,11 +123,15 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
   const models = new Set(catalog.map((bike) => nameOf(bike).text));
   const result: CatalogNames = {
     brands: brands.map((brand) => [brand, new RegExp(brandPattern(brand))]),
+    words: new Set(catalog.flatMap(({ model }) => atoms(model))),
     models: [...models].join(' '),
   };
   catalogNames.set(catalog, result);
   return result;
 }
+
+export const isModelWord = (word: string, catalog: IndexedBike[]) =>
+  namesIn(catalog).words.has(word);
 
 export const brandsIn = (catalog: IndexedBike[]) =>
   namesIn(catalog).brands.map(([brand]) => brand);

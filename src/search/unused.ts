@@ -14,7 +14,7 @@ const ABOUT_SOMETHING_ELSE = [
   /\b(?:carnet|saque)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
   /\b(?:tengo|tenia|tuve|vengo de|vend[io]|cambio de|cambiar|llevo|llevaba|he (?:tenido|llevado)|antes|pensaba en|jubilar|mi)\b(?! (?:de )?\d| (?:[a-z]+ )?\d+ ?cc| [a-z]+ \d{3}\b)[^,.;|]*?(?=[,.;|]| (?:y|pero|ahora|por|a) |$)/g,
   /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
-  /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|%)(?![a-z])/g,
+  /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|cumpleanos|%)(?![a-z])/g,
   /\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,
 ];
 
@@ -25,7 +25,7 @@ const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
 /** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
-  /\b(?:no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
+  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|solo)\b/;
@@ -91,9 +91,12 @@ export function findUnused(
           return /\d/.test(next) && squashed.includes(next.replaceAll('-', ''));
         }),
   );
+  // "Sport touring" no pide además una touring: cada tipo se quita al leerlo.
+  let unread = text;
   const types = CATEGORY_WORDS.flatMap(([category, words]) => {
     const name = normalize(CATEGORY_NAMES[category]).replace(/a$/, '');
-    const [word] = new RegExp(`\\b(?:${words})\\b`).exec(text) ?? [];
+    const [word] = new RegExp(`\\b(?:${words})\\b`).exec(unread) ?? [];
+    if (word) unread = unread.replaceAll(word, ' | ');
     const isTold =
       told.includes(name) ||
       told.includes(word ?? '') ||

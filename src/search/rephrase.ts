@@ -1,11 +1,11 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
-import { brandPattern, brandsIn } from './names';
+import { brandPattern, brandsIn, isModelWord } from './names';
 import { CATEGORY_WORDS } from './vocabulary';
 
 /** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
 const YOUNG_AGE =
-  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin|con|conduciendo|montando|llevando|tuve|tenia)\\b)';
+  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
 
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
@@ -21,20 +21,20 @@ const datedByAge = (text: string) =>
       'tenga $1 de $2 anos y tenga $3 de $4 anos',
     )
     .replace(
-      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos (?:como mucho|como maximo|maximo|o menos)\b/g,
+      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos (?:como mucho|como maximo|maximo|o menos)\b(?! (?:de )?\d)/g,
       'tenga hasta $1 anos',
     )
     .replace(
       /(?:(?:^|(?<=[,;|]) ?)|\b(?:(?:tenga|y|pero)(?: ni)?|con|de(?: hace)?|de los) )(?:menos de|como mucho|maximo|hasta|ultimos) (\d\d?) anos\b(?! de (?:carnet|experiencia))/g,
-      (_, age) => `desde ${THIS_YEAR - age}`,
+      (_, age) => `| desde ${THIS_YEAR - age}`,
     )
     .replace(
       /\b(?:tenga|de hace) (?:mas de|desde) (\d\d?) anos\b/g,
-      (_, age) => `hasta ${THIS_YEAR - age}`,
+      (_, age) => `| hasta ${THIS_YEAR - age}`,
     )
     .replace(
       /\bde hace (?:unos )?(\d\d?) anos\b/g,
-      (_, age) => `de ${THIS_YEAR - age}`,
+      (_, age) => `| de ${THIS_YEAR - age}`,
     );
 
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
@@ -129,7 +129,7 @@ const withoutOtherBikes = (text: string) =>
       '| ',
     )
     .replace(
-      /\b(?:tengo|tenia|tuve|vend(?:o|er|i)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|similar(?:es)? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!(?:hij|niet|sobrin|herman|chic|nin|amig|novi)[oa]s?\b|altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
+      /\b(?:tengo|tenia|tuve|vend(?:o|er|i)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|similar(?:es)? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!(?:hij|niet|sobrin|herman|chic|nin|amig|novi)[oa]s?\b|altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco|no|hasta|maximo|por)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|(?:no )?(?:quiero|busco)|ahora|necesito|quisiera|prefiero|me gustaria|una?|entre|ni|marca|mido|soy|presupuesto|hasta|maximo|no mas|(?:con |a )?(?:partir|mas|menos) de|(?:sin )?que (?:no )?(?:sea|gaste|pese|haga|tenga|corra|cueste|valga|mida|lleve|pase|sirva))\b)[^,.;|])*/g,
       (words) =>
         /^(?:como|parecid|similar|alternativ)/.test(words)
           ? '| parecido '
@@ -146,13 +146,63 @@ const spreadToNumbers = (text: string) =>
 /** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
 function spreadNegation(text: string, names: string, last: string): string {
   const list = new RegExp(
-    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b[^|,\\d]*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:las? |los |una? )?(?:${names}))+\\b`,
+    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:las? |los |una? )?(?:${names}))+\\b`,
     'g',
   );
   // Sin conjunción final no es una lista: "no quiero scooter, custom".
-  const isList = new RegExp(` (?:${last}) [^,]*$`);
+  const isList = new RegExp(` (?:${last}) (?:(?! (?:y|o|ni) )[^,])*$`);
   return text.replace(list, (items) =>
     isList.test(items) ? items.replace(/, ?| (?:y|o) /g, ' ni ') : items,
+  );
+}
+
+/** Lo que se dice de una moto con una palabra y sin medida. */
+const FEATURE =
+  '(?:de )?(?:cadena|cardan|correa|(?:mono|bi|tri|tetra)cilindric[ao]s?|(?:\\d|un(?: solo)?) cilindros?)';
+
+/** Lo que sí puede seguir a lo que se niega. */
+const GOES_ON =
+  '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
+
+/** Un "no" acaba en lo que niega: en "sin cadena refrigerada por agua" se pide el agua. */
+function endNegation(
+  text: string,
+  types: string,
+  brands: string,
+  catalog: IndexedBike[],
+): string {
+  const names = [types, brands].filter(Boolean).join('|');
+  const no =
+    '\\b(?:no|sin|ni|nada|salvo|menos)(?: (?:una?|las?|los|el|sea|lleve|tenga|de|con|que|quiero|busco|me|gustan?|nada|marca)){0,4}';
+  const next = `(?=[a-z\\d])(?!${GOES_ON})`;
+  const readable = text
+    // "No quiero una Honda monocilíndrica" no pide ninguna de las dos cosas.
+    .replace(
+      new RegExp(
+        `(\\bno (?:quiero|busco|me gustan?) (?:(?:una?|las?|los) )?(?:${names})) (?=(?:${FEATURE}|(?:${names})(?! o ))\\b)`,
+        'g',
+      ),
+      '$1 ni ',
+    )
+    .replace(
+      new RegExp(`(${no} (?:${FEATURE}|${types})) ${next}`, 'g'),
+      '$1 | ',
+    )
+    .replace(
+      new RegExp(
+        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|para|por|con|muy|tan|demasiado|ni|marca|motos?|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]+) ${next}`,
+        'g',
+      ),
+      '$1 | ',
+    );
+  if (!brands) return readable;
+  // Detrás de una marca puede ir el modelo.
+  return readable.replace(
+    new RegExp(`(${no} (?:${brands})) ${next}(?=([a-z\\d-]+))`, 'g'),
+    (words, refused, word) =>
+      /\d/.test(word) || (word !== 'moto' && isModelWord(word, catalog))
+        ? words
+        : `${refused} | `,
   );
 }
 
@@ -179,7 +229,12 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
   const brands = brandsIn(catalog).map(brandPattern).join('|');
   const names = [types, brands].filter(Boolean).join('|');
   const readable = rejectWorse(
-    steps.reduce((written, step) => step(written), text),
+    endNegation(
+      steps.reduce((written, step) => step(written), text),
+      types,
+      brands,
+      catalog,
+    ),
     names,
   );
   // "No quiero custom y una Yamaha" pide la Yamaha: con "y", la lista es de una sola cosa.

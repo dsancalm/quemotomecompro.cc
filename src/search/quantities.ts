@@ -57,8 +57,9 @@ const KILOS = '(?:kg|kilos|kilogramos)\\b';
 const UP_TO_19 = '(?<=(?<![\\d.])1?\\d(?:\\.\\d+)? ?)';
 const PER_100 = `${UP_TO_19}(?:${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b)`;
 /** El número no lleva detrás ninguna unidad. */
-const NO_UNIT =
-  '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en|que|como|maximo|max|minimo|min)\\b|(?:cuest|gast|consum|pes)e)[a-z€])';
+const ANY_UNIT =
+  '(?:€|(?:cc|cv|hp|caballos|kw|kg|kgs|kilos?|kms?|kilometros|k?nm|mm|milimetros|cm|centimetros|metros?|l|litros?|euros?|k|mil|anos?|cilindros?|tiempos|marchas|velocidades|plazas|personas|ruedas|pulgadas|mes(?:es)?|dias?|semanas?|horas?|minutos?|segundos?|veces|rpm|vueltas|revoluciones|usd|dolares)\\b)';
+const NO_UNIT = `(?![\\d.]| ?${ANY_UNIT}| ?(?:(?:a|y|o) |-)\\d+ ?${ANY_UNIT})`;
 const SEAT = `(?:asiento|sillin)${GAP}`;
 const OF_SEAT = '(?:de (?:altura|alto) )?(?:de|del|al) (?:asiento|sillin)\\b';
 /** En "asiento bajo y de 650", el número ya no es del asiento. */
@@ -82,14 +83,20 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'rangeKm',
-    unit: `(?<=\\d{3})(?: de autonomia\\b|(?<=autonomia (?:(?!asiento|deposito|velocidad|potencia)[^\\d|])*\\d+)${NO_UNIT})`,
+    unit: `(?<=(?<!\\d)\\d{3})(?: de autonomia\\b|(?<=autonomia (?:(?:minima|maxima|superior|de|a|unos|al|menos|mas|como|minimo|hasta|desde) )*\\d+)${NO_UNIT})`,
     symbol: 'km',
     exact: atLeast,
     before: '(?:autonomia(?: minima)? (?:de )?)?',
   },
   {
     spec: 'tankL',
-    unit: `${LITRES}\\b`,
+    unit: `${LITRES} (?:de|en el) deposito\\b`,
+    symbol: 'l',
+    exact: atLeast,
+  },
+  {
+    spec: 'tankL',
+    unit: `(?<=\\d\\d(?:\\.\\d+)? ?)${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
     before: `deposito${GAP}`,
@@ -100,12 +107,6 @@ const QUANTITIES: Quantity[] = [
     symbol: 'l',
     exact: atLeast,
     before: 'deposito (?:de )?',
-  },
-  {
-    spec: 'tankL',
-    unit: `${LITRES} (?:de|en el) deposito\\b`,
-    symbol: 'l',
-    exact: atLeast,
   },
   {
     // Más de 19 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
@@ -135,7 +136,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'consumptionL100Km',
-    unit: `(?<!\\d{3} ?)${NO_UNIT}`,
+    unit: `(?<!\\d{3} ?|\\b1\\.[4-9]\\d ?)${NO_UNIT}`,
     symbol: 'l/100 km',
     exact: atMost,
     before: `(?:gast|consum)[a-z]*\\b(?! (?:muy )?(?:poc|baj|much))${GAP}`,

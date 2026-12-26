@@ -83,7 +83,7 @@ const CHANGES: Change[] = [
     1,
     'De asiento más alto',
     'mas alt[ao](?: de asiento)?',
-    '(?:muy )?baj[ao]',
+    '(?:muy )?baj[ao](?! consumo)',
   ],
   ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
   ['torqueNm', 1, 'Con más par', 'mas par(?: motor)?', ''],
@@ -266,7 +266,7 @@ export function readReference(
     /\bme (?:gusta|encanta) *$/.test(lead.replace(/ (?:la|el)$/, '')) ||
     /^ *me (?:gusta|encanta)\b/.test(after);
   const isAlternative =
-    isLiked && /^[^.;|]*\bpero (?!(?:no )?(?:la|el) [a-z]*\d)/.test(after);
+    isLiked && /^[^.;|]*\bpero (?!\||(?:no )?(?:la|el) [a-z]*\d)/.test(after);
   const isLike = Boolean(like) || isAlsoValid || isAlternative;
   const isContrasted =
     role || isLike || /^ *,?(?:[^,.;|]*,)? *pero\b/.test(after);
@@ -295,6 +295,8 @@ export function readReference(
     if (isComplaint) after = after.replace(problem, ' | ');
     isCriticized ||= isComplaint;
     const wished = wish.exec(after) ?? wish.exec(before);
+    // "Tengo una PCX, no muy pesada" no se mide con la PCX.
+    if ((own || replaced) && wished && /\bno muy\b/.test(wished[0])) continue;
     if (!isComplaint && !wished) continue;
     after = after.replace(wish, ' | ');
     before = before.replace(wish, ' | ');
@@ -333,7 +335,8 @@ export function readReference(
     after = after.replace(OTHER_BRAND, ' | ');
     inherited.push(isNotOfBrand(bike.brand));
   }
-  const newer = /\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
+  const newer =
+    /(?<!\bo )\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
   const isNewer = newer.test(`${before} | ${after}`);
   if (isNewer) {
     before = before.replace(newer, ' | ');

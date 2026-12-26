@@ -47,6 +47,8 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
+export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
+
 type Rule = [pattern: string, criteria: Criterion[]];
 
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
@@ -135,7 +137,7 @@ export const RULES: Rule[] = [
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   // La única pista del catálogo: los scooters no llevan marchas.
   [
-    '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|\\bcambio manual\\b',
+    '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|(?<=\\b\\d{3} )marchas\\b|\\bcambio manual\\b',
     [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
   ],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
@@ -184,10 +186,10 @@ export const RULES: Rule[] = [
   ],
   [
     '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\b(?:no|sin) (?:[a-z]+ ){0,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil(?:it)?[ao]s?\\b|\\bsuavecit[ao]s?\\b|\\bsuav(?:es?|it[ao]s?)\\b',
-    [prefer('powerKw', 15, 90, 'Potencia tranquila')],
+    [calm],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque corra\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   [
@@ -267,7 +269,7 @@ export const RULES: Rule[] = [
     [aboutSize({ max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
+    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|venir del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
     [
       suits('Ciudad', {
         scooter: 1,
@@ -292,7 +294,7 @@ export const RULES: Rule[] = [
     [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
   ],
   [
-    '\\bviaj[a-z]*\\b(?: largos?\\b)?|\\bescapad[a-z]*\\b|\\brutera?s?\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
+    '\\bviaj[a-z]*\\b(?: largos?\\b)?|\\bescapad[a-z]*\\b|\\brutera?s?\\b|\\brutear\\b|\\btrayectos largos\\b|\\bhacer (?:muchos )?(?:kilometros|kms?)\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
     [
       suits('Viajes', {
         touring: 1,

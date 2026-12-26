@@ -253,6 +253,18 @@ describe('ningún dato se pierde ni cambia por el camino', () => {
     expect(criteria).toContain('Peso en orden de marcha: menos de 200 kg');
   });
 
+  it('el punto de «1,60» no parte lo que se desea', () => {
+    expect(
+      recommend('naked, a ser posible para una persona de 1,60').criteria,
+    ).toContain('Estatura de 1,60 m: asiento hasta 780 mm, si puede ser');
+  });
+
+  it('una cilindrada tras la de referencia no es otra moto que comparar', () => {
+    expect(recommend('mas ligera que la z900 y de 500 cc').criteria).toContain(
+      'Cilindrada: de 450 a 550 cc',
+    );
+  });
+
   it('un modelo «a ser posible» se busca', () => {
     expect(
       recommend('una moto, a ser posible la z900').candidates[0]?.bike.model,
@@ -319,5 +331,122 @@ describe('ningún dato se pierde ni cambia por el camino', () => {
     expect(
       recommend('moto de 125 para mi hijo de 16').summary.join(' '),
     ).not.toContain('no he usado');
+  });
+});
+
+describe('un «no» acaba en lo que niega', () => {
+  it.each([
+    [
+      'que no sea honda de 4 cilindros',
+      ['Cuatro cilindros', 'Que no sea Honda'],
+    ],
+    [
+      'menos de 100 cv no quiero deportivas',
+      ['Potencia: menos de 100 CV', 'Que no sea deportiva'],
+    ],
+    [
+      'odio las custom y unos 6000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 6000 €', 'Que no sea custom'],
+    ],
+    [
+      'no quiero ktm que gaste menos de 5 litros',
+      ['Consumo: menos de 5 l/100 km', 'Que no sea KTM'],
+    ],
+    [
+      'que no gaste mucho y honda o yamaha',
+      ['Consumo bajo', 'Marca: Honda o Yamaha'],
+    ],
+    [
+      'que no sea vieja no muy pesada',
+      ['Ligera', 'De los últimos 10 años: desde 2016'],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
+  });
+});
+
+describe('cada cifra va con lo suyo', () => {
+  it.each([
+    [
+      'con mas de 15 litros de deposito y menos de 4 litros',
+      'Depósito: más de 15 l',
+    ],
+    ['bajo consumo de 60 a 80 cv', 'Potencia: de 60 a 80 CV'],
+    ['bajo consumo para alguien de 1,60', 'Consumo bajo'],
+    ['con mucha autonomia y de 2018', 'Año 2018'],
+    ['que no cueste mucho con menos de 10 años', 'Desde 2016'],
+    [
+      'de aire y de 1000 no mas de 4 litros a los 100',
+      'Consumo: hasta 4 l/100 km',
+    ],
+    ['triumph entre 600 y 900', 'Cilindrada: de 600 a 900 cc'],
+    ['como mucho de 2015', 'Hasta 2015'],
+  ])('«%s»: «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toContain(criterion);
+  });
+});
+
+describe('la moto que ya se tiene', () => {
+  it.each([
+    ['tengo una cb500, de 2018', ['Año 2018']],
+    ['tengo una z900, no muy pesada', ['Ligera']],
+    ['tengo una z900, bajo consumo', ['Consumo bajo']],
+    ['tuve una z900, y 125cc', ['Cilindrada: de 113 a 138 cc']],
+  ])('«%s» ni se compara ni sirve de medida', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+});
+
+describe('como lo dice quien no sabe de motos', () => {
+  it.each([
+    ['custom para mi marido por su 50 cumpleaños', ['Tipo: custom']],
+    [
+      'que no sea ni muy alta ni muy pesada',
+      ['Ligera', 'Asiento bajo', 'Peso contenido'],
+    ],
+    [
+      'no quiero gastar mucho en gasolina ni que me cueste mas de 5000',
+      ['Precio de tarifa en Países Bajos: hasta 5000 €', 'Consumo bajo'],
+    ],
+    ['que no cueste un dineral', ['Precio bajo']],
+    ['me gustan las que parecen antiguas', ['Tipo: clásica']],
+    ['con el a2 pero que no corra mucho', ['Carnet A2', 'Potencia tranquila']],
+    [
+      'honda 125 marchas',
+      [
+        'Marca: Honda',
+        'Con marchas: que no sea scooter',
+        'Cilindrada: de 113 a 138 cc',
+      ],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
+  });
+
+  it('la 125 que se deja atrás no es la que se busca', () => {
+    expect(
+      recommend('moto grande despues de años con una 125').criteria.join(),
+    ).not.toContain('113');
+  });
+
+  it('dudar de la moto que gusta no la descarta', () => {
+    expect(
+      recommend('me gusta la mt07 pero no se si es mucha moto').candidates[0]
+        ?.bike.model,
+    ).toBe('MT-07');
+  });
+
+  it('la que se quiere quitar no se recomienda', () => {
+    expect(
+      recommend(
+        'quiero quitarme la z900 y busco algo mas ligero',
+      ).candidates.map(({ bike }) => bike.model),
+    ).not.toContain('Z900');
+  });
+
+  it('si las dos cumplen lo que se pide, lo dice', () => {
+    expect(
+      compare('mt-07 vs z900 de menos de 230 kg').summary.join(' '),
+    ).toContain('Las dos cumplen «Peso en orden de marcha: menos de 230 kg».');
   });
 });

@@ -5,7 +5,7 @@ import { type Comparison, compare, MAX_COMPARED } from './compare';
 import type { Criterion } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
-import { generationsOf, joinExactName } from './names';
+import { generationsOf, joinExactName, modelKey } from './names';
 import { REJECTION } from './reader';
 import {
   chooseFor,
@@ -81,30 +81,48 @@ const fromPeriod = (
 
 /** "Tenía una Hornet y ahora dudo entre...": la de antes no se compara. */
 const FORMER_BIKE =
-  /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo|he tenido) (?:una?|la|mi) (?!duda)[^.;|]*?(?:[,.]| y| pero)(?= (?:ahora|dudo|estoy|quiero|busco|no se)\b)/;
+  /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo|he tenido) (?:una?|la|mi) (?!duda)[^.;|]*?(?:[,.]| y| pero)(?= (?:(?:ahora|dudo|estoy|quiero|busco|no se)\b|(?:una|de) \d{2,4}(?: ?cc)?(?= *(?:$|[,.;|]|(?:para|que|con|y)\b))))/;
+
+/** La que ya no se tiene no se compara nunca. */
+const SOLD_BIKE =
+  /\b(?:tuve|tenia|vend[io]|he tenido) (?:una?|la|mi) (?:(?! (?:y|pero|para|que|por|vs|contra)\b)[^,.;|])*/;
+
+const OWNED = /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo) (?:una?|la|mi)\b/;
 
 /** "Una café racer o scrambler" son tipos, aunque haya modelos que se llamen así. */
 const CHOICE_OF_TYPES = new RegExp(
   `(?<!\\bducati )\\b${TYPE} (?:o|y|u|e) (?:una? )?${TYPE}\\b`,
 );
 
+const NAMED_LIKE_A_TYPE =
+  /\buna? (?:roadster|cafe racer|scrambler|bobber|chopper)\b(?! ?\d)/g;
+
 function tryCompare(
   text: string,
   catalog: IndexedBike[],
 ): Comparison | undefined {
-  const { bikes, notices, unknown, rest } = findMentions(
-    text.replace(FORMER_BIKE, '|'),
-    catalog,
-  );
   const isAsked = /\b(?:contra|frente al?|compar[a-z]*|diferencias?)\b/.test(
     text,
   );
   const isVersus = /\b(?:vs|versus)\b/.test(text);
+  const cited = text.replace(SOLD_BIKE, '|').replace(FORMER_BIKE, '|');
+  const { bikes, notices, unknown, rest } = findMentions(
+    isAsked || isVersus ? cited : cited.replace(NAMED_LIKE_A_TYPE, '|'),
+    catalog,
+  );
   const isComparison =
     bikes.length > 1 ||
     isVersus ||
     (isAsked && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
+  // "Tengo una CB500, de 2018" cita una sola.
+  if (
+    !isAsked &&
+    !isVersus &&
+    OWNED.test(text) &&
+    new Set(bikes.map(modelKey)).size === 1
+  )
+    return undefined;
   // "Más potente que la Z900 y más barata que la Super Duke" no las compara.
   const measures = readReference(text, catalog)?.count ?? 0;
   if (
@@ -128,7 +146,12 @@ function tryCompare(
   const comparison = compare(compared);
   // Los nombres que no se encuentran ya tienen su propio aviso.
   const ignored = request.ignored.filter(
-    (words) => !unknown.some((name) => name.includes(words)),
+    (words) =>
+      !unknown.some((name) => name.includes(words)) &&
+      // La tabla ya lo enseña.
+      !/^(?:consumo|peso|potencia|precio|asiento|altura|par|autonomia)$/.test(
+        words,
+      ),
   );
   if (criteria.length && compared.length > 1)
     // Lo que se pregunta se contesta antes que las cifras.

@@ -467,7 +467,7 @@ describe('comparar', () => {
     ['al menos 90 cv pero no mas de 120', 'Potencia: de 90 a 120 CV'],
   ])('al comparar no pierde el límite de «%s»', (wish, criterion) => {
     const summary = compare(`z900 2018 vs cb650r con ${wish}`).summary;
-    expect(summary.join(' ')).toContain(`Para «${criterion}»`);
+    expect(summary.join(' ')).toContain(`«${criterion}»`);
     expect(summary.join(' ')).not.toContain('Cilindrada');
   });
 

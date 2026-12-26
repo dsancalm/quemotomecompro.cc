@@ -37,6 +37,7 @@ import { readRider } from './rider';
 import { normalize } from './text';
 import {
   CATEGORY_WORDS,
+  calm,
   LICENCE_RULES,
   RULES,
   UNSUPPORTED,
@@ -252,12 +253,14 @@ const meaningful = (rest: string, criteria: Criterion[]) => {
 const IF_POSSIBLE =
   '(?:mejor si|si (?:puede ser|es posible)|a (?:poder ser|ser posible)|preferible?mente|preferentemente|idealmente)';
 const NOT_WISHED = ' (?:pero|y (?:que|no|sin|hasta)|ni|sin)\\b';
+/** Un punto entre cifras no acaba la idea: "para 1.60". */
+const SAME_IDEA = '(?:[^,.;|]|(?<=\\d)\\.(?=\\d))';
 /** "Si puede ser, con cardán" y "con cardán a ser posible". */
 const WISH_AFTER = new RegExp(
-  `\\b${IF_POSSIBLE}\\b,?((?:(?!${NOT_WISHED})[^,.;|])*[a-z\\d](?:(?!${NOT_WISHED})[^,.;|])*)`,
+  `\\b${IF_POSSIBLE}\\b,?((?:(?!${NOT_WISHED})${SAME_IDEA})*[a-z\\d](?:(?!${NOT_WISHED})${SAME_IDEA})*)`,
 );
 const WISH_BEFORE = new RegExp(
-  `(?:^|[,.;|]|\\b(?:y|pero|con|que)\\b)((?:(?! (?:y|pero|con|que)\\b)[^,.;|])*),? ${IF_POSSIBLE}\\b`,
+  `(?:^|[,.;|]|\\b(?:y|pero|con|que)\\b)((?:(?! (?:y|pero|con|que)\\b)${SAME_IDEA})*),? ${IF_POSSIBLE}\\b`,
 );
 
 /** "Con cardán si puede ser, menos de 200 kg": sin coma delante, es de lo anterior. */
@@ -392,7 +395,9 @@ function readAll(
         !(it === anyLicence && licences.length) &&
         // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
         !((it === usesA2 || it.label === 'Carnet A2') && isLimitable) &&
-        !(isByAge(it) && isStated),
+        !(isByAge(it) && isStated) &&
+        // "Con el A2, pero que no corra mucho".
+        !(it === usesA2 && criteria.includes(calm)),
     ),
   );
   const doubts = reader.doubts();
