@@ -32,6 +32,11 @@ describe('photoAuthor', () => {
     expect(photoAuthor('https://commons.wikimedia.org/wiki/User:Flyz1')).toBe(
       'Flyz1',
     );
+    expect(
+      photoAuthor(
+        'base of this picture is the file named above by Benutzer:Priwo',
+      ),
+    ).toBe('Priwo');
     expect(photoAuthor('Ana (Madrid)')).toBe('Ana (Madrid)');
   });
 });

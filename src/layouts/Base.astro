@@ -121,12 +121,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
         if (activation?.entry) pair(activation.entry.url, viewTransition);
       });
       addEventListener('pagereveal', ({ viewTransition }) => {
-        const from = window.navigation?.activation?.from;
+        const { from, navigationType } = window.navigation?.activation ?? {};
         if (!viewTransition) return;
         // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
         document.documentElement.dataset.toured = '';
-        // Los resultados tardan un momento en volver: no hay adónde llevar la moto.
-        if (document.querySelector('[data-searching] .reply:empty')) viewTransition.skipTransition();
+        // Al volver, los resultados tardan un momento: no hay adónde llevar la moto.
+        if (navigationType === 'traverse' && document.querySelector('[data-searching] .reply:empty'))
+          viewTransition.skipTransition();
         const own = document.querySelector('.scene .shot');
         // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
         if (own) hug(own, viewTransition);
