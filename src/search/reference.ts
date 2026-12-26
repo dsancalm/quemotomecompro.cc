@@ -143,6 +143,8 @@ const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
   ['tankL', 'deposito'],
   ['rangeKm', 'autonomia'],
   ['displacementCc', 'cilindrada'],
+  ['topSpeedKmh', 'velocidad(?: (?:punta|maxima))?', 'rapid[ao]s?'],
+  ['priceEur', 'precio', '(?:car|barat)[ao]s?'],
 ];
 const ALIKE = 0.1;
 

@@ -849,6 +849,19 @@ describe('comparar', () => {
     );
   });
 
+  it('el número de un modelo desconocido no es una cilindrada que se pida', () => {
+    const catalog = [
+      like('Yamaha', 'XMAX 300', { specs: { displacementCc: 292 } }),
+      like('Honda', 'Forza 350', { specs: { displacementCc: 330 } }),
+    ];
+    const { summary } = compare(
+      'xmax 300 vs forza 350 vs kymco downtown 350',
+      catalog,
+    );
+    expect(summary.join(' ')).toContain('kymco downtown 350');
+    expect(summary.join(' ')).not.toContain('Cilindrada: de');
+  });
+
   it('dice que no tiene la versión citada aunque vaya separada', () => {
     const catalog = [
       like('Suzuki', 'V-Strom 800', {}),

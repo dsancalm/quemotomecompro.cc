@@ -19,7 +19,7 @@ const ABOUT_SOMETHING_ELSE = [
   /\b(?:que|como|parecid[oa]s? a) (?:la|una?) [^,.;|]*? del? (?:19|20)\d\d\b/g,
   /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
   /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|cumpleanos|%)(?![a-z])/g,
-  /\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,
+  /\b\d+ y pico\b|\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,
 ];
 
 const NEGATION =

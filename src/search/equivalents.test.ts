@@ -18,6 +18,36 @@ const GROUPS = [
     'mido 165 y pico',
   ],
   ['naked de 600 cc', 'naked de 600 centímetros', 'naked cilindrada 600'],
+  // Cifras sin unidad que solo pueden ser kilos.
+  [
+    'trail de 90 cv y menos de 210 kg',
+    'trail de 90 cv y menos de 210',
+    'trail de 90 caballos, menos de 210 en orden de marcha',
+  ],
+  ['trail de 800 cc y menos de 220 kg', 'trail de 800, menos de 220'],
+  ['naked de menos de 250 cc', 'naked de menos de 250'],
+  // «Más de lo mismo» que la que se tiene.
+  [
+    'tengo una cb500f y quiero mas potencia con el mismo peso',
+    'tengo una cb500f y quiero mas potencia pero que pese parecido',
+    'tengo una cb500f y quiero mas potencia con un peso similar',
+  ],
+  [
+    'tengo una mt07 y quiero algo con la misma velocidad',
+    'tengo una mt07 y quiero algo igual de rapido',
+  ],
+  [
+    'una con el mismo precio que la z900 pero mas ligera',
+    'una que cueste lo mismo que la z900 pero mas ligera',
+  ],
+  // Circular a 120 es una velocidad, no una cilindrada.
+  ['para ir por autopista', 'que pueda ir por autopista a 120'],
+  ['electrica', 'que no tenga que echarle gasolina'],
+  ['trail que no sea bmw', 'sin contar las bmw, trail'],
+  [
+    'naked, si puede ser de dos cilindros',
+    'naked, prefiero dos cilindros pero no me cierro',
+  ],
   // Superlativos.
   ['la naked menos potente', 'la menos potente de las naked'],
   ['la trail menos alta', 'la menos alta de las trail'],

@@ -170,7 +170,17 @@ function tryCompare(
   const asked = rest.map((part) =>
     askedSpecs(part.replace(/\bque(?: (?:la|el|una?|mi))? *$/, '')),
   );
-  const request = interpret(asked.join(` |${REJECTION} `), []);
+  // El número de un modelo que no se encuentra no es una cilindrada.
+  const sizes = unknown.flatMap(
+    (name) => name.match(/[a-z-]+ \d{2,4}\b/g) ?? [],
+  );
+  const request = interpret(
+    sizes.reduce(
+      (text, size) => text.replace(size, '|'),
+      asked.join(` |${REJECTION} `),
+    ),
+    [],
+  );
   const { criteria } = request;
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [

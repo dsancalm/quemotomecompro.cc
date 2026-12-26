@@ -292,6 +292,22 @@ const BARE_NUMBERS: Quantity[] = [
   },
 ];
 
+const BELOW = '(?:menos de|hasta|maxim[oa](?: de)?|como mucho) (?:los )?';
+/** "Trail de menos de 210" son kilos: no hay motos de esa cilindrada. */
+const bareWeight = (figures: string): Quantity => ({
+  spec: 'weightKg',
+  unit: `(?<=${BELOW}${figures})(?![\\d.])`,
+  symbol: 'kg',
+  exact: atMost,
+});
+const ONLY_WEIGHT = bareWeight('(?:1[7-9]|2[1-46-9])\\d');
+/** Si la cilindrada ya se ha dicho, tampoco 200 o 250 lo son. */
+const LIKELY_WEIGHT = bareWeight('(?:1[3-9]|2\\d|3[0-4])\\d');
+
+const SIZE_THEN_LIMIT = new RegExp(
+  `(?<!\\b(?:mas|menos|desde|minimo|hasta|entre|maximo|partir)(?: de)? )(?<![\\d.])\\d{3,4}(?![\\d.])[^|\\d]*\\b${BELOW}\\d{3}(?!\\d)`,
+);
+
 function readAll(reader: Reader, quantities: Quantity[]): Criterion[] {
   return quantities.flatMap(
     ({ spec, unit, symbol, exact, before, toSpec = Number, slack = 0 }) => {
@@ -321,7 +337,14 @@ export const readQuantities = (reader: Reader) => readAll(reader, QUANTITIES);
 export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
   readAll(
     reader,
-    BARE_NUMBERS.filter(({ spec }) => !known.some((it) => it.spec === spec)),
+    [
+      known.some(
+        ({ spec }) => spec === 'displacementCc' || spec === 'powerKw',
+      ) || SIZE_THEN_LIMIT.test(reader.rest)
+        ? LIKELY_WEIGHT
+        : ONLY_WEIGHT,
+      ...BARE_NUMBERS,
+    ].filter(({ spec }) => !known.some((it) => it.spec === spec)),
   );
 
 const WORDS_BETWEEN =
