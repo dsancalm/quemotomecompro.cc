@@ -55,6 +55,16 @@ describe('buscar por nombre', () => {
     expect(modelsFor('moto de carrera', catalog)).toContain('Z900');
   });
 
+  it('el nombre de una moto no se lee como un tipo ni como un uso', () => {
+    const catalog = [
+      like('KTM', '790 Adventure', { category: 'adventure' }),
+      like('Macbor', 'Montana XR5', { category: 'adventure' }),
+      ...testBikes,
+    ];
+    expect(modelsFor('790 adventure', catalog)).toEqual(['790 Adventure']);
+    expect(modelsFor('macbor montana', catalog)).toEqual(['Montana XR5']);
+  });
+
   it('un destino no es un modelo', () => {
     expect(matching('trail para viajar por africa')).toContain('V-Strom 650');
   });

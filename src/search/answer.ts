@@ -2,9 +2,10 @@ import type { IndexedBike } from '~/catalog/schema';
 import { fullName, yearRange } from './bikes';
 import { clarify } from './clarify';
 import { type Comparison, compare, MAX_COMPARED } from './compare';
+import type { Criterion } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
-import { joinExactName } from './names';
+import { generationsOf, joinExactName } from './names';
 import {
   chooseFor,
   explainLimits,
@@ -29,6 +30,18 @@ const withoutNicknames = (text: string) =>
 
 export type Answer = Recommendation | Comparison;
 
+/** "CBR600F vs GSX-R 750 de los 90": la generación de esa época, si la hay. */
+const fromPeriod = (
+  bike: IndexedBike,
+  period: Criterion | undefined,
+  catalog: IndexedBike[],
+) =>
+  (period &&
+    [bike, ...generationsOf(bike, catalog)].find(
+      (one) => period.score(one) === 1,
+    )) ??
+  bike;
+
 function tryCompare(
   text: string,
   catalog: IndexedBike[],
@@ -43,17 +56,21 @@ function tryCompare(
     (isAsked && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
 
-  const distinct = [...new Set(bikes)];
-  const compared = distinct.slice(0, MAX_COMPARED);
-  const comparison = compare(compared);
   const request = interpret(rest.join(' | '), []);
   const { criteria, unsupported } = request;
+  const period = criteria.find(({ isPeriod }) => isPeriod);
+  const distinct = [
+    ...new Set(bikes.map((bike) => fromPeriod(bike, period, catalog))),
+  ];
+  const compared = distinct.slice(0, MAX_COMPARED);
+  const comparison = compare(compared);
   // Los nombres que no se encuentran ya tienen su propio aviso.
   const ignored = request.ignored.filter(
     (words) => !unknown.some((name) => name.includes(words)),
   );
   if (criteria.length && compared.length > 1)
-    comparison.summary.push(chooseFor(criteria, compared));
+    // Lo que se pregunta se contesta antes que las cifras.
+    comparison.summary.splice(1, 0, chooseFor(criteria, compared));
   comparison.summary.push(
     ...explainLimits({ unsupported, ignored }),
     ...new Set(notices),

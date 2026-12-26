@@ -30,6 +30,11 @@ export default function Finder({ indexUrl, bikesUrl }: Props) {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         return response.json();
       })
+      .then((bikes: IndexedBike[]) => {
+        // La primera búsqueda prepara los nombres y tarda más: se adelanta aquí.
+        setTimeout(() => answer('z900', bikes));
+        return bikes;
+      })
       .catch((error) => {
         catalog.current = undefined;
         throw error;

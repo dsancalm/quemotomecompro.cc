@@ -81,7 +81,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     // La autonomía sí habla de la moto: se marca para no quitarla.
     .replace(
-      /\b(?:km|kms|kilometros) (?:sin (?:repostar|parar)|con (?:un|el|cada) deposito|del? (?:un )?tiron)\b/g,
+      /(?<=\d ?)(?:km|kms|kilometros) (?:sin (?:repostar|parar)|(?:con|por) (?:(?:un|el|cada) )?deposito|del? (?:un )?tiron)\b/g,
       'km de autonomia',
     )
     // Los que lleva hechos una moto usada: el catálogo no sabe de unidades sueltas.
@@ -141,13 +141,15 @@ const withoutOtherBikes = (text: string) =>
       '| parecido',
     )
     .replace(
-      /\b(?:pas|salt|sub|cambi)(?:o|ar|ir) de (?:una |mi )?\d+(?: ?cc)? (?=a |por )/g,
+      /\b(?:pas|salt|sub|cambi)(?:o|ar|ir) (?:de )?(?:una |mi |la )?(?:\d+(?: ?cc)?|scooter|naked|custom|deportiva|trail) (?=a |por )/g,
       '| ',
     )
     .replace(
-      /\b(?:tengo|tenia|tuve|vend(?:o|er)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
+      /\b(?:tengo|tenia|tuve|vend(?:o|er)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|similar(?:es)? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
       (words) =>
-        /^(?:como|parecid|alternativ)/.test(words) ? '| parecido ' : '| ',
+        /^(?:como|parecid|similar|alternativ)/.test(words)
+          ? '| parecido '
+          : '| ',
     );
 
 /** "No quiero una 125 o una 250" rechaza las dos. */

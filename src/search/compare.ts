@@ -100,7 +100,7 @@ const METRICS: Metric[] = [
   {
     spec: 'priceEur',
     name: 'el precio de tarifa',
-    best: 'que menos costaba nueva',
+    best: 'que menos costaba nueva en Países Bajos',
     reason: 'una tarifa más baja',
     higherIsBetter: false,
   },
@@ -110,8 +110,8 @@ const METRICS: Metric[] = [
 const textOf = ({ spec }: Figure, bike: IndexedBike | undefined) =>
   bike && formatSpec(spec, bike.specs)?.replace(/ \(.*/, '');
 
-/** Por debajo de esta diferencia relativa, dos motos empatan. */
-const TIE = 0.02;
+/** Por debajo de esta diferencia relativa, dos motos empatan. Un centímetro y medio de asiento sí se nota. */
+const tieFor = ({ spec }: Figure) => (spec === 'seatHeightMm' ? 0.015 : 0.03);
 
 /** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
 function leaders(metric: Figure, bikes: IndexedBike[]): number[] {
@@ -123,7 +123,8 @@ function leaders(metric: Figure, bikes: IndexedBike[]): number[] {
     const value = values[index];
     const isTied =
       value !== undefined &&
-      (Math.abs(value - top) <= top * TIE || textOf(metric, bike) === topText);
+      (Math.abs(value - top) <= top * tieFor(metric) ||
+        textOf(metric, bike) === topText);
     return isTied ? [index] : [];
   });
   return best.length < known.length ? best : [];
@@ -232,24 +233,27 @@ function lacks(bike: IndexedBike, metric: Metric): boolean {
   return bike.specs[metric.spec] === undefined;
 }
 
+/** Las motos a las que les falta lo mismo van en una sola frase. */
 function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   const isMissingInAll = (metric: Metric) =>
     bikes.every((bike) => lacks(bike, metric));
-  const describe = (whose: string, metrics: Metric[]) =>
-    metrics.length
-      ? [`Sin datos de ${whose}: ${joinList(metrics.map(({ name }) => name))}.`]
-      : [];
-  return [
-    ...describe('ninguna', METRICS.filter(isMissingInAll)),
-    ...bikes.flatMap((bike, index) =>
-      describe(
-        names[index] ?? '',
-        METRICS.filter(
-          (metric) => lacks(bike, metric) && !isMissingInAll(metric),
-        ),
+  const owners = new Map<string, string[]>();
+  const add = (owner: string, metrics: Metric[]) => {
+    const gap = joinList(metrics.map(({ name }) => name));
+    if (gap) owners.set(gap, [...(owners.get(gap) ?? []), owner]);
+  };
+  add('ninguna', METRICS.filter(isMissingInAll));
+  bikes.forEach((bike, index) => {
+    add(
+      names[index] ?? '',
+      METRICS.filter(
+        (metric) => lacks(bike, metric) && !isMissingInAll(metric),
       ),
-    ),
-  ];
+    );
+  });
+  return [...owners].map(
+    ([gap, whose]) => `Sin datos de ${joinList(whose)}: ${gap}.`,
+  );
 }
 
 function introduce(bike: IndexedBike): string {
@@ -271,13 +275,13 @@ export function compare(cited: IndexedBike[]): Comparison {
       describeMetric(metric, bikes, names),
     ).filter(Boolean);
     summary.push(`Comparo ${joinList(bikes.map(introduce))}.`);
+    const choice = verdict(bikes, names);
+    if (choice) summary.push(choice);
     if (paragraph.length) summary.push(paragraph.join(' '));
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
         'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
       );
-    const choice = verdict(bikes, names);
-    if (choice) summary.push(choice);
     summary.push(...describeGaps(bikes, names));
   }
   return {

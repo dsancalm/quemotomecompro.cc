@@ -51,6 +51,29 @@ const PLAIN: [RegExp, string][] = [
   [/ ?[<≤] ?=? ?(?=\d)/g, ' menos de '],
   [/ ?[>≥] ?=? ?(?=\d)/g, ' mas de '],
   [/(?<![a-z\d.])(\d{2,4})\+/g, 'desde $1'],
+  [new RegExp(`(${AMOUNT})\\+`, 'g'), 'desde $1'],
+  [new RegExp(`(?<!\\S)\\+ ?(?:de )?(?=${AMOUNT})`, 'g'), 'mas de '],
+  [
+    new RegExp(
+      `(?<=^|[a-z,] )-(?: ?de )?(?=${AMOUNT})|(?<!\\b(?:al|lo|como|cuanto) )\\bmenos (?=${AMOUNT})`,
+      'g',
+    ),
+    'menos de ',
+  ],
+  [
+    /\b(?:nunca|no) he (?:tenido|llevado|conducido|montado en)(?: nunca)?(?: una)? moto(?: nunca)?\b|\bno tengo (?:mucha |ninguna )?experiencia\b|\b(?:con poca|sin mucha) experiencia\b/g,
+    'principiante',
+  ],
+  [
+    /\b((?:mid[oe]|altura|estatura)(?: de| es)?) ([12]) (\d\d)\b(?! ?(?:cv|cc))/g,
+    '$1 $2.$3',
+  ],
+  [/\bv[- ]?twin\b/g, 'bicilindrica en v'],
+  [/\bno (?:soy|es) (?:muy |tan |demasiado )?(?=alt[oa]\b)/g, 'no muy '],
+  [
+    /\b((?:no|sin) (?:quiero )?gastarme (?:mucho|demasiado)|(?:no|sin) (?:quiero )?gastar mucho(?= en una?\b))(?! dinero)/g,
+    '$1 dinero',
+  ],
   // "De los 80 y los 90" y "de los 90 o los 2000".
   [
     /\b(?:los|anos) (?:19)?(?<from>[78]0) (?:o|y|a) (?:de )?(?:los )?(?:19)?(?<to>[89])0\b(?! ?[a-z€])/g,
@@ -60,6 +83,18 @@ const PLAIN: [RegExp, string][] = [
     /\b(?:los|anos) (?:19)?(?<from>[789]0) (?:o|y|a) (?:de )?(?:los )?2000\b(?! ?[a-z€])/g,
     'entre 19$<from> y 2009',
   ],
+  [
+    /\b(?:desde|a partir de) (?:los |anos )+(?:19)?([789]0)\b(?! ?[a-z€])/g,
+    'desde 19$1',
+  ],
+  [
+    /\b(?:los |anos )+(?:19)?([789]0) (?=(?:en|para|hacia) (?:adelante|delante|arriba|aca)\b|o mas\b)/g,
+    '19$1 ',
+  ],
+  // Una trail "50/50" es para asfalto y campo.
+  [/\b(?:50 ?\/ ?50|[678]0 ?\/ ?[234]0)\b/g, ''],
+  // "MT07/09".
+  [/(?<=\d{2}) ?\/ ?(?=\d{2,4}\b)/g, ' o '],
   // Las carreteras no son cilindradas ni carnets.
   [/\b(ruta|nacional|carretera|autovia|autopista) (?:n|a|ap)?-?\d+\b/g, '$1'],
   [/\bpor la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
@@ -149,6 +184,7 @@ const PLAIN: [RegExp, string][] = [
 
   // Rechazos.
   [/\bjamas\b/g, 'nunca'],
+  [/\bnada (?=(?:muy|demasiado) )/g, 'no '],
   [
     /\bni (?:en pintura|hablar|loc[oa]|de broma|regalad[ao]|muert[oa])\b/g,
     'no',
@@ -280,7 +316,13 @@ const PLAIN: [RegExp, string][] = [
     'no muy ',
   ],
 
+  // "Menos de 2000" no es ni un año ni una cilindrada.
+  [
+    /(?<!\b(?:19|20)\d\d )\b((?:menos de|hasta|maximo(?: de)?|max\.?|como mucho|tengo(?: unos)?) (?:1500|2000|2500))(?![\d.]| ?(?!(?:y|o|pero|con|para|por|en|que)\b)[a-z€])/g,
+    '$1 euros',
+  ],
   // Superlativos.
+  [/\bcorre mas\b/g, 'mas rapida'],
   [/\b(?:que )?menos (?:car[ao]s?|cuest[ae]n?|valga?n?|vale)\b/g, 'mas barata'],
   [/\b(?:que )?menos (?:pesad[ao]s?|pes[ae]n?)\b/g, 'mas ligera'],
   [/\b(?:que )?mas corr[ae]n?\b/g, 'mas rapida'],

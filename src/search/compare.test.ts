@@ -134,6 +134,58 @@ describe('comparar', () => {
     expect(modelsFor(query, catalog)).toEqual(models);
   });
 
+  it.each(['z900se vs mt07', 'z900 vs mt07 cual corre mas'])(
+    'la versión pegada o la pregunta no impiden comparar «%s»',
+    (query) => {
+      expect(modelsFor(query, testBikes)).toEqual(['Z900', 'MT-07']);
+    },
+  );
+
+  it('avisa si otra marca vende más una que se llama igual', () => {
+    const { summary } = compare('dominator vs z900', [
+      like('Norton', 'Dominator', { registrations: 40 }),
+      like('Honda', 'NX650 Dominator', { registrations: 300, yearTo: 2002 }),
+      ...testBikes,
+    ]);
+    expect(summary.join(' ')).toContain('Hay varios modelos con ese nombre');
+  });
+
+  it('con una época, compara la generación de entonces', () => {
+    const catalog = [
+      like('Honda', 'CBR600F', { yearFrom: 1991, yearTo: 1998 }),
+      like('Honda', 'CBR600F', { yearFrom: 2011, yearTo: 2013 }),
+      like('Kawasaki', 'ZZ-R600', { yearFrom: 1990, yearTo: 2006 }),
+    ];
+    const { bikes } = compare('cbr600f vs zzr600 de los 90', catalog);
+    expect(bikes.map(({ yearFrom }) => yearFrom)).toEqual([1991, 1990]);
+  });
+
+  it('responde primero a lo que se pregunta y a cuál elegir, y luego da las cifras', () => {
+    const { summary } = compare('z900 vs cb650r cual es mas bajita');
+    expect(summary[1]).toContain('encaja mejor la Honda CB650R');
+    expect(summary[2]).toMatch(/^Elige /);
+  });
+
+  it('de la que no es de A2 dice que se puede limitar', () => {
+    expect(compare('mt07 o cb650r para el a2').summary.join(' ')).toContain(
+      'se podría limitar a A2',
+    );
+  });
+
+  it('a las que les falta lo mismo las nombra juntas', () => {
+    const catalog = ['A100', 'B200', 'C300'].map((model, i) =>
+      like('Honda', model, {
+        specs: i ? { powerKw: 50 } : { ...testBikes[0]?.specs },
+      }),
+    );
+    const gaps = compare('a100 vs b200 vs c300', catalog).summary.filter(
+      (text) => text.startsWith('Sin datos'),
+    );
+    expect(gaps).toEqual([
+      expect.stringMatching(/^Sin datos de la B200 y la C300: /),
+    ]);
+  });
+
   it('con cifra y año, busca la generación de ese año', () => {
     const hornet = (yearFrom: number, yearTo: number) =>
       like('Honda', 'CB600F Hornet', {
@@ -621,6 +673,17 @@ describe('comparar', () => {
     const { rows, summary } = compare('z900 2018 vs z900 2025');
     expect(rows.find(({ label }) => label === 'Potencia')?.best).toEqual([]);
     expect(summary.join(' ')).toContain('En potencia están a la par');
+  });
+
+  it('un centímetro y medio de asiento se nota; dos décimas de kW, no', () => {
+    const { summary } = compare('forza 125 vs pcx 125', [
+      like('Honda', 'PCX125', { specs: { powerKw: 9, seatHeightMm: 764 } }),
+      like('Honda', 'Forza 125', {
+        specs: { powerKw: 9.2, seatHeightMm: 780 },
+      }),
+    ]);
+    expect(summary.join(' ')).toContain('En potencia están a la par');
+    expect(summary.join(' ')).toContain('PCX125 es la de asiento más bajo');
   });
 
   it('con tres motos, dos pueden empatar por delante de la tercera', () => {

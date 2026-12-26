@@ -214,7 +214,7 @@ const QUANTITIES: Quantity[] = [
     unit: `(?:${KILOS}|(?<=\\d{3})${NO_UNIT})`,
     symbol: 'kg',
     exact: atMost,
-    before: `\\bpes(?:e(?! mucho| poco)|o(?= (?:de )?(?:max|min|menos|hasta)))${GAP}`,
+    before: `\\bpes(?:e(?! mucho| poco)|o(?= (?:de )?(?:max|min|menos|mas|hasta|entre)))${GAP}`,
   },
   {
     spec: 'weightKg',

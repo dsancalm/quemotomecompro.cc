@@ -46,6 +46,8 @@ export function normalize(text: string): string {
       .toLowerCase()
       // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
       .replaceAll(':', ' ')
+      .replace(/\bc\. ?v\b\.?/g, 'cv')
+      .replace(/(\d)'(?=\d{3}\b)/g, '$1')
       .replace(/(\d)\.(?!\d)/g, '$1 .')
       .replace(NUMBER_WORD, (word) => `${NUMBER_WORDS[word]}`)
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
@@ -56,8 +58,17 @@ export function normalize(text: string): string {
       .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
       .replace(/\b(\d{1,2}),(\d{3})(?!\d)/g, '$1$2')
       .replace(/(\d),(\d)/g, '$1.$2')
+      // "Entre 3 y 4000 euros".
+      .replace(
+        /\b(entre|de|unos) ([1-9]\d?)( (?:a|y|o) )(?=[1-9]\d?000\b)/g,
+        '$1 $2000$3',
+      )
       .replace(THOUSANDS_RANGE, (all, from, link, to) =>
         Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
+      )
+      .replace(
+        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|\d))/g,
+        (_, thousands) => `${thousands * 1000} euros`,
       )
       .replace(
         /(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b/g,

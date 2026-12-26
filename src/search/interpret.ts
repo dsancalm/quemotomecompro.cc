@@ -229,6 +229,12 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const { unwanted, ...names } = readNames(reader, catalog);
   criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
   criteria.push(...readBareNumbers(reader, criteria));
+  // Una eléctrica "de 125" es su equivalente: no tiene cilindrada que comprobar.
+  const size = criteria.findIndex(({ spec }) => spec === 'displacementCc');
+  if (size >= 0 && criteria.includes(isElectric)) {
+    criteria.splice(size, 1);
+    unsupported.push('a qué cilindrada equivale cada eléctrica');
+  }
   const wanted = joinChoices(criteria);
   const labels = wanted.map(({ label }) => label);
   return {

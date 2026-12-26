@@ -17,10 +17,12 @@ export interface Criterion {
   spec?: NumericSpec;
   /** Si es obligatorio, una puntuación menor que 1 es un incumplimiento. */
   required: boolean;
-  /** Las motos que no lo cumplen no se ofrecen ni como alternativa. */
+  /** Las motos que no lo cumplen no se ofrecen ni como alternativa: no puntúa. */
   isFilter?: true;
   /** Si se piden varios valores del mismo dato, vale cualquiera: "cardán o correa". */
   choiceOf?: keyof Specs;
+  /** Pide ir por campo: caben las motos de monte. */
+  isOffRoad?: true;
   /** Pide motos de unos años concretos. */
   isPeriod?: true;
   weight: number;
@@ -42,7 +44,7 @@ const FACTS: Partial<Record<NumericSpec, string>> = {
   rangeKm: 'autonomía estimada de ',
 };
 
-const factOf =
+export const factOf =
   (spec: NumericSpec) =>
   ({ specs }: IndexedBike) => {
     const value = formatSpec(spec, withRange(specs));
@@ -180,7 +182,7 @@ export const isOneOf = (categories: Category[]): Criterion => ({
   label: `Tipo: ${categories.map((item) => CATEGORY_NAMES[item]).join(' o ')}`,
   required: true,
   isFilter: true,
-  weight: 3,
+  weight: 0,
   score: ({ category }) => category && Number(categories.includes(category)),
   fact: describeCategory,
 });
@@ -222,22 +224,13 @@ export const ridableWith = (
 ): Criterion => ({
   label,
   required: true,
-  // Con el AM falta casi siempre algún dato: pesa más lo que se deduce de la cilindrada.
-  weight: licence === 'AM' ? 5 : 2,
+  weight: 2,
   score: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) return exceeds(bike.specs, licence) ? 0 : undefined;
     if (LICENCES.indexOf(needed) <= LICENCES.indexOf(licence)) return 1;
     return licence === 'A2' && canBeRestricted(bike) ? 0.5 : 0;
   },
-  // Casi todas las de 50 son ciclomotores, aunque no conste a cuánto llegan.
-  ...(licence === 'AM' && {
-    guess: {
-      basis: 'la cilindrada',
-      score: ({ specs }: IndexedBike) =>
-        Number((specs.displacementCc ?? 125) <= 50),
-    },
-  }),
   fact: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) return undefined;
@@ -246,6 +239,18 @@ export const ridableWith = (
       : `carnet ${needed}`;
   },
 });
+
+/** Falta casi siempre la velocidad que decide si es un ciclomotor: sin ella, solo se ofrecen las de 50. */
+export const isMoped: Criterion = {
+  label: 'Ciclomotor: hasta 50 cc',
+  required: true,
+  isFilter: true,
+  weight: 0,
+  score: (bike) =>
+    Number(
+      licenceFor(bike) === 'AM' || (bike.specs.displacementCc ?? 125) <= 50,
+    ),
+};
 
 const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
@@ -290,7 +295,7 @@ export const isElectric: Criterion = {
   label: 'Eléctrica',
   required: true,
   isFilter: true,
-  weight: 2,
+  weight: 0,
   score: ({ fuel }) => Number(fuel === 'electric'),
 };
 

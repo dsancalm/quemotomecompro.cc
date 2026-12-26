@@ -1,8 +1,8 @@
-import type { IndexedBike } from '~/catalog/schema';
+import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import { demandFor, fullName, withEstimates, yearRange } from './bikes';
 import { winners } from './compare';
-import type { Criterion } from './criteria';
+import { type Criterion, factOf } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
@@ -40,8 +40,8 @@ interface Ranked {
   demand: number;
 }
 
-/** Lo que vale un dato que falta: ni bueno ni malo. */
-const UNKNOWN_SCORE = 0.4;
+/** Lo que vale un dato que falta: algo más que uno malo, para no premiar la ficha vacía. */
+const UNKNOWN_SCORE = 0.1;
 
 /** A partir de aquí una moto se encuentra sin problema y solo decide el encaje. */
 const EASY_TO_FIND = 500;
@@ -68,10 +68,11 @@ function rank(
     if (value === undefined) misses.push(`Sin dato: ${label}`);
     else if (required && value !== 1) misses.push(`No cumple: ${label}`);
     if (required && value !== 1) distance += value === undefined ? 0.5 : 1;
-    // Una estimación pesa la mitad que un dato: acerca al centro, no manda.
-    points +=
-      weight *
-      (value ?? ((guess?.score(bike) ?? UNKNOWN_SCORE) + UNKNOWN_SCORE) / 2);
+    const guessed = guess?.score(bike);
+    // Una estimación orienta, pero no llega a valer lo que un dato.
+    const assumed = guessed === undefined ? UNKNOWN_SCORE : guessed / 2;
+    // La raíz premia el equilibrio: "potente y que gaste poco" no es una 125 que gasta poquísimo.
+    points += weight * Math.sqrt(value ?? assumed);
     weights += weight;
   }
   // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
@@ -93,6 +94,21 @@ function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
     for (const item of ranked)
       item.place += places.get(figureOf(item)) ?? values.length;
   }
+}
+
+const OFF_ROAD: (Category | undefined)[] = ['trial', 'cross', 'enduro'];
+
+/** Una moto de monte solo va delante si se pide el tipo, la marca, ir por campo o un superlativo. */
+function sinkOffRoad(
+  ranked: Ranked[],
+  { criteria, brands, named }: Request,
+): void {
+  const isAsked = criteria.some(
+    ({ isFilter, isExtreme, isOffRoad }) => isFilter || isExtreme || isOffRoad,
+  );
+  if (named || brands.length || isAsked) return;
+  for (const item of ranked)
+    if (OFF_ROAD.includes(item.bike.category)) item.place += 1;
 }
 
 const byFit = (a: Ranked, b: Ranked) =>
@@ -168,6 +184,7 @@ export function recommend(
     rank(bike, criteria, isDated ? (bike.registrations ?? 0) : demandFor(bike)),
   );
   addPlaces(ranked, criteria);
+  sinkOffRoad(ranked, request);
   // Con nombre propio, el orden de coincidencia del nombre ya es el bueno.
   if (criteria.length || !named) ranked.sort(byFit);
   const distinct = named ? ranked : onePerModel(ranked);
@@ -179,7 +196,7 @@ export function recommend(
     .slice(0, isEnough || !total ? MAX_RESULTS : ENOUGH)
     .map(({ bike, misses }) => ({
       bike,
-      facts: factsFor(bike, criteria),
+      facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
       misses,
     }));
   return {
@@ -228,9 +245,13 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     first?.distance === second?.distance &&
     first?.place === second?.place &&
     first?.score === second?.score;
-  const sentences = ranked.flatMap(({ bike, misses }) =>
-    misses.length ? [`${nameOf(bike)}: ${misses.join('; ')}.`] : [],
-  );
+  const sentences = ranked.flatMap(({ bike, misses }) => {
+    if (!misses.length) return [];
+    const missed = known.filter(
+      ({ required, score }) => required && score(bike) !== 1,
+    );
+    return `${nameOf(bike)}: ${[...misses, ...factsFor(bike, missed)].join('; ')}.`;
+  });
   if (unknown.length)
     sentences.push(
       `Para ${list(unknown)} no puedo elegir: no tengo el dato de todas.`,
@@ -247,6 +268,12 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [
   ...new Set(criteria.flatMap(({ fact }) => fact?.(bike) ?? [])),
 ];
+
+/** Lo básico, para quien solo da el nombre: "¿qué tal es la MT-07?". */
+const describe = (bike: IndexedBike) =>
+  (['displacementCc', 'powerKw', 'weightKg', 'seatHeightMm'] as const).flatMap(
+    (spec) => factOf(spec)(bike) ?? [],
+  );
 
 /** Deja solo la generación que mejor encaja de cada modelo. */
 function onePerModel(ranked: Ranked[]): Ranked[] {
@@ -309,7 +336,13 @@ function summarize(
   const { criteria, named } = request;
   const [first, ...others] = candidates;
   if (!first)
-    return ['No hay en el catálogo ninguna moto de esa marca o de ese tipo.'];
+    return [
+      `No hay en el catálogo ninguna moto así: ${joinList([
+        ...request.brands,
+        ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
+      ])}.`,
+      ...explainLimits(request),
+    ];
   const summary: string[] = [];
   const noun = named ? 'moto' : 'modelo';
   if (criteria.some(({ required }) => required))

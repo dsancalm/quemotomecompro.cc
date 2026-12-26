@@ -22,6 +22,8 @@ interface Mentions {
   notices: string[];
   /** Nombres que no están en el catálogo. */
   unknown: string[];
+  /** Las que comparten nombre con otras: "la Z125". */
+  ambiguous: string[];
   /** El texto que no es el nombre de ninguna moto. */
   rest: string[];
   /** La última moto citada, para entender "la de 2025". */
@@ -29,6 +31,14 @@ interface Mentions {
   /** Lo último que se ha leído es una moto que no se quiere. */
   isRejecting?: boolean;
 }
+
+const noMentions = (): Mentions => ({
+  bikes: [],
+  notices: [],
+  unknown: [],
+  ambiguous: [],
+  rest: [],
+});
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
@@ -122,12 +132,11 @@ function readMentions(
       );
     if (
       isUsed &&
-      !(match.isExact && modelKey(bike) === modelKey(likeliest)) &&
-      bikes.some((other) => modelKey(other) !== modelKey(bike))
+      (hasNamesake(bike, bikes) ||
+        (!(match.isExact && modelKey(bike) === modelKey(likeliest)) &&
+          bikes.some((other) => modelKey(other) !== modelKey(bike))))
     )
-      found.notices.push(
-        `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
-      );
+      found.ambiguous.push(name);
     else if (
       isUsed &&
       !year &&
@@ -139,6 +148,13 @@ function readMentions(
   } else if (!likeliest) found.unknown.push(clean(text));
   readMentions(after, catalog, found, true);
 }
+
+/** Otra marca vende más una que se llama parecido: la Dominator es una Norton, pero también la Honda NX650. */
+const hasNamesake = (bike: IndexedBike, bikes: IndexedBike[]) =>
+  bikes.some(
+    ({ brand, registrations = 0 }) =>
+      brand !== bike.brand && registrations > (bike.registrations ?? 0),
+  );
 
 const isFrom = ({ yearFrom, yearTo }: IndexedBike, year: number) =>
   yearFrom <= year && year <= yearTo;
@@ -152,7 +168,7 @@ function chooseGeneration(
   const inYear = year && bikes.find((bike) => isFrom(bike, year));
   if (inYear) return inYear;
   // Una generación con cuatro matrículas sueltas suele ser un error de fechas.
-  const minimum = (likeliest.registrations ?? 0) * 0.02;
+  const minimum = (likeliest.registrations ?? 0) * 0.05;
   const latest = generationsOf(likeliest, bikes).find(
     ({ registrations = 0 }) => registrations >= minimum,
   );
@@ -182,7 +198,7 @@ function spellOut(
   if (!last || !short) return part;
   const sameKind = /\d/.test(short) ? /\d+(?=[^\d]*$)/ : /[a-z]+$/;
   for (const name of [last.replace(sameKind, short), `${last} ${short}`]) {
-    const trial: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
+    const trial = noMentions();
     readMentions(name, catalog, trial);
     if (
       name !== last &&
@@ -195,7 +211,7 @@ function spellOut(
 }
 
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
-  const found: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
+  const found = noMentions();
   const names = text
     .replace(/\b(?:compar[a-z]*|diferencias?)\b/g, '|')
     .replace(MEASURES, (words) => {
@@ -232,6 +248,11 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }
+  const ambiguous = [...new Set(found.ambiguous)];
+  if (ambiguous.length)
+    found.notices.push(
+      `Hay varios modelos con ${ambiguous.length > 1 ? 'esos nombres' : 'ese nombre'}: uso ${joinList(ambiguous)}. Escribe el nombre completo para elegir otro.`,
+    );
   if (found.unknown.length)
     found.notices.push(...explainUnknown(found.unknown, catalog));
   return found;

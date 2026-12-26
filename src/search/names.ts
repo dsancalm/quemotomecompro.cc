@@ -29,6 +29,10 @@ function nameOf(bike: IndexedBike): Name {
 /** Una "a" final suele indicar ABS: la CB650RA es una CB650R. */
 const withoutAbs = (name: string) => name.replace(/(\d[a-z]*)a$/, '$1');
 
+/** "V-Strom 800DE" y "Z900SE": si no está esa versión, vale el modelo. */
+const withoutVersion = (name: string) =>
+  name.replace(/(\d{3,})(?:de|se|xt)$/, '$1');
+
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
 /** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r", con la cifra delante. */
@@ -36,7 +40,10 @@ function spellings(words: string[]): string[] {
   const name = joined(words);
   const [first = '', number = '', ...others] = words;
   return [
-    ...new Set([name, withoutAbs(name)]),
+    ...new Set([name, withoutAbs(name), withoutVersion(name)]),
+    ...(words.length === 1
+      ? [name.replace(/^([a-z]{2,})(\d{3,4})$/, '$2$1')]
+      : []),
     ...(/^\d{3,}$/.test(number) ? [joined([number, first, ...others])] : []),
   ];
 }
@@ -295,11 +302,12 @@ export const withoutBrand = (text: string, brand: string) =>
  */
 export function joinExactName(text: string, catalog: IndexedBike[]): string {
   const brands = findBrands(text, catalog);
-  if (!brands.length) return text;
   const model = findModel(brands.reduce(withoutBrand, text), catalog, {
     brands,
   });
   const name = joined([model?.name ?? '']);
+  // Sin marca, solo si el número va delante: "790 adventure" es la KTM y "scrambler 125", un tipo.
+  if (!brands.length && !/^\d{3,4}[a-z]{4}/.test(name)) return text;
   if (!model?.bikes.some((bike) => nameOf(bike).text === name)) return text;
   const written = new RegExp(
     `\\b${model.name.replaceAll(' ', '[^a-z\\d|]+')}\\b`,

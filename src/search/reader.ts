@@ -104,7 +104,7 @@ export class Reader {
     before: string,
   ): Range | undefined {
     const between = new RegExp(
-      `${before}(?:\\b(?<link>entre|de|desde) (?:los |las )?)?(?!${YEAR} (?:hasta|a|y) )${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(?<or>o)) ?(?:los |las )?(?<other>\\d+(?:\\.\\d+)?) ?(?:${unit})`,
+      `${before}(?:\\b(?<link>entre|de|desde) (?:los |las )?)?(?!${YEAR} (?:hasta|a|y) )${NUMBER} ?(?:${unit})? ?(?:(?<=\\bentre [^|]*)y|a|-|hasta|(?<or>o)) ?(?:los |las |una? )?(?<other>\\d+(?:\\.\\d+)?) ?(?:${unit})`,
     ).exec(this.rest);
     if (between?.groups) {
       const { value, other, link, or } = between.groups;
@@ -143,7 +143,7 @@ export class Reader {
           };
     const year = '((?:19|20)\\d\\d)(?!\\d)';
     const between = this.take(
-      `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta(?: el)?) ?${year}`,
+      `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta)(?: (?:el|al|del))?(?: ano)? ?${year}`,
     );
     if (between) {
       const [a, b] = [Number(between[1]), Number(between[2])];
