@@ -28,7 +28,7 @@ const NUMBER = '(?<![a-z\\d.])(?<value>\\d+(?:\\.\\d+)?)';
  * devuelve al texto: en "presupuesto para una Honda de 3000" también se pide Honda.
  */
 export const GAP =
-  '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto)[^|\\d,])*?)';
+  '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto|asiento|sillin|deposito|autonomia|velocidad|potencia|cilindrada)[^|\\d,])*?)';
 
 /** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
 export const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';

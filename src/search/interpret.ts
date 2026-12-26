@@ -242,7 +242,7 @@ const meaningful = (rest: string, criteria: Criterion[]) => {
 
 const IF_POSSIBLE =
   '(?:mejor si|si (?:puede ser|es posible)|a (?:poder ser|ser posible)|preferible?mente|preferentemente|idealmente)';
-const NOT_WISHED = ' (?:pero|y (?:que )?(?:no|sin)|ni|sin)\\b';
+const NOT_WISHED = ' (?:pero|y (?:que|no|sin|hasta)|ni|sin)\\b';
 /** "Si puede ser, con cardán" y "con cardán a ser posible". */
 const WISH_AFTER = new RegExp(
   `\\b${IF_POSSIBLE}\\b,?((?:(?!${NOT_WISHED})[^,.;|])*[a-z\\d](?:(?!${NOT_WISHED})[^,.;|])*)`,

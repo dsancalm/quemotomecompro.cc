@@ -78,10 +78,35 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     (_, noun, cylinders) =>
       `${noun === 'en' ? '' : (noun ?? '')} ${cylinders === '2' ? 'bicilindrica' : 'cuatro cilindros'} en v`,
   ],
+  // Sin carenado, una deportiva es una naked; de una naked no hay que decirlo.
   [
-    /(?<!\bdeportivas?\b[^|]*)\b(?:nada de|sin|que no (?:sea|lleve)) carenad[ao]s?\b/g,
+    /(?<=\b(?:como|tipo) [^|]*\bpero (?:la quiero |que sea )?)sin carenado\b/g,
+    'naked',
+  ],
+  [
+    /(?<=\b(?:naked|deportiva)s?\b[^|]*) (?:nada de|sin|que no (?:sea|lleve)) carenad[ao]s?\b/g,
+    ' ',
+  ],
+  [
+    /\b(?:nada de|sin|que no (?:sea|lleve)) carenad[ao]s?\b/g,
     'que no sea carenada',
   ],
+  [
+    /\b(?:me gustan? )?(?:la |las |una )?(vespa|harley)s?\b[^.;|]*?\balg(?:o|una) (?:asi|parecid[ao]|similar|por el estilo)\b/g,
+    (_, brand) =>
+      `${brand === 'vespa' ? 'scooter' : 'custom'} que no sea ${brand}, `,
+  ],
+  [/\bjapo\b/g, 'japonesa'],
+  [/\bmenos (?:potencia|caballos|cv)\b(?= *$)/g, 'la menos potente'],
+  [/\b(?:menos|menor|minima) altura (?:de|del) asiento\b/g, 'asiento mas bajo'],
+  [/\b(?:pa'?lante|pa delante|parriba|pa arriba)\b/g, 'o mas'],
+  [/\bpa'? ?ca\b/g, 'en adelante'],
+  [
+    /\b(?:entre |del? )?(?:el )?(?:19)?(9\d) (?:y|a|al|hasta) (?:el )?((?:19|20)\d\d)\b/g,
+    'entre 19$1 y $2',
+  ],
+  [/(?:^|\buna )mil (?=de\b)/g, 'una de 1000 cc '],
+  [/\bmi (?:pareja|mujer|marido|novi[oa]) y yo\b/g, 'con mi pareja'],
   [/\bsobre (\d\d) (\d\d)(?= ?(?:cv|caballos)\b)/g, 'de $1 a $2'],
   [/\b(?:estilo|aire|look) (?:antiguo|vintage|clasico|retro)\b/g, 'clasica'],
   [/\bclasica moderna\b/g, 'clasica'],
@@ -102,7 +127,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(una?|las?|alguna) gt(?= *(?:$|[,.;|]|(?:para|de|con|que|y|o)\b))/g,
     '$1 touring o sport turismo',
   ],
-  [/\brr (?=de (?:litro|\d{3,4})\b)/g, 'deportiva '],
+  [/\brr (?=(?:japonesa )?de (?:litro|\d{3,4})\b)/g, 'deportiva '],
   [
     /\bhace (?:mucho|muchos anos|anos|\d+ anos|tiempo) que no (?:monto|cojo|conduzco|llevo|toco)(?: (?:en )?(?:una )?moto)?\b/g,
     '',
@@ -446,7 +471,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   // Sin carenado no es ninguna de las que lo llevan siempre.
   [
     /(?<!(?:deportiv|turismo|touring).*)\b(?:sin carenado|no (?:quiero )?(?:que )?(?:(?:sea|tenga|lleve) )?caren(?:ada|ado|aje))\b(?!.*(?:deportiv|turismo|touring))/g,
-    'que no sea deportiva ni sport-turismo ni touring',
+    'que no sea deportiva ni sport-turismo ni touring ni scooter',
   ],
   [
     /\b(?:no (?:quiero )?(?:que )?(?:(?:sea|tenga|lleve) )?(?:de |con )?|nada de |sin )marchas\b/g,
@@ -552,7 +577,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [new RegExp(`${NO}${BETWEEN} ${PASS}(?= \\d)`, 'g'), '$1 hasta'],
   [
-    new RegExp(`${NO}${BETWEEN} baj(?:en?|ar) de(?: l[ao]s)?(?= \\d)`, 'g'),
+    new RegExp(`${NO}${BETWEEN} baj(?:en?|ar) del?(?: l[ao]s)?(?= \\d)`, 'g'),
     '$1 desde',
   ],
   [
@@ -636,7 +661,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\b(?:que )?menos (?:pesad[ao]s?|pes[ae]n?)\b/g, 'mas ligera'],
   [/\b(?:que )?mas corr[ae]n?\b/g, 'mas rapida'],
   [/(?<!\bo )\bmas cv\b/g, 'mas caballos'],
-  [/\bmenos (?=(?:potente|rapid|alt)[ao]?s?\b)/g, 'poco '],
+  [
+    /(?<!\b(?:la|las|deportiva|naked|trail|custom|moto) )\bmenos (?=(?:potente|rapid|alt)[ao]?s?\b)/g,
+    'poco ',
+  ],
 ];
 
 const LAST_LIMIT = new RegExp(

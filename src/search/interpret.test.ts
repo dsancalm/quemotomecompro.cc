@@ -516,8 +516,19 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['alrededor de 100 caballos', ['Potencia: de 90 a 110 CV']],
     [
-      'naked que no sea carenada',
-      ['Tipo: naked', 'Que no sea sport-turismo ni deportiva ni touring'],
+      'moto que no sea carenada',
+      ['Que no sea sport-turismo ni deportiva ni touring ni scooter'],
+    ],
+    // Una naked nunca lo es.
+    ['naked que no sea carenada', ['Tipo: naked']],
+    ['deportiva pero sin carenado', ['Tipo: deportiva']],
+    [
+      'la trail con mas autonomia y asiento de menos de 830',
+      [
+        'Altura del asiento: menos de 830 mm',
+        'Tipo: trail',
+        'La de más autonomía',
+      ],
     ],
     ['no quiero marchas', ['Automática (solo sé que lo son los scooters)']],
     [

@@ -71,7 +71,7 @@ export const LICENCE_RULES: Rule[] = [
   // Con esas edades no se puede llevar nada más grande.
   ['\\b15 anos\\b', [ridableWith('AM', 'Carnet AM, por la edad'), isMoped]],
   [
-    '\\b(?:carnet|carne|permiso|licencia|el) a\\b(?= *(?:[,.;|]|$|(?:y|pero|para|que|desde|quiero|busco)\\b))',
+    '\\b(?:carnet|carne|permiso|licencia|el|saque el|saco el) a\\b(?= *(?:[,.;|]|$|(?:y|pero|para|que|desde|hace|quiero|busco)\\b))',
     [anyLicence],
   ],
   ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],
@@ -110,6 +110,10 @@ export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
     [most('powerKw', 'max', 'La más potente')],
+  ],
+  [
+    '\\bmenos potentes?\\b(?! que\\b)',
+    [most('powerKw', 'min', 'La menos potente')],
   ],
   [`\\bmas par${NOT_THAN}`, [most('torqueNm', 'max', 'La de más par')]],
   [
@@ -398,7 +402,7 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bfiab[a-z]*\\b|\\baguant[a-z]*\\b|\\bdurader[ao]s?\\b|\\baver[a-z]*\\b',
     'la fiabilidad',
   ],
-  ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
+  ['\\b(?:in)?comod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   ['\\b(?:postura|erguid[ao])\\b', 'la postura de conducción'],
   [
     '\\bmantenimiento\\b|\\brevisiones\\b|(?<!\\b(?:algo|muy|mas|bien|estoy|estar) )\\bseguro\\b',
@@ -406,6 +410,7 @@ export const UNSUPPORTED: [string, string][] = [
   ],
   // Lo pone `rephrase` en lugar de "de 0 a 100".
   ['\\bacelera[a-z]*\\b', 'la aceleración'],
+  ['\\bvibraciones\\b|\\bvibr[ae]n?\\b', 'las vibraciones'],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
   ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
   [

@@ -82,7 +82,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'rangeKm',
-    unit: `(?<=\\d{3})(?: de autonomia\\b|(?<=autonomia [^\\d|]*\\d+)${NO_UNIT})`,
+    unit: `(?<=\\d{3})(?: de autonomia\\b|(?<=autonomia (?:(?!asiento|deposito|velocidad|potencia)[^\\d|])*\\d+)${NO_UNIT})`,
     symbol: 'km',
     exact: atLeast,
     before: '(?:autonomia(?: minima)? (?:de )?)?',

@@ -25,6 +25,9 @@ export const MAX_QUERY_LENGTH = 200;
 /** Nombres que se usan y no son los del catálogo. */
 const withoutNicknames = (text: string) =>
   text
+    .replace(/\bgi?xx?er(?: r)?(?= ?\d)/g, 'gsxr')
+    .replace(/\bbiaj/g, 'viaj')
+    .replace(/\bvusc/g, 'busc')
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     // El "VS" de estos modelos no es el de una comparativa.
     .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')
@@ -51,6 +54,7 @@ const withoutNicknames = (text: string) =>
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bkawa\b/g, 'kawasaki')
     .replace(/\bbusa\b/g, 'hayabusa')
+    .replace(/\btriumf\b/g, 'triumph')
     .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
     .replace(/\bsas\b/g, 'super adventure s')
     .replace(/(?<=\bv-?strom \d+) dl\b/g, '')
@@ -164,9 +168,10 @@ function respond(
   // "naked vs trail" compara tipos, no modelos: se responde como descripción.
   if (comparison?.summary.length && !request.criteria.length) return comparison;
   const recommendation = recommend(request, catalog);
-  recommendation.summary.unshift(
-    ...findUnused(query, request, recommendation.criteria, catalog),
-  );
+  if (recommendation.candidates.length)
+    recommendation.summary.unshift(
+      ...findUnused(query, request, recommendation.criteria, catalog),
+    );
   return recommendation;
 }
 

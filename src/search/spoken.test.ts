@@ -171,6 +171,20 @@ describe('frases de motero', () => {
     ['no tanto una deportiva como una sport turismo', 'Tipo: sport-turismo'],
     ['a2 que luego se pueda deslimitar', 'Limitable a A2'],
     ['con carnet de coche que corra lo maximo posible', 'La más rápida'],
+    ['deportiva menos potente', 'La menos potente'],
+    ['la moto con menos altura de asiento', 'La de asiento más bajo'],
+    ['vusco moto para biajar', 'Viajes'],
+    ['150 cv palante', 'Potencia: desde 150 CV'],
+    ["de 2021 pa'ca", 'Desde 2021'],
+    ['entre el 98 y el 2006', 'Años: 1998-2006'],
+    ['que no baje del 2018', 'Desde 2018'],
+    ['como la mt-07 pero sin carenado', 'Tipo: naked'],
+    [
+      'naked si puede ser con poco consumo y que no pase de 200 kg',
+      'Peso en orden de marcha: hasta 200 kg',
+    ],
+    ['me gusta la vespa pero es cara, hay algo asi', 'Que no sea Vespa'],
+    ['me saque el a hace nada', 'Carnet A: puedes llevar cualquiera'],
     ['quiero jubilar mi mt-07 por algo mas moderno', 'Tipo: naked'],
   ])('«%s»: «%s»', (query, criterion) => {
     expect(recommend(query).criteria).toContain(criterion);
