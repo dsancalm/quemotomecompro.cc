@@ -312,6 +312,34 @@ describe('con otra moto como medida', () => {
     expect(criteriaFor(query)).toContainEqual(expect.stringContaining(label));
   });
 
+  it('las que cumplen un cambio pequeño no van en sentido contrario', () => {
+    const base = { displacementCc: 689, seatHeightMm: 805 };
+    const catalog = [
+      like('Yamaha', 'MT-07', {
+        category: 'naked',
+        specs: { ...base, weightKg: 183, powerKw: 54, priceEur: 7599 },
+      }),
+      like('Kawasaki', 'Z650', {
+        category: 'naked',
+        specs: { ...base, weightKg: 188, powerKw: 50, priceEur: 7799 },
+      }),
+      like('Honda', 'Hornet 600', {
+        category: 'naked',
+        specs: { ...base, weightKg: 172, powerKw: 57.5, priceEur: 7000 },
+      }),
+    ];
+    for (const query of [
+      'como la mt07 con 10 kilos menos',
+      'como la mt07 pero 500 euros mas barata',
+      'como la mt07 con 5 cv mas',
+      'como la mt07 con la misma potencia o algo mas',
+    ]) {
+      const { total, candidates } = recommend(query, catalog);
+      expect(total, query).toBe(1);
+      expect(candidates[0]?.bike.model, query).toBe('Hornet 600');
+    }
+  });
+
   it('«una X pero en otro tipo» se parece a la X', () => {
     expect(criteriaFor('una mt07 pero en trail')).toEqual(
       expect.arrayContaining([

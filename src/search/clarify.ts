@@ -102,10 +102,6 @@ const withoutDoubts = (text: string) =>
       '|',
     )
     .replace(
-      /\b(?:el|la) (?:cilindrada|precio|marca|peso|potencia|ano|tipo|consumo|altura|color) (?:no (?:me )?importa|(?:me )?da (?:igual|lo mismo))\b/g,
-      '|',
-    )
-    .replace(
       /\b(?:no (?:lo )?(?:se(?= (?:que|cual|si|bien|muy|mucho|nada|exactamente)\b| *[,.;]|$)|tengo (?:nada |muy |del todo )?(?:claro|decidid[oa]|(?:ni |mucha )?idea)|estoy (?:nada |muy |del todo )?(?:segur[oa]|decidid[oa])|me decido|hay duda)|sin (?:ninguna )?duda)\b(?: (?:de|que|cual|si|sea|entre|muy|mucho|nada|bien|exactamente)\b)*/g,
       '|',
     )

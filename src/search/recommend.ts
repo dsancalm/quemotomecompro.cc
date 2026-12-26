@@ -104,7 +104,8 @@ function sinkOffRoad(
   { criteria, brands, named }: Request,
 ): void {
   const isAsked = criteria.some(
-    ({ isFilter, isExtreme, isOffRoad }) => isFilter || isExtreme || isOffRoad,
+    ({ isFilter, isRejection, isExtreme, isOffRoad }) =>
+      (isFilter && !isRejection) || isExtreme || isOffRoad,
   );
   if (named || brands.length || isAsked) return;
   for (const item of ranked)

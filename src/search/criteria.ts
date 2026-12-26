@@ -20,6 +20,8 @@ export interface Criterion {
   required: boolean;
   /** Las motos que no lo cumplen no se ofrecen ni como alternativa: no puntúa. */
   isFilter?: true;
+  /** Dice lo que no se quiere, no lo que se busca. */
+  isRejection?: true;
   /** Si se piden varios valores del mismo dato, vale cualquiera: "cardán o correa". */
   choiceOf?: keyof Specs;
   /** Pide ir por campo: caben las motos de monte. */
@@ -196,16 +198,17 @@ export const isOneOf = (categories: Category[]): Criterion => ({
 });
 
 /** Descarta motos sin puntuar las que quedan. */
-const filter = (label: string, score: Criterion['score']): Criterion => ({
+const reject = (label: string, score: Criterion['score']): Criterion => ({
   label,
   required: true,
   isFilter: true,
+  isRejection: true,
   weight: 0,
   score,
 });
 
 export const isNoneOf = (categories: Category[]) =>
-  filter(
+  reject(
     `Que no sea ${categories.map((item) => CATEGORY_NAMES[item]).join(' ni ')}`,
     ({ category }) => category && Number(!categories.includes(category)),
   );
@@ -319,6 +322,7 @@ export const preferModel = (
 export const not = (criterion: Criterion): Criterion => ({
   label: `No: ${criterion.label}`,
   required: true,
+  isRejection: true,
   ...(criterion.isFilter && { isFilter: true }),
   weight: criterion.weight,
   score: (bike) => {
@@ -327,19 +331,25 @@ export const not = (criterion: Criterion): Criterion => ({
   },
 });
 
-export const isOfBrand = (brand: string) => {
+export const isOfBrand = (brand: string): Criterion => {
   const isOfThis = isOfBrands([brand]);
-  return filter(brand, (bike) => Number(isOfThis(bike)));
+  return {
+    label: brand,
+    required: true,
+    isFilter: true,
+    weight: 0,
+    score: (bike) => Number(isOfThis(bike)),
+  };
 };
 
 /** "De otra marca". */
 export const isNotOfBrand = (brand: string) => {
   const isOfThis = isOfBrands([brand]);
-  return filter(`Que no sea ${brand}`, (bike) => Number(!isOfThis(bike)));
+  return reject(`Que no sea ${brand}`, (bike) => Number(!isOfThis(bike)));
 };
 
 export const isNotNamed = (name: string, bikes: IndexedBike[]) =>
-  filter(`Que no sea «${name}»`, (bike) => Number(!bikes.includes(bike)));
+  reject(`Que no sea «${name}»`, (bike) => Number(!bikes.includes(bike)));
 
 export const isElectric: Criterion = {
   label: 'Eléctrica',
@@ -355,7 +365,7 @@ export const isNotBoth = (
   { score: first }: Criterion,
   { score: second }: Criterion,
 ) =>
-  filter(`Que no sea «${name}»`, (bike) => {
+  reject(`Que no sea «${name}»`, (bike) => {
     const scores = [first(bike), second(bike)];
     if (scores.some((score) => score !== undefined && score < 1)) return 1;
     return scores.includes(undefined) ? undefined : 0;

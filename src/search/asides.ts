@@ -572,6 +572,10 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/(?<=\bcarnet a, .*\b(?:tengo|llevo) una [a-z\d -]{2,20}) limitada\b/g, ''],
   [/\bbobber (?:o|y) (?=custom\b)|(?<=\bcustom) (?:o|y) bobber\b/g, ''],
+  [
+    /\b((?:da|dan|daba|tengo|sufro|con|sin|mucho|el)(?: de)?) vertigo\b/g,
+    '$1 miedo',
+  ],
   [/\bkm de pistas?\b(?! de carreras)/g, 'km por el campo'],
   [
     /\bme gustan las (?:cafe racer|scrambler)s?(?: y (?:las )?(?:cafe racer|scrambler)s?)?\b/g,

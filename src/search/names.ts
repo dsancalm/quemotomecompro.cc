@@ -170,6 +170,27 @@ const COMMON_WORDS = new Set(
   ),
 );
 
+/** Modelos que se llaman como una palabra de la calle: "un caballero", "la senda del monte". */
+const MASCULINE_WORDS =
+  /^(?:alpinista|bravo|caballero|cargo|centauro|delirio|demonio|libero|mantra|milano|mito|puma|robo|saturno|sonar|tango|tornado|vigor)$/;
+const FEMININE_WORDS =
+  /^(?:area|calima|cota|diversion|duna|elite|eva|gamma|integra|leonardo|napoleon|paul|primavera|rambla|senda|vienna|vision)$/;
+
+/** Sin la marca ni la cilindrada, solo son la moto si van solas o el artículo la delata: "una Caballero", "un Integra". */
+function isEverydayWord(words: string[], start: number): boolean {
+  const word = words[start] ?? '';
+  const before = words[start - 1] ?? '';
+  const isMasculine = MASCULINE_WORDS.test(word);
+  if (!isMasculine && !FEMININE_WORDS.test(word)) return false;
+  if (words.filter((one) => one !== '|').length === 1) return false;
+  if (/^(?:vs|contra|o)$/.test(words[start + 1] ?? '')) return false;
+  return !(
+    isMasculine
+      ? /^(?:una|la|vs|contra|o|tipo)$/
+      : /^(?:una?|el|vs|contra|o|tipo)$/
+  ).test(before);
+}
+
 export interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
@@ -278,6 +299,7 @@ export function findModel(
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
+      if (length === 1 && !hasBrand && isEverydayWord(words, start)) continue;
       if (numbers && /^\d+$/.test(span.join('')) && isPartOfOther(start))
         continue;
       // "Zontes 125 U" es un nombre; "una 125", no.

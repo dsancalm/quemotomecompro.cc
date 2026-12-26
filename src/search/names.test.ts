@@ -212,6 +212,29 @@ describe('buscar por nombre', () => {
     );
   });
 
+  it('una palabra corriente no es el modelo que se llama igual', () => {
+    const catalog = [
+      ...testBikes,
+      like('Fantic', 'Caballero 500'),
+      like('Derbi', 'Senda 125'),
+      like('Vertigo', 'Combat 300'),
+    ];
+    for (const query of [
+      'moto para un caballero de 1,80',
+      'una moto para la senda del monte',
+      'me da vertigo una moto alta',
+    ])
+      expect(recommend(query, catalog).total, query).toBeGreaterThan(1);
+    for (const [query, model] of [
+      ['caballero', 'Caballero 500'],
+      ['busco una caballero de segunda mano', 'Caballero 500'],
+      ['fantic caballero para ciudad', 'Caballero 500'],
+      ['derbi senda para el monte', 'Senda 125'],
+      ['una vertigo', 'Combat 300'],
+    ] as const)
+      expect(modelsFor(query, catalog), query).toEqual([model]);
+  });
+
   it('con la marca, un número redondo sigue siendo la cilindrada', () => {
     const catalog = [
       ...testBikes,

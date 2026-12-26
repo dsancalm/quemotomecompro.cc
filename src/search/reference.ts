@@ -156,6 +156,12 @@ const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
   ['priceEur', 'precio', '(?:car|barat)[ao]s?'],
 ];
 const ALIKE = 0.1;
+const BETTER_LOW: NumericSpec[] = [
+  'weightKg',
+  'consumptionL100Km',
+  'seatHeightMm',
+  'priceEur',
+];
 
 const TYPE = new RegExp(
   `^(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})$`,
@@ -436,10 +442,16 @@ export function readReference(
     else {
       const change = Number(amount) / (stepped === 'powerKw' ? CV_PER_KW : 1);
       const target = Math.round(current + (isMore ? change : -change));
+      // El margen no llega a la moto citada: "10 kilos menos" no admite una igual.
+      const short = Math.min(target * ALIKE, change / 2);
+      const over = target * ALIKE;
       criteria.push(
         within(
           stepped,
-          { min: target * (1 - ALIKE), max: target * (1 + ALIKE) },
+          {
+            min: target - (isMore ? short : over),
+            max: target + (isMore ? over : short),
+          },
           `${amount} ${/^c[va]/.test(unit) ? 'CV' : unit} ${isMore ? 'más' : 'menos'} que ${name}: unos ${formatSpec(stepped, { [stepped]: target })}`,
         ),
       );
@@ -522,14 +534,16 @@ export function readReference(
     const { bit, more, less } = wished.groups ?? {};
     // Siete centímetros de asiento sí se notan.
     const alike = spec === 'seatHeightMm' ? 0.03 : ALIKE;
+    // "El mismo peso o algo más" admite menos; "la misma potencia o algo más", no.
+    const isUpTo = less || (bit && BETTER_LOW.includes(spec));
     criteria.push(
       within(
         spec,
         {
-          min: less || bit ? 0 : value * (more ? 1 : 1 - alike),
+          min: isUpTo ? 0 : value * (more || bit ? 1 : 1 - alike),
           ...(more ? {} : { max: value * (less ? 1 : 1 + alike) }),
         },
-        `${specLabel(spec)} como ${name}: ${more ? 'desde' : less ? 'hasta' : bit ? 'hasta poco más de' : 'unos'} ${formatSpec(spec, specs)}`,
+        `${specLabel(spec)} como ${name}: ${more || (bit && !isUpTo) ? 'desde' : less ? 'hasta' : bit ? 'hasta poco más de' : 'unos'} ${formatSpec(spec, specs)}${bit && !isUpTo ? ' y algo más' : ''}`,
       ),
     );
   }
