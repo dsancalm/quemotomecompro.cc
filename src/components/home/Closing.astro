@@ -1,11 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '~/assets/logo.webp';
+import { formatNumber } from '~/catalog/specs';
+
+interface Props {
+  /** Fichas del catálogo. */
+  count: number;
+}
 ---
 
 <section class="closing">
-  <h2 class="display text-5xl sm:text-8xl">¿Cuál va a ser la tuya?</h2>
-  <a href="#buscar" class="display go">Buscar mi moto</a>
+  <h2 class="display max-w-4xl text-5xl sm:text-8xl">{formatNumber(Astro.props.count)} motos y una plaza de garaje</h2>
+  <a href="#buscar" class="display go">Buscar la mía</a>
   <div class="road" aria-hidden="true"><div class="asphalt"></div></div>
   <Image src={logo} alt="" format="avif" quality={65} loading="lazy" class="logo" />
 </section>
@@ -17,7 +23,9 @@ import logo from '~/assets/logo.webp';
     justify-items: center;
     gap: 2rem;
     isolation: isolate;
-    padding: 6rem 1.25rem 2rem;
+    padding: 4rem 1.25rem 2rem;
+    view-timeline: --end;
+    view-timeline-inset: 0;
     overflow: clip;
     text-align: center;
   }
@@ -25,7 +33,8 @@ import logo from '~/assets/logo.webp';
   /* La carretera de noche, en perspectiva y con el logo viniendo de frente. */
   .road {
     position: absolute;
-    inset: 19rem 0 0;
+    inset: auto 0 0;
+    height: 27rem;
     z-index: -1;
     perspective: 22rem;
     perspective-origin: 50% 0;
@@ -36,15 +45,25 @@ import logo from '~/assets/logo.webp';
     position: absolute;
     top: 0;
     left: 50%;
-    width: 60rem;
+    width: clamp(34rem, 90vw, 60rem);
     height: 100rem;
-    margin-left: -30rem;
+    margin-left: calc(clamp(34rem, 90vw, 60rem) / -2);
     transform: rotateX(72deg);
     transform-origin: 50% 0;
+    overflow: clip;
     background:
-      repeating-linear-gradient(#f4f2ee 0 2.5rem, transparent 2.5rem 6rem) 50% 0 / 1.1rem 200% no-repeat,
       linear-gradient(90deg, #f4f2ee, transparent 0.8rem calc(100% - 0.8rem), #f4f2ee),
       #1f1f21;
+
+    /* Dos líneas de carril: el logo viene por el del medio. */
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -60rem 32% 0;
+      background:
+        repeating-linear-gradient(#f4f2ee 0 3rem, transparent 3rem 10rem) 0 0 / 0.9rem 100% no-repeat,
+        repeating-linear-gradient(#f4f2ee 0 3rem, transparent 3rem 10rem) 100% 0 / 0.9rem 100% no-repeat;
+    }
   }
 
   .logo {
@@ -74,26 +93,27 @@ import logo from '~/assets/logo.webp';
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .asphalt {
+      .asphalt::before {
         animation-name: drive;
         animation-timing-function: linear;
         animation-fill-mode: both;
-        animation-timeline: view();
+        animation-timeline: --end;
+        animation-range: entry 0% entry 100%;
       }
 
       .logo {
         animation-name: approach;
         animation-timing-function: linear;
         animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
+        animation-timeline: --end;
+        animation-range: entry 20% entry 100%;
       }
     }
   }
 
   @keyframes drive {
     to {
-      background-position-y: 36rem, 0, 0;
+      translate: 0 60rem;
     }
   }
 

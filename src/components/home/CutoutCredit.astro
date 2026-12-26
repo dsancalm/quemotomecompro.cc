@@ -11,5 +11,5 @@ const { author, license, sourceUrl } = Astro.props.credit;
 ---
 
 <small class="mt-2 block text-sm leading-snug opacity-80 wrap-anywhere">
-  Foto recortada: <a href={sourceUrl} class="underline">{photoTitle(sourceUrl)}</a>, de {author}, <License license={license} />
+  Foto recortada y retocada: <a href={sourceUrl} class="underline">{photoTitle(sourceUrl)}</a>, de {author}, <License license={license} />
 </small>

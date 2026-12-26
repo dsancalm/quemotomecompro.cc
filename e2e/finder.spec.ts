@@ -45,11 +45,12 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
 
 test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await page.goto('./?q=naked');
-  await expect(page.getByText('Tipo: naked')).toBeVisible();
+  const understood = page.getByRole('list', { name: 'Lo que he entendido' });
+  await expect(understood).toHaveText('Tipo: naked');
   await page.getByRole('link', { name: 'Z900 vs CB650R' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await page.goBack();
-  await expect(page.getByText('Tipo: naked')).toBeVisible();
+  await expect(understood).toHaveText('Tipo: naked');
   await expect(page.getByRole('textbox')).toHaveValue('naked');
 });
 

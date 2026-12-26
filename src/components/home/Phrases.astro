@@ -12,7 +12,7 @@ const PHRASES = [
   'Primera moto con el A2, ligera y que gaste poco',
   'Trail para viajar en pareja por menos de 230 kg',
   'Custom para alguien de 1,60 m',
-  'Deportiva de los 90 con más de 120 CV',
+  'Naked de más de 100 CV por menos de 200 kg',
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -25,7 +25,7 @@ const answers = PHRASES.flatMap((phrase) => {
 ---
 
 <section class="wrap phrases">
-  <h2 class="display text-5xl sm:text-7xl">Pídela con tus palabras</h2>
+  <h2 class="display title">Pídela con tus palabras</h2>
   <p class="mt-5 max-w-xl text-xl text-muted-foreground">
     Escribe para qué la quieres, tu altura, tu carnet o lo que odias. Esto es lo que entiende y lo primero que contesta.
   </p>
@@ -43,7 +43,7 @@ const answers = PHRASES.flatMap((phrase) => {
               ))}
             </ul>
             <p class="mt-auto pt-8 text-xl">
-              <a href={`${base}motos/${bike.id}/`} class="link font-semibold">{fullName(bike)}</a>{' '}
+              <a href={`${base}motos/${bike.id}/`} class="link inline-block py-2 font-semibold">{fullName(bike)}</a>{' '}
               <span class="text-muted-foreground">{yearRange(bike)}</span>
             </p>
           </div>
@@ -56,7 +56,7 @@ const answers = PHRASES.flatMap((phrase) => {
 
 <style>
   .phrases {
-    padding-block: clamp(5rem, 12vw, 10rem);
+    padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 7vw, 6rem);
   }
 
   .deck {
@@ -102,13 +102,38 @@ const answers = PHRASES.flatMap((phrase) => {
 
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .card:not(:last-child) {
-        transform-origin: 50% 0;
-        animation-name: overtaken;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: exit-crossing 0% exit-crossing 100%;
+      /* Encoge según entra la siguiente, que es la que marca el ritmo. */
+      @media (min-width: 56rem) and (min-height: 44rem) {
+        .deck {
+          timeline-scope: --second, --third, --fourth;
+        }
+
+        .card {
+          transform-origin: 50% 0;
+          animation-name: overtaken;
+          animation-timing-function: linear;
+          animation-fill-mode: both;
+          animation-range: entry 50% entry calc(100% + 14rem);
+
+          &:nth-child(1) {
+            animation-timeline: --second;
+          }
+
+          &:nth-child(2) {
+            view-timeline: --second;
+            animation-timeline: --third;
+          }
+
+          &:nth-child(3) {
+            view-timeline: --third;
+            animation-timeline: --fourth;
+          }
+
+          &:nth-child(4) {
+            view-timeline: --fourth;
+            animation: none;
+          }
+        }
       }
     }
   }

@@ -22,7 +22,7 @@ const CREDITS: Record<string, Credit> = {
     'Honda_Transalp_XL600V,_red.jpg',
   ),
   'honda-cbr900rr-fireblade-1992': commons(
-    'PekePON ( talk )',
+    'PekePON',
     'CC-BY-SA-3.0',
     'Honda_CBR900RR_Fireblade_1992_cropped.jpg',
   ),
@@ -73,3 +73,6 @@ export const ERAS = Object.entries(CREDITS).map(([id, credit]) => {
   if (!image) throw new Error(`Falta el recorte de ${id}`);
   return { id, credit, image: image.default };
 });
+
+/** Las dos que abren la comparativa de la portada; no se repiten en los años. */
+export const DUEL = ['honda-cbr900rr-fireblade-1992', 'yamaha-yzf-r1-1998'];

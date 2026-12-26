@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatSpec } from '~/catalog/specs';
-import { ERAS } from '~/home/eras';
+import { DUEL, ERAS } from '~/home/eras';
 import { yearRange } from '~/search/bikes';
 import CutoutCredit from './CutoutCredit.astro';
 
@@ -10,7 +10,7 @@ interface Props {
   bikes: IndexedBike[];
 }
 
-const stops = ERAS.flatMap((era) => {
+const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
   const bike = Astro.props.bikes.find(({ id }) => id === era.id);
   return bike ? [{ ...era, bike }] : [];
 });
@@ -18,41 +18,45 @@ const stops = ERAS.flatMap((era) => {
 
 <section class="eras" aria-labelledby="eras-title">
   <div class="view">
-    <ol class="track">
-      <li class="intro">
+    <div class="belt">
+      <div class="intro">
         <h2 id="eras-title" class="display">Treinta y siete años de carretera</h2>
         <p class="mt-6 max-w-md text-xl text-chrome-muted">
-          De 1990 a 2026. La moto con la que soñabas también está, con los datos que tenía entonces.
+          De 1990 a 2026, por año de primera matriculación. La foto puede ser de un año posterior de la misma generación.
         </p>
-      </li>
-      {
-        stops.map(({ bike, image, credit }) => (
-          <li class="stop">
-            <span class="display year" aria-hidden="true">{bike.yearFrom}</span>
-            <Image src={image} alt="" widths={[480, 800, 1100]} sizes="(max-width: 64rem) 80vw, 46vw" format="avif" quality={60} loading="lazy" class="bike" />
-            <div class="plate">
-              <h3 class="display text-3xl lg:text-4xl">
-                <a href={`${import.meta.env.BASE_URL}motos/${bike.id}/`}>{bike.brand} {bike.model}</a>
-              </h3>
-              <p class="mt-1 text-lg">
-                {[yearRange(bike), formatSpec('powerKw', bike.specs), formatSpec('weightKg', bike.specs)].filter(Boolean).join(' · ')}
-              </p>
-              <CutoutCredit credit={credit} />
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+      </div>
+      <ol class="track">
+        {
+          stops.map(({ bike, image, credit }) => (
+            <li class="stop">
+              <span class="display year" aria-hidden="true">{bike.yearFrom}</span>
+              <Image src={image} alt="" widths={[480, 800, 1100]} sizes="(max-width: 64rem) 74vw, 46vw" format="avif" quality={60} loading="lazy" class="bike" />
+              <div class="plate">
+                <h3 class="display text-3xl lg:text-4xl">
+                  <a href={`${import.meta.env.BASE_URL}motos/${bike.id}/`}>{bike.brand} {bike.model}</a>
+                </h3>
+                <p class="mt-1 text-lg">
+                  {[yearRange(bike), formatSpec('powerKw', bike.specs), formatSpec('weightKg', bike.specs)].filter(Boolean).join(' · ')}
+                </p>
+                <CutoutCredit credit={credit} />
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
 
 <script>
   // Con la pista anclada, tabular a una moto que está fuera lleva la página hasta ella.
   const eras = document.querySelector<HTMLElement>('.eras');
-  const track = eras?.querySelector<HTMLElement>('.track');
-  track?.addEventListener('focusin', ({ target }) => {
+  const belt = eras?.querySelector<HTMLElement>('.belt');
+  belt?.addEventListener('focusin', ({ target }) => {
     const stop = (target as HTMLElement).closest('li');
-    if (!eras || !stop || getComputedStyle(track).animationName === 'none') return;
+    if (!eras || !stop) return;
+    if (getComputedStyle(belt).animationName === 'none')
+      return stop.scrollIntoView({ inline: 'start', block: 'nearest' });
     const { top } = eras.getBoundingClientRect();
     scrollTo({ top: scrollY + top + stop.offsetLeft / 2 });
   });
@@ -60,47 +64,51 @@ const stops = ERAS.flatMap((era) => {
 
 <style>
   .eras {
+    --stop: 78vw;
     background: var(--color-chrome);
     color: var(--color-chrome-foreground);
+
+    :focus-visible {
+      outline-color: var(--color-chrome-foreground);
+    }
   }
 
-  .view {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+  .belt {
+    position: relative;
+    padding-block: 5rem 4rem;
+  }
+
+  .intro {
+    padding-inline: 1.25rem;
+
+    h2 {
+      font-size: clamp(3.25rem, 6.5vw, 7.5rem);
+    }
   }
 
   .track {
-    --stop: 86vw;
     display: flex;
-    width: max-content;
-    padding-block: 5rem 4rem;
-    /* Línea discontinua del carril, bajo las ruedas. */
-    background: repeating-linear-gradient(
-        90deg,
-        #fff 0 6rem,
-        transparent 6rem 14rem
-      )
-      0 25rem / 100% 10px no-repeat;
+    margin-top: 3rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: #8c8b86 transparent;
   }
 
-  .intro,
   .stop {
     position: relative;
     flex: none;
     width: var(--stop);
-    padding-inline: 1.25rem;
+    padding: 0 1.25rem 1.5rem;
     scroll-snap-align: start;
-  }
-
-  .intro h2 {
-    font-size: clamp(3.25rem, 6.5vw, 6.5rem);
+    /* Línea discontinua del carril, bajo las ruedas. */
+    background: repeating-linear-gradient(90deg, #fff 0 22%, transparent 22% 50%) 0 16.5rem / 100% 10px no-repeat;
   }
 
   .year {
     position: absolute;
     top: 0;
     left: 1rem;
-    font-size: 9rem;
+    font-size: 8.5rem;
     line-height: 0.8;
     color: #fff;
   }
@@ -108,7 +116,7 @@ const stops = ERAS.flatMap((era) => {
   .bike {
     position: relative;
     width: 100%;
-    height: 19rem;
+    height: 16rem;
     object-fit: contain;
     object-position: 50% 100%;
     filter: drop-shadow(0 0.75rem 0.5rem rgb(0 0 0 / 0.35));
@@ -123,8 +131,9 @@ const stops = ERAS.flatMap((era) => {
       /* Dos píxeles de carretera por cada uno de página. */
       .eras {
         --stop: 54vw;
-        height: calc(100svh + (10 * var(--stop) - 56vw) / 2);
+        height: calc(100svh + (8 * var(--stop) - 56vw) / 2);
         view-timeline: --road;
+        view-timeline-inset: 0;
       }
 
       .view {
@@ -134,10 +143,11 @@ const stops = ERAS.flatMap((era) => {
         overflow: clip;
       }
 
-      .track {
+      .belt {
+        display: flex;
+        width: max-content;
         height: 100%;
         padding-block: 6.5rem 2.5rem;
-        background-position-y: calc(100% - 12.25rem);
         animation-name: ride;
         animation-timing-function: linear;
         animation-fill-mode: both;
@@ -151,15 +161,27 @@ const stops = ERAS.flatMap((era) => {
         padding-inline: 4vw 2vw;
       }
 
+      .track {
+        margin: 0;
+        overflow: visible;
+      }
+
       .stop {
         display: grid;
         grid-template-rows: 1fr auto;
-        padding-inline: 2vw;
+        padding: 0 2vw;
+        background-position-y: calc(100% - 9.75rem);
       }
 
+      /* El año va más lejos que la moto y por eso pasa más despacio. */
       .year {
-        font-size: 24vw;
-        left: 0;
+        top: 0;
+        left: 2vw;
+        font-size: 23vw;
+        animation-name: lag;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view(inline);
       }
 
       .bike {
@@ -177,6 +199,16 @@ const stops = ERAS.flatMap((era) => {
   @keyframes ride {
     to {
       translate: calc(100vw - 100%) 0;
+    }
+  }
+
+  @keyframes lag {
+    from {
+      translate: -14vw 0;
+    }
+
+    to {
+      translate: 14vw 0;
     }
   }
 </style>

@@ -1,0 +1,40 @@
+import type { Bike } from '~/catalog/schema';
+
+const SHOWN = 3;
+const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
+/** Lo que cuenta un dato que falta: como una diferencia del 30 %. */
+const UNKNOWN = 0.3;
+
+const distance = (a: Bike, b: Bike) =>
+  COMPARED.reduce((total, key) => {
+    const [one, other] = [a.specs[key], b.specs[key]];
+    return total + (one && other ? Math.abs(Math.log(one / other)) : UNKNOWN);
+  }, 0);
+
+/**
+ * Las motos de otras marcas que se vendían a la vez y más se parecen, una por
+ * marca. A igual parecido gana la más matriculada, que es más fácil de encontrar.
+ */
+export function rivalsOf(bike: Bike, peers: Bike[]): Bike[] {
+  const brands = new Set([bike.brand]);
+  return peers
+    .filter(
+      (peer) =>
+        peer.photo &&
+        peer.brand !== bike.brand &&
+        peer.yearFrom <= bike.yearTo &&
+        peer.yearTo >= bike.yearFrom,
+    )
+    .map((peer) => ({
+      peer,
+      score:
+        distance(bike, peer) - Math.log10((peer.registrations ?? 0) + 1) / 20,
+    }))
+    .sort((a, b) => a.score - b.score)
+    .flatMap(({ peer }) => {
+      if (brands.has(peer.brand)) return [];
+      brands.add(peer.brand);
+      return [peer];
+    })
+    .slice(0, SHOWN);
+}

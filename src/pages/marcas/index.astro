@@ -1,25 +1,144 @@
 ---
 import { catalog } from '~/catalog';
 import { brandSlug } from '~/catalog/names';
+import { toIndexed } from '~/catalog/store';
+import BikePicture from '~/components/BikePicture';
 import Base from '~/layouts/Base.astro';
 
-const brands = [...Map.groupBy(catalog, ({ brand }) => brand)];
 const base = import.meta.env.BASE_URL;
+const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
+  .map(([brand, bikes]) => ({
+    brand,
+    count: bikes.length,
+    /** La más matriculada de las que tienen foto. */
+    icon: bikes
+      .filter(({ photo }) => photo)
+      .sort((a, b) => (b.registrations ?? 0) - (a.registrations ?? 0))[0],
+  }))
+  .sort((a, b) => a.brand.localeCompare(b.brand, 'es'));
+const most = Math.max(...brands.map(({ count }) => count));
+const letters = Map.groupBy(brands, ({ brand }) =>
+  brandSlug(brand).charAt(0).toUpperCase(),
+);
 ---
 
 <Base
   title="Todas las marcas de motos"
   description={`Las ${brands.length} marcas de moto del catálogo, con todos sus modelos desde 1990.`}
 >
-  <h1 class="mb-8 text-4xl font-bold">Marcas</h1>
-  <ul class="columns-2 sm:columns-3">
-    {
-      brands.map(([brand, bikes]) => (
-        <li>
-          <a href={`${base}marcas/${brandSlug(brand)}/`} class="underline">{brand}</a>{' '}
-          <span class="text-zinc-400">({bikes.length})</span>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="wrap page">
+    <h1 class="display">{brands.length} marcas</h1>
+    <ul class="letters">
+      {
+        [...letters].map(([letter, group]) => (
+          <li>
+            <span class="display letter" aria-hidden="true">{letter}</span>
+            <ul class="display names">
+              {group.map(({ brand, count, icon }) => (
+                <li class:list={['name', { resting: count === most }]}>
+                  <a href={`${base}marcas/${brandSlug(brand)}/`}>{brand}</a>
+                  <small>{count}<span class="sr-only"> {count === 1 ? 'ficha' : 'fichas'}</span></small>
+                  {icon && (
+                    <div class="peek" aria-hidden="true">
+                      <BikePicture bike={toIndexed(icon)} baseUrl={base} />
+                      <p class="display mt-2 text-3xl">{icon.brand} {icon.model}</p>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </Base>
+
+<style>
+  .page {
+    padding-block: clamp(3rem, 7vw, 6rem) 8rem;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 13vw, 13rem);
+  }
+
+  .letters {
+    display: grid;
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+
+    > li {
+      display: grid;
+      grid-template-columns: clamp(3rem, 9vw, 8rem) 1fr;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  .letter {
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    color: var(--color-muted-foreground);
+  }
+
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35em 0.9em;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+
+    a {
+      transition: color 0.15s;
+    }
+
+    small {
+      margin-left: 0.2em;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--color-muted-foreground);
+    }
+  }
+
+  .peek {
+    display: none;
+    font: 400 1rem / 1.5 var(--font-sans);
+    letter-spacing: 0;
+  }
+
+  /* Al pasar por una marca asoma su moto más vista. La foto no se pide hasta entonces. */
+  @media (min-width: 64rem) and (hover: hover) {
+    .letters {
+      width: 60%;
+    }
+
+    .name:hover a,
+    .name a:focus-visible {
+      color: var(--color-primary);
+    }
+
+    /* Sin ninguna señalada, se ve la de la marca con más fichas. */
+    .name:is(:hover, :focus-within) .peek,
+    .letters:not(:has(.name:is(:hover, :focus-within))) .resting .peek {
+      position: fixed;
+      top: 50%;
+      right: max(1.25rem, calc((100vw - 84rem) / 2));
+      display: block;
+      width: min(34%, 32rem);
+      translate: 0 -50%;
+      pointer-events: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: peek 0.35s var(--ease-brake);
+      }
+    }
+  }
+
+  @keyframes peek {
+    from {
+      opacity: 0;
+      translate: 4rem -50%;
+    }
+  }
+</style>

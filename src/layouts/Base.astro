@@ -34,9 +34,35 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url}>
     <meta property="og:image" content={new URL(image, Astro.site)}>
     <meta name="twitter:card" content="summary_large_image">
+    <script is:inline>
+      // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
+      function pair(url, transition) {
+        const { pathname } = new URL(url);
+        const link = [...document.querySelectorAll('main a')].find(
+          (a) => a.pathname === pathname && a.closest('li, figure')?.querySelector('img'),
+        );
+        if (!link) return;
+        const own = document.querySelector('.shot');
+        const photo = link.closest('li, figure').querySelector('img');
+        const { viewTransitionName } = photo.style;
+        if (own) own.style.viewTransitionName = 'none';
+        photo.style.viewTransitionName = 'shot';
+        transition.finished.finally(() => {
+          photo.style.viewTransitionName = viewTransitionName;
+          if (own) own.style.viewTransitionName = '';
+        });
+      }
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (viewTransition) pair(activation.entry.url, viewTransition);
+      });
+      addEventListener('pagereveal', ({ viewTransition }) => {
+        const from = window.navigation?.activation?.from;
+        if (viewTransition && from) pair(from.url, viewTransition);
+      });
+    </script>
     <slot name="head" />
   </head>
-  <body class="bg-background text-foreground">
+  <body class="flex min-h-svh flex-col bg-background text-foreground">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-foreground focus:px-4 focus:py-3 focus:text-background"
@@ -56,13 +82,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
         </nav>
       </div>
     </header>
-    <main id="contenido" tabindex="-1" class="outline-none">
+    <main id="contenido" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
     <footer class="border-t border-border">
       <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-muted-foreground">
         <p>Una web de moteros, sin anuncios ni ánimo de lucro.</p>
-        <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
+        <a href={`${base}avisos.txt`} class="link inline-block py-2.5">Licencias de terceros</a>
       </div>
     </footer>
   </body>
@@ -79,18 +105,26 @@ const url = new URL(Astro.url.pathname, Astro.site);
 
   /* Sobre la portada, la barra solo se pinta al bajar. */
   @supports (animation-timeline: scroll()) {
-    :global(body:has(.hero)) .site-header {
+    :global(:root:not([data-searching]) body:has(.hero, .top)) .site-header {
       animation-name: solid;
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: scroll();
-      animation-range: 0 12rem;
+      animation-range: 0 4rem;
+
+      @media (max-width: 48rem) {
+        animation-range: 0 1rem;
+      }
     }
   }
 
   @keyframes solid {
     from {
-      background: linear-gradient(rgb(18 18 19 / 0.8), transparent);
+      background: linear-gradient(
+        rgb(18 18 19 / 0.92),
+        rgb(18 18 19 / 0.7) 60%,
+        transparent
+      );
     }
   }
 
@@ -98,7 +132,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     display: flex;
     min-height: 2.75rem;
     align-items: center;
-    padding-inline: 0.625rem;
+    padding-inline: clamp(0.35rem, 1.6vw, 0.625rem);
+    white-space: nowrap;
     transition: color 0.15s;
 
     @media (hover: hover) {

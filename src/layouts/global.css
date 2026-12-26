@@ -66,6 +66,10 @@
   letter-spacing: -0.02em;
 }
 
+@utility title {
+  font-size: clamp(3rem, 6.4vw, 7.5rem);
+}
+
 @utility wrap {
   width: min(100% - 2.5rem, 84rem);
   margin-inline: auto;
@@ -88,6 +92,18 @@
 @utility photo-edge {
   outline: 1px solid oklch(1 0 0 / 0.1);
   outline-offset: -1px;
+}
+
+/* La foto de una moto viaja de la tarjeta a su ficha. */
+::view-transition-group(.bike) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-brake);
+}
+
+::view-transition-old(.bike),
+::view-transition-new(.bike) {
+  height: 100%;
+  object-fit: cover;
 }
 
 @media (prefers-reduced-motion: reduce) {

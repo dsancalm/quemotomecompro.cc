@@ -1,6 +1,11 @@
 ---
 import type { Category, IndexedBike } from '~/catalog/schema';
-import { CATEGORY_NAMES, CV_PER_KW, formatNumber } from '~/catalog/specs';
+import {
+  CATEGORY_NAMES,
+  CATEGORY_PLURALS,
+  CV_PER_KW,
+  formatNumber,
+} from '~/catalog/specs';
 import { fullName } from '~/search/bikes';
 
 interface Props {
@@ -46,6 +51,7 @@ const types = [...Map.groupBy(visible, ({ category }) => category)]
   .map(([category, group]) => ({
     category: category as Category,
     name: CATEGORY_NAMES[category],
+    plural: CATEGORY_PLURALS[category],
     count: group.length,
     kg: median(group.map(({ kg }) => kg)),
     cv: Math.round(median(group.map(({ cv }) => cv))),
@@ -59,30 +65,32 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
 ---
 
 <section class="wrap map">
-  <h2 class="display text-5xl sm:text-7xl">Cada punto es una moto</h2>
-  <p class="mt-5 max-w-xl text-xl text-muted-foreground">
-    {formatNumber(visible.length)} fichas con el peso y la potencia a la vista. Elige un tipo y mira dónde vive.
-  </p>
   <div class="board">
+    <div class="lead">
+      <h2 class="display title">Cada punto es una moto</h2>
+      <p class="mt-5 max-w-xl text-xl text-muted-foreground">
+        {formatNumber(visible.length)} fichas con el peso y la potencia a la vista. Elige un tipo y compáralo con el resto.
+      </p>
+    </div>
     <fieldset class="types">
       <legend class="sr-only">Tipo de moto</legend>
       {
-        types.map(({ category, name }) => (
+        types.map(({ category, plural }) => (
           <label class="display">
             <input type="radio" name="type" value={category} checked={category === 'naked'} class="sr-only">
-            {name}
+            {plural}
           </label>
         ))
       }
     </fieldset>
-    <div>
-      <svg viewBox={`-60 -20 ${WIDTH + 80} ${HEIGHT + 70}`} role="img" aria-label="Peso y potencia de las motos del catálogo, por tipo">
+    <div class="chart">
+      <svg viewBox={`-80 -20 ${WIDTH + 100} ${HEIGHT + 80}`} role="img" aria-label="Peso y potencia de las motos del catálogo, por tipo">
         {ticks(CV).map((tick) => (
           <path d={`M0 ${y(tick)}H${WIDTH}`} class="grid-line" />
           <text x="-12" y={y(tick) + 7} text-anchor="end">{tick}</text>
         ))}
         {ticks(KG).map((tick) => (
-          <text x={x(tick)} y={HEIGHT + 34} text-anchor="middle">{tick}{tick === 400 ? ' kg' : ''}</text>
+          <text x={x(tick)} y={HEIGHT + 42} text-anchor="middle">{tick}{tick === 400 ? ' kg' : ''}</text>
         ))}
         <text x="-12" y="4" text-anchor="end">CV</text>
         {types.map(({ category, path }) => <path d={path} class="dots" data-type={category} />)}
@@ -95,10 +103,10 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
       </svg>
       <div class="notes">
         {
-          types.map(({ category, name, count, kg, cv }) => (
+          types.map(({ category, name, plural, count, kg, cv }) => (
             <p data-type={category}>
-              {formatNumber(count)} fichas de tipo {name}. La de en medio pesa {formatNumber(kg)} kg y da {cv} CV.{' '}
-              <a href={`${import.meta.env.BASE_URL}?${new URLSearchParams({ q: name })}`} class="link">Buscar por tipo {name}</a>
+              {formatNumber(count)} {plural}. La mitad pesa {formatNumber(kg)} kg o menos y la mitad da {cv} CV o menos.{' '}
+              <a href={`${import.meta.env.BASE_URL}?${new URLSearchParams({ q: name })}`} class="link">Buscar {plural}</a>
             </p>
           ))
         }
@@ -115,7 +123,6 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
   .board {
     display: grid;
     gap: 2rem 3rem;
-    margin-top: 3rem;
   }
 
   .types {
@@ -225,20 +232,20 @@ const landmarks = visible.filter(({ id }) => LANDMARKS.includes(id));
 
   @media (min-width: 64rem) {
     .board {
-      grid-template-columns: 13rem 1fr;
+      grid-template: auto 1fr / 27rem 1fr;
     }
 
-    .types {
-      display: grid;
+    .chart {
+      grid-area: 1 / 2 / span 2;
     }
   }
 
   @media (max-width: 40rem) {
     text {
-      font-size: 34px;
+      font-size: 40px;
     }
 
-    .landmark text {
+    .landmark {
       display: none;
     }
 

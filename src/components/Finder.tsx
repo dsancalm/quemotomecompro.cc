@@ -172,7 +172,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
                   event.preventDefault();
                   submit(example);
                 }}
-                className="link inline-block py-2"
+                className="link inline-block py-2.5"
               >
                 {example}
               </a>

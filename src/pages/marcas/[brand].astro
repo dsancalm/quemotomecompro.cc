@@ -2,19 +2,16 @@
 import { catalog } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
+import { CATEGORY_PLURALS } from '~/catalog/specs';
+import { toIndexed } from '~/catalog/store';
+import Ambient from '~/components/Ambient.astro';
+import BikePicture from '~/components/BikePicture';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
   [...Map.groupBy(catalog, ({ brand }) => brand)].map(([brand, bikes]) => ({
     params: { brand: brandSlug(brand) },
-    props: {
-      brand,
-      bikes: bikes.toSorted(
-        (a, b) =>
-          a.model.localeCompare(b.model, 'es', { numeric: true }) ||
-          a.yearFrom - b.yearFrom,
-      ),
-    },
+    props: { brand, bikes },
   }));
 
 interface Props {
@@ -24,24 +21,240 @@ interface Props {
 
 const { brand, bikes } = Astro.props;
 const base = import.meta.env.BASE_URL;
+
+const demand = (versions: Bike[]) =>
+  versions.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
+/** Cada modelo con sus generaciones, de la más nueva a la más vieja. */
+const modelsOf = (group: Bike[]) =>
+  [...Map.groupBy(group, ({ model }) => model)].map(([model, versions]) => ({
+    model,
+    versions: versions.toSorted((a, b) => b.yearFrom - a.yearFrom),
+  }));
+const types = [...Map.groupBy(bikes, ({ category }) => category)]
+  .sort(([a, one], [b, other]) =>
+    a && b ? other.length - one.length : Number(!a) - Number(!b),
+  )
+  .map(([category, group]) => {
+    const models = modelsOf(group);
+    const hasPhoto = ({ versions }: (typeof models)[number]) =>
+      versions.some(({ photo }) => photo);
+    return {
+      id: category ?? 'otras',
+      name: category ? CATEGORY_PLURALS[category] : 'sin tipo conocido',
+      count: models.length,
+      // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
+      pictured: models
+        .filter(hasPhoto)
+        .sort((a, b) => demand(b.versions) - demand(a.versions)),
+      listed: models
+        .filter((entry) => !hasPhoto(entry))
+        .sort((a, b) =>
+          a.model.localeCompare(b.model, 'es', { numeric: true }),
+        ),
+    };
+  });
+/** La que da la cara por la marca: la más matriculada de las que tienen foto. */
+const icon = bikes
+  .filter(({ photo }) => photo)
+  .sort((a, b) => demand([b]) - demand([a]))[0];
+const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
+const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 ---
 
 <Base
   title={`Motos ${brand}: todos los modelos`}
   description={`Fichas técnicas de las motos ${brand} del catálogo (${bikes.length}), con sus años y su cilindrada.`}
 >
-  <h1 class="mb-8 text-4xl font-bold">Motos {brand}</h1>
-  <ul>
-    {
-      bikes.map((bike) => (
-        <li>
-          <a href={`${base}motos/${bike.id}/`} class="underline">{bike.model}</a>{' '}
-          <span class="text-zinc-400">({versionOf(bike)})</span>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="mt-8">
-    <a href={`${base}marcas/`} class="underline">Todas las marcas</a>
+  <header class="top">
+    {icon?.photo && <Ambient photoUrl={`${base}photos/${icon.photo.file}`} />}
+    <div class="wrap cover">
+      <div>
+        <h1 class="display wrap-anywhere"><span class="kicker">Motos</span>{' '}<span class:list={['name', { long: brand.length > 9 }]}>{brand}</span></h1>
+        <p class="mt-6 text-2xl font-semibold">
+          {bikes.length === 1 ? 'Una ficha' : `${bikes.length} fichas`}, {from === to ? from : `de ${from} a ${to}`}
+        </p>
+      </div>
+      {icon && (
+        <div>
+          <BikePicture bike={toIndexed(icon)} baseUrl={base} />
+          <p class="mt-1 text-sm text-muted-foreground">{icon.model}, {versionOf(icon)}</p>
+        </div>
+      )}
+    </div>
+  </header>
+  {
+    types.length > 1 && (
+      <nav aria-label="Tipos de moto" class="types">
+        <ul class="wrap">
+          {types.map(({ id, name, count }) => (
+            <li>
+              <a href={`#${id}`}>{name} <span>{count}</span></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  {
+    types.map(({ id, name, pictured, listed }) => (
+      <section id={id} class="wrap type">
+        <h2 class="display">{name}</h2>
+        {pictured.length > 0 && (
+          <ul class="pictured">
+            {pictured.map(({ model, versions }) => (
+              <li class="model">
+                <BikePicture bike={toIndexed(versions.find(({ photo }) => photo) as Bike)} baseUrl={base} />
+                <h3 class="display mt-3 text-2xl sm:text-3xl wrap-anywhere">{model}</h3>
+                <ul class="versions">
+                  {versions.map((bike) => (
+                    <li><a href={`${base}motos/${bike.id}/`} class="link"><span class="sr-only">{model}, </span>{versionOf(bike)}</a></li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        )}
+        {listed.length > 0 && (
+          <>
+            {pictured.length > 0 && <h3 class="mt-14 text-xl font-semibold">Sin foto libre todavía</h3>}
+            <ul class="listed">
+              {listed.map(({ model, versions }) => (
+                <li>
+                  <span class="font-semibold wrap-anywhere">{model}</span>
+                  <ul class="versions">
+                    {versions.map((bike) => (
+                      <li><a href={`${base}motos/${bike.id}/`} class="link"><span class="sr-only">{model}, </span>{versionOf(bike)}</a></li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+    ))
+  }
+  <p class="wrap pt-8 pb-24 text-xl font-semibold">
+    <a href={`${base}marcas/`} class="link">Todas las marcas</a>
   </p>
 </Base>
+
+<style>
+  .top {
+    position: relative;
+    margin-top: -4rem;
+    padding-block: clamp(7rem, 12vw, 10rem) clamp(2rem, 4vw, 3.5rem);
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .cover {
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: 1.9fr 1fr;
+    }
+  }
+
+  .kicker {
+    display: block;
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+
+  .name {
+    display: block;
+    font-size: clamp(4.5rem, 14vw, 14rem);
+    line-height: 0.84;
+
+    &.long {
+      font-size: clamp(3rem, 8vw, 8.5rem);
+    }
+  }
+
+  .types {
+    position: sticky;
+    top: 4rem;
+    z-index: 20;
+    border-block: 1px solid var(--color-border);
+    background: var(--color-background);
+
+    ul {
+      display: flex;
+      gap: 0.5rem 1.75rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    a {
+      display: flex;
+      min-height: 3rem;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.15s;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-primary);
+        }
+      }
+    }
+
+    span {
+      font-weight: 400;
+      color: var(--color-muted-foreground);
+    }
+  }
+
+  .type {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    scroll-margin-top: 3rem;
+
+    h2 {
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  .pictured {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 2.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .model {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 22rem;
+  }
+
+  .versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    color: var(--color-muted-foreground);
+
+    a {
+      display: inline-block;
+      padding-block: 0.3rem;
+    }
+  }
+
+  .listed {
+    margin-top: 1rem;
+    columns: 18rem;
+    column-gap: 2.5rem;
+
+    > li {
+      break-inside: avoid;
+      padding-block: 0.6rem;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+</style>

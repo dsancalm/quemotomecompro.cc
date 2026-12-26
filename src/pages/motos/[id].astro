@@ -1,4 +1,10 @@
 ---
+import { rivalsOf } from '~/bike/rivals';
+import {
+  type Distributions,
+  distributionsOf,
+  standingsOf,
+} from '~/bike/standing';
 import { catalog } from '~/catalog';
 import { brandSlug, photoTitle, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
@@ -9,24 +15,44 @@ import {
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
+import { toIndexed } from '~/catalog/store';
+import Ambient from '~/components/Ambient.astro';
+import Ranked from '~/components/bike/Ranked.astro';
+import Rivals from '~/components/bike/Rivals.astro';
 import Illustration from '~/components/Illustration.astro';
 import License from '~/components/License.astro';
 import Base from '~/layouts/Base.astro';
+import { fullName } from '~/search/bikes';
+import { licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
   const models = Map.groupBy(catalog, ({ brand, model }) =>
     JSON.stringify([brand, model]),
   );
   const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.sourceUrl);
+  // Una eléctrica no se mide con las de gasolina.
+  const typeOf = ({ category, fuel }: Bike) => category && `${category} ${fuel}`;
+  const types = new Map(
+    [...Map.groupBy(catalog, typeOf)].map(([type, peers]) => [
+      type,
+      { peers, distributions: distributionsOf(peers) },
+    ]),
+  );
   return [...models.values()].flatMap((versions) =>
-    versions.map((bike) => ({
-      params: { id: bike.id },
-      props: {
-        bike,
-        others: versions.filter((other) => other !== bike),
-        isSharedPhoto: (photoUses.get(bike.photo?.sourceUrl)?.length ?? 0) > 1,
-      },
-    })),
+    versions.map((bike) => {
+      const type = typeOf(bike) ? types.get(typeOf(bike)) : undefined;
+      return {
+        params: { id: bike.id },
+        props: {
+          bike,
+          others: versions.filter((other) => other !== bike),
+          rivals: rivalsOf(bike, type?.peers ?? []),
+          distributions: type?.distributions,
+          isSharedPhoto:
+            (photoUses.get(bike.photo?.sourceUrl)?.length ?? 0) > 1,
+        },
+      };
+    }),
   );
 };
 
@@ -34,16 +60,21 @@ interface Props {
   bike: Bike;
   /** Las demás generaciones del mismo modelo. */
   others: Bike[];
+  rivals: Bike[];
+  /** Las cifras de las motos de su tipo, si se conoce. */
+  distributions?: Distributions | undefined;
   isSharedPhoto: boolean;
 }
 
-const { bike, others, isSharedPhoto } = Astro.props;
+const { bike, others, rivals, distributions, isSharedPhoto } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const name = `${bike.brand} ${bike.model}`;
+const name = fullName(bike);
 const version = versionOf(bike);
 const photoUrl = bike.photo && `${base}photos/${bike.photo.file}`;
 const category = bike.category && CATEGORY_NAMES[bike.category];
 const fuel = FUEL_NAMES[bike.fuel];
+const licence = licenceFor(toIndexed(bike));
+const standings = standingsOf(bike, distributions);
 const specs = [
   { label: 'Tipo', value: category },
   { label: 'Energía', value: fuel },
@@ -70,66 +101,208 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
   image={photoUrl}
   description={`Ficha técnica de la ${name} (${version}): ${summary.join(', ')}.`}
 >
-  <h1 class="text-4xl font-bold wrap-anywhere">{name}</h1>
-  <p class="text-zinc-400">{version}</p>
-  <p class="mb-8 text-sm text-zinc-400">
-    {
-      countries
-        ? `Años de primera matriculación, según los registros de ${countries}: pudo fabricarse antes.`
-        : 'Años según Wikipedia, no según las matriculaciones.'
-    }
-  </p>
-  {
-    bike.photo ? (
-      <figure class="mb-8">
-        <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
-        <figcaption class="text-sm text-zinc-400 wrap-anywhere">
-          Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
-        </figcaption>
-      </figure>
-    ) : (
-      <Illustration bike={bike} />
-    )
-  }
-  <dl class="grid grid-cols-2 gap-2">
-    {
-      specs.map(({ label, value }) => (
-        <dt class="text-zinc-400">{label}</dt>
-        <dd class="first-letter:uppercase">{value}</dd>
-      ))
-    }
-  </dl>
-  {
-    bike.specs.co2GKm && (
-      <p class="mt-2 text-sm text-zinc-400">
-        El consumo está calculado a partir del CO₂ homologado.
-      </p>
-    )
-  }
-  {
-    others.length > 0 && (
-      <h2 class="mt-8 font-semibold">Otras {name}</h2>
-      <ul>
-        {others.map((other) => (
-          <li>
-            <a href={`${base}motos/${other.id}/`} class="underline">{versionOf(other)}</a>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  <p class="mt-8">
-    <a href={`${base}marcas/${brandSlug(bike.brand)}/`} class="underline">Todas las {bike.brand}</a>
-  </p>
-  <h2 class="mt-8 font-semibold">Fuentes</h2>
-  <p class="text-sm text-zinc-400">Datos adaptados: agrupados por generación.</p>
-  <ul>
-    {
-      bike.sources.map((source) => (
-        <li>
-          <a href={source.url} class="underline">{source.name}</a> (<License license={source.license} />)
-        </li>
-      ))
-    }
-  </ul>
+  <article>
+    <header class="top">
+      {photoUrl && <Ambient {photoUrl} />}
+      <div class="wrap">
+        <h1 class="display wrap-anywhere">
+          <span class="brand">{bike.brand}</span>{' '}
+          <span class:list={['model', { long: bike.model.length > 9, longer: bike.model.length > 18 }]}>{bike.model}</span>
+        </h1>
+        <p class="mt-4 text-2xl font-semibold">{version}</p>
+        <p class="mt-1 max-w-xl text-muted-foreground">
+          {
+            countries
+              ? `Años de primera matriculación, según los registros de ${countries}: pudo fabricarse antes.`
+              : 'Años según Wikipedia, no según las matriculaciones.'
+          }
+        </p>
+        <div class="stand">
+          {
+            bike.photo ? (
+              <figure>
+                <img src={photoUrl} alt={name} class="shot photo-edge" fetchpriority="high">
+                <figcaption class="mt-3 text-sm text-muted-foreground wrap-anywhere">
+                  Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
+                </figcaption>
+              </figure>
+            ) : (
+              <Illustration bike={bike} />
+            )
+          }
+          {standings.length > 0 && <Ranked {standings} specs={bike.specs} />}
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap body">
+      <section>
+        <h2 class="display text-4xl sm:text-6xl">Ficha técnica</h2>
+        <dl class="specs">
+          {
+            specs.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd class="first-letter:uppercase">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          bike.specs.co2GKm && (
+            <p class="mt-4 text-muted-foreground">
+              El consumo está calculado a partir del CO₂ homologado.
+            </p>
+          )
+        }
+      </section>
+      <aside>
+        {
+          licence && (
+            <section class="licence">
+              <h2 class="text-xl font-semibold">Carnet mínimo</h2>
+              <p class="display">{licence}</p>
+              <p class="text-muted-foreground">
+                Calculado con su potencia, su peso y su cilindrada. Confírmalo en la ficha técnica de la moto que vayas a comprar.
+              </p>
+            </section>
+          )
+        }
+        {
+          others.length > 0 && (
+            <section>
+              <h2 class="text-xl font-semibold">Otras {name}</h2>
+              <ul class="mt-2">
+                {others.map((other) => (
+                  <li>
+                    <a href={`${base}motos/${other.id}/`} class="link inline-block py-1.5 text-xl">{versionOf(other)}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <section>
+          <h2 class="text-xl font-semibold">Fuentes</h2>
+          <p class="mt-1 text-muted-foreground">Datos adaptados: agrupados por generación.</p>
+          <ul class="mt-2 grid gap-2">
+            {
+              bike.sources.map((source) => (
+                <li>
+                  <a href={source.url} class="link">{source.name}</a> (<License license={source.license} />)
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    {rivals.length > 0 && <Rivals {bike} {rivals} />}
+    <p class="wrap pb-24 text-xl font-semibold">
+      <a href={`${base}marcas/${brandSlug(bike.brand)}/`} class="link">Todas las {bike.brand}</a>
+    </p>
+  </article>
 </Base>
+
+<style>
+  .top {
+    position: relative;
+    margin-top: -4rem;
+    padding-block: clamp(7rem, 14vw, 10rem) clamp(3rem, 6vw, 6rem);
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  .brand {
+    display: block;
+    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+
+  .model {
+    display: block;
+    font-size: clamp(4.5rem, 17vw, 17rem);
+    line-height: 0.84;
+
+    &.long {
+      font-size: clamp(3.25rem, 10vw, 10rem);
+    }
+
+    &.longer {
+      font-size: clamp(2.5rem, 6.4vw, 6.5rem);
+      line-height: 0.92;
+    }
+  }
+
+  .stand {
+    display: grid;
+    gap: 3rem;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .shot {
+    width: 100%;
+    view-transition-class: bike;
+    border-radius: 12px;
+    view-transition-name: shot;
+  }
+
+  .body {
+    display: grid;
+    gap: 4rem;
+    padding-block: clamp(3rem, 6vw, 5rem);
+
+    aside {
+      display: grid;
+      align-content: start;
+      gap: 3rem;
+    }
+  }
+
+  .specs {
+    margin-top: 2rem;
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+
+    div {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding-block: 0.7rem;
+      border-top: 1px solid var(--color-border);
+    }
+
+    dt {
+      color: var(--color-muted-foreground);
+    }
+
+    dd {
+      font-weight: 600;
+    }
+  }
+
+  .licence .display {
+    margin-block: 0.5rem 0.75rem;
+    font-size: 6rem;
+    line-height: 0.8;
+  }
+
+  @media (min-width: 64rem) {
+    .stand {
+      grid-template-columns: 1.25fr 1fr;
+      gap: 4rem;
+
+      /* La foto acompaña a las cifras, que son más largas. */
+      :global(figure) {
+        position: sticky;
+        top: 5rem;
+        align-self: start;
+      }
+    }
+
+    .body {
+      grid-template-columns: 1.6fr 1fr;
+      gap: 6rem;
+    }
+  }
+</style>

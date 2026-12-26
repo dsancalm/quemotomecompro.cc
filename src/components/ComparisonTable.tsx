@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { SPEC_KEYS, specLabel } from '~/catalog/specs';
 import { fullName, yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
@@ -22,7 +23,7 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
   if (!result.bikes.length) return null;
   return (
     <section className="versus-table" aria-label="Tabla comparativa">
-      <table style={{ minWidth: `${8.5 + 9 * result.bikes.length}rem` }}>
+      <table style={{ '--bikes': result.bikes.length } as CSSProperties}>
         <thead>
           <tr>
             <td />
@@ -32,6 +33,7 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
                   bike={bike}
                   baseUrl={baseUrl}
                   className="mb-3 font-normal"
+                  isTravelling
                 />
                 <a
                   data-astro-prefetch="viewport"
@@ -49,12 +51,23 @@ export default function ComparisonTable({ result, baseUrl }: Props) {
         </thead>
         <tbody>
           {result.rows.map(({ label, values, best }) => {
-            const shares = sharesOf(label, result.bikes);
+            // Sin una mejor que otra, la barra no diría nada.
+            const shares = best.length ? sharesOf(label, result.bikes) : [];
+            const isLessBetter = (shares[best[0] ?? -1] ?? 1) < 1;
             return (
               <tr key={label}>
-                <th scope="row">{label}</th>
+                <th scope="row">
+                  {label}
+                  {isLessBetter && (
+                    <span className="block text-sm">Menos es mejor</span>
+                  )}
+                </th>
                 {result.bikes.map((bike, index) => (
-                  <td key={bike.id} data-best={best.includes(index)}>
+                  <td
+                    key={bike.id}
+                    data-best={best.includes(index)}
+                    data-model={bike.model}
+                  >
                     {best.includes(index) ? (
                       <strong>
                         {values[index]}{' '}

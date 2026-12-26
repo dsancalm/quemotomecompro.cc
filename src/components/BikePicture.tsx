@@ -6,10 +6,17 @@ interface Props {
   bike: IndexedBike;
   baseUrl: string;
   className?: string;
+  /** La foto viaja a su nuevo sitio al cambiar la búsqueda. Solo una vez por moto en la página. */
+  isTravelling?: boolean;
 }
 
 /** Foto con su crédito, o el dibujo del tipo de moto avisando de que lo es. */
-export default function BikePicture({ bike, baseUrl, className = '' }: Props) {
+export default function BikePicture({
+  bike,
+  baseUrl,
+  className = '',
+  isTravelling = false,
+}: Props) {
   const { photo } = bike;
   return (
     <figure className={className}>
@@ -21,6 +28,14 @@ export default function BikePicture({ bike, baseUrl, className = '' }: Props) {
         }
         alt=""
         loading="lazy"
+        style={
+          isTravelling
+            ? {
+                viewTransitionName: `bike-${bike.id}`,
+                viewTransitionClass: 'bike',
+              }
+            : undefined
+        }
         className={`aspect-4/3 w-full ${photo ? 'photo-edge object-cover' : 'bg-card object-contain p-[8%]'}`}
       />
       <figcaption className="mt-1.5 text-sm text-muted-foreground">

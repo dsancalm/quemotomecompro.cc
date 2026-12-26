@@ -13,7 +13,7 @@ const SOURCES = [
   {
     name: 'DGT',
     url: 'https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual',
-    gives: 'Matriculaciones de España',
+    gives: 'Matriculaciones, potencia, peso y CO₂ de España',
   },
   {
     name: 'RDW',
@@ -23,7 +23,7 @@ const SOURCES = [
   {
     name: 'Wikipedia',
     url: 'https://www.wikipedia.org/',
-    gives: 'Fichas técnicas en cinco idiomas',
+    gives: 'Fichas en inglés, alemán, francés, español y japonés',
   },
   {
     name: 'Wikimedia Commons',
@@ -33,19 +33,19 @@ const SOURCES = [
   {
     name: 'Motofichas',
     url: 'https://www.motofichas.com/',
-    gives: 'Solo la altura del asiento, citada y enlazada en cada ficha',
+    gives: 'Solo la altura del asiento de algunas motos, citada y enlazada en su ficha',
   },
 ];
 ---
 
 <section class="wrap sources" id="datos">
   <div>
-    <h2 class="display text-5xl sm:text-7xl">Sin comisiones y sin inventos</h2>
+    <h2 class="display title">Sin comisiones y sin inventos</h2>
     <p class="mt-6 max-w-lg text-xl text-muted-foreground">
-      Aquí nadie cobra por recomendarte una moto. {formatNumber(bikes.length)} fichas, {formatNumber(withPhoto)} con foto, salen de registros públicos y fuentes abiertas. Si un dato falta, lo decimos.
+      Aquí nadie cobra por recomendarte una moto. {formatNumber(bikes.length)} fichas, {formatNumber(withPhoto)} con foto, salen de registros públicos, Wikipedia y Motofichas. Si un dato falta, no lo rellenamos.
     </p>
     <p class="mt-4 max-w-lg text-muted-foreground">
-      El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS porque no existe una fuente abierta que los tenga.
+      El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS: ninguna de estas fuentes los da.
     </p>
   </div>
   <dl>
@@ -64,7 +64,7 @@ const SOURCES = [
   .sources {
     display: grid;
     gap: 3rem;
-    padding-block: clamp(5rem, 12vw, 10rem);
+    padding-block: clamp(5rem, 11vw, 9rem) clamp(3rem, 5vw, 5rem);
   }
 
   dl div {

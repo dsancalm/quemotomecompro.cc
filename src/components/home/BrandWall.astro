@@ -18,7 +18,7 @@ const biggest = brands
 <section class="wall">
   <div class="wrap">
     <h2 class="max-w-2xl text-2xl font-semibold sm:text-3xl">
-      {brands.length} marcas, de las que cambian el mundo a las que ya nadie recuerda.
+      {brands.length} marcas. Estas son las {SHOWN} con más fichas.
     </h2>
     <ul class="display names">
       {
@@ -38,6 +38,7 @@ const biggest = brands
 <style>
   .wall {
     padding-block: clamp(4rem, 9vw, 7rem);
+    overflow: clip;
     background: var(--color-primary);
     color: var(--color-primary-foreground);
 
@@ -55,11 +56,12 @@ const biggest = brands
 
     a {
       display: inline-block;
-      transition: color 0.15s, translate 0.3s var(--ease-brake);
+      transition: translate 0.3s var(--ease-brake);
 
       @media (hover: hover) {
         &:hover {
-          color: #fff;
+          text-decoration: underline;
+          text-decoration-thickness: 0.06em;
           translate: 0.08em 0;
         }
       }
@@ -73,6 +75,24 @@ const biggest = brands
       font-style: normal;
       font-weight: 600;
       letter-spacing: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .names li {
+        animation-name: pass;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 34%;
+      }
+    }
+  }
+
+  @keyframes pass {
+    from {
+      translate: -1.4em 0;
     }
   }
 
