@@ -60,6 +60,8 @@ const withoutNicknames = (text: string) =>
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\b(?:gorda(?: de)? bmw|bmw gorda)\b(?!.*\bgs\b)/g, 'bmw gs')
     .replace(/\bkawa\b/g, 'kawasaki')
+    // Kawasaki llama VN a casi todas las Vulcan.
+    .replace(/\bvulcan (?=(?:750|800|900|1[567]00|2000)\b)/g, 'vn')
     .replace(/\bbusa\b/g, 'hayabusa')
     .replace(/\btriumf\b/g, 'triumph')
     .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
@@ -104,6 +106,31 @@ const CHOICE_OF_TYPES = new RegExp(
 const NAMED_LIKE_A_TYPE =
   /\buna? (?:roadster|cafe racer|scrambler|bobber|chopper)\b(?! ?\d)/g;
 
+const ASKED_SPECS: Record<string, string> = {
+  consumo: 'menor consumo',
+  precio: 'la mas barata',
+  peso: 'menor peso',
+  potencia: 'mas potencia',
+  velocidad: 'mas velocidad',
+  asiento: 'la mas baja',
+  altura: 'la mas baja',
+  autonomia: 'mas autonomia',
+  par: 'mas par',
+  deposito: 'mas deposito',
+};
+const LINKS =
+  /^(?:en|por|de|del|y|e|a|el|la|su|sus|segun|sobre|nivel|cuanto|comparar?|comparame|comparativa|comparacion|diferencias?|entre|respecto|al|solo|motor|maxima|punta)$/;
+
+/** "Z900 vs MT-09, consumo" pregunta cuál gasta menos. */
+const askedSpecs = (part: string) => {
+  const words = part.match(/[a-z\d]+/g) ?? [];
+  const specs = words.flatMap((word) => ASKED_SPECS[word] ?? []);
+  return specs.length &&
+    words.every((word) => ASKED_SPECS[word] || LINKS.test(word))
+    ? ` ${[...new Set(specs)].join(', ')} `
+    : part;
+};
+
 function tryCompare(
   text: string,
   catalog: IndexedBike[],
@@ -141,7 +168,7 @@ function tryCompare(
 
   // "¿La GSX-R tiene más caballos que la S1000RR?"
   const asked = rest.map((part) =>
-    part.replace(/\bque(?: (?:la|el|una?|mi))? *$/, ''),
+    askedSpecs(part.replace(/\bque(?: (?:la|el|una?|mi))? *$/, '')),
   );
   const request = interpret(asked.join(` |${REJECTION} `), []);
   const { criteria } = request;

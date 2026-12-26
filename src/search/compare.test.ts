@@ -545,6 +545,13 @@ describe('comparar', () => {
     ]);
   });
 
+  it('un dato suelto pregunta cuál gana en él', () => {
+    const asked = (query: string) => compare(query).summary[1];
+    expect(asked('z900 vs mt07, consumo')).toBe(
+      asked('z900 vs mt07 cual gasta menos'),
+    );
+  });
+
   it('dice cuál encaja mejor con lo que además se pide', () => {
     const { summary } = compare('z900 vs cb500f para el a2');
     expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');

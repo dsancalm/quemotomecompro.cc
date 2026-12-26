@@ -6,6 +6,8 @@ import { CATEGORY_WORDS } from './vocabulary';
 
 /** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
 const YOUNG_AGE =
+  // Para correr en un circuito de tierra no hace falta carnet.
+  '(?<!\\bcross\\b.*)(?!.*\\bcross\\b)' +
   '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
 
@@ -85,6 +87,11 @@ const withoutOtherNumbers = (text: string) =>
       '| revoluciones |',
     )
     .replace(AGE, '|')
+    // "Mido 1,75, 80 kg": lo que pesa quien conduce, no la moto.
+    .replace(
+      /(?<=(?:\b[12]\.\d\d?|\bmetros?|\bmid[oe])\b[^|]*)(?<!\b(?:de|a|hasta|max|maximo|minimo|unos|pese|mas|menos|supere|pase) )\b(?:pes[oa] (?:unos )?)?(?:[4-9]\d|1[0-3]\d) ?(?:kg|kilos)\b(?! (?:como |de |o )?(?:max|mucho|menos|mas|min))/g,
+      '| pesopiloto |',
+    )
     // "Un señor de 50": no se sabe si son años o kilos, pero cc no.
     .replace(
       /\b(persona|alguien|hombre|mujer|chic[oa]|ti[oa]|senora?|abuel[oa]|padre|madre) de (?:[3-9]\d)\b(?!\.| ?(?:kg|kilos|cv|cc))/g,
@@ -157,7 +164,7 @@ const spreadToNumbers = (text: string) =>
 /** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
 function spreadNegation(text: string, names: string, last: string): string {
   const list = new RegExp(
-    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:las? |los |una? )?(?:${names}))+\\b`,
+    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
     'g',
   );
   // Sin conjunción final no es una lista: "no quiero scooter, custom".
@@ -237,6 +244,19 @@ function rejectWorse(text: string, names: string): string {
   return text.replace(preference, '$1 | no ');
 }
 
+/** "La KTM 390 me queda pequeña": sin decir el modelo, solo se sabe la marca y la cilindrada. */
+const rejectOutgrown = (text: string, brands: string) =>
+  brands
+    ? text.replace(
+        new RegExp(
+          `(?:\\b(?:la|una|mi) )?\\b(${brands}) (\\d{3,4})(?: ?cc)?,? (?:se )?me (?:queda|ha quedado|hace|parece|resulta|va) (?:muy |un poco |algo |demasiado |ya )?(?:(pequen[ao]|cort[ao])|grande)\\b`,
+          'g',
+        ),
+        (_, brand, size, isSmall) =>
+          `no quiero ${brand} de ${size}, ${isSmall ? 'mas' : 'menos'} de ${size} cc`,
+      )
+    : text;
+
 /** Reescribe el texto para que cada regla se pueda leer por separado. */
 export function rephrase(text: string, catalog: IndexedBike[]): string {
   const steps = [
@@ -252,7 +272,10 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
   const readable = rejectWorse(
     endNegation(
       rejectBoth(
-        steps.reduce((written, step) => step(written), text),
+        steps.reduce(
+          (written, step) => step(written),
+          rejectOutgrown(text, brands),
+        ),
         names,
       ),
       types,

@@ -1,5 +1,5 @@
 import { type Criterion, prefer, within } from './criteria';
-import type { Reader } from './reader';
+import { Reader } from './reader';
 
 const TENS: Record<string, number> = {
   medio: 50,
@@ -24,7 +24,7 @@ function readHeight(reader: Reader): number | undefined {
   if (spoken)
     return 100 + (TENS[spoken[1] ?? ''] ?? 0) + UNITS.indexOf(spoken[2] ?? '');
   const metres = reader.take(
-    "(?<![a-z\\d.])([12])(?:\\.| ?m(?:etros?)?(?: y)? ?|')(\\d{1,2})(?![\\d.]) ?(?:m\\b|metros?\\b|cm\\b)?",
+    "(?<![a-z\\d.])([12])(?:\\.| ?m(?:etros?)?(?: y)? ?|')(\\d{1,2})(?![\\d.]) ?(?:m(?:ts?)?\\b|metros?\\b|cm\\b)?",
   );
   if (metres)
     return Number(metres[1]) * 100 + Number((metres[2] ?? '').padEnd(2, '0'));
@@ -48,8 +48,21 @@ const lightweight = (weight: number) =>
 const forTallRider = (label: string) =>
   prefer('seatHeightMm', 880, 780, label, 3);
 
+/** De dos estaturas cuenta la de quien habla y, si no se sabe, la más baja. */
+function readHeights(reader: Reader): number | undefined {
+  const [, mine] = /\byo (?:mido )?(?=\d|un|metro)(.*)/.exec(reader.rest) ?? [];
+  const own = mine && readHeight(new Reader(mine));
+  const heights: number[] = [];
+  for (;;) {
+    const height = readHeight(reader);
+    if (!height) break;
+    heights.push(height);
+  }
+  return own || (heights.length ? Math.min(...heights) : undefined);
+}
+
 export function readRider(reader: Reader): Criterion[] {
-  const height = readHeight(reader);
+  const height = readHeights(reader);
   const isSmall = reader.takeWish(SMALL) === 'wanted';
   const isTall = reader.takeWish(TALL) === 'wanted';
   if (height) {

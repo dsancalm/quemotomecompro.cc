@@ -67,6 +67,15 @@ export const LICENCE_RULES: Rule[] = [
     [ridableWith('A1', 'Carnet de coche con más de 3 años')],
   ],
   [
+    '\\bcochenovel\\b',
+    [
+      ridableWith(
+        'AM',
+        'Carnet de coche con menos de 3 años: solo ciclomotores',
+      ),
+    ],
+  ],
+  [
     '\\b(?:carnet|carne|permiso|licencia) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
     [ridableWith('AM', 'Carnet AM'), isMoped],
   ],
@@ -83,7 +92,7 @@ export const LICENCE_RULES: Rule[] = [
 
 // Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
 const THE_MOST =
-  '(?<=^(?:mas [a-z]+)?[ |y]*|^(?!(?:algo|una?|mucho|poco|otra|pero|busco|quiero|necesito|prefiero)\\b)[a-z]+ +|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
+  '(?<=^(?:mas [a-z]+)?[ |y]*|^ *(?:(?!(?:algo|una?|mucho|poco|otra|pero|busco|quiero|necesito|prefiero|tengo|que|sea|para)\\b)[a-z\\d|]+ +){1,5}|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
 const THE_LEAST = THE_MOST.replace(/mas $/, 'menos ');
 // "Más económica de consumo" no pide la más barata.
 const NOT_THAN =
@@ -263,7 +272,7 @@ export const RULES: Rule[] = [
     [aboutSize({ min: 750 }, 'Gran cilindrada: desde 750 cc')],
   ],
   [
-    '(?<=(?:^|[|,] *|(?<!\\bparezca )\\b(?:una?|algo|y|motos?|muy|bastante|bien) ))grandes?\\b|\\bmotos? (?:muy |bien |mas )?gord[ao]s?\\b',
+    '(?<=(?:^|[|,] *|(?<!\\bparezca )\\b(?:una?|algo|y|motos?|muy|bastante|bien) ))grandes?\\b|\\b(?:motos?|algo|una) (?:muy |bien |mas )?gord[ao]s?\\b',
     [aboutSize({ min: 500 }, 'Moto grande: desde 500 cc')],
   ],
   // Los pone `rephrase` en lugar de "maxitrail" y "maxiscooter".

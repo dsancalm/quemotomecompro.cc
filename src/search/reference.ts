@@ -1,5 +1,6 @@
 import type { IndexedBike } from '~/catalog/schema';
 import {
+  CV_PER_KW,
   formatNumber,
   formatSpec,
   type NumericSpec,
@@ -49,7 +50,7 @@ const CHANGES: Change[] = [
     'powerKw',
     -1,
     'Menos potente',
-    'menos (?:potencia|caballos|cv)|(?:poco|no muy|no tan) potente',
+    'menos (?:potencia|potente|caballos|cv)|(?:poco|no muy|no tan) potente',
     '(?:muy|demasiado) potente|demasiada potencia',
   ],
   [
@@ -118,6 +119,19 @@ const CHANGES: Change[] = [
     '(?:muy |demasiado )?grande',
   ],
 ];
+
+/** "Con 30 CV más". */
+const STEP =
+  /\b(?:(?:con|que tenga|que pese|que cueste|y|pero|de|unos|al menos) )*(\d{1,4}) ?(cv|caballos|kg|kilos|cc|euros|€) (mas|menos)\b(?: (?<quality>barat|liger|car|pesad|potent|grande)[aeo]?s?\b)?(?! de\b)/;
+const UNITS: Record<string, NumericSpec> = {
+  cv: 'powerKw',
+  caballos: 'powerKw',
+  kg: 'weightKg',
+  kilos: 'weightKg',
+  cc: 'displacementCc',
+  euros: 'priceEur',
+  '€': 'priceEur',
+};
 
 /** "Con el mismo par", "el mismo peso o menos". */
 const SAME: [spec: NumericSpec, words: string, adjective?: string][] = [
@@ -329,6 +343,31 @@ export function readReference(
   /** Con más motor cabe esperar más cilindrada, pero no el triple. */
   let isStronger = false;
   let isCriticized = false;
+  const [step, amount, unit = '', way, quality = ''] =
+    STEP.exec(after) ?? STEP.exec(before) ?? [];
+  // "2000 euros más barata" son 2000 menos.
+  const isMore = (way === 'mas') !== /^(?:barat|liger)/.test(quality);
+  const stepped = UNITS[unit];
+  const current = stepped && specs[stepped];
+  if (step && stepped) {
+    after = after.replace(step, ' | ');
+    before = before.replace(step, ' | ');
+    changed.add(stepped);
+    isStronger = stepped === 'powerKw' && isMore;
+    if (current === undefined)
+      unknown.push(`«${specLabel(stepped)}» de ${name}`);
+    else {
+      const change = Number(amount) / (stepped === 'powerKw' ? CV_PER_KW : 1);
+      const target = Math.round(current + (isMore ? change : -change));
+      criteria.push(
+        within(
+          stepped,
+          { min: target * (1 - ALIKE), max: target * (1 + ALIKE) },
+          `${amount} ${/^c[va]/.test(unit) ? 'CV' : unit} ${isMore ? 'más' : 'menos'} que ${name}: unos ${formatSpec(stepped, { [stepped]: target })}`,
+        ),
+      );
+    }
+  }
   for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
     if (changed.has(spec)) continue;
     const wish = new RegExp(
@@ -434,7 +473,17 @@ export function readReference(
       ),
     );
   }
-  const isChanged = criteria.length > 0 || unknown.length > 0;
+  // "Una R6 pero en naked".
+  const isChanged =
+    criteria.length > 0 ||
+    unknown.length > 0 ||
+    CATEGORY_WORDS.some(
+      ([category, words]) =>
+        category !== bike.category &&
+        new RegExp(
+          `\\bpero (?:(?:en|que sea|la|quiero|busco|de|tipo|una?|mas) )*(?:${words})\\b`,
+        ).test(after),
+    );
   // "Ex de Varadero, quiero otra trail".
   const isAnother =
     Boolean(own || replaced) && /\botr[ao]\b(?! (?:cosa|marca))/.test(after);

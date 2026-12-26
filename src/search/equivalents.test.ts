@@ -146,6 +146,40 @@ const GROUPS = [
   ['que no sea electrica', 'moto de gasolina'],
   ['honda o yamaha', 'honda si puede ser, y si no yamaha'],
   ['media cilindrada', 'que no sea ni grande ni pequeña'],
+  [
+    'naked que no sea honda ni yamaha',
+    'naked, paso de honda y de yamaha',
+    'naked, de honda y de yamaha no quiero saber nada',
+    'naked, honda y yamaha fuera',
+    'naked, de honda o yamaha nada',
+  ],
+  [
+    'naked que no sea honda',
+    'naked, honda ni de coña',
+    'naked, no quiero saber nada de honda',
+    'naked, la honda no la quiero ni regalada',
+  ],
+  [
+    'trail sin cadena',
+    'trail, de cadena no quiero saber nada',
+    'trail, paso de la cadena',
+    'trail que no vaya con cadena',
+  ],
+  [
+    'clasica, triumph si puede ser',
+    'clasica, si es triumph mejor',
+    'clasica, mejor triumph',
+    'clasica de triumph, pero no es imprescindible',
+  ],
+  ['trail', 'trail, no es necesario que lleve cardan'],
+  ['la mas potente monocilindrica', 'monocilindrica mas potente'],
+  ['la naked de 1000 mas potente', 'naked de 1000 mas potente'],
+  ['scooter de 125 que menos gasta', 'que scooter de 125 gasta menos?'],
+  ['autonomia minima de 400 km', 'moto con 400 km autonomia'],
+  ['carnet a, naked', 'paso del a2 al a, naked'],
+  ['carnet a2, naked', 'a2 desde 2024, naked'],
+  ['moto de cross', 'moto de cross para mi hijo de 15 años'],
+  ['mido 1,60', 'mi novio mide 1,85 y yo 1,60', 'mido entre 1,60 y 1,65'],
   ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
 ];
 
@@ -179,6 +213,20 @@ describe('lo que se pide no se lee al revés', () => {
         'Tipo: naked',
       ],
     ],
+    [
+      'carnet de coche desde el año pasado',
+      ['Carnet de coche con menos de 3 años: solo ciclomotores'],
+    ],
+    [
+      'trail a2, la honda 500 me queda pequeña',
+      [
+        'Carnet A2',
+        'Cilindrada: más de 500 cc',
+        'Potencia propia del A2',
+        'Que no sea «honda de 500»',
+        'Tipo: trail',
+      ],
+    ],
   ])('«%s»', (query, criteria) => {
     expect(criteriaFor(query)).toEqual(criteria);
   });
@@ -193,6 +241,13 @@ describe('lo que se pide no se lee al revés', () => {
       recommend('moto de 450 cc, si puede ser enduro', bikes).candidates[0]
         ?.bike.model,
     ).toBe('CRF450');
+  });
+
+  it('Kawasaki llama VN a la Vulcan de 900', () => {
+    const bikes = [like('Kawasaki', 'VN900', {}), like('Kawasaki', 'Z900', {})];
+    expect(
+      recommend('kawasaki vulcan 900', bikes).candidates[0]?.bike.model,
+    ).toBe('VN900');
   });
 
   it('una GS a cambio de otra no es la GS Adventure', () => {

@@ -301,6 +301,37 @@ describe('con otra moto como medida', () => {
     );
   });
 
+  it.each([
+    ['20 cv mas que la mt07', '20 CV más que la Yamaha MT-07: unos 95 CV'],
+    ['como la z900 con 20 kilos menos', '20 kilos menos que la Kawasaki Z900'],
+    [
+      'la z900 pero 2000 euros mas barata',
+      '2000 euros menos que la Kawasaki Z900',
+    ],
+  ])('«%s» suma o resta a su dato', (query, label) => {
+    expect(criteriaFor(query)).toContainEqual(expect.stringContaining(label));
+  });
+
+  it('«una X pero en otro tipo» se parece a la X', () => {
+    expect(criteriaFor('una mt07 pero en trail')).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Cilindrada parecida a la de la Yamaha MT-07'),
+        'Tipo: trail',
+      ]),
+    );
+  });
+
+  it('«menos que A y más que B» busca entre las dos, no las compara', () => {
+    expect(
+      criteriaFor('naked con menos cv que la z900 pero mas que la mt07'),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Menos potente que la Kawasaki Z900'),
+        expect.stringContaining('Más potente que la Yamaha MT-07'),
+      ]),
+    );
+  });
+
   it('«tipo X o Y» busca parecidas y las dos valen', () => {
     const models = matching('naked tipo mt07 o cb650r');
     expect(models).toEqual(expect.arrayContaining(['MT-07', 'CB650R']));

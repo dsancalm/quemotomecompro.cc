@@ -12,7 +12,7 @@ const ABOUT_SOMETHING_ELSE = [
   /\b[12] ?(?:\.|'|m|metros?|con)? ?(?:y )?\d\d\b(?! ?(?:cc|cv|€))(?:[ ,]*(?:y )?(?:peso )?\d+ ?(?:kg|kilos))?/g,
   /\bex de\b[^,.;|]*|\b\d\d (?:palos|tacos|primaveras|castanas)\b/g,
   /\b(?:peso|pesa|aguante) \d+|\b\d+ ?(?:kg|kilos) de (?:piloto|peso mio)\b/g,
-  /\b(?:carnet|saque)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
+  /\b(?:carnet|saque|a-?[12]? desde)\b[^,.;|]*\b(?:19|20)\d\d\b|\b(?:[amn]|nacional) ?-?\d+\b(?! ?(?:cc|cv|€))/g,
   /\b(?:tengo|tenia|tuve|vengo de|vend[io]|dejar|abandonar|cambio de|cambiar|llevo|llevaba|he (?:tenido|llevado)|antes|pensaba en|jubilar|mi)\b(?! (?:de )?\d| (?:[a-z]+ )?\d+ ?cc| [a-z]+ \d{3}\b)[^,.;|]*?(?=[,.;|]| (?:y|pero|ahora|por|a) |$)/g,
   /\b(?:paso )?de (?:una? )?(?:scooter|naked|custom|trail|deportiva) a (?=[a-z])/g,
   // El año de la de referencia elige su generación.
@@ -29,7 +29,7 @@ const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
 /** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
-  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:un )?problema|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
+  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:(?:un )?problema|(?:algo )?(?:imprescindible|obligatorio|necesario|indispensable|fundamental|excluyente))|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|cilindros? o|solo)\b/;
