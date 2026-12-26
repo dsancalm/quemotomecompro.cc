@@ -29,7 +29,7 @@ export const CATEGORY_WORDS: [Category, string][] = [
     'classic',
     '(?:nakeds? )?(?:clasic[oa]s?|(?:neo[ -]?)?retro|cafe racers?|scramblers?|vintage)(?: nakeds?)?',
   ],
-  ['naked', 'na[kq]u?(?:eds?|es)|desnudas?|roadsters?'],
+  ['naked', '(?:h[iy]per|super)?na[kq]u?(?:eds?|es)|desnudas?|roadsters?'],
   [
     'sport',
     '(?:super|hiper)?deporti[vb][oa]s?|superbikes?|supersport|carenadas?',
@@ -349,7 +349,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -380,7 +380,7 @@ export const UNSUPPORTED: [string, string][] = [
     'los kilómetros recorridos',
   ],
   [
-    '\\b(?:chin|japones|italian|europe|aleman|american|ingles|corean)[ao]?s?\\b',
+    '\\b(?:chin|japones|italian|europe|aleman|american|ingles|britanic|corean|indi|austriac|taiwanes|frances|espanol|suec)[ao]?s?\\b',
     'el país de la marca',
   ],
   [
@@ -388,6 +388,7 @@ export const UNSUPPORTED: [string, string][] = [
     'la fiabilidad',
   ],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
+  ['\\b(?:postura|erguid[ao])\\b', 'la postura de conducción'],
   [
     '\\bmantenimiento\\b|\\brevisiones\\b|(?<!\\b(?:algo|muy|mas|bien|estoy|estar) )\\bseguro\\b',
     'el coste de mantenimiento o del seguro',

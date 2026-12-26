@@ -39,7 +39,7 @@ export function modelsFor(query: string, catalog: IndexedBike[]): string[] {
 export const like = (
   brand: string,
   model: string,
-  data: Partial<IndexedBike>,
+  data: Partial<IndexedBike> = {},
 ): IndexedBike => ({
   ...(testBikes[0] as IndexedBike),
   id: `${brand}-${model}-${data.yearTo}`,

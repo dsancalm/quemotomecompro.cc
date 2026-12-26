@@ -61,7 +61,7 @@ const CHANGES: Change[] = [
     'weightKg',
     -1,
     'Más ligera',
-    '(?:mas liger(?:it)?|no (?:muy|tan) pesad)[ao]|menos peso|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
+    '(?:mas liger(?:it)?|no (?:muy|tan) pesad)[ao]|menos (?:peso|kilos)|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
     '(?:muy |demasiado )?pesad[ao]|pesa(?:ba)? (?:mucho|demasiado|un monton)|un muerto|un (?:mamotreto|monton)',
   ],
   [
@@ -139,7 +139,7 @@ const OTHER_BRAND =
 
 /** "Algo así": la de referencia también vale. */
 const OR_SIMILAR =
-  /\b(?:o |que hay |hay |busco |quiero )?(?:algo |alguna |otra |una )?(?:parecid[oa]s?|similar(?:es)?|del estilo|por el estilo|alternativas?)\b/;
+  /\b(?:o |que hay |hay |busco |quiero )?(?:algo |alguna |otra |una )?(?:parecid[oa]s?|similar(?:es)?|del (?:mismo )?(?:estilo|rollo|tipo)|por el estilo|alternativas?|sustitut[ao]|relevo|recambio)\b/;
 
 /** Un 1 % más de potencia no es "más potente". */
 const NOTICEABLE = 1.03;
@@ -166,6 +166,8 @@ const isAbout = (value: number | undefined, wanted: number) =>
 export function readReference(
   text: string,
   catalog: IndexedBike[],
+  /** Cuántas más se citan como ejemplo de lo mismo. */
+  examples = 0,
 ): Reference | undefined {
   const brands = findBrands(text, catalog);
   // Las marcas se tapan sin mover el resto: "una Honda como la MT-07".
@@ -193,6 +195,18 @@ export function readReference(
   if (!brand && TYPE.test(model.name)) return undefined;
 
   const role = BEFORE_REFERENCE.exec(lead);
+  // El nombre más largo puede ser el segundo ejemplo: "tipo Zephyr o CB Seven Fifty".
+  const first = role ? undefined : findModel(lead, catalog);
+  if (
+    first &&
+    /^ *(?:,|o|u|y) *(?:(?:la|una?) )?$/.test(`${lead.slice(first.end)} `) &&
+    BEFORE_REFERENCE.exec(lead.slice(0, first.start))?.groups?.like
+  )
+    return readReference(
+      `${lead.slice(0, first.end)} ${text.slice(model.end)}`,
+      catalog,
+      examples + 1,
+    );
   const { like, detail = '', own, replaced } = role?.groups ?? {};
   const introduction = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
   const [earlier = ''] = PREVIOUS_REFERENCE.exec(introduction) ?? [];
@@ -225,7 +239,6 @@ export function readReference(
     after = after.replace(/^ *no\b[^,.;|]*/, ' | ');
   }
   // "Tipo R6 o CBR600": las demás también son un ejemplo, y todas valen.
-  let examples = 0;
   if (like)
     for (;;) {
       const next = findModel(after, catalog);
@@ -353,11 +366,17 @@ export function readReference(
       );
     }
   }
-  if (own || !(isAlsoValid || examples) || isRefused || isChanged)
+  // "Una clásica tipo Bonneville": la Bonneville también vale.
+  const isExample =
+    examples > 0 || /(?:tipo|estilo|plan|rollo)$/.test(like ?? '');
+  if (own || !(isAlsoValid || isExample) || isRefused || isChanged)
     criteria.push(
       isNotNamed(
         model.name,
-        catalog.filter((other) => modelKey(other) === modelKey(bike)),
+        // Si nadie se llama justo así, el nombre vale para todas: "Pan European".
+        model.isExact
+          ? catalog.filter((other) => modelKey(other) === modelKey(bike))
+          : model.bikes,
       ),
     );
   const rest = `${earlier} ${before} | ${isLike ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;

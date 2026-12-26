@@ -85,7 +85,18 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\bneo ?r?retro\b/g, 'retro'],
   [/\bquepa en\b/g, 'pese hasta'],
   [/\bsumo\b/g, 'supermoto'],
-  [/\b(una|las) r (?=de \d{3,4}\b)/g, '$1 deportiva '],
+  [/\btetra\b/g, 'tetracilindrica'],
+  [/\basfaltic([ao]s?)\b/g, 'para carretera'],
+  [/\b(?:de calle|que ronden? (?:l[ao]s )?)\b/g, ''],
+  [/\bno me arruin[ea]\b/g, 'barata'],
+  [
+    /\b(?:no )?(?:(?:sea|muy|tan|demasiado) )*(?:car|barat|economic)[ao]s? de (?:mantener|mantenimiento|seguro)\b/g,
+    'mantenimiento',
+  ],
+  [
+    /\b(una|las) r(?= (?:de (?:litro|\d{3,4})|que|ni|pero)\b| *(?:$|[,.;|]))/g,
+    '$1 deportiva',
+  ],
   [
     /\b(?:(?:motos?|una|las|tipo)(?: es[ao]s)?) de carreras?\b/g,
     'una deportiva',
@@ -110,7 +121,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     '',
   ],
   // La que ya sale de fábrica con la potencia del A2.
-  [/\bsin (?:tener que )?limitar(?:la)?\b/g, 'hasta 35 kw'],
+  [
+    /\bsin (?:tener que )?limitar(?:la)?\b(?=.*\ba-?2\b)|(?<=\ba-?2\b.*)\bsin (?:tener que )?limitar(?:la)?\b/g,
+    'hasta 35 kw',
+  ],
   [/,? ?\beso si\b,?/g, ''],
   // Lo que se tolera no se pide: "aunque no sea muy potente".
   [
@@ -133,7 +147,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // Los miedos y lo que cansa también son rechazos.
   [
-    /(?<!\bno )\b(?:me (?:da|dan) (?:mucho |algo de |un poco de )?(?:miedo|respeto|pereza)|me (?:asusta|agobia|cansa|horroriza)n?|temo|tengo miedo (?:a|de)|(?:estoy |ya )?hart[oa] de)\b/g,
+    /(?<!\bno )\b(?:me (?:da|dan) (?:mucho |algo de |un poco de )?(?:miedo|respeto|pereza)|me (?:asusta|agobia|cansa|horroriza)n?|temo|tengo miedo (?:a|de)|(?:(?:estoy|ya|me he|he) )*(?:hart|cansad|aburrid|hartad)[oa] de)\b/g,
     'no quiero',
   ],
   // "No tener que parar a repostar cada dos por tres".
@@ -164,7 +178,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     '$1 media cilindrada',
   ],
   [
-    /\b(customs?|nakeds?|deportivas?|touring|en v) gord[ao]s?\b/g,
+    /\b(customs?|nakeds?|deportivas?|touring|turisticas?|en v) gord[ao]s?\b/g,
     '$1 gran cilindrada',
   ],
   [
@@ -280,6 +294,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [
     /\b(?:los |anos )+(?:19)?([789]0) (?=(?:en|para|hacia) (?:adelante|delante|arriba|aca)\b|o mas\b)/g,
     '19$1 ',
+  ],
+  [
+    /\b(?:los |anos )+2000 (?=(?:en|para|hacia) (?:adelante|delante|arriba|aca)\b|o mas\b|(?:a|al|hasta) (?:el )?20\d\d)/g,
+    '2000 ',
   ],
   // Una trail "50/50" es para asfalto y campo.
   [/\b(?:50 ?\/ ?50|[678]0 ?\/ ?[234]0)\b/g, ''],

@@ -151,7 +151,7 @@ describe('recomendar', () => {
   });
 
   it('dice lo que no ha entendido aunque sea una letra', () => {
-    expect(recommend('naked o una r').summary.join(' ')).toContain('«r»');
+    expect(recommend('naked o una k').summary.join(' ')).toContain('«k»');
   });
 
   it('no dice que cumple todo si hay algo que no ha entendido', () => {

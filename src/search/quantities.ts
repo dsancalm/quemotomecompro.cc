@@ -189,6 +189,7 @@ const QUANTITIES: Quantity[] = [
     symbol: 'kgm',
     exact: atLeast,
     toSpec: (kgm) => kgm * 9.81,
+    slack: 0.05,
   },
   {
     spec: 'topSpeedKmh',

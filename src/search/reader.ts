@@ -197,7 +197,7 @@ export class Reader {
 
   private nextYears(): Range | undefined {
     const decade = this.take(
-      '\\b(?:anos |los )+(?:19)?([789]0|2000|(?<=anos (?:19)?)[1-6]0)\\b|\\bnoventer[oa]s?\\b',
+      '\\b(?:anos |los )+(?:19)?([789]0|2000(?! ?(?:a|y|al|-|hasta) (?:el )?20\\d\\d)|(?<=anos (?:19)?)[1-6]0)\\b|\\bnoventer[oa]s?\\b',
     );
     if (decade)
       return decade[1] === '2000'

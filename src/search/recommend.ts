@@ -156,11 +156,39 @@ function withoutUnknown(request: Request, catalog: IndexedBike[]): Request {
   };
 }
 
+const isInName = (label: string, model: string) =>
+  model.toLowerCase().includes(label.replace('Tipo: ', ''));
+
+/** "Me ofrecen una R1 pero no quiero deportivas": si la moto citada no es del tipo que se pide, no es la que se busca. */
+function withoutMisfit(request: Request, catalog: IndexedBike[]): Request {
+  const { criteria, named = [], name } = request;
+  const filters = criteria.filter(({ isFilter }) => isFilter);
+  const isMisfit =
+    named.length > 0 &&
+    filters.length > 0 &&
+    named.every((bike) => filters.some(({ score }) => score(bike) === 0));
+  if (!isMisfit) return request;
+  // "Multistrada Enduro" es un nombre, aunque sea una trail.
+  const namesake = filters.find(({ label }) =>
+    named.some(({ model }) => isInName(label, model)),
+  );
+  if (namesake)
+    return {
+      ...request,
+      named: named.filter(({ model }) => isInName(namesake.label, model)),
+      criteria: criteria.filter((criterion) => criterion !== namesake),
+    };
+  const others = { ...request, named: undefined, name: undefined };
+  return choosePool(others, catalog).length
+    ? { ...others, misfit: name }
+    : request;
+}
+
 export function recommend(
   asked: Request,
   catalog: IndexedBike[],
 ): Recommendation {
-  const request = withoutUnknown(asked, catalog);
+  const request = withoutMisfit(withoutUnknown(asked, catalog), catalog);
   const { criteria, brands, excludedBrands, named, name } = request;
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
@@ -414,6 +442,10 @@ function summarize(
       ...explainLimits(request),
     ];
   const summary = explainDoubts(request);
+  if (request.misfit)
+    summary.push(
+      `La «${request.misfit}» no es del tipo que pides: busco otras que sí.`,
+    );
   const isWhole = ![
     request.doubts,
     request.ignored,

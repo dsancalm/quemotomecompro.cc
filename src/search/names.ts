@@ -239,7 +239,9 @@ export function findModel(
       ? numbers ||
         ((hasBrand || (isAlone && wanted.length > 2)) && !isRound(wanted))
       : /\d/.test(wanted) || isDistinctive(wanted);
-    if (!canBeName || !models.includes(wanted)) return [];
+    // "2t o 4t me da igual" habla del motor.
+    const isStroke = !hasBrand && /^[24]t$/.test(wanted);
+    if (!canBeName || isStroke || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
       onlyExact || (isNumber && !numbers)
         ? isNamed(bike, wanted)

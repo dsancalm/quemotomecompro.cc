@@ -49,6 +49,7 @@ function isTypo(written: string, word: string): boolean {
 interface Words {
   /** Todas las del catálogo, que están bien escritas, y sus matriculaciones. */
   right: Map<string, number>;
+  brands: Set<string>;
   /** Las que se pueden corregir y cómo suenan, de la más a la menos conocida. */
   spellings: [word: string, sound: string][];
 }
@@ -61,7 +62,10 @@ function wordsIn(catalog: IndexedBike[]): Words {
   const right = new Map<string, number>();
   for (const { brand, model, registrations = 0 } of catalog) {
     // "V-Strom" se escribe también "vstrom".
-    const name = normalize(`${brand} ${model} ${model.replaceAll('-', '')}`);
+    // Y "Gold Wing", todo junto.
+    const name = normalize(
+      `${brand} ${model} ${model.replaceAll('-', '')} ${model.replaceAll(' ', '')}`,
+    );
     for (const word of new Set(name.match(/[a-z]{4,}/g)))
       right.set(word, (right.get(word) ?? 0) + registrations);
   }
@@ -71,6 +75,9 @@ function wordsIn(catalog: IndexedBike[]): Words {
     .map(([word]) => word);
   const result: Words = {
     right,
+    brands: new Set(
+      catalog.flatMap(({ brand }) => normalize(brand).split(/[ -]/)),
+    ),
     spellings: [...KEYWORDS, ...names].map((word) => [word, bySound(word)]),
   };
   catalogWords.set(catalog, result);
@@ -83,7 +90,7 @@ export function fixTypos(
   ignored: string[],
   catalog: IndexedBike[],
 ): { text: string; notices: string[] } {
-  const { right, spellings } = wordsIn(catalog);
+  const { right, brands, spellings } = wordsIn(catalog);
   const fixes = new Map<string, string>();
   const unread = new Set(ignored.join(' ').split(' '));
   for (const written of text.match(/\b[a-z]{4,}\b/g) ?? []) {
@@ -91,7 +98,15 @@ export function fixTypos(
     if (right.has(written) || KEYWORDS.includes(written)) continue;
     if (isFiller(written)) continue;
     const heard = bySound(written);
-    const fix = spellings.find(([, sound]) => isTypo(heard, sound))?.[0];
+    const fix = spellings.find(
+      ([word, sound]) =>
+        isTypo(heard, sound) &&
+        // Tan corta puede ser otra palabra: "meter" no es una Meteor.
+        (written.length > 5 ||
+          heard === sound ||
+          brands.has(word) ||
+          KEYWORDS.includes(word)),
+    )?.[0];
     if (fix) fixes.set(written, fix);
   }
   const read = [...fixes].map(([written, fix]) => `«${written}» como «${fix}»`);

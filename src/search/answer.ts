@@ -17,6 +17,7 @@ import {
 import { readReference } from './reference';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
+import { CATEGORY_WORDS } from './vocabulary';
 
 export const MAX_QUERY_LENGTH = 200;
 
@@ -48,6 +49,9 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bkawa\b/g, 'kawasaki')
+    .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
+    .replace(/\bsas\b/g, 'super adventure s')
+    .replace(/(?<=\bv-?strom \d+) dl\b/g, '')
     // La ADV350 de Honda sí se llama así.
     .replace(/(?<=\b(?:ktm|gs|\d{3,4}) ?)adv\b/g, 'adventure')
     .replace(/\bfazer(?: 600)?(?= fz6\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
@@ -72,6 +76,12 @@ const fromPeriod = (
 const FORMER_BIKE =
   /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo|he tenido) (?:una?|la|mi) (?!duda)[^.;|]*?(?:[,.]| y| pero)(?= (?:ahora|dudo|estoy|quiero|busco|no se)\b)/;
 
+const TYPE = `(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+/** "Una café racer o scrambler" son tipos, aunque haya modelos que se llamen así. */
+const CHOICE_OF_TYPES = new RegExp(
+  `(?<!\\bducati )\\b${TYPE} (?:o|y|u|e) (?:una? )?${TYPE}\\b`,
+);
+
 function tryCompare(
   text: string,
   catalog: IndexedBike[],
@@ -91,7 +101,12 @@ function tryCompare(
   if (!isComparison) return undefined;
   // "Más potente que la Z900 y más barata que la Super Duke" no las compara.
   const measures = readReference(text, catalog)?.count ?? 0;
-  if (!isAsked && !isVersus && measures >= bikes.length) return undefined;
+  if (
+    !isAsked &&
+    !isVersus &&
+    (measures >= bikes.length || CHOICE_OF_TYPES.test(text))
+  )
+    return undefined;
 
   // "¿La GSX-R tiene más caballos que la S1000RR?"
   const asked = rest.map((part) =>
@@ -150,8 +165,11 @@ export function answer(query: string, catalog: IndexedBike[]): Answer {
   const written = clarify(
     withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH))),
   );
-  const { ignored } = interpret(joinExactName(written, catalog), catalog);
-  const { text, notices } = fixTypos(written, ignored, catalog);
+  const { ignored, doubts } = interpret(
+    joinExactName(written, catalog),
+    catalog,
+  );
+  const { text, notices } = fixTypos(written, [...ignored, ...doubts], catalog);
   const result = respond(text, catalog);
   result.summary.push(...notices);
   return result;

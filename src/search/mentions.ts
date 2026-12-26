@@ -87,6 +87,7 @@ function findCited(text: string, catalog: IndexedBike[], isLeftover: boolean) {
     : findModel(text, catalog, { isLeftover });
 }
 
+const NUMBER_INSIDE = /\b([a-z]+\d*) (\d{3,4}) ([a-z]{3,})\b/;
 // Por encima de 2600 es un precio.
 const NUMBER_BEFORE = /(?: |^)(\d{3}|1\d{3}|2[0-5]\d\d)$/;
 const NUMBER_AFTER =
@@ -99,7 +100,15 @@ function readMentions(
   found: Mentions,
   isLeftover = false,
 ): void {
-  const match = findCited(text, catalog, isLeftover);
+  // "RSV4 1100 Factory": la cifra parte el nombre en dos.
+  const [, first, , last] = NUMBER_INSIDE.exec(text) ?? [];
+  const whole =
+    first === undefined
+      ? undefined
+      : findCited(text.replace(NUMBER_INSIDE, '$1 $3 $2'), catalog, isLeftover);
+  const match = whole?.name.includes(`${first} ${last}`)
+    ? whole
+    : findCited(text, catalog, isLeftover);
   if (!match) {
     found.rest.push(text);
     return;

@@ -9,7 +9,9 @@ import {
   isOfBrand,
   isOneOf,
   joinChoices,
+  limitable,
   not,
+  usesA2,
 } from './criteria';
 import { isFiller } from './filler';
 import {
@@ -47,6 +49,8 @@ export interface Request {
   named: IndexedBike[] | undefined;
   /** El nombre tal como se ha escrito. */
   name?: string | undefined;
+  /** El modelo citado que no es del tipo que se pide. */
+  misfit?: string | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
   /** Preferencias rechazadas: no se sabe qué se quiere en su lugar. */
@@ -236,6 +240,28 @@ const meaningful = (rest: string, criteria: Criterion[]) => {
     .filter(Boolean);
 };
 
+const IF_POSSIBLE =
+  '(?:si (?:puede ser|es posible)|a (?:poder ser|ser posible)|preferible?mente|preferentemente|idealmente)';
+/** "Si puede ser, con cardán" y "con cardán a ser posible". */
+const WISH_AFTER = new RegExp(
+  `\\b${IF_POSSIBLE}\\b,?((?:(?! pero\\b)[^,.;|])*[a-z\\d](?:(?! pero\\b)[^,.;|])*)`,
+);
+const WISH_BEFORE = new RegExp(
+  `(?:^|[,.;|]|\\b(?:y|pero|con|que)\\b)((?:(?! (?:y|pero|con|que)\\b)[^,.;|])*),? ${IF_POSSIBLE}\\b`,
+);
+
+/** Lo que se pide "si puede ser" ordena, pero no descarta. */
+const soften = (criterion: Criterion): Criterion => {
+  if (!criterion.required) return criterion;
+  const { isFilter: _, ...rest } = criterion;
+  return {
+    ...rest,
+    label: `${criterion.label}, si puede ser`,
+    required: false,
+    weight: criterion.weight || 3,
+  };
+};
+
 /**
  * Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer
  * marcas y modelos. El orden importa: cada paso lee lo que han dejado los anteriores.
@@ -254,6 +280,35 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
 }
 
 function read(
+  text: string,
+  reference: Reference | undefined,
+  catalog: IndexedBike[],
+): Request {
+  const [words, wish = ''] =
+    WISH_AFTER.exec(text) ?? WISH_BEFORE.exec(text) ?? [];
+  if (!words) return readAll(text, reference, catalog);
+  const must = readAll(text.replace(words, ' | '), reference, catalog);
+  const wished = readAll(wish, undefined, catalog);
+  const brands = wished.brands.map((brand) => ({
+    ...isOfBrand(brand),
+    label: `Marca: ${brand}`,
+  }));
+  return {
+    ...must,
+    criteria: [
+      ...must.criteria,
+      ...[...brands, ...wished.criteria]
+        .filter(({ label }) => !must.criteria.some((it) => it.label === label))
+        .map(soften),
+    ],
+    unsupported: [...must.unsupported, ...wished.unsupported],
+    refused: [...must.refused, ...wished.refused],
+    ignored: [...must.ignored, ...wished.ignored],
+    doubts: [...must.doubts, ...wished.doubts],
+  };
+}
+
+function readAll(
   text: string,
   reference: Reference | undefined,
   catalog: IndexedBike[],
@@ -308,12 +363,15 @@ function read(
   const licences = criteria.filter(
     ({ required, label }) => required && label.startsWith('Carnet'),
   );
+  const isLimitable = criteria.includes(limitable);
   const isStated = licences.some((it) => !isByAge(it));
   const wanted = joinChoices(
     criteria.filter(
       (it) =>
         !(it.isVague && isExplained(it)) &&
         !(it === anyLicence && licences.length) &&
+        // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
+        !((it === usesA2 || it.label === 'Carnet A2') && isLimitable) &&
         !(isByAge(it) && isStated),
     ),
   );
