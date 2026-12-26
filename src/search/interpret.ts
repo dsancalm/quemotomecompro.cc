@@ -25,7 +25,7 @@ import {
   readYears,
   sizeOrYear,
 } from './quantities';
-import { isRejected, isRejectedAfter, Reader } from './reader';
+import { isRejected, isRejectedAfter, REJECTION, Reader } from './reader';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import {
@@ -45,6 +45,8 @@ export interface Request {
   unsupported: string[];
   /** Lo que no se ha entendido. */
   ignored: string[];
+  /** Los rechazos que no se han entendido: más graves, porque la respuesta puede ser la contraria. */
+  doubts: string[];
 }
 
 /** Lo que acota el tipo o la marca que se rechaza, si no sigue nada que lo cambie. */
@@ -159,7 +161,7 @@ function readRejectedModels(
     model = findModel(pending, catalog);
   }
   for (const [from, to] of unwanted.sort(([a], [b]) => b - a))
-    reader.rest = `${reader.rest.slice(0, from)} | ${reader.rest.slice(to)}`;
+    reader.rest = `${reader.rest.slice(0, from)} |${REJECTION} ${reader.rest.slice(to)}`;
   return criteria;
 }
 
@@ -178,10 +180,11 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
   const { name, bikes, before, after } = model;
   // "MT-08" no es una MT cualquiera: si no está, se dice.
   const isOther = OTHER_NUMBER.test(after);
-  reader.rest = `${before} | ${isOther ? `${name}${after}` : after}`;
+  const isUnwanted = !isOther && isRejected(before);
+  reader.rest = `${before} |${isUnwanted ? REJECTION : ''} ${isOther ? `${name}${after}` : after}`;
   if (isOther) return names;
   // "Una Honda que no sea la SH": tan corto solo es un modelo si se dice la marca.
-  return isRejected(before)
+  return isUnwanted
     ? { ...names, unwanted: [isNotNamed(name, bikes)] }
     : { ...names, named: bikes };
 }
@@ -220,9 +223,9 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const { criteria: ruled, unsupported } = readRules(reader);
   criteria.push(...ruled, ...readRider(reader));
   unsupported.push(
-    ...UNSUPPORTED.filter(([pattern]) => reader.takeAll(pattern)).map(
-      ([, name]) => name,
-    ),
+    ...UNSUPPORTED.filter(([pattern]) =>
+      reader.takeAll(pattern, REJECTION),
+    ).map(([, name]) => name),
   );
   const { unwanted, ...names } = readNames(reader, catalog);
   criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
@@ -234,11 +237,19 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     unsupported.push('a qué cilindrada equivale cada eléctrica');
   }
   const wanted = joinChoices(criteria);
+  const doubts = reader.doubts();
   const labels = wanted.map(({ label }) => label);
   return {
     ...names,
+    // "La Z900, pero no la Z900 RS".
+    named: names.named?.filter((bike) =>
+      unwantedModels.every(({ score }) => score(bike)),
+    ),
     criteria: wanted.filter(({ label }, i) => labels.indexOf(label) === i),
     unsupported,
-    ignored: meaningful(reader.rest),
+    ignored: meaningful(reader.rest).filter(
+      (words) => !doubts.some((doubt) => doubt.includes(words)),
+    ),
+    doubts,
   };
 }

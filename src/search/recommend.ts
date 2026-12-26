@@ -313,6 +313,14 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   ];
 }
 
+/** Un rechazo sin entender puede volver la respuesta del revés: se avisa antes de darla. */
+export const explainDoubts = ({ doubts }: Pick<Request, 'doubts'>) =>
+  doubts.length
+    ? [
+        `Ojo, no he entendido ${joinList(doubts.map((words) => `«${words}»`))}: comprueba que lo que te propongo lo respeta.`,
+      ]
+    : [];
+
 /** Lo que se pide y no se puede responder, para no callarlo. */
 export const explainLimits = ({
   unsupported,
@@ -343,7 +351,7 @@ function summarize(
       ])}.`,
       ...explainLimits(request),
     ];
-  const summary: string[] = [];
+  const summary = explainDoubts(request);
   const noun = named ? 'moto' : 'modelo';
   if (criteria.some(({ required }) => required))
     summary.push(

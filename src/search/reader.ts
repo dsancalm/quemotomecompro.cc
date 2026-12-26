@@ -51,25 +51,69 @@ export const isRejected = (before: string) =>
 export const isRejectedAfter = (after: string) =>
   new RegExp(`^${REJECTED_AFTER}`).test(after);
 
+/** Señala en el texto que ahí se ha leído un rechazo. */
+export const REJECTION = '¬';
+
+/** Lo que puede haber entre un "no" y lo que niega sin decir nada por sí mismo. */
+const EMPTY =
+  /^(?:que|quier[oa]|busco|necesito|es|sean?|ser|la|las|los|el|una?|de|del|me|se|gustan?|convencen?|interesan?|teng[ao]|nada|ni|motos?|marcas?|algo|a|y|o|muy)$/;
+
+const NEGATION =
+  /\b(?:no|ni|sin|nunca|nada|tampoco|ningun[oa]?|salvo)\b(?: (?:quiero|busco)\b)?((?: (?!(?:y|pero|busco|quiero|aunque|porque|solo|sino|para|con)\b)[a-z\d]+)*) *([|]?)(¬?)/g;
+
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
-  constructor(public rest: string) {}
+  private readonly written: string;
 
-  take(pattern: string): RegExpExecArray | undefined {
+  constructor(public rest: string) {
+    this.written = rest;
+  }
+
+  take(pattern: string, mark = ''): RegExpExecArray | undefined {
     const match = new RegExp(pattern).exec(this.rest);
-    if (match) this.cut(match);
+    if (match) this.cut(match, mark);
     return match ?? undefined;
   }
 
-  private cut({ index, 0: text, groups }: RegExpExecArray) {
-    this.rest = `${this.rest.slice(0, index)} | ${groups?.gap ?? ''} | ${this.rest.slice(index + text.length)}`;
+  private cut({ index, 0: text, groups }: RegExpExecArray, mark = '') {
+    this.rest = `${this.rest.slice(0, index)} |${mark} ${groups?.gap ?? ''} | ${this.rest.slice(index + text.length)}`;
+  }
+
+  /**
+   * Los "no" que ninguna regla ha entendido, con lo que les sigue. Si lo que
+   * niegan se ha leído, se ha leído al revés.
+   */
+  doubts(): string[] {
+    return [...this.rest.matchAll(NEGATION)].flatMap(
+      ([text, words = '', isRead, isRejected]) => {
+        const isEmpty = words
+          .trim()
+          .split(' ')
+          .every((word) => !word || EMPTY.test(word));
+        if (isRejected || (isEmpty && !isRead)) return [];
+        const refused = text.replace(/ *[|]$/, '');
+        const written = this.written.slice(this.written.indexOf(refused));
+        // "No quiero un tanque de 250 kilos" ya es "hasta 250 kilos".
+        if (
+          isRead &&
+          /^ *(?:hasta|desde)\b/.test(written.slice(refused.length))
+        )
+          return [];
+        return (
+          written.match(/^(?:(?! (?:y|pero)\b)[^,.;|])*/)?.[0].trim() ?? []
+        );
+      },
+    );
   }
 
   /** Saca lo que se rechaza: "no quiero scooter" y "scooter no". */
   takeRejected(pattern: string): RegExpExecArray | undefined {
     // La regla con la negación es mucho más lenta: solo si aparece lo que podría negar.
     if (!new RegExp(pattern).test(this.rest)) return undefined;
-    return this.take(`${NOT}(?:${pattern})|(?:${pattern}) ${REJECTED_AFTER}`);
+    return this.take(
+      `${NOT}(?:${pattern})|(?:${pattern}) ${REJECTED_AFTER}`,
+      REJECTION,
+    );
   }
 
   /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
@@ -79,9 +123,9 @@ export class Reader {
   }
 
   /** Saca todas las veces que aparece y dice si había alguna. */
-  takeAll(pattern: string): boolean {
-    const isFound = this.take(pattern) !== undefined;
-    while (this.take(pattern));
+  takeAll(pattern: string, mark = ''): boolean {
+    const isFound = this.take(pattern, mark) !== undefined;
+    while (this.take(pattern, mark));
     return isFound;
   }
 
@@ -127,10 +171,10 @@ export class Reader {
       const isRange = link === 'entre' || (link && !isSizeToPrice(min, max));
       if (isRange || max <= min * MAX_RANGE_RATIO) {
         this.cut(between);
+        if (!or) return { min, max };
         // "300 o 400" son dos cifras aproximadas, no los extremos de un rango.
-        return or
-          ? { ...exact(min), max: exact(max).max ?? max }
-          : { min, max };
+        const { max: highest } = exact(max);
+        return { ...exact(min), ...(highest && { max: highest }) };
       }
     }
     const single = this.take(

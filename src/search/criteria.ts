@@ -89,8 +89,8 @@ export const within = (
   { min = 0, max = Number.POSITIVE_INFINITY }: Range,
   label: string,
 ): Criterion => {
-  // Una 600 suele tener 599 cc.
-  const isNominal = spec === 'displacementCc' && min >= 250;
+  // Una 600 suele tener 599 cc y una 125, 124.
+  const isNominal = spec === 'displacementCc' && (min >= 250 || min === 125);
   const lowest = isNominal ? min * 0.98 : min;
   return {
     label,

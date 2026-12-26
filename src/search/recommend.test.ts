@@ -126,6 +126,42 @@ describe('recomendar', () => {
     expect(first?.bike.model).toBe('X-ADV 750');
   });
 
+  it('una 125 de 124 cc cuenta como «al menos 125», pero no como «más de 125»', () => {
+    const catalog = [
+      like('Vespa', 'Primavera', { specs: { displacementCc: 124 } }),
+    ];
+    expect(recommend('al menos 125cc', catalog).total).toBe(1);
+    expect(recommend('mas de 125cc', catalog).total).toBe(0);
+  });
+
+  it('deja fuera la versión que se rechaza del modelo que se pide', () => {
+    expect(matching('z900 pero no la z900 rs')).not.toContain('Z900 RS');
+  });
+
+  it.each([
+    ['naked que no tenga carenado', '«no tenga carenado»'],
+    [
+      'naked, no me gusta ir en una moto roja',
+      '«no me gusta ir en una moto roja»',
+    ],
+    ['naked sin electrónica', '«sin electronica»'],
+  ])(
+    'antes de responder a «%s» avisa de que no entiende %s',
+    (query, doubt) => {
+      expect(recommend(query).summary[0]).toContain(`no he entendido ${doubt}`);
+    },
+  );
+
+  it.each([
+    'naked que no pase de 200 kg',
+    'que no sea scooter ni custom',
+    'naked que no gaste mucho',
+    'z900 pero no la z900 rs',
+    'naked, no quiero un tanque de 250 kilos',
+  ])('en «%s» entiende el «no» y no avisa', (query) => {
+    expect(recommend(query).summary.join(' ')).not.toContain('Ojo');
+  });
+
   it('avisa de que un niño no tiene carnet', () => {
     expect(
       recommend('moto de campo para mi hijo de 12 años').summary.join(' '),

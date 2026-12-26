@@ -45,8 +45,25 @@ const PLAIN: [RegExp, string][] = [
   [/,? (?:(?:muchas )?gracias|por ?fa(?:vor)?)\b/g, ''],
   [/(?<!\d )\bd(?= [a-z\d])/g, 'de'],
   [/\bcn(?! ?\d)/g, 'con'],
+  [/\bmuxo\b/g, 'mucho'],
+  [/\b(?:beb|chup|trag)(?=(?:a|e|an|en)\b)/g, 'gast'],
+  [/ sin (?:limit(?:ar|es?|acion(?:es)?)|problemas?|prisas?)\b/g, ''],
+  [/\bllevo (?:mucho|\d+ anos|anos) sin (?:montar|conducir|moto)\b/g, '|'],
   [/\bxa\b/g, 'para'],
   [/ y pico\b/g, ''],
+  [/,? ?\bmas o menos\b/g, ''],
+  [/\ben (?:primavera|verano|otono|invierno)\b/g, ''],
+  // "Cuanto menos gaste, mejor" y "que gaste lo menos posible".
+  [
+    /\bcuanto (mas|menos) ((?!\d)[a-z]+)(?: (?:potencia|gasolina))?,? mejor\b/g,
+    'la que $1 $2',
+  ],
+  [/\b(?:lo|el) minimo\b(?! (?:de )?\d)/g, 'lo menos'],
+  [
+    /\b(?:que )?((?:gast|consum|pes|cuest|corr)[a-z]*) lo (mas|menos)(?: posible)?\b/g,
+    'la que $2 $1',
+  ],
+  [/\blo (mas|menos) ([a-z]+) posible\b/g, 'la $1 $2'],
   // "<200kg", ">70cv" y "2018+".
   [/ ?[<≤] ?=? ?(?=\d)/g, ' menos de '],
   [/ ?[>≥] ?=? ?(?=\d)/g, ' mas de '],
@@ -215,12 +232,15 @@ const PLAIN: [RegExp, string][] = [
     'no $1, quiero ',
   ],
 
+  // "No quiero la MT-07, Z900 vs CB650R".
+  [/\bno ([^.|]*), ?(?=[^,.|]*\b(?:vs|versus|contra)\b)/g, 'no $1, quiero '],
+
   // Límites.
   [/\b(antes de|anterior(?:es)? a) los (?:anos )?(?=2000\b)/g, '$1 '],
   [/\b(antes de|anterior(?:es)? a) los (?:anos )?([789]0)\b/g, '$1 19$2'],
   [/\b(?:hacia|para) (?:arriba|adelante|delante|a?ca)\b/g, 'en adelante'],
   [/\b(?:hacia|para) (?:abajo|atras)\b/g, 'o menos'],
-  [/\b(?:como poco|cuanto menos)\b/g, 'al menos'],
+  [/\bcomo poco\b|\bcuanto menos\b(?! (?!de )[a-z])/g, 'al menos'],
   [/\b(?:a lo sumo|a lo mas|tope(?: de)?)(?= \d|$|[,.;])/g, 'maximo'],
   [
     new RegExp(
@@ -249,6 +269,10 @@ const PLAIN: [RegExp, string][] = [
       'g',
     ),
     'despues de',
+  ],
+  [
+    /\bno (?:llego a|(?:puedo|quiero) (?:gastar|pagar)(?:me)?|tengo mas que|(?:cueste|valga)) (?=\d{4,5}(?! ?(?!€|euros)[a-z\d]))/g,
+    'hasta ',
   ],
   // "Más de 200 kilos no".
   [

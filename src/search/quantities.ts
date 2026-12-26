@@ -5,7 +5,14 @@ import {
   specLabel,
 } from '~/catalog/specs';
 import { type Criterion, madeBetween, not, within } from './criteria';
-import { GAP, type Range, REJECTED_AFTER, type Reader, YEAR } from './reader';
+import {
+  GAP,
+  type Range,
+  REJECTED_AFTER,
+  REJECTION,
+  type Reader,
+  YEAR,
+} from './reader';
 
 const around = (value: number) => ({
   min: Math.round(value * 0.9),
@@ -220,6 +227,14 @@ const QUANTITIES: Quantity[] = [
     spec: 'weightKg',
     unit: KILOS,
     symbol: 'kg',
+    exact: around,
+    before:
+      '(?<=\\b(?:motos?|scooters?|nakeds?|trails?|customs?|deportivas?) )de ',
+  },
+  {
+    spec: 'weightKg',
+    unit: KILOS,
+    symbol: 'kg',
     // Un peso exacto tan bajo es el del conductor: "peso 80 kg".
     exact: (kg) => (kg > 130 ? around(kg) : {}),
   },
@@ -277,21 +292,26 @@ export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
     BARE_NUMBERS.filter(({ spec }) => !known.some((it) => it.spec === spec)),
   );
 
+const WORDS_BETWEEN =
+  '(?:que|sean?|ni|del?|ano|una?|las?|otra|ninguna|algo|motos?)';
+
 const REJECTED_NUMBER =
-  '\\b(?:no(?: (?:quiero|busco|sea|me gustan?))?|ni|nada)(?: (?:que|sea|ni|del?|ano|una?|las|la))* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|(?:eur[a-z]*|k[a-z]*|c[a-z]*|n?m|mm|milimetros|metros|l|litros|a)\\b))' +
+  `\\b(?:no(?: (?:quiero|busco|sea|me gustan?))?|ni|nada)(?: ${WORDS_BETWEEN})* (\\d{2,4})(?: ?cc)?\\b(?! ?(?:€|(?:eur[a-z]*|k[a-z]*|c[a-z]*|n?m|mm|milimetros|metros|l|litros|a)\\b))` +
   `|(?<![\\d.])\\b(\\d{2,4})(?: ?cc)? ${REJECTED_AFTER}`;
 
-const REJECTED_DECADE =
-  '\\b(?:no|ni|nada)(?: (?:quiero|busco|que|sea|una?|de))* (?:los|anos)(?: anos)? (?:19)?([789]0|(?<=anos (?:19)?)[1-6]0)\\b';
+const REJECTED_DECADE = `\\b(?:no(?: (?:quiero|busco|sea|me gustan?))?|ni|nada)(?: ${WORDS_BETWEEN})* (?:los|anos)(?: anos)? (?:19)?([789]0|(?<=anos (?:19)?)[1-6]0)\\b`;
 
 /** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
 export function readRejectedNumbers(reader: Reader): Criterion[] {
-  const [, decade] = reader.take(REJECTED_DECADE) ?? [];
+  const [, decade] = reader.take(REJECTED_DECADE, REJECTION) ?? [];
   if (decade) {
     const years = { min: 1900 + Number(decade), max: 1909 + Number(decade) };
-    return [not(madeBetween(years, describeYears(years)))];
+    return [
+      not(madeBetween(years, describeYears(years))),
+      ...readRejectedNumbers(reader),
+    ];
   }
-  const [, before, after] = reader.take(REJECTED_NUMBER) ?? [];
+  const [, before, after] = reader.take(REJECTED_NUMBER, REJECTION) ?? [];
   const number = before ?? after;
   if (!number) return [];
   return [not(sizeOrYear(number)), ...readRejectedNumbers(reader)];

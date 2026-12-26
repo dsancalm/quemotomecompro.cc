@@ -6,8 +6,10 @@ import type { Criterion } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
 import { generationsOf, joinExactName } from './names';
+import { REJECTION } from './reader';
 import {
   chooseFor,
+  explainDoubts,
   explainLimits,
   type Recommendation,
   recommend,
@@ -24,6 +26,9 @@ const withoutNicknames = (text: string) =>
     // El "VS" de estos modelos no es el de una comparativa.
     .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')
     .replace(/\b(gs|rt|xr)(?=\d{3,4}\b)/g, '$1 ')
+    .replace(/\b(cf|qj) (?=moto)/g, '$1')
+    // La GSA es la GS Adventure, no una GS con ABS.
+    .replace(/(?<=\b|\d)gs ?a\b/g, 'gs adventure')
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bdl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
@@ -56,7 +61,7 @@ function tryCompare(
     (isAsked && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
 
-  const request = interpret(rest.join(' | '), []);
+  const request = interpret(rest.join(` |${REJECTION} `), []);
   const { criteria, unsupported } = request;
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [
@@ -71,6 +76,7 @@ function tryCompare(
   if (criteria.length && compared.length > 1)
     // Lo que se pregunta se contesta antes que las cifras.
     comparison.summary.splice(1, 0, chooseFor(criteria, compared));
+  comparison.summary.splice(1, 0, ...explainDoubts(request));
   comparison.summary.push(
     ...explainLimits({ unsupported, ignored }),
     ...new Set(notices),

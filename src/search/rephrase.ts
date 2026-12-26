@@ -61,7 +61,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(/\b(?:(?:del?|el) )?0 ?(?:a|-) ?(?:los )?100\b/g, 'aceleracion')
     .replace(
-      /(?<!autonomia[^|\d,]*)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
+      /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
       '|',
     )
     // Lo que se paga cada mes o por el seguro no es el precio de la moto.
@@ -71,7 +71,7 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(AGE, '|')
     .replace(
-      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:(?<!\d{3} ?)s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
+      /\b(?:pes[oa]|mi (?:mujer|marido|novi[oa]|pareja|hij[oa])|(?:persona|alguien|hombre|mujer|chic[oa]|ti[oa]|piloto) de)(?: (?:unos|casi|mas de))? (?:[3-9]\d|1[0-3]\d)\b(?! anos)(?: ?(?:kg|kilos))?|\b\d+(?:\.\d+)? ?(?:%|(?:(?<=\b(?:en|de) \d+(?:\.\d+)? ?)s|segundos?|min|minutos?|horas?|dias?|semanas?|mes(?:es)?|veces)\b)/g,
       '|',
     );
 
@@ -115,7 +115,7 @@ const withoutOtherBikes = (text: string) =>
       '| ',
     )
     .replace(
-      /\b(?:tengo|tenia|tuve|vend(?:o|er)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|similar(?:es)? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
+      /\b(?:tengo|tenia|tuve|vend(?:o|er)|conduzco|mi (?:primera |ultima )?moto (?:actual |anterior |de ahora )?(?:es|fue|era)|dej(?:o|ar)|vengo de|paso de|cambi(?:ar|o)(?: de)?|como|parecid[oa]s? a|similar(?:es)? a|alternativas? a|llevo|(?<!\b(?:que|cual|cuant[oa]s?)\b[^,.;|]*)tiene) (?:una?|mi|la) (?!(?:hij|niet|sobrin|herman|chic|nin|amig|novi)[oa]s?\b|altura|estatura|presupuesto|carnet?\b|licencia|permiso|edad|(?:maximo|minimo|limite|tope)\b|(?:(?! (?:y|pero|quiero|busco)\b)[^,.;|])*(?:€|euros))(?:(?!\b(?:y|pero|por|para|a (?:una?|la)|quiero|busco|ahora|necesito|quisiera|prefiero|me gustaria)\b)[^,.;|])*/g,
       (words) =>
         /^(?:como|parecid|similar|alternativ)/.test(words)
           ? '| parecido '

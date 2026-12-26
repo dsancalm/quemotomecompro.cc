@@ -185,7 +185,7 @@ interface Options {
 }
 
 /** Espacios y símbolos del final. La puntuación se queda: "Z900 no, MT-07" solo rechaza la primera. */
-const LOOSE_END = /[^a-z\d|€,.;]+$/;
+const LOOSE_END = /[^a-z\d|¬€,.;]+$/;
 
 /** Busca el nombre de modelo más largo que aparezca en el texto. `|` y la puntuación separan trozos inconexos. */
 export function findModel(

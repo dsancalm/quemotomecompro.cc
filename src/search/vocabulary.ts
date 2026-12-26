@@ -172,8 +172,17 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bbarat[ao]s?\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
+    '\\bbarat[ao]s?\\b|\\bsin un duro\\b|\\beconomic[ao]s?\\b|\\bpoco dinero\\b|\\bno tengo mucho dinero\\b|\\bno (?:cueste|valga) mucho\\b|\\b(?:no|sin) (?:[a-z]+ )?gast[a-z]* (?:mucho|demasiado) dinero\\b|\\bsin arruinar[a-z]*\\b|\\bno muy car[ao]s?\\b|\\bpresupuesto (?:muy |algo |bastante )?(?:limitado|ajustado|justo|bajo|reducido)\\b|\\bbuen precio\\b|\\bprecio (?:muy )?(?:bajo|ajustado)\\b|\\basequibles?\\b',
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
+  ],
+  [
+    '\\bno (?:muy |sean? (?:muy )?)?(?:viej|antigu)[ao]s?\\b',
+    [
+      madeBetween(
+        { min: THIS_YEAR - 10 },
+        `De los últimos 10 años: desde ${THIS_YEAR - 10}`,
+      ),
+    ],
   ],
   [
     '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bactual(?:es)?\\b',

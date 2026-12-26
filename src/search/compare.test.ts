@@ -150,6 +150,24 @@ describe('comparar', () => {
     expect(summary.join(' ')).toContain('Hay varios modelos con ese nombre');
   });
 
+  it('la que se rechaza antes de comparar no estropea la comparativa', () => {
+    expect(modelsFor('no quiero la mt07, z900 vs cb650r', testBikes)).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('la GSA es la GS Adventure, no una GS con ABS', () => {
+    const catalog = [
+      like('BMW', 'R 1250 GS', { registrations: 9000 }),
+      like('BMW', 'R 1250 GS Adventure', { registrations: 3000 }),
+    ];
+    expect(modelsFor('r1250gs vs r1250gsa', catalog)).toEqual([
+      'R 1250 GS',
+      'R 1250 GS Adventure',
+    ]);
+  });
+
   it('con una época, compara la generación de entonces', () => {
     const catalog = [
       like('Honda', 'CBR600F', { yearFrom: 1991, yearTo: 1998 }),
