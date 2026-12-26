@@ -568,6 +568,8 @@ export function readReference(
     const { displacementCc: size } = specs;
     if (
       size &&
+      // Quien tiene una y dice el tipo que busca no pide que sea del mismo tamaño.
+      !(isTyped && own && !isLike) &&
       !changed.has('displacementCc') &&
       !/\d{3} ?cc|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
         wishes,

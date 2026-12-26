@@ -43,13 +43,15 @@ const isSizeToPrice = (min: number, max: number) => min < 1000 && max >= 1500;
 const NOT =
   '(?:\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|salvo)(?:(?: (?:es|sea|seria|va a ser|l[ao] (?:quiero|us(?:o|ar[eia]+)|voy a usar)))? para|(?: (?:voy|ire|conduzco))? por)?(?: (?!(?:y|e|o|ni|no|pero|sino|solo|si|para|por|con|mejor|experiencia|muy|tan|pese|(?:gast|consum)[a-z]*)\\b|(?<!\\b(?:gustan?|convencen?|van?) )mucho\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,5} |(?<!\\b(?:al|lo|cuanto|como|que) )\\bmenos (?:(?:motos?|marcas?|las?|los|el|una?) )*)';
 
+const UNLIKED =
+  'me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)';
+
 /** "La Z800 no" y "Kawasaki no me gusta". */
-export const REJECTED_AFTER =
-  'no(?:(?: me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?))? ?(?=[,.;|]|$|(?:y|pero|asi que)\\b)| me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?) (?=(?:quiero|busco|prefiero)\\b))';
+export const REJECTED_AFTER = `(?:mejor )?no(?:(?: ${UNLIKED}| (?:l[ao]s? )?(?:quiero|busco))? ?(?=[,.;|]|$|(?:y|pero|asi que|porque|que (?:me|son|es|salen?|se))\\b)| ${UNLIKED} (?=(?:quiero|busco|prefiero)\\b))`;
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>
-  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+  /\b(?:no(?: (?:quiero(?: ver)?|busco|sea|es|puede ser|me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
   );
 

@@ -186,7 +186,7 @@ function spreadNegation(text: string, names: string, last: string): string {
 const rejectBoth = (text: string, names: string) =>
   text.replace(
     new RegExp(
-      `(?<=^|[,.;|] *)((?:(?:las?|los|una?) )?(?:${names})) (?:y|o|ni) ((?:(?:las?|los|una?) )?(?:${names})) (?=${REJECTED_AFTER})`,
+      `(?<=^|[,.;|] *)(?!(?:${names}) y l[ao]s? )((?:(?:las?|los|una?) )?(?:${names})) (?:y|o|ni) ((?:(?:las?|los|una?) )?(?:${names})) (?=${REJECTED_AFTER})`,
       'g',
     ),
     '$1 no, $2 ',
@@ -226,7 +226,7 @@ function endNegation(
     )
     .replace(
       new RegExp(
-        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|para|por|con|muy|tan|demasiado|ni|marca|motos?|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]+) ${next}`,
+        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|en|para|por|con|muy|tan|demasiado|ni|marca|motos?|motor|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]{2,}) ${next}`,
         'g',
       ),
       '$1 | ',

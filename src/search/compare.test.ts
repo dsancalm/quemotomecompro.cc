@@ -870,6 +870,11 @@ describe('comparar', () => {
     ]);
   });
 
+  it('avisa de la versión SE que no está, vaya donde vaya', () => {
+    const { summary } = compare('mt07 o z900 se o cb650r');
+    expect(summary.join(' ')).toContain('No tengo la versión SE');
+  });
+
   it('dice que no tiene la versión citada aunque vaya separada', () => {
     const catalog = [
       like('Suzuki', 'V-Strom 800', {}),

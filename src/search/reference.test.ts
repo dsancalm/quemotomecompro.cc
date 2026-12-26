@@ -361,4 +361,16 @@ describe('con otra moto como medida', () => {
       'Que no sea «mt07»',
     ]);
   });
+
+  it('quien tiene una y dice el tipo que busca no fija la cilindrada', () => {
+    expect(
+      criteriaFor(
+        'tuve una z900 y pesaba demasiado, busco una trail mas ligera',
+      ),
+    ).toEqual([
+      'Más ligera que la Kawasaki Z900: menos de 212 kg',
+      'Que no sea «z900»',
+      'Tipo: trail',
+    ]);
+  });
 });

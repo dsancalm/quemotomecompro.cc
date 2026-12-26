@@ -65,6 +65,11 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?\d)/g, 'bmw gs')
     .replace(/\bkawa\b/g, 'kawasaki')
+    // La versión SE, no el pronombre: "Z900 SE o MT-09".
+    .replace(
+      /(?<=[a-z] ?\d{3}) se\b(?= *(?:$|[,;?]|(?:o|y|vs|contra)\b))/g,
+      'se',
+    )
     // Kawasaki llama VN a casi todas las Vulcan.
     .replace(/\bvulcan (?=(?:750|800|900|1[567]00|2000)\b)/g, 'vn')
     .replace(/\bbusa\b/g, 'hayabusa')

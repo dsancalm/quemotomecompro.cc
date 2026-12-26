@@ -175,7 +175,9 @@ function readRejectedModels(
       criteria.push(isNotNamed(name, bikes));
       // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
       const no = isRejectedHere
-        ? /^[^a-z]*no\b[^,.;|]*/.exec(pending.slice(end))
+        ? /^[^a-z]*no\b(?:(?! (?:y|pero|asi que)\b)[^,.;|])*/.exec(
+            pending.slice(end),
+          )
         : undefined;
       const to = end + (no?.[0].length ?? 0);
       unwanted.push([brand ? lead.length : start, to]);

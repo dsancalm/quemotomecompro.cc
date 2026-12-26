@@ -120,6 +120,32 @@ const GROUPS = [
     'naked, me saco el a el mes que viene',
     'naked, con el a recien sacado',
   ],
+  ['trail, tengo el carnet a', 'trail y a'],
+  // Rechazos.
+  [
+    'trail que no sea bmw',
+    'trail excluyendo bmw',
+    'trail, huyo de bmw',
+    'trail, bmw ni verla',
+    'trail, bmw no que son caras',
+  ],
+  [
+    'touring con cardan, no quiero cadena',
+    'touring con cardan, estoy harto de engrasar la cadena',
+  ],
+  ['4 cilindros en linea y que no sea motor en v', '4 en linea, ni una v4'],
+  // Lo que se conserva.
+  [
+    'algo de mas de 500 cc que sea deportiva',
+    'algo de mas de 500 cc sin dejar de ser deportiva',
+  ],
+  ['quiero una yamaha', 'quiero seguir en yamaha'],
+  [
+    'naked, si puede ser bicilindrica',
+    'naked, mejor bicilindrica, pero si es de tres tampoco pasa nada',
+  ],
+  ['scooter que corra mas de 140 km/h', 'scooter que ande mas de 140'],
+  ['moto grande', 'con las motos pequeñas parezco un oso'],
   // Año y precio en la misma frase.
   [
     'naked desde 2010 hasta 6000 euros',
