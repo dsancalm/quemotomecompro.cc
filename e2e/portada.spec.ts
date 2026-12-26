@@ -123,6 +123,21 @@ test('mientras no llega la foto, no se ve su sombra sola', async ({ page }) => {
   await expect(page.locator('.cover .shadow-cast')).toBeVisible();
 });
 
+// En un móvil con mala cobertura, el icono de imagen rota ocuparía la foto entera.
+test('si la primera foto falla, no se ve rota ni retrasa las demás', async ({
+  page,
+}) => {
+  await page.route('**/photos/yamaha-mt07.webp', (route) => route.abort());
+  await page.goto('./?q=naked');
+  const photos = page.locator('.ranked .shot');
+  await expect(photos.first()).toBeHidden();
+  const isHeld = await photos
+    .nth(1)
+    .locator('img')
+    .evaluate((photo) => getComputedStyle(photo).display === 'none');
+  expect(isHeld).toBe(false);
+});
+
 // La lista está a mitad de una página larga: sin esperar a leerla entera, la moto se desvanece.
 test('al volver de la ficha, la moto regresa a su sitio de la portada', async ({
   page,

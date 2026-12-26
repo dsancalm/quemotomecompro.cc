@@ -795,3 +795,14 @@
     animation: none;
   }
 }
+
+/* En papel, la barra taparía el final de cada hoja, y lo que entra al desplazarse saldría a medio camino. */
+@media print {
+  .tray {
+    display: none;
+  }
+
+  .arriving .shot {
+    animation: none;
+  }
+}

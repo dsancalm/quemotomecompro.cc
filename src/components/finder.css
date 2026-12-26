@@ -948,15 +948,15 @@
         [data-best="true"] {
           background: none;
         }
+
+        /* Aquí puede no caber en una línea: baja la unidad con su señal, no la señal sola. */
+        .value {
+          white-space: normal;
+        }
       }
 
       table[data-bikes="4"] td {
         font-size: 1rem;
-
-        /* Aquí no cabe en una línea: baja la unidad con su señal, no la señal sola. */
-        .value {
-          white-space: normal;
-        }
       }
     }
   }

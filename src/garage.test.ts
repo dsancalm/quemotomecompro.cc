@@ -163,6 +163,26 @@ it('si el navegador no deja guardar, junta motos igualmente', () => {
   vi.stubGlobal('localStorage', storage);
 });
 
+it('con el almacén lleno, lo ya guardado no pisa lo que se aparta o se vacía', () => {
+  button('MT-07').click();
+  const storage = localStorage;
+  vi.stubGlobal('localStorage', {
+    getItem: (key: string) => storage.getItem(key),
+    setItem() {
+      throw new Error('lleno');
+    },
+  });
+  button('Z650').click();
+  button('SV650').click();
+  expect(go().textContent).toBe('Comparar 3');
+  (document.querySelector('[data-empty]') as HTMLElement).click();
+  expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
+  vi.stubGlobal('localStorage', storage);
+  // Con sitio otra vez, manda lo guardado.
+  button('Z650').click();
+  expect(JSON.parse(storage.garage)).toHaveLength(1);
+});
+
 it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
   button('MT-07').click();
   button('Z650').click();

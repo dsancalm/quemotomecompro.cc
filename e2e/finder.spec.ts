@@ -43,6 +43,19 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
 });
 
+test('volver de una ficha a los resultados no deja errores en la consola', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', ({ message }) => errors.push(message));
+  await page.goto('./?q=naked');
+  await page.locator('.ranked h3 a').first().click();
+  await page.waitForURL('**/motos/**');
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await page.goto('./?q=naked');
   const understood = page.getByRole('list', { name: 'Lo que he entendido' });

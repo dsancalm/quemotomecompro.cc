@@ -13,27 +13,30 @@ const KEY = 'garage';
 const NOTICE_MS = 5000;
 const FLIGHT_MS = 620;
 /** Sin permiso para guardar, la comparativa dura lo que la página. */
-let unsaved: Parked[] = [];
+let unsaved: Parked[] | undefined;
 
 const isCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buttons = () =>
   document.querySelectorAll<HTMLButtonElement>('[data-compare]');
 
 function read(): Parked[] {
+  // Con el almacén lleno se puede leer, pero lo guardado ya no es lo último.
+  if (unsaved) return unsaved;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
-    if (!Array.isArray(saved)) return unsaved;
+    if (!Array.isArray(saved)) return [];
     return saved
       .filter((one) => typeof one?.id === 'string' && one.name)
       .slice(0, MAX_COMPARED);
   } catch {
-    return unsaved;
+    return [];
   }
 }
 
 function write(parked: Parked[]) {
   try {
     localStorage.setItem(KEY, JSON.stringify(parked));
+    unsaved = undefined;
   } catch {
     unsaved = parked;
   }

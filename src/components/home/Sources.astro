@@ -107,4 +107,11 @@ const SOURCES = [
       align-items: start;
     }
   }
+
+  /* Con la letra muy ampliada, lo que da cada fuente va debajo de su nombre. */
+  @media (max-width: 19.99rem) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

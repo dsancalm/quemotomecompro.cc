@@ -124,6 +124,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
         // Cargada no es pintada: se descodifica ya, antes de que asome, y la sombra espera a que lo esté.
         if (shot) target.decode().then(show, show);
       }, true);
+      // Sin ella, el navegador dibuja su icono de imagen rota. Como ya no va a llegar, las demás no la esperan.
+      document.addEventListener('error', ({ target }) => {
+        const shot = target.closest?.('.shot');
+        if (!shot) return;
+        shot.hidden = true;
+        shot.setAttribute('data-loaded', '');
+      }, true);
       // Al volver, la moto necesita su sitio en la lista: se espera a leer la página entera antes de pintar.
       if (window.navigation?.activation?.navigationType === 'traverse')
         document.head.append(
@@ -137,6 +144,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
       addEventListener('pagereveal', ({ viewTransition }) => {
         const { from, navigationType } = window.navigation?.activation ?? {};
         if (!viewTransition) return;
+        // Saltarse el viaje no es un error que deba salir en la consola.
+        viewTransition.ready.catch(() => {});
         // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
         document.documentElement.dataset.toured = '';
         // Al volver, los resultados tardan un momento: no hay adónde llevar la moto.
