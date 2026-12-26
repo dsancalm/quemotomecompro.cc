@@ -1,5 +1,6 @@
 import { drawingFor } from '~/catalog/drawings';
 import { describeLicense } from '~/catalog/licenses';
+import { photoAuthor } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 
 interface Props {
@@ -36,12 +37,19 @@ export default function BikePicture({
               }
             : undefined
         }
-        className={`aspect-4/3 w-full ${photo ? 'photo-edge object-cover' : 'bg-card object-contain p-[8%]'}`}
+        className={`aspect-4/3 w-full ${photo ? 'photo-edge object-cover' : 'rounded-lg bg-card object-contain p-[8%]'}`}
       />
       <figcaption className="mt-1.5 text-sm text-muted-foreground">
-        {photo
-          ? `Foto: ${photo.author}, ${describeLicense(photo.license).name}`
-          : 'Dibujo orientativo, no es una foto'}
+        {photo ? (
+          <>
+            Foto: {photoAuthor(photo.author)},{' '}
+            <span className="whitespace-nowrap">
+              {describeLicense(photo.license).name}
+            </span>
+          </>
+        ) : (
+          'Dibujo orientativo, no es una foto'
+        )}
       </figcaption>
     </figure>
   );

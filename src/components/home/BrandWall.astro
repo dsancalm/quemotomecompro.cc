@@ -52,7 +52,8 @@ const biggest = brands
     flex-wrap: wrap;
     gap: 0.1em 0.42em;
     margin-top: 2.5rem;
-    font-size: min(clamp(2.5rem, 7.2vw, 7rem), 13vw);
+    --height: min(clamp(2.5rem, 7.2vw, 7rem), 13vw);
+    font-size: var(--height);
 
     a {
       display: inline-block;
@@ -68,8 +69,8 @@ const biggest = brands
     }
 
     small {
-      margin-left: 0.25em;
-      vertical-align: 1.6em;
+      margin-left: calc(var(--height) * 0.06);
+      vertical-align: calc(var(--height) * 0.5);
       font-family: var(--font-sans);
       font-size: max(0.16em, 0.875rem);
       font-style: normal;

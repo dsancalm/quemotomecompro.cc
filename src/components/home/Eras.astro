@@ -167,7 +167,11 @@ const stops = ERAS.filter(({ id }) => !DUEL.includes(id)).flatMap((era) => {
       .intro {
         width: 44vw;
         align-self: center;
-        padding-inline: 4vw 2vw;
+        padding-inline: clamp(1.25rem, calc((100vw - 84rem) / 2), 15vw) 0;
+
+        h2 {
+          font-size: min(6.2vw, 7rem);
+        }
       }
 
       .track {

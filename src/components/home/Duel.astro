@@ -207,13 +207,17 @@ const url = `${import.meta.env.BASE_URL}?${new URLSearchParams({ q: QUERY })}`;
         animation-name: from-right;
       }
 
+      .figure {
+        view-timeline-name: --figure;
+      }
+
       .figure svg {
         transform-origin: 100% 50%;
         animation-name: grow;
         animation-timing-function: linear;
         animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: entry 20% cover 40%;
+        animation-timeline: --figure;
+        animation-range: entry 40% entry 95%;
       }
 
       .figure dd:last-of-type svg {

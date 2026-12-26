@@ -117,6 +117,7 @@
 }
 
 @utility photo-edge {
+  border-radius: 8px;
   outline: 1px solid oklch(1 0 0 / 0.1);
   outline-offset: -1px;
 }

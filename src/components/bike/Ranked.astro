@@ -92,19 +92,17 @@ const barsPath = (bars: number[]) =>
     /* La primera ya está a la vista al entrar; el resto, según se baja. */
     @supports (animation-timeline: view()) {
       div:not(:first-child) {
-        svg {
-          view-timeline-name: --bars;
-        }
+        view-timeline-name: --bars;
 
         path {
           animation-timing-function: linear;
           animation-fill-mode: both;
           animation-timeline: --bars;
-          animation-range: entry 0% entry 260%;
+          animation-range: entry 20% entry 65%;
         }
 
         .own {
-          animation-range: entry 200% entry 420%;
+          animation-range: entry 45% entry 78%;
         }
       }
     }

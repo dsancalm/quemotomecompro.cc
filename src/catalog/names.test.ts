@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { photoTitle, versionOf } from './names';
+import { photoAuthor, photoTitle, versionOf } from './names';
 
 describe('versionOf', () => {
   it('un solo año no se escribe como intervalo', () => {
@@ -21,5 +21,13 @@ describe('photoTitle', () => {
         'https://commons.wikimedia.org/wiki/File:BMW_R_1200_C%2C_N%C3%BCrburgring.v2.jpg',
       ),
     ).toBe('BMW R 1200 C, Nürburgring.v2');
+  });
+});
+
+describe('photoAuthor', () => {
+  it('acredita a la persona, sin el enlace a su discusión que arrastra la firma', () => {
+    expect(photoAuthor('PekePON ( talk )')).toBe('PekePON');
+    expect(photoAuthor('Spinnanz ( talk ) ( Uploads )')).toBe('Spinnanz');
+    expect(photoAuthor('Ana (Madrid)')).toBe('Ana (Madrid)');
   });
 });

@@ -7,7 +7,7 @@ import {
   standingsOf,
 } from '~/bike/standing';
 import { catalog } from '~/catalog';
-import { brandSlug, photoTitle, versionOf } from '~/catalog/names';
+import { brandSlug, photoAuthor, photoTitle, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -141,7 +141,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
               <figure>
                 <img src={photoUrl} alt={name} width={size?.width} height={size?.height} class="shot photo-edge" fetchpriority="high">
                 <figcaption class="mt-3 text-sm text-muted-foreground">
-                  Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
+                  Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {photoAuthor(bike.photo.author)}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
                 </figcaption>
               </figure>
             ) : (
@@ -262,7 +262,6 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
     width: 100%;
     height: auto;
     view-transition-class: bike;
-    border-radius: 12px;
     view-transition-name: shot;
   }
 

@@ -71,7 +71,7 @@ for (const [name, query, content] of [
 test('la tabla desplazada conserva los nombres de los datos', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
+  await page.setViewportSize({ width: 680, height: 640 });
   await page.goto('./?q=z900 vs cb650r vs mt07 vs r1250gs');
   const region = page.getByRole('region', { name: 'Tabla comparativa' });
   const scrolled = await region.evaluate((table) => {
@@ -86,11 +86,32 @@ test('la tabla desplazada conserva los nombres de los datos', async ({
   await region.getByRole('link').nth(1).focus();
   await page.keyboard.press('Shift+Tab');
   await expect(first).toBeFocused();
-  const [edge, link] = await Promise.all([
-    label.boundingBox(),
-    first.boundingBox(),
-  ]);
-  expect(link?.x).toBeGreaterThanOrEqual((edge?.x ?? 0) + (edge?.width ?? 0));
+  const edge = await label.boundingBox();
+  await expect
+    .poll(async () => (await first.boundingBox())?.x)
+    .toBeGreaterThanOrEqual((edge?.x ?? 0) + (edge?.width ?? 0));
+});
+
+test('en el móvil la tabla desplazada no corta la moto a la que se llega', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./?q=z900 vs cb650r vs mt07 vs r1250gs');
+  const region = page.getByRole('region', { name: 'Tabla comparativa' });
+  await expect(region.getByRole('columnheader')).toHaveCount(4);
+  await region.evaluate((table) => {
+    table.scrollLeft = 999;
+  });
+  const label = region.getByRole('rowheader', { name: 'Potencia' });
+  expect((await label.boundingBox())?.x).toBeGreaterThanOrEqual(0);
+  await region.getByRole('link').nth(1).focus();
+  await page.keyboard.press('Shift+Tab');
+  const first = region.getByRole('link').first();
+  await expect(first).toBeFocused();
+  const edge = await region.boundingBox();
+  await expect
+    .poll(async () => (await first.boundingBox())?.x)
+    .toBeGreaterThanOrEqual(edge?.x ?? 0);
 });
 
 test('Intro lleva el foco a los resultados', async ({ page }) => {

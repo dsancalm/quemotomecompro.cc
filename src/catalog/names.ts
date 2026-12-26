@@ -27,3 +27,7 @@ export const photoTitle = (sourceUrl: string) =>
     .replace(/^.*\/wiki\/File:/, '')
     .replace(/\.\w+$/, '')
     .replaceAll('_', ' ');
+
+/** Commons guarda la firma del autor con los enlaces a su discusión y sus subidas. */
+export const photoAuthor = (author: string) =>
+  author.replace(/\s*\(\s*(?:talk|uploads)\s*\)/gi, '');

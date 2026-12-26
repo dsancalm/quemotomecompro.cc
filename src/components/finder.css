@@ -161,7 +161,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* La que mejor encaja se lleva el doble de sitio. */
+/* La que mejor encaja se lleva el ancho entero. */
 @media (min-width: 64rem) {
   .pick:first-child {
     grid-column: 1 / -1;
@@ -187,10 +187,27 @@
   }
 }
 
+/* Tres medianas y el resto de cuatro en cuatro: doce motos llenan todas las filas. */
+@media (min-width: 80rem) {
+  .picks {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .pick:not(:first-child) {
+    grid-column: span 3;
+
+    &:nth-child(-n + 4) {
+      grid-column: span 4;
+    }
+  }
+}
+
 .versus-table {
   position: relative;
   margin-top: 3rem;
   overflow-x: auto;
+  /* La columna fija no puede tapar el enlace enfocado. */
+  scroll-padding-left: var(--label);
   --label: 6.5rem;
   --column: 7.25rem;
 
@@ -214,11 +231,6 @@
 
   thead th {
     vertical-align: bottom;
-
-    /* La columna fija no puede tapar el enlace enfocado. */
-    a {
-      scroll-margin-left: var(--label);
-    }
   }
 
   tbody tr {
@@ -245,6 +257,42 @@
 
   /* En el móvil los nombres se pierden al bajar: cada cifra dice de qué moto es. */
   @media (max-width: 40rem) {
+    --label: 0rem;
+    --column: 8.25rem;
+    scroll-snap-type: x mandatory;
+
+    table,
+    thead,
+    tbody {
+      display: block;
+    }
+
+    /* La etiqueta va encima y las cifras se quedan todo el ancho. */
+    tr {
+      display: grid;
+      grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+      gap: 0 1rem;
+    }
+
+    tr > :first-child {
+      grid-column: 1 / -1;
+      justify-self: start;
+      width: auto;
+      padding-bottom: 0;
+    }
+
+    :is(th, td) {
+      padding-right: 0;
+    }
+
+    td {
+      font-size: 1.125rem;
+    }
+
+    tbody td {
+      padding-top: 0.25rem;
+    }
+
     tbody td::before {
       content: attr(data-model) / "";
       display: block;
@@ -252,8 +300,13 @@
       color: var(--color-muted-foreground);
     }
 
-    td {
-      font-size: 1.125rem;
+    thead td {
+      display: none;
+    }
+
+    /* Ninguna moto se queda a medias, tampoco al llegar a su enlace con el teclado. */
+    thead th {
+      scroll-snap-align: start;
     }
   }
 }
