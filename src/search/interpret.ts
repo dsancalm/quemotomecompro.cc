@@ -33,7 +33,7 @@ import {
   sizeOrYear,
 } from './quantities';
 import { isRejected, isRejectedAfter, REJECTION, Reader } from './reader';
-import { type Reference, readReference } from './reference';
+import { introduceOwn, type Reference, readReference } from './reference';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import { normalize } from './text';
@@ -301,6 +301,7 @@ const withSubject = (doubt: string, text: string) => {
  * marcas y modelos. El orden importa: cada paso lee lo que han dejado los anteriores.
  */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
+  text = introduceOwn(text, catalog);
   const reference = readReference(text, catalog);
   const readable = rephrase(reference?.rest ?? text, catalog);
   const request = read(readable, reference, catalog);

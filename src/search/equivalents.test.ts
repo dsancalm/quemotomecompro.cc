@@ -43,6 +43,65 @@ const GROUPS = [
   // Circular a 120 es una velocidad, no una cilindrada.
   ['para ir por autopista', 'que pueda ir por autopista a 120'],
   ['electrica', 'que no tenga que echarle gasolina'],
+  // La que ya se tiene, y lo que se cuenta de ella, no se pide.
+  [
+    'tengo una z900 y quiero una trail con cardan',
+    'mi z900 tiene cadena, quiero una trail con cardan',
+    'mi z900 es una naked de 4 cilindros, quiero una trail con cardan',
+    'de la z900 quiero pasar a una trail con cardan',
+    'llevo cinco años con una z900 y quiero una trail con cardan',
+    'estoy cansado de mi z900, quiero una trail con cardan',
+  ],
+  [
+    'mi mt07 se queda corta, quiero mas potencia',
+    'la mt07 me sabe a poco, quiero mas potencia',
+    'a mi mt07 le falta potencia, quiero mas potencia',
+  ],
+  // Lo que da igual no se pide.
+  [
+    'scooter barato',
+    'scooter barato, electrico o de gasolina, me da igual',
+    'scooter barato, me da igual que sea electrico o de gasolina',
+    'scooter barato, tanto electrico como de gasolina',
+  ],
+  [
+    'naked, si puede ser yamaha',
+    'naked, prefiero yamaha pero si no hay me vale cualquiera',
+    'naked, prefiero yamaha aunque me vale otra',
+  ],
+  [
+    'naked ligera',
+    'naked, mejor ligera que potente',
+    'naked, prefiero que sea ligera a que sea potente',
+    'naked, me importa mas que sea ligera que que sea potente',
+  ],
+  // El carnet.
+  [
+    'naked, tengo el carnet a2',
+    'naked, llevo un año con el a2',
+    'naked, me saco el a2',
+  ],
+  [
+    'naked, tengo el carnet a',
+    'naked, tiene el a de toda la vida',
+    'naked, me saco el a el mes que viene',
+    'naked, con el a recien sacado',
+  ],
+  // Año y precio en la misma frase.
+  [
+    'naked desde 2010 hasta 6000 euros',
+    'naked desde 2010, hasta 6000 euros',
+    'naked de 2010 en adelante, hasta 6000 euros',
+    'naked del dos mil diez en adelante, hasta seis mil euros',
+  ],
+  // Rechazos sin coma detrás.
+  [
+    'no quiero custom, que gaste poco',
+    'las custom no me gustan y que gaste poco',
+    'las custom no y que gaste poco',
+  ],
+  ['v4, naked', 'naked v4'],
+  ['naked de seiscientos', 'de seiscientos. naked'],
   ['trail que no sea bmw', 'sin contar las bmw, trail'],
   [
     'naked, si puede ser de dos cilindros',

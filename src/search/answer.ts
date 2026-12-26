@@ -2,7 +2,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { fullName, yearRange } from './bikes';
 import { clarify } from './clarify';
 import { type Comparison, compare, MAX_COMPARED } from './compare';
-import type { Criterion } from './criteria';
+import { anyLicence, type Criterion } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
 import { generationsOf, joinExactName, modelKey } from './names';
@@ -59,6 +59,7 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\b(?:gorda(?: de)? bmw|bmw gorda)\b(?!.*\bgs\b)/g, 'bmw gs')
+    .replace(/(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?\d)/g, 'bmw gs')
     .replace(/\bkawa\b/g, 'kawasaki')
     // Kawasaki llama VN a casi todas las Vulcan.
     .replace(/\bvulcan (?=(?:750|800|900|1[567]00|2000)\b)/g, 'vn')
@@ -181,7 +182,8 @@ function tryCompare(
     ),
     [],
   );
-  const { criteria } = request;
+  // Con el A se puede llevar cualquiera: no decide entre ellas.
+  const criteria = request.criteria.filter((it) => it !== anyLicence);
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [
     ...new Set(bikes.map((bike) => fromPeriod(bike, period, catalog))),

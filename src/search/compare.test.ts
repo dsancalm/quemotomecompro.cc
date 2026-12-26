@@ -862,6 +862,14 @@ describe('comparar', () => {
     expect(summary.join(' ')).not.toContain('Cilindrada: de');
   });
 
+  it('«y si no la X» también entra en la comparación', () => {
+    expect(compared('z900 vs mt07, y si no la cb650r')).toEqual([
+      'Z900',
+      'MT-07',
+      'CB650R',
+    ]);
+  });
+
   it('dice que no tiene la versión citada aunque vaya separada', () => {
     const catalog = [
       like('Suzuki', 'V-Strom 800', {}),

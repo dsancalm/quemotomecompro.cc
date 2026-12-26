@@ -124,7 +124,7 @@ const spellOutDisplacement = (text: string) =>
       (_, litres) => `${litres * 1000} cc`,
     )
     .replace(
-      /(?<!\b(?:no|sin|ni|ningun[oa]?|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
+      /(?<!\b(?:no|sin|ni|nada|ningun[oa]?|odio)\b[^|,.;]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
       (words) =>
         words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )
@@ -172,7 +172,7 @@ const spreadToNumbers = (text: string) =>
 /** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
 function spreadNegation(text: string, names: string, last: string): string {
   const list = new RegExp(
-    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
+    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,.;\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
     'g',
   );
   // Sin conjunción final no es una lista: "no quiero scooter, custom".

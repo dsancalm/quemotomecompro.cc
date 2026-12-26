@@ -336,4 +336,17 @@ describe('con otra moto como medida', () => {
     const models = matching('naked tipo mt07 o cb650r');
     expect(models).toEqual(expect.arrayContaining(['MT-07', 'CB650R']));
   });
+
+  it('la que ya se vendía antes que la suya no es más nueva', () => {
+    const models = [
+      like('Suzuki', 'SV650', { yearFrom: 2016, yearTo: 2026 }),
+      like('Suzuki', 'Gladius', { yearFrom: 2009, yearTo: 2017 }),
+      like('Suzuki', 'SV-7GX', { yearFrom: 2020, yearTo: 2026 }),
+    ];
+    expect(
+      recommend('tuve una sv650, quiero algo mas moderno', models)
+        .candidates.filter(({ misses }) => !misses.length)
+        .map(({ bike }) => bike.model),
+    ).toEqual(['SV-7GX']);
+  });
 });

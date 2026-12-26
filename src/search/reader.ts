@@ -45,7 +45,7 @@ const NOT =
 
 /** "La Z800 no" y "Kawasaki no me gusta". */
 export const REJECTED_AFTER =
-  'no(?: me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?))? ?(?=[,.;|]|$)';
+  'no(?:(?: me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?))? ?(?=[,.;|]|$|(?:y|pero|asi que)\\b)| me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?) (?=(?:quiero|busco|prefiero)\\b))';
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>

@@ -44,7 +44,7 @@ const CHANGES: Change[] = [
     1,
     'Más potente',
     'mas (?:potente|potencia|caballos|cv|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch)|dar (?:el|un) salto',
-    'cort[ao]|(?:me )?falta (?:motor|potencia)',
+    'cort[ao](?: de (?:motor|potencia))?|(?:se )?queda corta|(?:me |le )?falta (?:motor|potencia|chispa|punch)|(?:me )?sabe a poco',
   ],
   [
     'powerKw',
@@ -166,6 +166,10 @@ const PREVIOUS_REFERENCE = new RegExp(
   `^.*${COMPARED}[^,.;|]*?(?:,| pero| y)(?= )`,
 );
 
+/** Lo bueno de la que se tiene no quita la queja que sigue. */
+const PRAISE =
+  / (?:me )?(?:va|esta|es|funciona) (?:muy |de )?(?:genial|bien|perfecta|lujo|maravilla|estupenda|buena|fenomenal)(?=,? pero\b)| estoy (?:muy )?content[ao](?: con ella)?(?=,? pero\b)/;
+
 const PERCEIVED =
   '(?:es|me(?= pesa)|me (?:parece|queda|resulta)|(?:se )?me (?:hace|queda|ha quedado|va)|sale|la veo|la encuentro)';
 
@@ -210,6 +214,27 @@ export interface Reference {
 const isAbout = (value: number | undefined, wanted: number, margin = 0.1) =>
   value !== undefined && Math.abs(value - wanted) <= wanted * margin;
 
+const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?mi $/;
+const WISH =
+  /(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\b/;
+
+/** "Mi Z900 es una naked, busco una trail": lo que se cuenta de la que se tiene no se pide. */
+export function introduceOwn(text: string, catalog: IndexedBike[]): string {
+  const model = findModel(text, catalog);
+  if (!model) return text;
+  const [, before] = OWN_THEN_WISH.exec(text.slice(0, model.start)) ?? [];
+  const after = text.slice(model.end);
+  const wish = after.search(WISH);
+  if (before === undefined || wish < 0) return text;
+  const told = after
+    .slice(0, wish)
+    .replace(
+      /^ es una? (?!muert|monton|mamotret|trast)(?:(?! (?:y|pero)\b)[^,.;|])*/,
+      '',
+    );
+  return `${before}tengo una ${text.slice(model.start, model.end)}${told}${after.slice(wish)}`;
+}
+
 /** "Como la MT-07 pero más barata", "cambiar mi CBF600 por algo con más potencia": la moto citada sirve de medida. */
 export function readReference(
   text: string,
@@ -225,6 +250,7 @@ export function readReference(
       ? `${first} ${number} o ${second} ${number}`
       : all,
   );
+  text = text.replace(PRAISE, ' ');
   const brands = findBrands(text, catalog);
   // Las marcas se tapan sin mover el resto: "una Honda como la MT-07".
   const nameless = brands.reduce(
@@ -468,11 +494,15 @@ export function readReference(
     const isDiscontinued = catalog.some(({ yearTo }) => yearTo > bike.yearTo);
     const since =
       Number(year) || (isDiscontinued ? bike.yearTo : bike.yearFrom);
+    const later = madeBetween(
+      { min: since + 1 },
+      `Más nueva que ${name}: desde ${since + 1}`,
+    );
     criteria.push(
-      madeBetween(
-        { min: since + 1 },
-        `Más nueva que ${name}: desde ${since + 1}`,
-      ),
+      // Que siguiera a la venta cuando salió la suya no la hace más nueva.
+      year || isDiscontinued
+        ? later
+        : { ...later, score: ({ yearFrom }) => Number(yearFrom > since) },
     );
   }
   // "Una R6 pero en naked".

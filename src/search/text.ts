@@ -22,6 +22,18 @@ const TEENS: Record<string, number> = {
   veinte: 20,
   veinticinco: 25,
 };
+const LATER_YEARS: Record<string, number> = {
+  dieciseis: 16,
+  diecisiete: 17,
+  dieciocho: 18,
+  diecinueve: 19,
+  veintiuno: 21,
+  veintidos: 22,
+  veintitres: 23,
+  veinticuatro: 24,
+  veinticinco: 25,
+  veintiseis: 26,
+};
 const TENS: Record<string, number> = {
   treinta: 30,
   cuarenta: 40,
@@ -43,7 +55,13 @@ const HUNDREDS: Record<string, number> = {
   ochocientos: 800,
   novecientos: 900,
 };
-const NUMBER_WORDS = { ...UNITS, ...TEENS, ...TENS, ...HUNDREDS };
+const NUMBER_WORDS = {
+  ...UNITS,
+  ...TEENS,
+  ...LATER_YEARS,
+  ...TENS,
+  ...HUNDREDS,
+};
 
 const anyOf = (words: Record<string, number>) =>
   `(?:${Object.keys(words).join('|')})\\b`;
@@ -58,6 +76,11 @@ const SPOKEN_NUMBER = new RegExp(
     `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
     `(?<=\\b(?:los|anos) )(?:setenta|ochenta|noventa)\\b|` +
     `\\bciento veinticinco\\b|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
+  'g',
+);
+/** "Del dos mil diez en adelante". */
+const YEAR_IN_WORDS = new RegExp(
+  `(?<=\\b(?:del?|desde(?: el)?|ano|a partir del?|posterior al?|anterior al?|entre(?: el)?|hasta el) )(?:dos|2) mil (${anyOf(TEENS)}|${anyOf(LATER_YEARS)}|${anyOf(UNITS)})(?! ?(?:euros|€|cc))`,
   'g',
 );
 const toNumber = (words: string) =>
@@ -83,8 +106,9 @@ export function normalize(text: string): string {
       .replace(/\b([a-z]+cient)as\b/g, '$1os')
       .replace(/\bc\. ?v\b\.?/g, 'cv')
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
-      .replace(/(\d)\.(?!\d)/g, '$1 .')
+      .replace(YEAR_IN_WORDS, (_, words = '') => `${2000 + toNumber(words)}`)
       .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
+      .replace(/(\d)\.(?!\d)/g, '$1 .')
       // "500 centímetros" es una cilindrada; "165 centímetros", una estatura.
       .replace(
         /\bcentimetros cubicos\b|(?<=\d{3} ?)(?<!(?<!\b(?:motos?|scooters?|motor) de )\b(?:1[3-9]\d|20\d) ?)centimetros\b/g,
