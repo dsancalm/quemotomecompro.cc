@@ -25,28 +25,21 @@
   ]
  },
  {
-  "id": "husaberg-fe-450-2012",
+  "id": "husaberg-fe-501-2012",
   "brand": "Husaberg",
-  "model": "FE 450",
+  "model": "FE 501",
   "yearFrom": 2012,
   "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 449,
+   "displacementCc": 510,
    "cylinders": 1,
    "weightKg": 120,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 116,
-   "priceEur": 6595
+   "priceEur": 10817
   },
-  "registrations": 58,
-  "photo": {
-   "file": "husaberg-fe450.webp",
-   "author": "Sonia Fantoli",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
-  },
+  "registrations": 22,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -150,7 +143,7 @@
   "brand": "Husaberg",
   "model": "TE 300",
   "yearFrom": 2010,
-  "yearTo": 2012,
+  "yearTo": 2015,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -159,34 +152,9 @@
    "weightKg": 107,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 95,
-   "priceEur": 9399
-  },
-  "registrations": 33,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husaberg-te-300-2013",
-  "brand": "Husaberg",
-  "model": "TE 300",
-  "yearFrom": 2013,
-  "yearTo": 2015,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 107,
-   "wheelbaseMm": 1500,
-   "topSpeedKmh": 95,
    "priceEur": 9660
   },
-  "registrations": 16,
+  "registrations": 49,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

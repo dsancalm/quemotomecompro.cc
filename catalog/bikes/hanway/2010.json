@@ -315,6 +315,7 @@
   "model": "STR 125",
   "yearFrom": 2016,
   "yearTo": 2018,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -366,6 +367,7 @@
   "model": "X-Ray 125 GS",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

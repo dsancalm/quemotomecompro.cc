@@ -73,6 +73,29 @@
   ]
  },
  {
+  "id": "mh-mh7-naked-125-2014",
+  "brand": "MH",
+  "model": "MH7 Naked 125",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 123,
+   "powerKw": 7.5,
+   "weightKg": 130,
+   "wheelbaseMm": 1310
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
   "id": "mh-mh7-naked-125-2016",
   "brand": "MH",
   "model": "MH7 Naked 125",
@@ -193,6 +216,7 @@
   "model": "Ranger 125",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

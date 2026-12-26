@@ -304,7 +304,6 @@
   "specs": {
    "displacementCc": 790,
    "cylinders": 2,
-   "powerKw": 60,
    "weightKg": 227,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 185
@@ -348,10 +347,10 @@
   },
   "registrations": 728,
   "photo": {
-   "file": "triumph-bonnevillet100.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Bonneville_T100_-_001.jpg"
+   "file": "triumph-bonnevillet100-2005.webp",
+   "author": "Hogyn Lleol",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Bonneville_T100_(2011).jpg"
   },
   "sources": [
    {
@@ -1002,10 +1001,10 @@
   },
   "registrations": 1624,
   "photo": {
-   "file": "triumph-speedtriple.webp",
-   "author": "99spanners",
+   "file": "triumph-speedtriple-2005.webp",
+   "author": "DeFacto",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_Triple_1050_2011.jpg"
   },
   "sources": [
    {
@@ -1340,10 +1339,10 @@
   },
   "registrations": 1824,
   "photo": {
-   "file": "triumph-streettriple.webp",
+   "file": "triumph-streettriple-2007.webp",
    "author": "Thesupermat",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Street_Triple_-_001.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Street_Triple_-_003.jpg"
   },
   "sources": [
    {

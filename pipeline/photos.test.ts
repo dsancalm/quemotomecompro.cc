@@ -5,7 +5,7 @@ import sharp from 'sharp';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Bike } from '../src/catalog/schema.ts';
 import { LAST_YEAR } from './observations.ts';
-import { choosePhoto, findPhotos } from './photos.ts';
+import { choosePhoto, findPhotos, photoOf } from './photos.ts';
 import { mockFetch } from './testing.ts';
 
 const images = (...titles: string[]) =>
@@ -42,6 +42,17 @@ describe('choosePhoto', () => {
     expect(chosen('BMW R 1250 GS', '2019 BMW R 1250 GS')).toBe(
       '2019 BMW R 1250 GS',
     );
+  });
+
+  it('para una generación solo vale la fechada en sus años, y no la del día de la foto', () => {
+    const dated = (...titles: string[]) =>
+      choosePhoto(images(...titles), { ...model, datedOnly: true })?.title;
+    expect(dated('BMW R 1250 GS', '2019 BMW R 1250 GS')).toBe(
+      '2019 BMW R 1250 GS',
+    );
+    expect(dated('BMW R 1250 GS')).toBeUndefined();
+    expect(dated('BMW R 1250 GS - 25 May 2021')).toBeUndefined();
+    expect(dated('BMW R 1250 GS 2021-05-25')).toBeUndefined();
   });
 
   it('no confunde la marca ni la cilindrada con un detalle o un año', () => {
@@ -149,6 +160,42 @@ describe('findPhotos', () => {
     await findPhotos([bike('AAA'), launch, bike('CCC')], photos, '', () => {});
     expect(photos).toEqual({ 'HONDA/CCC': null });
     expect(warn).toHaveBeenCalledOnce();
+  });
+
+  it('da a cada generación su foto, y a las que no tienen, la del modelo', async () => {
+    const image = await sharp({
+      create: { width: 960, height: 540, channels: 3, background: 'red' },
+    })
+      .jpeg()
+      .toBuffer();
+    const { imageinfo, ...rest } = page('2019 Honda AAA');
+    const later = {
+      ...rest,
+      imageinfo: imageinfo.map((info) => ({
+        ...info,
+        descriptionurl: 'https://commons.wikimedia.org/2019',
+      })),
+    };
+    const fetch = mockFetch({
+      'intitle:"AAA"': () =>
+        Response.json({ query: { pages: [page('2009 Honda AAA'), later] } }),
+      '.jpg': () => new Response(new Uint8Array(image)),
+    });
+    const generations = [2008, 2013, 2018].map((yearFrom) => ({
+      ...bike('AAA'),
+      yearFrom,
+      yearTo: yearFrom + 4,
+    }));
+    const photos = {};
+    const dir = mkdtempSync(join(tmpdir(), 'photos-'));
+    await findPhotos(generations, photos, dir, () => {});
+    expect(generations.map((bike) => photoOf(bike, photos)?.file)).toEqual([
+      'honda-aaa.webp',
+      'honda-aaa.webp',
+      'honda-aaa-2018.webp',
+    ]);
+    // Una búsqueda y dos descargas: la primera es también la del modelo.
+    expect(fetch).toHaveBeenCalledTimes(3);
   });
 
   it('no vuelve a pedir lo ya buscado', async () => {

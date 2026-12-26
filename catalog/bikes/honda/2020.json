@@ -363,6 +363,7 @@
   "model": "CB300F",
   "yearFrom": 2022,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 293.52,
@@ -575,10 +576,10 @@
   },
   "registrations": 1183,
   "photo": {
-   "file": "honda-cbr600rr.webp",
-   "author": "Heselnut",
+   "file": "honda-cbr600rr-2024.webp",
+   "author": "Chanokchon",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Honda_CBR_600_RR.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Honda_CBR600RR.jpg"
   },
   "sources": [
    {
@@ -903,6 +904,7 @@
   "model": "CT125 Hunter Cub",
   "yearFrom": 2022,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 123,
@@ -1193,10 +1195,10 @@
   },
   "registrations": 8870,
   "photo": {
-   "file": "honda-nc750x.webp",
-   "author": "Carsamar",
+   "file": "honda-nc750x-2021.webp",
+   "author": "Chanokchon",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Honda_NC750X.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Honda_NC750X_(DCT).jpg"
   },
   "sources": [
    {
@@ -1507,6 +1509,7 @@
   "model": "ST50 & ST70",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,

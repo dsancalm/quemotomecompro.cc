@@ -167,7 +167,7 @@
    "topSpeedKmh": 200,
    "priceEur": 13944
   },
-  "registrations": 1062,
+  "registrations": 1063,
   "photo": {
    "file": "motoguzzi-california1100.webp",
    "author": "order_242 from Chile",
@@ -689,6 +689,7 @@
   "model": "V10 Centauro",
   "yearFrom": 1997,
   "yearTo": 2001,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 992,

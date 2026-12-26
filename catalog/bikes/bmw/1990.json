@@ -1087,10 +1087,10 @@
   },
   "registrations": 801,
   "photo": {
-   "file": "bmw-r1100s.webp",
-   "author": "Malber",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R1100S.JPG"
+   "file": "bmw-r1100s-1998.webp",
+   "author": "Klaus Nahr",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R_1100_S_Boxer_Cup_-_Flickr_-_KlausNahr_(cropped).jpg"
   },
   "sources": [
    {
@@ -1665,7 +1665,7 @@
    "topSpeedKmh": 187,
    "priceEur": 12964
   },
-  "registrations": 893,
+  "registrations": 894,
   "photo": {
    "file": "bmw-r850r.webp",
    "author": "User:Dédélembrouille",

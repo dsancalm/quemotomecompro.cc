@@ -115,10 +115,10 @@
   },
   "registrations": 1601,
   "photo": {
-   "file": "suzuki-burgman200.webp",
+   "file": "suzuki-burgman200-2017.webp",
    "author": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leipzig_-_V%C3%B6lkerschlachtdenkmal_-_Suzuki_Burgman_UH_200_-_2019-05-15_13-16-34.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sinsheim_-_Z%C5%82ombol_2017_-_Suzuki_Burgman_UH_200_-_Polonez_Caro_-_LPULANS_-_2017-09-04_16-17-18.jpg"
   },
   "sources": [
    {
@@ -1000,7 +1000,7 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 54,
+   "powerKw": 56,
    "torqueNm": 64,
    "weightKg": 198,
    "seatHeightMm": 785,
@@ -1011,7 +1011,7 @@
    "topSpeedKmh": 205,
    "priceEur": 7299
   },
-  "registrations": 3959,
+  "registrations": 4277,
   "photo": {
    "file": "suzuki-sv650.webp",
    "author": "Arnaullv",
@@ -1066,10 +1066,10 @@
   },
   "registrations": 2936,
   "photo": {
-   "file": "suzuki-vstrom1000.webp",
-   "author": "San Andreas",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1000_(2014).jpeg"
+   "file": "suzuki-vstrom1000-2013.webp",
+   "author": "TTTNIS",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Suzuki_V-Strom_1000_cutaway.jpg"
   },
   "sources": [
    {

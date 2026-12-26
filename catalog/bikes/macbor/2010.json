@@ -36,6 +36,7 @@
   "model": "Fun 125",
   "yearFrom": 2019,
   "yearTo": 2020,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -142,10 +143,10 @@
   ]
  },
  {
-  "id": "macbor-rockster-125-2019",
+  "id": "macbor-rockster-125-2017",
   "brand": "Macbor",
   "model": "Rockster 125",
-  "yearFrom": 2019,
+  "yearFrom": 2017,
   "yearTo": 2021,
   "category": "classic",
   "fuel": "gasoline",
@@ -157,7 +158,7 @@
    "co2GKm": 37,
    "consumptionL100Km": 1.6
   },
-  "registrations": 735,
+  "registrations": 1326,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -217,10 +218,10 @@
   ]
  },
  {
-  "id": "macbor-stormer-r-125-2019",
+  "id": "macbor-stormer-r-125-2017",
   "brand": "Macbor",
   "model": "Stormer R 125",
-  "yearFrom": 2019,
+  "yearFrom": 2017,
   "yearTo": 2021,
   "category": "naked",
   "fuel": "gasoline",
@@ -228,16 +229,22 @@
    "displacementCc": 125,
    "powerKw": 7.8,
    "weightKg": 143,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1375,
    "co2GKm": 45,
    "consumptionL100Km": 2
   },
-  "registrations": 361,
+  "registrations": 747,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/stormer-r",
+    "license": "Cita con enlace"
    }
   ]
  },

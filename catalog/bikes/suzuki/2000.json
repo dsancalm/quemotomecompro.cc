@@ -1028,7 +1028,6 @@
    "displacementCc": 398,
    "cylinders": 1,
    "powerKw": 29,
-   "weightKg": 211,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 140
   },
@@ -1173,6 +1172,7 @@
   "model": "FX125",
   "yearFrom": 2000,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "cooling": "oil",
@@ -1224,6 +1224,7 @@
   "model": "GS150R",
   "yearFrom": 2008,
   "yearTo": 2015,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149.5,
@@ -1469,10 +1470,10 @@
   },
   "registrations": 1213,
   "photo": {
-   "file": "suzuki-gsxr600.webp",
-   "author": "DIGDUG74",
+   "file": "suzuki-gsxr600-2001.webp",
+   "author": "PekePON",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-R600_20031102_2003TMS.jpg"
   },
   "sources": [
    {
@@ -1521,10 +1522,10 @@
   },
   "registrations": 1278,
   "photo": {
-   "file": "suzuki-gsxr600.webp",
-   "author": "DIGDUG74",
+   "file": "suzuki-gsxr600-2006.webp",
+   "author": "Heselnut",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Suzuki_GSXR-600W.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Suzuki_GSX-R600.jpg"
   },
   "sources": [
    {
@@ -1619,10 +1620,10 @@
   },
   "registrations": 1601,
   "photo": {
-   "file": "suzuki-gsxr750.webp",
-   "author": "Stefanobiondo",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+   "file": "suzuki-gsxr750-2006.webp",
+   "author": "Muaddib.1402",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Suzuki_GSX-R750.jpg"
   },
   "sources": [
    {
@@ -1890,10 +1891,10 @@
   },
   "registrations": 857,
   "photo": {
-   "file": "suzuki-hayabusa.webp",
-   "author": "Yama kujira",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_GSX1300R_HAYABUSA_Pearl_Suzuki_Deep_Blue%C3%97Metallic_Sonic_Silver.jpg"
+   "file": "suzuki-hayabusa-2008.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_Hayabusa_-_002.jpg"
   },
   "sources": [
    {
@@ -2377,29 +2378,6 @@
   "brand": "Suzuki",
   "model": "RM250",
   "yearFrom": 2000,
-  "yearTo": 2002,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "weightKg": 122,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 8,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "suzuki-rm250-2003",
-  "brand": "Suzuki",
-  "model": "RM250",
-  "yearFrom": 2003,
   "yearTo": 2008,
   "category": "cross",
   "fuel": "gasoline",
@@ -2409,7 +2387,7 @@
    "weightKg": 122,
    "wheelbaseMm": 1480
   },
-  "registrations": 15,
+  "registrations": 23,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2802,10 +2780,10 @@
   },
   "registrations": 1054,
   "photo": {
-   "file": "suzuki-vstrom650.webp",
-   "author": "Anubis85 KH",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_650_XT_MY2018.jpg"
+   "file": "suzuki-vstrom650-2004.webp",
+   "author": "Alex McClung from Orlando, FL, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_2005_Suzuki_V-Strom_650.jpg"
   },
   "sources": [
    {
@@ -2856,10 +2834,10 @@
   },
   "registrations": 6156,
   "photo": {
-   "file": "suzuki-vstrom650.webp",
-   "author": "Anubis85 KH",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_650_XT_MY2018.jpg"
+   "file": "suzuki-vstrom650-2006.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Suzuki_-_V_Strom_DL_650_-_002.jpg"
   },
   "sources": [
    {

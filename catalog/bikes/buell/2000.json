@@ -248,6 +248,36 @@
   ]
  },
  {
+  "id": "buell-lightning-2005",
+  "brand": "Buell",
+  "model": "Lightning",
+  "yearFrom": 2005,
+  "yearTo": 2006,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1202,
+   "cylinders": 2,
+   "powerKw": 75,
+   "weightKg": 207,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 24,
+  "photo": {
+   "file": "buell-lightning.webp",
+   "author": "Silosarg",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buell_XB12S_Lightning_2009_Barber.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "buell-lightning-cityx-xb12sx-2009",
   "brand": "Buell",
   "model": "Lightning CityX XB12SX",

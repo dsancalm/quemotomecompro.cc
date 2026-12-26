@@ -373,7 +373,7 @@
    "topSpeedKmh": 245,
    "priceEur": 15257
   },
-  "registrations": 1660,
+  "registrations": 1676,
   "photo": {
    "file": "yamaha-fjr1300.webp",
    "author": "Rainmaker47",
@@ -428,12 +428,12 @@
    "topSpeedKmh": 245,
    "priceEur": 19998
   },
-  "registrations": 3525,
+  "registrations": 3528,
   "photo": {
-   "file": "yamaha-fjr1300.webp",
-   "author": "Rainmaker47",
+   "file": "yamaha-fjr1300-2006.webp",
+   "author": "Kevin.B",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_FJR1300AS.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200RT_%26_Yamaha_FJR1300,_douane_fran%C3%A7aise,_2018.jpg"
   },
   "sources": [
    {
@@ -705,6 +705,7 @@
   "model": "Lexam",
   "yearFrom": 2009,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 113.7,
@@ -1149,10 +1150,10 @@
   },
   "registrations": 650,
   "photo": {
-   "file": "yamaha-mt03.webp",
-   "author": "Retired electrician",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Yamaha_MT-03,_June_2025_01.jpg"
+   "file": "yamaha-mt03-2007.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Yamaha_-_MT-03_-_001.jpg"
   },
   "sources": [
    {
@@ -1277,12 +1278,12 @@
    "topSpeedKmh": 210,
    "priceEur": 10799
   },
-  "registrations": 1116,
+  "registrations": 1117,
   "photo": {
-   "file": "yamaha-tdm900.webp",
-   "author": "PekePON",
+   "file": "yamaha-tdm900-2002.webp",
+   "author": "Teherauto",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_TDM900_ABS_2008_Yamaha_Communication_Plaza.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_TDM900_2003_right_side_01.jpg"
   },
   "sources": [
    {
@@ -1516,6 +1517,7 @@
   "model": "TW225",
   "yearFrom": 2002,
   "yearTo": 2003,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 223,
@@ -1684,11 +1686,11 @@
   "brand": "Yamaha",
   "model": "WR250F",
   "yearFrom": 2001,
-  "yearTo": 2017,
+  "yearTo": 2018,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 250,
+   "displacementCc": 249,
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
@@ -1703,7 +1705,7 @@
    "topSpeedKmh": 130,
    "priceEur": 9799
   },
-  "registrations": 183,
+  "registrations": 367,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1836,7 +1838,7 @@
   "brand": "Yamaha",
   "model": "WR450F",
   "yearFrom": 2003,
-  "yearTo": 2012,
+  "yearTo": 2014,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1851,7 +1853,7 @@
    "topSpeedKmh": 140,
    "priceEur": 9999
   },
-  "registrations": 691,
+  "registrations": 734,
   "photo": {
    "file": "yamaha-wr450f.webp",
    "author": "Jamesm113",
@@ -1859,6 +1861,11 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
   },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -2888,10 +2895,10 @@
   ]
  },
  {
-  "id": "yamaha-yz250-2005",
+  "id": "yamaha-yz250-2003",
   "brand": "Yamaha",
   "model": "YZ250",
-  "yearFrom": 2005,
+  "yearFrom": 2003,
   "yearTo": 2008,
   "category": "cross",
   "fuel": "gasoline",
@@ -2899,11 +2906,10 @@
    "displacementCc": 249,
    "cylinders": 1,
    "finalDrive": "chain",
-   "powerKw": 42,
-   "weightKg": 113,
-   "wheelbaseMm": 1470
+   "weightKg": 117,
+   "wheelbaseMm": 1480
   },
-  "registrations": 10,
+  "registrations": 23,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -3120,10 +3126,10 @@
   },
   "registrations": 1129,
   "photo": {
-   "file": "yamaha-yzfr1.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+   "file": "yamaha-yzfr1-2007.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZF-R1_2008_left_Yamaha_Communication_Plaza.jpg"
   },
   "sources": [
    {
@@ -3263,10 +3269,10 @@
   },
   "registrations": 1260,
   "photo": {
-   "file": "yamaha-yzfr6.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+   "file": "yamaha-yzfr6-2003.webp",
+   "author": "Jdiaspatel at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R6_2005.JPG"
   },
   "sources": [
    {
@@ -3320,10 +3326,10 @@
   },
   "registrations": 1621,
   "photo": {
-   "file": "yamaha-yzfr6.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+   "file": "yamaha-yzfr6-2006.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R6_2007.jpg"
   },
   "sources": [
    {

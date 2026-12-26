@@ -4,28 +4,6 @@
   "brand": "AJP",
   "model": "PR3 125",
   "yearFrom": 2015,
-  "yearTo": 2017,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "weightKg": 110,
-   "wheelbaseMm": 1340
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "ajp-pr3-125-2019",
-  "brand": "AJP",
-  "model": "PR3 125",
-  "yearFrom": 2019,
   "yearTo": 2021,
   "category": "enduro",
   "fuel": "gasoline",
@@ -36,7 +14,7 @@
    "co2GKm": 45,
    "consumptionL100Km": 2
   },
-  "registrations": 17,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -82,20 +60,20 @@
   "brand": "AJP",
   "model": "PR4 125",
   "yearFrom": 2014,
-  "yearTo": 2020,
+  "yearTo": 2021,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "weightKg": 110,
-   "wheelbaseMm": 1380,
+   "weightKg": 105,
+   "wheelbaseMm": 1360,
    "co2GKm": 45,
    "consumptionL100Km": 2,
    "topSpeedKmh": 80,
    "priceEur": 3797
   },
-  "registrations": 11,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -136,31 +114,6 @@
   "brand": "AJP",
   "model": "PR4 240",
   "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 233,
-   "cylinders": 1,
-   "weightKg": 110,
-   "wheelbaseMm": 1340,
-   "topSpeedKmh": 80,
-   "priceEur": 4952
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ajp-pr4-240-2019",
-  "brand": "AJP",
-  "model": "PR4 240",
-  "yearFrom": 2019,
   "yearTo": 2021,
   "category": "enduro",
   "fuel": "gasoline",
@@ -171,10 +124,10 @@
    "wheelbaseMm": 1360,
    "co2GKm": 58,
    "consumptionL100Km": 2.5,
-   "topSpeedKmh": 90,
-   "priceEur": 4949
+   "topSpeedKmh": 80,
+   "priceEur": 4952
   },
-  "registrations": 14,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

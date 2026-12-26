@@ -155,6 +155,7 @@
   "model": "Viro 350",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 333,
@@ -208,6 +209,7 @@
   "model": "VRS 125",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -230,6 +232,7 @@
   "model": "VRT 125",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

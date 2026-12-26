@@ -5,6 +5,7 @@
   "model": "Canyon",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1330,

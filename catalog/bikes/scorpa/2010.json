@@ -28,7 +28,7 @@
   "brand": "Scorpa",
   "model": "300 cc",
   "yearFrom": 2015,
-  "yearTo": 2021,
+  "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -38,7 +38,7 @@
    "co2GKm": 68,
    "consumptionL100Km": 3
   },
-  "registrations": 46,
+  "registrations": 87,
   "photo": {
    "file": "scorpa-300cc.webp",
    "author": "Peprovira",

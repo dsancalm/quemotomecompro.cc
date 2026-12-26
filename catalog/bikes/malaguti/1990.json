@@ -5,6 +5,7 @@
   "model": "Ciak",
   "yearFrom": 1999,
   "yearTo": 2011,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "dryWeightKg": 120

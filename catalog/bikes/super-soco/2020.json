@@ -21,10 +21,10 @@
   ]
  },
  {
-  "id": "super-soco-cpx-2022",
+  "id": "super-soco-cpx-2021",
   "brand": "Super Soco",
   "model": "CPx",
-  "yearFrom": 2022,
+  "yearFrom": 2021,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
@@ -32,9 +32,9 @@
    "wheelbaseMm": 1366,
    "rangeKm": 137,
    "topSpeedKmh": 90,
-   "priceEur": 4905
+   "priceEur": 4320
   },
-  "registrations": 978,
+  "registrations": 1739,
   "photo": {
    "file": "supersoco-cpx.webp",
    "author": "Herodotptlomeu",
@@ -149,33 +149,6 @@
    "author": "Herodotptlomeu",
    "license": "CC-BY-SA-4.0",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Super_Soco_TC.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "super-soco-tc-max-2022",
-  "brand": "Super Soco",
-  "model": "TC Max",
-  "yearFrom": 2022,
-  "yearTo": 2026,
-  "category": "classic",
-  "fuel": "electric",
-  "specs": {
-   "wheelbaseMm": 1347,
-   "rangeKm": 92
-  },
-  "registrations": 672,
-  "photo": {
-   "file": "supersoco-tcmax.webp",
-   "author": "Sebleouf",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_-_Super_Soco_TC_Max_(sept_2023).jpg"
   },
   "sources": [
    {

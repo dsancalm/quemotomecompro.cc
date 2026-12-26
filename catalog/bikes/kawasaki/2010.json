@@ -259,55 +259,6 @@
   ]
  },
  {
-  "id": "kawasaki-klx450r-2011",
-  "brand": "Kawasaki",
-  "model": "KLX450R",
-  "yearFrom": 2011,
-  "yearTo": 2012,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "powerKw": 28,
-   "weightKg": 129,
-   "wheelbaseMm": 1480,
-   "priceEur": 7997
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-klx450r-2015",
-  "brand": "Kawasaki",
-  "model": "KLX450R",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "weightKg": 122,
-   "wheelbaseMm": 1480,
-   "co2GKm": 73,
-   "consumptionL100Km": 3.2
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "kawasaki-ninja-125-2018",
   "brand": "Kawasaki",
   "model": "Ninja 125",
@@ -688,10 +639,10 @@
   },
   "registrations": 301,
   "photo": {
-   "file": "kawasaki-ninjazx10r.webp",
-   "author": "オーバードライブ83",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Kawasaki_Ninja_ZX-10R_ABS_KRT_Edition_1000_(20251019).jpg"
+   "file": "kawasaki-ninjazx10r-2011.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Kawasaki_-_Ninja_ZX-10R_-_001.jpg"
   },
   "sources": [
    {
@@ -746,10 +697,10 @@
   },
   "registrations": 1062,
   "photo": {
-   "file": "kawasaki-ninjazx10r.webp",
-   "author": "オーバードライブ83",
+   "file": "kawasaki-ninjazx10r-2017.webp",
+   "author": "Thesupermat",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Kawasaki_Ninja_ZX-10R_ABS_KRT_Edition_1000_(20251019).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-10R_-_Mondial_de_l%27Automobile_de_Paris_2018_-_004.jpg"
   },
   "sources": [
    {
@@ -843,10 +794,10 @@
   },
   "registrations": 575,
   "photo": {
-   "file": "kawasaki-ninjazx6r.webp",
-   "author": "Kawasaki ninja 400",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+   "file": "kawasaki-ninjazx6r-2013.webp",
+   "author": "Ponpon026",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_636_ABS_2020.jpg"
   },
   "sources": [
    {
@@ -1027,10 +978,10 @@
   },
   "registrations": 10693,
   "photo": {
-   "file": "kawasaki-versys650.webp",
-   "author": "AVMOTO",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_650_EICMA_2024.jpg"
+   "file": "kawasaki-versys650-2015.webp",
+   "author": "Tugasan am",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_650_Rapid_Intervention_Motorcycle_(RIM)_in_Malaysia_National_Day_Parade_Day_Ipoh_2026.jpg"
   },
   "sources": [
    {
@@ -1414,10 +1365,10 @@
   },
   "registrations": 2233,
   "photo": {
-   "file": "kawasaki-z1000.webp",
-   "author": "PekePON",
+   "file": "kawasaki-z1000-2010.webp",
+   "author": "Dennis Bratland",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007TMS_kawasaki_Z1000.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Kawasaki_Z1000.JPG"
   },
   "sources": [
    {

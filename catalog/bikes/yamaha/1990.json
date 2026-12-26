@@ -305,6 +305,7 @@
   "model": "FZ600",
   "yearFrom": 1990,
   "yearTo": 1992,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 599,
@@ -688,6 +689,7 @@
   "model": "FZX750",
   "yearFrom": 1990,
   "yearTo": 1992,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 749,
@@ -718,6 +720,7 @@
   "model": "FZX750",
   "yearFrom": 1993,
   "yearTo": 1997,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 749,
@@ -1218,6 +1221,7 @@
   "model": "TDR125",
   "yearFrom": 1991,
   "yearTo": 2001,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -1916,10 +1920,10 @@
   },
   "registrations": 1643,
   "photo": {
-   "file": "yamaha-xj600sdiversion.webp",
-   "author": "Sven Pauli",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Yamaha_XJ600S_Diversion.jpg"
+   "file": "yamaha-xj600sdiversion-1991.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Yamaha_Diversion_600_(XJ600S).JPG"
   },
   "sources": [
    {
@@ -1966,6 +1970,7 @@
   "model": "XJ700",
   "yearFrom": 1990,
   "yearTo": 1991,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 696,
@@ -2077,7 +2082,7 @@
    "wheelbaseMm": 1520,
    "topSpeedKmh": 208
   },
-  "registrations": 2889,
+  "registrations": 2890,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2212,6 +2217,7 @@
   "model": "XS400",
   "yearFrom": 1990,
   "yearTo": 1993,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 399,
@@ -2277,48 +2283,6 @@
   "brand": "Yamaha",
   "model": "XT350",
   "yearFrom": 1990,
-  "yearTo": 1990,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 346,
-   "cylinders": 1,
-   "cooling": "air",
-   "finalDrive": "chain",
-   "powerKw": 23,
-   "weightKg": 138,
-   "wheelbaseMm": 1430
-  },
-  "registrations": 27,
-  "photo": {
-   "file": "yamaha-xt350.webp",
-   "author": "MKFI",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_350.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Yamaha XT 350",
-    "url": "https://fr.wikipedia.org/wiki/Yamaha_XT_350",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Yamaha XT 350",
-    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_350",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-xt350-1991",
-  "brand": "Yamaha",
-  "model": "XT350",
-  "yearFrom": 1991,
   "yearTo": 2000,
   "category": "enduro",
   "fuel": "gasoline",
@@ -2335,7 +2299,7 @@
    "tankL": 12,
    "topSpeedKmh": 135
   },
-  "registrations": 62,
+  "registrations": 89,
   "photo": {
    "file": "yamaha-xt350.webp",
    "author": "MKFI",
@@ -2371,7 +2335,6 @@
   "specs": {
    "displacementCc": 499,
    "cylinders": 1,
-   "powerKw": 43,
    "weightKg": 145,
    "wheelbaseMm": 1420
   },
@@ -3215,7 +3178,7 @@
    "tankL": 16,
    "topSpeedKmh": 155
   },
-  "registrations": 2510,
+  "registrations": 2511,
   "photo": {
    "file": "yamaha-xvs650dragstar.webp",
    "author": "Sven Boisen",
@@ -3340,6 +3303,7 @@
   "model": "Y125Z",
   "yearFrom": 1998,
   "yearTo": 2017,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124.3,
@@ -3503,6 +3467,7 @@
   "model": "YZF",
   "yearFrom": 1998,
   "yearTo": 2007,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 998,

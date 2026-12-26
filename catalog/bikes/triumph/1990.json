@@ -352,10 +352,10 @@
   },
   "registrations": 112,
   "photo": {
-   "file": "triumph-speedtriple.webp",
-   "author": "99spanners",
+   "file": "triumph-speedtriple-1994.webp",
+   "author": "Vauxford",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Triumph_Speed_Triple,_2019_Triumph_Scrambler_1200_XE_and_Triumph_TE-1_prototype.jpg"
   },
   "sources": [
    {
@@ -744,6 +744,7 @@
   "model": "Thunderbird 900 / Adventurer / Legend TT",
   "yearFrom": 1995,
   "yearTo": 1998,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 885,
@@ -768,6 +769,7 @@
   "model": "Thunderbird 900 / Adventurer / Legend TT",
   "yearFrom": 1999,
   "yearTo": 2001,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 885,

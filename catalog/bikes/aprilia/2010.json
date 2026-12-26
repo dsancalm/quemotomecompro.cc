@@ -65,43 +65,7 @@
   "brand": "Aprilia",
   "model": "Caponord 1200",
   "yearFrom": 2013,
-  "yearTo": 2014,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1197,
-   "cylinders": 2,
-   "powerKw": 92,
-   "weightKg": 287,
-   "wheelbaseMm": 1570,
-   "priceEur": 14989
-  },
-  "registrations": 4,
-  "photo": {
-   "file": "aprilia-caponord1200.webp",
-   "author": "San Andreas",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Caponord_1200_ABS_(2014).png"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "aprilia-caponord-1200-2015",
-  "brand": "Aprilia",
-  "model": "Caponord 1200",
-  "yearFrom": 2015,
-  "yearTo": 2018,
+  "yearTo": 2016,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -109,12 +73,11 @@
    "cylinders": 2,
    "powerKw": 92,
    "weightKg": 265,
-   "wheelbaseMm": 1555,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
-   "priceEur": 15219
+   "wheelbaseMm": 1560,
+   "topSpeedKmh": 240,
+   "priceEur": 15220
   },
-  "registrations": 24,
+  "registrations": 139,
   "photo": {
    "file": "aprilia-caponord1200.webp",
    "author": "San Andreas",
@@ -147,13 +110,13 @@
    "cylinders": 2,
    "powerKw": 92,
    "weightKg": 275,
-   "wheelbaseMm": 1575,
+   "wheelbaseMm": 1580,
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 240,
-   "priceEur": 18264
+   "priceEur": 16663
   },
-  "registrations": 23,
+  "registrations": 51,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -181,10 +144,10 @@
    "powerKw": 96,
    "weightKg": 223,
    "wheelbaseMm": 1530,
-   "topSpeedKmh": 230,
+   "topSpeedKmh": 220,
    "priceEur": 13990
   },
-  "registrations": 116,
+  "registrations": 148,
   "photo": {
    "file": "aprilia-dorsoduro1200.webp",
    "author": "Thesupermat",
@@ -238,10 +201,10 @@
   ]
  },
  {
-  "id": "aprilia-rs4-125-2012",
+  "id": "aprilia-rs4-125-2011",
   "brand": "Aprilia",
   "model": "RS4 125",
-  "yearFrom": 2012,
+  "yearFrom": 2011,
   "yearTo": 2022,
   "category": "sport",
   "fuel": "gasoline",
@@ -257,10 +220,10 @@
    "wheelbaseMm": 1353,
    "co2GKm": 63,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 80,
-   "priceEur": 2788
+   "topSpeedKmh": 110,
+   "priceEur": 4788
   },
-  "registrations": 242,
+  "registrations": 270,
   "photo": {
    "file": "aprilia-rs4125.webp",
    "author": "PrzemoSS",
@@ -634,7 +597,7 @@
    "topSpeedKmh": 215,
    "priceEur": 9445
   },
-  "registrations": 768,
+  "registrations": 888,
   "photo": {
    "file": "aprilia-shiver900.webp",
    "author": "Felfu",
@@ -713,22 +676,25 @@
   ]
  },
  {
-  "id": "aprilia-sr-max-300-2014",
+  "id": "aprilia-sr-max-300-2011",
   "brand": "Aprilia",
   "model": "SR Max 300",
-  "yearFrom": 2014,
+  "yearFrom": 2011,
   "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cylinders": 1,
    "powerKw": 16.1,
    "weightKg": 188,
    "wheelbaseMm": 1515,
    "co2GKm": 73,
-   "consumptionL100Km": 3.2
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 125,
+   "priceEur": 4898
   },
-  "registrations": 117,
+  "registrations": 198,
   "photo": {
    "file": "aprilia-srmax300.webp",
    "author": "建偉 甘",
@@ -740,6 +706,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -794,9 +765,9 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 194,
-   "priceEur": 10298
+   "priceEur": 10969
   },
-  "registrations": 77,
+  "registrations": 132,
   "photo": {
    "file": "aprilia-srv850.webp",
    "author": "Sporty76",
@@ -995,10 +966,10 @@
    "tankL": 18.5,
    "co2GKm": 170,
    "consumptionL100Km": 7.4,
-   "topSpeedKmh": 270,
-   "priceEur": 18695
+   "topSpeedKmh": 280,
+   "priceEur": 18698
   },
-  "registrations": 274,
+  "registrations": 380,
   "photo": {
    "file": "aprilia-tuonov4.webp",
    "author": "Saggittarius A",

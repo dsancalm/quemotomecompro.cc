@@ -1855,10 +1855,10 @@
   },
   "registrations": 1265,
   "photo": {
-   "file": "kawasaki-ninjazx6r.webp",
-   "author": "Kawasaki ninja 400",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+   "file": "kawasaki-ninjazx6r-1995.webp",
+   "author": "Sebastian6186",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_ZX600F_Heck_1995_1997.jpg"
   },
   "sources": [
    {
@@ -2517,6 +2517,7 @@
   "model": "VULCAN",
   "yearFrom": 1996,
   "yearTo": 2007,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1470,
@@ -2979,7 +2980,7 @@
    "wheelbaseMm": 1390,
    "tankL": 16
   },
-  "registrations": 467,
+  "registrations": 468,
   "photo": {
    "file": "kawasaki-zxr400.webp",
    "author": "de:Benutzer:Cover",

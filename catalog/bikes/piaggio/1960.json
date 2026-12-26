@@ -5,6 +5,7 @@
   "model": "Ciao",
   "yearFrom": 1967,
   "yearTo": 2006,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,

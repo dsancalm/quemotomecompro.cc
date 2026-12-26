@@ -1330,10 +1330,10 @@
   },
   "registrations": 685,
   "photo": {
-   "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "file": "harleydavidson-fatboy-2006.webp",
+   "author": "Dick Thompson",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Fat_Boy_2007.jpg"
   },
   "sources": [
    {
@@ -1370,11 +1370,36 @@
   ]
  },
  {
+  "id": "harley-davidson-flhtcse-2004",
+  "brand": "Harley-Davidson",
+  "model": "FLHTCSE",
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1690,
+   "cylinders": 2,
+   "powerKw": 70,
+   "weightKg": 364,
+   "wheelbaseMm": 1590
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-fxs-2000",
   "brand": "Harley-Davidson",
   "model": "FXS",
   "yearFrom": 2000,
   "yearTo": 2006,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
@@ -1412,10 +1437,10 @@
   },
   "registrations": 527,
   "photo": {
-   "file": "harleydavidson-heritagesoftailclassic.webp",
-   "author": "TaurusEmerald",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+   "file": "harleydavidson-heritagesoftailclassic-2006.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_FLSTC_Heritage_Softail_Classic_-_001.jpg"
   },
   "sources": [
    {
@@ -1708,7 +1733,7 @@
    "topSpeedKmh": 190,
    "priceEur": 11505
   },
-  "registrations": 297,
+  "registrations": 298,
   "photo": {
    "file": "harleydavidson-nightster.webp",
    "author": "Michael Barera",
@@ -1801,10 +1826,10 @@
   },
   "registrations": 8,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
-   "author": "TaurusEmerald",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "file": "harleydavidson-roadking-2002.webp",
+   "author": "CALChux",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Harley-Davidson_Road_King_%E2%80%9CLa_Vida_Loca%E2%80%9D_(54381384690).jpg"
   },
   "sources": [
    {
@@ -1831,10 +1856,10 @@
   },
   "registrations": 8,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
+   "file": "harleydavidson-roadking-2006.webp",
    "author": "TaurusEmerald",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Harley-Davidson_Road_King_%22La_Charra%22_Petersen_Automotive_Museum.jpg"
   },
   "sources": [
    {
@@ -3083,10 +3108,10 @@
   },
   "registrations": 1124,
   "photo": {
-   "file": "harleydavidson-streetbob.webp",
-   "author": "GunnerVV",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Bob_2007.jpg"
+   "file": "harleydavidson-streetbob-2006.webp",
+   "author": "Mattsmith569",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Harley_Davidson_Street_Bob.jpg"
   },
   "sources": [
    {
@@ -3183,10 +3208,10 @@
   },
   "registrations": 405,
   "photo": {
-   "file": "harleydavidson-streetglide.webp",
-   "author": "Chris Woodrich",
+   "file": "harleydavidson-streetglide-2009.webp",
+   "author": "Thesupermat",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_RM_Sotheby%E2%80%99s_2018_-_Harley-Davidson_FLHXXX_street_glide_trike_-_2010_-_002.jpg"
   },
   "sources": [
    {

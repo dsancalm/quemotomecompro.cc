@@ -55,6 +55,7 @@
   "model": "S2A",
   "yearFrom": 2003,
   "yearTo": 2012,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 100,

@@ -998,10 +998,10 @@
   },
   "registrations": 735,
   "photo": {
-   "file": "honda-cbr125r.webp",
-   "author": "Eddiehimself at English Wikipedia",
-   "license": "CC-BY-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Honda_CBR125R.JPG"
+   "file": "honda-cbr125r-2011.webp",
+   "author": "jason warren from Ashford, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_orange_and_gray_Honda_CBR125R_at_EICMA.jpg"
   },
   "sources": [
    {
@@ -1536,64 +1536,6 @@
   ]
  },
  {
-  "id": "honda-cota-4rt-2015",
-  "brand": "Honda",
-  "model": "Cota 4RT",
-  "yearFrom": 2015,
-  "yearTo": 2017,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 259,
-   "weightKg": 80,
-   "wheelbaseMm": 1320,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
-  },
-  "registrations": 25,
-  "photo": {
-   "file": "honda-cota4rt.webp",
-   "author": "TTTNIS",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Cota_4RT.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-cota-4rt-2015-288cc",
-  "brand": "Honda",
-  "model": "Cota 4RT",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 288,
-   "weightKg": 80,
-   "wheelbaseMm": 1320
-  },
-  "registrations": 3,
-  "photo": {
-   "file": "honda-cota4rt.webp",
-   "author": "TTTNIS",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Cota_4RT.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "honda-crf-450-2011",
   "brand": "Honda",
   "model": "CRF 450",
@@ -2049,78 +1991,6 @@
    {
     "name": "Wikipedia (en): Honda CRF450L",
     "url": "https://en.wikipedia.org/wiki/Honda_CRF450L",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-crf450r-2010",
-  "brand": "Honda",
-  "model": "CRF450R",
-  "yearFrom": 2010,
-  "yearTo": 2010,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "powerKw": 41,
-   "weightKg": 116,
-   "wheelbaseMm": 1490
-  },
-  "registrations": 10,
-  "photo": {
-   "file": "honda-crf450r.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CRF_450R_-_001.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CRF450R",
-    "url": "https://en.wikipedia.org/wiki/Honda_CRF450R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-crf450r-2011",
-  "brand": "Honda",
-  "model": "CRF450R",
-  "yearFrom": 2011,
-  "yearTo": 2011,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "weightKg": 116,
-   "wheelbaseMm": 1500,
-   "priceEur": 7990
-  },
-  "registrations": 8,
-  "photo": {
-   "file": "honda-crf450r.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CRF_450R_-_001.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CRF450R",
-    "url": "https://en.wikipedia.org/wiki/Honda_CRF450R",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -3680,6 +3550,7 @@
   "model": "Super Cub 125",
   "yearFrom": 2018,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -4217,6 +4088,7 @@
   "model": "Winner",
   "yearFrom": 2016,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149.16,

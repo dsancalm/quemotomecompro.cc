@@ -17,9 +17,9 @@
    "co2GKm": 67,
    "consumptionL100Km": 2.9,
    "topSpeedKmh": 99,
-   "priceEur": 5256
+   "priceEur": 5249
   },
-  "registrations": 414,
+  "registrations": 967,
   "photo": {
    "file": "rieju-aventura125.webp",
    "author": "MotorideSA",
@@ -64,7 +64,7 @@
    "topSpeedKmh": 110,
    "priceEur": 9451
   },
-  "registrations": 491,
+  "registrations": 492,
   "photo": {
    "file": "rieju-aventura500.webp",
    "author": "ADVrache155",
@@ -95,6 +95,7 @@
   "model": "Coaster 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -119,6 +120,7 @@
   "model": "Coaster 407",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 385,
@@ -165,6 +167,84 @@
   ]
  },
  {
+  "id": "rieju-marathon-125-2022",
+  "brand": "Rieju",
+  "model": "Marathon 125",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.7,
+   "weightKg": 121,
+   "seatHeightMm": 896,
+   "wheelbaseMm": 1405,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 99,
+   "priceEur": 5958
+  },
+  "registrations": 497,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/marathon-125-pro",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "rieju-marathon-125-2025",
+  "brand": "Rieju",
+  "model": "Marathon 125",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 10.5,
+   "weightKg": 121,
+   "seatHeightMm": 876,
+   "wheelbaseMm": 1405,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
+   "topSpeedKmh": 99,
+   "priceEur": 4749
+  },
+  "registrations": 1031,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/marathon-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
   "id": "rieju-mr-2020",
   "brand": "Rieju",
   "model": "MR",
@@ -183,7 +263,7 @@
    "topSpeedKmh": 83,
    "priceEur": 9951
   },
-  "registrations": 864,
+  "registrations": 865,
   "photo": {
    "file": "rieju-mr.webp",
    "author": "MotorideSA",
@@ -324,9 +404,9 @@
    "co2GKm": 88,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 83,
-   "priceEur": 7937
+   "priceEur": 8367
   },
-  "registrations": 84,
+  "registrations": 116,
   "photo": {
    "file": "rieju-mr300.webp",
    "author": "802xr",
@@ -397,6 +477,7 @@
   "model": "NKX 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -482,6 +563,51 @@
   ]
  },
  {
+  "id": "rieju-tango-125-2022",
+  "brand": "Rieju",
+  "model": "Tango 125",
+  "yearFrom": 2022,
+  "yearTo": 2024,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10.5,
+   "weightKg": 109,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1330,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
+   "topSpeedKmh": 90,
+   "priceEur": 3949
+  },
+  "registrations": 780,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/tango-125",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
   "id": "rieju-x-over-125-2026",
   "brand": "Rieju",
   "model": "X-Over 125",
@@ -553,7 +679,7 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2
   },
-  "registrations": 52,
+  "registrations": 182,
   "photo": {
    "file": "rieju-xplora557.webp",
    "author": "ADVrache155",
@@ -609,7 +735,7 @@
    "co2GKm": 111,
    "consumptionL100Km": 4.8
   },
-  "registrations": 120,
+  "registrations": 151,
   "photo": {
    "file": "rieju-xplora707.webp",
    "author": "MotorideSA",

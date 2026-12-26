@@ -113,10 +113,10 @@
   ]
  },
  {
-  "id": "piaggio-beverly-350-2014",
+  "id": "piaggio-beverly-350-2012",
   "brand": "Piaggio",
   "model": "Beverly 350",
-  "yearFrom": 2014,
+  "yearFrom": 2012,
   "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
@@ -128,9 +128,9 @@
    "seatHeightMm": 795,
    "wheelbaseMm": 1560,
    "topSpeedKmh": 138,
-   "priceEur": 6090
+   "priceEur": 5799
   },
-  "registrations": 1044,
+  "registrations": 1446,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -169,7 +169,7 @@
    "topSpeedKmh": 138,
    "priceEur": 6279
   },
-  "registrations": 3072,
+  "registrations": 3080,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -820,27 +820,35 @@
   ]
  },
  {
-  "id": "piaggio-x10-500-2015",
+  "id": "piaggio-x10-500-2012",
   "brand": "Piaggio",
   "model": "X10 500",
-  "yearFrom": 2015,
+  "yearFrom": 2012,
   "yearTo": 2019,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 493,
+   "cylinders": 1,
    "powerKw": 30,
    "weightKg": 242,
    "wheelbaseMm": 1640,
    "co2GKm": 96,
-   "consumptionL100Km": 4.2
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 150,
+   "priceEur": 8499
   },
-  "registrations": 52,
+  "registrations": 93,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },

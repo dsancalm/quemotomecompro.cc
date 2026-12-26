@@ -556,7 +556,7 @@
    "topSpeedKmh": 227,
    "priceEur": 7374
   },
-  "registrations": 382,
+  "registrations": 383,
   "photo": {
    "file": "honda-cb600fhornet.webp",
    "author": "Nacka78",
@@ -630,7 +630,7 @@
    "wheelbaseMm": 1500,
    "topSpeedKmh": 251
   },
-  "registrations": 591,
+  "registrations": 592,
   "photo": {
    "file": "honda-cbr1000f.webp",
    "author": "Mr.choppers",
@@ -1059,10 +1059,10 @@
   },
   "registrations": 1419,
   "photo": {
-   "file": "honda-cbr900rrfireblade.webp",
+   "file": "honda-cbr900rrfireblade-1992.webp",
    "author": "PekePON ( talk )",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR900RR_Fireblade_1992,jpg.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR900RR_Fireblade_1992_cropped.jpg"
   },
   "sources": [
    {
@@ -1103,7 +1103,7 @@
    "tankL": 18,
    "topSpeedKmh": 268
   },
-  "registrations": 1411,
+  "registrations": 1412,
   "photo": {
    "file": "honda-cbr900rrfireblade.webp",
    "author": "PekePON ( talk )",
@@ -1134,6 +1134,7 @@
   "model": "CBX 250 SH",
   "yearFrom": 1990,
   "yearTo": 1991,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
@@ -1365,30 +1366,6 @@
   "brand": "Honda",
   "model": "CR125R",
   "yearFrom": 1990,
-  "yearTo": 1992,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 19,
-   "weightKg": 102,
-   "wheelbaseMm": 1450
-  },
-  "registrations": 11,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "honda-cr125r-1993",
-  "brand": "Honda",
-  "model": "CR125R",
-  "yearFrom": 1993,
   "yearTo": 2003,
   "category": "cross",
   "fuel": "gasoline",
@@ -1398,7 +1375,7 @@
    "weightKg": 102,
    "wheelbaseMm": 1450
   },
-  "registrations": 29,
+  "registrations": 40,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1412,88 +1389,6 @@
   "brand": "Honda",
   "model": "CR250R",
   "yearFrom": 1990,
-  "yearTo": 1991,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 117,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 73,
-  "photo": {
-   "file": "honda-cr250r.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CR250R",
-    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Honda CR 250 R",
-    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-cr250r-1992",
-  "brand": "Honda",
-  "model": "CR250R",
-  "yearFrom": 1992,
-  "yearTo": 1996,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 117,
-   "wheelbaseMm": 1490
-  },
-  "registrations": 228,
-  "photo": {
-   "file": "honda-cr250r.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CR250R",
-    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Honda CR 250 R",
-    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-cr250r-1997",
-  "brand": "Honda",
-  "model": "CR250R",
-  "yearFrom": 1997,
   "yearTo": 2004,
   "category": "cross",
   "fuel": "gasoline",
@@ -1503,10 +1398,13 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "weightKg": 117,
+   "dryWeightKg": 97,
+   "seatHeightMm": 942,
    "wheelbaseMm": 1490,
+   "tankL": 7.6,
    "topSpeedKmh": 110
   },
-  "registrations": 238,
+  "registrations": 539,
   "photo": {
    "file": "honda-cr250r.webp",
    "author": "Rainmaker47",
@@ -2031,6 +1929,7 @@
   "model": "Gyro Canopy",
   "yearFrom": 1990,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -2141,6 +2040,7 @@
   "model": "MTX80R",
   "yearFrom": 1990,
   "yearTo": 1991,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 79,
@@ -2484,7 +2384,6 @@
    "cylinders": 2,
    "engineLayout": "v",
    "finalDrive": "chain",
-   "powerKw": 60,
    "weightKg": 191,
    "wheelbaseMm": 1440
   },
@@ -2972,6 +2871,7 @@
   "model": "SFX50",
   "yearFrom": 1995,
   "yearTo": 2004,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -2995,6 +2895,7 @@
   "model": "SH50",
   "yearFrom": 1996,
   "yearTo": 2003,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "dryWeightKg": 84,
@@ -3349,7 +3250,6 @@
   "specs": {
    "displacementCc": 748,
    "cylinders": 4,
-   "powerKw": 79,
    "weightKg": 251,
    "wheelbaseMm": 1660,
    "topSpeedKmh": 204
@@ -3584,7 +3484,7 @@
    "topSpeedKmh": 244,
    "priceEur": 13304
   },
-  "registrations": 4195,
+  "registrations": 4196,
   "photo": {
    "file": "honda-vfr800f.webp",
    "author": "Arrivisto",
@@ -3865,6 +3765,7 @@
   "model": "VT250C",
   "yearFrom": 1994,
   "yearTo": 2003,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 250,
@@ -3917,6 +3818,7 @@
   "model": "VT500FT Ascot",
   "yearFrom": 1990,
   "yearTo": 1990,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 498,
@@ -4246,6 +4148,7 @@
   "model": "Wave series",
   "yearFrom": 1995,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -4691,7 +4594,7 @@
   "brand": "Honda",
   "model": "XR600R",
   "yearFrom": 1990,
-  "yearTo": 1991,
+  "yearTo": 1997,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -4701,36 +4604,7 @@
    "wheelbaseMm": 1460,
    "topSpeedKmh": 126
   },
-  "registrations": 255,
-  "photo": {
-   "file": "honda-xr600r.webp",
-   "author": "802xr",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XR600R.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "honda-xr600r-1992",
-  "brand": "Honda",
-  "model": "XR600R",
-  "yearFrom": 1992,
-  "yearTo": 1997,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 591,
-   "cylinders": 1,
-   "weightKg": 135,
-   "wheelbaseMm": 1460
-  },
-  "registrations": 254,
+  "registrations": 509,
   "photo": {
    "file": "honda-xr600r.webp",
    "author": "802xr",
@@ -4831,7 +4705,7 @@
    "tankL": 23,
    "topSpeedKmh": 174
   },
-  "registrations": 969,
+  "registrations": 970,
   "photo": {
    "file": "honda-xrv750africatwin.webp",
    "author": "order_242 from Chile",

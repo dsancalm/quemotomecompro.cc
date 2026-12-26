@@ -5,6 +5,7 @@
   "model": "BCN",
   "yearFrom": 2016,
   "yearTo": 2019,
+  "category": "naked",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1450,
@@ -37,6 +38,7 @@
   "model": "MOTORBIKES",
   "yearFrom": 2019,
   "yearTo": 2021,
+  "category": "naked",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1450,

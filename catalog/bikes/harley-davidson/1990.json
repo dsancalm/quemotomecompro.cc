@@ -813,7 +813,7 @@
    "wheelbaseMm": 1630,
    "topSpeedKmh": 158
   },
-  "registrations": 1559,
+  "registrations": 1561,
   "photo": {
    "file": "harleydavidson-heritagesoftailclassic.webp",
    "author": "TaurusEmerald",
@@ -1139,6 +1139,7 @@
   "model": "MT350",
   "yearFrom": 1993,
   "yearTo": 1997,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 349,
@@ -1264,10 +1265,10 @@
   },
   "registrations": 536,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
+   "file": "harleydavidson-roadking-1994.webp",
    "author": "TaurusEmerald",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Harley-Davidson_Road_King_%22La_Charra%22_Petersen_Automotive_Museum.jpg"
   },
   "sources": [
    {
@@ -1296,10 +1297,10 @@
   },
   "registrations": 706,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
+   "file": "harleydavidson-roadking-1998.webp",
    "author": "TaurusEmerald",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Harley-Davidson_Road_King_%22La_Charra%22_Petersen_Automotive_Museum.jpg"
   },
   "sources": [
    {
@@ -2125,7 +2126,7 @@
    "weightKg": 294,
    "wheelbaseMm": 1650
   },
-  "registrations": 140,
+  "registrations": 144,
   "sources": [
    {
     "name": "RDW Open Data",

@@ -5,6 +5,7 @@
   "model": "CB450DX-K",
   "yearFrom": 1989,
   "yearTo": 1992,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 447,
@@ -136,6 +137,7 @@
   "model": "Gyro UP",
   "yearFrom": 1985,
   "yearTo": 2008,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -164,6 +166,7 @@
   "model": "Gyro X",
   "yearFrom": 1982,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -240,6 +243,7 @@
   "model": "SH50 H and K models",
   "yearFrom": 1984,
   "yearTo": 1996,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -263,6 +267,7 @@
   "model": "XR100R",
   "yearFrom": 1985,
   "yearTo": 2005,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 99,

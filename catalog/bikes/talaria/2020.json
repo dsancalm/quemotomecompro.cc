@@ -5,6 +5,7 @@
   "model": "KOMODO",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1380,
@@ -52,6 +53,7 @@
   "model": "TL4000YE-A",
   "yearFrom": 2024,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1250,
@@ -72,6 +74,7 @@
   "model": "XXX",
   "yearFrom": 2024,
   "yearTo": 2025,
+  "category": "enduro",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1250,

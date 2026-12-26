@@ -27,6 +27,7 @@
   "model": "501",
   "yearFrom": 2001,
   "yearTo": 2005,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 501,
@@ -102,7 +103,7 @@
   "brand": "Husaberg",
   "model": "FE 450",
   "yearFrom": 2006,
-  "yearTo": 2007,
+  "yearTo": 2008,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -111,36 +112,7 @@
    "weightKg": 128,
    "wheelbaseMm": 1520
   },
-  "registrations": 34,
-  "photo": {
-   "file": "husaberg-fe450.webp",
-   "author": "Sonia Fantoli",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husaberg-fe-450-2008",
-  "brand": "Husaberg",
-  "model": "FE 450",
-  "yearFrom": 2008,
-  "yearTo": 2008,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 128,
-   "wheelbaseMm": 1510
-  },
-  "registrations": 9,
+  "registrations": 43,
   "photo": {
    "file": "husaberg-fe450.webp",
    "author": "Sonia Fantoli",
@@ -160,7 +132,7 @@
   "brand": "Husaberg",
   "model": "FE 450",
   "yearFrom": 2009,
-  "yearTo": 2011,
+  "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -171,7 +143,7 @@
    "topSpeedKmh": 90,
    "priceEur": 10450
   },
-  "registrations": 68,
+  "registrations": 126,
   "photo": {
    "file": "husaberg-fe450.webp",
    "author": "Sonia Fantoli",
@@ -179,6 +151,11 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
   },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",

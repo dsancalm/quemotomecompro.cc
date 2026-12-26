@@ -259,7 +259,7 @@ export const honda: ModelRules = {
     [/^XR ?(250|400|600) ?R/, 'XR$1R', 'enduro'],
     [/^XL ?600 ?(R|L)M?/, 'XL600$1', 'enduro'],
     [/^TLR ?200/, 'TLR200', 'trial'],
-    [/^COTA 4 ?RT/, 'Cota 4RT', 'trial'],
+    [/^COTA 4 ?RT/, 'Montesa Cota 4RT', 'trial'],
   ],
   Montesa: [
     [/^COTA 4 ?RT (260|30[01]) ?(RR)?/, 'Cota 4RT $1$2', 'trial'],

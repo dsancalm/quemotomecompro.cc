@@ -34,6 +34,7 @@
   "model": "Splendor",
   "yearFrom": 1994,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 97.2,

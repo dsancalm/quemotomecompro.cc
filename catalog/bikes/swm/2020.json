@@ -55,6 +55,7 @@
   "model": "Hoku 400",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 401,
@@ -290,6 +291,7 @@
   "model": "Venturo 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

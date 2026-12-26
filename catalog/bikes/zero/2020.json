@@ -191,6 +191,7 @@
   "model": "XE",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1365,

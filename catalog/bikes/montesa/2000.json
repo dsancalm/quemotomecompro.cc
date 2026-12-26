@@ -4,7 +4,7 @@
   "brand": "Montesa",
   "model": "Cota 4RT",
   "yearFrom": 2004,
-  "yearTo": 2020,
+  "yearTo": 2014,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -15,7 +15,7 @@
    "topSpeedKmh": 80,
    "priceEur": 8650
   },
-  "registrations": 33,
+  "registrations": 17,
   "photo": {
    "file": "montesa-cota4rt.webp",
    "author": "m.caimary",

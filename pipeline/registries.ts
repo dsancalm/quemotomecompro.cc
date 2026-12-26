@@ -102,5 +102,11 @@ export async function updateRegistries({
         complete: true,
       }));
   };
-  await Promise.all([updateDgt(), updateRdw()]);
+  // Que uno falle no deja al otro a medias.
+  const results = await Promise.allSettled([updateDgt(), updateRdw()]);
+  const errors = results.flatMap((result) =>
+    result.status === 'rejected' ? [result.reason] : [],
+  );
+  if (errors.length)
+    throw new Error(errors.map(({ message }) => message).join('; '));
 }

@@ -154,6 +154,7 @@
   "model": "Monte 125",
   "yearFrom": 2020,
   "yearTo": 2021,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,

@@ -1,52 +1,5 @@
 [
  {
-  "id": "piaggio-csm-1994",
-  "brand": "Piaggio",
-  "model": "CSM",
-  "yearFrom": 1994,
-  "yearTo": 1995,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 10,
-   "weightKg": 105,
-   "wheelbaseMm": 1200
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "piaggio-csm-1996",
-  "brand": "Piaggio",
-  "model": "CSM",
-  "yearFrom": 1996,
-  "yearTo": 1998,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 10,
-   "weightKg": 107,
-   "wheelbaseMm": 1260,
-   "topSpeedKmh": 99
-  },
-  "registrations": 22,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "piaggio-free-1992",
   "brand": "Piaggio",
   "model": "Free",
@@ -526,7 +479,7 @@
    "wheelbaseMm": 1250,
    "topSpeedKmh": 99
   },
-  "registrations": 637,
+  "registrations": 670,
   "sources": [
    {
     "name": "RDW Open Data",

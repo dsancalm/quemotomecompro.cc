@@ -1,22 +1,28 @@
 [
  {
-  "id": "sym-av12w-2008",
+  "id": "sym-citycom-300-2008",
   "brand": "SYM",
-  "model": "AV12W",
+  "model": "Citycom 300",
   "yearFrom": 2008,
-  "yearTo": 2014,
+  "yearTo": 2015,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 125,
+   "displacementCc": 264,
    "cylinders": 1,
-   "powerKw": 6,
-   "weightKg": 109,
-   "wheelbaseMm": 1330,
-   "topSpeedKmh": 91,
-   "priceEur": 1999
+   "powerKw": 17,
+   "weightKg": 182,
+   "wheelbaseMm": 1510,
+   "topSpeedKmh": 128,
+   "priceEur": 4729
   },
-  "registrations": 19,
+  "registrations": 40,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -25,11 +31,12 @@
   ]
  },
  {
-  "id": "sym-aw12w-2008",
+  "id": "sym-fiddle-ii-125-2008",
   "brand": "SYM",
-  "model": "AW12W",
+  "model": "Fiddle II 125",
   "yearFrom": 2008,
-  "yearTo": 2014,
+  "yearTo": 2017,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -40,8 +47,13 @@
    "topSpeedKmh": 91,
    "priceEur": 1286
   },
-  "registrations": 14,
+  "registrations": 22,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -54,7 +66,7 @@
   "brand": "SYM",
   "model": "GTS 250",
   "yearFrom": 2005,
-  "yearTo": 2012,
+  "yearTo": 2008,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -62,10 +74,35 @@
    "cylinders": 1,
    "powerKw": 16,
    "weightKg": 178,
-   "wheelbaseMm": 1500,
-   "priceEur": 4497
+   "wheelbaseMm": 1500
   },
-  "registrations": 19,
+  "registrations": 16,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-gts-250-2009",
+  "brand": "SYM",
+  "model": "GTS 250",
+  "yearFrom": 2009,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 251,
+   "cylinders": 1,
+   "powerKw": 17,
+   "weightKg": 190,
+   "wheelbaseMm": 1500,
+   "topSpeedKmh": 128,
+   "priceEur": 4729
+  },
+  "registrations": 21,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -107,6 +144,7 @@
   "model": "LA15W",
   "yearFrom": 2005,
   "yearTo": 2011,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 172,
@@ -117,56 +155,6 @@
    "priceEur": 3879
   },
   "registrations": 26,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sym-lh30w-2008",
-  "brand": "SYM",
-  "model": "LH30W",
-  "yearFrom": 2008,
-  "yearTo": 2013,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 264,
-   "cylinders": 1,
-   "powerKw": 17,
-   "weightKg": 182,
-   "wheelbaseMm": 1510,
-   "topSpeedKmh": 128,
-   "priceEur": 4729
-  },
-  "registrations": 23,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sym-lm25-2009",
-  "brand": "SYM",
-  "model": "LM25",
-  "yearFrom": 2009,
-  "yearTo": 2013,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 251,
-   "cylinders": 1,
-   "powerKw": 17,
-   "weightKg": 190,
-   "wheelbaseMm": 1500,
-   "topSpeedKmh": 128,
-   "priceEur": 4729
-  },
-  "registrations": 18,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -193,6 +181,37 @@
    "priceEur": 2299
   },
   "registrations": 74,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-symply-ii-125-2008",
+  "brand": "SYM",
+  "model": "Symply II 125",
+  "yearFrom": 2008,
+  "yearTo": 2017,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 6,
+   "weightKg": 109,
+   "wheelbaseMm": 1330,
+   "topSpeedKmh": 91,
+   "priceEur": 1999
+  },
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

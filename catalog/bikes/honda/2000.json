@@ -79,6 +79,7 @@
   "model": "Ape 100",
   "yearFrom": 2002,
   "yearTo": 2005,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 99,
@@ -132,6 +133,7 @@
   "model": "Big Ruckus",
   "yearFrom": 2004,
   "yearTo": 2007,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
@@ -508,10 +510,10 @@
   },
   "registrations": 2255,
   "photo": {
-   "file": "honda-cb600fhornet.webp",
-   "author": "Nacka78",
+   "file": "honda-cb600fhornet-2000.webp",
+   "author": "Arpingstone",
    "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB600F_Hornet_1998_PC34.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Year2000.honda.cb600f.hornet.arp.jpg"
   },
   "sources": [
    {
@@ -560,10 +562,10 @@
   },
   "registrations": 1394,
   "photo": {
-   "file": "honda-cb600fhornet.webp",
-   "author": "Nacka78",
-   "license": "PDM-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB600F_Hornet_1998_PC34.jpg"
+   "file": "honda-cb600fhornet-2007.webp",
+   "author": "B.H. Dhiaeddine",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_cb600f_hornet_model_2012,_Audi_A3_model_2010.jpg"
   },
   "sources": [
    {
@@ -1207,10 +1209,10 @@
   },
   "registrations": 161,
   "photo": {
-   "file": "honda-cbr125r.webp",
-   "author": "Eddiehimself at English Wikipedia",
-   "license": "CC-BY-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Honda_CBR125R.JPG"
+   "file": "honda-cbr125r-2004.webp",
+   "author": "Maxquijano ( talk )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_cbr125r_2008.jpg"
   },
   "sources": [
    {
@@ -1292,10 +1294,10 @@
   },
   "registrations": 2093,
   "photo": {
-   "file": "honda-cbr600rr.webp",
-   "author": "Heselnut",
+   "file": "honda-cbr600rr-2003.webp",
+   "author": "Rikita",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Honda_CBR_600_RR.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR600RR_2006_WSS.jpg"
   },
   "sources": [
    {
@@ -1346,10 +1348,10 @@
   },
   "registrations": 633,
   "photo": {
-   "file": "honda-cbr600rr.webp",
-   "author": "Heselnut",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Honda_CBR_600_RR.jpg"
+   "file": "honda-cbr600rr-2007.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_CBR600RR_2007TMCS.jpg"
   },
   "sources": [
    {
@@ -1553,48 +1555,6 @@
   ]
  },
  {
-  "id": "honda-cr250r-2005",
-  "brand": "Honda",
-  "model": "CR250R",
-  "yearFrom": 2005,
-  "yearTo": 2006,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 43,
-   "weightKg": 110,
-   "wheelbaseMm": 1490
-  },
-  "registrations": 9,
-  "photo": {
-   "file": "honda-cr250r.webp",
-   "author": "Rainmaker47",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CR250R",
-    "url": "https://en.wikipedia.org/wiki/Honda_CR250R",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (de): Honda CR 250 R",
-    "url": "https://de.wikipedia.org/wiki/Honda_CR_250_R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "honda-crf-250-2004",
   "brand": "Honda",
   "model": "CRF 250",
@@ -1687,6 +1647,7 @@
   "model": "CRF150F",
   "yearFrom": 2003,
   "yearTo": 2017,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 156,
@@ -1800,7 +1761,7 @@
   "brand": "Honda",
   "model": "CRF250X",
   "yearFrom": 2008,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1808,10 +1769,10 @@
    "cylinders": 1,
    "powerKw": 17,
    "weightKg": 116,
-   "wheelbaseMm": 1481,
+   "wheelbaseMm": 1480,
    "priceEur": 6129
   },
-  "registrations": 22,
+  "registrations": 24,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1903,7 +1864,7 @@
   "brand": "Honda",
   "model": "CRF450R",
   "yearFrom": 2006,
-  "yearTo": 2009,
+  "yearTo": 2011,
   "category": "cross",
   "fuel": "gasoline",
   "specs": {
@@ -1914,9 +1875,10 @@
    "weightKg": 115,
    "dryWeightKg": 99,
    "seatHeightMm": 955,
-   "wheelbaseMm": 1500
+   "wheelbaseMm": 1500,
+   "priceEur": 7990
   },
-  "registrations": 103,
+  "registrations": 121,
   "photo": {
    "file": "honda-crf450r.webp",
    "author": "Thesupermat",
@@ -2474,6 +2436,7 @@
   "model": "Innova 125",
   "yearFrom": 2003,
   "yearTo": 2016,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -2862,10 +2825,10 @@
   },
   "registrations": 38,
   "photo": {
-   "file": "honda-sh125i.webp",
-   "author": "Corvettec6r",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_in_Fisciano.jpg"
+   "file": "honda-sh125i-2003.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH125i_2009.JPG"
   },
   "sources": [
    {
@@ -3932,6 +3895,7 @@
   "model": "XRM",
   "yearFrom": 2001,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

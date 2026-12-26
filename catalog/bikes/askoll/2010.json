@@ -52,14 +52,14 @@
   "brand": "Askoll",
   "model": "eSpro 70",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2025,
   "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1245,
    "rangeKm": 96
   },
-  "registrations": 126,
+  "registrations": 133,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

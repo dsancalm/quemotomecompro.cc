@@ -53,6 +53,7 @@
   "model": "HJ125T-5B",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -77,6 +78,7 @@
   "model": "ISLAND",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -107,6 +109,7 @@
   "model": "LB150T-2A",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 150,
@@ -131,6 +134,7 @@
   "model": "MECHA",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -185,6 +189,7 @@
   "model": "VELOCITY",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

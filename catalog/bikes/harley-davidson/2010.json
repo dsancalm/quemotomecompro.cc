@@ -427,6 +427,31 @@
   ]
  },
  {
+  "id": "harley-davidson-cvo-softail-convertible-2010",
+  "brand": "Harley-Davidson",
+  "model": "CVO Softail Convertible",
+  "yearFrom": 2010,
+  "yearTo": 2010,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1801,
+   "cylinders": 2,
+   "powerKw": 58,
+   "weightKg": 348,
+   "wheelbaseMm": 1640,
+   "priceEur": 33895
+  },
+  "registrations": 11,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-cvo-softail-convertible-2011",
   "brand": "Harley-Davidson",
   "model": "CVO Softail Convertible",
@@ -861,6 +886,32 @@
   ]
  },
  {
+  "id": "harley-davidson-electra-glide-ultra-classic-2017",
+  "brand": "Harley-Davidson",
+  "model": "Electra Glide Ultra Classic",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1746,
+   "cylinders": 2,
+   "powerKw": 69,
+   "weightKg": 394,
+   "wheelbaseMm": 1630,
+   "topSpeedKmh": 200,
+   "priceEur": 29104
+  },
+  "registrations": 17,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "harley-davidson-fat-bob-114-2017",
   "brand": "Harley-Davidson",
   "model": "Fat Bob 114",
@@ -1055,10 +1106,10 @@
   },
   "registrations": 11,
   "photo": {
-   "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
+   "file": "harleydavidson-fatboy-2017.webp",
+   "author": "Nitot",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
   },
   "sources": [
    {
@@ -1094,10 +1145,10 @@
   },
   "registrations": 121,
   "photo": {
-   "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
+   "file": "harleydavidson-fatboy-2017.webp",
+   "author": "Nitot",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
   },
   "sources": [
    {
@@ -1277,6 +1328,7 @@
   "model": "FLH",
   "yearFrom": 2013,
   "yearTo": 2023,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1688,
@@ -1379,6 +1431,7 @@
   "model": "Freewheeler",
   "yearFrom": 2016,
   "yearTo": 2018,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1745,
@@ -1425,6 +1478,7 @@
   "model": "Freewheeler",
   "yearFrom": 2019,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
@@ -2358,10 +2412,10 @@
   },
   "registrations": 170,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
-   "author": "TaurusEmerald",
+   "file": "harleydavidson-roadking-2012.webp",
+   "author": "Noah Wulf",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_Returning_on_Harley-Davidson_Road_King_-_Las_Vegas_Ride_for_Kids_2019.jpg"
   },
   "sources": [
    {
@@ -2397,10 +2451,10 @@
   },
   "registrations": 149,
   "photo": {
-   "file": "harleydavidson-roadking.webp",
-   "author": "TaurusEmerald",
+   "file": "harleydavidson-roadking-2016.webp",
+   "author": "Noah Wulf",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_Returning_on_Harley-Davidson_Road_King_-_Las_Vegas_Ride_for_Kids_2019.jpg"
   },
   "sources": [
    {
@@ -2437,10 +2491,10 @@
   },
   "registrations": 465,
   "photo": {
-   "file": "harleydavidson-roadkingclassic.webp",
-   "author": "Michael Barera",
+   "file": "harleydavidson-roadkingclassic-2011.webp",
+   "author": "Olinone",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Road_King_Classic_(2015).jpg"
   },
   "sources": [
    {
@@ -3246,10 +3300,10 @@
   },
   "registrations": 1451,
   "photo": {
-   "file": "harleydavidson-streetglide.webp",
-   "author": "Chris Woodrich",
+   "file": "harleydavidson-streetglide-2011.webp",
+   "author": "Olinone",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide_(2015).jpg"
   },
   "sources": [
    {
@@ -3290,10 +3344,10 @@
   },
   "registrations": 276,
   "photo": {
-   "file": "harleydavidson-streetglide.webp",
-   "author": "Chris Woodrich",
+   "file": "harleydavidson-streetglide-2017.webp",
+   "author": "User:Lightburst",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Harley_Davidson_Street_Glide_CVO.jpg"
   },
   "sources": [
    {
@@ -3327,10 +3381,10 @@
   },
   "registrations": 10,
   "photo": {
-   "file": "harleydavidson-streetglide.webp",
-   "author": "Chris Woodrich",
+   "file": "harleydavidson-streetglide-2019.webp",
+   "author": "User:Lightburst",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Harley_Davidson_Street_Glide_CVO.jpg"
   },
   "sources": [
    {

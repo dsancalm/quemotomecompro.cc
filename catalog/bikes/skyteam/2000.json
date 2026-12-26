@@ -183,9 +183,9 @@
    "weightKg": 76,
    "wheelbaseMm": 1080,
    "topSpeedKmh": 89,
-   "priceEur": 1286
+   "priceEur": 1281
   },
-  "registrations": 145,
+  "registrations": 225,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

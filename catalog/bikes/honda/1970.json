@@ -91,6 +91,7 @@
   "model": "MT50",
   "yearFrom": 1979,
   "yearTo": 2000,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49.6,
@@ -118,6 +119,7 @@
   "model": "PA50",
   "yearFrom": 1976,
   "yearTo": 1991,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -185,6 +187,7 @@
   "model": "Z50R",
   "yearFrom": 1979,
   "yearTo": 1999,
+  "category": "cross",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,

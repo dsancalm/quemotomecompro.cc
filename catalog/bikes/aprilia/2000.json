@@ -219,7 +219,7 @@
    "topSpeedKmh": 200,
    "priceEur": 8990
   },
-  "registrations": 455,
+  "registrations": 465,
   "photo": {
    "file": "aprilia-dorsoduro750.webp",
    "author": "m.caimary",
@@ -878,16 +878,17 @@
   "brand": "Aprilia",
   "model": "RXV",
   "yearFrom": 2006,
-  "yearTo": 2007,
+  "yearTo": 2012,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
    "cylinders": 2,
    "weightKg": 126,
-   "wheelbaseMm": 1490
+   "wheelbaseMm": 1490,
+   "priceEur": 10306
   },
-  "registrations": 15,
+  "registrations": 31,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -911,30 +912,6 @@
    "wheelbaseMm": 1490
   },
   "registrations": 12,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "aprilia-rxv-2008",
-  "brand": "Aprilia",
-  "model": "RXV",
-  "yearFrom": 2008,
-  "yearTo": 2012,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 2,
-   "weightKg": 126,
-   "wheelbaseMm": 1490,
-   "priceEur": 10306
-  },
-  "registrations": 16,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1203,7 +1180,7 @@
    "topSpeedKmh": 210,
    "priceEur": 8690
   },
-  "registrations": 703,
+  "registrations": 839,
   "photo": {
    "file": "aprilia-shiver750.webp",
    "author": "Thesupermat",

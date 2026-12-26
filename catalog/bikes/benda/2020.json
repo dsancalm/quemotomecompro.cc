@@ -5,6 +5,7 @@
   "model": "302",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 298,
@@ -29,6 +30,7 @@
   "model": "CHINCHILLA",
   "yearFrom": 2022,
   "yearTo": 2023,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -53,6 +55,7 @@
   "model": "CHINCHILLA 350",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 343,
@@ -77,6 +80,7 @@
   "model": "CHINCHILLA 500",
   "yearFrom": 2024,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 476,
@@ -121,6 +125,7 @@
   "model": "DARKFLAG 500",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 496,
@@ -153,6 +158,7 @@
   "model": "LFC700",
   "yearFrom": 2024,
   "yearTo": 2024,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 676,
@@ -177,6 +183,7 @@
   "model": "LFC700",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 677,
@@ -209,6 +216,7 @@
   "model": "NAPOLEON 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -233,6 +241,7 @@
   "model": "NAPOLEON 250",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
@@ -257,6 +266,7 @@
   "model": "NAPOLEON 500",
   "yearFrom": 2024,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 476,
@@ -295,6 +305,7 @@
   "model": "V-CRUISE",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -319,6 +330,7 @@
   "model": "V302C",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 298,
