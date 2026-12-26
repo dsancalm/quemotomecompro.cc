@@ -108,6 +108,28 @@ describe('recomendar', () => {
     expect(candidates[0]?.misses).toEqual(['No cumple: Carnet A1']);
   });
 
+  it('avisa de que un niño no tiene carnet', () => {
+    expect(
+      recommend('moto de campo para mi hijo de 12 años').summary.join(' '),
+    ).toContain('con menos de 15 años no hay carnet');
+  });
+
+  it('sin saber la velocidad, con el AM van antes las de 50', () => {
+    const catalog = [
+      like('Silence', 'S02', {
+        fuel: 'electric',
+        specs: {},
+        registrations: 9000,
+      }),
+      like('Aprilia', 'SR 50', {
+        specs: { displacementCc: 49 },
+        registrations: 100,
+      }),
+    ];
+    const [first] = recommend('carnet am', catalog).candidates;
+    expect(first?.bike.model).toBe('SR 50');
+  });
+
   it('con el AM descarta por velocidad la eléctrica que no dice su potencia', () => {
     const catalog = [
       like('Silence', 'S01', {

@@ -19,6 +19,8 @@ export interface Criterion {
   required: boolean;
   /** Las motos que no lo cumplen no se ofrecen ni como alternativa. */
   isFilter?: true;
+  /** Si se piden varios valores del mismo dato, vale cualquiera: "cardán o correa". */
+  choiceOf?: keyof Specs;
   /** Pide motos de unos años concretos. */
   isPeriod?: true;
   weight: number;
@@ -136,11 +138,29 @@ export const equals = <K extends keyof Specs>(
   label: string,
 ): Criterion => ({
   label,
+  choiceOf: spec,
   required: true,
   weight: 2,
   score: ({ specs }) =>
     specs[spec] === undefined ? undefined : Number(specs[spec] === value),
 });
+
+/** Junta los que piden valores distintos del mismo dato: una moto no puede tener los dos. */
+export const joinChoices = (criteria: Criterion[]): Criterion[] =>
+  criteria.flatMap((criterion, index) => {
+    const { choiceOf } = criterion;
+    if (!choiceOf) return [criterion];
+    const choices = criteria.filter((it) => it.choiceOf === choiceOf);
+    if (criteria.indexOf(choices[0] as Criterion) !== index) return [];
+    return {
+      ...criterion,
+      label: choices.map(({ label }) => label).join(' o '),
+      score: (bike) => {
+        const scores = choices.flatMap(({ score }) => score(bike) ?? []);
+        return scores.length ? Math.max(...scores) : undefined;
+      },
+    };
+  });
 
 export const madeBetween = (
   { min = 0, max = Number.POSITIVE_INFINITY }: Range,
@@ -202,13 +222,22 @@ export const ridableWith = (
 ): Criterion => ({
   label,
   required: true,
-  weight: 2,
+  // Con el AM falta casi siempre algún dato: pesa más lo que se deduce de la cilindrada.
+  weight: licence === 'AM' ? 5 : 2,
   score: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) return exceeds(bike.specs, licence) ? 0 : undefined;
     if (LICENCES.indexOf(needed) <= LICENCES.indexOf(licence)) return 1;
     return licence === 'A2' && canBeRestricted(bike) ? 0.5 : 0;
   },
+  // Casi todas las de 50 son ciclomotores, aunque no conste a cuánto llegan.
+  ...(licence === 'AM' && {
+    guess: {
+      basis: 'la cilindrada',
+      score: ({ specs }: IndexedBike) =>
+        Number((specs.displacementCc ?? 125) <= 50),
+    },
+  }),
   fact: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) return undefined;

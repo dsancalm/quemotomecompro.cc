@@ -36,7 +36,7 @@ const isSizeToPrice = (min: number, max: number) => min < 1000 && max >= 1500;
 
 /** Una negación y hasta cinco palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|salvo|(?<!\\b(?:gast|consum|pes)[a-z]* )menos)(?:(?: (?:es|sea|seria|va a ser|l[ao] (?:quiero|us(?:o|ar[eia]+)|voy a usar)))? para|(?: (?:voy|ire|conduzco))? por)?(?: (?!(?:y|e|o|ni|no|pero|sino|solo|si|para|por|con|mejor|experiencia|muy|tan|pese|(?:gast|consum)[a-z]*)\\b|(?<!\\b(?:gustan?|convencen?|van?) )mucho\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,5} ';
+  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|salvo|(?<!\\b(?:(?:gast|consum|pes)[a-z]*|al|lo|cuanto|como) )menos(?! de \\d))(?:(?: (?:es|sea|seria|va a ser|l[ao] (?:quiero|us(?:o|ar[eia]+)|voy a usar)))? para|(?: (?:voy|ire|conduzco))? por)?(?: (?!(?:y|e|o|ni|no|pero|sino|solo|si|para|por|con|mejor|experiencia|muy|tan|pese|(?:gast|consum)[a-z]*)\\b|(?<!\\b(?:gustan?|convencen?|van?) )mucho\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,5} ';
 
 /** "La Z800 no" y "Kawasaki no me gusta". */
 export const REJECTED_AFTER =

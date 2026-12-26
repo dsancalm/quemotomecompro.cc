@@ -49,11 +49,12 @@ const UP_TO_19 = '(?<=(?<![\\d.])1?\\d(?:\\.\\d+)? ?)';
 const PER_100 = `${UP_TO_19}(?:${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b)`;
 /** El número no lleva detrás ninguna unidad. */
 const NO_UNIT =
-  '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en|que)\\b|(?:cuest|gast|consum|pes)e)[a-z€])';
+  '(?![\\d.]| ?(?!(?:y|e|o|ni|pero|con|para|por|en|que|como|maximo|max|minimo|min)\\b|(?:cuest|gast|consum|pes)e)[a-z€])';
 const SEAT = `(?:asiento|sillin)${GAP}`;
+const OF_SEAT = '(?:de (?:altura|alto) )?(?:de|del|al) (?:asiento|sillin)\\b';
 /** En "asiento bajo y de 650", el número ya no es del asiento. */
 const SEAT_ALONE =
-  '(?:asiento|sillin)(?:(?! (?:baj|alt|y|para)[a-z]*)[^|\\d,])*?';
+  '(?:asiento|sillin)(?:(?! (?:baj[ao]|alt[ao]|y|para|de l[ao]s?)\\b)[^|\\d,])*?';
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
@@ -99,10 +100,16 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'seatHeightMm',
-    unit: '(?:cm|centimetros) de (?:altura de )?(?:asiento|sillin)\\b',
+    unit: `(?<=(?<![\\d.])[6-9]\\d(?:\\.\\d)? ?)(?:(?:(?:cm|centimetros) )?${OF_SEAT}|(?:cm|centimetros)\\b(?: de (?:altura|alto)\\b)?)`,
     symbol: 'cm',
     exact: atMost,
     toSpec: (cm) => cm * 10,
+  },
+  {
+    spec: 'seatHeightMm',
+    unit: `(?<=(?<!\\d)[6-9]\\d\\d ?)(?:(?:mm|milimetros) )?${OF_SEAT}`,
+    symbol: 'mm',
+    exact: atMost,
   },
   {
     spec: 'consumptionL100Km',

@@ -117,6 +117,75 @@ describe('comparar', () => {
       expect(compare(query).summary.join(' ')).toContain('«Llevar pasajero»');
   });
 
+  it.each([
+    ['mt07 o 09', ['MT-07', 'MT-09']],
+    ['la mt-07 o la 09 para ciudad', ['MT-07', 'MT-09']],
+    ['mt 07 vs 09', ['MT-07', 'MT-09']],
+    ['cb500f o x', ['CB500F', 'CB500X']],
+    ['duke 125 o 390', ['125 Duke', '390 Duke']],
+  ])('en «%s» la segunda hereda el nombre de la primera', (query, models) => {
+    const catalog = [
+      like('Yamaha', 'MT-09', {}),
+      like('Honda', 'CB500X', {}),
+      like('KTM', '125 Duke', {}),
+      like('KTM', '390 Duke', {}),
+      ...testBikes,
+    ];
+    expect(modelsFor(query, catalog)).toEqual(models);
+  });
+
+  it('con cifra y año, busca la generación de ese año', () => {
+    const hornet = (yearFrom: number, yearTo: number) =>
+      like('Honda', 'CB600F Hornet', {
+        yearFrom,
+        yearTo,
+        specs: { displacementCc: 599 },
+      });
+    const { bikes } = compare('hornet 600 2005 vs z900', [
+      hornet(2000, 2006),
+      hornet(2007, 2015),
+      ...testBikes,
+    ]);
+    expect(bikes[0]?.yearTo).toBe(2006);
+  });
+
+  it('avisa si la que se llama así tiene versiones más recientes', () => {
+    const { summary } = compare('thruxton vs z900', [
+      like('Triumph', 'Thruxton', { yearTo: 2016, registrations: 900 }),
+      like('Triumph', 'Thruxton RS', { yearTo: 2026, registrations: 100 }),
+      ...testBikes,
+    ]);
+    expect(summary.join(' ')).toContain('hay versiones más recientes');
+  });
+
+  it('una que dejó de venderse hace mucho no tapa a las actuales', () => {
+    const catalog = [
+      like('Triumph', 'Tiger 900', { yearTo: 2000, registrations: 80 }),
+      like('Triumph', 'Tiger 900 GT Pro', {
+        yearTo: 2026,
+        registrations: 1200,
+      }),
+      ...testBikes,
+    ];
+    expect(modelsFor('tiger 900 vs z900', catalog)[0]).toBe('Tiger 900 GT Pro');
+  });
+
+  it('encuentra por la cilindrada la que no la lleva en el nombre', () => {
+    const catalog = [
+      like('Triumph', 'Street Triple RS', {
+        registrations: 1000,
+        specs: { displacementCc: 765 },
+      }),
+      like('Triumph', 'Street Triple 765 Moto2', { registrations: 60 }),
+      ...testBikes,
+    ];
+    for (const query of [
+      'street triple 765 vs z900',
+      'street triple 765 rs vs z900',
+    ])
+      expect(modelsFor(query, catalog)[0]).toBe('Street Triple RS');
+  });
+
   it('el VS de una SYM no separa dos motos', () => {
     const catalog = [
       like('SYM', 'VS 125', {}),

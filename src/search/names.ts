@@ -1,5 +1,5 @@
 import type { IndexedBike } from '~/catalog/schema';
-import { demandFor } from './bikes';
+import { demandFor, THIS_YEAR } from './bikes';
 import { isFiller } from './filler';
 import { REJECTED_AFTER } from './reader';
 import { atoms } from './text';
@@ -48,6 +48,7 @@ const isNamed = (bike: IndexedBike, wanted: string) =>
 /** Añade un apellido a lo escrito: la R1M para "r1", la GS Adventure para "gs". */
 const isVariant = (bike: IndexedBike, wanted: string) =>
   !/^\d+$/.test(wanted) &&
+  nameOf(bike).text.includes(wanted) &&
   /^[a-z]+$/.test(nameOf(bike).text.split(wanted).at(-1) ?? '');
 
 /**
@@ -56,7 +57,9 @@ const isVariant = (bike: IndexedBike, wanted: string) =>
  */
 function likelihood(bike: IndexedBike, wanted: string): number {
   const demand = demandFor(bike);
-  if (isNamed(bike, wanted)) return demand * 20;
+  // Lo que ya no se vende desde hace mucho no tapa a las actuales: "tiger 900".
+  if (isNamed(bike, wanted))
+    return bike.yearTo > THIS_YEAR - 20 ? demand * 20 : demand;
   return isVariant(bike, wanted) ? demand / 30 : demand;
 }
 
@@ -130,7 +133,7 @@ export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
 const COMMON_WORDS = new Set(
   `abs adventure africa alex alto america aventura base bike black california carrera cc centro chopper
   city classic cm cosa country cross custom cv dark delivery dream edition electric enduro estrella evo
-  express fast final flash florida free freedom fun futura gold good gran grand habana high hybrid
+  express fast final flash florida free freedom fun futura gold good gran grand habana high hybrid icon
   ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
   monte motion naked nevada new night one over pan paso passion performance pista plus police pro
   race racing rally red replica retro rider road scooter silver smart special speed sport sports
@@ -206,6 +209,18 @@ export function findModel(
     );
   };
 
+  /** La Street Triple RS es una 765 aunque su nombre no lo diga. */
+  const withSize = (span: string[]): IndexedBike[] => {
+    const size = span.find((word) => /^\d{3,4}$/.test(word));
+    const name = joined(span.filter((word) => word !== size));
+    if (!size || !/^[a-z]{6,}$/.test(name) || isFiller(span[0] ?? ''))
+      return [];
+    return search(name, false).filter(
+      ({ specs: { displacementCc = 0 } }) =>
+        Math.abs(displacementCc - Number(size)) <= Number(size) * 0.02,
+    );
+  };
+
   for (let length = Math.min(words.length, 6); length > 0; length--)
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
@@ -215,7 +230,12 @@ export function findModel(
       // "Zontes 125 U" es un nombre; "una 125", no.
       const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
       for (const wanted of isPadded ? [joined(span)] : spellings(span)) {
-        const bikes = search(wanted, isPadded || wanted.length === 1).sort(
+        const found = search(wanted, isPadded || wanted.length === 1);
+        const bikes = (
+          found.some((bike) => isNamed(bike, wanted))
+            ? found
+            : [...new Set([...found, ...withSize(span)])]
+        ).sort(
           (a, b) =>
             likelihood(b, wanted) - likelihood(a, wanted) ||
             Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)),
@@ -247,7 +267,7 @@ export function findModel(
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>
-  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!(?:gast|consum|pes|corr|cuest|val)[a-z]* )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
   );
 

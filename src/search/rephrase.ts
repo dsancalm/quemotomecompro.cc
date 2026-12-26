@@ -70,6 +70,10 @@ const datedByAge = (text: string) =>
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
+    .replace(
+      /\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin)[oa]s? (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
+      'infantil',
+    )
     // "Mi hijo de 16".
     .replace(
       /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[567]\b(?= *(?:y\b|que\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,

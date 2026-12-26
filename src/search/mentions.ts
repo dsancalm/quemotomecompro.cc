@@ -70,7 +70,7 @@ function findCited(text: string, catalog: IndexedBike[], isLeftover: boolean) {
 // Por encima de 2600 es un precio.
 const NUMBER_BEFORE = /(?: |^)(\d{3}|1\d{3}|2[0-5]\d\d)$/;
 const NUMBER_AFTER =
-  /^(?:(?:del?|ano) )*(\d{3}|1\d{3}|2[0-5]\d\d)(?![\w.])|^(\d\d?)$/;
+  /^(?:\| )?(?:(?:del?|ano) )*(\d{3}|1\d{3}|2[0-5]\d\d)(?![\w.])|^(\d\d?)$/;
 
 /** Añade a `found` las motos citadas en `text`, de izquierda a derecha. */
 function readMentions(
@@ -96,9 +96,10 @@ function readMentions(
   const before = match.before.replace(NUMBER_BEFORE, (_, number) =>
     narrow(number),
   );
-  const after = match.after.replace(NUMBER_AFTER, (_, number, short) =>
-    narrow(number ?? short),
-  );
+  const readNumber = (rest: string) =>
+    rest.replace(NUMBER_AFTER, (_, number, short) => narrow(number ?? short));
+  // Pueden ser dos: "hornet 600 2005".
+  const after = readNumber(readNumber(match.after));
 
   readMentions(before, catalog, found, true);
   const [likeliest] = bikes;
@@ -126,6 +127,14 @@ function readMentions(
     )
       found.notices.push(
         `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
+      );
+    else if (
+      isUsed &&
+      !year &&
+      bikes.some(({ yearTo }) => yearTo > bike.yearTo + 5)
+    )
+      found.notices.push(
+        `Uso ${name} de ${yearRange(bike)}, aunque hay versiones más recientes. Escribe el nombre completo para elegir otra.`,
       );
   } else if (!likeliest) found.unknown.push(clean(text));
   readMentions(after, catalog, found, true);
@@ -159,6 +168,32 @@ const clean = (text: string) =>
 const SAME_IN_OTHER_YEAR =
   /^ *(la |una )?(?:del? )?(?:ano )?((?:19|20)\d\d) *$/;
 
+/** "Duke 125 o 390", "MT-07 o la 09" y "CB500F o X": la segunda hereda el nombre de la primera. */
+const SHORT_FOR_ANOTHER =
+  /^ *(?:la |una |de )*(\d{1,4}|[b-df-hj-np-tv-xz][a-z]?)(?= *$| (?:para|con|que|de|me|en|cual)\b)/;
+
+/** El trozo con el nombre entero, si así es una moto distinta del catálogo. */
+function spellOut(
+  part: string,
+  last: string | undefined,
+  catalog: IndexedBike[],
+): string {
+  const [, short] = SHORT_FOR_ANOTHER.exec(part) ?? [];
+  if (!last || !short) return part;
+  const sameKind = /\d/.test(short) ? /\d+(?=[^\d]*$)/ : /[a-z]+$/;
+  for (const name of [last.replace(sameKind, short), `${last} ${short}`]) {
+    const trial: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
+    readMentions(name, catalog, trial);
+    if (
+      name !== last &&
+      trial.bikes.length === 1 &&
+      !/[a-z\d]/.test(trial.rest.join())
+    )
+      return part.replace(SHORT_FOR_ANOTHER, name);
+  }
+  return part;
+}
+
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const found: Mentions = { bikes: [], notices: [], unknown: [], rest: [] };
   const names = text
@@ -177,7 +212,11 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
       const [, article, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
       const isSame = year && found.last && (article || part === side);
       const previous = found.rest.length - 1;
-      readMentions(isSame ? `${found.last} ${year}` : part, catalog, found);
+      readMentions(
+        isSame ? `${found.last} ${year}` : spellOut(part, found.last, catalog),
+        catalog,
+        found,
+      );
       // Un trozo sin motos sigue al anterior: "para ir con mi mujer".
       if (
         i > 0 &&

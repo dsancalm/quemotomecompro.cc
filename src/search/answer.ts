@@ -22,6 +22,7 @@ const withoutNicknames = (text: string) =>
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     // El "VS" de estos modelos no es el de una comparativa.
     .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')
+    .replace(/\b(gs|rt|xr)(?=\d{3,4}\b)/g, '$1 ')
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bdl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');

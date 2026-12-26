@@ -128,7 +128,7 @@ export const RULES: Rule[] = [
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
-    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\b(?:minimo|menor) consumo|\\bque menos (?:gast|consum)[a-z]*',
+    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\b(?:minimo|menor|menos) consumo|\\bque menos (?:gast|consum)[a-z]*',
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
@@ -176,6 +176,10 @@ export const RULES: Rule[] = [
   [
     '\\bgran(?:des?)? cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmucha cilindrada\\b',
     [within('displacementCc', { min: 750 }, 'Gran cilindrada: desde 750 cc')],
+  ],
+  [
+    '\\bmotos? (?:muy |bien |mas )?(?:grandes?|gord[ao]s?)\\b|\\| *grande\\b',
+    [within('displacementCc', { min: 500 }, 'Moto grande: desde 500 cc')],
   ],
   [
     '\\bmedia cilindrada\\b|\\bcilindrada media\\b',
@@ -295,6 +299,8 @@ export const RULES: Rule[] = [
 ];
 
 export const UNSUPPORTED: [string, string][] = [
+  // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
+  ['\\binfantil(?:es)?\\b', 'la edad (con menos de 15 años no hay carnet)'],
   // Lo pone `rephrase` en lugar de "como la mt07".
   ['\\bparecido\\b', 'la comparación con otra moto'],
   // Lo pone `rephrase` en lugar de "20000 km".
@@ -309,7 +315,7 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   [
-    '\\bmantenimiento\\b|\\brevisiones\\b|\\bseguro\\b',
+    '\\bmantenimiento\\b|\\brevisiones\\b|(?<!\\b(?:algo|muy|mas|bien|estoy|estar) )\\bseguro\\b',
     'el coste de mantenimiento o del seguro',
   ],
   // Lo pone `rephrase` en lugar de "de 0 a 100".

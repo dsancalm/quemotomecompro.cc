@@ -5,7 +5,7 @@ import { YEAR } from './reader';
  * En "no quiero una BMW de más de 9000", en cambio, se quiere la BMW.
  */
 const BETWEEN = `((?: (?:${[
-  '(?:que|de|a|me|se|la|las|los?|el|una?|gustan?|convencen?|interesan?|algo|nada|otr[ao]|motos?|ni|sean?|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
+  '(?:que|de|a|me|se|la|las|los?|el|una?|gustan?|convencen?|interesan?|algo|nada|otr[ao]|motos?|ni|sean?|ser|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
   '(?:asiento|deposito|peso|precio|consumo|potencia|cilindrada)',
   '(?!pesad)(?:cuest|cost|gast|pag|pes|consum|corr|val)[a-z]*',
   '(?<=\\b(?:puedo|salga) )(?:por|con)|salga',
@@ -18,6 +18,9 @@ const PASS =
   '(?:pas(?:en?|ar(?:[mst]e)?)|super(?:en?|ar)|sub(?:an?|ir)|exced(?:an?|er)|llegu?(?:en?|ar)|(?:reb|sobrep)as(?:en?|ar))(?: (?:de|a|los|las))*';
 const WITH_UNIT =
   '(?= \\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?)(?![a-z]))';
+const AMOUNT = '\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?)(?![a-z])';
+const NO_AFTER =
+  'no\\b(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
 /** Lo que una moto hace mucho o poco. */
 const VERBS = '(pese|gaste|consuma|cueste|valga|corra)';
 
@@ -29,7 +32,7 @@ const withoutDoubts = (text: string) =>
       '|',
     )
     .replace(
-      /\b(?:no (?:(?:me )?(?:hace falta|importa)|necesito|tiene (?:que|por que) ser)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?)\b(?! (?:mucha|tanta|mas|menos|que (?:pase|supere|suba|baje))\b)(?: (?:que|sea|tenga|el|la|los|las|una?|muy|con|de)\b)*(?: (?!(?:ni|y|pero|para|con|quiero|busco)\b)[a-z\d]+\b(?! (?:o|que(?! sea))\b))?(?: ni (?:(?! (?:pero|quiero|busco|solo)\b)[^,.;|])*)?/g,
+      /(?<!\d ?[a-z€]* )\b(?:no (?:(?:me )?(?:hace falta|importa)|necesito|tiene (?:que|por que) ser)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?)\b(?! (?:mucha|tanta|mas|menos|que (?:pase|supere|suba|baje))\b)(?: (?:que|sea|tenga|el|la|los|las|una?|muy|con|de)\b)*(?: (?!(?:ni|y|pero|para|con|quiero|busco)\b)[a-z\d]+\b(?! (?:o|que(?! sea))\b))?(?: ni (?:(?! (?:pero|quiero|busco|solo)\b)[^,.;|])*)?/g,
       '|',
     );
 
@@ -39,7 +42,47 @@ const PLAIN: [RegExp, string][] = [
   [/\bpa\b/g, 'para'],
   [/\btacos\b/g, 'anos'],
   [/\bpresu\b/g, 'presupuesto'],
-  [/,? (?:muchas )?gracias\b/g, ''],
+  [/,? (?:(?:muchas )?gracias|por ?fa(?:vor)?)\b/g, ''],
+  [/(?<!\d )\bd(?= [a-z\d])/g, 'de'],
+  [/\bcn(?! ?\d)/g, 'con'],
+  [/\bxa\b/g, 'para'],
+  [/ y pico\b/g, ''],
+  // "<200kg", ">70cv" y "2018+".
+  [/ ?[<≤] ?=? ?(?=\d)/g, ' menos de '],
+  [/ ?[>≥] ?=? ?(?=\d)/g, ' mas de '],
+  [/(?<![a-z\d.])(\d{2,4})\+/g, 'desde $1'],
+  // "De los 80 y los 90" y "de los 90 o los 2000".
+  [
+    /\b(?:los|anos) (?:19)?(?<from>[78]0) (?:o|y|a) (?:de )?(?:los )?(?:19)?(?<to>[89])0\b(?! ?[a-z€])/g,
+    'entre 19$<from> y 19$<to>9',
+  ],
+  [
+    /\b(?:los|anos) (?:19)?(?<from>[789]0) (?:o|y|a) (?:de )?(?:los )?2000\b(?! ?[a-z€])/g,
+    'entre 19$<from> y 2009',
+  ],
+  // Las carreteras no son cilindradas ni carnets.
+  [/\b(ruta|nacional|carretera|autovia|autopista) (?:n|a|ap)?-?\d+\b/g, '$1'],
+  [/\bpor la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
+  [/\b(?:tipo|estilo|rollo) (?:una? )?harley\b/g, 'custom'],
+  [/\bes mejor que(?= l[ao]s? )/g, 'o'],
+  [
+    /\b([1-4]|dos|tres) (?:o|y|a) ([2-4]|dos|tres|cuatro) cilindros\b/g,
+    '$1 cilindros o $2 cilindros',
+  ],
+  // Una de 95 CV solo se puede llevar con el A2 si se limita.
+  [
+    /\blimitad[ao]s?\b(?=.*\b(?:[5-9]\d|1\d\d) ?(?:cv|caballos))|(?<=\b(?:[5-9]\d|1\d\d) ?(?:cv|caballos)\b.*)\blimitad[ao]s?\b/g,
+    'limitable',
+  ],
+  [
+    /\blimitar(?:la)? (?:al?|para)(?: el)?(?: carnet)? (?=a-?2\b)/g,
+    'limitable ',
+  ],
+  // Con el A2 se puede llevar una limitada a 35 kW, que son 48 CV.
+  [
+    /\blimit(?:ables?|ad[ao]s?|ar(?:la)?)(?: (?:a|al|para|hasta|en|el|carnet))+ (?:35 ?kw|4[78](?: ?(?:cv|caballos))?)\b/g,
+    'limitable a2',
+  ],
   // "De 600 u 800".
   [/(?<=\d(?: ?cc)? )u(?= \d{3}\b)/g, 'o'],
   // "Del 98" y "del 18".
@@ -64,10 +107,25 @@ const PLAIN: [RegExp, string][] = [
   // La fecha del carnet no es la de la moto.
   [
     new RegExp(
-      `(\\b(?:tengo|saque) (?:el|la)(?: (?:carnet?|licencia|permiso|de|moto|coche|a1|a2|a|b))+) (?:desde|en) (?:el )?(?:ano )?${YEAR}\\b`,
+      `(\\b(?:carnet?|licencia|permiso|saque el)(?: (?:carnet?|del?|moto|coche|a1|a2|a|b))*) (?:desde|en|del?) (?:el )?(?:ano )?${YEAR}\\b`,
       'g',
     ),
     '$1',
+  ],
+  [
+    new RegExp(
+      `\\bllevo [a-z]+ndo\\b[^,.;|\\d]* desde (?:el )?${YEAR}\\b`,
+      'g',
+    ),
+    '| ',
+  ],
+  // Ni la del viaje: "en agosto de 2027".
+  [
+    new RegExp(
+      `\\b(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|otono|primavera)(?: del?)? ${YEAR}\\b`,
+      'g',
+    ),
+    '',
   ],
   // "Llevo 3 años con una 125", pero no "con el A2".
   [
@@ -91,13 +149,21 @@ const PLAIN: [RegExp, string][] = [
 
   // Rechazos.
   [/\bjamas\b/g, 'nunca'],
+  [
+    /\bni (?:en pintura|hablar|loc[oa]|de broma|regalad[ao]|muert[oa])\b/g,
+    'no',
+  ],
+  [/\bno quiero (?:acabar|terminar) con\b/g, 'no quiero'],
   [/\b(?:apenas|casi (?:no|nunca))\b/g, 'no'],
   // "Trail no, naked tampoco, custom sí".
   [/\btampoco(?= *(?:[,.;|]|$))/g, 'no'],
   [/ no (?=[a-z\d]+ si\b)/g, ' no, '],
-  [/\b(no(?: quiero)?(?: que)?(?: sea)?) (?:muy|tan) (?=deportiv)/g, '$1 '],
   [
-    /\b(?:descart(?:o|ar|ad[oa]s?|ando)|(?<!para )evit(?:o|ar|ando)(?! (?:los |el )?(?:atascos|trafico))|olvidate de|detesto|aborrezco|odio|no (?:soporto|aguanto|me (?:valen?|sirven?)(?= [a-z\d]))|tampoco(?: quiero)?|paso de(?! (?:una?|mi|la|\d)))\b|(?<=^|[,.;] ?)fuera\b(?! de\b)/g,
+    /\b((?:no|ni)(?: (?:quiero|que|sea|ni))*) (?:muy|tan|demasiado) (?=deportiv)/g,
+    '$1 ',
+  ],
+  [
+    /\b(?:descart(?:a|o|ar|ad[oa]s?|ando)|(?<!para )evit(?:o|ar|ando)(?! (?:los |el )?(?:atascos|trafico))|olvidate de|detesto|aborrezco|odio|no (?:soporto|aguanto|me (?:valen?|sirven?)(?= [a-z\d]))|tampoco(?: quiero)?|paso de(?! (?:una?|mi|la|\d)))\b|(?<=^|[,.;] ?)fuera\b(?! de\b)/g,
     'no quiero',
   ],
   [
@@ -122,14 +188,14 @@ const PLAIN: [RegExp, string][] = [
   [/\b(?:a lo sumo|a lo mas|tope(?: de)?)(?= \d|$|[,.;])/g, 'maximo'],
   [
     new RegExp(
-      `\\b(?:por encima de|superior(?:es)? a|mayor(?:es)? (?:de|a))${NUMBER_NEXT}`,
+      `\\b(?:por encima de|superior(?:es)? a|mayor(?:es)? (?:de|a)|mas alt[ao]s? (?:de|que))${NUMBER_NEXT}`,
       'g',
     ),
     'mas de',
   ],
   [
     new RegExp(
-      `\\b(?:por debajo de|inferior(?:es)? a|menor(?:es)? (?:de|a))${NUMBER_NEXT}`,
+      `\\b(?:por debajo de|inferior(?:es)? a|menor(?:es)? (?:de|a)|mas baj[ao]s? (?:de|que))${NUMBER_NEXT}`,
       'g',
     ),
     'menos de',
@@ -147,6 +213,15 @@ const PLAIN: [RegExp, string][] = [
       'g',
     ),
     'despues de',
+  ],
+  // "Más de 200 kilos no".
+  [
+    new RegExp(`\\b(?:mas de|desde) (${AMOUNT}) ${NO_AFTER}`, 'g'),
+    'hasta $1 | ',
+  ],
+  [
+    new RegExp(`\\b(?:menos de|hasta) (${AMOUNT}) ${NO_AFTER}`, 'g'),
+    'desde $1 | ',
   ],
   // "De 125 sin pasar de 200 kg" no es "de 125 hasta 200 kg".
   [/\b(?:sin|nunca) (?=(?:pas|super|sub|exced|lleg)ar|mas de)/g, 'que no '],
@@ -176,6 +251,11 @@ const PLAIN: [RegExp, string][] = [
       'g',
     ),
     '$1 desde',
+  ],
+  // "Nada de tanques de 250 kilos".
+  [
+    /\b((?:no|nada|sin|ni|nunca)\b[^,.;|\d]*(?<!\b(?:mas|menos)) )de (?=\d+ ?(?:kg|kilos|€|euros?)(?![a-z]))/g,
+    '$1hasta ',
   ],
   // "Que no supere los 6000 euros ni los 200 kilos": el límite vale para los dos.
   [

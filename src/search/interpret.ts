@@ -7,6 +7,7 @@ import {
   isNotNamed,
   isOfBrand,
   isOneOf,
+  joinChoices,
   not,
 } from './criteria';
 import { isFiller } from './filler';
@@ -228,10 +229,11 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
   const { unwanted, ...names } = readNames(reader, catalog);
   criteria.push(...unwantedModels, ...unwanted, ...readYears(reader));
   criteria.push(...readBareNumbers(reader, criteria));
-  const labels = criteria.map(({ label }) => label);
+  const wanted = joinChoices(criteria);
+  const labels = wanted.map(({ label }) => label);
   return {
     ...names,
-    criteria: criteria.filter(({ label }, i) => labels.indexOf(label) === i),
+    criteria: wanted.filter(({ label }, i) => labels.indexOf(label) === i),
     unsupported,
     ignored: meaningful(reader.rest),
   };
