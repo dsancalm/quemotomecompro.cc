@@ -212,6 +212,17 @@ describe('buscar por nombre', () => {
     );
   });
 
+  it('el carnet A2 no es un modelo aunque una versión se llame así', () => {
+    const catalog = [...testBikes, like('Triumph', 'Street Triple S A2')];
+    for (const query of ['tengo el a2 y quiero una naked', 'triumph para a2'])
+      expect(recommend(query, catalog).criteria.join(), query).not.toContain(
+        '«',
+      );
+    expect(modelsFor('street triple s a2', catalog)).toEqual([
+      'Street Triple S A2',
+    ]);
+  });
+
   it('una palabra corriente no es el modelo que se llama igual', () => {
     const catalog = [
       ...testBikes,

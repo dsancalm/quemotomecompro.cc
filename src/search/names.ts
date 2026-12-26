@@ -300,6 +300,8 @@ export function findModel(
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
       if (length === 1 && !hasBrand && isEverydayWord(words, start)) continue;
+      // El carnet no cita la Street Triple S A2 si no se dice entera.
+      if (length < 3 && /^a[12]$/.test(span.at(-1) ?? '')) continue;
       // "Con 300 cc más" no cita la 300 CC.
       if (
         span.at(-1) === 'cc' &&
