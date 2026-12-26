@@ -86,7 +86,14 @@ const CHANGES: Change[] = [
     '(?:muy )?baj[ao](?! consumo)',
   ],
   ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
-  ['torqueNm', 1, 'Con más par', 'mas par(?: motor)?', ''],
+  ['torqueNm', 1, 'Con más par', 'mas (?:de )?par(?: motor)?', ''],
+  [
+    'tankL',
+    1,
+    'De más depósito',
+    'mas (?:deposito|tanque)|(?:deposito|tanque) mas grande',
+    '',
+  ],
   [
     'topSpeedKmh',
     1,
@@ -110,13 +117,26 @@ const CHANGES: Change[] = [
   ],
 ];
 
+/** "Con el mismo par", "el mismo peso o menos". */
+const SAME: [NumericSpec, string][] = [
+  ['torqueNm', 'par(?: motor)?'],
+  ['powerKw', 'potencia|caballos|cv|fuerza'],
+  ['weightKg', 'peso'],
+  ['consumptionL100Km', 'consumo'],
+  ['seatHeightMm', 'altura(?: de asiento)?|asiento'],
+  ['tankL', 'deposito'],
+  ['rangeKm', 'autonomia'],
+  ['displacementCc', 'cilindrada'],
+];
+const ALIKE = 0.1;
+
 const TYPE = new RegExp(
   `^(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})$`,
 );
 
 const LINK = '(?: (?:a|de|la|el|las|los|una?|mi|que))*';
 const LIKE =
-  '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|relevo|sustitut[ao]|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
+  '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|(?:relevo|sustitut[ao])(?: para)?|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
 /** Lo que precede a una moto que no es la que se busca. */
 const BEFORE_REFERENCE = new RegExp(
   `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er|i)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
@@ -145,8 +165,8 @@ const OR_SIMILAR =
 const SHARED_NUMBER =
   /(?<=\b(?:tipo|estilo|como) (?:una? |la )?)([a-z]{2,}) o (?:una? |la )?([a-z]{2,}) (\d{3,4})\b/;
 
-/** Un 1 % más de potencia no es "más potente". */
-const NOTICEABLE = 1.03;
+/** "Más ligera que la de 244 kg" no admite otra de 244 kg. */
+const NOTICEABLE = 1.001;
 
 /** Cuánto puede cambiar la cilindrada de una moto parecida. */
 const SIMILAR_SIZE = 0.35;
@@ -330,6 +350,32 @@ export function readReference(
       ),
     );
   }
+  for (const [spec, words] of SAME) {
+    const wish = new RegExp(
+      `\\b(?:con |de |que tenga )?(?:el |la |los )?mism[oa]s? (?:${words})\\b(?: o (?<more>mas|mayor|superior)\\b| o (?<less>menos|menor|inferior)\\b)?`,
+    );
+    const wished = wish.exec(after) ?? wish.exec(before);
+    if (!wished) continue;
+    after = after.replace(wish, ' | ');
+    before = before.replace(wish, ' | ');
+    changed.add(spec);
+    const value = specs[spec];
+    if (value === undefined) {
+      unknown.push(`«${specLabel(spec)}» de ${name}`);
+      continue;
+    }
+    const { more, less } = wished.groups ?? {};
+    criteria.push(
+      within(
+        spec,
+        {
+          min: less ? 0 : value * (more ? 1 : 1 - ALIKE),
+          ...(more ? {} : { max: value * (less ? 1 : 1 + ALIKE) }),
+        },
+        `${specLabel(spec)} como ${name}: ${more ? 'desde' : less ? 'hasta' : 'unos'} ${formatSpec(spec, specs)}`,
+      ),
+    );
+  }
   if (OTHER_BRAND.test(`${before} | ${after}`)) {
     before = before.replace(OTHER_BRAND, ' | ');
     after = after.replace(OTHER_BRAND, ' | ');
@@ -363,7 +409,7 @@ export function readReference(
     if (
       size &&
       !changed.has('displacementCc') &&
-      !/\d{3} ?cc|\bde \d{3,4}\b(?! ?(?:€|euros))|\bcilindrada\b|\ba-?[12]\b/.test(
+      !/\d{3} ?cc|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b|\ba-?[12]\b/.test(
         wishes,
       )
     ) {

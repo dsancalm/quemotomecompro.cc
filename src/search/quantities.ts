@@ -109,9 +109,9 @@ const QUANTITIES: Quantity[] = [
     before: 'deposito (?:de )?',
   },
   {
-    // Más de 19 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
+    // Más de 11 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
     spec: 'tankL',
-    unit: `(?<=(?<![\\d.])(?:2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg)[^|]*)${LITRES}\\b`,
+    unit: `(?<=(?<![\\d.])(?:1[2-9]|2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg|gast|consum)[^|]*)${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
   },

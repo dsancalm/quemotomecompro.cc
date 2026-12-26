@@ -28,12 +28,17 @@ const VERBS = '(pese|gaste|consuma|cueste|valga|corra)';
 /** Dudar no es rechazar, y lo que da igual no se pide: "no sé qué scooter comprar", "no hace falta que sea nueva". */
 const withoutDoubts = (text: string) =>
   text
+    // "Por correa no me importa".
+    .replace(
+      /(?:\b(?:el|la|que|sea|vaya|por|con|de) )*\b(?:cadena|cardan|correa)(?: o (?:cadena|cardan|correa))? (?:no me importa|(?:me )?da (?:igual|lo mismo))\b/g,
+      '|',
+    )
     .replace(
       /\b(?:no (?:lo )?(?:se(?= (?:que|cual|si|bien|muy|mucho|nada|exactamente)\b| *[,.;]|$)|tengo (?:nada |muy |del todo )?(?:claro|decidid[oa]|(?:ni |mucha )?idea)|estoy (?:nada |muy |del todo )?(?:segur[oa]|decidid[oa])|me decido|hay duda)|sin (?:ninguna )?duda)\b(?: (?:de|que|cual|si|sea|entre|muy|mucho|nada|bien|exactamente)\b)*/g,
       '|',
     )
     .replace(
-      /(?<!\d ?[a-z€]* )\b(?:no (?:(?:me )?(?:hace falta|importa)|necesito|tiene (?:que|por que) ser)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?)\b(?! (?:mucha|tanta|mas|menos|que (?:pase|supere|suba|baje))\b)(?: (?:que|sea|tenga|el|la|los|las|una?|muy|con|de)\b)*(?: (?!(?:ni|y|pero|para|con|quiero|busco)\b)[a-z\d]+\b(?! (?:o|que(?! sea))\b))?(?: ni (?:(?! (?:pero|quiero|busco|solo)\b)[^,.;|])*)?/g,
+      /(?<!\d ?[a-z€]* )\b(?:no (?:(?:me )?(?:hace falta|importa)|necesito|tiene (?:que|por que) ser)|(?:me )?da (?:igual|lo mismo)|sin importar(?:me)?)\b(?! (?:mucha|tanta|mas|menos|que (?:pase|supere|suba|baje))\b)(?: (?:que|sea|tenga|el|la|los|las|una?|muy|con|de|por)\b)*(?: (?!(?:ni|y|pero|para|con|quiero|busco)\b)[a-z\d]+\b(?! (?:o|que(?! sea))\b))?(?: ni (?:(?! (?:pero|quiero|busco|solo)\b)[^,.;|])*)?/g,
       '|',
     );
 
@@ -71,6 +76,18 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `entre ${1990 + (PARTS_OF_DECADE[from]?.[0] ?? 0)} y ${2000 + (PARTS_OF_DECADE[to]?.[1] ?? 9)}`,
   ],
   [/\btampoco\b/g, 'no'],
+  // "Nada de Gold Wing ni Harley".
+  [
+    /\bnada de (?!(?:carenad|marchas|gasolina|eso|esto|mantenimiento|mecanica|motos))/g,
+    'no quiero ',
+  ],
+  [/\bcorra (?=(?:mas|menos) de \d+ ?km)/g, ''],
+  [/\bno quiere(?= )/g, 'no quiero'],
+  [
+    /\b(?:que )?no (?:me|nos|te) (?:arruine|dejen? sin (?:un duro|blanca|un euro|dinero))\b/g,
+    'barata',
+  ],
+  [/\bsolo,? (?:y )?sin (?:pasajero|paquete|acompanante)\b/g, 'solo'],
   [/\bsin que sea\b/g, ', que no sea'],
   [/\bsin prisas?\b/g, ', '],
   [/\bautonomia grande\b/g, 'mucha autonomia'],
@@ -188,9 +205,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
     'que no sea carenada',
   ],
   [
-    /\b(?:me gustan? )?(?:la |las |una )?(vespa|harley)s?\b[^.;|]*?\balg(?:o|una) (?:asi|parecid[ao]|similar|por el estilo)\b/g,
-    (_, brand) =>
-      `${brand === 'vespa' ? 'scooter' : 'custom'} que no sea ${brand}, `,
+    /\b(?:me gustan? )?(?:la |las |una )?(vespa|harley)s?\b([^.;|]*?)\balg(?:o|una) (?:asi|parecid[ao]|similar|por el estilo)\b/g,
+    // "Una Vespa o algo así" también admite la Vespa.
+    (_, brand, link) =>
+      `${brand === 'vespa' ? 'scooter' : 'custom'}${link === ' o ' ? `, a ser posible ${brand}` : ` que no sea ${brand}`}, `,
   ],
   [/\bjapo\b/g, 'japonesa'],
   [/\bmenos (?:potencia|caballos|cv)\b(?= *$)/g, 'la menos potente'],

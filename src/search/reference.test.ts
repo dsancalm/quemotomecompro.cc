@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { matching, recommend } from './testSearch';
+import { answer } from './answer';
+import { like, matching, recommend } from './testSearch';
 
 const criteriaFor = (query: string) => recommend(query).criteria;
 
@@ -29,6 +30,50 @@ describe('con otra moto como medida', () => {
     const { criteria } = recommend(query);
     expect(criteria).toContainEqual(expect.stringContaining(label));
     expect(criteria).toContainEqual(expect.stringMatching(/^Que no sea «/));
+  });
+
+  it.each([
+    [
+      'más ligera que la z900 y el mismo par o más',
+      'Par motor como la Kawasaki Z900: desde',
+    ],
+    [
+      'una trail con el mismo peso que la mt07',
+      'Peso en orden de marcha como la Yamaha MT-07: unos',
+    ],
+    [
+      'como la z900 con la misma potencia o menos',
+      'Potencia como la Kawasaki Z900: hasta',
+    ],
+  ])('«%s» conserva el dato de la que se cita', (query, label) => {
+    expect(criteriaFor(query)).toContainEqual(expect.stringContaining(label));
+  });
+
+  it.each([
+    'rollo z900 pero con menos de 190 kg',
+    'algo parecido a la z900 de 2018 en adelante',
+  ])('en «%s» la cifra no es una cilindrada', (query) => {
+    expect(criteriaFor(query)).toContainEqual(
+      expect.stringContaining('Cilindrada parecida a la de la Kawasaki Z900'),
+    );
+  });
+
+  it('la que se quiere sustituir no se recomienda', () => {
+    expect(matching('sustituta para mi mt07')).not.toContain('MT-07');
+  });
+
+  it('un kilo menos que la de referencia ya es más ligera', () => {
+    const reference = like('Kawasaki', 'Z900', {
+      specs: { weightKg: 212 },
+    });
+    const lighter = like('Honda', 'Hornet', {
+      specs: { weightKg: 211 },
+    });
+    expect(
+      answer('naked más ligera que la z900', [reference, lighter]),
+    ).toMatchObject({
+      candidates: [{ bike: { model: 'Hornet' }, misses: [] }],
+    });
   });
 
   it.each([

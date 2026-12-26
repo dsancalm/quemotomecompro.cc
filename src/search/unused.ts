@@ -25,7 +25,7 @@ const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
 /** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
-  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
+  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|solo)\b/;

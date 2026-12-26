@@ -52,6 +52,7 @@ const withoutNicknames = (text: string) =>
       'de',
     )
     .replace(/\bhusky\b/g, 'husqvarna')
+    .replace(/\b(?:gorda(?: de)? bmw|bmw gorda)\b(?!.*\bgs\b)/g, 'bmw gs')
     .replace(/\bkawa\b/g, 'kawasaki')
     .replace(/\bbusa\b/g, 'hayabusa')
     .replace(/\btriumf\b/g, 'triumph')
