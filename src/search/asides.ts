@@ -356,6 +356,8 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(?:(?:estoy|ya) )*(?:cansad|hart)[oa] de (?:arreglar|reparar|(?:llevar|meter) al taller) (?=(?:la|mi) )/g,
     'tengo ',
   ],
+  [/\bmi (?:vieja|antigua|querida) (?=(?!moto\b)[a-z])/g, 'mi '],
+  [/\brutas (?:de|con|por) (?=(?:muchas )?curvas\b)/g, ''],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
   [/\b(?:llevaba|conducia|usaba) (?=(?:una?|la) )/g, 'tenia '],

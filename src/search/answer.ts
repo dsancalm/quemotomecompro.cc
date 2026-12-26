@@ -187,7 +187,17 @@ function tryCompare(
   );
   const isVersus = /\b(?:vs|versus)\b/.test(text);
   const current = text.replace(SOLD_BIKE, '|');
-  const cited = current.replace(FORMER_BIKE, '|');
+  // La marca que se rechaza no completa el nombre de ninguna: "custom que no sea Harley".
+  const cited = findBrands(current, catalog).reduce(
+    (rest, brand) =>
+      rest.replace(
+        new RegExp(
+          `\\bque no sean? (?:una? )?${brandPattern(brand)}(?= *(?:$|[,.;|]))`,
+        ),
+        '|',
+      ),
+    current.replace(FORMER_BIKE, '|'),
+  );
   let mentions = findMentions(
     isAsked || isVersus ? cited : cited.replace(NAMED_LIKE_A_TYPE, '|'),
     catalog,
@@ -436,7 +446,10 @@ function dismissStory(text: string, catalog: IndexedBike[]): string {
   ].join(' | ');
   if (ALIKE_WISH.test(wish))
     return `${kept} ${wish.replace(ALIKE_WISH, `parecida a la ${name}`)}`;
-  if (RELATIVE_WISH.test(wish)) return `${kept} | tengo una ${name} ${wish}`;
+  if (RELATIVE_WISH.test(wish))
+    return /\bme (?:gust|encant|mol|flip)[a-z]*\b/.test(told)
+      ? `${kept} | como la ${name} pero ${wish}`
+      : `${kept} | tengo una ${name} ${wish}`;
   // "La Z500 y la CB500 ya las he probado y no me dicen nada".
   const other = findModel(nameless.slice(model.end, start), catalog);
   return [

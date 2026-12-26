@@ -249,7 +249,7 @@ function endNegation(
 
 /** "Prefiero una naked a una deportiva" rechaza la deportiva. */
 function rejectWorse(text: string, names: string): string {
-  const name = `(?:(?:una?|las?|los|el) )?(?:${names})`;
+  const name = `(?:(?:una?|las?|los|el) )?(?:${names}|(?:mono|bi|tri|tetra)cilindric[ao])`;
   const preference = new RegExp(
     `(\\b(?:(?<!\\bes )mejor|prefier[oea]|gustan?(?: mas)?) ${name}(?: [a-z\\d]+){0,2}?)(?: mas)? (?:que|a) (?=${name}\\b)`,
     'g',

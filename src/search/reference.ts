@@ -518,12 +518,14 @@ export function readReference(
       continue;
     }
     const { bit, more, less } = wished.groups ?? {};
+    // Siete centímetros de asiento sí se notan.
+    const alike = spec === 'seatHeightMm' ? 0.03 : ALIKE;
     criteria.push(
       within(
         spec,
         {
-          min: less || bit ? 0 : value * (more ? 1 : 1 - ALIKE),
-          ...(more ? {} : { max: value * (less ? 1 : 1 + ALIKE) }),
+          min: less || bit ? 0 : value * (more ? 1 : 1 - alike),
+          ...(more ? {} : { max: value * (less ? 1 : 1 + alike) }),
         },
         `${specLabel(spec)} como ${name}: ${more ? 'desde' : less ? 'hasta' : bit ? 'hasta poco más de' : 'unos'} ${formatSpec(spec, specs)}`,
       ),
@@ -597,7 +599,12 @@ export function readReference(
 
   const wishes = `${earlier} ${before} ${after} ${others}`;
   // De la moto que se tiene solo se sabe que se quiere cambiar.
-  const isSameKind = !(own || replaced) || isCriticized || isLike || isNewer;
+  const isAnyKind =
+    Boolean(role?.groups?.than) &&
+    !isCriticized &&
+    /^ *(?:una? )?motos?\b/.test(before);
+  const isSameKind =
+    !(own || replaced || isAnyKind) || isCriticized || isLike || isNewer;
   if (
     isSameKind ||
     (isAnother && (replaced || isChanged)) ||

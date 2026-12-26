@@ -500,6 +500,29 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
     expect(labels.join()).toMatch(/Más ligera que la Kawasaki Z900/);
   });
 
+  it('la que gusta, pero más barata, sigue siendo la clase de moto que se busca', () => {
+    expect(
+      recommend('me gusta la mt07 pero es cara, algo mas economico').criteria,
+    ).toEqual(expect.arrayContaining(['Tipo: naked']));
+  });
+
+  it('«una moto con más par que otra» puede ser de cualquier tipo', () => {
+    expect(
+      recommend('una moto con mas par que la mt07').criteria.join(),
+    ).not.toMatch(/Tipo|Cilindrada/);
+  });
+
+  it('la marca que se rechaza no se compara', () => {
+    const answered = recommend('custom que no sea harley, de 900 para arriba');
+    expect(answered.criteria).toContain('Que no sea Harley-Davidson');
+  });
+
+  it('preferir dos cilindros a cuatro descarta los de cuatro', () => {
+    expect(recommend('mejor bicilindrica que tetra, naked').criteria).toContain(
+      'No: Cuatro cilindros',
+    );
+  });
+
   it('para un niño, primero las que menos pesan', () => {
     for (const query of [
       'cross para mi hijo de 12 años',
