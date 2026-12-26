@@ -91,8 +91,9 @@ test('en el móvil caben las cuatro motos y sus nombres no se pierden al bajar',
     .scrollIntoViewIfNeeded();
   const names = table.getByRole('columnheader');
   await expect(names).toHaveCount(4);
+  // Pegado arriba, el navegador puede redondear una fracción de píxel.
   for (const name of await names.all())
-    await expect(name).toBeInViewport({ ratio: 1 });
+    await expect(name).toBeInViewport({ ratio: 0.98 });
 });
 
 test('Intro lleva el foco a los resultados', async ({ page }) => {
