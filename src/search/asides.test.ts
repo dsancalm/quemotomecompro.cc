@@ -795,6 +795,7 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(recommend('ninja que tenga 5 años', ninja).criteria).toContain(
       `Año ${YEAR - 5}`,
     );
+    expect(criteriaFor('z900 que tenga 20 años')).toContain(`Año ${YEAR - 20}`);
     for (const query of [
       'moto para un niño que tenga 8 años',
       'moto para cuando mi hija tenga 14 años',

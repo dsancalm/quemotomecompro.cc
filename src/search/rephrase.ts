@@ -24,15 +24,17 @@ const PERSONAL_AGE = new RegExp(
 const datedByBike =
   (catalog: IndexedBike[]) =>
   (text: string): string => {
-    const brand = new RegExp(brandsIn(catalog).map(brandPattern).join('|'));
+    const brands = brandsIn(catalog).map(brandPattern);
     const isName = (word: string) =>
       /[a-z]/.test(word) &&
       !/^(?:cm|kg|kilos|euros)$/.test(word) &&
       !isFiller(word) &&
-      (/\d/.test(word) || brand.test(word) || isModelWord(word, catalog));
+      (/\d/.test(word) ||
+        brands.some((brand) => new RegExp(brand).test(word)) ||
+        isModelWord(word, catalog));
     const words = (before: string) => before.match(/[a-z\d]+/g) ?? [];
     return text.replace(
-      /\b(que tenga|que tiene|de|con)(?: unos)? (\d|1[0-4]) anos\b(?! (?:de|(?:con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia)|conduciendo|montando)\b)/g,
+      /\b(que tenga|que tiene|(?:de|con)(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de|(?:con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia)|conduciendo|montando)\b)/g,
       (all, link: string, age: string, at: number) => {
         const before = text.slice(0, at).trimEnd();
         const made = `| de ${THIS_YEAR - Number(age)}`;
