@@ -17,6 +17,7 @@ import {
 const around = (value: number) => ({
   min: Math.round(value * 0.9),
   max: Math.round(value * 1.1),
+  isRough: true as const,
 });
 const atMost = (value: number) => ({ max: value });
 const atLeast = (value: number) => ({ min: value });
@@ -174,6 +175,13 @@ const QUANTITIES: Quantity[] = [
     exact: atLeast,
   },
   {
+    spec: 'torqueNm',
+    unit: '(?:kgm|mkg|kg ?[·x*] ?m|kg ?/ ?m)\\b(?: de par)?',
+    symbol: 'kgm',
+    exact: atLeast,
+    toSpec: (kgm) => kgm * 9.81,
+  },
+  {
     spec: 'topSpeedKmh',
     unit: 'km ?/ ?h\\b|kmh\\b|kilometros por hora',
     symbol: 'km/h',
@@ -254,6 +262,9 @@ const QUANTITIES: Quantity[] = [
   },
 ];
 
+/** Lo que separa "menos de 100" de "hasta 100". */
+const EPSILON = 1e-6;
+
 /** Un número sin unidad es el precio o, si no es tan alto, la cilindrada. */
 const BARE_NUMBERS: Quantity[] = [
   {
@@ -275,9 +286,18 @@ function readAll(reader: Reader, quantities: Quantity[]): Criterion[] {
     ({ spec, unit, symbol, exact, before, toSpec = Number, slack = 0 }) => {
       const range = reader.quantity(unit, exact, before);
       if (range?.min === undefined && range?.max === undefined) return [];
-      const converted: Range = {};
-      if (range.min !== undefined) converted.min = toSpec(range.min - slack);
-      if (range.max !== undefined) converted.max = toSpec(range.max + slack);
+      const { min, max, isAbove, isBelow, isRough } = range;
+      const converted: Range = {
+        ...(isRough && { isRough }),
+      };
+      if (min !== undefined)
+        converted.min = isAbove
+          ? toSpec(min + slack) + EPSILON
+          : toSpec(min - slack);
+      if (max !== undefined)
+        converted.max = isBelow
+          ? toSpec(max - slack) - EPSILON
+          : toSpec(max + slack);
       return [within(spec, converted, describe(spec, range, symbol))];
     },
   );

@@ -98,7 +98,7 @@ describe('lo que se entiende de una descripción', () => {
     ['scooter grande', ['Cilindrada: desde 250 cc', 'Tipo: scooter']],
     ['maxiscooter de 500', ['Tipo: scooter', 'Cilindrada: de 450 a 550 cc']],
     ['no quiero maxiscooter', ['Que no sea scooter']],
-    ['con marchas', ['Que no sea scooter']],
+    ['con marchas', ['Con marchas: que no sea scooter']],
     [
       'cambio automatico de marchas',
       ['Automática (solo sé que lo son los scooters)'],
@@ -560,7 +560,7 @@ describe('lo que se entiende de una descripción', () => {
     ['viajar en agosto de 2027', ['Viajes', 'Depósito grande']],
     ['la ruta 66', ['Viajes', 'Depósito grande']],
     ['naked para ir por la A2', ['Tipo: naked', 'Potencia para autovía']],
-    ['2000 y pico euros', ['Precio de tarifa en Países Bajos: hasta 2000 €']],
+    ['2000 y pico euros', ['Precio de tarifa en Países Bajos: hasta 2400 €']],
     ['de los 90 o los 2000', ['Años: 1990-2009']],
     ['de los 80 y los 90', ['Años: 1980-1999']],
     ['limitable a 35kw', ['Limitable a A2']],
@@ -772,5 +772,63 @@ describe('lo que se entiende de una descripción', () => {
     expect(
       recommend('alguna marca que llegue a 200 km/h').summary.join(),
     ).not.toContain('No he entendido');
+  });
+
+  it.each([
+    ['paso de las eléctricas, scooter', ['Tipo: scooter', 'No: Eléctrica']],
+    ['me da miedo que corra demasiado', ['Potencia tranquila']],
+    [
+      'al principio pensaba en una scooter pero mejor una naked',
+      ['Tipo: naked'],
+    ],
+    [
+      'naked de 4 cilindros aunque gaste mucho',
+      ['Tipo: naked', 'Cuatro cilindros'],
+    ],
+    ['algo q no haya q repostar cada dos por tres', ['Mucha autonomía']],
+    [
+      'una líquida, no por aire',
+      ['Refrigeración líquida', 'No: Refrigeración por aire'],
+    ],
+  ])(
+    'un rechazo dicho con otras palabras sigue siéndolo: «%s»',
+    (query, criteria) => {
+      expect(recommend(query).criteria).toEqual(criteria);
+    },
+  );
+
+  it.each([
+    [
+      'naked de 1000 y pico cc',
+      ['Cilindrada: de 1000 a 1200 cc', 'Tipo: naked'],
+    ],
+    ['1/4 de litro', ['Cilindrada: de 225 a 275 cc']],
+    [
+      'tengo 8000 euros aunque podría estirarme a 9000',
+      ['Precio de tarifa en Países Bajos: hasta 9000 €'],
+    ],
+    ['casi nueva, del 2022 para arriba', ['Desde 2022']],
+  ])(
+    'una cantidad dicha a ojo conserva su sentido: «%s»',
+    (query, criteria) => {
+      expect(recommend(query).criteria).toEqual(criteria);
+    },
+  );
+
+  it.each([
+    ['la 125 que menos gasta', 'La que menos gasta'],
+    ['la trail con más autonomía', 'La de más autonomía'],
+    ['el scooter con el depósito más grande', 'La de más depósito'],
+    ['las naked más vendidas', 'De las más vendidas'],
+  ])('un superlativo ordena por ese dato: «%s»', (query, label) => {
+    expect(recommend(query).criteria).toContain(label);
+  });
+
+  it('lo que se niega sin entenderse no se recomienda al revés', () => {
+    const { criteria, summary } = recommend(
+      'una naked, no me convence tanto xyzw potente',
+    );
+    expect(criteria).toEqual(['Tipo: naked']);
+    expect(summary.join(' ')).toContain('el rechazo de «Potente»');
   });
 });

@@ -1,6 +1,11 @@
 export interface Range {
   min?: number;
   max?: number;
+  /** "Más de 100" y "menos de 100" dejan fuera el propio 100. */
+  isAbove?: true;
+  isBelow?: true;
+  /** Los extremos salen de una cifra aproximada. */
+  isRough?: true;
 }
 
 export const MAX =
@@ -183,8 +188,10 @@ export class Reader {
     if (!single?.groups) return undefined;
     const { max, min, afterMax, afterMin } = single.groups;
     const value = Number(single.groups.value);
-    if (max || afterMax) return { max: value };
-    if (min || afterMin) return { min: value };
+    if (max || afterMax)
+      return { max: value, ...(max === 'menos de' && { isBelow: true }) };
+    if (min || afterMin)
+      return { min: value, ...(min === 'mas de' && { isAbove: true }) };
     return exact(value);
   }
 

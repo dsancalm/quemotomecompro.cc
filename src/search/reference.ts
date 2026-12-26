@@ -58,24 +58,30 @@ const CHANGES: Change[] = [
     'weightKg',
     -1,
     'Más ligera',
-    '(?:mas liger|no (?:muy|tan) pesad)[ao]|menos peso|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
+    '(?:mas liger(?:it)?|no (?:muy|tan) pesad)[ao]|menos peso|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
     '(?:muy |demasiado )?pesad[ao]|pesa (?:mucho|demasiado)|un muerto|un mamotreto',
   ],
   [
     'priceEur',
     -1,
     'Más barata',
-    '(?:mas (?:barat|economic|asequible)|no (?:muy|tan) car)[aeo]?|(?:cueste|valga) (?:bastante |mucho |algo |un poco )?menos',
+    '(?:mas (?:barat(?:it)?|economic|asequible)|no (?:muy|tan) car)[aeo]?|(?:cueste|valga) (?:bastante |mucho |algo |un poco )?menos',
     '(?:muy |demasiado )?car[ao]|de (?:precio|presupuesto)|cuesta (?:mucho|demasiado)',
   ],
   [
     'seatHeightMm',
     -1,
     'De asiento más bajo',
-    '(?:(?:con )?(?:el )?asiento )?mas baj[ao](?: de asiento)?|(?:poco|no muy|no tan) alt[ao]|menos altura',
+    '(?:(?:con )?(?:el )?asiento )?mas baj(?:it)?[ao](?: de asiento)?|(?:poco|no muy|no tan) alt[ao]|menos altura',
     '(?:muy |demasiado )?alt[ao]|no llego(?: bien)?(?: al suelo)?',
   ],
-  ['seatHeightMm', 1, 'De asiento más alto', 'mas alt[ao]', '(?:muy )?baj[ao]'],
+  [
+    'seatHeightMm',
+    1,
+    'De asiento más alto',
+    'mas alt[ao](?: de asiento)?',
+    '(?:muy )?baj[ao]',
+  ],
   ['rangeKm', 1, 'Con más autonomía', 'mas autonomia', ''],
   ['torqueNm', 1, 'Con más par', 'mas par(?: motor)?', ''],
   [
@@ -119,10 +125,13 @@ const PERCEIVED =
 const OR_SIMILAR =
   /\b(?:o |que hay |hay |busco |quiero )?(?:algo |alguna |otra |una )?(?:parecid[oa]s?|similar(?:es)?|del estilo|por el estilo|alternativas?)\b/;
 
+/** Un 1 % más de potencia no es "más potente". */
+const NOTICEABLE = 1.03;
+
 /** Cuánto puede cambiar la cilindrada de una moto parecida. */
 const SIMILAR_SIZE = 0.35;
 
-interface Reference {
+export interface Reference {
   criteria: Criterion[];
   /** Lo que se quiere cambiar de ella y su ficha no dice. */
   unknown: string[];
@@ -187,16 +196,16 @@ export function readReference(
   for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
     if (changed.has(spec)) continue;
     const wish = new RegExp(
-      `(?<!\\b(?:la|las|lo) )\\b(?:(?:que|sea|con|tenga|algo|un poco|bastante|mucho) )*(?:${comparative})\\b`,
+      `(?<!\\b(?:la|las|lo) )\\b(?:(?<not>no) )?(?:(?:que|sea|pese|con|tenga|algo|un poco|bastante|mucho) )*(?:${comparative})\\b`,
     );
     const problem = new RegExp(
-      `^[ ,|]*(?:pero |y |que )*(?:${PERCEIVED} )?(?:(?:un poco|algo|ya|muy|demasiado) )*(?:${complaint})\\b`,
+      `^[ ,|]*(?:me (?:gusta|encanta|mola)(?: mucho)? )?(?:pero |y |que )*(?:${PERCEIVED} )?(?:(?:un poco|algo|ya|muy|demasiado) )*(?:${complaint})\\b`,
     );
     const isComplaint = complaint !== '' && !isQuestion && problem.test(after);
     if (isComplaint) after = after.replace(problem, ' | ');
     isCriticized ||= isComplaint;
-    const isWished = wish.test(after) || wish.test(before);
-    if (!isComplaint && !isWished) continue;
+    const wished = wish.exec(after) ?? wish.exec(before);
+    if (!isComplaint && !wished) continue;
     after = after.replace(wish, ' | ');
     before = before.replace(wish, ' | ');
     changed.add(spec);
@@ -205,12 +214,25 @@ export function readReference(
       unknown.push(`«${specLabel(spec)}» de ${name}`);
       continue;
     }
-    const margin = spec === 'displacementCc' ? 1.05 : 1.001;
+    const figure = formatSpec(spec, specs);
+    // "Que no sea más alta" admite que sea igual.
+    if (wished?.groups?.not) {
+      criteria.push(
+        within(
+          spec,
+          direction > 0 ? { max: value } : { min: value },
+          `No ${adjective.toLowerCase()} que ${name}: ${direction > 0 ? 'hasta' : 'desde'} ${figure}`,
+        ),
+      );
+      continue;
+    }
     criteria.push(
       within(
         spec,
-        direction > 0 ? { min: value * margin } : { max: value / margin },
-        `${adjective} que ${name}: ${direction > 0 ? 'más' : 'menos'} de ${formatSpec(spec, specs)}`,
+        direction > 0
+          ? { min: value * NOTICEABLE }
+          : { max: value / NOTICEABLE },
+        `${adjective} que ${name}: ${direction > 0 ? 'más' : 'menos'} de ${figure}`,
       ),
     );
   }
@@ -241,6 +263,7 @@ export function readReference(
       size &&
       !changed.has('displacementCc') &&
       !changed.has('powerKw') &&
+      !changed.has('topSpeedKmh') &&
       !/\d{3} ?cc|\bde \d{3,4}\b(?! ?(?:€|euros))|\bcilindrada\b|\ba-?[12]\b/.test(
         others,
       )

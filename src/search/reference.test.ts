@@ -31,6 +31,12 @@ describe('con otra moto como medida', () => {
     expect(criteria).toContainEqual(expect.stringMatching(/^Que no sea «/));
   });
 
+  it('«que no sea más alta» admite la misma altura', () => {
+    expect(
+      criteriaFor('más potente que la mt07 pero que no sea más alta'),
+    ).toContain('No de asiento más alto que la Yamaha MT-07: hasta 805 mm');
+  });
+
   it('todas las que propone mejoran a la de referencia', () => {
     expect(matching('como la z900 pero más ligera')).toEqual(
       expect.arrayContaining(['MT-07', 'CB650R']),

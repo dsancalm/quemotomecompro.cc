@@ -9,6 +9,7 @@ import {
   limitable,
   madeBetween,
   most,
+  popular,
   prefer,
   ridableWith,
   suits,
@@ -111,7 +112,7 @@ export const RULES: Rule[] = [
   // La única pista del catálogo: los scooters no llevan marchas.
   [
     '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|\\bcambio manual\\b',
-    [isNoneOf(['scooter'])],
+    [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
   ],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
@@ -134,17 +135,17 @@ export const RULES: Rule[] = [
   ['\\b(?:motor )?en v\\b', [equals('engineLayout', 'v', 'Motor en V')]],
   ['\\bcardan\\b', [equals('finalDrive', 'shaft', 'Transmisión por cardán')]],
   [
-    '\\brefrigera[a-z]* (?:liquida|por (?:agua|liquido))\\b',
+    '\\b(?:refrigera[a-z]* )?(?:liquida|(?:por|de) (?:agua|liquido))\\b',
     [equals('cooling', 'liquid', 'Refrigeración líquida')],
   ],
   [
-    '\\brefrigera[a-z]* (?:por )?aire\\b',
+    '\\b(?:refrigera[a-z]* (?:(?:por|de) )?|(?:por|de) )aire\\b',
     [equals('cooling', 'air', 'Refrigeración por aire')],
   ],
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
-    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\b(?:minimo|menor|menos) consumo|\\bque menos (?:gast|consum)[a-z]*',
+    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco',
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
@@ -152,11 +153,11 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|\\| *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|(?:\\||\\balgo) *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
-    '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil[ao]s?\\b',
+    '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\bno (?:[a-z]+ ){1,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil(?:it)?[ao]s?\\b|\\bsuavecit[ao]s?\\b|\\bsuav(?:es?|it[ao]s?)\\b',
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
@@ -167,13 +168,26 @@ export const RULES: Rule[] = [
     '\\b(?:mucho|buen) par\\b|\\bpar (?:motor )?(?:abajo|(?:en|a) bajas?)\\b|\\bbuenos bajos\\b',
     [prefer('torqueNm', 120, 40, 'Mucho par')],
   ],
+  [
+    '\\bque menos (?:gast|consum)[a-z]*|\\b(?:minimo|menor|menos) consumo',
+    [most('consumptionL100Km', 'min', 'La que menos gasta')],
+  ],
+  [
+    '\\b(?:mas|mayor|maxima) autonomia\\b',
+    [most('rangeKm', 'max', 'La de más autonomía')],
+  ],
+  [
+    '\\b(?:mas|mayor) deposito\\b|\\bdeposito mas grande\\b',
+    [most('tankL', 'max', 'La de más depósito')],
+  ],
+  ['\\bmas (?:vendid|popular|conocid)[a-z]*\\b', [popular]],
   ['\\bautonomia\\b', [prefer('rangeKm', 450, 150, 'Mucha autonomía', 3)]],
   [
     '\\b(?:gran )?deposito(?: grande)?\\b',
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
+    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -186,23 +200,29 @@ export const RULES: Rule[] = [
   [
     '\\bno (?:muy |sean? (?:muy )?)?(?:viej|antigu)[ao]s?\\b',
     [
-      madeBetween(
-        { min: THIS_YEAR - 10 },
-        `De los últimos 10 años: desde ${THIS_YEAR - 10}`,
-      ),
+      {
+        ...madeBetween(
+          { min: THIS_YEAR - 10 },
+          `De los últimos 10 años: desde ${THIS_YEAR - 10}`,
+        ),
+        isVague: true,
+      },
     ],
   ],
   [
     '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bactual(?:es)?\\b',
     [
-      madeBetween(
-        { min: THIS_YEAR - 1 },
-        `Modelo actual: desde ${THIS_YEAR - 1}`,
-      ),
+      {
+        ...madeBetween(
+          { min: THIS_YEAR - 1 },
+          `Modelo actual: desde ${THIS_YEAR - 1}`,
+        ),
+        isVague: true,
+      },
     ],
   ],
   [
-    '\\b(?:gran(?:des?)?|alta) cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmucha cilindrada\\b',
+    '\\b(?:gran(?:des?)?|alta) cilindrada\\b|\\bcilindrada (?:grande|alta)\\b|\\bmotor (?:gord|grand)[aeo]\\b|\\bmucha cilindrada\\b',
     [within('displacementCc', { min: 750 }, 'Gran cilindrada: desde 750 cc')],
   ],
   [
@@ -249,7 +269,7 @@ export const RULES: Rule[] = [
     [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
   ],
   [
-    '\\bviaj[a-z]*\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
+    '\\bviaj[a-z]*\\b|\\brutera?s?\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
     [
       suits('Viajes', {
         touring: 1,
@@ -292,7 +312,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcurvas\\b|\\b(?:puertos? |carreteras? )(?:de )?montana\\b|\\bpuertos?\\b|(?<!macbor )\\bmontanas?\\b|\\b(?:la|por|de) sierra\\b',
+    '\\bcurvas\\b|\\brevirad[ao]s?\\b|\\b(?:puertos? |carreteras? )(?:de )?montana\\b|\\bpuertos?\\b|(?<!macbor )\\bmontanas?\\b|\\b(?:la|por|de) sierra\\b',
     [
       suits('Curvas', {
         naked: 1,
@@ -305,7 +325,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcarreteras?\\b',
+    '\\bcarreteras?\\b|\\bpase(?:ar|os?)\\b',
     [
       suits('Carretera', {
         'sport-touring': 1,
@@ -344,6 +364,8 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\bparecido\\b', 'el parecido con otra moto'],
   // Lo pone `rephrase` en lugar de "peso 80 kg".
   ['\\bpesopiloto\\b', 'el peso de quien la conduce'],
+  // Lo pone `rephrase` en lugar de "60 km diarios".
+  ['\\btrayecto\\b', 'los kilómetros que haces'],
   // Lo pone `rephrase` en lugar de "20000 km".
   [
     '\\bkilometraje\\b|\\bpocos (?:km|kilometros)\\b',

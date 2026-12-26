@@ -1,6 +1,7 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
+  formatNumber,
   formatSpec,
   isInapplicable,
   type NumericSpec,
@@ -25,6 +26,8 @@ export interface Criterion {
   isOffRoad?: true;
   /** Pide motos de unos años concretos. */
   isPeriod?: true;
+  /** Es una época sin fechas: "moderna". */
+  isVague?: true;
   weight: number;
   /** De 0 a 1; `undefined` si la ficha no trae el dato. */
   score: (bike: IndexedBike) => number | undefined;
@@ -86,12 +89,13 @@ const closeness = (value: number, min: number, max: number) => {
 
 export const within = (
   spec: NumericSpec,
-  { min = 0, max = Number.POSITIVE_INFINITY }: Range,
+  { min = 0, max = Number.POSITIVE_INFINITY, isRough }: Range,
   label: string,
 ): Criterion => {
   // Una 600 suele tener 599 cc y una 125, 124.
-  const isNominal = spec === 'displacementCc' && (min >= 250 || min === 125);
-  const lowest = isNominal ? min * 0.98 : min;
+  const isNominal =
+    spec === 'displacementCc' && !isRough && (min >= 250 || min === 125);
+  const lowest = isNominal ? min * 0.99 : min;
   return {
     label,
     spec,
@@ -127,7 +131,7 @@ export const most = (
   weight: 0,
   metric: { spec, higherIsBetter: direction === 'max' },
   isExtreme: true,
-  score: ({ specs }) => (specs[spec] === undefined ? undefined : 1),
+  score: ({ specs }) => (withRange(specs)[spec] === undefined ? undefined : 1),
   fact: factOf(spec),
 });
 
@@ -243,6 +247,18 @@ export const ridableWith = (
       : `carnet ${needed}`;
   },
 });
+
+/** Matriculaciones a partir de las que una moto es de las que más se ven. */
+const VERY_POPULAR = 50_000;
+
+export const popular: Criterion = {
+  label: 'De las más vendidas',
+  required: false,
+  weight: 10,
+  score: ({ registrations = 0 }) => clamp(registrations / VERY_POPULAR) ** 0.5,
+  fact: ({ registrations = 0 }) =>
+    `${formatNumber(registrations)} matriculadas`,
+};
 
 /** Con el carnet A se puede llevar cualquiera: se dice que se ha entendido. */
 export const anyLicence: Criterion = {

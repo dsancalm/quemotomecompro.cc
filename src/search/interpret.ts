@@ -16,6 +16,7 @@ import {
   findBrands,
   findModel,
   isOfBrands,
+  missingVersion,
   splitBrand,
 } from './names';
 import {
@@ -26,9 +27,10 @@ import {
   sizeOrYear,
 } from './quantities';
 import { isRejected, isRejectedAfter, REJECTION, Reader } from './reader';
-import { readReference } from './reference';
+import { type Reference, readReference } from './reference';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
+import { normalize } from './text';
 import {
   CATEGORY_WORDS,
   LICENCE_RULES,
@@ -133,7 +135,7 @@ function readRejectedModels(
   let isList = false;
   // Lo leído se tapa sin mover el resto, para seguir buscando.
   let pending = reader.rest;
-  let model = findModel(pending, catalog);
+  let model = findModel(pending, catalog, { isShort: true });
   while (model) {
     const { name, after, start, end } = model;
     const [brand, lead] = splitBrand(model.before, catalog);
@@ -159,7 +161,7 @@ function readRejectedModels(
     pending =
       pending.slice(0, start) + '|'.repeat(end - start) + pending.slice(end);
     isList = isUnwanted && !isRejectedHere;
-    model = findModel(pending, catalog);
+    model = findModel(pending, catalog, { isShort: true });
   }
   for (const [from, to] of unwanted.sort(([a], [b]) => b - a))
     reader.rest = `${reader.rest.slice(0, from)} |${REJECTION} ${reader.rest.slice(to)}`;
@@ -189,7 +191,7 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
         brands,
         excludedBrands,
         unwanted,
-        named: isOther ? undefined : bikes,
+        named: isOther ? undefined : { name, bikes },
       };
     // "Una Honda que no sea la SH": tan corto solo es un modelo si se dice la marca.
     unwanted.push(isNotNamed(name, bikes));
@@ -198,17 +200,29 @@ function readNames(reader: Reader, catalog: IndexedBike[]) {
   return { brands, excludedBrands, unwanted, named: undefined };
 }
 
+/** No forman parte de ningún nombre, pero si nadie las ha usado hay que decirlo. */
+const MEANINGFUL = new Set(
+  'altura asiento bajo consumo gran grande maximo mayor peso pequena potencia precio velocidad'.split(
+    ' ',
+  ),
+);
+
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
-const meaningful = (rest: string) =>
-  rest
+const meaningful = (rest: string, criteria: Criterion[]) => {
+  const read = normalize(criteria.map(({ label }) => label).join(' '));
+  return rest
     .split(/[^a-z\d ]+/)
     .map((part) =>
       part
         .split(' ')
-        .filter((word) => !isFiller(word))
+        .filter(
+          (word) =>
+            !isFiller(word) || (MEANINGFUL.has(word) && !read.includes(word)),
+        )
         .join(' '),
     )
     .filter(Boolean);
+};
 
 /**
  * Traduce el texto ya normalizado a criterios. `catalog` hace falta para reconocer
@@ -216,7 +230,23 @@ const meaningful = (rest: string) =>
  */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
   const reference = readReference(text, catalog);
-  const reader = new Reader(rephrase(reference?.rest ?? text, catalog));
+  const readable = rephrase(reference?.rest ?? text, catalog);
+  const request = read(readable, reference, catalog);
+  if (!request.doubts.length) return request;
+  // Lo que se niega sin que se entienda no puede contar como si se pidiera.
+  const certain = request.doubts.reduce(
+    (rest, doubt) => rest.replace(doubt, '|'),
+    readable,
+  );
+  return { ...read(certain, reference, catalog), doubts: request.doubts };
+}
+
+function read(
+  text: string,
+  reference: Reference | undefined,
+  catalog: IndexedBike[],
+): Request {
+  const reader = new Reader(text);
   const unwantedModels = readRejectedModels(reader, catalog);
   const unwantedKinds = readRejectedKinds(reader, catalog);
   const rejected = readRejectedNumbers(reader);
@@ -244,20 +274,30 @@ export function interpret(text: string, catalog: IndexedBike[]): Request {
     criteria.splice(size, 1);
     unsupported.push('a qué cilindrada equivale cada eléctrica');
   }
-  const wanted = joinChoices(criteria);
+  // "Casi nueva, del 2022 para arriba": mandan los años que se dicen.
+  const isDated = criteria.some(
+    ({ isPeriod, isVague }) => isPeriod && !isVague,
+  );
+  const wanted = joinChoices(
+    criteria.filter(({ isVague }) => !(isVague && isDated)),
+  );
   const doubts = reader.doubts();
+  const version = names.named && missingVersion(names.named);
   const labels = wanted.map(({ label }) => label);
   return {
     ...names,
     // "La Z900, pero no la Z900 RS".
-    named: names.named?.filter((bike) =>
+    named: names.named?.bikes.filter((bike) =>
       unwantedModels.every(({ score }) => score(bike)),
     ),
     criteria: wanted.filter(({ label }, i) => labels.indexOf(label) === i),
     unsupported,
-    ignored: meaningful(reader.rest).filter(
-      (words) => !doubts.some((doubt) => doubt.includes(words)),
-    ),
+    ignored: [
+      ...meaningful(reader.rest, wanted).filter(
+        (words) => !doubts.some((doubt) => doubt.includes(words)),
+      ),
+      ...(version ? [version] : []),
+    ],
     doubts,
   };
 }

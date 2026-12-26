@@ -604,11 +604,11 @@ describe('comparar', () => {
     ).toContain('Para «La más ligera» no hay una que destaque.');
   });
 
-  it('con dos superlativos no elige mirando solo el último', () => {
+  it('con dos superlativos dice cuál gana en cada uno', () => {
     expect(
       compare('z900 vs mt07, la mas potente y la mas ligera').summary.join(' '),
     ).toContain(
-      'Para «La más potente» y «La más ligera» no hay una que destaque.',
+      'Para «La más potente» encaja mejor la Kawasaki Z900. Para «La más ligera» encaja mejor la Yamaha MT-07.',
     );
   });
 

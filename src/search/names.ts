@@ -182,6 +182,21 @@ interface Options {
   numbers?: boolean;
   /** Lo que sobra junto a otro nombre: el "XT" de "V-Strom 650 XT" es su versión y no otra moto. */
   isLeftover?: boolean;
+  /** Admite nombres de dos letras: "la GS no". */
+  isShort?: boolean;
+}
+
+/** "650 XT": la versión que se ha escrito y que no está en el catálogo. */
+export function missingVersion({
+  name,
+  bikes,
+}: Pick<ModelMatch, 'name' | 'bikes'>) {
+  const written = joined([name]);
+  const base = withoutVersion(written);
+  return base !== written &&
+    !bikes.some((bike) => nameOf(bike).text.includes(written))
+    ? written.slice(base.length)
+    : undefined;
 }
 
 /** Espacios y símbolos del final. La puntuación se queda: "Z900 no, MT-07" solo rechaza la primera. */
@@ -191,7 +206,12 @@ const LOOSE_END = /[^a-z\d|¬€,.;]+$/;
 export function findModel(
   text: string,
   catalog: IndexedBike[],
-  { brands = [], numbers = false, isLeftover = false }: Options = {},
+  {
+    brands = [],
+    numbers = false,
+    isLeftover = false,
+    isShort = false,
+  }: Options = {},
 ): ModelMatch | undefined {
   const { models } = namesIn(catalog);
   const hasBrand = brands.length > 0;
@@ -201,7 +221,7 @@ export function findModel(
   const words = tokens.map(([word]) => word.replace(/[,;.]$/, '|'));
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
-  const shortest = isLeftover ? 4 : isAlone ? 2 : 3;
+  const shortest = isLeftover ? 4 : isAlone || isShort ? 2 : 3;
   const isDistinctive = (word: string) =>
     hasBrand || (word.length >= shortest && !COMMON_WORDS.has(word));
 

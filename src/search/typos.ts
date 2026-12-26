@@ -1,4 +1,5 @@
 import type { IndexedBike } from '~/catalog/schema';
+import { isFiller } from './filler';
 import { joinList, normalize } from './text';
 
 /** Palabras de `vocabulary.ts` que también se corrigen. */
@@ -88,6 +89,7 @@ export function fixTypos(
   for (const written of text.match(/\b[a-z]{4,}\b/g) ?? []) {
     if (!unread.has(written)) continue;
     if (right.has(written) || KEYWORDS.includes(written)) continue;
+    if (isFiller(written)) continue;
     const heard = bySound(written);
     const fix = spellings.find(([, sound]) => isTypo(heard, sound))?.[0];
     if (fix) fixes.set(written, fix);

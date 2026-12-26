@@ -61,8 +61,8 @@ const withoutOtherNumbers = (text: string) =>
     )
     .replace(/\b(?:(?:del?|el) )?0 ?(?:a|-) ?(?:los )?100\b/g, 'aceleracion')
     .replace(
-      /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)/g,
-      '|',
+      /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)(?: (?:al dia|diarios|cada dia))?/g,
+      '| trayecto |',
     )
     // Lo que se paga cada mes o por el seguro no es el precio de la moto.
     .replace(

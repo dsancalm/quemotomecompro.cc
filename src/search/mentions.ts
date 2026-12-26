@@ -7,6 +7,7 @@ import {
   findBrands,
   findModel,
   generationsOf,
+  missingVersion,
   modelKey,
   withoutBrand,
 } from './names';
@@ -129,6 +130,11 @@ function readMentions(
     const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
+    const version = missingVersion(match);
+    if (version)
+      found.notices.push(
+        `No tengo la versión ${version.toUpperCase()}: uso ${name}.`,
+      );
     // De la que se deja fuera no se puede decir que se usa.
     const isUsed = new Set(found.bikes).size <= MAX_COMPARED;
     if (isUsed && year && !isFrom(bike, year))

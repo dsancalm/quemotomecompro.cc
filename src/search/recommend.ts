@@ -1,5 +1,5 @@
 import type { Category, IndexedBike } from '~/catalog/schema';
-import { formatNumber } from '~/catalog/specs';
+import { formatNumber, withRange } from '~/catalog/specs';
 import { demandFor, fullName, withEstimates, yearRange } from './bikes';
 import { winners } from './compare';
 import { type Criterion, factOf } from './criteria';
@@ -84,7 +84,7 @@ function rank(
 function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
   for (const { isExtreme, metric } of criteria) {
     if (!isExtreme || !metric) continue;
-    const figureOf = ({ bike }: Ranked) => bike.specs[metric.spec];
+    const figureOf = ({ bike }: Ranked) => withRange(bike.specs)[metric.spec];
     const values = [...new Set(ranked.map(figureOf))]
       .filter((value) => value !== undefined)
       .sort((a, b) => (metric.higherIsBetter ? b - a : a - b));
@@ -208,6 +208,19 @@ export function recommend(
   };
 }
 
+/** Las que mejor responden a algo, por su posición; ninguna si están a la par. */
+function bestAt(
+  { metric, required, score }: Criterion,
+  bikes: IndexedBike[],
+): number[] {
+  if (metric) return winners(metric, bikes);
+  const scores = bikes.map((bike) => score(bike) ?? 0);
+  // Entre un tipo de moto y otro solo cuentan las diferencias claras.
+  const lowest = Math.max(...scores) - (required ? 0 : 0.1);
+  const best = scores.flatMap((value, i) => (value >= lowest ? i : []));
+  return best.length < bikes.length ? best : [];
+}
+
 /** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
 export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const bikes = cited.map(withEstimates);
@@ -256,12 +269,25 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     sentences.push(
       `Para ${list(unknown)} no puedo elegir: no tengo el dato de todas.`,
     );
-  if (first && known.length)
-    sentences.unshift(
-      isTie
-        ? `Para ${list(known)} no hay una que destaque.`
-        : `Para ${list(known)} ${first.distance ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
+  const bests = known.map((criterion) => bestAt(criterion, bikes).join());
+  const winning = [...new Set(bests)];
+  const verdicts = winning.map((best) => {
+    const items = known.filter((_, i) => bests[i] === best);
+    if (!best) return `Para ${list(items)} no hay una que destaque.`;
+    const names = best
+      .split(',')
+      .flatMap((index) => bikes[Number(index)] ?? [])
+      .map((bike) => `la ${nameOf(bike)}`);
+    const isShort = items.some(
+      ({ required, score }) =>
+        required && bikes.every((bike) => score(bike) !== 1),
     );
+    const verb = isShort ? 'se acerca' : 'encaja';
+    return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'} ${joinList(names)}.`;
+  });
+  if (first && !isTie && winning.filter(Boolean).length > 1)
+    verdicts.push(`En conjunto, encaja mejor la ${nameOf(first.bike)}.`);
+  sentences.unshift(...verdicts);
   return sentences.join(' ');
 }
 

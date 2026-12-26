@@ -17,7 +17,7 @@ const NUMBER_NEXT = '(?= ?(?:(?:el|las?|los|ano|unos) )*\\d)';
 const PASS =
   '(?:pas(?:en?|ar(?:[mst]e)?)|super(?:en?|ar)|sub(?:an?|ir)|exced(?:an?|er)|llegu?(?:en?|ar)|(?:reb|sobrep)as(?:en?|ar))(?: (?:de|a|los|las))*';
 const WITH_UNIT =
-  '(?= \\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?)(?![a-z]))';
+  '(?= \\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?|l|litros)(?![a-z]))';
 const AMOUNT = '\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|€|euros?)(?![a-z])';
 const NO_AFTER =
   'no\\b(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
@@ -47,13 +47,49 @@ const PLAIN: [RegExp, string][] = [
   [/\bcn(?! ?\d)/g, 'con'],
   [/\bmuxo\b/g, 'mucho'],
   [/\b(?:beb|chup|trag)(?=(?:a|e|an|en)\b)/g, 'gast'],
-  [/ sin (?:limit(?:ar|es?|acion(?:es)?)|problemas?|prisas?)\b/g, ''],
+  [
+    / sin (?:limit(?:es?|acion(?:es)?)|problemas?|prisas?|pasar[ms]e)\b(?! de)/g,
+    '',
+  ],
+  // La que ya sale de fábrica con la potencia del A2.
+  [/\bsin (?:tener que )?limitar(?:la)?\b/g, 'hasta 35 kw'],
+  [/,? ?\beso si\b,?/g, ''],
+  // Lo que se tolera no se pide: "aunque no sea muy potente".
+  [
+    /,? ?\baunque (?:no )?(?:sea|tenga|gaste|pese|cueste|corra|haya|me)\b(?:(?! pero\b)[^,.;|])*/g,
+    ' | ',
+  ],
+  // "8000 euros, aunque podría estirarme a 9000".
+  [
+    /\b\d{4,5}(?: ?(?:€|euros))?,? (?:aunque |pero |y )?(?:me )?(?:podria|puedo) (?:estirar(?:me)?|llegar|subir|alargar(?:me)?) (?:a|hasta) (?:los )?(\d{4,5})(?: ?(?:€|euros))?/g,
+    'hasta $1 euros',
+  ],
+  // "Al principio pensaba en una scooter, pero mejor una naked".
+  [
+    /\b(?:(?:al principio|primero|antes) )?(?:estaba )?(?:pens(?:aba|e|ando)|queria|miraba|mirando|iba (?:a por|buscando)|habia pensado)\b[^.;|]*?,? (?=(?:pero|aunque|y) (?:(?:al final|ahora|creo que|casi) )*(?:mejor|prefiero|quiero|busco|me gusta))/g,
+    '| ',
+  ],
+  // Los miedos y lo que cansa también son rechazos.
+  [
+    /(?<!\bno )\b(?:me (?:da|dan) (?:mucho |algo de |un poco de )?(?:miedo|respeto|pereza)|me (?:asusta|agobia|cansa|horroriza)n?|temo|tengo miedo (?:a|de)|(?:estoy |ya )?hart[oa] de)\b/g,
+    'no quiero',
+  ],
+  // "No tener que parar a repostar cada dos por tres".
+  [
+    /(?<!\d ?(?:km|kms|kilometros) )\b(?:para )?(?:no|sin) (?:(?:haya que|tenga que|tener que|haber que|estar|andar) )*(?:par(?:ar|ando)|repost(?:ar|ando)|echando gasolina)\b(?:(?! (?:pero|y|que)\b)[^,.;|])*/g,
+    'mucha autonomia',
+  ],
+  // "Líquida, no por aire".
+  [/\bno (?:por|de) (?=(?:aire|agua|liquid[oa])\b)/g, 'no refrigeracion por '],
   [
     /\bllevo (?:mucho|\d+ anos|anos) sin (?:montar|conducir|moto|tocar|coger|llevar)(?: (?:una?|en))?(?: moto)?\b/g,
     '|',
   ],
   [/\bxa\b/g, 'para'],
-  [/ y pico\b/g, ''],
+  [/\btb\b/g, 'tambien'],
+  [/\b(?:la )?uni\b/g, 'universidad'],
+  [/\b(?:1 ?\/ ?4|un cuarto) de litro\b/g, '250 cc'],
+  [/\b(?:3 ?\/ ?4|tres cuartos) de litro\b/g, '750 cc'],
   [/,? ?\bmas o menos\b/g, ''],
   [
     /\b(?:alrededor de|en torno a|cerca de|aproximadamente|aprox\.?|(?:algo|un (?:poco|pelin)) (?=(?:mas|menos) de \d))/g,
@@ -61,16 +97,28 @@ const PLAIN: [RegExp, string][] = [
   ],
   [/\btirando a\b/g, 'algo'],
   [/\b(?:en|de) orden de marcha\b/g, ''],
+  [
+    /\b(motos?|trails?|nakeds?|customs?|scooters?|deportivas?) media(?:na|s)?\b(?! cilindrada)/g,
+    '$1 media cilindrada',
+  ],
   [/\ben (?:primavera|verano|otono|invierno)\b/g, ''],
   [/\bpoquisim([oa])\b/g, 'muy poc$1'],
   [/\bpotentisima?o?s?\b/g, 'muy potente'],
   [/\b(barat|liger|rapid|baj|alt|car|pesad)[a-z]*isim([oa]s?)\b/g, 'muy $1$2'],
+  [
+    /\bcuanto menos (?:gast|consum)[a-z]*(?: gasolina)?,? mejor\b/g,
+    'consumo muy bajo',
+  ],
   // "Cuanto menos gaste, mejor" y "que gaste lo menos posible".
   [
     /\bcuanto (mas|menos) ((?!\d)[a-z]+)(?: (?:potencia|gasolina))?(?: y (?:mas )?([a-z]+))?,? mejor\b/g,
     'la que $1 $2 $3',
   ],
   [/\b(?:lo|el) minimo\b(?! (?:de )?\d)/g, 'lo menos'],
+  [
+    /\b(?:que )?(?:gast|consum)[a-z]* lo menos(?: posible)?\b/g,
+    'consumo muy bajo',
+  ],
   [
     /\b(?:que )?((?:gast|consum|pes|cuest|corr)[a-z]*) lo (mas|menos)(?: posible)?\b/g,
     'la que $2 $1',
@@ -268,7 +316,7 @@ const PLAIN: [RegExp, string][] = [
     '$1 ',
   ],
   [
-    /\b(?:descart(?:a|o|ar|ad[oa]s?|ando)|(?<!para )evit(?:o|ar|ando)(?! (?:los |el )?(?:atascos|trafico))|olvidate de|detesto|aborrezco|odio|no (?:soporto|aguanto|me (?:valen?|sirven?)(?= [a-z\d]))|tampoco(?: quiero)?|paso de(?! (?:una?|mi|la|\d)))\b|(?<=^|[,.;] ?)fuera\b(?! de\b)/g,
+    /\b(?:descart(?:a|o|ar|ad[oa]s?|ando)|(?<!para )evit(?:o|ar|ando)(?! (?:los |el )?(?:atascos|trafico))|olvidate de|detesto|aborrezco|odio|no (?:soporto|aguanto|me (?:valen?|sirven?)(?= [a-z\d]))|tampoco(?: quiero)?|paso de(?! (?:(?:una?|mi|la)\b|\d)))\b|(?<=^|[,.;] ?)fuera\b(?! de\b)/g,
     'no quiero',
   ],
   [
@@ -376,7 +424,7 @@ const PLAIN: [RegExp, string][] = [
   ],
 
   [
-    /\bno (?:llego|alcanzo)(?: bien)?(?: con los pies)? (?:al|el) suelo\b/g,
+    /\bno (?:llego|alcanzo)(?: bien)?(?: con los pies(?: (?:al|el) suelo)?| (?:al|el) suelo)\b/g,
     'llegar al suelo',
   ],
   // "Que no pese 200 kilos".
@@ -411,7 +459,7 @@ const PLAIN: [RegExp, string][] = [
     '$1 euros',
   ],
   // Superlativos.
-  [/\bcorre mas\b/g, 'mas rapida'],
+  [/\bcorr[ae] mas\b(?! de \d)/g, 'mas rapida'],
   [/\b(?:que )?menos (?:car[ao]s?|cuest[ae]n?|valga?n?|vale)\b/g, 'mas barata'],
   [/\b(?:que )?menos (?:pesad[ao]s?|pes[ae]n?)\b/g, 'mas ligera'],
   [/\b(?:que )?mas corr[ae]n?\b/g, 'mas rapida'],
@@ -447,12 +495,24 @@ const repeatUnits = (text: string) =>
         : `${value} ${unit}${link}${limit} ${unit}`;
     });
 
+/** "1000 y pico": algo más, pero no mucho. */
+const withoutAndSome = (text: string) =>
+  text.replace(
+    /\b(?:de |unos )?(\d+) ?([a-z€]+)? y pico(?: de)?(?: (cc|cv|caballos|kilos|kg|euros|€)(?![a-z]))?/g,
+    (_, value, before, after = before ?? '') => {
+      const limit = `${Math.round(value * 1.2)} ${after}`;
+      return /€|euro/.test(after)
+        ? `hasta ${limit}`
+        : `entre ${value} y ${limit}`;
+    },
+  );
+
 /** Deja una sola forma de pedir, rechazar y limitar, para que las demás reglas no tengan que saberlas todas. */
 export const clarify = (text: string) =>
   repeatUnits(
     PLAIN.reduce(
       (plain, [pattern, replacement]) => plain.replace(pattern, replacement),
-      withoutDoubts(text),
+      withoutDoubts(withoutAndSome(text.replace(/\b(?:q|ke)\b/g, 'que'))),
     )
       .replace(/ +/g, ' ')
       .trim(),

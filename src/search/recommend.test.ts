@@ -81,6 +81,7 @@ describe('recomendar', () => {
     );
     expect(modelsFor('refrigerada por aire', catalog)[0]).toBe('air');
     expect(modelsFor('refrigeracion liquida', catalog)[0]).toBe('liquid');
+    expect(modelsFor('una liquida, no por aire', catalog)[0]).toBe('liquid');
   });
 
   it('«la más potente» ordena por la cifra, no por popularidad', () => {
