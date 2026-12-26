@@ -1,10 +1,10 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import { compare, MAX_COMPARED } from '~/search/compare';
-import ComparisonTable from './ComparisonTable';
 import Recommendations from './Recommendations';
+import { transition } from './transition';
+import Versus from './Versus';
 import './finder.css';
 
 interface Props {
@@ -22,19 +22,17 @@ const EXAMPLES = [
 /** Deja terminar primero lo que se ve al llegar. */
 const WARM_UP_MS = 2500;
 
-/** La portada deja sitio a la respuesta; donde se puede, con una transición. */
-function render(update: () => void, isSearching: boolean) {
-  function paint() {
-    flushSync(update);
+/** La portada deja sitio a la respuesta. */
+const render = (update: () => void, isSearching: boolean) =>
+  transition(() => {
+    update();
     document.documentElement.toggleAttribute('data-searching', isSearching);
-  }
-  if (!document.startViewTransition) return paint();
-  return document.startViewTransition(paint).updateCallbackDone;
-}
+  });
 
 export default function Finder({ indexUrl, baseUrl }: Props) {
   const [query, setQuery] = useState('');
   const [result, setResult] = useState<Answer>();
+  const [bikes, setBikes] = useState<IndexedBike[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
   const output = useRef<HTMLDivElement>(null);
@@ -81,21 +79,27 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       .slice(0, MAX_COMPARED);
     // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
     await render(() => {
+      setBikes(bikes);
       setResult(exact.length > 1 ? compare(exact) : answer(text, bikes));
       setStatus('idle');
     }, true);
   }
 
   /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
-  async function submit(text: string) {
-    if (new URLSearchParams(location.search).get('q') !== text)
-      history.pushState(null, '', `?${new URLSearchParams({ q: text })}`);
-    const asked = location.search;
+  async function visit(url: string) {
+    const { search: asked } = new URL(url, location.href);
+    if (location.search !== asked) history.pushState(null, '', url);
     // Cierra el teclado del móvil y deja el tabulador ante los resultados.
     output.current?.focus({ preventScroll: true });
-    await search(text);
+    await search(new URLSearchParams(asked).get('q') ?? '');
     if (location.search === asked)
       output.current?.scrollIntoView({ block: 'start' });
+  }
+
+  function submit(text: string) {
+    // Repetir el mismo texto conserva las motos exactas que pedía el enlace.
+    const isSame = new URLSearchParams(location.search).get('q') === text;
+    visit(isSame ? location.search : `?${new URLSearchParams({ q: text })}`);
   }
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `search` solo usa refs y setters.
@@ -151,9 +155,9 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="ask wrap">
-        <label htmlFor="query" className="text-lg font-semibold">
-          Describe la moto que buscas o compara hasta cuatro
+      <form onSubmit={handleSubmit} className="ask">
+        <label htmlFor="query">
+          Describe la moto o compara hasta cuatro con «vs»
         </label>
         <div className="ask-box">
           <textarea
@@ -161,7 +165,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             name="q"
             ref={box}
             required
-            rows={2}
+            rows={1}
             maxLength={MAX_QUERY_LENGTH}
             value={query}
             placeholder="Naked de 600 cc que gaste poco"
@@ -180,15 +184,18 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
               event.currentTarget.form?.requestSubmit();
             }}
           />
-          <span id="query-length" className="ask-length">
+          <span id="query-length">
             {query.length}/{MAX_QUERY_LENGTH}
             <span className="sr-only"> caracteres</span>
           </span>
-          <button type="submit" className="display ask-button">
+          <button type="submit">
             Buscar
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 10h13M11 5l5 5-5 5" />
+            </svg>
           </button>
         </div>
-        <ul aria-label="Ejemplos" className="flex flex-wrap gap-x-6">
+        <ul aria-label="Ejemplos" className="examples">
           {EXAMPLES.map((example) => (
             <li key={example}>
               <a
@@ -198,7 +205,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
                   event.preventDefault();
                   submit(example);
                 }}
-                className="link inline-block py-2.5"
+                className="link"
               >
                 {example}
               </a>
@@ -206,51 +213,46 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           ))}
         </ul>
       </form>
-      <div className="answer">
-        <div
-          ref={output}
-          tabIndex={-1}
-          aria-live="polite"
-          className="wrap wrap-anywhere outline-none"
-        >
+      <div className="answer" data-kind={shown?.kind}>
+        <div ref={output} tabIndex={-1} aria-live="polite" className="reply">
           {status === 'loading' && !result && (
             <p
-              ref={(lane) => {
+              ref={(line) => {
                 // Solo si se acaba de pulsar Buscar: al abrir un enlace la página empieza arriba.
                 if (document.activeElement === output.current)
-                  lane?.scrollIntoView({ block: 'nearest' });
+                  line?.scrollIntoView({ block: 'nearest' });
               }}
-              className="lane display text-3xl"
+              className="searching"
             >
               Buscando…
             </p>
           )}
           {status === 'failed' && (
-            <p className="text-xl">
+            <p className="failed">
               No se ha podido cargar el catálogo. Comprueba la conexión y
               recarga la página.
             </p>
           )}
-          {shown && (
-            <p className="max-w-4xl text-2xl font-semibold sm:text-3xl">
-              {shown.summary[0]}
-            </p>
-          )}
+          {shown && <h1>{shown.summary[0]}</h1>}
+          {shown?.kind === 'recommendation' &&
+            shown.summary
+              .slice(1)
+              .map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
-        {shown && (
-          <div className="wrap">
-            <div className="mt-4 grid max-w-3xl gap-2 wrap-anywhere">
-              {shown.summary.slice(1).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            {shown.kind === 'recommendation' && (
-              <Recommendations result={shown} baseUrl={baseUrl} />
-            )}
-            {shown.kind === 'comparison' && (
-              <ComparisonTable result={shown} baseUrl={baseUrl} />
-            )}
-          </div>
+        {shown?.kind === 'recommendation' && (
+          <Recommendations
+            key={shown.summary.join()}
+            result={shown}
+            baseUrl={baseUrl}
+          />
+        )}
+        {shown?.kind === 'comparison' && (
+          <Versus
+            result={shown}
+            baseUrl={baseUrl}
+            catalog={bikes}
+            onNavigate={visit}
+          />
         )}
       </div>
     </>

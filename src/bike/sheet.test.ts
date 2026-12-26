@@ -1,0 +1,59 @@
+import { describe, expect, it } from 'vitest';
+import type { Bike } from '~/catalog/schema';
+import { SPEC_KEYS } from '~/catalog/specs';
+import { describeBike, explainYears, GROUPS, groupsOf } from './sheet';
+
+const source = (name: string) => ({
+  name,
+  url: 'https://ejemplo.es/',
+  license: 'CC0-1.0',
+});
+const bike: Bike = {
+  id: 'yamaha-mt-07-2014',
+  brand: 'Yamaha',
+  model: 'MT-07',
+  yearFrom: 2014,
+  yearTo: 2026,
+  category: 'naked',
+  fuel: 'gasoline',
+  specs: { displacementCc: 689, seatHeightMm: 805, priceEur: 7599 },
+  registrations: 34787,
+  sources: [source('DGT, microdatos'), source('RDW Open Data')],
+};
+
+describe('ficha', () => {
+  // Un dato nuevo del esquema que nadie coloque se quedaría sin enseñar.
+  it('coloca todos los datos del esquema', () => {
+    const placed = GROUPS.flatMap(({ keys }) => keys);
+    // El precio va con los años.
+    expect([...placed, 'priceEur'].sort()).toEqual([...SPEC_KEYS].sort());
+  });
+
+  it('pinta la primera cifra que haya y calla los apartados vacíos', () => {
+    expect(groupsOf(bike).map(({ title, paint }) => [title, paint])).toEqual([
+      ['Motor', '689 cc'],
+      ['Peso y medidas', '805 mm'],
+    ]);
+  });
+
+  it('dice qué moto es aunque no conste el tipo', () => {
+    expect(describeBike(bike)).toBe(
+      'Naked de 689 cc, matriculada 34.787 veces en España y Países Bajos.',
+    );
+    const { category: _, registrations: __, ...unknown } = bike;
+    expect(describeBike({ ...unknown, fuel: 'electric', specs: {} })).toBe(
+      'Moto eléctrica.',
+    );
+  });
+
+  it('no hace pasar por fecha de salida el comienzo de un registro', () => {
+    expect(explainYears(bike)).not.toContain('Los datos empiezan');
+    expect(explainYears({ ...bike, yearFrom: 1990 })).toContain('en 1990');
+    expect(
+      explainYears({ ...bike, sources: [source('DGT, microdatos')] }),
+    ).toContain('en diciembre de 2014');
+    expect(explainYears({ ...bike, sources: [source('Wikipedia (en)')] })).toBe(
+      'Años según Wikipedia, no según las matriculaciones.',
+    );
+  });
+});

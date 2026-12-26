@@ -19,7 +19,7 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
   page,
 }) => {
   await page.goto(`./motos/${scooter?.id}/`);
-  const drawing = page.getByRole('figure').first().locator('img');
+  const drawing = page.locator('.scene .shot img');
   await expect(drawing).toHaveAttribute('src', /scooter\.svg$/);
   await expect(drawing).toHaveJSProperty('complete', true);
   expect(
@@ -34,7 +34,7 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
   page,
 }) => {
   await page.goto(`./motos/${unknown?.id}/`);
-  await expect(page.getByRole('figure').first().locator('img')).toHaveAttribute(
+  await expect(page.locator('.scene .shot img')).toHaveAttribute(
     'src',
     /covered\.svg$/,
   );
@@ -42,7 +42,7 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
 
 test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'Ver todas las marcas' }).click();
+  await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
   expect(await violations(page)).toEqual([]);
   await page
     .getByRole('link', { name: `${older?.brand}`, exact: true })

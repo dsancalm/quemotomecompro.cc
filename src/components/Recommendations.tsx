@@ -1,74 +1,193 @@
-import type { IndexedBike } from '~/catalog/schema';
+import { useEffect, useState } from 'react';
+import { cardFigures, type FigureSpec, figureOf } from '~/bike/figures';
+import { CATEGORY_NAMES } from '~/catalog/specs';
+import { markButtons } from '~/garage';
 import { fullName, yearRange } from '~/search/bikes';
-import { factOf } from '~/search/criteria';
 import type { Recommendation } from '~/search/recommend';
-import BikePicture from './BikePicture';
+import Bay from './Bay';
+import { transition } from './transition';
 
 interface Props {
   result: Recommendation;
   baseUrl: string;
 }
 
-const FIGURES = [
+/** Por qué se puede ordenar y si primero va el mayor. */
+const ORDERS: { key: FigureSpec; label: string; isDescending?: true }[] = [
+  { key: 'consumptionL100Km', label: 'Consumo' },
+  { key: 'weightKg', label: 'Peso' },
+  { key: 'powerKw', label: 'Potencia', isDescending: true },
+  { key: 'seatHeightMm', label: 'Asiento' },
+  { key: 'priceEur', label: 'Precio' },
+];
+const COLUMNS: FigureSpec[] = [
   'displacementCc',
   'powerKw',
   'weightKg',
+  'consumptionL100Km',
   'seatHeightMm',
-] as const;
-
-/** La primera se enseña en grande: con sus cifras aunque no se hayan pedido. */
-const withFigures = (bike: IndexedBike, facts: string[]) => [
-  ...new Set([...facts, ...FIGURES.flatMap((key) => factOf(key)(bike) ?? [])]),
+  'priceEur',
 ];
 
-export default function Recommendations({ result, baseUrl }: Props) {
+type Candidates = Recommendation['candidates'];
+
+/** Por qué encaja, sin repetir las cifras que ya enseña la plaza. */
+function Reasons({ bike, facts, misses }: Candidates[number]) {
+  const figures = cardFigures(bike).map(
+    ({ value, unit }) => `${value} ${unit}`,
+  );
+  const reasons = facts.filter(
+    (fact) => !figures.some((figure) => fact.startsWith(figure)),
+  );
   return (
     <>
-      {result.criteria.length > 0 && (
-        <ul
-          aria-label="Lo que he entendido"
-          className="mt-6 flex flex-wrap gap-2"
-        >
-          {result.criteria.map((criterion) => (
-            <li
-              key={criterion}
-              className="rounded bg-foreground px-3 py-1 font-semibold text-background"
-            >
-              {criterion}
-            </li>
-          ))}
-        </ul>
+      {reasons.length > 0 && (
+        <p className="reasons first-letter:uppercase">{reasons.join(', ')}</p>
       )}
-      {result.candidates.length > 0 && (
-        <ol aria-label="Motos recomendadas" className="picks">
-          {result.candidates.map(({ bike, facts, misses }, index) => (
-            <li key={bike.id} className="pick">
-              <BikePicture bike={bike} baseUrl={baseUrl} isTravelling />
-              <div>
-                <h2 className="display pick-name">
-                  <a
-                    data-astro-prefetch="viewport"
-                    href={`${baseUrl}motos/${bike.id}/`}
-                  >
-                    {fullName(bike)}
-                  </a>
-                </h2>
-                <p className="mt-1 text-muted-foreground">{yearRange(bike)}</p>
-                <ul className="pick-facts">
-                  {(index ? facts : withFigures(bike, facts)).map((fact) => (
-                    <li key={fact} className="first-letter:uppercase">
-                      {fact}
-                    </li>
+      {misses.length > 0 && <p className="misses">{misses.join('; ')}</p>}
+    </>
+  );
+}
+
+/** Las que no tienen el dato van al final. */
+function sortBy(candidates: Candidates, key: FigureSpec | undefined) {
+  const order = ORDERS.find((one) => one.key === key);
+  if (!order) return candidates;
+  const value = ({ bike }: Candidates[number]) => {
+    const figure = bike.specs[order.key];
+    if (figure === undefined) return Infinity;
+    return order.isDescending ? -figure : figure;
+  };
+  return candidates.toSorted((a, b) => value(a) - value(b) || 0);
+}
+
+export default function Recommendations({ result, baseUrl }: Props) {
+  const [order, setOrder] = useState<FigureSpec>();
+  const [isTable, setIsTable] = useState(false);
+  // Los botones de comparar no saben por sí solos si su moto ya está apartada.
+  useEffect(() => markButtons());
+  const { candidates, criteria } = result;
+  const sorted = sortBy(candidates, order);
+
+  return (
+    <>
+      {criteria.length > 0 && (
+        <section className="understood">
+          <h2>Lo que he entendido</h2>
+          <ul aria-label="Lo que he entendido">
+            {criteria.map((criterion) => (
+              <li key={criterion}>{criterion}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {candidates.length > 0 && (
+        <section className="results" aria-labelledby="results">
+          <h2 id="results" className="sr-only">
+            Resultados
+          </h2>
+          <div className="controls">
+            <fieldset>
+              <legend>Ordenar por</legend>
+              {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
+                ({ key, label }) => (
+                  <label key={label}>
+                    <input
+                      type="radio"
+                      name="order"
+                      checked={order === key}
+                      onChange={() => transition(() => setOrder(key))}
+                    />
+                    <span>{label}</span>
+                  </label>
+                ),
+              )}
+            </fieldset>
+            <fieldset>
+              <legend className="sr-only">Vista</legend>
+              {['Plazas', 'Tabla'].map((label, index) => (
+                <label key={label}>
+                  <input
+                    type="radio"
+                    name="view"
+                    checked={isTable === Boolean(index)}
+                    onChange={() => setIsTable(Boolean(index))}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
+          {isTable ? (
+            <section
+              className="sheet"
+              aria-label="Tabla de resultados"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado.
+              tabIndex={0}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Moto</th>
+                    <th scope="col">Tipo</th>
+                    {COLUMNS.map((key) => (
+                      <th key={key} scope="col">
+                        {HEADS[key]}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sorted.map(({ bike }) => (
+                    <tr key={bike.id}>
+                      <th scope="row">
+                        <a href={`${baseUrl}motos/${bike.id}/`}>
+                          {fullName(bike)} <small>{yearRange(bike)}</small>
+                        </a>
+                      </th>
+                      <td className="first-letter:uppercase">
+                        {bike.category && CATEGORY_NAMES[bike.category]}
+                      </td>
+                      {COLUMNS.map((key) => (
+                        <td key={key} data-order={key === order}>
+                          {figureOf(key, bike)?.value ?? 'Sin dato'}
+                        </td>
+                      ))}
+                    </tr>
                   ))}
-                </ul>
-                {misses.length > 0 && (
-                  <p className="mt-2 text-ring">{misses.join('; ')}</p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+                </tbody>
+              </table>
+            </section>
+          ) : (
+            <ol
+              aria-label="Motos recomendadas"
+              className="bays ranked arriving"
+            >
+              {sorted.map((candidate, index) => (
+                <Bay
+                  key={candidate.bike.id}
+                  bike={candidate.bike}
+                  baseUrl={baseUrl}
+                  paint={index + 1}
+                  isEager={index < 2}
+                  isTravelling
+                >
+                  <Reasons {...candidate} />
+                </Bay>
+              ))}
+            </ol>
+          )}
+        </section>
       )}
     </>
   );
 }
+
+const HEADS: Partial<Record<FigureSpec, string>> = {
+  displacementCc: 'cc',
+  powerKw: 'CV',
+  weightKg: 'kg',
+  consumptionL100Km: 'l/100 km',
+  seatHeightMm: 'Asiento, mm',
+  priceEur: 'Nueva, €',
+};

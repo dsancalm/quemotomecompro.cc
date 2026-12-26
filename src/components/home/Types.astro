@@ -1,0 +1,68 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import type { typeShortcuts } from '~/home/shortcuts';
+
+interface Props {
+  types: ReturnType<typeof typeShortcuts>;
+}
+
+const base = import.meta.env.BASE_URL;
+---
+
+<nav class="types" id="tipos" aria-label="Motos por tipo">
+  <ul>
+    {
+      Astro.props.types.map(({ type, title, query, total }) => (
+        <li class={`type-${type}`}>
+          <a href={`${base}?${new URLSearchParams({ q: query })}`}>
+            <span>{title}</span> <b>{formatNumber(total)}</b>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: 3.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 3px;
+    background: var(--floor);
+    color: #fff;
+    font-size: 1.125rem;
+    line-height: 1.15;
+    transition: background-color 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in oklab, var(--floor) 78%, #000);
+      }
+    }
+  }
+
+  b {
+    font: 700 2.25rem / 1 var(--font-paint);
+  }
+
+  @media (max-width: 40rem) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    a {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

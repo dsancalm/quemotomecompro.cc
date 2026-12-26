@@ -1,13 +1,9 @@
 ---
-import { iconOf } from '~/bike/icon';
-import { catalog, isSharedPhoto } from '~/catalog';
+import { catalog, indexBike } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import { CATEGORY_PLURALS } from '~/catalog/specs';
-import { toIndexed } from '~/catalog/store';
-import Ambient from '~/components/Ambient.astro';
-import BikePicture from '~/components/BikePicture';
-import Illustration from '~/components/Illustration.astro';
+import Bay from '~/components/Bay';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
@@ -40,6 +36,7 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
     const models = modelsOf(group);
     return {
       id: category ?? 'otras',
+      type: category ?? 'unknown',
       name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
       count: models.length,
       // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
@@ -53,9 +50,7 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
         ),
     };
   });
-const icon = iconOf(bikes);
 const modelCount = new Set(bikes.map(({ model }) => model)).size;
-const isOnlyModel = modelCount === 1;
 const total = [
   modelCount > 1 && `${modelCount} modelos en`,
   bikes.length > 1 ? `${bikes.length} fichas` : 'Una ficha',
@@ -71,28 +66,16 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
 >
   <header class="top">
-    {icon?.photo && <Ambient photoUrl={`${base}photos/${icon.photo.file}`} />}
-    <div class="wrap cover">
-      <div>
-        <h1 class="display wrap-anywhere"><span class="kicker">Motos</span>{' '}<span class:list={['name', { long: brand.length > 9 }]}>{brand}</span></h1>
-        <p class="mt-6 text-2xl font-semibold">
-          {total}, {from === to ? from : `de ${from} a ${to}`}
-        </p>
-      </div>
-      <div>
-        {icon && !isOnlyModel && <BikePicture bike={toIndexed(icon, isSharedPhoto(icon))} baseUrl={base} />}
-        {icon && !isOnlyModel && <p class="text-sm"><a href={`${base}motos/${icon.id}/`} class="link inline-block py-2">{icon.model}: ficha y crédito completo de la foto</a></p>}
-        {!icon && bikes[0] && <Illustration bike={bikes[0]} />}
-      </div>
-    </div>
+    <h1 class="wrap-anywhere">Motos {brand}</h1>
+    <p>{total}, {from === to ? from : `de ${from} a ${to}`}</p>
   </header>
   {
     types.length > 1 && (
-      <nav aria-label="Tipos de moto" class="types">
-        <ul class="wrap">
-          {types.map(({ id, name, count }) => (
-            <li>
-              <a href={`#${id}`}><b class="inline-block font-semibold first-letter:uppercase">{name}</b> <span>{count}<span class="sr-only"> {count === 1 ? 'modelo' : 'modelos'}</span></span></a>
+      <nav aria-label="Tipos de moto" class="tabs">
+        <ul>
+          {types.map(({ id, type, name, count }) => (
+            <li class={`type-${type}`}>
+              <a href={`#${id}`}><span class="first-letter:uppercase">{name}</span> <b>{count}<span class="sr-only"> {count === 1 ? 'modelo' : 'modelos'}</span></b></a>
             </li>
           ))}
         </ul>
@@ -100,31 +83,33 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     )
   }
   {
-    types.map(({ id, name, pictured, listed }) => (
-      <section id={id} class="wrap type">
-        <h2 class="display">{name}</h2>
+    types.map(({ id, type, name, pictured, listed }) => (
+      <section id={id} class={`type type-${type}`}>
+        <div class="heading"><h2>{name}</h2></div>
         {pictured.length > 0 && (
-          <ul class:list={['pictured', { only: isOnlyModel }]}>
+          <ul class="bays four small">
             {pictured.map(({ model, versions, shown }) => (
-              <li class="model enters">
-                {shown && <BikePicture bike={toIndexed(shown, isSharedPhoto(shown))} baseUrl={base} />}
-                <h3 class="display mt-3 text-2xl sm:text-3xl wrap-anywhere">{model}</h3>
-                <ul class="versions">
-                  {versions.map((bike) => (
-                    <li><a href={`${base}motos/${bike.id}/`} class="link"><span class="sr-only">{model}, </span>{versionOf(bike)}</a></li>
-                  ))}
-                </ul>
-              </li>
+              shown && (
+                <Bay bike={indexBike(shown)} baseUrl={base}>
+                  {versions.length > 1 && (
+                    <ul class="versions" aria-label={`Generaciones de la ${model}`}>
+                      {versions.map((bike) => (
+                        <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
+                      ))}
+                    </ul>
+                  )}
+                </Bay>
+              )
             ))}
           </ul>
         )}
         {listed.length > 0 && (
-          <>
-            {pictured.length > 0 && <h3 class="mt-14 text-xl font-semibold">Sin foto todavía</h3>}
-            <ul class="listed">
+          <div class="listed">
+            {pictured.length > 0 && <h3>Sin foto todavía</h3>}
+            <ul>
               {listed.map(({ model, versions }) => (
                 <li>
-                  <span class="font-semibold wrap-anywhere">{model}</span>
+                  <b class="wrap-anywhere">{model}</b>
                   <ul class="versions">
                     {versions.map((bike) => (
                       <li><a href={`${base}motos/${bike.id}/`} class="link"><span class="sr-only">{model}, </span>{versionOf(bike)}</a></li>
@@ -133,117 +118,130 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         )}
       </section>
     ))
   }
-  <p class="wrap pt-8 pb-24 text-xl font-semibold">
-    <a href={`${base}marcas/`} class="link inline-block py-2.5">Todas las marcas</a>
-  </p>
+  <p class="all"><a href={`${base}marcas/`} class="link">Todas las marcas</a></p>
 </Base>
-
-<script>
-  // La barra señala el tipo que cruza el centro de la pantalla y lo mantiene a la vista.
-  const spy = new IntersectionObserver(
-    (entries) => {
-      for (const { target, isIntersecting } of entries) {
-        const link = document.querySelector<HTMLElement>(
-          `.types a[href="#${target.id}"]`,
-        );
-        if (!link) continue;
-        link.ariaCurrent = String(isIntersecting);
-        if (isIntersecting)
-          link.closest('ul')?.scrollTo({ left: link.offsetLeft - 60 });
-      }
-    },
-    { rootMargin: '-40% 0px -59.9%' },
-  );
-  for (const type of document.querySelectorAll('.type')) spy.observe(type);
-</script>
 
 <style>
   .top {
-    position: relative;
-    margin-top: -4rem;
-    padding-block: clamp(7rem, 12vw, 10rem) clamp(2rem, 4vw, 3.5rem);
-    isolation: isolate;
-    overflow: clip;
-    /* Sobre la foto, el gris de siempre no se lee. */
-    --color-muted-foreground: #dedbd5;
-  }
+    padding: 0.75rem var(--gutter) 1.25rem;
 
-  .cover {
-    display: grid;
-    gap: 2rem;
-    align-items: end;
-
-    @media (min-width: 64rem) {
-      grid-template-columns: 1.9fr 1fr;
+    p {
+      margin-top: 0.5rem;
+      font-size: 1.1875rem;
     }
   }
 
-  .kicker {
-    display: block;
-    font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  }
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-background);
 
-  .name {
-    display: block;
-    font-size: min(clamp(4.5rem, 14vw, 14rem), 24vw);
-    line-height: 0.84;
+    ul {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px var(--gutter);
+      scrollbar-width: none;
+    }
 
-    &.long {
-      font-size: min(clamp(3rem, 8vw, 8.5rem), 15vw);
+    li {
+      position: relative;
+      flex: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding-inline: 0.875rem;
+      border-radius: 3px;
+      background: var(--floor);
+      color: #fff;
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover {
+          background: color-mix(in oklab, var(--floor) 78%, #000);
+        }
+      }
+
+      &:focus-visible {
+        outline-offset: -5px;
+        outline-color: #fff;
+      }
+    }
+
+    b {
+      font: 700 1.5rem / 1 var(--font-paint);
     }
   }
 
   .type {
-    padding-block: clamp(2.5rem, 5vw, 4.5rem);
-    scroll-margin-top: 3rem;
+    overflow-x: clip;
+    padding-top: 2.5rem;
+    scroll-margin-top: 2.5rem;
 
-    a {
-      scroll-margin-top: 3.5rem;
+    h2::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  /* Hay marcas con trescientos modelos: plazas pequeñas y sin cifras. */
+  .type :global(.bays) {
+    --depth: 6.5rem;
+    --air: 5rem;
+    --tall: 9.5rem;
+
+    row-gap: 1.75rem;
+
+    :global(.figures),
+    :global(h3 span),
+    :global(.bay:has(.versions) .years),
+    :global(.compare span) {
+      display: none;
     }
 
-    h2 {
-      font-size: min(clamp(2.5rem, 6vw, 5.5rem), 13vw);
+    :global(.compare) {
+      padding: 0;
+    }
 
-      &::first-letter {
-        text-transform: uppercase;
+    :global(h3) {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .type :global(.bays) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+
+      :global(.bay) {
+        --vanish: calc((3 - var(--column)) * 100%);
       }
-    }
-  }
-
-  .pictured {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(clamp(8rem, 40vw, 17rem), 1fr));
-    gap: 2.75rem clamp(0.75rem, 2vw, 1.5rem);
-    margin-top: 2rem;
-
-    /* La marca tiene un solo modelo: se ve en grande. */
-    &.only {
-      grid-template-columns: minmax(0, 40rem);
-    }
-  }
-
-  .model {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 22rem;
-
-    /* Con créditos de una o dos líneas, los nombres de una fila quedan a la par. */
-    :global(figcaption) {
-      min-height: 3lh;
-
-      @media (min-width: 64rem) {
-        min-height: 2lh;
+      :global(.bay:nth-child(6n + 1)) {
+        --column: 0;
       }
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .name {
-      animation: arrive 0.7s var(--ease-brake) backwards;
+      :global(.bay:nth-child(6n + 2)) {
+        --column: 1;
+      }
+      :global(.bay:nth-child(6n + 3)) {
+        --column: 2;
+      }
+      :global(.bay:nth-child(6n + 4)) {
+        --column: 3;
+      }
+      :global(.bay:nth-child(6n + 5)) {
+        --column: 4;
+      }
+      :global(.bay:nth-child(6n)) {
+        --column: 5;
+      }
     }
   }
 
@@ -251,76 +249,33 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     display: flex;
     flex-wrap: wrap;
     gap: 0 1rem;
-    color: var(--color-muted-foreground);
-
-    a {
-      display: inline-block;
-      padding-block: 0.55rem;
-    }
+    font-size: 0.9375rem;
   }
 
   .listed {
-    margin-top: 1rem;
-    columns: 18rem;
-    column-gap: 2.5rem;
+    padding: 2rem var(--gutter) 0;
 
-    > li {
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    > ul {
+      columns: 4 14rem;
+      column-gap: 2rem;
+      margin-top: 0.5rem;
+    }
+
+    > ul > li {
+      padding-top: 0.625rem;
+      border-bottom: 1px solid var(--color-border);
       break-inside: avoid;
-      padding-block: 0.6rem;
-      border-top: 1px solid var(--color-border);
     }
   }
 
-  .types {
-    position: sticky;
-    top: 4rem;
-    z-index: 20;
-    border-block: 1px solid var(--color-border);
-    background: var(--color-background);
-
-    ul {
-      display: flex;
-      position: relative;
-      gap: 0.5rem 0.75rem;
-      padding-right: 3rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      /* Con el tabulador, el tipo enfocado sale del difuminado. */
-      scroll-padding-inline: 3rem;
-      /* Se desvanece por la derecha: hay más. */
-      mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
-    }
-
-    a {
-      display: flex;
-      min-height: 3rem;
-      align-items: center;
-      gap: 0.4rem;
-      padding-inline: 0.4rem;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: color 0.15s;
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--color-primary);
-        }
-      }
-
-      /* El tipo que se está viendo. */
-      &[aria-current="true"] {
-        color: var(--color-primary);
-        box-shadow: inset 0 -3px var(--color-primary);
-      }
-
-      &:focus-visible {
-        outline-offset: -3px;
-      }
-    }
-
-    span {
-      font-weight: 400;
-      color: var(--color-muted-foreground);
-    }
+  .all {
+    padding: 2.5rem var(--gutter) 4rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
   }
 </style>

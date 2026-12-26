@@ -120,8 +120,8 @@ describe('Finder', () => {
     start();
     const table = await screen.findByRole('table');
     expect(
-      [...table.querySelectorAll('thead a')].map((link) => link.textContent),
-    ).toEqual(['Honda CB650R', 'Kawasaki Z900']);
+      [...table.querySelectorAll('thead th')].map((name) => name.textContent),
+    ).toEqual(['Honda CB650R 2019-2026', 'Kawasaki Z900 2025-2026']);
     search('z900');
     await screen.findByRole('list', { name: 'Motos recomendadas' });
     expect(new URLSearchParams(location.search).getAll('id')).toEqual([]);
@@ -131,6 +131,42 @@ describe('Finder', () => {
     start();
     search('moto de 600');
     expect(await screen.findByText(/No cumple: Cilindrada/)).toBeTruthy();
+  });
+
+  it('añade y quita motos de la comparativa sin recargar', async () => {
+    start(async () => Response.json(testBikes));
+    search('z900 vs cb650r');
+    const box = await screen.findByLabelText('Añadir otra moto');
+    fireEvent.change(box, { target: { value: 'mt-07' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Añadir' }));
+    const remove = await screen.findByRole('link', {
+      name: 'Quitar Kawasaki Z900',
+    });
+    const ids = () => new URLSearchParams(location.search).getAll('id');
+    expect(ids()).toHaveLength(3);
+    const [z900, ...others] = ids();
+    expect(z900).toMatch(/z900/);
+    fireEvent.click(remove);
+    await vi.waitFor(() => expect(ids()).toEqual(others));
+    // Con dos, quitar una dejaría de ser una comparativa.
+    await vi.waitFor(() =>
+      expect(screen.queryByRole('link', { name: /^Quitar/ })).toBeNull(),
+    );
+  });
+
+  it('ordena por consumo y deja al final las que no tienen el dato', async () => {
+    start(async () => Response.json(testBikes));
+    search('naked');
+    const list = await screen.findByRole('list', {
+      name: 'Motos recomendadas',
+    });
+    fireEvent.click(screen.getByRole('radio', { name: 'Consumo' }));
+    const values = [...list.querySelectorAll('.bay')].map((bay) => {
+      const text = bay.textContent?.match(/Consumo([\d,]+)/)?.[1];
+      return text ? Number(text.replace(',', '.')) : Infinity;
+    });
+    expect(values).toContain(Infinity);
+    expect(values).toEqual(values.toSorted((a, b) => (a < b ? -1 : 1)));
   });
 
   it('busca con un ejemplo y con la tecla Intro', async () => {

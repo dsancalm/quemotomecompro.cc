@@ -1,7 +1,12 @@
 import { globSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { brandSlug } from './names.ts';
-import { type Bike, bikeSchema, type IndexedBike } from './schema.ts';
+import {
+  type Bike,
+  bikeSchema,
+  type Cutout,
+  type IndexedBike,
+} from './schema.ts';
 
 /** Marca y década acotan cada fichero muy por debajo del límite de GitHub. */
 export function chunkPath(bike: Bike): string {
@@ -30,11 +35,16 @@ export function readCatalog(dir = 'catalog/bikes'): Bike[] {
 export function toIndexed(
   { sources, photo, ...bike }: Bike,
   isSharedPhoto = false,
+  cutout?: Cutout | null,
 ): IndexedBike {
   if (!photo) return bike;
   const { sourceUrl, ...credited } = photo;
   return {
     ...bike,
-    photo: { ...credited, ...(isSharedPhoto && { isShared: true }) },
+    photo: {
+      ...credited,
+      ...(isSharedPhoto && { isShared: true }),
+      ...(cutout && { cutout }),
+    },
   };
 }

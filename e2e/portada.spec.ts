@@ -23,35 +23,65 @@ test('ninguna página incumple su política de contenido', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test('con el tabulador se ve siempre la moto enfocada de los años', async ({
+test('con el tabulador se ve siempre la moto enfocada del paseo', async ({
   page,
 }) => {
   await page.goto('./');
-  const links = page.locator('.eras h3 a');
-  for (const index of [0, 4, 7]) {
+  const links = page.locator('.walk h3 a');
+  for (const index of [0, 5, 9]) {
     await links.nth(index).focus();
     await expect(links.nth(index)).toBeInViewport();
   }
 });
 
-test('un clic en una moto de los años la abre', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'En el móvil la pista se arrastra con el dedo.');
+test('las flechas pasean por los años', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En el móvil el paseo se arrastra con el dedo.');
   await page.goto('./');
-  const link = page.locator('.eras h3 a').nth(3);
-  await link.scrollIntoViewIfNeeded();
-  // La pista corre dos píxeles de lado por cada uno de página.
-  await link.evaluate((a) =>
-    scrollBy(0, (a.getBoundingClientRect().x - 1000) / 2),
-  );
-  await expect(link).toBeInViewport();
-  const box = await link.boundingBox();
-  if (!box) throw new Error('El enlace no se ve');
-  await page.mouse.move(box.x + 20, box.y + 10);
-  // Entre apretar y soltar la página no puede moverse bajo el puntero.
-  await page.mouse.down();
-  await page.waitForTimeout(150);
-  await page.mouse.up();
-  await expect(page).toHaveURL(/\/motos\/triumph-speed-triple/);
+  const seventh = page.locator('.walk h3 a').nth(6);
+  await expect(seventh).not.toBeInViewport();
+  const next = page.getByRole('button', { name: 'Motos siguientes' });
+  await next.click();
+  await page.waitForTimeout(600);
+  await next.click();
+  await expect(seventh).toBeInViewport();
+});
+
+test('aparta dos motos de páginas distintas y las compara', async ({
+  page,
+}) => {
+  await page.goto('./motos/kawasaki-z900-2017/');
+  await page
+    .getByRole('button', { name: 'Comparar Kawasaki Z900', exact: true })
+    .click();
+  await page.goto('./motos/yamaha-mt-07-2014/');
+  await page
+    .getByRole('button', { name: 'Comparar Yamaha MT-07', exact: true })
+    .click();
+  const tray = page.getByRole('complementary', { name: 'Motos para comparar' });
+  expect(await violations(page)).toEqual([]);
+  await tray.getByRole('link', { name: 'Comparar 2' }).click();
+  await expect(page.getByRole('columnheader')).toHaveCount(2);
+  // Con la comparativa delante, la barra estorba.
+  await expect(tray).toBeHidden();
+});
+
+test('en la ficha se pinta en el suelo la cifra que se está leyendo', async ({
+  page,
+}) => {
+  await page.goto('./motos/yamaha-mt-07-2014/');
+  const paint = page.locator('.scene .paint');
+  await expect(paint).toHaveText('MT-07');
+  await page
+    .getByRole('heading', { name: 'Peso y medidas' })
+    .evaluate((title) => title.scrollIntoView({ block: 'center' }));
+  await expect(paint).toHaveText(/ kg$/);
+});
+
+test('cambiar de tipo enseña las suyas', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('radio', { name: 'Trail' }).check({ force: true });
+  await expect(page.getByRole('list', { name: 'Trail' })).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Naked' })).toBeHidden();
 });
 
 for (const path of ['./', './?utm_source=foro'])
@@ -59,6 +89,8 @@ for (const path of ['./', './?utm_source=foro'])
     await page.goto(path);
     const box = page.getByRole('textbox');
     await box.fill('naked para');
+    const menu = page.getByRole('button', { name: 'Menú' });
+    if (await menu.isVisible()) await menu.click();
     await page.getByRole('link', { name: 'Los datos' }).click();
     await expect(page).toHaveURL(/#datos$/);
     await expect(box).toHaveValue('naked para');
@@ -69,27 +101,28 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  await expect(page.locator('.duel dd').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('.duels dd').first()).toHaveCSS('opacity', '1');
   const running = await page.evaluate(() =>
     document
       .getAnimations()
       .map((animation) => (animation as CSSAnimation).animationName),
   );
-  // La cabecera solo cambia de color al bajar.
-  expect(running).toEqual(['solid']);
+  expect(running).toEqual([]);
   expect(await violations(page)).toEqual([]);
 });
 
 test('una ficha lleva a compararla con otra parecida', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
-  await expect(page.getByText('Carnet mínimo')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Carnet mínimo: A' }),
+  ).toBeVisible();
   await page
     .getByRole('link', { name: /^Compararlas/ })
     .first()
     .click();
   const table = page.getByRole('region', { name: 'Tabla comparativa' });
   await expect(
-    table.getByRole('link', { name: 'Kawasaki Z900' }),
+    table.getByRole('columnheader', { name: 'Kawasaki Z900' }),
   ).toBeVisible();
   await expect(table.getByRole('columnheader')).toHaveCount(2);
 });

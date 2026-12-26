@@ -1,6 +1,6 @@
 import type { Bike } from '~/catalog/schema';
 
-const SHOWN = 3;
+const SHOWN = 4;
 const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
 /** Lo que cuenta un dato que falta: como una diferencia del 30 %. */
 const UNKNOWN = 0.3;

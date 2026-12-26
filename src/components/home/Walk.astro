@@ -1,0 +1,180 @@
+---
+import type { IndexedBike } from '~/catalog/schema';
+import Bay from '~/components/Bay';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="walk">
+  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado. */}
+  <section class="track" tabindex="0" aria-labelledby="walk">
+    <h2 id="walk" class="sr-only">Diez motos de 1990 a 2025, por orden de año</h2>
+    <ol class="bays showcase">
+      {Astro.props.bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={`${bike.yearFrom}`} isEager={index < 4} />)}
+    </ol>
+  </section>
+  <div class="arrows">
+    <button type="button" data-step="-1" aria-label="Motos anteriores">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5" /></svg>
+    </button>
+    <button type="button" data-step="1" aria-label="Motos siguientes">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  const track = document.querySelector('.track');
+  document.querySelector('.arrows')?.addEventListener('click', ({ target }) => {
+    const step = (target as Element).closest<HTMLElement>('[data-step]')?.dataset.step;
+    const width = track?.querySelector('li')?.offsetWidth ?? 0;
+    const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (step)
+      track?.scrollBy({
+        left: Number(step) * width * 2,
+        behavior: isCalm ? 'instant' : 'smooth',
+      });
+  });
+</script>
+
+<style>
+  .walk {
+    overflow: hidden;
+  }
+
+  .track {
+    container: track / inline-size;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  ol {
+    --depth: 13rem;
+    --air: 8.875rem;
+    --tall: 17rem;
+
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    padding-inline: calc(var(--gutter) - 6px);
+    background: linear-gradient(
+      transparent var(--air),
+      color-mix(in oklab, var(--floor) 80%, #000) 0,
+      var(--floor) calc(var(--air) + var(--depth) * 0.55)
+    );
+
+    /* Un solo suelo, que se desplaza con la fila. */
+    :global(.stage::before) {
+      display: none;
+    }
+
+    :global(.bay) {
+      flex: none;
+      width: clamp(17rem, 26.5cqi, 25rem);
+      scroll-snap-align: center;
+    }
+
+    :global(.paint) {
+      height: calc(var(--depth) * 0.72);
+    }
+
+    :global(.shot) {
+      bottom: calc(var(--depth) * 0.36);
+    }
+  }
+
+  .arrows {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0 var(--gutter) 1rem;
+    background: var(--floor);
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 4px;
+      background: #fff;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-accent);
+        }
+      }
+    }
+
+    svg {
+      width: 1.25rem;
+    }
+
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    ol {
+      --depth: 10.75rem;
+      --air: 4.5rem;
+      --tall: 12.25rem;
+
+      :global(.bay) {
+        width: 74cqi;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Al llegar, la fila entra rodando y frena. */
+    ol {
+      animation: drive-in 1.4s var(--ease-park) backwards;
+    }
+
+    /*
+     * El punto de fuga no se mueve del centro de la pantalla: el de cada plaza
+     * se corre justo lo que se desplaza. Se camina por el garaje, no se empuja.
+     */
+    @supports (animation-timeline: view()) {
+      ol :global(.bay) {
+        view-timeline-name: --passing;
+        view-timeline-axis: x;
+        view-timeline-inset: 0;
+      }
+
+      ol :global(.plane) {
+        animation-name: vanish;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --passing;
+        animation-range: cover -100% cover 200%;
+      }
+    }
+  }
+
+  @keyframes drive-in {
+    from {
+      transform: translateX(45vw);
+    }
+  }
+
+  @keyframes vanish {
+    from {
+      transform-origin: calc(-150cqi - 100%) 100%;
+    }
+    to {
+      transform-origin: calc(200% + 150cqi) 100%;
+    }
+  }
+</style>

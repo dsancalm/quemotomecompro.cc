@@ -17,11 +17,12 @@
     "test:e2e": "playwright test",
     "catalog": "npm run catalog:data && node pipeline/fetch-photos.ts && node pipeline/build.ts",
     "catalog:data": "node pipeline/fetch.ts && node pipeline/build.ts && node pipeline/fetch-seats.ts && node pipeline/build.ts",
-    "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react;react;react-dom;scheduler;tailwindcss;@fontsource/barlow;@fontsource/barlow-semi-condensed' --json | node scripts/notices.ts"
+    "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react;react;react-dom;scheduler;tailwindcss;@fontsource-variable/sofia-sans;@fontsource/sofia-sans-condensed;@fontsource/sofia-sans-extra-condensed' --json | node scripts/notices.ts"
   },
   "dependencies": {
-    "@fontsource/barlow": "^6.0.0",
-    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource-variable/sofia-sans": "^6.0.0",
+    "@fontsource/sofia-sans-condensed": "^6.0.0",
+    "@fontsource/sofia-sans-extra-condensed": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

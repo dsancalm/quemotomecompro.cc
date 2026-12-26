@@ -114,10 +114,21 @@ export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
 export type Photo = NonNullable<Bike['photo']>;
 
+/** Foto sin fondo: ancho, alto y los dos puntos (x, y) donde apoyan las ruedas. */
+export type Cutout = [
+  width: number,
+  height: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+];
+
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
   photo?: Omit<Photo, 'sourceUrl'> & {
     /** Sirve para varias fichas: puede ser de otra generación o versión. */
     isShared?: true;
+    cutout?: Cutout;
   };
 };

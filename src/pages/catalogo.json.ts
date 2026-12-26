@@ -1,10 +1,7 @@
 import { createHash } from 'node:crypto';
-import { catalog, isSharedPhoto } from '~/catalog';
-import { toIndexed } from '~/catalog/store';
+import { indexed } from '~/catalog';
 
-const body = JSON.stringify(
-  catalog.map((bike) => toIndexed(bike, isSharedPhoto(bike))),
-);
+const body = JSON.stringify(indexed);
 
 /**
  * Va en la consulta y no en la ruta para que una página abierta antes de

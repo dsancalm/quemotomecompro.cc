@@ -1,345 +1,816 @@
-.ask {
-  position: relative;
-  z-index: 3;
-  align-self: end;
-  display: grid;
-  gap: 0.75rem;
-  padding-block: 2rem clamp(1.5rem, 5svh, 3.5rem);
-}
+/* Este fichero puede cargarse antes que global.css: el orden de las capas hay que decirlo aquí también. */
+@layer theme, base, components, utilities;
 
-.ask-box {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  max-width: 54rem;
-  border: 1px solid var(--color-input);
-  border-radius: 8px;
-  background: rgb(18 18 19 / 0.88);
-  transition:
-    border-color 0.2s,
-    box-shadow 0.4s;
-
-  &:focus-within {
-    border-color: var(--color-ring);
-    box-shadow: 0 -1.5rem 5rem -1.5rem rgb(255 217 168 / 0.4);
-  }
-
-  textarea {
-    field-sizing: content;
-    min-height: 6rem;
-    max-height: 14rem;
-    padding: 1rem 1.25rem 2rem;
-    resize: none;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    line-height: 1.35;
-    outline: none;
-
-    &::placeholder {
+@layer components {
+  .ask {
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
       color: var(--color-muted-foreground);
-      opacity: 1;
     }
-  }
-}
 
-.ask-length {
-  position: absolute;
-  bottom: 0.5rem;
-  left: 1.25rem;
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-muted-foreground);
-}
-
-.ask-button {
-  margin: 0.5rem;
-  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
-  border-radius: 5px;
-  background: var(--color-primary);
-  color: var(--color-primary-foreground);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    translate 0.15s;
-
-  @media (hover: hover) {
-    &:hover {
-      background: var(--color-ring);
+    :root[data-searching] & {
+      max-width: 48rem;
+      padding: 0.75rem var(--gutter) 0;
     }
   }
 
-  &:active {
-    translate: 0 2px;
-  }
-}
-
-.answer {
-  position: relative;
-  z-index: 3;
-  scroll-margin-top: 5rem;
-
-  [data-searching] & {
-    padding-bottom: 6rem;
-
-    /* Mientras no hay respuesta, el pie espera abajo y no da un salto. */
-    &:is(:not(:has(p)), :has(.lane)) {
-      min-height: 100svh;
-    }
-  }
-}
-
-/* Con la letra muy grande, el botón va debajo para dejar sitio a lo escrito. */
-@media (max-width: 19rem) {
   .ask-box {
-    grid-template-columns: minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border: 3px solid var(--color-input);
+    border-radius: 6px;
+    background: var(--color-card);
+
+    &:has(textarea:focus-visible) {
+      box-shadow: 0 0 0 4px var(--color-accent);
+    }
 
     textarea {
-      padding-bottom: 0.5rem;
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 2.75rem;
+      max-height: 10rem;
+      padding: 0.75rem 0.875rem 0.25rem;
+      field-sizing: content;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      outline: none;
+      box-shadow: none;
+      resize: none;
+
+      &::placeholder {
+        color: #5d6863;
+        opacity: 1;
+      }
+    }
+
+    > span {
+      padding-inline: 0.875rem;
+      color: var(--color-muted-foreground);
+      font-size: 0.875rem;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-height: 3rem;
+      margin: 0 0.25rem 0.25rem;
+      padding-inline: 1.125rem;
+      border-radius: 3px;
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
+      font-size: 1.125rem;
+      font-weight: 700;
+      transition: background-color 0.15s;
+
+      svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        transition: translate 0.2s var(--ease-park);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-foreground);
+        }
+
+        &:hover svg {
+          translate: 3px;
+        }
+      }
     }
   }
 
-  .ask-length {
-    position: static;
-    padding-inline: 1.25rem;
-  }
-}
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
 
-/* La línea de la carretera pasa mientras se busca. */
-.lane {
-  scroll-margin-bottom: 2rem;
-}
-
-.lane::after {
-  content: "";
-  display: block;
-  height: 6px;
-  margin-top: 1.25rem;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-foreground) 0 4rem,
-    transparent 4rem 8rem
-  );
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation: lane 0.35s linear infinite;
-  }
-}
-
-@keyframes lane {
-  to {
-    background-position-x: -8rem;
-  }
-}
-
-.picks {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 3rem 1.5rem;
-  margin-top: 3rem;
-}
-
-.pick {
-  position: relative;
-
-  a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  img {
-    transition:
-      filter 0.4s,
-      scale 0.6s var(--ease-brake);
-  }
-
-  @media (hover: hover) {
-    &:hover a {
-      color: var(--color-primary);
-    }
-
-    &:hover img {
-      filter: brightness(1.15);
+    :root[data-searching] & {
+      display: none;
     }
   }
 
-  &:active img {
-    scale: 0.985;
-  }
-}
-
-.pick-name {
-  margin-top: 0.75rem;
-  font-size: 1.75rem;
-}
-
-.pick-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-  margin-top: 0.5rem;
-  font-variant-numeric: tabular-nums;
-}
-
-/* La que mejor encaja se lleva el ancho entero. */
-@media (min-width: 64rem) {
-  .pick:first-child {
-    grid-column: 1 / -1;
+  .answer {
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 3rem;
-    align-items: center;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 0 clamp(2rem, 5vw, 5.5rem);
 
-    .pick-name {
-      font-size: clamp(3.5rem, 5.6vw, 6.5rem);
+    > :not(.reply, .understood) {
+      grid-column: 1 / -1;
     }
 
-    .pick-facts {
-      display: grid;
-      margin-top: 1.5rem;
-      font-size: 1.5rem;
+    &[data-kind="comparison"] .reply {
+      grid-column: 1 / -1;
+    }
+  }
 
-      li {
-        padding-block: 0.6rem;
-        border-top: 1px solid var(--color-border);
+  .reply {
+    padding-inline: var(--gutter) 0;
+    outline: none;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+
+    &:not(:empty) {
+      padding-block: 1.5rem 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.875rem);
+    }
+
+    h1 + p {
+      margin-top: 0.75rem;
+    }
+
+    p {
+      max-width: 38em;
+    }
+
+    .searching,
+    .failed {
+      font: 700 2rem / 1.1 var(--font-display);
+    }
+
+    [data-kind="comparison"] & {
+      padding-right: var(--gutter);
+
+      h1 {
+        max-width: 34em;
+        font-size: clamp(1.5rem, 2.6vw, 2.375rem);
+        line-height: 1.1;
+      }
+    }
+  }
+
+  /* Una franja que va y viene bajo «Buscando…», como quien recorre las filas. */
+  .searching::after {
+    display: block;
+    width: 6rem;
+    height: 6px;
+    margin-top: 1rem;
+    background: var(--color-primary);
+    content: "";
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: look 1s ease-in-out infinite alternate;
+    }
+  }
+
+  .understood {
+    align-self: end;
+    padding: 1.5rem var(--gutter) 2rem 0;
+
+    h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    li {
+      padding-block: 0.375rem;
+      border-top: 1px solid var(--color-border);
+      font-weight: 600;
+
+      &:first-child {
+        border-top: 3px solid var(--color-primary);
+      }
+    }
+  }
+
+  .results {
+    overflow-x: clip;
+    padding-bottom: 4.5rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: var(--gutter);
+
+    fieldset {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding: 0.25rem;
+      scrollbar-width: none;
+    }
+
+    legend {
+      float: left;
+      padding-right: 0.75rem;
+      color: var(--color-muted-foreground);
+      white-space: nowrap;
+    }
+
+    label {
+      position: relative;
+    }
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    span {
+      display: flex;
+      min-height: 2.75rem;
+      align-items: center;
+      padding-inline: 0.875rem;
+      border-radius: 3px;
+      background: var(--color-muted);
+      font-weight: 600;
+      transition: background-color 0.15s;
+    }
+
+    @media (hover: hover) {
+      label:hover span {
+        background: #c3cbc7;
+      }
+    }
+
+    :checked + span {
+      background: var(--color-foreground);
+      color: var(--color-background);
+    }
+
+    :focus-visible + span {
+      outline: 3px solid var(--color-foreground);
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 5px var(--color-accent);
+    }
+  }
+
+  /* Las que mejor encajan, delante y más grandes; las demás, al fondo. */
+  .ranked {
+    grid-template-columns: repeat(60, minmax(0, 1fr));
+    margin-top: 0.5rem;
+    padding-inline: var(--gutter);
+
+    /* Mezcla tipos: el suelo es el de todos. */
+    .bay {
+      --floor: var(--color-primary);
+      --depth: 8rem;
+      --air: 6.5rem;
+      --tall: 11.25rem;
+      --vanish: calc((2.5 - var(--column)) * 100%);
+
+      grid-column: span 12;
+    }
+
+    .bay:nth-child(-n + 7) {
+      --depth: 9.5rem;
+      --air: 8rem;
+      --tall: 14rem;
+      --vanish: calc((2 - var(--column)) * 100%);
+
+      grid-column: span 15;
+    }
+
+    .bay:nth-child(-n + 3) {
+      --depth: 13rem;
+      --air: 10rem;
+      --tall: 19rem;
+      --vanish: calc((1.5 - var(--column)) * 100%);
+
+      grid-column: span 20;
+
+      h3 {
+        font-size: 1.625rem;
+      }
+
+      .figures dd {
+        font-size: 1.4375rem;
+      }
+    }
+
+    .bay:is(:nth-child(1), :nth-child(4), :nth-child(8)) {
+      --column: 0;
+    }
+    .bay:is(:nth-child(2), :nth-child(5), :nth-child(9)) {
+      --column: 1;
+    }
+    .bay:is(:nth-child(3), :nth-child(6), :nth-child(10)) {
+      --column: 2;
+    }
+    .bay:is(:nth-child(7), :nth-child(11)) {
+      --column: 3;
+    }
+    .bay:nth-child(12) {
+      --column: 4;
+    }
+
+    .bay:nth-child(n + 8) .compare {
+      padding: 0;
+
+      span {
+        display: none;
+      }
+    }
+  }
+
+  .reasons {
+    margin-top: 0.5rem;
+    line-height: 1.35;
+  }
+
+  .misses {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .sheet {
+    position: relative;
+    overflow-x: auto;
+    margin-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+  }
+
+  .results .sheet {
+    margin-top: 1rem;
+
+    th,
+    td {
+      height: 3rem;
+      padding-left: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      position: sticky;
+      left: 0;
+      padding-left: 0;
+      background: var(--color-background);
+    }
+
+    :is(th, td):nth-child(-n + 2) {
+      text-align: left;
+    }
+
+    thead th {
+      border-bottom: 6px solid var(--color-primary);
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    a {
+      display: inline-block;
+      padding-block: 0.75rem;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    small {
+      font-weight: 400;
+    }
+
+    [data-order="true"] {
+      font-weight: 700;
+    }
+  }
+
+  .versus {
+    overflow-x: clip;
+
+    .bays {
+      --depth: 14.75rem;
+      --air: 12.75rem;
+      --tall: 22rem;
+
+      grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+      padding-inline: var(--gutter);
+    }
+
+    .bay {
+      --vanish: calc((var(--bikes) / 2 - var(--column)) * 100%);
+    }
+
+    .bay:nth-child(1) {
+      --column: 0;
+    }
+    .bay:nth-child(2) {
+      --column: 1;
+    }
+    .bay:nth-child(3) {
+      --column: 2;
+    }
+    .bay:nth-child(4) {
+      --column: 3;
+    }
+
+    &[data-bikes="1"] {
+      --bikes: 1;
+    }
+    &[data-bikes="2"] {
+      --bikes: 2;
+    }
+    &[data-bikes="3"] {
+      --bikes: 3;
+    }
+    &[data-bikes="4"] {
+      --bikes: 4;
+    }
+
+    .sign h3 {
+      min-height: 0;
+      font-size: 1.625rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .shot {
+        animation: roll-in 0.8s var(--ease-park) backwards;
+      }
+
+      .bay:nth-child(odd) {
+        --from: -22%;
+      }
+      .bay:nth-child(even) {
+        --from: 22%;
+      }
+    }
+  }
+
+  .adder {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) auto;
+    justify-content: start;
+    gap: 0.25rem 0.5rem;
+    padding: 2rem var(--gutter) 0;
+
+    label,
+    p {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--color-muted-foreground);
+    }
+
+    input {
+      min-width: 0;
+      height: 3rem;
+      padding-inline: 0.75rem;
+      border: 2px solid var(--color-input);
+      border-radius: 4px;
+      background: var(--color-card);
+    }
+
+    .solid {
+      height: 3rem;
+    }
+  }
+
+  .judgement {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
+    padding: 3rem var(--gutter) 0;
+
+    .verdict {
+      font: 700 clamp(1.625rem, 2.7vw, 2.375rem) / 1.18 var(--font-display);
+    }
+
+    div {
+      display: grid;
+      align-content: start;
+      gap: 0.75rem;
+    }
+  }
+
+  .facts {
+    padding-block: 4rem 4.5rem;
+
+    .heading {
+      justify-content: space-between;
+    }
+
+    &:has(.switch :checked) [data-same="true"] {
+      display: none;
+    }
+
+    table {
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      padding: 0.625rem 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      overflow-wrap: break-word;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    td {
+      font-size: 1.1875rem;
+    }
+
+    tbody th {
+      width: 26%;
+      padding-left: 0;
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    thead :is(th, td) {
+      border-bottom: 6px solid var(--color-primary);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      vertical-align: bottom;
+
+      span,
+      small {
+        display: block;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+    }
+
+    [data-best="true"] {
+      background: color-mix(
+        in oklab,
+        var(--color-primary) 13%,
+        var(--color-background)
+      );
+      font-weight: 700;
+
+      svg {
+        display: inline;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin-left: 0.5rem;
+        color: var(--color-primary);
+        stroke-width: 3;
+        vertical-align: -2px;
+      }
+    }
+
+    [data-missing="true"] {
+      color: var(--color-muted-foreground);
+      font-size: 1rem;
+    }
+  }
+
+  .switch {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+
+    input {
+      position: relative;
+      width: 3rem;
+      height: 1.75rem;
+      border-radius: 1rem;
+      appearance: none;
+      background: #6b7771;
+      cursor: pointer;
+      transition: background-color 0.15s;
+
+      &::before {
+        position: absolute;
+        inset: 4px auto 4px 4px;
+        width: 1.25rem;
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+        transition: translate 0.2s var(--ease-park);
+      }
+
+      &:checked {
+        background: var(--color-primary);
+
+        &::before {
+          translate: 1.25rem;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .answer,
+    .judgement {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reply {
+      padding-right: var(--gutter);
+    }
+
+    .understood {
+      padding: 0 var(--gutter) 1.25rem;
+
+      ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+      }
+
+      li,
+      li:first-child {
+        border-top: 3px solid var(--color-primary);
+      }
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .ask-box textarea {
+      font-size: 1.125rem;
+    }
+
+    .examples {
+      flex-wrap: nowrap;
+      margin-inline: calc(var(--gutter) * -1);
+      overflow-x: auto;
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+      white-space: nowrap;
+    }
+
+    .reply:not(:empty) {
+      padding-block: 1rem;
+    }
+
+    .understood h2 {
+      font-size: 1.125rem;
+    }
+
+    .controls {
+      flex-wrap: nowrap;
+      padding-right: 0;
+
+      fieldset:first-child {
+        flex: 1;
+        order: 2;
+        padding-left: 0.5rem;
+        border-left: 2px solid var(--color-muted);
+      }
+
+      fieldset:first-child legend {
+        display: none;
+      }
+
+      fieldset:last-child {
+        flex: none;
+      }
+    }
+
+    .ranked {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: 0.5rem;
+
+      .bay:nth-child(n) {
+        --depth: 6.5rem;
+        --air: 4.75rem;
+        --tall: 8.625rem;
+        --vanish: 100%;
+
+        grid-column: auto;
+
+        h3 {
+          font-size: 1.125rem;
+        }
+
+        .figures dd {
+          font-size: 1.0625rem;
+        }
+      }
+
+      .bay:nth-child(even) {
+        --vanish: 0%;
+      }
+
+      .bay:nth-child(-n + 2) {
+        --depth: 10rem;
+        --air: 7.75rem;
+        --tall: 14.75rem;
+        --vanish: 50%;
+
+        grid-column: 1 / -1;
+
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        .figures dd {
+          font-size: 1.25rem;
+        }
+      }
+
+      .bay:nth-child(n + 3) .compare {
+        padding: 0;
+
+        span {
+          display: none;
+        }
+      }
+    }
+
+    .versus {
+      .bays {
+        --depth: 8rem;
+        --air: 5.25rem;
+        --tall: 10.5rem;
+
+        row-gap: 1.5rem;
+        padding-inline: 0.5rem;
+      }
+
+      .sign {
+        grid-template-columns: 1fr;
+
+        h3 {
+          font-size: 1.1875rem;
+        }
+
+        .figures {
+          display: none;
+        }
+      }
+
+      /* De dos en dos: cuatro en fila no se verían. */
+      &[data-bikes="3"],
+      &[data-bikes="4"] {
+        .bays {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .bay:nth-child(odd) {
+          --vanish: 100%;
+        }
+        .bay:nth-child(even) {
+          --vanish: 0%;
+        }
+      }
+    }
+
+    .facts {
+      th,
+      td {
+        padding-inline: 0.375rem;
+      }
+
+      td {
+        font-size: 1.0625rem;
+      }
+
+      tbody th {
+        width: 30%;
+        font-size: 0.9375rem;
+        line-height: 1.25;
+      }
+
+      [data-best="true"] svg {
+        margin-left: 0.25rem;
+      }
+
+      table:is([data-bikes="3"], [data-bikes="4"]) {
+        width: 36rem;
+
+        &[data-bikes="3"] {
+          width: 29rem;
+        }
+
+        tbody th {
+          position: sticky;
+          left: 0;
+          width: 6.5rem;
+          background: var(--color-background);
+        }
       }
     }
   }
 }
 
-/* Tres medianas y el resto de cuatro en cuatro: doce motos llenan todas las filas. */
-@media (min-width: 80rem) {
-  .picks {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .pick:not(:first-child) {
-    grid-column: span 3;
-
-    &:nth-child(-n + 4) {
-      grid-column: span 4;
-    }
+@keyframes look {
+  to {
+    translate: 6rem 0;
   }
 }
 
-.versus-table {
-  position: relative;
-  margin-top: 3rem;
-  overflow-x: auto;
-  /* La columna fija no puede tapar el enlace enfocado. */
-  scroll-padding-left: var(--label);
-  --label: 6.5rem;
-  --column: 7.25rem;
-
-  @media (min-width: 40rem) {
-    --label: 9rem;
-    --column: 10rem;
-  }
-
-  table {
-    width: 100%;
-    min-width: calc(var(--label) + var(--bikes) * var(--column));
-    table-layout: fixed;
-    text-align: left;
-    font-variant-numeric: tabular-nums;
-  }
-
-  :is(th, td) {
-    padding: 0.9rem 1rem 0.9rem 0;
-    vertical-align: top;
-  }
-
-  thead th {
-    vertical-align: bottom;
-  }
-
-  tbody tr {
-    border-top: 1px solid var(--color-border);
-  }
-
-  tr > :first-child {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    width: var(--label);
-    background: var(--color-background);
-    font-weight: 400;
-    color: var(--color-muted-foreground);
-  }
-
-  td {
-    font-size: 1.25rem;
-  }
-
-  [data-best="true"] {
-    color: var(--color-primary);
-  }
-
-  /* En el móvil los nombres se pierden al bajar: cada cifra dice de qué moto es. */
-  @media (max-width: 40rem) {
-    --label: 0rem;
-    --column: 8.25rem;
-    scroll-snap-type: x mandatory;
-
-    table,
-    thead,
-    tbody {
-      display: block;
-    }
-
-    /* La etiqueta va encima y las cifras se quedan todo el ancho. */
-    tr {
-      display: grid;
-      grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
-      gap: 0 1rem;
-    }
-
-    tr > :first-child {
-      grid-column: 1 / -1;
-      justify-self: start;
-      width: auto;
-      padding-bottom: 0;
-    }
-
-    :is(th, td) {
-      padding-right: 0;
-    }
-
-    td {
-      font-size: 1.125rem;
-    }
-
-    tbody td {
-      padding-top: 0.25rem;
-    }
-
-    tbody td::before {
-      content: attr(data-model) / "";
-      display: block;
-      font-size: 0.875rem;
-      color: var(--color-muted-foreground);
-    }
-
-    thead td {
-      display: none;
-    }
-
-    /* Ninguna moto se queda a medias, tampoco al llegar a su enlace con el teclado. */
-    thead th {
-      scroll-snap-align: start;
-    }
-  }
-}
-
-.bar {
-  display: block;
-  width: 100%;
-  height: 5px;
-  margin-top: 0.5rem;
-  background: var(--color-card);
-  fill: var(--color-muted-foreground);
-
-  [data-best="true"] & {
-    fill: var(--color-primary);
+@keyframes roll-in {
+  from {
+    transform: translate(var(--from), -14%) scale(0.74);
   }
 }

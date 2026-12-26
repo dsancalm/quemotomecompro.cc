@@ -6,12 +6,15 @@ const siteUrl = new URL(
   process.env.SITE_URL ?? 'https://dsancalm.github.io/quemotomecompro.cc/',
 );
 
-const latin = (family: string, weight: number, style: 'normal' | 'italic') => ({
-  weight,
-  style,
-  src: [
-    `./node_modules/@fontsource/${family}/files/${family}-latin-${weight}-${style}.woff2`,
-  ] as [string],
+const local = (name: string, weight: number | string, src: string) => ({
+  provider: fontProviders.local(),
+  name,
+  cssVariable: `--font-${name.toLowerCase().replaceAll(' ', '-')}` as const,
+  options: {
+    variants: [{ weight, src: [src] }] as [
+      { weight: typeof weight; src: [string] },
+    ],
+  },
 });
 
 export default defineConfig({
@@ -32,25 +35,21 @@ export default defineConfig({
   },
   integrations: [react()],
   fonts: [
-    {
-      provider: fontProviders.local(),
-      name: 'Barlow',
-      cssVariable: '--font-barlow',
-      options: {
-        variants: [
-          latin('barlow', 400, 'normal'),
-          latin('barlow', 600, 'normal'),
-        ],
-      },
-    },
-    {
-      provider: fontProviders.local(),
-      name: 'Barlow Semi Condensed',
-      cssVariable: '--font-barlow-semi-condensed',
-      options: {
-        variants: [latin('barlow-semi-condensed', 800, 'italic')],
-      },
-    },
+    local(
+      'Sofia Sans',
+      '1 1000',
+      './node_modules/@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2',
+    ),
+    local(
+      'Sofia Sans Condensed',
+      700,
+      './node_modules/@fontsource/sofia-sans-condensed/files/sofia-sans-condensed-latin-700-normal.woff2',
+    ),
+    local(
+      'Sofia Sans Extra Condensed',
+      700,
+      './node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-700-normal.woff2',
+    ),
   ],
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,0 +1,146 @@
+import { useEffect, useId, useState } from 'react';
+import { versusUrl } from '~/bike/versus';
+import { versionOf } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import { markButtons } from '~/garage';
+import { fullName } from '~/search/bikes';
+import { type Comparison, MAX_COMPARED } from '~/search/compare';
+import Bay from './Bay';
+import ComparisonTable from './ComparisonTable';
+
+interface Props {
+  result: Comparison;
+  baseUrl: string;
+  catalog: IndexedBike[];
+  /** Abre otra comparativa sin recargar la página. */
+  onNavigate: (url: string) => void;
+}
+
+const OFFERED = 12;
+
+const plain = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const describe = (bike: IndexedBike) => `${fullName(bike)}, ${versionOf(bike)}`;
+
+function Adder({
+  catalog,
+  onAdd,
+}: {
+  catalog: IndexedBike[];
+  onAdd: (bike: IndexedBike) => void;
+}) {
+  const [text, setText] = useState('');
+  const id = useId();
+  const words = plain(text).split(/\s+/).filter(Boolean);
+  const offered = words.length
+    ? catalog
+        .filter((bike) => {
+          const name = plain(describe(bike));
+          return words.every((word) => name.includes(word));
+        })
+        .sort((a, b) => (b.registrations ?? 0) - (a.registrations ?? 0))
+        .slice(0, OFFERED)
+    : [];
+
+  return (
+    <form
+      className="adder"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (offered[0]) onAdd(offered[0]);
+      }}
+    >
+      <label htmlFor={`${id}-input`}>Añadir otra moto</label>
+      <input
+        id={`${id}-input`}
+        list={`${id}-list`}
+        autoComplete="off"
+        value={text}
+        onChange={({ target: { value } }) => {
+          setText(value);
+          // Elegir una de la lista escribe su descripción entera.
+          const chosen = offered.find((bike) => describe(bike) === value);
+          if (chosen) onAdd(chosen);
+        }}
+      />
+      <datalist id={`${id}-list`}>
+        {offered.map((bike) => (
+          <option key={bike.id} value={describe(bike)} />
+        ))}
+      </datalist>
+      <button type="submit" className="solid">
+        Añadir
+      </button>
+      {words.length > 0 && !offered.length && (
+        <p role="status">No la encuentro. Prueba con la marca y el modelo.</p>
+      )}
+    </form>
+  );
+}
+
+export default function Versus({
+  result: { bikes, rows, summary },
+  baseUrl,
+  catalog,
+  onNavigate,
+}: Props) {
+  useEffect(() => markButtons());
+  if (!bikes.length) return null;
+  const urlOf = (chosen: IndexedBike[]) =>
+    versusUrl(
+      baseUrl,
+      chosen.map((bike) => ({ id: bike.id, name: fullName(bike) })),
+    );
+  const [, verdict, ...details] = summary;
+
+  return (
+    <section className="versus" data-bikes={bikes.length}>
+      <h2 className="sr-only">Las motos</h2>
+      <ol aria-label="Motos comparadas" className="bays">
+        {bikes.map((bike) => (
+          <Bay
+            key={bike.id}
+            bike={bike}
+            baseUrl={baseUrl}
+            paint={bike.model}
+            isEager
+            isTravelling
+            action={
+              // Con dos, quitar una dejaría de ser una comparativa.
+              bikes.length > 2 && (
+                <a
+                  className="compare action"
+                  href={urlOf(bikes.filter((one) => one !== bike))}
+                  onClick={(event) => {
+                    if (event.ctrlKey || event.metaKey || event.shiftKey)
+                      return;
+                    event.preventDefault();
+                    onNavigate(event.currentTarget.href);
+                  }}
+                >
+                  Quitar<span className="sr-only"> {fullName(bike)}</span>
+                </a>
+              )
+            }
+          />
+        ))}
+      </ol>
+      {bikes.length < MAX_COMPARED && (
+        <Adder
+          key={bikes.length}
+          catalog={catalog.filter((bike) => !bikes.includes(bike))}
+          onAdd={(bike) => onNavigate(urlOf([...bikes, bike]))}
+        />
+      )}
+      <div className="judgement">
+        {verdict && <p className="verdict">{verdict}</p>}
+        <div>
+          {details.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+      <ComparisonTable bikes={bikes} rows={rows} />
+    </section>
+  );
+}

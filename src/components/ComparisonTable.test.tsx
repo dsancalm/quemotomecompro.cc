@@ -21,46 +21,55 @@ const bike = (
   specs,
 });
 
-function rowFor(label: string, bikes: IndexedBike[]) {
-  render(<ComparisonTable result={compare(bikes)} baseUrl="/" />);
-  return screen.getByRole('row', { name: new RegExp(`^${label}`) });
-}
+const bestOf = (label: string, bikes: IndexedBike[]) => {
+  render(<ComparisonTable {...compare(bikes)} />);
+  const row = screen.getByRole('row', { name: new RegExp(`^${label}`) });
+  return within(row)
+    .getAllByRole('cell')
+    .map((cell) => cell.textContent?.includes('(la mejor)'));
+};
 
-it('con dos ganadoras casi empatadas no dice que menos potencia es mejor', () => {
-  const row = rowFor('Potencia', [
-    bike('A', { powerKw: 147 }),
-    bike('B', { powerKw: 141 }),
-    bike('C', { powerKw: 149 }),
-  ]);
-  expect(within(row).getAllByText('(la mejor)')).toHaveLength(2);
-  expect(row.textContent).not.toContain('Menos es mejor');
+// En potencia gana la cifra más alta y en peso, la más baja: confundirlas aconseja al revés.
+it('señala la más potente y la más ligera', () => {
+  const bikes = [
+    bike('A', { powerKw: 70, weightKg: 180 }),
+    bike('B', { powerKw: 90, weightKg: 220 }),
+  ];
+  expect(bestOf('Potencia', bikes)).toEqual([false, true]);
+  cleanup();
+  expect(bestOf('Peso en orden de marcha', bikes)).toEqual([true, false]);
 });
 
-it('avisa de que en el peso gana la que menos pesa', () => {
-  const row = rowFor('Peso en orden de marcha', [
-    bike('A', { weightKg: 180 }),
-    bike('B', { weightKg: 220 }),
-  ]);
-  expect(row.textContent).toContain('Menos es mejor');
-});
-
-it('dibuja la autonomía estimada con la misma cifra que enseña', () => {
-  const row = rowFor('Autonomía', [
-    bike('A', { rangeKm: 150 }),
-    bike('B', { tankL: 15, consumptionL100Km: 5 }),
-  ]);
-  expect(row.textContent).not.toContain('Menos es mejor');
-  const bars = [...row.querySelectorAll('rect')];
-  expect(bars.map((bar) => bar.getAttribute('width'))).toEqual(['50', '100']);
+it('con dos casi empatadas señala las dos', () => {
+  const bikes = [147, 141, 149].map((powerKw, index) =>
+    bike(`M${index}`, { powerKw }),
+  );
+  expect(bestOf('Potencia', bikes)).toEqual([true, false, true]);
 });
 
 it('distingue por los años dos generaciones del mismo modelo', () => {
-  const row = rowFor('Potencia', [
-    bike('MT-09', { powerKw: 85 }, 2013),
-    bike('MT-09', { powerKw: 87 }, 2021),
-  ]);
-  const names = within(row)
-    .getAllByRole('cell')
-    .map((cell) => cell.dataset.model);
-  expect(names).toEqual(['MT-09 2013-2016', 'MT-09 2021-2024']);
+  render(
+    <ComparisonTable
+      {...compare([bike('MT-09', {}, 2013), bike('MT-09', {}, 2021)])}
+    />,
+  );
+  const names = screen
+    .getAllByRole('columnheader')
+    .map(({ textContent }) => textContent);
+  expect(names).toEqual(['Yamaha MT-09 2013-2016', 'Yamaha MT-09 2021-2024']);
+});
+
+it('marca las filas en las que ninguna moto se distingue', () => {
+  render(
+    <ComparisonTable
+      {...compare([
+        bike('A', { powerKw: 70, tankL: 17 }),
+        bike('B', { powerKw: 90, tankL: 17 }),
+      ])}
+    />,
+  );
+  const isSame = (label: string) =>
+    screen.getByRole('row', { name: new RegExp(`^${label}`) }).dataset.same;
+  expect(isSame('Depósito')).toBe('true');
+  expect(isSame('Potencia')).toBe('false');
 });

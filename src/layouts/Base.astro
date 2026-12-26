@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { MAX_COMPARED } from '~/search/compare';
 import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
 
@@ -13,6 +14,13 @@ interface Props {
 const base = import.meta.env.BASE_URL;
 const { title, description, image = banner.src } = Astro.props;
 const isBrands = Astro.url.pathname.startsWith(`${base}marcas/`);
+const LINKS = [
+  { path: '#tipos', text: 'Tipos' },
+  { path: '#frente-a-frente', text: 'Comparar' },
+  { path: '#listas', text: 'Listas' },
+  { path: 'marcas/', text: 'Marcas' },
+  { path: '#datos', text: 'Los datos' },
+];
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -20,12 +28,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, viewport-fit=cover">
     <link rel="icon" type="image/png" href={`${base}favicon.png`}>
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
-    <meta name="theme-color" content="#121213">
-    <Font cssVariable="--font-barlow" preload={[{ weight: 400 }]} />
-    <Font cssVariable="--font-barlow-semi-condensed" preload />
+    <meta name="theme-color" content="#eef1ef">
+    <Font cssVariable="--font-sofia-sans" preload />
+    <Font cssVariable="--font-sofia-sans-condensed" preload />
+    <Font cssVariable="--font-sofia-sans-extra-condensed" preload />
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
@@ -45,17 +54,17 @@ const url = new URL(Astro.url.pathname, Astro.site);
     </style>
     <script is:inline>
       // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
-      const card = 'li:has(img), figure:has(img)';
+      const card = 'li:has(.shot)';
       function pair(url, transition) {
         const link = [...document.querySelectorAll('main a')].find(
           (a) => a.href === url && a.closest(card),
         );
         if (!link) return;
-        const own = document.querySelector('.shot');
-        const photo = link.closest(card).querySelector('img');
+        const own = document.querySelector('.scene .shot img');
+        const photo = link.closest(card).querySelector('.shot img');
         const { viewTransitionName } = photo.style;
         if (own) own.style.viewTransitionName = 'none';
-        photo.style.viewTransitionName = 'shot';
+        photo.style.viewTransitionName = 'bike';
         transition.finished.finally(() => {
           photo.style.viewTransitionName = viewTransitionName;
           if (own) own.style.viewTransitionName = '';
@@ -67,99 +76,64 @@ const url = new URL(Astro.url.pathname, Astro.site);
       addEventListener('pagereveal', ({ viewTransition }) => {
         const from = window.navigation?.activation?.from;
         // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
-        if (viewTransition && from && !document.querySelector('.shot'))
+        if (viewTransition && from && !document.querySelector('.scene'))
           pair(from.url, viewTransition);
       });
     </script>
     <slot name="head" />
   </head>
-  <body class="flex min-h-svh flex-col bg-background text-foreground">
-    <a
-      href="#contenido"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-foreground focus:px-4 focus:py-3 focus:text-background"
-    >
-      Saltar al contenido
-    </a>
-    <header class="site-header">
-      <div class="wrap flex h-16 items-center justify-between gap-4 max-[19rem]:h-auto max-[19rem]:flex-wrap">
-        <a href={base} class="flex min-h-11 items-center gap-3">
-          <img src={`${base}logo.webp`} alt="" width="116" height="96" class="h-10 w-auto">
-          <span class="display text-xl max-[26rem]:sr-only">quemotomecompro</span>
-        </a>
-        <nav aria-label="Principal" class="flex gap-1 font-semibold max-[19rem]:flex-wrap sm:gap-3">
-          <a href={`${base}#buscar`} class="nav-link">Buscar</a>
-          <a href={`${base}marcas/`} class="nav-link" aria-current={isBrands ? 'true' : undefined}>Marcas</a>
-          <a href={`${base}#datos`} class="nav-link">Los datos</a>
-        </nav>
-      </div>
+  <body>
+    <a href="#contenido" class="skip">Saltar al contenido</a>
+    {/* La sombra de todas las motos: cada una la coloca bajo sus ruedas. */}
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <radialGradient id="shadow">
+        <stop offset="0" stop-opacity="0.8" />
+        <stop offset="0.55" stop-opacity="0.45" />
+        <stop offset="1" stop-opacity="0" />
+      </radialGradient>
+    </svg>
+    <header class="masthead">
+      <a href={base} class="home-link">
+        <img src={`${base}logo.webp`} alt="" width="116" height="96">
+        <span>quemotomecompro</span>
+      </a>
+      <button type="button" popovertarget="menu" class="menu-button">Menú</button>
+      <nav id="menu" popover aria-label="Principal">
+        {
+          LINKS.map(({ path, text }) => (
+            <a href={`${base}${path}`} aria-current={isBrands && path === 'marcas/' ? 'true' : undefined}>{text}</a>
+          ))
+        }
+      </nav>
     </header>
-    <main id="contenido" tabindex="-1" class="flex-1 outline-none">
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <footer class="border-t border-border">
-      <div class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-8 text-muted-foreground">
-        <p>Sin anuncios ni ánimo de lucro.</p>
-        <a href={`${base}avisos.txt`} class="link inline-block py-2.5">Licencias de terceros</a>
-      </div>
+    <footer class="foot">
+      <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
+      <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>
+    <aside class="tray" aria-label="Motos para comparar" data-base={base}>
+      <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
+      <a href={base}>Comparar</a>
+      <button type="button" data-empty>Vaciar</button>
+      <p role="status" class="sr-only"></p>
+    </aside>
+    <script>
+      import { openGarage } from '~/garage';
+
+      const tray = document.querySelector<HTMLElement>('.tray');
+      if (tray) openGarage(tray);
+      // En una fila que se desplaza de lado, al navegador le basta con que asome el enlace enfocado.
+      document.addEventListener('focusin', ({ target }) => {
+        if (target instanceof Element && target.matches(':is(a, button):focus-visible'))
+          target.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+      // Un enlace a otra parte de la misma página no cierra el menú por sí solo.
+      const menu = document.getElementById('menu');
+      menu?.addEventListener('click', () => {
+        if (menu.matches(':popover-open')) menu.hidePopover();
+      });
+    </script>
   </body>
 </html>
-
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    background: var(--color-background);
-    view-transition-name: header;
-
-    /* Con la letra del navegador al doble ocupa varias líneas. */
-    @media (max-width: 19rem) {
-      position: static;
-    }
-  }
-
-  /* Sobre la portada, la barra solo se pinta al bajar. */
-  @supports (animation-timeline: scroll()) {
-    :global(:root:not([data-searching]) body:has(.hero, .top)) .site-header {
-      animation-name: solid;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll();
-      animation-range: 0 4rem;
-
-      @media (max-width: 48rem) {
-        animation-range: 0 1rem;
-      }
-    }
-  }
-
-  @keyframes solid {
-    from {
-      background: linear-gradient(
-        rgb(18 18 19 / 0.92),
-        rgb(18 18 19 / 0.7) 60%,
-        transparent
-      );
-    }
-  }
-
-  .nav-link {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    padding-inline: clamp(0.35rem, 1.6vw, 0.625rem);
-    white-space: nowrap;
-    transition: color 0.15s;
-
-    &[aria-current] {
-      box-shadow: inset 0 -2px var(--color-primary);
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        color: var(--color-primary);
-      }
-    }
-  }
-</style>

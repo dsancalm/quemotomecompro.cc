@@ -1,21 +1,32 @@
 ---
-import { catalog, isSharedPhoto } from '~/catalog';
-import { toIndexed } from '~/catalog/store';
+import { indexed } from '~/catalog';
+import type { IndexedBike } from '~/catalog/schema';
+import Brands from '~/components/Brands.astro';
 import Finder from '~/components/Finder';
-import Hero from '~/components/Hero.astro';
-import BrandWall from '~/components/home/BrandWall.astro';
-import Closing from '~/components/home/Closing.astro';
-import Duel from '~/components/home/Duel.astro';
-import Eras from '~/components/home/Eras.astro';
-import Phrases from '~/components/home/Phrases.astro';
-import PowerMap from '~/components/home/PowerMap.astro';
+import Duels from '~/components/home/Duels.astro';
+import Leaders from '~/components/home/Leaders.astro';
+import Lists from '~/components/home/Lists.astro';
 import Sources from '~/components/home/Sources.astro';
+import Types from '~/components/home/Types.astro';
+import Walk from '~/components/home/Walk.astro';
+import { DUELS, WALK } from '~/home/picks';
+import { listShortcuts, typeShortcuts } from '~/home/shortcuts';
 import Base from '~/layouts/Base.astro';
 import { catalogVersion } from './catalogo.json';
 
+const BRANDS_SHOWN = 24;
+
 const base = import.meta.env.BASE_URL;
-const bikes = catalog.map((bike) => toIndexed(bike, isSharedPhoto(bike)));
 const indexUrl = `${base}catalogo.json?v=${catalogVersion}`;
+const byId = new Map(indexed.map((bike) => [bike.id, bike]));
+const pick = (ids: string[]) => ids.map((id) => byId.get(id) as IndexedBike);
+const types = typeShortcuts(indexed);
+const brands = [...Map.groupBy(indexed, ({ brand }) => brand)].map(
+  ([brand, { length }]) => ({ brand, count: length }),
+);
+const biggest = brands
+  .toSorted((a, b) => b.count - a.count)
+  .slice(0, BRANDS_SHOWN);
 ---
 
 <Base
@@ -31,22 +42,96 @@ const indexUrl = `${base}catalogo.json?v=${catalogVersion}`;
       document.getElementById('catalogo').rel = 'preload';
     }
   </script>
-  <Hero>
+  <div class="entry">
+    <h1 class="tour">Hay {indexed.length} motos aparcadas. <span>¿Cuál te llevas?</span></h1>
     <Finder client:load {indexUrl} baseUrl={base} />
-  </Hero>
-  <div class="tour">
-    <Phrases {bikes} />
-    <Duel {bikes} />
-    <Eras {bikes} />
-    <PowerMap {bikes} />
-    <BrandWall {bikes} />
-    <Sources {bikes} />
-    <Closing count={bikes.length} />
+    <div class="tour types"><Types {types} /></div>
+    <div class="tour walk"><Walk bikes={pick(WALK)} /></div>
+  </div>
+  <div class="tour rest">
+    <Leaders {types} />
+    <Duels duels={DUELS.map(pick)} />
+    <Lists lists={listShortcuts(indexed)} />
+    <section id="marcas">
+      <div class="heading">
+        <h2>Marcas</h2>
+        <p>Las {BRANDS_SHOWN} con más fichas</p>
+        <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
+      </div>
+      <Brands brands={biggest} />
+    </section>
+    <Sources bikes={indexed} />
   </div>
 </Base>
 
 <style>
   :global([data-searching]) .tour {
     display: none;
+  }
+
+  :root:not([data-searching]) .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: start;
+
+    h1 {
+      grid-column: 1 / -1;
+      padding: 0.75rem var(--gutter) 1.5rem;
+      font-size: clamp(2.375rem, 5.4vw, 5.25rem);
+
+      span {
+        white-space: nowrap;
+      }
+    }
+
+    :global(.ask) {
+      padding-left: var(--gutter);
+    }
+
+    .types {
+      grid-area: 2 / 2;
+      padding-right: var(--gutter);
+    }
+
+    :global(.answer),
+    .walk {
+      grid-column: 1 / -1;
+      min-width: 0;
+    }
+
+    .walk {
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr);
+
+      h1 {
+        padding-bottom: 1rem;
+      }
+
+      :global(.ask) {
+        padding-right: var(--gutter);
+      }
+
+      .walk {
+        margin-top: 0;
+      }
+
+      .types {
+        grid-area: auto;
+        order: 1;
+        padding: 1.25rem var(--gutter) 0;
+      }
+    }
+  }
+
+  .rest > :global(*) {
+    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .rest {
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
   }
 </style>

@@ -1,91 +1,59 @@
 ---
-import { Image } from 'astro:assets';
-import riders from '~/assets/hero/riders.webp';
-import road from '~/assets/hero/road.webp';
+import Floor from '~/components/Floor';
 import Base from '~/layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base title="Página no encontrada" description="Esta página no existe.">
   <section class="lost">
-    <div class="scene">
-      {[road, riders].map((src) => <Image {src} alt="" widths={[1200, 1920]} sizes="100vw" format="avif" quality={50} />)}
+    <div class="words">
+      <h1>Esta plaza está vacía</h1>
+      <p>
+        La página no existe. Puede que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
+      </p>
+      <p>
+        <a href={base} class="solid">Volver al buscador</a>
+        <a href={`${base}marcas/`} class="link">Ver las marcas</a>
+      </p>
     </div>
-    <div class="wrap">
-      <h1 class="display">Te has salido de la carretera</h1>
-      <p class="mt-6 max-w-md text-xl">
-        Esta página no existe. Puede que la dirección esté mal escrita o que la ficha haya cambiado de dirección.
-      </p>
-      <p class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-xl font-semibold">
-        <a href={import.meta.env.BASE_URL} class="link py-2">Volver al buscador</a>
-        <a href={`${import.meta.env.BASE_URL}marcas/`} class="link py-2">Ver las marcas</a>
-      </p>
+    <div class="bays" aria-hidden="true">
+      <div class="bay"><div class="stage"><Floor paint="404" /></div></div>
     </div>
   </section>
 </Base>
 
 <style>
   .lost {
-    display: grid;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     min-height: calc(100svh - 4rem);
-    padding-block: 2rem;
-    isolation: isolate;
-    position: relative;
-  }
-
-  .scene {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
     overflow: clip;
-
-    img {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 70% 0;
-    }
-
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.25), #000 85%);
   }
 
-  h1 {
-    max-width: 8ch;
-    font-size: min(clamp(3.5rem, min(11vw, 14svh), 11rem), 17vw);
-  }
+  .words {
+    padding: clamp(1.5rem, 6vh, 4rem) var(--gutter) 1rem;
 
-  @media (max-width: 64rem) {
-    .lost {
-      align-items: end;
+    h1 {
+      font-size: clamp(2.75rem, 8vw, 7rem);
     }
 
-    .scene {
-      mask-image: linear-gradient(#000 30%, rgb(0 0 0 / 0.15) 60%);
-    }
-
-    /* El texto crece hacia arriba y lleva su sombra consigo, de lado a lado. */
-    .lost > .wrap {
-      padding-top: 6rem;
-      border-image: linear-gradient(transparent, rgb(18 18 19 / 0.8) 6rem) fill 0 / 0 / 0 100vw 2rem;
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+      max-width: 36em;
+      margin-top: 1.25rem;
+      font-size: 1.1875rem;
     }
   }
 
-  /* Un frenazo: los moteros se clavan antes que el paisaje. */
-  @media (prefers-reduced-motion: no-preference) {
-    .scene img {
-      transform-origin: 70% 60%;
-      animation: brake 1.4s var(--ease-brake) backwards;
+  .bays {
+    --depth: 42svh;
+    --air: 0px;
 
-      &:first-child {
-        animation-duration: 2.2s;
-      }
-    }
-  }
-
-  @keyframes brake {
-    from {
-      scale: 1.12;
-    }
+    margin-inline: clamp(1rem, 22vw, 26rem);
   }
 </style>

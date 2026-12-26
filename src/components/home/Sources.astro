@@ -23,7 +23,8 @@ const SOURCES = [
   {
     name: 'Wikipedia',
     url: 'https://www.wikipedia.org/',
-    gives: 'Asiento, depósito, par motor, refrigeración y tipo, de sus artículos en cinco idiomas',
+    gives:
+      'Asiento, depósito, par motor, refrigeración y tipo, de sus artículos en cinco idiomas',
   },
   {
     name: 'Wikimedia Commons',
@@ -33,18 +34,19 @@ const SOURCES = [
   {
     name: 'Motofichas',
     url: 'https://www.motofichas.com/',
-    gives: 'Solo la altura del asiento de algunas motos, citada y enlazada en su ficha',
+    gives:
+      'Solo la altura del asiento de algunas motos, citada y enlazada en su ficha',
   },
 ];
 ---
 
-<section class="wrap sources" id="datos">
+<section class="sources" id="datos">
   <div>
-    <h2 class="display title">Sin comisiones y sin inventos</h2>
-    <p class="mt-6 max-w-lg text-xl text-muted-foreground">
-      Aquí nadie cobra por recomendarte una moto. Las {formatNumber(bikes.length)} fichas salen de registros públicos, Wikipedia y Motofichas; {formatNumber(withPhoto)} llevan foto. Si un dato falta, no lo rellenamos.
+    <h2>De dónde salen los datos</h2>
+    <p>
+      Las {formatNumber(bikes.length)} fichas salen de registros públicos, Wikipedia y Motofichas; {formatNumber(withPhoto)} llevan foto. Si un dato falta, no lo rellenamos, y nadie cobra por recomendarte una moto.
     </p>
-    <p class="mt-4 max-w-lg text-muted-foreground">
+    <p>
       El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS.
     </p>
   </div>
@@ -52,8 +54,8 @@ const SOURCES = [
     {
       SOURCES.map(({ name, url, gives }) => (
         <div>
-          <dt><a href={url} class="display text-3xl sm:text-4xl">{name}</a></dt>
-          <dd class="mt-1 text-lg text-muted-foreground">{gives}</dd>
+          <dt><a href={url} class="link">{name}</a></dt>
+          <dd>{gives}</dd>
         </div>
       ))
     }
@@ -63,28 +65,42 @@ const SOURCES = [
 <style>
   .sources {
     display: grid;
-    gap: 3rem;
-    padding-block: clamp(5rem, 11vw, 9rem) clamp(3rem, 5vw, 5rem);
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
+    padding-inline: var(--gutter);
+  }
+
+  p {
+    max-width: 34em;
+    margin-top: 1rem;
   }
 
   dl div {
-    padding-block: 1.25rem;
-    border-top: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 11.5rem 1fr;
+    align-items: baseline;
+    gap: 0 1rem;
+    border-bottom: 1px solid var(--color-border);
   }
 
-  a {
-    transition: color 0.15s;
+  dt {
+    font-weight: 700;
+  }
 
-    @media (hover: hover) {
-      &:hover {
-        color: var(--color-primary);
-      }
+  @media (max-width: 64rem) {
+    .sources {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  @media (min-width: 64rem) {
-    .sources {
-      grid-template-columns: 1fr 1fr;
+  @media (max-width: 48rem) {
+    dl div {
+      grid-template-columns: 1fr;
+      padding-bottom: 0.625rem;
+    }
+
+    dt a {
+      padding-bottom: 0;
     }
   }
 </style>

@@ -1,0 +1,133 @@
+---
+import { figureOf } from '~/bike/figures';
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import type { listShortcuts } from '~/home/shortcuts';
+
+interface Props {
+  lists: ReturnType<typeof listShortcuts>;
+}
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="lists" id="listas">
+  <div class="heading">
+    <h2>Listas hechas</h2>
+    <p>Las primeras de cada búsqueda. Ábrela para ver más o cambiarla</p>
+  </div>
+  <div class="columns">
+    {
+      Astro.props.lists.map(({ title, query, total, figure, bikes }) => (
+        <section>
+          <h3>
+            <a href={`${base}?${new URLSearchParams({ q: query })}`}>
+              {title} <span>{formatNumber(total)} motos</span>
+            </a>
+          </h3>
+          <ol>
+            {bikes.map((bike) => {
+              const shown = figureOf(figure, bike);
+              return (
+                <li>
+                  <a href={`${base}motos/${bike.id}/`}>
+                    <BikeShot {bike} baseUrl={base} />
+                    <span>{bike.brand} <b>{bike.model}</b></span>
+                    <strong>{shown?.value} {shown?.unit}</strong>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem clamp(1.5rem, 4vw, 4rem);
+    padding-inline: var(--gutter);
+  }
+
+  h3 {
+    border-bottom: 6px solid var(--color-primary);
+
+    a {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.75rem;
+      padding-bottom: 0.5rem;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    span {
+      flex: none;
+      font-size: 1rem;
+      font-weight: 400;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--color-foreground);
+      }
+    }
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4rem;
+    border-bottom: 1px solid var(--color-border);
+    line-height: 1.2;
+
+    :global(.shot) {
+      position: relative;
+      inset: auto;
+      height: 3.25rem;
+    }
+
+    b {
+      display: block;
+    }
+
+    @media (hover: hover) {
+      &:hover b {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+    }
+  }
+
+  strong {
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 68rem) {
+    .columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li:nth-child(4) {
+      display: none;
+    }
+  }
+</style>
