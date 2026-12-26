@@ -271,8 +271,9 @@ export const popular: Criterion = {
 export const anyLicence: Criterion = {
   label: 'Carnet A: puedes llevar cualquiera',
   required: false,
-  weight: 0,
-  score: () => 1,
+  weight: 2,
+  // Quien tiene el A no suele buscar una de las que se llevan con el del coche.
+  score: ({ specs }) => ((specs.displacementCc ?? 126) > 125 ? 1 : 0.3),
 };
 
 /** Falta casi siempre la velocidad que decide si es un ciclomotor: sin ella, solo se ofrecen las de 50. */

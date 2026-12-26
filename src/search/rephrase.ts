@@ -99,7 +99,7 @@ const spellOutDisplacement = (text: string) =>
       (_, litres) => `${litres * 1000} cc`,
     )
     .replace(
-      /(?<!\b(?:no|sin|ni|ningun[oa]?|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b(?!(?: de)? \d(?! cilindros?\b))/g,
+      /(?<!\b(?:no|sin|ni|ningun[oa]?|odio)\b[^|,]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
       (words) =>
         words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )

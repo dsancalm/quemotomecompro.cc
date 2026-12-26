@@ -76,6 +76,35 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `entre ${1990 + (PARTS_OF_DECADE[from]?.[0] ?? 0)} y ${2000 + (PARTS_OF_DECADE[to]?.[1] ?? 9)}`,
   ],
   [/\btampoco\b/g, 'no'],
+  [
+    /\b(?:tengo|sumo|con) (\d\d) (?:palos|primaveras|castanas)\b/g,
+    'tengo $1 anos',
+  ],
+  [
+    /\b(?:soy |es )?ex (?:de |propietari[oa] de |dueno de )(?:una? |la )?(?=[a-z\d])/g,
+    'vengo de una ',
+  ],
+  [/\b(\d) cil\b/g, '$1 cilindros'],
+  [/\bturismeras?\b/g, 'touring'],
+  [
+    /\b((?:trail|naked|deportiva|custom|touring)s?) (o|ni) turismo\b/g,
+    '$1 $2 touring',
+  ],
+  [
+    /(?:\b(?:estoy |por)?hart[oa] )de (?:engrasar|limpiar|tensar)(?:la)?\b/g,
+    '',
+  ],
+  [/\bcon par\b(?! (?:de|como|igual|superior))/g, 'con mucho par'],
+  // "Máximo 75 CV y 200 kg" son dos máximos.
+  [
+    /\b(max\.?|maximo|como mucho|hasta) (\d+ ?(?:cv|caballos|kw|cc)) y (?=\d+ ?(?:kg|kilos|€|euros)(?![a-z]))/g,
+    '$1 $2 y $1 ',
+  ],
+  // "La Crossrunner o la Multistrada 950, o algo así".
+  [
+    /^(?:busco |quiero )?(?:(?:una?|la) )?(?=[^,.;|]*\d)([^,.;|]+ o [^,.;|]+?),? o (?:algo|alguna) (?:asi|parecid[oa]|similar)\b/g,
+    'tipo $1',
+  ],
   // "Nada de Gold Wing ni Harley".
   [
     /\bnada de (?!(?:carenad|marchas|gasolina|eso|esto|mantenimiento|mecanica|motos))/g,
@@ -219,7 +248,10 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `${brand === 'vespa' ? 'scooter' : 'custom'}${link === ' o ' ? `, a ser posible ${brand}` : ` que no sea ${brand}`}, `,
   ],
   [/\bjapo\b/g, 'japonesa'],
-  [/\bmenos (?:potencia|caballos|cv)\b(?= *$)/g, 'la menos potente'],
+  [
+    /(?<!\b(?:como|tipo|parecid[oa]|que)\b.*)\bmenos (?:potencia|caballos|cv)\b(?= *$)/g,
+    'la menos potente',
+  ],
   [/\b(?:menos|menor|minima) altura (?:de|del) asiento\b/g, 'asiento mas bajo'],
   [/\b(?:pa'?lante|pa delante|parriba|pa arriba)\b/g, 'o mas'],
   [/\bpa'? ?ca\b/g, 'en adelante'],
@@ -272,7 +304,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\bcrossovers?\b/g, 'sport turismo o trail'],
   [/\bneo ?r?retro\b/g, 'retro'],
   [/\bquepa en\b/g, 'pese hasta'],
-  [/\bsumo\b/g, 'supermoto'],
+  [/(?<!\b(?:lo|la) )\bsumo\b(?! \d)/g, 'supermoto'],
   [/\btetra\b/g, 'tetracilindrica'],
   [/\basfaltic([ao]s?)\b/g, 'para carretera'],
   [/\b(?:de calle|que ronden? (?:l[ao]s )?)\b/g, ''],
@@ -649,6 +681,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\b(antes de|anterior(?:es)? a) los (?:anos )?(?=2000\b)/g, '$1 '],
   [/\b(antes de|anterior(?:es)? a) los (?:anos )?([789]0)\b/g, '$1 19$2'],
   [/\b(?:hacia|para) (?:arriba|adelante|delante|a?ca)\b/g, 'en adelante'],
+  [/\b(?:(?:a partir )?del? )?((?:19|20)\d\d) en adelante\b/g, 'desde $1'],
   [/\b(?:hacia|para) (?:abajo|atras)\b/g, 'o menos'],
   [/\bcomo poco\b|\bcuanto menos\b(?! (?!de )[a-z])/g, 'al menos'],
   [/\b(?:a lo sumo|a lo mas|tope(?: de)?)(?= \d|$|[,.;])/g, 'maximo'],
@@ -753,7 +786,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // "Que no pese 200 kilos".
   [
-    /\bno (?:quiero )?(?:que )?(pese|gaste|consuma|mida)n? (?=(?:los )?\d)/g,
+    /\bno (?:quiero )?(?:que )?(pese|gaste|consuma|mida|cueste|valga)n? (?=(?:los )?\d)/g,
     '$1 hasta ',
   ],
   [

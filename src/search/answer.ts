@@ -15,6 +15,7 @@ import {
   recommend,
 } from './recommend';
 import { readReference } from './reference';
+import { tellSpec } from './tellSpec';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
 import { findUnused } from './unused';
@@ -202,6 +203,8 @@ function respond(
 export function answer(query: string, catalog: IndexedBike[]): Answer {
   const original = normalize(query.slice(0, MAX_QUERY_LENGTH));
   const written = clarify(withoutNicknames(original));
+  const told = tellSpec(withoutNicknames(original), catalog);
+  if (told) return told;
   const { ignored, doubts } = interpret(
     joinExactName(written, catalog),
     catalog,

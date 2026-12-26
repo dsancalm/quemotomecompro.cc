@@ -92,6 +92,62 @@ describe('con otra moto como medida', () => {
     });
   });
 
+  it.each([
+    'z900 o algo así',
+    'z900 o alguna italiana parecida',
+    'algo tipo z900',
+  ])('en «%s» la citada también vale, y va la primera', (query) => {
+    const [first, ...others] = recommend(query).candidates;
+    expect(first?.bike.model).toBe('Z900');
+    expect(others.length).toBeGreaterThan(0);
+  });
+
+  it('la que se deja no se recomienda aunque se busque otra igual', () => {
+    const { criteria, candidates } = recommend('ex de z900, quiero otra naked');
+    expect(candidates.map(({ bike }) => bike.model)).not.toContain('Z900');
+    expect(criteria).toContain('Tipo: naked');
+  });
+
+  it('«más moderna» que una que ya no se vende es posterior a ella', () => {
+    const old = like('Suzuki', 'Bandit 1200', { yearFrom: 1996, yearTo: 2003 });
+    expect(answer('como la bandit 1200 pero más moderna', [old])).toMatchObject(
+      {
+        criteria: expect.arrayContaining([
+          'Más nueva que la Suzuki Bandit 1200: desde 2004',
+        ]),
+      },
+    );
+  });
+
+  it('la cilindrada distingue la generación que se cita', () => {
+    const [older, newer] = [
+      like('Honda', 'XL700V Transalp', {
+        specs: { displacementCc: 680, powerKw: 44 },
+      }),
+      like('Honda', 'XL750 Transalp', {
+        specs: { displacementCc: 755, powerKw: 67.5 },
+      }),
+    ];
+    expect(
+      answer('sustituta para la transalp 700 con más potencia', [newer, older]),
+    ).toMatchObject({
+      criteria: expect.arrayContaining([
+        expect.stringContaining('Más potente que la Honda XL700V Transalp'),
+      ]),
+    });
+  });
+
+  it('una con la misma cilindrada no es de más cilindrada', () => {
+    const [mine, same, bigger] = [
+      like('Yamaha', 'XMAX 300', { specs: { displacementCc: 292 } }),
+      like('Yamaha', 'Tricity 300', { specs: { displacementCc: 292 } }),
+      like('Honda', 'Forza 350', { specs: { displacementCc: 330 } }),
+    ];
+    expect(
+      answer('de más cilindrada que la xmax 300', [mine, same, bigger]),
+    ).toMatchObject({ total: 1 });
+  });
+
   it('la que se quiere sustituir no se recomienda', () => {
     expect(matching('sustituta para mi mt07')).not.toContain('MT-07');
   });
