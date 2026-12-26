@@ -32,8 +32,73 @@ describe('comparar', () => {
     'naked vs trail',
     'proteccion contra el viento para viajar',
     'comparto la moto con mi mujer, una vstrom',
+    'suzuki trail 650 o 1000',
   ])('«%s» no es una comparativa de modelos', (query) => {
     expect(answer(query, testBikes).kind).toBe('recommendation');
+  });
+
+  it.each([
+    ['peso 100 kg, mt07 o z900', ['MT-07', 'Z900']],
+    ['tengo un dilema: mt07 o z900', ['MT-07', 'Z900']],
+    ['mi mujer prefiere la mt07 y yo la z900', ['MT-07', 'Z900']],
+    ['he probado la mt07 y la z900 y no me decido', ['MT-07', 'Z900']],
+  ])('«%s» compara las dos', (query, models) => {
+    expect(compared(query)).toEqual(models);
+  });
+
+  it('nombres de tres letras, años y cilindrada común distinguen las motos', () => {
+    const catalog = [
+      like('Honda', 'PCX125', { category: 'scooter' }),
+      like('Yamaha', 'NMAX 125', { category: 'scooter' }),
+      like('Yamaha', 'XMAX 300', { category: 'scooter', registrations: 9000 }),
+      like('Yamaha', 'XMAX 125', { category: 'scooter' }),
+      like('BMW', 'F 800 GS', { yearFrom: 2008, yearTo: 2013 }),
+      like('BMW', 'R 1250 GS', { yearFrom: 2018, yearTo: 2024 }),
+      ...testBikes,
+    ];
+    const models = (query: string) =>
+      compare(query, catalog).bikes.map(({ model }) => model);
+    expect(models('la nmax gasta menos que la pcx?')).toEqual([
+      'NMAX 125',
+      'PCX125',
+    ]);
+    expect(models('gs 2010 vs gs 2020')).toEqual(['F 800 GS', 'R 1250 GS']);
+    expect(models('busco scooter 125: nmax, pcx o xmax')).toEqual([
+      'NMAX 125',
+      'PCX125',
+      'XMAX 125',
+    ]);
+  });
+
+  it('sin decir el año compara las que se vendieron a la vez', () => {
+    const catalog = [
+      like('BMW', 'F 800 GS', { yearFrom: 2024, yearTo: 2026 }),
+      like('BMW', 'F 800 GS', { yearFrom: 2008, yearTo: 2018 }),
+      like('Triumph', 'Tiger 800', { yearFrom: 2010, yearTo: 2015 }),
+      ...testBikes,
+    ];
+    const yearsFor = (query: string) =>
+      compare(query, catalog).bikes.map(({ yearFrom }) => yearFrom);
+    expect(yearsFor('f800gs vs tiger 800')).toEqual([2008, 2010]);
+    expect(yearsFor('f800gs 2025 vs tiger 800')[0]).toBe(2024);
+    expect(yearsFor('f800gs vs mt07')).toEqual([2024, 2014]);
+  });
+
+  it('una moto que falta se dice y su cifra no filtra', () => {
+    const { bikes, summary } = compare('kymco downtown 350 o z900', [
+      like('Kymco', 'Agility City 125', { category: 'scooter' }),
+      ...testBikes,
+    ]);
+    expect(bikes.map(({ model }) => model)).toEqual(['Z900']);
+    expect(summary.join(' ')).toContain('«kymco downtown 350»');
+  });
+
+  it('responde cuál se vende más aunque las dos se vendan mucho', () => {
+    const { summary } = compare('cual se vende mas, la foo o la bar', [
+      like('Yamaha', 'Foo', { registrations: 60_000 }),
+      like('Honda', 'Bar', { registrations: 90_000 }),
+    ]);
+    expect(summary.join(' ')).toContain('Honda Bar');
   });
 
   it('las cifras de una descripción no son modelos', () => {
@@ -545,6 +610,20 @@ describe('comparar', () => {
     ]);
   });
 
+  it('«¿la X pesa más que la Z?» las compara', () => {
+    expect(compared('la z900 pesa mas que la cb650r?')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('un dato suelto pregunta cuál gana en él', () => {
+    const asked = (query: string) => compare(query).summary[1];
+    expect(asked('z900 vs mt07, consumo')).toBe(
+      asked('z900 vs mt07 cual gasta menos'),
+    );
+  });
+
   it('dice cuál encaja mejor con lo que además se pide', () => {
     const { summary } = compare('z900 vs cb500f para el a2');
     expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');
@@ -570,14 +649,14 @@ describe('comparar', () => {
       'aaa300 vs bbb300, cual gasta menos',
       catalog,
     ).summary.join(' ');
-    expect(summary).toContain('Para «Consumo bajo» no puedo elegir');
+    expect(summary).toContain('Para «La que menos gasta» no puedo elegir');
     expect(summary).not.toContain('encaja mejor');
   });
 
   it('no dice que gasta menos una de gasolina que una eléctrica', () => {
     const summary = compare('cb500f vs ce 04, cual gasta menos').summary;
     expect(summary.join(' ')).toContain(
-      'Para «Consumo bajo» no puedo elegir: no tengo el dato de todas.',
+      'Para «La que menos gasta» no puedo elegir: no tengo el dato de todas.',
     );
   });
 
@@ -601,7 +680,9 @@ describe('comparar', () => {
     );
     expect(
       compare('prueba 1 vs prueba 2, la mas ligera', catalog).summary.join(' '),
-    ).toContain('Para «La más ligera» no hay una que destaque.');
+    ).toContain(
+      'Para «La más ligera» no hay una que destaque: por poco, la Honda Prueba 2.',
+    );
   });
 
   it('con dos superlativos dice cuál gana en cada uno', () => {
@@ -831,6 +912,32 @@ describe('comparar', () => {
     expect(compare('gsxr 750 k6 vs cbr600rr', catalog).bikes[0]?.yearFrom).toBe(
       2006,
     );
+  });
+
+  it('el número de un modelo desconocido no es una cilindrada que se pida', () => {
+    const catalog = [
+      like('Yamaha', 'XMAX 300', { specs: { displacementCc: 292 } }),
+      like('Honda', 'Forza 350', { specs: { displacementCc: 330 } }),
+    ];
+    const { summary } = compare(
+      'xmax 300 vs forza 350 vs kymco downtown 350',
+      catalog,
+    );
+    expect(summary.join(' ')).toContain('kymco downtown 350');
+    expect(summary.join(' ')).not.toContain('Cilindrada: de');
+  });
+
+  it('«y si no la X» también entra en la comparación', () => {
+    expect(compared('z900 vs mt07, y si no la cb650r')).toEqual([
+      'Z900',
+      'MT-07',
+      'CB650R',
+    ]);
+  });
+
+  it('avisa de la versión SE que no está, vaya donde vaya', () => {
+    const { summary } = compare('mt07 o z900 se o cb650r');
+    expect(summary.join(' ')).toContain('No tengo la versión SE');
   });
 
   it('dice que no tiene la versión citada aunque vaya separada', () => {

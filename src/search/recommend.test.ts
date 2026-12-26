@@ -257,6 +257,12 @@ describe('recomendar', () => {
       recommend(query, catalog).candidates[0]?.bike.model;
     expect(first('moto para alguien muy alto')).toBe('Ténéré 700');
     expect(first('moto para el monte')).toBe('300 EXC');
+    // Decir lo que no se quiere no es pedir una de monte.
+    for (const rejected of ['que no sea scooter', 'con marchas', 'no custom'])
+      expect(first(`moto para alguien muy alto, ${rejected}`), rejected).toBe(
+        'Ténéré 700',
+      );
+    expect(first('enduro para alguien muy alto')).toBe('300 EXC');
   });
 
   it('a la eléctrica «de 125» no le exige cilindrada, pero avisa', () => {

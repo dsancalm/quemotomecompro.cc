@@ -31,7 +31,7 @@ export const GAP =
   '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto|asiento|sillin|deposito|autonomia|velocidad|potencia|cilindrada)[^|\\d,])*?)';
 
 /** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
-export const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';
+export const YEAR = '(?:19[5-9]\\d|20(?:0[1-9]|[12]\\d))';
 
 /** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
 const MAX_RANGE_RATIO = 4;
@@ -41,15 +41,17 @@ const isSizeToPrice = (min: number, max: number) => min < 1000 && max >= 1500;
 
 /** Una negación y hasta cinco palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|salvo|(?<!\\b(?:(?:gast|consum|pes)[a-z]*|al|lo|cuanto|como) )menos(?! de \\d))(?:(?: (?:es|sea|seria|va a ser|l[ao] (?:quiero|us(?:o|ar[eia]+)|voy a usar)))? para|(?: (?:voy|ire|conduzco))? por)?(?: (?!(?:y|e|o|ni|no|pero|sino|solo|si|para|por|con|mejor|experiencia|muy|tan|pese|(?:gast|consum)[a-z]*)\\b|(?<!\\b(?:gustan?|convencen?|van?) )mucho\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,5} ';
+  '(?:\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|salvo)(?:(?: (?:es|sea|seria|va a ser|l[ao] (?:quiero|us(?:o|ar[eia]+)|voy a usar)))? para|(?: (?:voy|ire|conduzco))? por)?(?: (?!(?:y|e|o|ni|no|pero|sino|solo|si|para|por|con|mejor|experiencia|muy|tan|pese|(?:gast|consum)[a-z]*)\\b|(?<!\\b(?:gustan?|convencen?|van?) )mucho\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,5} |(?<!\\b(?:al|lo|cuanto|como|que) )\\bmenos (?:(?:motos?|marcas?|las?|los|el|una?) )*)';
+
+const UNLIKED =
+  'me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)';
 
 /** "La Z800 no" y "Kawasaki no me gusta". */
-export const REJECTED_AFTER =
-  'no(?: me (?:gustan?|convencen?|interesan?))? ?(?=[,.;|]|$)';
+export const REJECTED_AFTER = `(?:mejor )?no(?:(?: ${UNLIKED}| (?:l[ao]s? )?(?:quiero|busco))? ?(?=[,.;|]|$|(?:y|pero|asi que|porque|que (?:me|son|es|salen?|se))\\b)| ${UNLIKED} (?=(?:quiero|busco|prefiero)\\b))`;
 
 /** Si lo que precede al nombre de una moto dice que no se quiere. */
 export const isRejected = (before: string) =>
-  /\b(?:no(?: (?:quiero|busco|sea|es|me (?:gustan?|convencen?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
+  /\b(?:no(?: (?:quiero(?: ver)?|busco|sea|es|puede ser|me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
   );
 
@@ -215,7 +217,7 @@ export class Reader {
       return { min: Math.min(a, b), max: Math.max(a, b) };
     }
     const single = this.take(
-      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:del? |el |la |ano |l )*)?(?<![a-z\\d.])${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(o mas (?:nuev|modern)[ao]s?|${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
+      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:del? |el |la |ano |l )*)?(?<![a-z\\d.])(?!(?<!\\b(?:ano|del|antes de|anterior(?:es)? a) )19(?:00|23))${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(o mas (?:nuev|modern)[ao]s?|${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
     );
     if (!single) return undefined;
     const value = Number(single[5]);

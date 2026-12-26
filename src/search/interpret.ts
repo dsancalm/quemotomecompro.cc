@@ -6,11 +6,13 @@ import {
   isNoneOf,
   isNotBoth,
   isNotNamed,
+  isNotOfBrand,
   isOfBrand,
   isOneOf,
   joinChoices,
   limitable,
   not,
+  preferModel,
   usesA2,
 } from './criteria';
 import { isFiller } from './filler';
@@ -31,7 +33,7 @@ import {
   sizeOrYear,
 } from './quantities';
 import { isRejected, isRejectedAfter, REJECTION, Reader } from './reader';
-import { type Reference, readReference } from './reference';
+import { introduceOwn, type Reference, readReference } from './reference';
 import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import { normalize } from './text';
@@ -53,6 +55,8 @@ export interface Request {
   name?: string | undefined;
   /** El modelo citado que no es del tipo que se pide. */
   misfit?: string | undefined;
+  /** La moto que se ha usado de medida, si puede ser de otros años. */
+  assumed?: string | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
   /** Preferencias rechazadas: no se sabe qué se quiere en su lugar. */
@@ -161,8 +165,6 @@ function readRejectedModels(
     const [brand, lead] = splitBrand(model.before, catalog);
     const isRejectedHere = isRejectedAfter(after);
     const isUnwanted: boolean =
-      // Hay modelos que se llaman como una marca: "no quiero una Honda" es la marca.
-      splitBrand(name, catalog)[1] !== '' &&
       !/^si *(?:[,.;|]|$)/.test(after) &&
       !OTHER_NUMBER.test(after) &&
       (isRejected(lead) || isRejectedHere || (isList && SAME_LIST.test(lead)));
@@ -173,7 +175,9 @@ function readRejectedModels(
       criteria.push(isNotNamed(name, bikes));
       // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
       const no = isRejectedHere
-        ? /^[^a-z]*no\b[^,.;|]*/.exec(pending.slice(end))
+        ? /^[^a-z]*no\b(?:(?! (?:y|pero|asi que)\b)[^,.;|])*/.exec(
+            pending.slice(end),
+          )
         : undefined;
       const to = end + (no?.[0].length ?? 0);
       unwanted.push([brand ? lead.length : start, to]);
@@ -192,12 +196,26 @@ function readRejectedModels(
 function readNames(reader: Reader, catalog: IndexedBike[]) {
   const brands: string[] = [];
   const excludedBrands: string[] = [];
+  const unwanted: Criterion[] = [];
   for (const brand of findBrands(reader.rest, catalog)) {
+    const [cited = ''] =
+      new RegExp(`${brandPattern(brand)} +`).exec(reader.rest) ?? [];
+    const next =
+      cited &&
+      findModel(
+        reader.rest.slice(reader.rest.indexOf(cited) + cited.length),
+        catalog,
+        { brands: [brand] },
+      );
     const wish = reader.takeWish(brandPattern(brand));
     if (wish === 'wanted') brands.push(brand);
-    if (wish === 'rejected') excludedBrands.push(brand);
+    if (wish !== 'rejected') continue;
+    // "Ni loco me compro la Honda CB500X" no rechaza las demás Honda.
+    if (next && next.start === 0) {
+      unwanted.push(isNotNamed(next.name, next.bikes));
+      reader.rest = reader.rest.replace(next.name, '|');
+    } else excludedBrands.push(brand);
   }
-  const unwanted: Criterion[] = [];
   let model = findModel(reader.rest, catalog, { brands });
   while (model) {
     const { name, bikes, before, after } = model;
@@ -226,14 +244,16 @@ const SUBTYPE =
 
 /** No forman parte de ningún nombre, pero si nadie las ha usado hay que decirlo. */
 const MEANINGFUL = new Set(
-  'altura asiento bajo consumo gran grande maximo mayor peso pequena potencia precio velocidad'.split(
+  'altura asiento bajo cilindrada consumo gran grande maximo mayor peso pequena potencia precio sillin velocidad'.split(
     ' ',
   ),
 );
 
 /** Los trozos del texto que dicen algo y no se han usado, sin las palabras de relleno. */
 const meaningful = (rest: string, criteria: Criterion[]) => {
-  const read = normalize(criteria.map(({ label }) => label).join(' '));
+  const read = normalize(criteria.map(({ label }) => label).join(' '))
+    .replace('estatura', 'estatura o altura')
+    .replace('asiento', 'asiento o sillin');
   return rest
     .split(/[^a-z\d ]+/)
     .map((part) =>
@@ -271,13 +291,25 @@ const WISH_ENDS = new RegExp(
 /** Lo que se pide "si puede ser" ordena, pero no descarta. */
 const soften = (criterion: Criterion): Criterion => {
   if (!criterion.required) return criterion;
-  const { isFilter: _, ...rest } = criterion;
+  const { isFilter, ...rest } = criterion;
   return {
     ...rest,
+    // Quien prefiere una enduro no quiere que se releguen.
+    ...(isFilter && { isOffRoad: true as const }),
     label: `${criterion.label}, si puede ser`,
     required: false,
     weight: criterion.weight || 3,
   };
+};
+
+/** "Naked, Ducati que ni me la enseñen": la duda es sobre Ducati, y tampoco se puede pedir. */
+const withSubject = (doubt: string, text: string) => {
+  const [before = ''] = text.split(doubt);
+  const [subject = ''] =
+    /(?<=[,;|] ?(?:(?:y|pero) )?)(?!(?:una?|algo|alguna|otra|y|pero|quiero|busco|que|para|con|de)\b)(?:[a-z\d-]+ ){1,3}$/.exec(
+      before,
+    ) ?? [];
+  return subject + doubt;
 };
 
 /**
@@ -285,16 +317,18 @@ const soften = (criterion: Criterion): Criterion => {
  * marcas y modelos. El orden importa: cada paso lee lo que han dejado los anteriores.
  */
 export function interpret(text: string, catalog: IndexedBike[]): Request {
+  text = introduceOwn(text, catalog);
   const reference = readReference(text, catalog);
   const readable = rephrase(reference?.rest ?? text, catalog);
   const request = read(readable, reference, catalog);
   if (!request.doubts.length) return request;
   // Lo que se niega sin que se entienda no puede contar como si se pidiera.
-  const certain = request.doubts.reduce(
+  const doubts = request.doubts.map((doubt) => withSubject(doubt, readable));
+  const certain = doubts.reduce(
     (rest, doubt) => rest.replace(doubt, '|'),
     readable,
   );
-  return { ...read(certain, reference, catalog), doubts: request.doubts };
+  return { ...read(certain, reference, catalog), doubts };
 }
 
 function read(
@@ -313,23 +347,40 @@ function read(
     ...isOfBrand(brand),
     label: `Marca: ${brand}`,
   }));
+  // "Una Z900, si puede ser" no pide nada más: el nombre manda.
+  const isOnlyName = !must.criteria.length && !must.brands.length;
+  const { named, name = '' } = wished;
   return {
     ...must,
-    named: must.named ?? wished.named,
-    name: must.name ?? wished.name,
+    ...(isOnlyName && named && { named, name }),
     criteria: [
       ...must.criteria,
-      ...[...brands, ...wished.criteria]
+      ...(!isOnlyName && named && !must.named
+        ? [preferModel([name], named)]
+        : []),
+      ...[
+        ...brands,
+        ...wished.excludedBrands.map(isNotOfBrand),
+        ...wished.criteria,
+      ]
         .filter(({ label }) => !must.criteria.some((it) => it.label === label))
         .map(soften),
     ],
-    excludedBrands: [...must.excludedBrands, ...wished.excludedBrands],
     unsupported: [...must.unsupported, ...wished.unsupported],
     refused: [...must.refused, ...wished.refused],
     ignored: [...must.ignored, ...wished.ignored],
     doubts: [...must.doubts, ...wished.doubts],
   };
 }
+
+/** "Una scooter de 125 o una eléctrica": vale cualquiera de las dos. */
+const OR_ELECTRIC = (() => {
+  const other = `(?:de )?\\d+(?: ?cc)?|(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+  const electric = 'electric[ao]s?';
+  return new RegExp(
+    `\\b(?:${other}) o (?:una? )?(?:moto )?${electric}\\b|\\b${electric} o (?:una? )?(?:${other})\\b`,
+  );
+})();
 
 function readAll(
   text: string,
@@ -369,7 +420,18 @@ function readAll(
   );
   // Una eléctrica "de 125" es su equivalente: no tiene cilindrada que comprobar.
   const size = criteria.findIndex(({ spec }) => spec === 'displacementCc');
-  if (size >= 0 && criteria.includes(isElectric)) {
+  const type = criteria.findIndex(({ label }) => label.startsWith('Tipo: '));
+  const other = criteria[size < 0 ? type : size];
+  if (other && criteria.includes(isElectric) && OR_ELECTRIC.test(text)) {
+    criteria.splice(criteria.indexOf(isElectric), 1);
+    const { spec, ...choice } = other;
+    criteria[criteria.indexOf(other)] = {
+      ...choice,
+      label: `${other.label} o eléctrica`,
+      score: (bike) =>
+        Math.max(other.score(bike) ?? 0, isElectric.score(bike) ?? 0),
+    };
+  } else if (size >= 0 && criteria.includes(isElectric)) {
     criteria.splice(size, 1);
     unsupported.push('a qué cilindrada equivale cada eléctrica');
   }
@@ -394,7 +456,7 @@ function readAll(
         !(it.isVague && isExplained(it)) &&
         !(it === anyLicence && licences.length) &&
         // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
-        !((it === usesA2 || it.label === 'Carnet A2') && isLimitable) &&
+        !((it === usesA2 || it.label.startsWith('Carnet A2')) && isLimitable) &&
         !(isByAge(it) && isStated) &&
         // "Con el A2, pero que no corra mucho".
         !(it === usesA2 && criteria.includes(calm)),
@@ -405,6 +467,7 @@ function readAll(
   const labels = wanted.map(({ label }) => label);
   return {
     ...names,
+    assumed: reference?.assumed,
     name: names.named?.name,
     // "La Z900, pero no la Z900 RS".
     named: names.named?.bikes.filter((bike) =>

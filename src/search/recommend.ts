@@ -2,7 +2,7 @@ import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber, withRange } from '~/catalog/specs';
 import { demandFor, fullName, withEstimates, yearRange } from './bikes';
 import { winners } from './compare';
-import { type Criterion, factOf } from './criteria';
+import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
@@ -104,7 +104,8 @@ function sinkOffRoad(
   { criteria, brands, named }: Request,
 ): void {
   const isAsked = criteria.some(
-    ({ isFilter, isExtreme, isOffRoad }) => isFilter || isExtreme || isOffRoad,
+    ({ isFilter, isRejection, isExtreme, isOffRoad }) =>
+      (isFilter && !isRejection) || isExtreme || isOffRoad,
   );
   if (named || brands.length || isAsked) return;
   for (const item of ranked)
@@ -264,6 +265,22 @@ function bestAt(
   return best.length < bikes.length ? best : [];
 }
 
+/** La que gana por tan poco que en la tabla es un empate: "¿cuál pesa menos?" merece respuesta. */
+function narrowly(
+  criterion: Criterion | undefined,
+  bikes: IndexedBike[],
+): IndexedBike[] {
+  const { metric, isExtreme } = criterion ?? {};
+  if (criterion !== popular && !(metric && isExtreme)) return [];
+  const figureOf = ({ specs, registrations }: IndexedBike) =>
+    (metric ? specs[metric.spec] : registrations) ?? 0;
+  const best = Math[!metric || metric.higherIsBetter ? 'max' : 'min'](
+    ...bikes.map(figureOf),
+  );
+  const leaders = bikes.filter((bike) => figureOf(bike) === best);
+  return leaders.length === 1 ? leaders : [];
+}
+
 /** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
 export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const bikes = cited.map(withEstimates);
@@ -326,7 +343,17 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         ...(met.length
           ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
           : []),
-        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
+        ...(even.length
+          ? [
+              `Para ${list(even)} no hay una que destaque${
+                even.length === 1
+                  ? narrowly(even[0], bikes).map(
+                      (bike) => `: por poco, la ${nameOf(bike)}`,
+                    )
+                  : ''
+              }.`,
+            ]
+          : []),
       ].join(' ');
     }
     const names = best
@@ -453,7 +480,9 @@ function summarize(
     return [
       `No hay en el catálogo ninguna moto así: ${joinList([
         ...request.brands,
+        ...(named && request.name ? [`«${request.name}»`] : []),
         ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
+        ...request.excludedBrands.map((brand) => `que no sea ${brand}`),
       ])}.`,
       ...explainLimits(request),
     ];

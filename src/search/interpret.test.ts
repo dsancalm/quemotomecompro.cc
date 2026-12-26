@@ -538,7 +538,7 @@ describe('lo que se entiende de una descripción', () => {
     ['naked para ir a dos', ['Tipo: naked', 'Llevar pasajero']],
     ['naked más velocidad punta', ['Tipo: naked', 'La más rápida']],
     ['menos de 500 naked', ['Tipo: naked', 'Cilindrada: menos de 500 cc']],
-    ['con al menos 4 cilindros', ['Cuatro cilindros']],
+    ['con al menos 4 cilindros', ['Cuatro cilindros o Seis cilindros']],
     ['al menos que sea una honda', ['Marca: Honda']],
     [
       'mas de 200 kilos no, naked',

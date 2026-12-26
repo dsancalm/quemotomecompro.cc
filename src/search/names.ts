@@ -112,6 +112,8 @@ interface CatalogNames {
   words: Set<string>;
   /** Todos los modelos seguidos: descarta de una vez lo que no está en ninguno. */
   models: string;
+  /** Las marcas, sin espacios ni guiones. */
+  brandWords: Set<string>;
 }
 
 const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
@@ -123,6 +125,7 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
   const models = new Set(catalog.map((bike) => nameOf(bike).text));
   const result: CatalogNames = {
     brands: brands.map((brand) => [brand, new RegExp(brandPattern(brand))]),
+    brandWords: new Set(brands.map((brand) => atoms(brand).join(''))),
     words: new Set(catalog.flatMap(({ model }) => atoms(model))),
     models: [...models].join(' '),
   };
@@ -167,7 +170,28 @@ const COMMON_WORDS = new Set(
   ),
 );
 
-interface ModelMatch {
+/** Modelos que se llaman como una palabra de la calle: "un caballero", "la senda del monte". */
+const MASCULINE_WORDS =
+  /^(?:alpinista|bravo|caballero|cargo|centauro|delirio|demonio|libero|mantra|milano|mito|puma|robo|saturno|sonar|tango|tornado|vigor)$/;
+const FEMININE_WORDS =
+  /^(?:area|calima|cota|diversion|duna|elite|eva|gamma|integra|leonardo|napoleon|paul|primavera|rambla|senda|vienna|vision)$/;
+
+/** Sin la marca ni la cilindrada, solo son la moto si van solas o el artículo la delata: "una Caballero", "un Integra". */
+function isEverydayWord(words: string[], start: number): boolean {
+  const word = words[start] ?? '';
+  const before = words[start - 1] ?? '';
+  const isMasculine = MASCULINE_WORDS.test(word);
+  if (!isMasculine && !FEMININE_WORDS.test(word)) return false;
+  if (words.filter((one) => one !== '|').length === 1) return false;
+  if (/^(?:vs|contra|o)$/.test(words[start + 1] ?? '')) return false;
+  return !(
+    isMasculine
+      ? /^(?:una|la|vs|contra|o|tipo)$/
+      : /^(?:una?|el|vs|contra|o|tipo)$/
+  ).test(before);
+}
+
+export interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
   /** La primera se llama justo así y es el único modelo que se llama así. */
@@ -219,7 +243,7 @@ export function findModel(
     isShort = false,
   }: Options = {},
 ): ModelMatch | undefined {
-  const { models } = namesIn(catalog);
+  const { models, brandWords } = namesIn(catalog);
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
   const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|[|,;]|\.(?= |$)/g)];
@@ -228,8 +252,12 @@ export function findModel(
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const shortest = isLeftover ? 4 : isAlone || isShort ? 2 : 3;
+  // "Hero Honda" y "Bajaj Kawasaki" llevan otra marca en el nombre: "una Honda" no las cita.
   const isDistinctive = (word: string) =>
-    hasBrand || (word.length >= shortest && !COMMON_WORDS.has(word));
+    hasBrand ||
+    (word.length >= shortest &&
+      !COMMON_WORDS.has(word) &&
+      !brandWords.has(word));
 
   // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
   const isPartOfOther = (start: number) => {
@@ -271,6 +299,15 @@ export function findModel(
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
+      if (length === 1 && !hasBrand && isEverydayWord(words, start)) continue;
+      // El carnet no cita la Street Triple S A2 si no se dice entera.
+      if (length < 3 && /^a[12]$/.test(span.at(-1) ?? '')) continue;
+      // "Con 300 cc más" no cita la 300 CC.
+      if (
+        span.at(-1) === 'cc' &&
+        /^(?:mas|menos)$/.test(words[start + length] ?? '')
+      )
+        continue;
       if (numbers && /^\d+$/.test(span.join('')) && isPartOfOther(start))
         continue;
       // "Zontes 125 U" es un nombre; "una 125", no.

@@ -423,6 +423,75 @@ describe('como lo dice quien no sabe de motos', () => {
     expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
   });
 
+  it.each([
+    [
+      'moto a2 que no me deje sin un duro',
+      ['Carnet A2', 'Potencia propia del A2', 'Precio bajo'],
+    ],
+    ['moto para mi madre, no quiere scooter', ['Que no sea scooter']],
+    [
+      'vengo de scooter y quiero una con marchas',
+      ['Con marchas: que no sea scooter'],
+    ],
+    [
+      'maxiscooter 1 cilindro',
+      ['Tipo: scooter', 'Un cilindro', 'Cilindrada: desde 250 cc'],
+    ],
+    [
+      'naked, que el asiento no este a mas de 800 mm',
+      ['Altura del asiento: hasta 800 mm', 'Tipo: naked'],
+    ],
+    [
+      'naked, si puede ser que no sea honda',
+      ['Tipo: naked', 'Que no sea Honda, si puede ser'],
+    ],
+    ['naked, tengo 48 palos', ['Tipo: naked']],
+    ['trail o turismo', ['Tipo: touring o trail']],
+    [
+      'moto con marchas, max 75 cv y 200 kg',
+      [
+        'Potencia: hasta 75 CV',
+        'Peso en orden de marcha: hasta 200 kg',
+        'Con marchas: que no sea scooter',
+      ],
+    ],
+    ['naked de 2 cil', ['Tipo: naked', 'Dos cilindros']],
+    [
+      'maxiscooter de 75 cv',
+      ['Potencia: de 68 a 83 CV', 'Tipo: scooter', 'Cilindrada: desde 250 cc'],
+    ],
+    [
+      'naked, que no cueste 9 mil pavos',
+      ['Precio de tarifa en Países Bajos: hasta 9000 €', 'Tipo: naked'],
+    ],
+    [
+      'sin limite de presupuesto: la deportiva mas potente que haya',
+      ['Tipo: deportiva', 'La más potente'],
+    ],
+    ['naked de las antiguas', ['Tipo: naked', 'Hasta 2004']],
+    ['touring, el dinero no es problema', ['Tipo: touring']],
+    ['trail, el cardan me da igual', ['Tipo: trail']],
+    ['naked, por correa no me importa', ['Tipo: naked']],
+    ['naked con mas de 18 litros', ['Depósito: más de 18 l', 'Tipo: naked']],
+    [
+      'trail que corra mas de 200 km/h',
+      ['Velocidad máxima: más de 200 km/h', 'Tipo: trail'],
+    ],
+    [
+      'naked, nada de honda ni z900',
+      ['Que no sea Honda', 'Tipo: naked', 'Que no sea «z900»'],
+    ],
+  ])('«%s» se toma por lo que quiere decir', (query, criteria) => {
+    expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
+  });
+
+  it('«una Vespa o algo así» no descarta la Vespa', () => {
+    expect(recommend('una vespa o algo asi').criteria).toEqual([
+      'Tipo: scooter',
+      'Marca: Vespa, si puede ser',
+    ]);
+  });
+
   it('la 125 que se deja atrás no es la que se busca', () => {
     expect(
       recommend('moto grande despues de años con una 125').criteria.join(),

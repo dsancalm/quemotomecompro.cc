@@ -90,7 +90,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'tankL',
-    unit: `${LITRES} (?:de|en el) deposito\\b`,
+    unit: `(?:${LITRES} (?:de|en el)|(?<=\\d\\d ?)de) deposito\\b`,
     symbol: 'l',
     exact: atLeast,
   },
@@ -109,9 +109,9 @@ const QUANTITIES: Quantity[] = [
     before: 'deposito (?:de )?',
   },
   {
-    // Más de 19 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
+    // Más de 11 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
     spec: 'tankL',
-    unit: `(?<=(?<![\\d.])(?:2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg)[^|]*)${LITRES}\\b`,
+    unit: `(?<=(?<![\\d.])(?:1[2-9]|2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg|gast|consum)[^|]*)${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
   },
@@ -286,11 +286,27 @@ const BARE_NUMBERS: Quantity[] = [
   },
   {
     spec: 'displacementCc',
-    unit: '(?<=(?<![\\d.])(?:4[5-9]|[5-9]\\d|\\d{3}|1\\d{3}|2[0-5]\\d\\d))(?![\\d.])',
+    unit: '(?<=(?<![\\d.])(?:49|50|75|80|\\d{3}|1\\d{3}|2[0-5]\\d\\d))(?<!(?<!\\d)(?:19[5-9]\\d|20(?:0[1-9]|[12]\\d)))(?![\\d.])',
     symbol: 'cc',
     exact: around,
   },
 ];
+
+const BELOW = '(?:menos de|hasta|maxim[oa](?: de)?|como mucho) (?:los )?';
+/** "Trail de menos de 210" son kilos: no hay motos de esa cilindrada. */
+const bareWeight = (figures: string): Quantity => ({
+  spec: 'weightKg',
+  unit: `(?<=${BELOW}${figures})(?![\\d.])`,
+  symbol: 'kg',
+  exact: atMost,
+});
+const ONLY_WEIGHT = bareWeight('(?:1[7-9]|2[1-46-9])\\d');
+/** Si la cilindrada ya se ha dicho, tampoco 200 o 250 lo son. */
+const LIKELY_WEIGHT = bareWeight('(?:1[3-9]|2\\d|3[0-4])\\d');
+
+const SIZE_THEN_LIMIT = new RegExp(
+  `(?<!\\b(?:mas|menos|desde|minimo|hasta|entre|maximo|partir)(?: de)? )(?<![\\d.])\\d{3,4}(?![\\d.])[^|\\d]*\\b${BELOW}\\d{3}(?!\\d)`,
+);
 
 function readAll(reader: Reader, quantities: Quantity[]): Criterion[] {
   return quantities.flatMap(
@@ -321,7 +337,14 @@ export const readQuantities = (reader: Reader) => readAll(reader, QUANTITIES);
 export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
   readAll(
     reader,
-    BARE_NUMBERS.filter(({ spec }) => !known.some((it) => it.spec === spec)),
+    [
+      known.some(
+        ({ spec }) => spec === 'displacementCc' || spec === 'powerKw',
+      ) || SIZE_THEN_LIMIT.test(reader.rest)
+        ? LIKELY_WEIGHT
+        : ONLY_WEIGHT,
+      ...BARE_NUMBERS,
+    ].filter(({ spec }) => !known.some((it) => it.spec === spec)),
   );
 
 const WORDS_BETWEEN =

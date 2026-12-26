@@ -45,6 +45,25 @@ describe('buscar por nombre', () => {
     },
   );
 
+  it.each([
+    'naked, no quiero la kawasaki z900',
+    'naked, la kawasaki z900 no me convence',
+    'naked, ni loco me compro la kawasaki z900',
+    'no quiero la kawasaki z900 porque me salio mala, naked',
+  ])(
+    '«%s» rechaza esa moto, no la marca ni las que la llevan en el nombre',
+    (query) => {
+      const catalog = [
+        like('Bajaj', 'Kawasaki Caliber', { category: 'naked' }),
+        ...testBikes,
+      ];
+      expect(recommend(query, catalog).criteria).toEqual([
+        'Tipo: naked',
+        'Que no sea «z900»',
+      ]);
+    },
+  );
+
   it('«ultra» y «carrera» no son la moto que se llama así', () => {
     const catalog = [
       like('Harley-Davidson', 'Ultra Limited', {}),
@@ -191,6 +210,40 @@ describe('buscar por nombre', () => {
     expect(recommend('scooter 125', catalog).criteria).toContain(
       'Cilindrada: de 113 a 138 cc',
     );
+  });
+
+  it('el carnet A2 no es un modelo aunque una versión se llame así', () => {
+    const catalog = [...testBikes, like('Triumph', 'Street Triple S A2')];
+    for (const query of ['tengo el a2 y quiero una naked', 'triumph para a2'])
+      expect(recommend(query, catalog).criteria.join(), query).not.toContain(
+        '«',
+      );
+    expect(modelsFor('street triple s a2', catalog)).toEqual([
+      'Street Triple S A2',
+    ]);
+  });
+
+  it('una palabra corriente no es el modelo que se llama igual', () => {
+    const catalog = [
+      ...testBikes,
+      like('Fantic', 'Caballero 500'),
+      like('Derbi', 'Senda 125'),
+      like('Vertigo', 'Combat 300'),
+    ];
+    for (const query of [
+      'moto para un caballero de 1,80',
+      'una moto para la senda del monte',
+      'me da vertigo una moto alta',
+    ])
+      expect(recommend(query, catalog).total, query).toBeGreaterThan(1);
+    for (const [query, model] of [
+      ['caballero', 'Caballero 500'],
+      ['busco una caballero de segunda mano', 'Caballero 500'],
+      ['fantic caballero para ciudad', 'Caballero 500'],
+      ['derbi senda para el monte', 'Senda 125'],
+      ['una vertigo', 'Combat 300'],
+    ] as const)
+      expect(modelsFor(query, catalog), query).toEqual([model]);
   });
 
   it('con la marca, un número redondo sigue siendo la cilindrada', () => {

@@ -102,6 +102,8 @@ function readMentions(
   found: Mentions,
   isLeftover = false,
 ): void {
+  // "¿La NMAX gasta menos que la PCX?": con artículo, tres letras ya son un nombre.
+  if (/\bque la (?:sh|[a-z]{3})\b *[?]? *$/.test(text)) isLeftover = false;
   // "RSV4 1100 Factory": la cifra parte el nombre en dos.
   const [, first, , last] = NUMBER_INSIDE.exec(text) ?? [];
   const whole =
@@ -220,6 +222,29 @@ function shareYear(found: Mentions, catalog: IndexedBike[]): void {
   });
 }
 
+/** "F 800 GS vs Tiger 800": sin decir el año, se comparan las que se vendieron a la vez. */
+function shareTime(found: Mentions, catalog: IndexedBike[]): void {
+  if (found.years.some(Boolean)) return;
+  for (const [i, bike] of found.bikes.entries()) {
+    const others = found.bikes.filter((_, j) => j !== i);
+    // Que falten uno o dos años no las hace de otra época.
+    const isOfSameTime = (one: IndexedBike, margin: number) =>
+      others.every(
+        (other) =>
+          one.yearFrom <= other.yearTo + margin &&
+          other.yearFrom <= one.yearTo + margin,
+      );
+    if (isOfSameTime(bike, 5)) continue;
+    found.bikes[i] =
+      generationsOf(bike, catalog).find(
+        (one) =>
+          !others.includes(one) &&
+          (one.registrations ?? 0) >= (bike.registrations ?? 0) / 2 &&
+          isOfSameTime(one, 0),
+      ) ?? bike;
+  }
+}
+
 const clean = (text: string) =>
   (text.match(/[a-z\d/.-]+/g) ?? [])
     .filter((word) => !isFiller(word))
@@ -264,6 +289,9 @@ function spellOut(
   return part;
 }
 
+const MISSING_MODEL =
+  /^[| ]*(?:(?:la|una?) )?[| ]*(?!(?:de|del|con|por|para|hasta|desde|menos|mas|entre|usada|nueva|naked|trail|custom|scooter|deportiva)\b)[a-z]{3,} \d{2,4} *$/;
+
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const found = noMentions();
   const names = text
@@ -287,6 +315,17 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
         catalog,
         found,
       );
+      // "La Kymco Downtown 350": la cifra es de una moto que no está, no se pide.
+      const [brand] = findBrands(part, catalog);
+      if (
+        brand &&
+        found.rest.at(-1) === part &&
+        MISSING_MODEL.test(withoutBrand(part, brand))
+      ) {
+        found.rest.pop();
+        found.unknown.push(clean(part));
+        continue;
+      }
       // Un trozo sin motos sigue al anterior: "para ir con mi mujer".
       if (
         i > 0 &&
@@ -303,6 +342,7 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }
   shareYear(found, catalog);
+  shareTime(found, catalog);
   const ambiguous = [...new Set(found.ambiguous)];
   if (ambiguous.length)
     found.notices.push(
