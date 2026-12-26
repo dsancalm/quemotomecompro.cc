@@ -14,26 +14,14 @@ const UNITS: Record<string, number> = {
   ocho: 8,
   nueve: 9,
 };
-const TEENS: Record<string, number> = {
-  diez: 10,
-  once: 11,
-  doce: 12,
-  quince: 15,
-  veinte: 20,
-  veinticinco: 25,
-};
-const LATER_YEARS: Record<string, number> = {
-  dieciseis: 16,
-  diecisiete: 17,
-  dieciocho: 18,
-  diecinueve: 19,
-  veintiuno: 21,
-  veintidos: 22,
-  veintitres: 23,
-  veinticuatro: 24,
-  veinticinco: 25,
-  veintiseis: 26,
-};
+const TEENS = Object.fromEntries(
+  (
+    'diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve ' +
+    'veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'
+  )
+    .split(' ')
+    .map((word, i) => [word, i + 10]),
+);
 const TENS: Record<string, number> = {
   treinta: 30,
   cuarenta: 40,
@@ -58,30 +46,30 @@ const HUNDREDS: Record<string, number> = {
 const NUMBER_WORDS = {
   ...UNITS,
   ...TEENS,
-  ...LATER_YEARS,
+  veintiun: 21,
   ...TENS,
   ...HUNDREDS,
 };
 
 const anyOf = (words: Record<string, number>) =>
   `(?:${Object.keys(words).join('|')})\\b`;
-const BELOW_100 = `(?:${anyOf(TENS)}(?: y ${anyOf(UNITS)})?|${anyOf(TEENS)}|${anyOf(UNITS)})`;
+const BELOW_100 = `(?:${anyOf(TENS)}(?: y ${anyOf(UNITS)})?|${anyOf(TEENS)}|veintiun\\b|${anyOf(UNITS)})`;
 /** "Setenta y cinco" es un número; "setenta y noventa", dos. */
 const SPOKEN = `(?:${anyOf(HUNDREDS)}(?: ${BELOW_100})?|${BELOW_100})`;
 const UNIT =
   ' (?:caballos|cv|kw|kilos|kg|cc|centimetros|euros|litros|km|kilometros|anos|mil)\\b';
 /** Los pequeños, solo con su unidad detrás: "dos" también es "para dos". */
 const SPOKEN_NUMBER = new RegExp(
-  `(?<!\\b(?:metro|uno)(?: y| con)? )\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
+  `(?<!\\b(?:metro|uno)(?: y| con)? )(?!(?<=\\b${anyOf(TENS)} y )${anyOf(UNITS)})\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
     `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
     `(?<=\\b(?:los|anos) )(?:setenta|ochenta|noventa)\\b|` +
     `(?<=\\basiento (?:(?:a|de|hasta|como|mucho|maximo|menos|unos) )+)(?:setenta|ochenta|noventa)\\b(?: y ${anyOf(UNITS)})?|` +
-    `\\bciento ${BELOW_100}|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
+    `(?<=\\bmil )cien\\b|\\bciento ${BELOW_100}|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
   'g',
 );
 /** "Del dos mil diez en adelante". */
 const YEAR_IN_WORDS = new RegExp(
-  `(?<=\\b(?:del?|desde(?: el)?|ano|a partir del?|posterior al?|anterior al?|entre(?: el)?|hasta el) )(?:dos|2) mil (${anyOf(TEENS)}|${anyOf(LATER_YEARS)}|${anyOf(UNITS)})(?! ?(?:euros|€|cc))`,
+  `(?<=\\b(?:del?|desde(?: el)?|ano|a partir del?|posterior al?|anterior al?|entre(?: el)?|hasta el) )(?:dos|2) mil (${anyOf(TEENS)}|${anyOf(UNITS)})(?! ?(?:euros|€|cc))`,
   'g',
 );
 const toNumber = (words: string) =>
@@ -104,7 +92,7 @@ export function normalize(text: string): string {
       .toLowerCase()
       // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
       .replaceAll(':', ' ')
-      .replace(/\b([a-z]+cient)as\b/g, '$1os')
+      .replace(/\b([a-z]+cient|quinient)as\b/g, '$1os')
       .replace(
         /\b(dos|tres|cuatro|seis|sete|ocho|nove) cientos\b/g,
         '$1cientos',
@@ -112,6 +100,10 @@ export function normalize(text: string): string {
       .replace(/\bc\. ?v\b\.?/g, 'cv')
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
       .replace(YEAR_IN_WORDS, (_, words = '') => `${2000 + toNumber(words)}`)
+      .replace(
+        /(?<=\b(?:del|el|al|ano|(?:posterior|anterior|antes|despues) (?:a|de)) )(?:dos|2) mil\b(?! ?(?:euros|€|cc|\d|(?:cien|dos|tres|cuatro|quini|seis|sete|ocho|nove)[a-z]*t[eo]s?\b))/g,
+        '2000',
+      )
       .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
       .replace(/(\d)\.(?!\d)/g, '$1 .')
       // "500 centímetros" es una cilindrada; "165 centímetros", una estatura.
@@ -126,7 +118,7 @@ export function normalize(text: string): string {
       )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(/\b(\d+) mil (?=[1-9][05]0\b(?! ?c))/g, '$1')
-      .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b)/g, '1')
+      .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b|9\d\d\b)/g, '1')
       .replace(/(?<!\d ?)\bmil(?= ?(?:€|euros|cc))/g, '1000')
       .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
       .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')

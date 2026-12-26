@@ -31,7 +31,7 @@ export const GAP =
   '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto|asiento|sillin|deposito|autonomia|velocidad|potencia|cilindrada)[^|\\d,])*?)';
 
 /** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
-export const YEAR = '(?:199\\d|20(?:0[1-9]|[12]\\d))';
+export const YEAR = '(?:19[5-9]\\d|20(?:0[1-9]|[12]\\d))';
 
 /** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
 const MAX_RANGE_RATIO = 4;

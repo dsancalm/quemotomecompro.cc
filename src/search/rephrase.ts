@@ -44,6 +44,11 @@ const datedByAge = (text: string) =>
       /\b(?:tenga|con|de(?: hace)?) (?:mas de|desde) (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|moto|conduciendo|montando)\b)/g,
       (_, age) => `| hasta ${THIS_YEAR - age}`,
     )
+    // "Una naked de 10 años".
+    .replace(
+      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
+      'de hace $1 anos',
+    )
     .replace(
       /\bde hace (?:unos )?(\d\d?) anos\b/g,
       (_, age) => `| de ${THIS_YEAR - age}`,

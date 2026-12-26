@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { answer } from './answer';
 import { testBikes } from './testBikes';
-import { recommend } from './testSearch';
+import { like, modelsFor, recommend } from './testSearch';
 
 /** Da igual pedir "hasta" que "menos de": lo que importa es hacia qué lado queda el límite. */
 const criteriaFor = (query: string) =>
@@ -168,5 +168,93 @@ describe('cada forma de pedir más o menos que la moto que se tiene', () => {
     expect(from(wish)).toContain('Que no sea «mt07»');
     // Sin moto de referencia tampoco se calla.
     expect(criteriaFor(`naked ${wish}`)).toHaveLength(2);
+  });
+});
+
+describe('los números en letras valen lo mismo que en cifras', () => {
+  it.each([
+    ['naked hasta trece mil euros', 'naked hasta 13000 euros'],
+    ['naked hasta dieciocho mil euros', 'naked hasta 18000 euros'],
+    ['naked hasta veintidós mil euros', 'naked hasta 22000 euros'],
+    ['naked hasta veintiún mil euros', 'naked hasta 21000 euros'],
+    [
+      'naked entre treinta y treinta y dos mil euros',
+      'naked entre 30000 y 32000 euros',
+    ],
+    ['naked del dos mil catorce en adelante', 'naked desde 2014'],
+    ['naked a partir del dos mil', 'naked desde 2000'],
+    ['naked del mil novecientos noventa y ocho', 'naked del 1998'],
+    ['naked de mil cien', 'naked de 1100 cc'],
+    ['una naked de quinientas', 'una naked de 500'],
+    ['mido un metro sesenta y cinco centimetros', 'mido 1,65'],
+  ])('«%s»', (inWords, inFigures) => {
+    expect(criteriaFor(inWords)).toEqual(criteriaFor(inFigures));
+  });
+});
+
+describe('«que sea bajo» se dice de lo que va delante', () => {
+  it.each([
+    ['que el consumo sea bajo', 'consumo bajo'],
+    ['que el consumo no sea alto', 'consumo bajo'],
+    ['que sea bajo de consumo', 'consumo bajo'],
+    ['que el consumo sea lo mas bajo posible', 'menor consumo'],
+    ['que el precio sea bajo', 'barata'],
+    ['que el precio no sea alto', 'barata'],
+    ['que el peso sea bajo', 'ligera'],
+    ['que la potencia sea alta', 'potente'],
+    ['que la autonomia sea alta', 'mucha autonomia'],
+    ['que el asiento sea bajo', 'asiento bajo'],
+  ])('«%s»', (phrase, simplest) => {
+    expect(criteriaFor(`naked ${phrase}`)).toEqual(
+      criteriaFor(`naked, ${simplest}`),
+    );
+  });
+
+  it('un seguro barato no pide una moto barata', () => {
+    for (const query of [
+      'naked que el seguro sea bajo',
+      'naked con seguro barato',
+      'naked barata de mantener',
+    ])
+      expect(criteriaFor(query)).toEqual(['Tipo: naked']);
+  });
+});
+
+describe('los años dicen de cuándo es la moto, no el carnet ni la persona', () => {
+  it.each([
+    'me saque el carnet en 1988, busco una naked',
+    'tengo carnet desde 2000 y busco una naked',
+    'naci en 1985 y busco una naked',
+    'mi primera moto fue en 1995, busco una naked',
+    'vuelvo a la moto despues de 20 años, busco una naked',
+  ])('«%s»', (query) => {
+    expect(criteriaFor(query)).toEqual(['Tipo: naked']);
+  });
+
+  it('«de 10 años» es de hace 10 años', () => {
+    expect(criteriaFor('busco una naked de 10 años')).toEqual(
+      criteriaFor('busco una naked de hace 10 años'),
+    );
+    expect(criteriaFor('busco una naked de 10 años')).toHaveLength(2);
+  });
+
+  it('un año anterior al catálogo no es una cilindrada', () => {
+    expect(criteriaFor('custom que no sea de 1985')).toContain('No: Año 1985');
+  });
+});
+
+describe('los nombres de modelo no se leen como otra cosa', () => {
+  const bikes = [
+    like('Vespa', 'Primavera 125', { category: 'scooter' }),
+    like('Honda', 'SH125i', { category: 'scooter' }),
+    like('Ducati', 'Hypermotard V2', { yearFrom: 2026, yearTo: 2026 }),
+    like('Ducati', 'Hypermotard', { yearFrom: 2013, yearTo: 2016 }),
+    like('Kawasaki', 'Z900', {}),
+  ];
+  it.each([
+    ['Vespa Primavera 2018 vs Honda SH125', ['Primavera 125', 'SH125i']],
+    ['Hypermotard V2 o Z900', ['Hypermotard V2', 'Z900']],
+  ])('«%s»', (query, models) => {
+    expect(modelsFor(query, bikes)).toEqual(models);
   });
 });

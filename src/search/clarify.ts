@@ -147,6 +147,44 @@ const STEPS: Record<string, [up: string, down: string]> = {
 };
 
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. El orden importa. */
+/** Cómo se pide cada dato bajo y alto, y lo más bajo y lo más alto. */
+const GRADES: Record<
+  string,
+  [low: string, lowest: string, high?: string, highest?: string]
+> = {
+  consumo: ['consumo bajo', 'menor consumo'],
+  precio: ['barata', 'mas barata'],
+  coste: ['barata', 'mas barata'],
+  peso: ['ligera', 'mas ligera'],
+  asiento: ['asiento bajo', 'asiento mas bajo', 'moto alta', 'mas alta'],
+  sillin: ['asiento bajo', 'asiento mas bajo', 'moto alta', 'mas alta'],
+  altura: ['asiento bajo', 'asiento mas bajo', 'moto alta', 'mas alta'],
+  potencia: ['poco potente', 'menos potente', 'potente', 'mas potente'],
+  velocidad: ['poco rapida', 'menos rapida', 'rapida', 'mas rapida'],
+  cilindrada: [
+    'poca cilindrada',
+    'menos cilindrada',
+    'gran cilindrada',
+    'mas cilindrada',
+  ],
+  autonomia: ['', '', 'mucha autonomia', 'mas autonomia'],
+  deposito: ['', '', 'deposito grande', 'mas deposito'],
+  mantenimiento: ['mantenimiento', 'mantenimiento'],
+  seguro: ['seguro', 'seguro'],
+};
+const GRADED = `(?:${Object.keys(GRADES).join('|')})(?: (?:del? )?(?:asiento|sillin|(?:la )?moto|punta|maxima))?`;
+const BE =
+  '(?:sea|fuera|fuese|este|quede|tiene que ser|tenga que ser|debe ser|ha de ser)';
+const DEGREE = '((?:(?:lo )?mas |(?:muy|bastante|bien|tan|demasiado|algo) )?)';
+const GRADE =
+  '(?:(baj[oa]|reducid[oa]|contenid[oa]|ajustad[oa]|pequen[oa]|poc[oa])|alt[oa]|elevad[oa]|grande|buen[oa]|much[oa])(?: posible)?';
+const NOT_THAN_ANOTHER =
+  '(?! (?:que|de|a) (?:l[ao]s?\\b|una?\\b|mi\\b|el\\b|\\d))';
+const grade = (noun: string, isLow: boolean, degree: string) =>
+  GRADES[noun.split(' ')[0] ?? '']?.[
+    (isLow ? 0 : 2) + (/mas/.test(degree) ? 1 : 0)
+  ] || undefined;
+
 const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [PAST, (_, verb = '') => PRESENT[verb] ?? ''],
   [
@@ -335,6 +373,35 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [
     /\b(?:(?:me da|tengo|con|y|un poco de|mucho) )*(?:miedo|panico|terror|respeto) (?:a|de|a que|de que|que) (?:se )?(?:me )?(?:cai|caer)[a-z]*(?: (?:la moto|encima|con ella))?\b/g,
     ', ligera',
+  ],
+  // Que el seguro sea barato no dice nada del precio de la moto.
+  [
+    /\b(seguro|mantenimiento|taller|revisiones|recambios|repuestos|piezas) (?:que )?(?:(?:no )?(?:sean?|salgan?|cuesten?) )?(?:muy |mas |bastante |tan )?(?:barat|economic|car|asequible)[aoe]?s?\b/g,
+    '$1',
+  ],
+  [
+    /\b(?:barat[ao]s?|economic[ao]s?) (?:de|en) (?:seguro|mantenimiento|mantener|asegurar|taller|revisiones|recambios|repuestos|piezas)\b(?: y (?:de|en) (?=(?:consumo|gasolina)\b))?/g,
+    (all) =>
+      / y (?:de|en) $/.test(all)
+        ? 'mantenimiento y consumo bajo '
+        : 'mantenimiento',
+  ],
+  // "Que el consumo sea bajo", "que el precio no sea alto", "que sea baja de peso".
+  [
+    new RegExp(
+      `\\b(?:(?:que|con) )?(?:(?:el|la|un|una) )?(${GRADED}) (?:que )?(no )?(?:me )?${BE} ${DEGREE}${GRADE}${NOT_THAN_ANOTHER}`,
+      'g',
+    ),
+    (all, noun = '', no = '', degree = '', low?: string) =>
+      grade(noun, !low !== !no, degree) ?? all,
+  ],
+  [
+    new RegExp(
+      `\\b(?:que )?(no (?!${BE} (?:lo )?mas ))?${BE} ${DEGREE}${GRADE} (?:del? |el |la )(${GRADED})\\b${NOT_THAN_ANOTHER}`,
+      'g',
+    ),
+    (all, no = '', degree = '', low = '', noun = '') =>
+      grade(noun, !low !== !no, degree) ?? all,
   ],
   [
     /\b(algo|moto|sea|quiere|y) (?:muy )?baj(?:it)?[oa]\b(?! (?:consumo|precio|mantenimiento|coste|cilindrada|potencia|peso|de)\b)/g,
@@ -1018,7 +1085,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `${noun === 'en' ? '' : (noun ?? '')} ${cylinders === '2' ? 'bicilindrica' : 'cuatro cilindros'} en v`,
   ],
   [
-    /^(?!.*\b(?:panigale|multi(?:strada)?|streetfighter|tuono|rsv|x?diavel|superleggera|fighter|ducati|aprilia|norton|rs|vs|versus|contra)\b)(.*?)\bv([24])\b/g,
+    /^(?!.*\b(?:panigale|multi(?:strada)?|streetfighter|hypermotard|monster|desertx|tuono|rsv|x?diavel|superleggera|fighter|srv|voxan|ducati|aprilia|norton|rs|vs|versus|contra)\b)(.*?)\bv([24])\b/g,
     (_, before, cylinders) =>
       `${before}${cylinders === '2' ? 'bicilindrica' : 'cuatro cilindros'} en v`,
   ],
@@ -1380,23 +1447,18 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
 
   // La fecha del carnet no es la de la moto.
   [
-    new RegExp(
-      `(\\b(?:carnet?|licencia|permiso|saque el)(?: (?:carnet?|del?|moto|coche|a1|a2|a|b))*) (?:desde|en|del?) (?:el )?(?:ano )?${YEAR}\\b`,
-      'g',
-    ),
+    /(\b(?:carnet?|licencia|permiso|(?:saque|sacado|saco) el)(?: (?:carnet?|del?|moto|coche|a1|a2|a|b))*) (?:desde|en|del?) (?:el )?(?:ano )?(?:19|20)\d\d\b/g,
     '$1',
   ],
+  [/\bllevo [a-z]+ndo\b[^,.;|\d]* desde (?:el )?(?:19|20)\d\d\b/g, '| '],
   [
-    new RegExp(
-      `\\bllevo [a-z]+ndo\\b[^,.;|\\d]* desde (?:el )?${YEAR}\\b`,
-      'g',
-    ),
+    /\b(?:naci|nacid[oa]|soy|(?:mi primera moto|empece|empezo|aprendi|conduzco|monto|voy en moto|ando en moto)\b[^,.;|\d]*?) ?(?:desde|en|del?) (?:el )?(?:ano )?(?:(?:19|20)\d\d|[5-9]\d)\b(?! ?(?:cc|cv|kg|€|euros))/g,
     '| ',
   ],
   // Ni la del viaje: "en agosto de 2027".
   [
     new RegExp(
-      `\\b(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|otono|primavera)(?: del?)? ${YEAR}\\b`,
+      `\\b(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|otono|(?<!\\b(?:vespa|et4|la|una) )primavera)(?: del?)? ${YEAR}\\b`,
       'g',
     ),
     '',
