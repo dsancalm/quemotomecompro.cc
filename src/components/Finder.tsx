@@ -8,6 +8,7 @@ import { compare, MAX_COMPARED } from '~/search/compare';
 import Recommendations from './Recommendations';
 import { painted, transition } from './transition';
 import Versus from './Versus';
+import { warmUp } from './warmUp';
 import './finder.css';
 
 interface Props {
@@ -52,6 +53,11 @@ function saveScroll() {
   history.replaceState({ ...history.state, scrollY }, '');
 }
 
+function scrollPage(top: number) {
+  scrollTo({ top, behavior: 'instant' });
+  saveScroll();
+}
+
 /** La portada deja sitio a la respuesta. */
 function render(update: () => void, isSearching: boolean) {
   const page = document.documentElement;
@@ -89,8 +95,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       })
       .then((columns: Columns) => {
         const bikes = toRows<IndexedBike>(columns);
-        // La primera búsqueda prepara los nombres y tarda más: se adelanta aquí.
-        setTimeout(() => searched.current || answer('z900', bikes));
+        warmUp(bikes, () => !searched.current);
         return bikes;
       })
       .catch((error) => {
@@ -154,7 +159,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     await painted();
     if (location.search !== asked) return;
     await search(new URLSearchParams(asked).get('q') ?? '');
-    if (location.search === asked) scrollTo({ top: 0, behavior: 'instant' });
+    if (location.search === asked) scrollPage(0);
   }
 
   function submit(text: string) {
@@ -168,6 +173,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     function searchFromUrl() {
       const shared = new URLSearchParams(location.search).get('q')?.trim();
       return shared && search(shared.slice(0, MAX_QUERY_LENGTH));
+    }
+    function saveOwnScroll() {
+      // Entre que cambia la dirección y llega su página, lo que se ve es de otra.
+      if (location.search === searched.current) saveScroll();
     }
     async function handlePopState() {
       // Un enlace a otra parte de la página (#datos) también pasa por aquí.
@@ -185,7 +194,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           setResult(undefined);
           setStatus('idle');
         }, false));
-      if (location.search === asked) scrollTo({ top, behavior: 'instant' });
+      if (location.search === asked) scrollPage(top);
     }
     /** La barra de comparar cede su enlace, y sus fotos viajan a la comparativa. */
     function handleVersus(event: Event) {
@@ -203,17 +212,20 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     // Con restos en la URL (?fbclid=…), ir a otra parte de la portada borraría lo escrito.
     if (!restored && location.search)
       history.replaceState(null, '', location.pathname + location.hash);
-    // Preparar el catálogo bloquea el móvil un instante: mejor antes de que se escriba.
-    const warmUp = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
+    // Mejor antes de que se escriba.
+    const warming = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
     addEventListener('pagehide', saveScroll);
     // Al recargar, lo guardado en `pagehide` se pierde.
     addEventListener('beforeunload', saveScroll);
+    // Al salir con Atrás o Adelante, la dirección ya es otra cuando se avisa.
+    addEventListener('scrollend', saveOwnScroll);
     addEventListener('popstate', handlePopState);
     addEventListener('versus', handleVersus);
     return () => {
-      clearTimeout(warmUp);
+      clearTimeout(warming);
       removeEventListener('pagehide', saveScroll);
       removeEventListener('beforeunload', saveScroll);
+      removeEventListener('scrollend', saveOwnScroll);
       removeEventListener('popstate', handlePopState);
       removeEventListener('versus', handleVersus);
     };

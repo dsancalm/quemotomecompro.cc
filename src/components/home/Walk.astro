@@ -40,7 +40,8 @@ const base = import.meta.env.BASE_URL;
     if (on) on.ariaDisabled = String(scrollLeft + clientWidth > scrollWidth - 1);
   }
   track?.addEventListener('scroll', mark, { passive: true });
-  mark();
+  // Con una búsqueda en la dirección, al cargar está oculta y no mide nada.
+  if (track) new ResizeObserver(mark).observe(track);
   document.querySelector('.arrows')?.addEventListener('click', ({ target }) => {
     const step = (target as Element).closest<HTMLElement>('[data-step]')?.dataset.step;
     const width = track?.querySelector('li')?.offsetWidth ?? 0;
@@ -139,7 +140,7 @@ const base = import.meta.env.BASE_URL;
       width: 1.25rem;
     }
 
-    @media (hover: none) {
+    @media (hover: none), (scripting: none) {
       display: none;
     }
   }

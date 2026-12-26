@@ -145,6 +145,7 @@ export function openGarage(tray: HTMLElement) {
       button.ariaLabel = `Quitar ${bike.name}`;
       if (bike.photo) {
         const photo = new Image();
+        photo.onerror = () => photo.replaceWith(bike.name);
         photo.src = `${base}${bike.photo}`;
         photo.alt = '';
         button.append(photo);
@@ -176,7 +177,18 @@ export function openGarage(tray: HTMLElement) {
     voice.toggleAttribute('data-shown', isShown);
     clearTimeout(hiding);
     // Vacío: oculto pero con «Deshacer» dentro, el tabulador se pararía en él.
-    if (isShown) hiding = window.setTimeout(() => say(''), NOTICE_MS);
+    if (isShown) hiding = window.setTimeout(hush, NOTICE_MS);
+  }
+
+  /** Con el teclado en «Deshacer», espera: se iría justo antes de pulsarlo. */
+  function hush() {
+    if (voice?.querySelector(':focus-visible')) {
+      hiding = window.setTimeout(hush, NOTICE_MS);
+      return;
+    }
+    const isFocused = voice?.contains(document.activeElement);
+    say('');
+    if (isFocused) leave();
   }
 
   function toggle(button: HTMLButtonElement) {
@@ -272,7 +284,7 @@ export function openGarage(tray: HTMLElement) {
         leave();
       };
       voice?.append(' ', undo);
-      leave();
+      undo.focus();
     }
   });
   // En la portada, el buscador enseña la comparativa sin salir y las motos van de la barra a su sitio.

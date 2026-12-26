@@ -15,7 +15,8 @@ beforeAll(() => {
     <aside class="tray" data-base="/base/">
       <ol>${'<li></li>'.repeat(4)}</ol><a></a><button data-empty>Vaciar</button>
     </aside>
-    <p role="status" class="notice"></p>`;
+    <p role="status" class="notice"></p>
+    <main tabindex="-1"></main>`;
   openGarage(document.querySelector('.tray') as HTMLElement);
 });
 afterEach(() => {
@@ -111,9 +112,39 @@ it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () 
   undo()?.click();
   expect(go().textContent).toBe('Comparar 2');
   empty.click();
+  undo()?.blur();
   vi.runAllTimers();
   // Oculto con el aviso, el tabulador se pararía en un botón que no se ve.
   expect(undo()).toBeNull();
+  vi.useRealTimers();
+});
+
+it('con el teclado, «Deshacer» recibe el foco y no se va mientras lo tenga', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const undo = () => document.querySelector<HTMLElement>('.notice button');
+  button('MT-07').click();
+  (document.querySelector('[data-empty]') as HTMLElement).click();
+  expect(document.activeElement).toBe(undo());
+  vi.advanceTimersByTime(12_000);
+  expect(undo()).not.toBeNull();
+  undo()?.blur();
+  vi.advanceTimersByTime(5000);
+  expect(undo()).toBeNull();
+  vi.useRealTimers();
+});
+
+it('con el ratón, el aviso se va y el foco vuelve a la página', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  button('MT-07').click();
+  (document.querySelector('[data-empty]') as HTMLElement).click();
+  // happy-dom da por visible cualquier foco.
+  vi.spyOn(
+    document.querySelector('.notice') as HTMLElement,
+    'querySelector',
+  ).mockReturnValueOnce(null);
+  vi.advanceTimersByTime(5000);
+  expect(document.querySelector('.notice button')).toBeNull();
+  expect(document.activeElement).toBe(document.querySelector('main'));
   vi.useRealTimers();
 });
 

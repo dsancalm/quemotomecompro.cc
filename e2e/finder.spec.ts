@@ -68,6 +68,53 @@ test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await expect(page.getByRole('textbox')).toHaveValue('naked');
 });
 
+test('Atrás y Adelante vuelven a donde se leía en cada página', async ({
+  page,
+}) => {
+  const scrolled = () => page.evaluate(() => scrollY);
+  const read = async (top: number) => {
+    await page.evaluate((top) => {
+      const isStill = new Promise((resolve) =>
+        addEventListener('scrollend', resolve, { once: true }),
+      );
+      scrollTo({ top, behavior: 'instant' });
+      return isStill;
+    }, top);
+  };
+  await page.goto('./');
+  await page.getByRole('textbox').fill('naked');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await expect.poll(scrolled).toBe(0);
+  await read(1100);
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeHidden();
+  await expect.poll(scrolled).toBe(0);
+  await read(700);
+  await page.goForward();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await expect.poll(scrolled).toBe(1100);
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeHidden();
+  await expect.poll(scrolled).toBe(700);
+});
+
+test('lo que se pulsa mientras las fotos viajan no se pierde', async ({
+  page,
+}) => {
+  await page.goto('./?q=naked');
+  await expect(page.locator('.ranked')).toBeVisible();
+  await page.evaluate(() => document.activeViewTransition?.finished);
+  const order = (name: string) =>
+    page.locator('.orders label').filter({ hasText: name });
+  await order('Potencia').click();
+  await page.waitForFunction(() => document.activeViewTransition);
+  const box = await order('Peso').boundingBox();
+  if (!box) throw new Error('No se ve el orden por peso');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole('radio', { name: 'Peso' })).toBeChecked();
+});
+
 // La comparativa es más corta: sin guardarlo, se perdería el punto de lectura.
 for (const path of ['./', './?q=naked'])
   test(`Atrás desde la comparativa de la barra vuelve a donde se leía en ${path}`, async ({

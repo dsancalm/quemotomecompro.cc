@@ -276,7 +276,7 @@ describe('Finder', () => {
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
     fireEvent.change(box, { target: { value: 'xyz' } });
-    expect(screen.getByText(/^No la encuentro/)).toBeTruthy();
+    expect(screen.getByText(/^No encuentro otra así/)).toBeTruthy();
     fireEvent.change(box, { target: { value: 'honda' } });
     const offered = [...document.querySelectorAll('datalist option')].map(
       (option) => option.getAttribute('value'),

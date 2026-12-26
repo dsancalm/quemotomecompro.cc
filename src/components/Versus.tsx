@@ -94,7 +94,9 @@ function Adder({
         Añadir
       </button>
       {words.length > 0 && !offered.length && (
-        <p role="status">No la encuentro. Prueba con la marca y el modelo.</p>
+        <p role="status">
+          No encuentro otra así. Prueba con la marca y el modelo.
+        </p>
       )}
     </form>
   );

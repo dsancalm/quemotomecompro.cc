@@ -99,7 +99,8 @@ const price = formatSpec('priceEur', bike.specs);
 
 <Base
   title={title.length < 50 ? `${title}: ficha técnica` : title}
-  image={photo && `${base}photos/${photo.file}`}
+  {/* Sin fondo no se distinguiría donde la ponen sobre negro: ahí va la imagen de la web. */}
+  image={photo && !indexedBike.photo?.cutout ? `${base}photos/${photo.file}` : undefined}
   description={`Ficha técnica de la ${name} (${version}): ${summary.join(', ')}.`}
 >
   <article class={`pinned tone-${indexedBike.photo?.cutout?.[6] ?? 'grey'}`}>

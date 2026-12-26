@@ -50,6 +50,14 @@ test('las fotos de los tipos llevan su autor y su licencia', async ({
 test('las flechas pasean por los años', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el móvil el paseo se arrastra con el dedo.');
   await page.goto('./');
+  // Al cargar con resultados, el paseo está oculto: las flechas no pueden quedarse apagadas.
+  await page.getByRole('link', { name: 'Mido 1,60 m' }).click();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeHidden();
+  await page.evaluate(() => document.activeViewTransition?.finished);
   const seventh = page.locator('.walk .tile').nth(6);
   await expect(seventh).not.toBeInViewport();
   const next = page.getByRole('button', { name: 'Motos siguientes' });

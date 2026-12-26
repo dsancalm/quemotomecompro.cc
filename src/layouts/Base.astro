@@ -61,6 +61,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
       addEventListener('click', ({ target }) => {
         pressed = target.closest?.('a');
       });
+      // Mientras las fotos viajan, la animación tapa la página y se queda el toque: se salta, y llega a lo que había debajo.
+      addEventListener('click', async ({ target, clientX, clientY, ctrlKey, metaKey, shiftKey }) => {
+        const travel = document.activeViewTransition;
+        if (!travel || target !== document.documentElement || ctrlKey || metaKey || shiftKey) return;
+        travel.skipTransition();
+        await travel.finished;
+        document.elementFromPoint(clientX, clientY)?.closest('a, button, label, summary, textarea, input')?.click();
+      });
       // De la moto y del color que tiene detrás.
       const named = (tile) => [
         [tile, 'field'],
