@@ -1385,7 +1385,6 @@
    "displacementCc": 1127,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 99,
    "weightKg": 270,

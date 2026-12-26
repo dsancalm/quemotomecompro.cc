@@ -147,7 +147,6 @@
    "torqueNm": 45.2,
    "weightKg": 188,
    "dryWeightKg": 174,
-   "seatHeightMm": 780,
    "wheelbaseMm": 1430,
    "tankL": 16,
    "topSpeedKmh": 169
@@ -786,7 +785,6 @@
    "powerKw": 128,
    "weightKg": 189,
    "dryWeightKg": 170,
-   "seatHeightMm": 825,
    "wheelbaseMm": 1390,
    "tankL": 17,
    "topSpeedKmh": 295
@@ -955,7 +953,6 @@
    "powerKw": 131,
    "weightKg": 247,
    "dryWeightKg": 210,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1440,
    "tankL": 19,
    "topSpeedKmh": 298,
@@ -1275,7 +1272,6 @@
    "torqueNm": 56.9,
    "weightKg": 209,
    "dryWeightKg": 181,
-   "seatHeightMm": 845,
    "wheelbaseMm": 1420,
    "tankL": 19,
    "topSpeedKmh": 185

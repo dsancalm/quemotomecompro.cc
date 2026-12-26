@@ -1648,7 +1648,6 @@
    "powerKw": 107,
    "weightKg": 286,
    "dryWeightKg": 271,
-   "seatHeightMm": 765,
    "wheelbaseMm": 1590,
    "tankL": 15,
    "topSpeedKmh": 232
@@ -2616,7 +2615,6 @@
    "powerKw": 51,
    "torqueNm": 66.4,
    "weightKg": 233,
-   "dryWeightKg": 203,
    "seatHeightMm": 865,
    "wheelbaseMm": 1540,
    "tankL": 26,

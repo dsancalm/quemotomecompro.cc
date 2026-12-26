@@ -8,20 +8,22 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'aprilia-caponord-1200-rally-2015': ['co2GKm', 'consumptionL100Km'],
   'aprilia-rsv4-2009': ['torqueNm'],
   'aprilia-shiver-750-2007': ['co2GKm', 'consumptionL100Km'],
-  // La RSV 1000 R, con el mismo motor, da 107.
-  'aprilia-tuono-1000-2007': ['torqueNm'],
+  // La RSV 1000 R, con el mismo motor, da 107; el asiento, según la fuente, de 810 a 840.
+  'aprilia-tuono-1000-2007': ['torqueNm', 'seatHeightMm'],
   // Lleva sumado al conductor: vacía pesa 174.
   'bajaj-pulsar-ns400z-2025': ['weightKg'],
+  // Casi todas son la versión francesa, limitada a 106 CV: el nombre dice 160.
+  'benelli-tnt-1130-r-160-2010': ['powerKw'],
   'bmw-f-800-gs-2008': ['seatHeightMm'],
   'bmw-hp4-2012': ['cooling'],
   'bmw-k-100-lt-1990': ['cooling'],
-  // Casi todas son la versión francesa, limitada a 106 CV: el nombre dice 160.
-  'benelli-tnt-1130-r-160-2010': ['powerKw'],
-  // La Wikipedia francesa da los mismos 24 litros y 192 kg a las cuatro.
-  'bmw-r-850-c-1999': ['tankL', 'dryWeightKg'],
-  'bmw-r-850-gs-1998': ['tankL', 'dryWeightKg'],
-  'bmw-r-850-r-1100-1994-848cc': ['tankL', 'dryWeightKg'],
-  'bmw-r-850-rt-1996': ['tankL', 'dryWeightKg'],
+  // La Wikipedia francesa da los mismos 24 litros y 192 kg a las cuatro. Y no son
+  // solo de aire: como la R 1100, también de aceite.
+  'bmw-r-850-c-1999': ['tankL', 'dryWeightKg', 'cooling'],
+  'bmw-r-850-gs-1998': ['tankL', 'dryWeightKg', 'cooling'],
+  'bmw-r-850-r-1100-1994-848cc': ['tankL', 'dryWeightKg', 'cooling'],
+  'bmw-r-850-r-1994': ['cooling'],
+  'bmw-r-850-rt-1996': ['tankL', 'dryWeightKg', 'cooling'],
   'ducati-1199-panigale-2012': ['torqueNm'],
   'ducati-998-2002': ['powerKw'],
   'ducati-monster-1000-2003': ['powerKw'],
@@ -39,6 +41,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'honda-xl600v-transalp-1991': ['engineLayout'],
   'hyosung-comet-2010': ['priceEur'],
   'indian-chief-2004': ['powerKw'],
+  // Todas las generaciones tienen 770 mm y 16 litros.
+  'honda-nsr250r-1990': ['seatHeightMm', 'tankL'],
   // La GPz400 era de aire y la GPZ400R, de agua: el registro no dice cuál es.
   'kawasaki-gpz400-1992': ['cooling'],
   // El mismo que en 2015 y 2016, sin impuestos.
@@ -60,6 +64,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // La de agua llegó en 1992.
   'suzuki-gsx-r750-1990': ['cooling'],
   'suzuki-intruder-1500-lc-1997': ['finalDrive'],
+  // Es de aire y aceite.
+  'suzuki-gsx1100f-1990': ['cooling'],
   'suzuki-intruder-m1800r-2006': ['co2GKm', 'consumptionL100Km'],
   'suzuki-rm-z250-2006': ['powerKw'],
   'suzuki-rm250-1990': ['powerKw'],

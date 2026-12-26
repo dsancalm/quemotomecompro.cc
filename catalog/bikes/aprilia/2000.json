@@ -323,7 +323,6 @@
    "powerKw": 56,
    "torqueNm": 76.5,
    "weightKg": 230,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1470,
    "tankL": 16,
    "co2GKm": 96,
@@ -1527,7 +1526,6 @@
    "powerKw": 98,
    "weightKg": 209,
    "dryWeightKg": 185,
-   "seatHeightMm": 830,
    "wheelbaseMm": 1410,
    "priceEur": 12990
   },

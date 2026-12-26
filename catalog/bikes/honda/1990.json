@@ -232,8 +232,6 @@
    "finalDrive": "chain",
    "powerKw": 72,
    "weightKg": 262,
-   "dryWeightKg": 235,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1540,
    "tankL": 22,
    "topSpeedKmh": 222
@@ -1674,7 +1672,6 @@
    "powerKw": 14,
    "weightKg": 162,
    "dryWeightKg": 149,
-   "seatHeightMm": 725,
    "wheelbaseMm": 1450,
    "tankL": 12,
    "topSpeedKmh": 116
@@ -2331,9 +2328,7 @@
    "powerKw": 34,
    "weightKg": 150,
    "dryWeightKg": 132,
-   "seatHeightMm": 780,
    "wheelbaseMm": 1360,
-   "tankL": 17.2,
    "priceEur": 5199
   },
   "registrations": 34,
@@ -2857,7 +2852,6 @@
    "torqueNm": 75,
    "weightKg": 215,
    "dryWeightKg": 189,
-   "seatHeightMm": 770,
    "wheelbaseMm": 1410,
    "tankL": 18
   },
@@ -4382,7 +4376,6 @@
    "weightKg": 277,
    "seatHeightMm": 838,
    "wheelbaseMm": 1560,
-   "tankL": 25,
    "topSpeedKmh": 200,
    "priceEur": 12642
   },

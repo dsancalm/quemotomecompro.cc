@@ -111,16 +111,14 @@ const isSame = (name: keyof Specs, a: unknown, b: unknown) =>
       Math.min(a, b) * (name === 'seatHeightMm' ? SAME_SEAT : SAME_VALUE)
     : a === b;
 
-/** Lo que dice la mayoría de los idiomas: si dos se contradicen, ninguno es de fiar. */
+/** Lo que dicen los idiomas que lo mencionan: si dos se contradicen, ninguno es de fiar. */
 function agreed(descriptions: Specs[]): Specs {
   return Object.fromEntries(
     SPEC_KEYS.flatMap((name) => {
       const values = descriptions.flatMap((specs) => specs[name] ?? []);
-      const value = values.find(
-        (a) =>
-          values.filter((b) => isSame(name, a, b)).length * 2 > values.length,
-      );
-      return value === undefined ? [] : [[name, value]];
+      const [value] = values;
+      const isAgreed = values.every((other) => isSame(name, value, other));
+      return value !== undefined && isAgreed ? [[name, value]] : [];
     }),
   );
 }
@@ -135,7 +133,7 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
       const categorized = matching.find(({ article }) => article.category);
       const category = model.category ?? categorized?.article.category;
       // La japonesa describe la de su mercado, con otro asiento y depósito: solo
-      // cuenta si las demás callan o no se ponen de acuerdo.
+      // cuenta si las demás callan.
       const inEurope = matching.filter(
         ({ article }) => article.language !== 'ja',
       );
@@ -272,6 +270,8 @@ export function toBikes(
   const seen = new Set<string>();
   const isRepeated = ({ brand, yearFrom, yearTo, specs }: Bike) => {
     const key = JSON.stringify([brand, yearFrom, yearTo, specs]);
+    // Con la cilindrada sola pueden ser dos motos de las que se sabe poco.
+    if (Object.keys(specs).length < 2) return false;
     return seen.has(key) || !seen.add(key);
   };
   const elsewhere = articles

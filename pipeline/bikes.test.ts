@@ -299,19 +299,20 @@ describe('toBikes', () => {
     expect(bike?.specs).toHaveProperty('finalDrive', 'chain');
   });
 
-  it('entre tres idiomas vale lo que dicen dos', () => {
+  it('ni la mayoría vale si otro idioma la contradice', () => {
     const inLanguage = (language: Article['language'], tankL: number) =>
       article({ language, yearFrom: 2020, specs: { tankL } });
     const tankOf = (articles: Article[]) =>
       toBikes({ dgt: [row()], rdw: [] }, articles)[0]?.specs.tankL;
     const two = [inLanguage('en', 17), inLanguage('de', 15)];
     expect(tankOf(two)).toBeUndefined();
-    expect(tankOf([...two, inLanguage('fr', 15)])).toBe(15);
+    // La ER-5 cambió de asiento, y dos artículos solo daban el de la primera.
+    expect(tankOf([...two, inLanguage('fr', 15)])).toBeUndefined();
     // El redondeo no es una contradicción.
     expect(tankOf([inLanguage('en', 17), inLanguage('de', 16.8)])).toBe(17);
-    // La de Japón solo cuenta si las demás callan o no se ponen de acuerdo.
+    // La de Japón solo cuenta si las demás callan.
     expect(tankOf([inLanguage('en', 17), inLanguage('ja', 15)])).toBe(17);
-    expect(tankOf([...two, inLanguage('ja', 15)])).toBe(15);
+    expect(tankOf([...two, inLanguage('ja', 15)])).toBeUndefined();
     expect(tankOf([inLanguage('ja', 15)])).toBe(15);
   });
 
@@ -365,6 +366,11 @@ describe('toBikes', () => {
         karizma('Hero Honda Karizma ZMR'),
       ]),
     ).toHaveLength(1);
+    // Con la cilindrada sola no se sabe si son la misma.
+    const unknown = (title: string) => ({ ...karizma(title), specs: {} });
+    expect(
+      toBikes(none, [unknown('Hero Alpha'), unknown('Hero Beta')]),
+    ).toHaveLength(2);
   });
 
   it('no publica una moto sin nombre ni una ficha sin datos', () => {

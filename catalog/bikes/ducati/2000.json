@@ -1431,7 +1431,6 @@
    "displacementCc": 904,
    "cylinders": 2,
    "engineLayout": "v",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 55,
    "torqueNm": 76.5,

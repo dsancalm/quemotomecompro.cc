@@ -842,7 +842,6 @@
    "displacementCc": 1085,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 59,
    "torqueNm": 97,
@@ -895,7 +894,6 @@
    "displacementCc": 1085,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 59,
    "torqueNm": 93.4,
@@ -1089,13 +1087,11 @@
    "displacementCc": 1130,
    "cylinders": 2,
    "engineLayout": "boxer",
-   "cooling": "oil",
    "finalDrive": "shaft",
    "powerKw": 62,
    "torqueNm": 101.7,
    "weightKg": 249,
    "dryWeightKg": 229,
-   "seatHeightMm": 840,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 195,
    "priceEur": 14036
@@ -1441,7 +1437,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 37,
    "weightKg": 263,
@@ -1473,7 +1468,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 240,
@@ -1533,7 +1527,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 247,
@@ -1588,7 +1581,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 246,
@@ -1627,7 +1619,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 54,
    "weightKg": 289,
