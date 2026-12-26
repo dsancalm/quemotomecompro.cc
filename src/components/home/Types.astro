@@ -6,22 +6,18 @@ import type { typeShortcuts } from '~/home/shortcuts';
 
 interface Props {
   types: ReturnType<typeof typeShortcuts>;
+  /** La cara de cada tipo; donde falta, la más vista. */
+  faces: IndexedBike[];
 }
 
 const base = import.meta.env.BASE_URL;
-/** La más vista con foto sin fondo y de lado: de frente no se distingue el tipo. */
-const faceOf = (bikes: IndexedBike[]) =>
-  bikes.find(({ photo }) => {
-    const [width = 0, height = 1] = photo?.cutout ?? [];
-    return width > height;
-  }) ?? bikes[0];
 ---
 
 <nav class="types" id="tipos" aria-label="Motos por tipo">
   <ul>
     {
-      Astro.props.types.map(({ title, query, total, bikes }) => {
-        const face = faceOf(bikes);
+      Astro.props.types.map(({ type, title, query, total, bikes }) => {
+        const face = [...Astro.props.faces, ...bikes].find(({ category, photo }) => category === type && photo?.cutout) ?? bikes[0];
         return (
           <li>
             <a href={`${base}?${new URLSearchParams({ q: query })}`}>
@@ -45,14 +41,13 @@ const faceOf = (bikes: IndexedBike[]) =>
     position: relative;
     display: block;
 
-
     :global(.tile) {
       aspect-ratio: 1;
     }
 
     :global(.shot) {
       inset: 32% 9% 9%;
-      transition: transform 0.5s var(--ease-glide);
+      transition: translate 0.5s var(--ease-glide);
     }
 
     @media (hover: hover) {
@@ -62,7 +57,7 @@ const faceOf = (bikes: IndexedBike[]) =>
       }
 
       &:hover :global(.shot) {
-        transform: translateX(-4%);
+        translate: -4%;
       }
     }
 
@@ -84,6 +79,23 @@ const faceOf = (bikes: IndexedBike[]) =>
       display: block;
       font-size: 0.9375rem;
       font-weight: 400;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      li {
+        view-timeline-name: --near;
+        view-timeline-inset: 0;
+      }
+
+      li :global(.tile:not(.tone-photo) > .shot) {
+        animation-name: arrive;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --near;
+        animation-range: entry 0% entry 100%;
+      }
     }
   }
 

@@ -86,6 +86,7 @@ function fly(from: HTMLImageElement, to: Element) {
     top: `${start.top}px`,
     width: `${start.width}px`,
     height: `${start.height}px`,
+    opacity: getComputedStyle(from).opacity,
   });
   document.body.append(ghost);
   const x = end.left + (end.width - start.width * scale) / 2 - start.left;
@@ -101,7 +102,6 @@ function fly(from: HTMLImageElement, to: Element) {
         },
         {
           transform: `translate(${x}px, ${y}px) scale(${scale})`,
-          filter: photo ? getComputedStyle(photo).filter : 'none',
         },
       ],
       FLIGHT_MS,

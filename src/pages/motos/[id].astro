@@ -263,10 +263,6 @@ const price = formatSpec('priceEur', bike.specs);
       inset: 16% 9% 15%;
       view-transition-name: bike;
     }
-
-    :global(.tone-photo > .shot) {
-      inset: 0;
-    }
   }
 
   .credit {
@@ -292,6 +288,12 @@ const price = formatSpec('priceEur', bike.specs);
   @media (min-width: 64.01rem) {
     .credit {
       bottom: var(--tray);
+    }
+
+    /* Sobre una foto con su fondo, el logo no se leería. */
+    .scene:has(:global(.tone-photo)) {
+      height: calc(100svh - 4rem);
+      margin-top: 0;
     }
   }
 

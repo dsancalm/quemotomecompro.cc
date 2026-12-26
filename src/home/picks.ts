@@ -12,12 +12,24 @@ export const WALK = [
   'honda-cb-seven-fifty-1992',
   'kawasaki-ninja-zx-6r-1995',
   'yamaha-yzf-r1-1998',
-  'suzuki-v-strom-1000-2002',
+  'triumph-speed-triple-2002',
   'ducati-desmosedici-rr-2008',
   'ktm-390-duke-2013',
   'royal-enfield-interceptor-650-2019',
   'bmw-r-1300-gs-2023',
   'yamaha-yzf-r9-2025',
+];
+
+/** La cara de cada tipo: de lado, para que se distinga. Los que faltan enseñan la más vista. */
+export const TYPE_FACES = [
+  'kawasaki-z750-2004',
+  'bmw-f-750-gs-2018',
+  'honda-cbr500r-2013',
+  'yamaha-xvs1100-drag-star-1999',
+  'kawasaki-z1000sx-2011',
+  'honda-st1100-pan-european-1990',
+  'ktm-250-exc-f-2008',
+  'ktm-690-smc-r-2019',
 ];
 
 /** La cara de las marcas con más fichas. */

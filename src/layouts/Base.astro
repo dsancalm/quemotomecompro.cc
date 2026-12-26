@@ -76,11 +76,17 @@ const url = new URL(Astro.url.pathname, Astro.site);
               const { top, bottom, left, right } = a.closest(card).getBoundingClientRect();
               return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
             });
-        if (!link) return;
+        // Solo las fichas tienen la moto en grande.
+        if (!link || !url.includes('/motos/')) return;
         const own = document.querySelector('.scene .tile');
+        const place = link.closest(card);
         const before = [
+          // Las demás de la lista se quedan en su página: con nombre propio, flotarían sobre la nueva.
+          ...[...document.querySelectorAll('.shot')]
+            .filter((shot) => shot.style.viewTransitionName && !place.contains(shot))
+            .map((shot) => [shot, 'none']),
           ...(own ? named(own).map(([part]) => [part, 'none']) : []),
-          ...named(link.closest(card).querySelector('.tile')),
+          ...named(place.querySelector('.tile')),
         ].map(([part, name]) => {
           const { viewTransitionName } = part.style;
           part.style.viewTransitionName = name;

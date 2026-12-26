@@ -63,6 +63,10 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   title={`Motos ${brand}: modelos y fichas técnicas`}
   description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
 >
+  {/* Las dos primeras se ven al abrir: se piden sin esperar a que se coloque la página. */}
+  {types[0]?.pictured.slice(0, 2).map(({ shown }) => (
+    <link slot="head" rel="preload" as="image" href={`${base}photos/${shown?.photo?.file}`}>
+  ))}
   <header class="top">
     <h1 class="wrap-anywhere">Motos {brand}</h1>
     <p>{total}, {from === to ? from : `de ${from} a ${to}`}</p>
@@ -81,15 +85,15 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     )
   }
   {
-    types.map(({ id, name, pictured, listed }, order) => (
+    types.map(({ id, name, pictured, listed }) => (
       <section id={id} class:list={['type', modelCount < 4 && 'few']}>
         <div class="heading"><h2>{name}</h2></div>
         {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
           const cards = (
             <ul class="cards four arriving">
-              {models.map(({ model, versions, shown }, place) => (
+              {models.map(({ model, versions, shown }) => (
                 shown && (
-                  <BikeCard bike={indexBike(shown)} baseUrl={base} isEager={order + index === 0 && place < 2}>
+                  <BikeCard bike={indexBike(shown)} baseUrl={base}>
                     {versions.length > 1 && (
                       <details>
                         <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>

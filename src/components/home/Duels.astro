@@ -104,11 +104,11 @@ const duels = Astro.props.duels.map((bikes) => {
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    a:hover :first-child > :global(.shot) {
+    a:hover .pair :global(:first-child > .shot) {
       translate: 4%;
     }
 
-    a:hover :last-child > :global(.shot) {
+    a:hover .pair :global(:last-child > .shot) {
       translate: -4%;
     }
   }

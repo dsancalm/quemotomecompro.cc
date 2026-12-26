@@ -4,31 +4,34 @@
  */
 @layer components {
   .tone-red {
-    --tone: #f3b7ad;
+    --tone: #ee9184;
     --deep: #b3231b;
   }
   .tone-orange {
-    --tone: #f8c696;
+    --tone: #f6a95c;
     --deep: #a84a00;
   }
   .tone-yellow {
-    --tone: #f1dc84;
+    --tone: #efcf4f;
     --deep: #7d6200;
   }
   .tone-green {
-    --tone: #b7dca5;
+    --tone: #93cc78;
     --deep: #2f7418;
   }
   .tone-blue {
-    --tone: #accdee;
+    --tone: #86b6e6;
     --deep: #1b5ba6;
   }
   /* Una moto blanca sobre gris claro no se vería. */
   .tone-steel {
-    --tone: #b9c5cd;
+    --tone: #a3b3bd;
     --deep: #44545f;
   }
-  .tone-grey,
+  .tone-grey {
+    --tone: #c6cbcf;
+    --deep: #14171a;
+  }
   .tone-photo,
   .tone-drawing {
     --tone: #e3e5e7;
@@ -70,7 +73,8 @@
     }
 
     .tone-photo > & {
-      inset: 0;
+      /* En todas partes, tenga el hueco que tenga. */
+      inset: 0 !important;
 
       img {
         object-fit: cover;
@@ -79,8 +83,13 @@
     }
 
     .tone-drawing > & img {
-      opacity: 0.4;
+      opacity: 0.6;
     }
+  }
+
+  /* Por debajo del botón de comparar, para que no tape la moto. */
+  .card:has(.compare) .tile:not(.tone-photo) > .shot {
+    top: max(12%, 3rem);
   }
 
   .cards {
@@ -97,7 +106,6 @@
     padding: 0.875rem 1rem 0 0;
 
     :is(h2, h3) {
-      font-family: var(--font-sans);
       font-size: 1.25rem;
       font-weight: 650;
       line-height: 1.2;
@@ -219,7 +227,7 @@
 
     .card:nth-child(even) > .about {
       .four & {
-        padding-inline: 0.75rem 0.5rem;
+        padding-left: 0.75rem;
       }
     }
 

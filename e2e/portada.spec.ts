@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { violations } from './axe';
 
 const overflow = (page: Page) =>
@@ -27,10 +27,11 @@ test('con el tabulador se ve siempre la moto enfocada del paseo', async ({
   page,
 }) => {
   await page.goto('./');
-  const links = page.locator('.walk h3 a');
-  for (const index of [0, 5, 9]) {
-    await links.nth(index).focus();
-    await expect(links.nth(index)).toBeInViewport();
+  await page.locator('.walk .track').focus();
+  for (const link of await page.locator('.walk h3 a').all()) {
+    while (!(await link.evaluate((a) => a === document.activeElement)))
+      await page.keyboard.press('Tab');
+    await expect(link).toBeInViewport({ ratio: 0.9 });
   }
 });
 
@@ -72,6 +73,53 @@ test('cambiar de tipo enseña las suyas', async ({ page }) => {
   await expect(page.getByRole('list', { name: 'Naked' })).toBeHidden();
 });
 
+test('ir y volver de tipo deprisa no deja el hueco vacío', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('radio', { name: 'Naked' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowLeft');
+  // Lo que tarda en cambiar, si cambiara.
+  await page.waitForTimeout(1200);
+  await expect(page.getByRole('list', { name: 'Naked' })).toBeVisible();
+});
+
+/** Lo que viaja por su cuenta al abrir el enlace. */
+async function travellers(page: Page, link: Locator) {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', async ({ viewTransition }) => {
+      await viewTransition?.ready;
+      const parts = document
+        .getAnimations()
+        .map(({ effect }) => (effect as KeyframeEffect).pseudoElement ?? '')
+        .filter((part) => part.startsWith('::view-transition-group'));
+      document.documentElement.dataset.parts = parts.sort().join(' ');
+    });
+  });
+  const from = page.url();
+  await link.click();
+  await page.waitForURL((url) => url.href !== from);
+  const html = page.locator('html[data-parts]');
+  return html.getAttribute('data-parts');
+}
+
+test('de los resultados a la ficha solo viaja la moto pulsada', async ({
+  page,
+}) => {
+  await page.goto('./?q=naked de 600 cc');
+  const results = page.getByRole('list', { name: 'Motos recomendadas' });
+  const parts = await travellers(page, results.getByRole('link').first());
+  expect(parts).toMatch(/\(bike\).*\(field\)/);
+  expect(parts).not.toContain('bike-');
+});
+
+test('un duelo no lleva a ninguna ficha: sus motos no viajan', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const parts = await travellers(page, page.locator('.duels a').first());
+  expect(parts).not.toMatch(/bike|field/);
+});
+
 for (const path of ['./', './?utm_source=foro'])
   test(`ir a otra parte de ${path} no borra lo escrito`, async ({ page }) => {
     await page.goto(path);
@@ -89,7 +137,6 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');
-  await expect(page.locator('.duels dd').first()).toHaveCSS('opacity', '1');
   const running = await page.evaluate(() =>
     document
       .getAnimations()

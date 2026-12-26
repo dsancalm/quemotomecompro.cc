@@ -58,6 +58,7 @@ test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
 for (const [name, query, content] of [
   ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No encuentro/],
   ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparo/],
+  ['una búsqueda que no se entiende', 'qwertyzz', /No he entendido/],
 ] as const)
   test(`${name} no desborda la página`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
@@ -67,6 +68,15 @@ for (const [name, query, content] of [
       () => document.documentElement.scrollWidth - innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+    // La comparativa recorta lo que se sale: no se vería en el ancho de la página.
+    const cut = await page
+      .locator('.versus :not(.sheet, .sheet *, .tile *)')
+      .evaluateAll((parts) =>
+        parts
+          .filter((part) => part.getBoundingClientRect().right > innerWidth + 1)
+          .map((part) => part.className),
+      );
+    expect(cut).toEqual([]);
   });
 
 test('la tabla desplazada conserva los nombres de los datos', async ({

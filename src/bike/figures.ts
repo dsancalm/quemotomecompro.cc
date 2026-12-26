@@ -39,6 +39,6 @@ export const figuresOf = (
   keys: FigureSpec[] = FIGURE_SPECS.filter((key) => key !== 'priceEur'),
 ) => keys.flatMap((key) => figureOf(key, bike) ?? []);
 
-/** Las cuatro que caben en una plaza. */
+/** Las cuatro que caben en una tarjeta. */
 export const cardFigures = (bike: Pick<Bike, 'specs'>) =>
   figuresOf(bike).slice(0, 4);

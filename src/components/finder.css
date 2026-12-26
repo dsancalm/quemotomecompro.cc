@@ -129,7 +129,7 @@
     padding-top: 0.25rem;
   }
 
-  .nothing {
+  .answer .nothing {
     height: clamp(14rem, 44svh, 28rem);
     aspect-ratio: auto;
   }
@@ -145,7 +145,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 4.2vw, 3.875rem);
+      font-size: clamp(1.625rem, 3.2vw, 3rem);
     }
 
     h1 + p {
@@ -236,34 +236,6 @@
       padding-right: 0.75rem;
       color: var(--color-muted-foreground);
       white-space: nowrap;
-    }
-
-    span {
-      display: flex;
-      min-height: 2.75rem;
-      align-items: center;
-      padding-inline: 0.875rem;
-      border-radius: 4px;
-      background: var(--color-muted);
-      font-weight: 600;
-      transition: background-color 0.15s;
-    }
-
-    @media (hover: hover) {
-      label:hover :not(:checked) + span {
-        background: var(--color-muted-hover);
-      }
-    }
-
-    :checked + span {
-      background: var(--color-foreground);
-      color: var(--color-background);
-    }
-
-    :focus-visible + span {
-      outline: 3px solid var(--color-foreground);
-      outline-offset: -3px;
-      box-shadow: inset 0 0 0 5px var(--color-background);
     }
   }
 
@@ -602,11 +574,6 @@
   }
 
   @media (forced-colors: active) {
-    .controls :checked + span {
-      outline: 3px solid Highlight;
-      outline-offset: -3px;
-    }
-
     .switch input {
       appearance: auto;
 
@@ -712,18 +679,9 @@
       padding-block: 1rem;
     }
 
-    .controls {
-      flex-wrap: nowrap;
-
-      fieldset:first-child {
-        flex: 1;
-        padding-right: 0.5rem;
-        border-right: 2px solid var(--color-muted);
-      }
-
-      fieldset:last-child {
-        flex: none;
-      }
+    /* Los órdenes, en su propia fila: si no, solo asomarían dos. */
+    .controls fieldset:first-child {
+      flex: 1 0 100%;
     }
 
     .ranked {
@@ -742,10 +700,6 @@
         .figures dd {
           font-size: 1.0625rem;
         }
-      }
-
-      .card:nth-child(even) .about {
-        padding-inline: 0.75rem 0.5rem;
       }
 
       .card:nth-child(-n + 2) {

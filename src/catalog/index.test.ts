@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { catalog, isSharedPhoto } from '.';
 import cutouts from './cutouts.json';
@@ -19,4 +20,12 @@ it('los recortes apoyan las ruedas dentro de la foto', () => {
     })
     .map(([file]) => file);
   expect(wrong).toEqual([]);
+});
+
+it('cada recorte tiene un color que existe en la hoja de estilos', () => {
+  const css = readFileSync('src/layouts/card.css', 'utf8');
+  const colorless = Object.entries(cutouts)
+    .filter(([, cutout]) => cutout && !css.includes(`.tone-${cutout[6]}`))
+    .map(([file]) => file);
+  expect(colorless).toEqual([]);
 });

@@ -13,10 +13,10 @@ export const isSharedPhoto = ({ photo }: Bike) =>
 
 /** `null` si el recorte salía mal y se enseña con su fondo. */
 const cutoutOf = ({ photo }: Bike) =>
-  photo && (cutouts as Record<string, number[] | null>)[photo.file];
+  photo && ((cutouts as Record<string, unknown>)[photo.file] as Cutout | null);
 
 export const indexBike = (bike: Bike): IndexedBike =>
-  toIndexed(bike, isSharedPhoto(bike), cutoutOf(bike) as Cutout | undefined);
+  toIndexed(bike, isSharedPhoto(bike), cutoutOf(bike));
 
 /** El catálogo como lo ve el buscador. */
 export const indexed = catalog.map(indexBike);

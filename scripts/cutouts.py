@@ -29,13 +29,14 @@ def contacts(photo):
     """Los dos puntos donde apoyan las ruedas: el tramo más llano de la base de la silueta."""
     width, height = photo.size
     alpha = photo.getchannel('A').resize((200, max(1, round(height * 200 / width))))
-    pixels = alpha.load()
+    # Sin nada fino que baje hasta el suelo: la pata de cabra no es una rueda.
+    solid = ndimage.binary_opening(np.asarray(alpha) > 150, np.ones((1, 16)))
     base = []
     for x in range(200):
-        ys = [y for y in range(alpha.height) if pixels[x, y] > 150]
-        if not ys:
+        ys = np.flatnonzero(solid[:, x])
+        if not ys.size:
             continue
-        point = (x, ys[-1])
+        point = (x, int(ys[-1]))
         while len(base) > 1 and (base[-1][0] - base[-2][0]) * (point[1] - base[-2][1]) >= (
             base[-1][1] - base[-2][1]
         ) * (point[0] - base[-2][0]):
