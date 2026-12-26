@@ -18,10 +18,13 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(tengo|tiene|cumplo|cumple|cumplire|peso|pesa|(?:a |con )?mis) (?:unos )?(\d\d) y pico\b(?! ?(?:cc|cv|€|euros|caballos))/g,
     '$1 $2',
   ],
-  [/(?<=\bpes[oa] \d\d) y pico\b/g, ''],
+  [
+    /(?<=\b(?:pes[oa]|(?:persona|hombre|mujer|chic[oa]|ti[oa]|piloto) de) \d{2,3}) y pico\b/g,
+    '',
+  ],
   [/\b(\d+) y pico (?=(?:km|kms|kilometros)\b)/g, '$1 '],
   [
-    /\b(tengo|tiene|cumplo|cumple|cumplire|(?:a |con )?mis) ([2-9]\d)(?= *(?:$|[,.;|]|(?:y|que|pero|quiero|busco|para)\b))/g,
+    /\b(tengo|tiene|cumplo|cumple|cumplire|(?:a |con )?mis) (?:casi |ya |unos )*([2-9]\d)(?= *(?:$|[,.;|]|(?:y|que|pero|quiero|busco|para)\b))/g,
     '$1 $2 anos',
   ],
   [
@@ -33,15 +36,16 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [
     new RegExp(
-      `\\b(?:soy |es |para )?(?:un |una )?(?:hombre |mujer |persona |senora? |gente |alguien )?mayor(?:es)? de \\d\\d\\b(?: anos)?(?! ?${UNIT})(?<=\\b(?:soy|es|hombre|mujer|persona|senora?|gente|alguien)\\b.*)`,
+      `\\b(?:soy |es |para )?(?:un |una )?(?:hombre |mujer |persona |senora? |gente |alguien )?mayor(?:es)? de \\d\\d\\b(?: anos)?(?! ?${UNIT})(?<=\\b(?:soy|es|hombre|mujer|persona|senora?|gente|alguien|mayores)\\b.*)`,
       'g',
     ),
     '',
   ],
+  [/\b(?:despues de|tras) (?:mas de |casi |unos )?\d+ anos\b(?! con\b)/g, ''],
   // Cuánto pesan quienes van a ir en ella.
   [
     new RegExp(
-      `(?<!\\bmid[eo]\\b.*)\\b(?:y yo|(?:y )?mi ${RELATIVE})(?: pes[oa])?(?: unos)? (?:[4-9]\\d(?![\\d.])(?: ?(?:kg|kilos)\\b)?|1[0-2]\\d ?(?:kg|kilos)\\b)(?! ?(?:cc|cv|anos)\\b)`,
+      `(?<!\\bmid[eo]\\b.*)\\b(?:y yo|y ella|(?:y )?mi ${RELATIVE})(?: pes[oa])?(?: unos)? (?:[4-9]\\d(?![\\d.])(?: ?(?:kg|kilos)\\b)?|1[0-2]\\d ?(?:kg|kilos)\\b)(?! ?(?:cc|cv|anos)\\b)`,
       'g',
     ),
     '',
@@ -61,11 +65,15 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     ),
     '$1',
   ],
+  [/^peso (?=(?:unos )?(?:[4-9]\d|1[0-3]\d) ?(?:kg|kilos)\b)/g, 'yo peso '],
   [
     /\bpersonas de \d{2,3}(?: ?(?:kg|kilos))? y \d{2,3} ?(?:kg|kilos)\b/g,
     'personas',
   ],
-  [/(?<!\bno (?:me )?)\bpaso de (?:los )?\d{2,3} ?(?:kg|kilos)\b/g, ''],
+  [
+    /\b(?:no (?:me )?)?paso de (?:los )?(?:[4-9]\d|1[0-2]\d) ?(?:kg|kilos)\b(?: con (?:el )?equipo)?/g,
+    '',
+  ],
   // La edad de la moto de ahora.
   [
     /\bmi (?:moto|scooter|vespa|harley|naked|trail|custom|deportiva) (?:ya )?tiene (?:ya )?\d+ anos\b/g,
@@ -80,14 +88,20 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\b(?:la|mi) (?:moto|scooter) actual (?:es|era)\b/g, 'tengo '],
   [/\bcon (?:la|mi) (?:moto|scooter) actual voy [a-z]+\b/g, ''],
 
+  [/\b(?:no quiero )?embrague (?:dur|pesad|suav)[aeo]\b/g, ''],
+  [
+    /\bno hay (?:muchas? )?[a-z]+ (?:donde vivo|en mi (?:ciudad|zona|pueblo|isla))\b/g,
+    '',
+  ],
+  [/\bdel \d\d? al \d\d? de [a-z]+\b/g, ''],
   // Preguntar por lo que no se encuentra es buscarlo.
   [
-    /(?<!\bsi )\bno (?:encuentro|hay|existen?|teneis|conozco|habra|doy con)\b(?: (?:nada|ningun[oa]?|una?|muchas?|muchos|las|los|bien))*(?! (?:que|manera|forma|problema|prisa|duda|limite|mas remedio)\b)/g,
+    /(?<!\bsi )\bno (?:encuentro|teneis|conozco|doy con)\b(?: (?:nada|ningun[oa]?|una?|muchas?|muchos|las|los|bien))*(?! que\b)|(?<=(?:^|[,.;|]) ?)(?:por que no (?:hay|existen?)|no (?:hay|existen?|habra)(?= (?:ningun|una? )|[^,.;|]*[?]))(?: (?:nada de|ningun[oa]?|una?|muchas))?(?![^,.;|]* que (?:me|no)\b)|\bno (?:entiendo|controlo)(?: (?:nada|mucho))? (?:de|sobre)(?: motos)?\b|\bno se (?:nada|mucho) de(?: motos)?\b/g,
     '',
   ],
   // Giros con un "no" o un "menos" que no rechaza.
   [
-    /\bno (?:me )?(?:estaria|vendria|iria|quedaria|esta|estan) (?:nada )?mal\b|\bpor que no\b|\bsin (?:dudarlo|pensarlo|pensarmelo|lugar a dudas?|duda alguna|ninguna duda)\b|\becho (?:mucho |tanto )?de menos\b|\b(?:no hay )?nada (?:mejor que|como)(?= (?:una?|la)\b)/g,
+    /\bno (?:me )?(?:estaria|vendria|iria|quedaria|esta|estan) (?:nada )?mal\b|\bpor que no (?=una? |la [a-z-]*\d)|\bsin (?:dudarlo|pensarlo|pensarmelo|lugar a dudas?|duda alguna|ninguna duda)\b|\becho (?:mucho |tanto )?de menos\b|\b(?:no hay )?nada (?:mejor que|como)(?= (?:una?|la)\b)/g,
     '',
   ],
   [
@@ -95,10 +109,18 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '$1, ',
   ],
 
+  // La de otro también sirve de medida.
+  [
+    new RegExp(
+      `\\bmis? ${RELATIVE} (?:tienen?|llevan?) (una? [^,.;|]*?)(?:,? (?:y |pero )?)(?=(?:yo |me )?(?:quiero|busco|gusta|encanta)\\b.*\\b(?:algo|una|otra) (?:asi|mas|menos|igual|parecid|similar))`,
+      'g',
+    ),
+    'tengo $1 y ',
+  ],
   // Lo que tienen o quieren los demás.
   [
     new RegExp(
-      `\\b(?:todos )?mis? ${RELATIVE} (?:me )?(?:prefieren?|quieren?|tienen?|llevan?|buscan?|conducen?|usan?)\\b[^,.;|]*?,? (?:pero|y|aunque) (?=(?:yo|a mi)\\b)`,
+      `\\b(?:todos )?mis? ${RELATIVE} (?:me )?(?:(?:prefieren?|quieren?)(?! que\\b)|tienen?|llevan?|buscan?|conducen?|usan?)\\b[^,.;|]*?,? (?:pero|y|aunque) (?=(?:yo|a mi)\\b)`,
       'g',
     ),
     '',
@@ -111,11 +133,67 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '',
   ],
   [
+    /\bme (?:han robado|robaron) (?:la|mi|una) ([^,.;|]*?),? (?:y |pero )?(?=(?:quiero|busco) (?:(?:algo|una) (?:mas|menos|parecid|similar)|otra (?:mas|parecid)))/g,
+    'tengo una $1, ',
+  ],
+  [
+    /\bme (?:han robado|robaron) (?:la|mi|una) ([^,.;|]*?),? (?:y |pero )?(?:quiero|busco) otra(?: igual| parecida)?(?= *(?:$|[,.;|]))/g,
+    'quiero una $1',
+  ],
+  [
     new RegExp(
       `\\bme (?:la )?(?:han robado|robaron|han quitado|quitaron)(?: ${NAMED} (?:(?! (?:y|pero|quiero|busco)\\b)[^,.;|])*)?`,
       'g',
     ),
     '',
+  ],
+  [/\bitv de (?:la|mi) [^,.;|]*?(?= y |[,.;|]|$)/g, ''],
+  [
+    /\b(?:hago (?:el )?reparto|reparto|trabajo|me muevo) con (?=una? )/g,
+    'tengo ',
+  ],
+  [/\b(?:la|mi) actual (?:ya )?(?:se )?me [^,.;|]*/g, ''],
+  [
+    /\ben (?:el|mi) (?:curro|trabajo|taller|pueblo) (?:tienen|hay|llevan) [^,.;|]*/g,
+    '',
+  ],
+  [/\bvengo de (?:tener|llevar|conducir) /g, 'vengo de '],
+  [
+    /\b(?:despues de|tras) (?=(?:una?|la|mi) [a-z-]*(?: [a-z]+)? ?\d)/g,
+    ', vengo de ',
+  ],
+  [
+    /\b(?:queria|me gustaba) (la [^,.;|]*?),? pero no llego(?: bien)?(?: al suelo)?\b/g,
+    'no quiero $1, asiento bajo',
+  ],
+  [
+    /\b(?:vengo de|tengo una|tenia una|tuve una|he tenido(?: una)?|paso de) ([a-z]+(?: davidson)?),? (?:y |pero )?(?:ahora )?(?:quiero|busco) (?:otra|cambiar de|una de otra) marca\b/g,
+    'que no sea $1',
+  ],
+  [
+    /\b(aparte de|que no sea) (la [^,.;|]*?) (?:y|o) (la [a-z]*-?\d+[a-z]*)\b/g,
+    '$1 $2 ni $3',
+  ],
+  [
+    /\balternativas? a (la [^,.;|]*?) (?:y|o) (la [a-z]*-?\d+[a-z]*)\b/g,
+    'alternativa a $1, que no sea $2',
+  ],
+  [
+    new RegExp(
+      `\\btengo una (${TYPE}),? (?:y |pero )?(?=(?:quiero|busco) (?:algo|una|otra) (?:igual|parecid|similar))`,
+      'g',
+    ),
+    'una $1, ',
+  ],
+  [
+    /(?<=\btengo una .*\b(?:quiero|busco) )una igual\b(?! (?:que|de|a)\b)/g,
+    'algo parecido',
+  ],
+  // "Scooter 125: NMAX, PCX o XMAX": la cilindrada es de todas.
+  [
+    /\bscooters? (?:de )?(125|300|350|400|500)(?: ?cc)?[,:]? ((?:(?:la )?(?:nmax|pcx|xmax|forza|burgman|medley|vision|tricity|agility)(?:, | (?:o|y|u|vs) |(?= *$))){2,})/g,
+    (_, size, names = '') =>
+      names.replace(/[a-z]{3,}/g, (name) => `${name} ${size}`),
   ],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
@@ -126,7 +204,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // "He probado la MT-07 y no me gusta" la rechaza; "he probado las dos, ¿cuál?" las compara.
   [
-    /\b(?:he )?(?:probado|probe) ((?:la|una) [^,.;|]*?),? (?:y|pero) no me (?:ha gustado|gust[ao]|convenc(?:e|io)|ha convencido)\b/g,
+    /\b(?:he )?(?:probado|probe) ((?:la|una) (?:(?! (?:y|o) )[^,.;|])*?),? (?:y|pero) no me (?:ha gustado|gust[ao]|convenc(?:e|io)|ha convencido)(?: (?:nada|mucho))?(?= *(?:$|[,.;|]|(?:que|y|busco|quiero)\b))/g,
     'no quiero $1',
   ],
   [
@@ -136,14 +214,14 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   // "Siempre he llevado naked y quiero otra".
   [
     new RegExp(
-      `\\b(?:siempre )?he (?:llevado|tenido) (?:una? )?(${TYPE})\\b[^,.;|]*?,? (?:y )?(?:quiero|busco) otra\\b`,
+      `\\b(?:siempre )?he (?:llevado|tenido) (?:(?:una?|varias|muchas|dos|tres) )?(${TYPE})\\b[^,.;|]*?,? (?:y )?(?:quiero|busco) otra(?= *(?:$|[,.;|]|(?:de|con|que|mas|menos|para|pero|igual|parecida)\\b))`,
       'g',
     ),
     'quiero una $1',
   ],
   [
     new RegExp(
-      `\\b(?:nunca|no) he (?:tenido|llevado|probado|conducido|montado en)(?: nunca)? (?:una? )?(?=${TYPE}\\b(?!.*\\b${TYPE}\\b))`,
+      `\\b(?:nunca|no) he (?:tenido|llevado|probado|conducido|montado en)(?: nunca)? (?:una? )?(?=${TYPE}\\b(?:,? (?:cual|que) | (?:y|pero) (?:quiero (?:probar|una)|me (?:encant|gust|llam|atra)[a-z]*)\\b))`,
       'g',
     ),
     '',
@@ -161,7 +239,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   // El carnet que se tiene o se tendrá, y cuándo.
   [/\btengo la suerte de (?:tener )?/g, 'tengo '],
   [
-    /\b(?:tengo|me surge) una (?:duda|pregunta|consulta|lista de [a-z]+)\b,?/g,
+    /\b(?:tengo|me surge) una? (?:duda|pregunta|consulta|dilema|lista de [a-z]+)\b,?/g,
     '',
   ],
   [
@@ -189,7 +267,11 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '',
   ],
   [
-    /\b(gastar(?:me|nos)?|presupuesto(?: es)?(?: de)?) ((?:entre|de|unos|hasta|(?:no )?mas de|menos de|como mucho) )?(\d{1,2})(?: (y|a|o) (\d{1,2}))?(?= *(?:$|[,.;|]|(?:para|en|y|pero)\b))/g,
+    /\b(?:unos |hasta )?\d+ ?(?:(?:€|euros) (?:de|en)|en|de(?= gasolina (?:al|a la|cada|por)\b)) gasolina\b[^,.;|]*/g,
+    '',
+  ],
+  [
+    /\b(gastar(?:me|nos)?|presupuesto(?: es)?(?: de)?) ((?:entre|de|unos|hasta|(?:no )?mas de|menos de|como mucho) )?(\d{1,2})(?: (y|a|o) (\d{1,2}))?(?= *(?:$|[,.;|]|(?:para|pero|como mucho|maximo|en (?:una?|la))\b|y\b(?! \d)))/g,
     (_, spend, limit = '', from, link, to) =>
       `${spend} ${limit}${from}000${link ? ` ${link} ${to}000` : ''} euros`,
   ],
@@ -198,7 +280,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     'la mas barata ',
   ],
   [
-    /\bno (?:quiero |me quiero )?gast[a-z]* (?:mucho|demasiado|tanto) en (?=seguro|mantenimiento|ruedas|revision|taller|averia|reparacion)/g,
+    /\b(?:no|sin) (?:quiero |me quiero )?gast[a-z]* (?:mucho|demasiado|tanto) en (?=seguro|mantenimiento|ruedas|revision|taller|averia|reparacion)/g,
     '',
   ],
 
@@ -216,7 +298,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '$1$2',
   ],
   [
-    /\b(ruedas?|neumaticos?|llantas?|gomas?)( (?:traser|delanter)[ao]s?)? (?:del?|en) (?:unos )?\d{2,3}(?: ?\/ ?\d+)*(?: pulgadas)?\b(?! ?(?:cc|cv|€|euros))/g,
+    /(?<!\b(?:\d|dos|tres|cuatro) )\b(ruedas?|neumaticos?|llantas?|gomas?)( (?:traser|delanter)[ao]s?)? (?:del?|en) (?:unos )?\d{2,3}(?: ?\/ ?\d+)*(?: pulgadas)?\b(?! ?(?:cc|cv|€|euros))/g,
     '$1$2',
   ],
   [/\bgasolina (?:sin plomo )?(?:del? )?9[58]\b/g, 'gasolina'],
@@ -227,20 +309,21 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\b100 (?:por|x) 100\b/g, ''],
 
   // Palabras que aquí significan otra cosa.
-  [/(?<=\b(?:que|aunque|cuando|si|no)) monte\b/g, ''],
+  [
+    /(?<=\b(?:que|aunque|cuando|si|no)) monte\b(?<!\bmas (?:[a-z]+ ){1,2}que monte)/g,
+    '',
+  ],
   [/\b(?:acab|termin|sac|estudi|empiez)[a-z]* la carrera\b/g, ''],
   [/\bpuerto (?=usb\b)/g, ''],
   [/\ben el puerto\b/g, ''],
-  [
-    /\bcentro de gravedad(?: (?:muy )?baj[ao])?\b|\b(?:de )?alta gama\b/g,
-    'gama',
-  ],
+  [/\bcentro de gravedad(?: (?:muy )?baj[ao])?\b/g, 'gravedad'],
+  [/\balta gama\b/g, 'gama'],
   [/\bcorra lo justo\b/g, 'tranquila'],
   [/\b(?:que )?corra lo suficiente\b/g, ''],
   [/\b(compr[a-z]+) en linea\b/g, '$1'],
   // La trial solo sirve para saltar piedras: quien viaja con ella quería decir trail.
   [
-    /\btrial(?=.*\b(?:viaj|autopista|autovia|carretera|cardan|pasajero|maletas)|(?: de)? (?:[4-9]\d\d|1\d{3})\b)/g,
+    /\btrial(?=.*\b(?:viaj|autopista|autovia|cardan|pasajero|maletas)|(?: de)? (?:[4-9]\d\d|1\d{3})\b)/g,
     'trail',
   ],
   [
@@ -248,6 +331,11 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     'vespa px$2',
   ],
   [/ que (?:una )?(?:moto )?(?:con|de) marchas\b/g, ''],
+  [/\bscooters? (?:con|de) marchas\b/g, 'vespa px'],
+  [
+    /\b(?:moto )?(?:con|de) marchas o (?:una )?scooter\b|\bscooter o (?:una )?(?:moto )?(?:con|de) marchas\b/g,
+    '',
+  ],
   [
     new RegExp(
       `\\b(?:no tengo (?:todavia |aun )?(?:el )?(?:carnet )?(?:de )?a)${CLAUSE_END}(?<!\\b(?:a-?[12]|am|b|coche)\\b.*)(?!.*\\b(?:a-?[12]|am|b|coche)\\b)`,

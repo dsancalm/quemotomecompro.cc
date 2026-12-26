@@ -31,7 +31,10 @@ export function tellSpec(
         `^[¿ ]*(?:(?:que|cual es|cuant[oa]s?|ficha tecnica|el|la|de) )*(?:${words}) ${ABOUT}([^,.;|?]+)[ ?]*$|^(?:(?:la|una) )?([^,.;|?]+?) (?:de )?(?:(?:que|cuant[oa]s?) )?(?:${words})(?: (?:tiene|da|hace))?[ ?]*$`,
       ).exec(text) ?? [];
     const name = before ?? after;
-    if (!name || /\b(?:pero|con|sin|no|que|mas|menos|mejor)\b/.test(name))
+    if (
+      !name ||
+      /\b(?:pero|con|sin|no|que|mas|menos|mejor|encima|debajo)\b/.test(name)
+    )
       continue;
     const request = interpret(joinExactName(name, catalog), catalog);
     const { criteria, ignored, named, unsupported } = request;

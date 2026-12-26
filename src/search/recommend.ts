@@ -2,7 +2,7 @@ import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber, withRange } from '~/catalog/specs';
 import { demandFor, fullName, withEstimates, yearRange } from './bikes';
 import { winners } from './compare';
-import { type Criterion, factOf } from './criteria';
+import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
@@ -266,12 +266,14 @@ function bestAt(
 
 /** La que gana por tan poco que en la tabla es un empate: "¿cuál pesa menos?" merece respuesta. */
 function narrowly(
-  { metric, isExtreme }: Partial<Criterion> = {},
+  criterion: Criterion | undefined,
   bikes: IndexedBike[],
 ): IndexedBike[] {
-  if (!metric || !isExtreme) return [];
-  const figureOf = ({ specs }: IndexedBike) => specs[metric.spec] ?? 0;
-  const best = Math[metric.higherIsBetter ? 'max' : 'min'](
+  const { metric, isExtreme } = criterion ?? {};
+  if (criterion !== popular && !(metric && isExtreme)) return [];
+  const figureOf = ({ specs, registrations }: IndexedBike) =>
+    (metric ? specs[metric.spec] : registrations) ?? 0;
+  const best = Math[!metric || metric.higherIsBetter ? 'max' : 'min'](
     ...bikes.map(figureOf),
   );
   const leaders = bikes.filter((bike) => figureOf(bike) === best);

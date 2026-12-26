@@ -65,7 +65,10 @@ const withoutNicknames = (text: string) =>
       /\bla gorda\b(?= (?:o|vs|contra|frente a)\b)|(?<=\b(?:o|vs|contra) )la gorda\b/g,
       'la bmw gs',
     )
-    .replace(/(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?\d)/g, 'bmw gs')
+    .replace(
+      /(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?(?!(?:19|20)\d\d\b)\d)/g,
+      'bmw gs',
+    )
     .replace(/\bkawa\b/g, 'kawasaki')
     // La versión SE, no el pronombre: "Z900 SE o MT-09".
     .replace(
@@ -167,7 +170,7 @@ function tryCompare(
   const isComparison =
     bikes.length > 1 ||
     isVersus ||
-    (isAsked && bikes.length > 0 && unknown.length > 0);
+    ((isAsked || / o /.test(text)) && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
   // "Tengo una CB500, de 2018" cita una sola.
   if (
@@ -244,12 +247,25 @@ function tryCompare(
   return comparison;
 }
 
+const BETWEEN =
+  /\b(?:(?:algo(?: intermedio)?|una(?: moto)?(?: intermedia)?|(?:que )?(?:este|quede|se situe)|moto|naked|trail|deportiva|custom|scooter) )entre ((?:la |una )?[^,.;|]*? y (?:la |una )?[^,.;|]*?)(?: en (?:potencia|cilindrada))?(?= *(?:$|[,.;|]|(?:para|que|pero)\b))/;
+
+/** "Algo entre la MT-07 y la MT-09" no las compara: busca lo que hay en medio. */
+const placeBetween = (text: string, catalog: IndexedBike[]) =>
+  text.replace(BETWEEN, (all, names: string) => {
+    const [low, high, ...others] = findMentions(names, catalog).bikes.sort(
+      (a, b) => (a.specs.powerKw ?? 0) - (b.specs.powerKw ?? 0),
+    );
+    if (!low || !high || others.length) return all;
+    return `${/\b(?:naked|trail|deportiva|custom|scooter)\b/.exec(all)?.[0] ?? 'algo'} mas potente que la ${normalize(fullName(low))} y menos potente que la ${normalize(fullName(high))}`;
+  });
+
 function respond(
   written: string,
   query: string,
   catalog: IndexedBike[],
 ): Answer {
-  const text = joinExactName(written, catalog);
+  const text = joinExactName(placeBetween(written, catalog), catalog);
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
   const request = interpret(text, catalog);

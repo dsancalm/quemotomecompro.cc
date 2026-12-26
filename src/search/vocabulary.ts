@@ -236,7 +236,7 @@ export const RULES: Rule[] = [
   ['\\bmas (?:vendid|popular|conocid)[a-z]*\\b', [popular]],
   ['\\bautonomia\\b', [prefer('rangeKm', 450, 150, 'Mucha autonomía', 3)]],
   [
-    '\\b(?:gran )?deposito(?: grande)?\\b',
+    '\\b(?:gran )?deposito(?: grande)?\\b(?! (?:muy )?pequen)',
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [

@@ -114,6 +114,9 @@ export function findUnused(
     return word && !isTold ? [word] : [];
   });
   const lost = [...numbers, ...brands, ...types];
+  // "Vespa Primavera o Lambretta": con un modelo, las demás marcas no cuentan.
+  const several = labels.find((label) => /^Marca: .* o /.test(label));
+  const model = labels.find((label) => label.startsWith('Modelo:'));
   const excluded = labels.filter((label) => /^(?:Que no sea|No:)/.test(label));
   const isRefusal = NEGATION.test(text.replace(EMPTY_NEGATION, ' '));
   return [
@@ -125,6 +128,11 @@ export function findUnused(
     ...(lost.length
       ? [
           `Ojo, no he usado ${joinList(lost.map((word) => `«${word}»`))} de tu frase: comprueba que lo que te propongo te vale.`,
+        ]
+      : []),
+    ...(several && model
+      ? [
+          `Ojo, solo busco el ${model.replace(': ', ' ')}: para ver también otras marcas, pídelas en otra búsqueda.`,
         ]
       : []),
     ...(isRefusal && !LIMITS.test(told)

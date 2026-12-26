@@ -36,6 +36,54 @@ describe('comparar', () => {
     expect(answer(query, testBikes).kind).toBe('recommendation');
   });
 
+  it.each([
+    ['peso 100 kg, mt07 o z900', ['MT-07', 'Z900']],
+    ['tengo un dilema: mt07 o z900', ['MT-07', 'Z900']],
+  ])('«%s» compara las dos', (query, models) => {
+    expect(compared(query)).toEqual(models);
+  });
+
+  it('nombres de tres letras, años y cilindrada común distinguen las motos', () => {
+    const catalog = [
+      like('Honda', 'PCX125', { category: 'scooter' }),
+      like('Yamaha', 'NMAX 125', { category: 'scooter' }),
+      like('Yamaha', 'XMAX 300', { category: 'scooter', registrations: 9000 }),
+      like('Yamaha', 'XMAX 125', { category: 'scooter' }),
+      like('BMW', 'F 800 GS', { yearFrom: 2008, yearTo: 2013 }),
+      like('BMW', 'R 1250 GS', { yearFrom: 2018, yearTo: 2024 }),
+      ...testBikes,
+    ];
+    const models = (query: string) =>
+      compare(query, catalog).bikes.map(({ model }) => model);
+    expect(models('la nmax gasta menos que la pcx?')).toEqual([
+      'NMAX 125',
+      'PCX125',
+    ]);
+    expect(models('gs 2010 vs gs 2020')).toEqual(['F 800 GS', 'R 1250 GS']);
+    expect(models('busco scooter 125: nmax, pcx o xmax')).toEqual([
+      'NMAX 125',
+      'PCX125',
+      'XMAX 125',
+    ]);
+  });
+
+  it('una moto que falta se dice y su cifra no filtra', () => {
+    const { bikes, summary } = compare('kymco downtown 350 o z900', [
+      like('Kymco', 'Agility City 125', { category: 'scooter' }),
+      ...testBikes,
+    ]);
+    expect(bikes.map(({ model }) => model)).toEqual(['Z900']);
+    expect(summary.join(' ')).toContain('«kymco downtown 350»');
+  });
+
+  it('responde cuál se vende más aunque las dos se vendan mucho', () => {
+    const { summary } = compare('cual se vende mas, la foo o la bar', [
+      like('Yamaha', 'Foo', { registrations: 60_000 }),
+      like('Honda', 'Bar', { registrations: 90_000 }),
+    ]);
+    expect(summary.join(' ')).toContain('Honda Bar');
+  });
+
   it('las cifras de una descripción no son modelos', () => {
     const catalog = [
       like('Kawasaki', 'ER-5', {}),

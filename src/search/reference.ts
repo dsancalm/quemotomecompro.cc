@@ -315,6 +315,28 @@ export function readReference(
       catalog,
       [...examples, model],
     );
+  // "Parecida a la Z900 pero que no sea la MT-09".
+  if (
+    first &&
+    isRejected(lead) &&
+    BEFORE_REFERENCE.exec(lead.slice(0, first.start))?.groups?.like
+  ) {
+    const wanted = lead.replace(
+      /\b(?:pero )?(?:que )?(?:no|ni|nada)\b[^,.;|]*$/,
+      '',
+    );
+    const reference = readReference(
+      `${wanted} | ${text.slice(model.end)}`,
+      catalog,
+      examples,
+    );
+    return (
+      reference && {
+        ...reference,
+        rest: `${reference.rest} | no quiero ${model.name}`,
+      }
+    );
+  }
   const { like, detail = '', own, replaced } = role?.groups ?? {};
   const introduction = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
   const [earlier = ''] = PREVIOUS_REFERENCE.exec(introduction) ?? [];
@@ -418,6 +440,9 @@ export function readReference(
       );
     }
   }
+  // "Una Ténéré pequeña" quiere una menor, no se queja de que lo sea.
+  if (!own && !replaced)
+    after = after.replace(/^ (?=pequen[ao]\b(?! que))/, ' mas ');
   for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
     if (changed.has(spec)) continue;
     const wish = new RegExp(

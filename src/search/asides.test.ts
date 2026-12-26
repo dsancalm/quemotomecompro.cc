@@ -273,3 +273,102 @@ describe('se comparan las motos que se citan para compararlas', () => {
     ).toEqual(['MT-07', 'Z900']);
   });
 });
+
+describe('no confunde lo que se cuenta con lo que se pide', () => {
+  it.each(
+    same([
+      [
+        'naked',
+        'una naked por que no me va lo demas',
+        'naked, vuelvo a la moto despues de 15 años',
+        'he tenido varias naked y quiero otra',
+        'acabo de pasar la itv de mi vieja vespa, quiero una naked',
+        'la actual se me queda corta, una naked',
+        'naked, mi mujer pesa 60 kilos',
+        'naked para un tio de 90 y pico kilos',
+        'naked, no paso de los 60 kilos',
+        'mayores de 60, naked',
+        'tengo casi 50, naked',
+        'en el curro tienen una honda, busco una naked',
+        'no entiendo de motos, una naked',
+        'mi novio tiene una naked y quiero una igual',
+        'despues de una z900, que naked me compro',
+        'vengo de tener una vespa, quiero una naked',
+      ],
+      ['trail', 'por que no una trail', 'no hay ninguna trail'],
+      ['naked de 600', 'por que no hay naked de 600'],
+      ['125 de gasolina', '125 de gasolina, que electrica no me fio'],
+      ['hasta 5000 euros', 'la cilindrada me da igual, hasta 5000 euros'],
+      ['custom hasta 9000 euros', 'custom, no me importa gastar 9000 euros'],
+      ['mido 1,60', 'no llego al 1,60'],
+      ['desde 300 cc', 'menos de 300 cc no me interesa'],
+      ['trail, vacaciones', 'trail, vacaciones del 10 al 20 de agosto'],
+      ['los 80 y los 90', 'desde los 80 hasta los 90'],
+      ['vespa', 'me han robado la vespa y quiero otra'],
+      ['consumo de 4 a 5 litros', 'que gaste entre 4 y 5 litros'],
+      ['velocidad mas de 120 km/h', 'que corra mas de 120'],
+      ['mas de 48 cv', 'tengo 48 cv y quiero mas'],
+      [
+        'que no sea deportiva',
+        'las deportivas me matan la espalda',
+        'las deportivas no me resultan comodas',
+        'las deportivas no van conmigo',
+      ],
+      ['que no sea bmw, trail', 'me parece cara la bmw, una trail'],
+      ['que no sea honda', 'vengo de honda, quiero otra marca'],
+      ['honda o yamaha', 'aparte de honda tambien me gusta yamaha'],
+      ['yamaha, consumo bajo', 'las yamaha gastan poco'],
+      ['honda', 'nunca he tenido problemas con honda'],
+      ['vespa px', 'scooter con marchas'],
+    ]),
+  )('«%s»', expectSame);
+
+  it('una versión que no existe no descarta la moto entera', () => {
+    expect(criteriaFor('honda, no la v4')).toEqual(['Marca: Honda']);
+  });
+
+  it('gastar dinero en gasolina no es lo que cuesta la moto', () => {
+    expect(criteriaFor('gastar 50 euros de gasolina a la semana')).toEqual([]);
+  });
+});
+
+describe('se mide con la moto que se cita', () => {
+  it.each(
+    same([
+      [
+        'como la mt07 pero mas ligera',
+        'que no pese mas que la mt07',
+        'una por debajo de la mt07 en peso',
+      ],
+      ['como la mt07 pero mas barata', 'que no cueste mas que la mt07'],
+      ['mas potente que la mt07', 'por encima de la mt07 en potencia'],
+      ['que pese lo mismo que la mt07', 'que pese como la mt07'],
+      [
+        'trail que cueste lo mismo que la mt07',
+        'trail por lo que cuesta la mt07',
+      ],
+      [
+        'tengo una mt07 y quiero algo mas potente',
+        'mi amigo tiene una mt07 y quiero algo mas potente',
+      ],
+      [
+        'alternativa a la mt07, que no sea la z900',
+        'alternativas a la mt07 y la z900',
+        'parecida a la mt07 pero que no sea la z900',
+      ],
+    ]),
+  )('«%s»', expectSame);
+
+  it('«algo entre» dos motos busca lo que hay en medio', () => {
+    const { criteria } = recommend('algo entre la mt07 y la z900');
+    expect(criteria.join(' · ')).toMatch(
+      /Menos potente que la Kawasaki Z900.*Más potente que la Yamaha MT-07|Más potente que la Yamaha MT-07.*Menos potente que la Kawasaki Z900/,
+    );
+  });
+
+  it('la que no se alcanza al suelo se descarta', () => {
+    const criteria = criteriaFor('queria la mt07 pero no llego al suelo');
+    expect(criteria).toContain('Asiento bajo');
+    expect(criteria.join()).toContain('Que no sea «mt07»');
+  });
+});
