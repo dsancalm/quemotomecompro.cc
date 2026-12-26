@@ -9,9 +9,12 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL;
-/** La más vista que tenga foto sin fondo. */
+/** La más vista con foto sin fondo y de lado: de frente no se distingue el tipo. */
 const faceOf = (bikes: IndexedBike[]) =>
-  bikes.find(({ photo }) => photo?.cutout) ?? bikes[0];
+  bikes.find(({ photo }) => {
+    const [width = 0, height = 1] = photo?.cutout ?? [];
+    return width > height;
+  }) ?? bikes[0];
 ---
 
 <nav class="types" id="tipos" aria-label="Motos por tipo">
