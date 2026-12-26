@@ -13,6 +13,12 @@
    "torqueNm": 8,
    "dryWeightKg": 104
   },
+  "photo": {
+   "file": "tvs-jupiter.webp",
+   "author": "SnapMeUp",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:TVS_Jupiter_Scooter.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): TVS Jupiter",
@@ -33,6 +39,12 @@
    "cooling": "air",
    "torqueNm": 8.4,
    "tankL": 5
+  },
+  "photo": {
+   "file": "tvs-wego.webp",
+   "author": "Parsa202566",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D8%AA%D8%B3%D9%85%D9%87_TVS_WEGO_110_%D8%A8%D8%A7_%DA%AF%D8%A7%D8%B1%D8%A7%D9%86%D8%AA%DB%8C_02133932430_%D8%AA%D8%B3%D9%85%D9%87_%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1.jpg"
   },
   "sources": [
    {

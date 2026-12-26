@@ -10,7 +10,7 @@
   "specs": {
    "displacementCc": 101,
    "cylinders": 1,
-   "powerKw": 6,
+   "powerKw": 5.8,
    "weightKg": 170,
    "wheelbaseMm": 1260,
    "topSpeedKmh": 83
@@ -54,6 +54,7 @@
   "model": "XT660",
   "yearFrom": 2004,
   "yearTo": 2007,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 660,
@@ -61,7 +62,7 @@
    "powerKw": 35.3,
    "weightKg": 186,
    "wheelbaseMm": 1490,
-   "topSpeedKmh": 167
+   "topSpeedKmh": 160
   },
   "registrations": 14,
   "sources": [

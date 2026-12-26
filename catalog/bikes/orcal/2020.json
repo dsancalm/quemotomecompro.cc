@@ -43,7 +43,7 @@
    "topSpeedKmh": 90,
    "priceEur": 3143
   },
-  "registrations": 247,
+  "registrations": 301,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +76,7 @@
    "topSpeedKmh": 129,
    "priceEur": 3440
   },
-  "registrations": 36,
+  "registrations": 47,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

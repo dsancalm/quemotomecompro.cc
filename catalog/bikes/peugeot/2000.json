@@ -16,6 +16,12 @@
    "topSpeedKmh": 121
   },
   "registrations": 8,
+  "photo": {
+   "file": "peugeot-geopolis.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Geopolis.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -72,7 +78,7 @@
   "brand": "Peugeot",
   "model": "Satelis",
   "yearFrom": 2006,
-  "yearTo": 2012,
+  "yearTo": 2010,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -84,7 +90,13 @@
    "topSpeedKmh": 121,
    "priceEur": 4964
   },
-  "registrations": 20,
+  "registrations": 18,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -98,7 +110,7 @@
   "brand": "Peugeot",
   "model": "Satelis",
   "yearFrom": 2006,
-  "yearTo": 2012,
+  "yearTo": 2010,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -109,10 +121,15 @@
    "seatHeightMm": 784,
    "wheelbaseMm": 1500,
    "tankL": 13.5,
-   "topSpeedKmh": 108,
-   "priceEur": 4299
+   "topSpeedKmh": 108
   },
-  "registrations": 7,
+  "registrations": 5,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -144,6 +161,12 @@
    "priceEur": 5854
   },
   "registrations": 7,
+  "photo": {
+   "file": "peugeot-satelis.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Satelis_(6730012767).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

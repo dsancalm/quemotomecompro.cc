@@ -9,7 +9,6 @@
   "specs": {
    "displacementCc": 399,
    "cylinders": 1,
-   "powerKw": 8,
    "weightKg": 132,
    "wheelbaseMm": 1490
   },
@@ -32,7 +31,6 @@
   "specs": {
    "displacementCc": 501,
    "cylinders": 1,
-   "powerKw": 11,
    "weightKg": 132,
    "wheelbaseMm": 1490
   },
@@ -71,10 +69,39 @@
   ]
  },
  {
-  "id": "husaberg-fe-450-2007",
+  "id": "husaberg-fe-450-2004",
   "brand": "Husaberg",
   "model": "FE 450",
-  "yearFrom": 2007,
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 20,
+  "photo": {
+   "file": "husaberg-fe450.webp",
+   "author": "Sonia Fantoli",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-450-2006",
+  "brand": "Husaberg",
+  "model": "FE 450",
+  "yearFrom": 2006,
   "yearTo": 2007,
   "category": "enduro",
   "fuel": "gasoline",
@@ -82,9 +109,15 @@
    "displacementCc": 449,
    "cylinders": 1,
    "weightKg": 128,
-   "wheelbaseMm": 1510
+   "wheelbaseMm": 1520
   },
-  "registrations": 6,
+  "registrations": 34,
+  "photo": {
+   "file": "husaberg-fe450.webp",
+   "author": "Sonia Fantoli",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -107,7 +140,13 @@
    "weightKg": 128,
    "wheelbaseMm": 1510
   },
-  "registrations": 7,
+  "registrations": 9,
+  "photo": {
+   "file": "husaberg-fe450.webp",
+   "author": "Sonia Fantoli",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -133,6 +172,12 @@
    "priceEur": 10450
   },
   "registrations": 68,
+  "photo": {
+   "file": "husaberg-fe450.webp",
+   "author": "Sonia Fantoli",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husaberg_FE_450_blue.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -142,11 +187,34 @@
   ]
  },
  {
-  "id": "husaberg-fe-550-2007",
+  "id": "husaberg-fe-550-2004",
   "brand": "Husaberg",
   "model": "FE 550",
-  "yearFrom": 2007,
-  "yearTo": 2008,
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 550,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 21,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-550-2006",
+  "brand": "Husaberg",
+  "model": "FE 550",
+  "yearFrom": 2006,
+  "yearTo": 2010,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -155,7 +223,7 @@
    "weightKg": 128,
    "wheelbaseMm": 1520
   },
-  "registrations": 10,
+  "registrations": 29,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -213,10 +281,33 @@
   ]
  },
  {
-  "id": "husaberg-fe-650-2007",
+  "id": "husaberg-fe-650-2004",
   "brand": "Husaberg",
   "model": "FE 650",
-  "yearFrom": 2007,
+  "yearFrom": 2004,
+  "yearTo": 2005,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 644,
+   "cylinders": 1,
+   "weightKg": 135,
+   "wheelbaseMm": 1520
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "husaberg-fe-650-2006",
+  "brand": "Husaberg",
+  "model": "FE 650",
+  "yearFrom": 2006,
   "yearTo": 2011,
   "category": "enduro",
   "fuel": "gasoline",
@@ -224,9 +315,10 @@
    "displacementCc": 628,
    "cylinders": 1,
    "weightKg": 128,
-   "wheelbaseMm": 1510
+   "wheelbaseMm": 1520,
+   "topSpeedKmh": 145
   },
-  "registrations": 10,
+  "registrations": 20,
   "sources": [
    {
     "name": "RDW Open Data",

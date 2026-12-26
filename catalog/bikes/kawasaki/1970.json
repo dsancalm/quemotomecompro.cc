@@ -14,8 +14,7 @@
    "weightKg": 89,
    "dryWeightKg": 85,
    "seatHeightMm": 805,
-   "tankL": 9.5,
-   "consumptionL100Km": 2.8
+   "tankL": 9.5
   },
   "sources": [
    {
@@ -38,8 +37,13 @@
    "cooling": "air",
    "weightKg": 255,
    "dryWeightKg": 246,
-   "tankL": 16.7,
-   "consumptionL100Km": 5.2
+   "tankL": 16.7
+  },
+  "photo": {
+   "file": "kawasaki-kz1000.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1978_Kawasaki_KZ1000_-Spirit_of_America.jpg"
   },
   "sources": [
    {

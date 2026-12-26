@@ -12,6 +12,12 @@
    "seatHeightMm": 780,
    "tankL": 7.5
   },
+  "photo": {
+   "file": "yamaha-rs100t.webp",
+   "author": "Ank Kumar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_RS-100T_motorbike_(Side_View)_in_Ashiana_Brahmanda,_East_Singhbhum,_Jamshedpur,_Jharkhand,_India_(Ank_Kumar,_Infosys_Limited)_01.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha RS-100T",
@@ -33,8 +39,7 @@
    "cooling": "air",
    "torqueNm": 36.3,
    "dryWeightKg": 158,
-   "seatHeightMm": 810,
-   "consumptionL100Km": 4.8
+   "seatHeightMm": 810
   },
   "sources": [
    {
@@ -59,28 +64,16 @@
    "seatHeightMm": 998,
    "tankL": 7.9
   },
+  "photo": {
+   "file": "yamaha-yz125.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1987_Yamaha_YZ125M.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha YZ125",
     "url": "https://en.wikipedia.org/wiki/Yamaha_YZ125",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-yzr500-1973",
-  "brand": "Yamaha",
-  "model": "YZR500",
-  "yearFrom": 1973,
-  "yearTo": 2002,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 494.7
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Yamaha YZR500",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_YZR500",
     "license": "CC-BY-SA-4.0"
    }
   ]

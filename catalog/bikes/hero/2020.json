@@ -16,6 +16,12 @@
    "consumptionL100Km": 2.9
   },
   "registrations": 12,
+  "photo": {
+   "file": "hero-hunk440.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Hunk_440.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -63,6 +69,12 @@
    "consumptionL100Km": 2.6
   },
   "registrations": 11,
+  "photo": {
+   "file": "hero-xpulse2004v.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Xpulse_200_4V_Pro.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

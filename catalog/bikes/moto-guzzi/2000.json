@@ -18,6 +18,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 3,
+  "photo": {
+   "file": "motoguzzi-1200sport.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Moto_Guzzi_-_1200_Sport_8V_ABS_Corsa_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -48,8 +54,8 @@
    "powerKw": 55,
    "weightKg": 237,
    "wheelbaseMm": 1560,
-   "co2GKm": 117,
-   "consumptionL100Km": 5.1,
+   "co2GKm": 121,
+   "consumptionL100Km": 5.3,
    "topSpeedKmh": 200,
    "priceEur": 12489
   },
@@ -98,6 +104,12 @@
    "priceEur": 12881
   },
   "registrations": 40,
+  "photo": {
+   "file": "motoguzzi-breva1100.webp",
+   "author": "CheminduCret",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Breva_V_1100_(2005)_with_original_touring_accessories.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -134,6 +146,12 @@
    "priceEur": 8720
   },
   "registrations": 161,
+  "photo": {
+   "file": "motoguzzi-breva750.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Breva_750_-_2003.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -158,6 +176,7 @@
   "model": "Breva / Norge / 1200 Sport",
   "yearFrom": 2006,
   "yearTo": 2007,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1151,
@@ -183,6 +202,7 @@
   "model": "Breva / Norge / 1200 Sport",
   "yearFrom": 2006,
   "yearTo": 2010,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1064,
@@ -208,6 +228,7 @@
   "model": "Breva / Norge / 1200 Sport",
   "yearFrom": 2006,
   "yearTo": 2011,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 877,
@@ -233,6 +254,7 @@
   "model": "Breva / Norge / 1200 Sport",
   "yearFrom": 2008,
   "yearTo": 2009,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1151,
@@ -266,10 +288,16 @@
    "powerKw": 65,
    "weightKg": 240,
    "wheelbaseMm": 1550,
-   "topSpeedKmh": 240,
+   "topSpeedKmh": 195,
    "priceEur": 14690
   },
   "registrations": 106,
+  "photo": {
+   "file": "motoguzzi-griso1100.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Moto_Guzzi_Griso_1100(1).JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -289,7 +317,7 @@
   "specs": {
    "displacementCc": 1151,
    "cylinders": 2,
-   "powerKw": 81,
+   "powerKw": 78,
    "weightKg": 244,
    "wheelbaseMm": 1550,
    "co2GKm": 114,
@@ -298,6 +326,12 @@
    "priceEur": 14395
   },
   "registrations": 28,
+  "photo": {
+   "file": "motoguzzi-griso12008v.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Griso_1200_8v.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -330,6 +364,12 @@
    "priceEur": 12584
   },
   "registrations": 12,
+  "photo": {
+   "file": "motoguzzi-griso.webp",
+   "author": "Xabi Rome-Hérault",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Moto_Guzzi_Griso_10V_SE_Tenni_green.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -363,6 +403,12 @@
    "priceEur": 14488
   },
   "registrations": 72,
+  "photo": {
+   "file": "motoguzzi-griso.webp",
+   "author": "Xabi Rome-Hérault",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Moto_Guzzi_Griso_10V_SE_Tenni_green.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -390,12 +436,16 @@
    "powerKw": 36,
    "weightKg": 191,
    "wheelbaseMm": 1450,
-   "co2GKm": 84,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 155,
    "priceEur": 9121
   },
   "registrations": 62,
+  "photo": {
+   "file": "motoguzzi-nevada750.webp",
+   "author": "CheminduCret",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Nevada_750_Club_1998-1999.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -431,6 +481,12 @@
    "priceEur": 11057
   },
   "registrations": 8,
+  "photo": {
+   "file": "motoguzzi-norge.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Moto_Guzzi_-_Norge_GT_8V_ABS_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -474,6 +530,12 @@
    "topSpeedKmh": 220
   },
   "registrations": 113,
+  "photo": {
+   "file": "motoguzzi-stelvio1200.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Moto_Guzzi_Stelvio_(2008)_1200_4V,_BMW_R1250,_Sept_2026_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -514,6 +576,12 @@
    "priceEur": 13610
   },
   "registrations": 7,
+  "photo": {
+   "file": "motoguzzi-v11lemans.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V11_Le_Mans_(1).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -539,12 +607,16 @@
    "weightKg": 198,
    "seatHeightMm": 805,
    "wheelbaseMm": 1440,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4,
    "topSpeedKmh": 155,
    "priceEur": 8990
   },
   "registrations": 128,
+  "photo": {
+   "file": "motoguzzi-v7.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MOTO_GUZZI_v7_tokyo_motorcycle_show_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -586,6 +658,12 @@
    "priceEur": 8688
   },
   "registrations": 9,
+  "photo": {
+   "file": "motoguzzi-v7classic.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_MOTO_GUZZI_V7_CLASSIC._ITALIAN_V_TWIN..jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

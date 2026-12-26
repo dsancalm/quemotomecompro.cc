@@ -19,7 +19,13 @@
    "topSpeedKmh": 99,
    "priceEur": 4017
   },
-  "registrations": 869,
+  "registrations": 1068,
+  "photo": {
+   "file": "sym-adx125.webp",
+   "author": "Qjracer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_ADX_125_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,7 +64,7 @@
    "topSpeedKmh": 127,
    "priceEur": 4209
   },
-  "registrations": 766,
+  "registrations": 1055,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -96,7 +102,13 @@
    "topSpeedKmh": 139,
    "priceEur": 6817
   },
-  "registrations": 128,
+  "registrations": 176,
+  "photo": {
+   "file": "sym-adxtg400.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_ADX_TG_400_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -125,7 +137,7 @@
    "co2GKm": 39,
    "consumptionL100Km": 1.7
   },
-  "registrations": 97,
+  "registrations": 102,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -150,10 +162,10 @@
    "wheelbaseMm": 1550,
    "co2GKm": 74,
    "consumptionL100Km": 3.2,
-   "topSpeedKmh": 129,
+   "topSpeedKmh": 127,
    "priceEur": 5610
   },
-  "registrations": 456,
+  "registrations": 578,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -186,7 +198,13 @@
    "topSpeedKmh": 139,
    "priceEur": 4921
   },
-  "registrations": 34,
+  "registrations": 38,
+  "photo": {
+   "file": "sym-cruisym400.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Cruisym_400_2027_-_EICMA_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -244,7 +262,13 @@
    "topSpeedKmh": 99,
    "priceEur": 3197
   },
-  "registrations": 1543,
+  "registrations": 1807,
+  "photo": {
+   "file": "sym-fiddle125.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Fiddle_125_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -271,13 +295,14 @@
    "cylinders": 1,
    "powerKw": 8,
    "weightKg": 130,
+   "seatHeightMm": 770,
    "wheelbaseMm": 1305,
    "co2GKm": 56,
    "consumptionL100Km": 2.4,
    "topSpeedKmh": 95,
    "priceEur": 2357
   },
-  "registrations": 324,
+  "registrations": 492,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -288,6 +313,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/fugue-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -306,12 +336,18 @@
    "weightKg": 128,
    "seatHeightMm": 785,
    "wheelbaseMm": 1350,
-   "co2GKm": 53,
-   "consumptionL100Km": 2.3,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 99,
    "priceEur": 2999
   },
-  "registrations": 729,
+  "registrations": 864,
+  "photo": {
+   "file": "sym-jet14125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_Evo_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -346,7 +382,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 7381,
+  "registrations": 9271,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -374,7 +410,13 @@
    "topSpeedKmh": 99,
    "priceEur": 2286
   },
-  "registrations": 2627,
+  "registrations": 3546,
+  "photo": {
+   "file": "sym-jet14evo125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_Evo_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -408,7 +450,7 @@
    "topSpeedKmh": 99,
    "priceEur": 3499
   },
-  "registrations": 3731,
+  "registrations": 5004,
   "photo": {
    "file": "sym-jetx125.webp",
    "author": "MotorideSA",
@@ -452,13 +494,40 @@
    "topSpeedKmh": 99,
    "priceEur": 5544
   },
-  "registrations": 1169,
+  "registrations": 1410,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-joymax-z-2021",
+  "brand": "SYM",
+  "model": "Joymax Z",
+  "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "cylinders": 1,
+   "powerKw": 19.1,
+   "weightKg": 184,
+   "wheelbaseMm": 1550,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 127,
+   "priceEur": 5058
+  },
+  "registrations": 8,
+  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -478,16 +547,28 @@
    "displacementCc": 278,
    "powerKw": 19,
    "weightKg": 190,
+   "seatHeightMm": 755,
    "wheelbaseMm": 1535,
    "co2GKm": 80,
    "consumptionL100Km": 3.5
   },
-  "registrations": 341,
+  "registrations": 472,
+  "photo": {
+   "file": "sym-joymaxz300.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Joymax_Z%2B_300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/joymax-z-300",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -511,7 +592,13 @@
    "topSpeedKmh": 127,
    "priceEur": 5093
   },
-  "registrations": 474,
+  "registrations": 521,
+  "photo": {
+   "file": "sym-joyride300.webp",
+   "author": "Qjracer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Joyride_300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -543,13 +630,20 @@
    "cylinders": 1,
    "powerKw": 25,
    "weightKg": 215,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1555,
    "co2GKm": 82,
    "consumptionL100Km": 3.6,
    "topSpeedKmh": 139,
    "priceEur": 7395
   },
-  "registrations": 317,
+  "registrations": 367,
+  "photo": {
+   "file": "sym-maxsym400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_400i_2021.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -560,6 +654,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/maxsym-400i-2020",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -579,7 +678,7 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 129,
+  "registrations": 153,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -608,6 +707,12 @@
    "priceEur": 8195
   },
   "registrations": 710,
+  "photo": {
+   "file": "sym-maxsymtl.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_TL_508_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -641,7 +746,13 @@
    "topSpeedKmh": 139,
    "priceEur": 9402
   },
-  "registrations": 479,
+  "registrations": 571,
+  "photo": {
+   "file": "sym-maxsymtl.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_TL_508_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -676,7 +787,7 @@
    "co2GKm": 53,
    "consumptionL100Km": 2.3
   },
-  "registrations": 536,
+  "registrations": 648,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -701,7 +812,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 722,
+  "registrations": 907,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -730,7 +841,7 @@
    "topSpeedKmh": 99,
    "priceEur": 2699
   },
-  "registrations": 21220,
+  "registrations": 26048,
   "photo": {
    "file": "sym-symphonysr125.webp",
    "author": "AVMOTO",
@@ -774,7 +885,13 @@
    "topSpeedKmh": 99,
    "priceEur": 3197
   },
-  "registrations": 982,
+  "registrations": 1517,
+  "photo": {
+   "file": "sym-symphonyst125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_ST_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -804,7 +921,7 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 3053,
+  "registrations": 3571,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -836,6 +953,12 @@
    "priceEur": 8838
   },
   "registrations": 12,
+  "photo": {
+   "file": "sym-ttlbt508.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_TTLBT_508_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

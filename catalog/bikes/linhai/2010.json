@@ -9,11 +9,9 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 275,
-   "powerKw": 13,
+   "powerKw": 12.5,
    "weightKg": 174,
-   "wheelbaseMm": 1535,
-   "co2GKm": 95,
-   "consumptionL100Km": 4.1
+   "wheelbaseMm": 1535
   },
   "registrations": 19,
   "sources": [

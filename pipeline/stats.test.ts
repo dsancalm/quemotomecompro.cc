@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { weightedMedian, weightedTop } from './stats.ts';
+import { unlimitedPower, weightedMedian } from './stats.ts';
 
 describe('weightedMedian', () => {
   it('pesa por unidades: una errata suelta no mueve el dato', () => {
@@ -17,39 +17,76 @@ describe('weightedMedian', () => {
   });
 });
 
-describe('weightedTop', () => {
-  it('da la potencia libre aunque se vendan más unidades limitadas a 35 kW', () => {
-    expect(
-      weightedTop([
+describe('unlimitedPower', () => {
+  it.each([
+    [
+      'aunque se vendan más limitadas a 35 kW',
+      [
         [35, 1300],
         [54, 500],
-      ]),
-    ).toBe(54);
-  });
+      ],
+      54,
+    ],
+    [
+      'aunque se venda más la de 70, que se puede limitar',
+      [
+        [70, 900],
+        [92.2, 500],
+      ],
+      92.2,
+    ],
+    [
+      'aunque la mayoría sea la limitada a 25',
+      [
+        [25, 900],
+        [50, 300],
+      ],
+      50,
+    ],
+  ] as [string, [number, number][], number][])(
+    'da la potencia libre %s',
+    (_, values, expected) => {
+      expect(unlimitedPower(values)).toBe(expected);
+    },
+  );
 
-  it('descarta un máximo que casi nadie tiene', () => {
-    expect(
-      weightedTop([
-        [54, 500],
-        [540, 2],
-      ]),
-    ).toBe(54);
-  });
-
-  it('descarta una errata aunque pese, porque ninguna versión triplica a otra', () => {
-    expect(
-      weightedTop([
-        [82, 80],
+  it.each([
+    [
+      'un máximo que casi nadie tiene',
+      [
+        [35, 500],
+        [54, 5],
+      ],
+      35,
+    ],
+    [
+      'los caballos anotados como kW',
+      [
+        [83, 700],
+        [113, 200],
+      ],
+      83,
+    ],
+    [
+      'caballos en una de 125',
+      [
+        [9, 700],
+        [12.2, 200],
+      ],
+      9,
+    ],
+    [
+      'un valor que ninguna versión alcanza',
+      [
+        [34, 80],
         [350, 20],
-      ]),
-    ).toBe(82);
-  });
-
-  it('si ningún valor se repite lo suficiente recurre a la mediana', () => {
-    const values = Array.from({ length: 20 }, (_, i): [number, number] => [
-      50 + i,
-      1,
-    ]);
-    expect(weightedTop(values)).toBe(59);
-  });
+      ],
+      34,
+    ],
+  ] as [string, [number, number][], number][])(
+    'no se fía de %s',
+    (_, values, expected) => {
+      expect(unlimitedPower(values)).toBe(expected);
+    },
+  );
 });

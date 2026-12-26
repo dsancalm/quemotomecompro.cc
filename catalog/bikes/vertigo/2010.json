@@ -4,7 +4,7 @@
   "brand": "Vertigo",
   "model": "Combat 250",
   "yearFrom": 2019,
-  "yearTo": 2019,
+  "yearTo": 2022,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -14,7 +14,7 @@
    "co2GKm": 69,
    "consumptionL100Km": 3
   },
-  "registrations": 6,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -28,7 +28,7 @@
   "brand": "Vertigo",
   "model": "Combat 300",
   "yearFrom": 2016,
-  "yearTo": 2018,
+  "yearTo": 2017,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -38,7 +38,13 @@
    "co2GKm": 70,
    "consumptionL100Km": 3
   },
-  "registrations": 151,
+  "registrations": 94,
+  "photo": {
+   "file": "vertigo-combat300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_Combat_300cc_2017.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -48,11 +54,11 @@
   ]
  },
  {
-  "id": "vertigo-combat-300-2019",
+  "id": "vertigo-combat-300-2018",
   "brand": "Vertigo",
   "model": "Combat 300",
-  "yearFrom": 2019,
-  "yearTo": 2025,
+  "yearFrom": 2018,
+  "yearTo": 2022,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -62,7 +68,13 @@
    "co2GKm": 74,
    "consumptionL100Km": 3.2
   },
-  "registrations": 339,
+  "registrations": 369,
+  "photo": {
+   "file": "vertigo-combat300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_Combat_300cc_2017.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

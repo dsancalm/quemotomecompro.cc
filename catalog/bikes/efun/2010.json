@@ -11,7 +11,7 @@
    "wheelbaseMm": 1330,
    "rangeKm": 105
   },
-  "registrations": 169,
+  "registrations": 186,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -65,13 +65,13 @@
   "brand": "Efun",
   "model": "Puma",
   "yearFrom": 2019,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1530,
    "rangeKm": 220
   },
-  "registrations": 514,
+  "registrations": 553,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -92,7 +92,7 @@
    "wheelbaseMm": 1330,
    "rangeKm": 82
   },
-  "registrations": 1011,
+  "registrations": 1237,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

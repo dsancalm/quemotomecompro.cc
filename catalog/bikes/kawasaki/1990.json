@@ -19,6 +19,12 @@
    "topSpeedKmh": 190
   },
   "registrations": 235,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -62,6 +68,12 @@
    "topSpeedKmh": 195
   },
   "registrations": 66,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -104,6 +116,12 @@
    "wheelbaseMm": 1560
   },
   "registrations": 124,
+  "photo": {
+   "file": "kawasaki-1000gtr.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1000_GTR.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -188,6 +206,12 @@
    "wheelbaseMm": 1470
   },
   "registrations": 6,
+  "photo": {
+   "file": "kawasaki-eliminator125.webp",
+   "author": "Museo8bits",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Eliminator_125_DSC00126.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -225,7 +249,7 @@
   "brand": "Kawasaki",
   "model": "Eliminator 250",
   "yearFrom": 1992,
-  "yearTo": 1995,
+  "yearTo": 1997,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -235,7 +259,7 @@
    "weightKg": 167,
    "wheelbaseMm": 1490
   },
-  "registrations": 97,
+  "registrations": 109,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -245,10 +269,10 @@
   ]
  },
  {
-  "id": "kawasaki-eliminator-250-1996",
+  "id": "kawasaki-eliminator-250-1998",
   "brand": "Kawasaki",
   "model": "Eliminator 250",
-  "yearFrom": 1996,
+  "yearFrom": 1998,
   "yearTo": 2003,
   "category": "custom",
   "fuel": "gasoline",
@@ -260,7 +284,7 @@
    "wheelbaseMm": 1490,
    "topSpeedKmh": 145
   },
-  "registrations": 34,
+  "registrations": 22,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -335,6 +359,12 @@
    "topSpeedKmh": 170
   },
   "registrations": 587,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -365,6 +395,12 @@
    "wheelbaseMm": 1600
   },
   "registrations": 34,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -395,6 +431,12 @@
    "wheelbaseMm": 1600
   },
   "registrations": 24,
+  "photo": {
+   "file": "kawasaki-en500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_EN_500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -429,10 +471,15 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1430,
    "tankL": 16,
-   "consumptionL100Km": 3.8,
    "topSpeedKmh": 180
   },
   "registrations": 522,
+  "photo": {
+   "file": "kawasaki-er5.webp",
+   "author": "Brandmeister",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ER-5,_Warsaw.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -473,7 +520,7 @@
    "displacementCc": 250,
    "cylinders": 1,
    "finalDrive": "chain",
-   "powerKw": 18,
+   "powerKw": 13,
    "torqueNm": 19,
    "weightKg": 156,
    "wheelbaseMm": 1420,
@@ -481,6 +528,12 @@
    "topSpeedKmh": 120
   },
   "registrations": 10,
+  "photo": {
+   "file": "kawasaki-estrella.webp",
+   "author": "Priwo",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-Estrella-01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -520,6 +573,12 @@
    "wheelbaseMm": 1430
   },
   "registrations": 467,
+  "photo": {
+   "file": "kawasaki-gpx600r.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX600R_Oxford.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -557,6 +616,12 @@
    "wheelbaseMm": 1430
   },
   "registrations": 25,
+  "photo": {
+   "file": "kawasaki-gpx600r.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX600R_Oxford.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -596,6 +661,12 @@
    "tankL": 21
   },
   "registrations": 17,
+  "photo": {
+   "file": "kawasaki-gpx750r.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPX_750R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -689,6 +760,12 @@
    "wheelbaseMm": 1440
   },
   "registrations": 43,
+  "photo": {
+   "file": "kawasaki-gpz400.webp",
+   "author": "Rikita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ400R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -717,6 +794,12 @@
    "topSpeedKmh": 198
   },
   "registrations": 355,
+  "photo": {
+   "file": "kawasaki-gpz500s.webp",
+   "author": "Amux",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ_500_S_1994_red.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -765,6 +848,12 @@
    "topSpeedKmh": 196
   },
   "registrations": 252,
+  "photo": {
+   "file": "kawasaki-gpz500s.webp",
+   "author": "Amux",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ_500_S_1994_red.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -812,6 +901,12 @@
    "wheelbaseMm": 1430
   },
   "registrations": 51,
+  "photo": {
+   "file": "kawasaki-gpz600r.webp",
+   "author": "39keisyR",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KAWASAKI_GPZ_600_R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -849,6 +944,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 152,
+  "photo": {
+   "file": "kawasaki-gpz900r.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GPZ900R_Ninja_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -883,6 +984,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 142,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -907,6 +1014,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 28,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -931,6 +1044,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 7,
+  "photo": {
+   "file": "kawasaki-gt550.webp",
+   "author": "Motacilla",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_GT550_StMartinsLane_left.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1023,11 +1142,17 @@
   "specs": {
    "displacementCc": 198,
    "cylinders": 1,
-   "powerKw": 27,
+   "powerKw": 26.5,
    "weightKg": 107,
    "wheelbaseMm": 1450
   },
   "registrations": 13,
+  "photo": {
+   "file": "kawasaki-kdx200.webp",
+   "author": "Prognation",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1992_KDX200.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1084,6 +1209,12 @@
    "topSpeedKmh": 190
   },
   "registrations": 263,
+  "photo": {
+   "file": "kawasaki-kle500.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1132,6 +1263,12 @@
    "topSpeedKmh": 168
   },
   "registrations": 36,
+  "photo": {
+   "file": "kawasaki-kle500.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1171,6 +1308,12 @@
    "wheelbaseMm": 1420
   },
   "registrations": 23,
+  "photo": {
+   "file": "kawasaki-klr250.webp",
+   "author": "Jorgelavander",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_klr_250_d8_1991_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1195,6 +1338,12 @@
    "wheelbaseMm": 1470
   },
   "registrations": 7,
+  "photo": {
+   "file": "kawasaki-klr600.webp",
+   "author": "Giorgio Violino",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLR600.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1220,9 +1369,15 @@
    "weightKg": 185,
    "dryWeightKg": 159,
    "wheelbaseMm": 1490,
-   "topSpeedKmh": 164
+   "topSpeedKmh": 157
   },
   "registrations": 18,
+  "photo": {
+   "file": "kawasaki-klr650.webp",
+   "author": "Carsamar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1254,11 +1409,18 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
+   "powerKw": 31,
    "weightKg": 193,
    "wheelbaseMm": 1490,
    "topSpeedKmh": 157
   },
   "registrations": 39,
+  "photo": {
+   "file": "kawasaki-klr650.webp",
+   "author": "Carsamar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1323,6 +1485,12 @@
    "tankL": 7.7
   },
   "registrations": 20,
+  "photo": {
+   "file": "kawasaki-klx250.webp",
+   "author": "Los688",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:JGSDF_reconnaissance_bicycle_(Kawasaki_KLX250)_20120408-01.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1409,38 +1577,6 @@
   ]
  },
  {
-  "id": "kawasaki-kmx125-1995",
-  "brand": "Kawasaki",
-  "model": "KMX125",
-  "yearFrom": 1995,
-  "yearTo": 1998,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 18,
-   "weightKg": 115,
-   "wheelbaseMm": 1400,
-   "topSpeedKmh": 112
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Kawasaki KMX",
-    "url": "https://en.wikipedia.org/wiki/Kawasaki_KMX",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "kawasaki-kmx125-1999",
   "brand": "Kawasaki",
   "model": "KMX125",
@@ -1458,6 +1594,12 @@
    "wheelbaseMm": 1380
   },
   "registrations": 11,
+  "photo": {
+   "file": "kawasaki-kmx125.webp",
+   "author": "Irochris96",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KMX_125.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1516,12 +1658,18 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 2,
-   "powerKw": 47.8,
+   "powerKw": 43,
    "weightKg": 146,
    "wheelbaseMm": 1370,
    "topSpeedKmh": 190
   },
   "registrations": 8,
+  "photo": {
+   "file": "kawasaki-kr1s.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KR-1S_250.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1597,6 +1745,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 23,
+  "photo": {
+   "file": "kawasaki-kx250.webp",
+   "author": "halseike",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KX_250.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1610,7 +1764,7 @@
   "brand": "Kawasaki",
   "model": "KX250",
   "yearFrom": 1997,
-  "yearTo": 2002,
+  "yearTo": 2005,
   "category": "cross",
   "fuel": "gasoline",
   "specs": {
@@ -1619,7 +1773,13 @@
    "weightKg": 123,
    "wheelbaseMm": 1480
   },
-  "registrations": 47,
+  "registrations": 58,
+  "photo": {
+   "file": "kawasaki-kx250.webp",
+   "author": "halseike",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KX_250.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1697,9 +1857,15 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1400,
    "tankL": 17,
-   "topSpeedKmh": 242
+   "topSpeedKmh": 240
   },
   "registrations": 1265,
+  "photo": {
+   "file": "kawasaki-ninjazx6r.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1733,47 +1899,6 @@
   "brand": "Kawasaki",
   "model": "Ninja ZX-7R",
   "yearFrom": 1996,
-  "yearTo": 1998,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 748,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 95,
-   "torqueNm": 78.5,
-   "weightKg": 233,
-   "dryWeightKg": 203,
-   "seatHeightMm": 790,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 264
-  },
-  "registrations": 368,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Kawasaki Ninja ZX-7R",
-    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_ZX-7R",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (ja): カワサキ・ZX-7R",
-    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZX-7R",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-ninja-zx-7r-1999",
-  "brand": "Kawasaki",
-  "model": "Ninja ZX-7R",
-  "yearFrom": 1999,
   "yearTo": 2002,
   "category": "sport",
   "fuel": "gasoline",
@@ -1791,7 +1916,13 @@
    "wheelbaseMm": 1440,
    "topSpeedKmh": 246
   },
-  "registrations": 163,
+  "registrations": 531,
+  "photo": {
+   "file": "kawasaki-ninjazx7r.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-7R,_1997.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1962,8 +2093,13 @@
    "displacementCc": 249,
    "cooling": "air",
    "weightKg": 128,
-   "seatHeightMm": 831,
-   "consumptionL100Km": 3.7
+   "seatHeightMm": 831
+  },
+  "photo": {
+   "file": "kawasaki-supersherpa.webp",
+   "author": "Fcwatcher",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_super-sherpa_2006.jpg"
   },
   "sources": [
    {
@@ -1978,7 +2114,7 @@
   "brand": "Kawasaki",
   "model": "VN1500",
   "yearFrom": 1990,
-  "yearTo": 1995,
+  "yearTo": 1993,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -1986,10 +2122,46 @@
    "cylinders": 2,
    "powerKw": 51,
    "weightKg": 292,
+   "wheelbaseMm": 1600
+  },
+  "registrations": 316,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-vn1500-1994",
+  "brand": "Kawasaki",
+  "model": "VN1500",
+  "yearFrom": 1994,
+  "yearTo": 1995,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1470,
+   "cylinders": 2,
+   "powerKw": 45,
+   "weightKg": 292,
    "wheelbaseMm": 1600,
    "topSpeedKmh": 172
   },
-  "registrations": 448,
+  "registrations": 132,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2009,11 +2181,17 @@
   "specs": {
    "displacementCc": 1470,
    "cylinders": 2,
-   "powerKw": 51,
+   "powerKw": 47,
    "weightKg": 292,
    "wheelbaseMm": 1660
   },
   "registrations": 28,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2039,6 +2217,12 @@
    "topSpeedKmh": 165
   },
   "registrations": 64,
+  "photo": {
+   "file": "kawasaki-vn1500.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2092,7 +2276,7 @@
   "specs": {
    "displacementCc": 1470,
    "cylinders": 2,
-   "powerKw": 48,
+   "powerKw": 47,
    "weightKg": 357,
    "wheelbaseMm": 1660,
    "topSpeedKmh": 154
@@ -2123,6 +2307,12 @@
    "topSpeedKmh": 182
   },
   "registrations": 47,
+  "photo": {
+   "file": "kawasaki-vn1500drifter.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_1500_Drifter_DSCF0364.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2145,7 +2335,7 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "shaft",
-   "powerKw": 49,
+   "powerKw": 48,
    "weightKg": 248,
    "wheelbaseMm": 1590
   },
@@ -2188,6 +2378,12 @@
    "priceEur": 8621
   },
   "registrations": 331,
+  "photo": {
+   "file": "kawasaki-vn800.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2222,6 +2418,12 @@
    "topSpeedKmh": 179
   },
   "registrations": 531,
+  "photo": {
+   "file": "kawasaki-vn800.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2256,6 +2458,12 @@
    "topSpeedKmh": 167
   },
   "registrations": 1187,
+  "photo": {
+   "file": "kawasaki-vn800classic.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011060405_Kawasaki_VN_800_Classic_Frontansicht_Nikon-P500.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2290,6 +2498,12 @@
    "topSpeedKmh": 170
   },
   "registrations": 178,
+  "photo": {
+   "file": "kawasaki-vn800drifter.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_VN_800_Drifter_%22General_Lee%22.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2313,11 +2527,17 @@
   "specs": {
    "displacementCc": 1470,
    "cylinders": 2,
-   "powerKw": 72,
+   "powerKw": 47,
    "weightKg": 318,
    "wheelbaseMm": 1660
   },
   "registrations": 10,
+  "photo": {
+   "file": "kawasaki-vulcan.webp",
+   "author": "Cupcub",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Kawasaki_Vulcan_1500_Meanstreak.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2349,6 +2569,12 @@
    "topSpeedKmh": 178
   },
   "registrations": 254,
+  "photo": {
+   "file": "kawasaki-w650.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2387,6 +2613,12 @@
    "weightKg": 216,
    "dryWeightKg": 195,
    "tankL": 15
+  },
+  "photo": {
+   "file": "kawasaki-w650.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W650_1999_2000.jpg"
   },
   "sources": [
    {
@@ -2456,9 +2688,15 @@
    "powerKw": 68,
    "weightKg": 253,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 219
+   "topSpeedKmh": 215
   },
   "registrations": 144,
+  "photo": {
+   "file": "kawasaki-zephyr1100.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_1100_DSCF0739.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2481,9 +2719,15 @@
    "powerKw": 35,
    "weightKg": 207,
    "wheelbaseMm": 1440,
-   "topSpeedKmh": 182
+   "topSpeedKmh": 151
   },
   "registrations": 187,
+  "photo": {
+   "file": "kawasaki-zephyr550.webp",
+   "author": "Christopher Hofmann (user.cwh)",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_550.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2509,6 +2753,12 @@
    "topSpeedKmh": 182
   },
   "registrations": 20,
+  "photo": {
+   "file": "kawasaki-zephyr550.webp",
+   "author": "Christopher Hofmann (user.cwh)",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Zephyr_550.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2522,7 +2772,7 @@
   "brand": "Kawasaki",
   "model": "Zephyr 750",
   "yearFrom": 1991,
-  "yearTo": 1995,
+  "yearTo": 1999,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -2533,32 +2783,13 @@
    "wheelbaseMm": 1460,
    "topSpeedKmh": 203
   },
-  "registrations": 184,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-zephyr-750-1996",
-  "brand": "Kawasaki",
-  "model": "Zephyr 750",
-  "yearFrom": 1996,
-  "yearTo": 1999,
-  "category": "classic",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 739,
-   "cylinders": 4,
-   "powerKw": 56,
-   "weightKg": 228,
-   "wheelbaseMm": 1460,
-   "topSpeedKmh": 205
+  "registrations": 194,
+  "photo": {
+   "file": "kawasaki-zephyr750.webp",
+   "author": "Foto-dus",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-Zephyr-750-DSC_2023_Kopie.jpg"
   },
-  "registrations": 10,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2630,9 +2861,15 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1450,
    "tankL": 20,
-   "topSpeedKmh": 223
+   "topSpeedKmh": 217
   },
   "registrations": 378,
+  "photo": {
+   "file": "kawasaki-zrx1100.webp",
+   "author": "b10lm from Burtonsville, United States",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Black_Kawasaki_ZRX_1100.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2704,6 +2941,12 @@
    "tankL": 16
   },
   "registrations": 16,
+  "photo": {
+   "file": "kawasaki-zxr400.webp",
+   "author": "de:Benutzer:Cover",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-zxr400-L4-gruen-wei%C3%9F-blau.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2742,9 +2985,15 @@
    "seatHeightMm": 760,
    "wheelbaseMm": 1390,
    "tankL": 16,
-   "topSpeedKmh": 210
+   "topSpeedKmh": 159
   },
   "registrations": 467,
+  "photo": {
+   "file": "kawasaki-zxr400.webp",
+   "author": "de:Benutzer:Cover",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-zxr400-L4-gruen-wei%C3%9F-blau.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2779,6 +3028,12 @@
    "wheelbaseMm": 1460
   },
   "registrations": 115,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2792,31 +3047,6 @@
   "brand": "Kawasaki",
   "model": "ZXR750",
   "yearFrom": 1991,
-  "yearTo": 1991,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 749,
-   "cylinders": 4,
-   "powerKw": 79,
-   "weightKg": 232,
-   "wheelbaseMm": 1420,
-   "topSpeedKmh": 235
-  },
-  "registrations": 123,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-zxr750-1992",
-  "brand": "Kawasaki",
-  "model": "ZXR750",
-  "yearFrom": 1992,
   "yearTo": 1992,
   "category": "sport",
   "fuel": "gasoline",
@@ -2828,7 +3058,13 @@
    "wheelbaseMm": 1420,
    "topSpeedKmh": 237
   },
-  "registrations": 191,
+  "registrations": 314,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2854,6 +3090,12 @@
    "topSpeedKmh": 245
   },
   "registrations": 544,
+  "photo": {
+   "file": "kawasaki-zxr750.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Kawasaki_ZXR_750_KGTW.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2879,6 +3121,12 @@
    "topSpeedKmh": 239
   },
   "registrations": 75,
+  "photo": {
+   "file": "kawasaki-zxr750r.webp",
+   "author": "Huetchen",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZXR_750_R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2907,10 +3155,15 @@
    "dryWeightKg": 249,
    "seatHeightMm": 780,
    "wheelbaseMm": 1500,
-   "consumptionL100Km": 5.5,
    "topSpeedKmh": 270
   },
   "registrations": 1008,
+  "photo": {
+   "file": "kawasaki-zzr1100.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZR1100.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2953,38 +3206,12 @@
    "wheelbaseMm": 1410
   },
   "registrations": 76,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (ja): カワサキ・ZZR250",
-    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZZR250",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-zz-r250-1999",
-  "brand": "Kawasaki",
-  "model": "ZZ-R250",
-  "yearFrom": 1999,
-  "yearTo": 2000,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 248,
-   "cylinders": 2,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 24,
-   "weightKg": 177,
-   "wheelbaseMm": 1410
+  "photo": {
+   "file": "kawasaki-zzr250.webp",
+   "author": "Glenn J. Mason from Edinburgh, Scotland",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZR_250.jpg"
   },
-  "registrations": 17,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -3056,9 +3283,15 @@
    "seatHeightMm": 780,
    "wheelbaseMm": 1430,
    "tankL": 18,
-   "topSpeedKmh": 242
+   "topSpeedKmh": 240
   },
   "registrations": 1620,
+  "photo": {
+   "file": "kawasaki-zzr600.webp",
+   "author": "Superlangzaam at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ZZ-R_600.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

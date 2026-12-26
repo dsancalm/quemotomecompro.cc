@@ -41,6 +41,12 @@
    "wheelbaseMm": 1690
   },
   "registrations": 4,
+  "photo": {
+   "file": "victory-jackpot.webp",
+   "author": "Jackpotscooter",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Victory_Jackpot_2010.png"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -84,13 +90,19 @@
   "specs": {
    "displacementCc": 1731,
    "cylinders": 2,
-   "powerKw": 70.4,
+   "powerKw": 66,
    "weightKg": 296,
    "wheelbaseMm": 1710,
    "topSpeedKmh": 193,
    "priceEur": 14997
   },
   "registrations": 8,
+  "photo": {
+   "file": "victory-vegas.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Victory_-_Vegas_Hight-Ball_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -120,6 +132,12 @@
    "wheelbaseMm": 1710
   },
   "registrations": 3,
+  "photo": {
+   "file": "victory-vegas8ball.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Victory_-_Vegas_8-Ball_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -147,6 +165,12 @@
    "priceEur": 27499
   },
   "registrations": 17,
+  "photo": {
+   "file": "victory-vision.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Victory_-_Arlen_Ness_Vision_Tour_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -1,9 +1,9 @@
 [
  {
-  "id": "royal-enfield-bullet-500-2018",
+  "id": "royal-enfield-bullet-500-2015",
   "brand": "Royal Enfield",
   "model": "Bullet 500",
-  "yearFrom": 2018,
+  "yearFrom": 2015,
   "yearTo": 2021,
   "category": "classic",
   "fuel": "gasoline",
@@ -13,14 +13,21 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 20.3,
-   "weightKg": 195,
-   "wheelbaseMm": 1360,
+   "weightKg": 187,
+   "seatHeightMm": 800,
+   "wheelbaseMm": 1370,
    "co2GKm": 67,
    "consumptionL100Km": 2.9,
-   "topSpeedKmh": 128,
-   "priceEur": 5949
+   "topSpeedKmh": 132,
+   "priceEur": 5590
   },
-  "registrations": 42,
+  "registrations": 142,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -53,12 +60,16 @@
    "powerKw": 20.3,
    "weightKg": 187,
    "wheelbaseMm": 1370,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4,
    "topSpeedKmh": 132,
    "priceEur": 6450
   },
   "registrations": 44,
+  "photo": {
+   "file": "royalenfield-bulletelectra.webp",
+   "author": "Pinakpani",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Bullet_Electra_350,_pure_black_model_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -91,7 +102,7 @@
    "topSpeedKmh": 128,
    "priceEur": 6849
   },
-  "registrations": 32,
+  "registrations": 33,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -131,6 +142,12 @@
    "priceEur": 6985
   },
   "registrations": 360,
+  "photo": {
+   "file": "royalenfield-continentalgt.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT-pic1.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -185,7 +202,13 @@
    "topSpeedKmh": 164,
    "priceEur": 8799
   },
-  "registrations": 773,
+  "registrations": 850,
+  "photo": {
+   "file": "royalenfield-continentalgt650.webp",
+   "author": "Kiranpawar3210",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Continental_GT_650.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -233,7 +256,13 @@
    "topSpeedKmh": 127,
    "priceEur": 5949
   },
-  "registrations": 2051,
+  "registrations": 2144,
+  "photo": {
+   "file": "royalenfield-himalayan.webp",
+   "author": "John Wilson",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Royal_Enfield_Himalayan_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -283,7 +312,13 @@
    "topSpeedKmh": 164,
    "priceEur": 7849
   },
-  "registrations": 1806,
+  "registrations": 1948,
+  "photo": {
+   "file": "royalenfield-interceptor650.webp",
+   "author": "Mojmir Churavy",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Enfield_Interceptor_650_Jinonice_A.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

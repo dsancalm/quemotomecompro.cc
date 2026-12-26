@@ -22,6 +22,12 @@
    "priceEur": 18999
   },
   "registrations": 133,
+  "photo": {
+   "file": "ktm-1190rc8.webp",
+   "author": "Banan van Dyk",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_RC8_1190.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -54,12 +60,16 @@
    "powerKw": 125,
    "weightKg": 190,
    "wheelbaseMm": 1410,
-   "co2GKm": 118,
-   "consumptionL100Km": 5.1,
    "topSpeedKmh": 287,
    "priceEur": 18999
   },
   "registrations": 88,
+  "photo": {
+   "file": "ktm-1190rc8r.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1190_RC8_R_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -84,12 +94,17 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 5,
    "weightKg": 110,
    "wheelbaseMm": 1470,
    "topSpeedKmh": 75
   },
   "registrations": 27,
+  "photo": {
+   "file": "ktm-125exc.webp",
+   "author": "Alex.calugaru09",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_125_EXC.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -109,11 +124,16 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 13,
    "weightKg": 118,
    "wheelbaseMm": 1470
   },
   "registrations": 37,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -137,6 +157,12 @@
    "wheelbaseMm": 1470
   },
   "registrations": 37,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -146,10 +172,10 @@
   ]
  },
  {
-  "id": "ktm-250-exc-2008",
+  "id": "ktm-250-exc-2007",
   "brand": "KTM",
   "model": "250 EXC",
-  "yearFrom": 2008,
+  "yearFrom": 2007,
   "yearTo": 2011,
   "category": "enduro",
   "fuel": "gasoline",
@@ -161,7 +187,13 @@
    "topSpeedKmh": 90,
    "priceEur": 8580
   },
-  "registrations": 54,
+  "registrations": 72,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -185,6 +217,12 @@
    "wheelbaseMm": 1470
   },
   "registrations": 34,
+  "photo": {
+   "file": "ktm-250excf.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -210,6 +248,12 @@
    "priceEur": 9599
   },
   "registrations": 41,
+  "photo": {
+   "file": "ktm-250excf.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -219,10 +263,10 @@
   ]
  },
  {
-  "id": "ktm-300-exc-2007",
+  "id": "ktm-300-exc-2006",
   "brand": "KTM",
   "model": "300 EXC",
-  "yearFrom": 2007,
+  "yearFrom": 2006,
   "yearTo": 2011,
   "category": "enduro",
   "fuel": "gasoline",
@@ -236,7 +280,7 @@
    "topSpeedKmh": 95,
    "priceEur": 9249
   },
-  "registrations": 182,
+  "registrations": 190,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -336,7 +380,7 @@
    "powerKw": 25,
    "weightKg": 157,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 130
+   "topSpeedKmh": 125
   },
   "registrations": 7,
   "sources": [
@@ -363,7 +407,7 @@
    "powerKw": 25,
    "weightKg": 167,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 180
+   "topSpeedKmh": 130
   },
   "registrations": 44,
   "sources": [
@@ -384,17 +428,17 @@
   "brand": "KTM",
   "model": "450 EXC",
   "yearFrom": 2002,
-  "yearTo": 2008,
+  "yearTo": 2007,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 448,
    "cylinders": 1,
-   "weightKg": 122,
+   "weightKg": 123,
    "wheelbaseMm": 1470,
    "topSpeedKmh": 93
   },
-  "registrations": 355,
+  "registrations": 316,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -404,10 +448,10 @@
   ]
  },
  {
-  "id": "ktm-450-exc-2009",
+  "id": "ktm-450-exc-2008",
   "brand": "KTM",
   "model": "450 EXC",
-  "yearFrom": 2009,
+  "yearFrom": 2008,
   "yearTo": 2010,
   "category": "enduro",
   "fuel": "gasoline",
@@ -419,7 +463,7 @@
    "topSpeedKmh": 95,
    "priceEur": 9949
   },
-  "registrations": 167,
+  "registrations": 205,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -463,7 +507,6 @@
   "specs": {
    "displacementCc": 510,
    "cylinders": 1,
-   "powerKw": 13,
    "weightKg": 127,
    "wheelbaseMm": 1470
   },
@@ -578,6 +621,30 @@
   ]
  },
  {
+  "id": "ktm-620-super-competition-2001",
+  "brand": "KTM",
+  "model": "620 Super Competition",
+  "yearFrom": 2001,
+  "yearTo": 2004,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 609,
+   "cylinders": 1,
+   "powerKw": 28,
+   "weightKg": 130,
+   "wheelbaseMm": 1480
+  },
+  "registrations": 13,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "ktm-625-smc-2005",
   "brand": "KTM",
   "model": "625 SMC",
@@ -641,6 +708,12 @@
    "topSpeedKmh": 152
   },
   "registrations": 12,
+  "photo": {
+   "file": "ktm-640adventure.webp",
+   "author": "Loadedagain",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2002_KTM_640_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -665,6 +738,12 @@
    "wheelbaseMm": 1520
   },
   "registrations": 43,
+  "photo": {
+   "file": "ktm-640adventure.webp",
+   "author": "Loadedagain",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2002_KTM_640_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -695,6 +774,12 @@
    "topSpeedKmh": 144
   },
   "registrations": 128,
+  "photo": {
+   "file": "ktm-640lc4.webp",
+   "author": "MKFI",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_640_LC4_Enduro_Kotka_2013.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -729,6 +814,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 5,
+  "photo": {
+   "file": "ktm-640lc4supermoto.webp",
+   "author": "Stahlkocher",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_640_LC4_SuperMoto.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -754,6 +845,12 @@
    "topSpeedKmh": 164
   },
   "registrations": 70,
+  "photo": {
+   "file": "ktm-640lc4supermoto.webp",
+   "author": "Stahlkocher",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_640_LC4_SuperMoto.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -801,6 +898,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 13,
+  "photo": {
+   "file": "ktm-660smc.webp",
+   "author": "Sudopeople",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_660_SMC.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -851,6 +954,12 @@
    "priceEur": 8998
   },
   "registrations": 153,
+  "photo": {
+   "file": "ktm-690duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_Duke.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -878,6 +987,12 @@
    "priceEur": 10000
   },
   "registrations": 106,
+  "photo": {
+   "file": "ktm-690enduro.webp",
+   "author": "[Richard Linnander]",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_690_Enduro.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -905,12 +1020,16 @@
    "powerKw": 46,
    "weightKg": 150,
    "wheelbaseMm": 1480,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 180,
    "priceEur": 9449
   },
   "registrations": 101,
+  "photo": {
+   "file": "ktm-690smc.webp",
+   "author": "DarkVortex073",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kevin_Gabriel_Harslems_KTM_SMC_R_690_2016.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -969,10 +1088,15 @@
    "dryWeightKg": 206,
    "seatHeightMm": 880,
    "wheelbaseMm": 1570,
-   "consumptionL100Km": 6.4,
    "topSpeedKmh": 210
   },
   "registrations": 238,
+  "photo": {
+   "file": "ktm-950adventure.webp",
+   "author": "Cowgirlonline",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_950_ADVENTURE_2004.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1082,6 +1206,12 @@
    "topSpeedKmh": 210
   },
   "registrations": 265,
+  "photo": {
+   "file": "ktm-990adventure.webp",
+   "author": "F Dekkers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1110,7 +1240,7 @@
   "brand": "KTM",
   "model": "990 Adventure",
   "yearFrom": 2009,
-  "yearTo": 2015,
+  "yearTo": 2011,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -1119,25 +1249,20 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 85,
-   "torqueNm": 100,
+   "powerKw": 78,
    "weightKg": 220,
-   "dryWeightKg": 209,
-   "seatHeightMm": 860,
    "wheelbaseMm": 1590,
-   "tankL": 19.5,
-   "co2GKm": 114,
-   "consumptionL100Km": 4.9,
-   "topSpeedKmh": 220,
+   "topSpeedKmh": 210,
    "priceEur": 15500
   },
-  "registrations": 246,
+  "registrations": 176,
+  "photo": {
+   "file": "ktm-990adventure.webp",
+   "author": "F Dekkers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
+  },
   "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1184,6 +1309,12 @@
    "priceEur": 11690
   },
   "registrations": 628,
+  "photo": {
+   "file": "ktm-990superduke.webp",
+   "author": "This illustration was made by DaiFh . Please credit : DaiFh / Wikimedia Commons Feedback welcome on my french Wp account",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Super_Duke.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1315,145 +1446,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ktm/990-supermoto-t",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-450-2004",
-  "brand": "KTM",
-  "model": "Husaberg FE 450",
-  "yearFrom": 2004,
-  "yearTo": 2005,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 135,
-   "wheelbaseMm": 1520
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-450-2006",
-  "brand": "KTM",
-  "model": "Husaberg FE 450",
-  "yearFrom": 2006,
-  "yearTo": 2008,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 128,
-   "wheelbaseMm": 1520
-  },
-  "registrations": 30,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-550-2004",
-  "brand": "KTM",
-  "model": "Husaberg FE 550",
-  "yearFrom": 2004,
-  "yearTo": 2005,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 550,
-   "cylinders": 1,
-   "weightKg": 135,
-   "wheelbaseMm": 1520
-  },
-  "registrations": 21,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-550-2006",
-  "brand": "KTM",
-  "model": "Husaberg FE 550",
-  "yearFrom": 2006,
-  "yearTo": 2010,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 550,
-   "cylinders": 1,
-   "weightKg": 128,
-   "wheelbaseMm": 1520
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-650-2004",
-  "brand": "KTM",
-  "model": "Husaberg FE 650",
-  "yearFrom": 2004,
-  "yearTo": 2005,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 644,
-   "cylinders": 1,
-   "weightKg": 135,
-   "wheelbaseMm": 1520
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husaberg-fe-650-2006",
-  "brand": "KTM",
-  "model": "Husaberg FE 650",
-  "yearFrom": 2006,
-  "yearTo": 2009,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 628,
-   "cylinders": 1,
-   "weightKg": 128,
-   "wheelbaseMm": 1520,
-   "topSpeedKmh": 145
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  }

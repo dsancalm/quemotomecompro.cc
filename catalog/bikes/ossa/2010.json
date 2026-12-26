@@ -15,6 +15,12 @@
    "priceEur": 7512
   },
   "registrations": 3,
+  "photo": {
+   "file": "ossa-tr280i.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ossa_TR280i_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -39,6 +45,12 @@
    "consumptionL100Km": 2.9
   },
   "registrations": 14,
+  "photo": {
+   "file": "ossa-tr280i.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ossa_TR280i_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

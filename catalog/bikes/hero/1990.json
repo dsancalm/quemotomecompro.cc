@@ -14,6 +14,12 @@
    "dryWeightKg": 138,
    "seatHeightMm": 805
   },
+  "photo": {
+   "file": "hero-hondacbz.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_CBZ_1999_Blue1.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda CBZ Series",
@@ -35,6 +41,12 @@
    "torqueNm": 8.1,
    "weightKg": 110,
    "seatHeightMm": 785
+  },
+  "photo": {
+   "file": "hero-splendor.webp",
+   "author": "Larry Tomlinson",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Splendor_2007.jpg"
   },
   "sources": [
    {

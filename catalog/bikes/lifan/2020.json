@@ -1,0 +1,22 @@
+[
+ {
+  "id": "lifan-e4-2021",
+  "brand": "Lifan",
+  "model": "E4",
+  "yearFrom": 2021,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1308,
+   "rangeKm": 60
+  },
+  "registrations": 22,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ }
+]

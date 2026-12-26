@@ -13,6 +13,12 @@
    "dryWeightKg": 138,
    "seatHeightMm": 805
   },
+  "photo": {
+   "file": "hero-hondaachiever.webp",
+   "author": "Praveen Jayaraj, Pj24 at English Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Hero_Honda_Achiever_1.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda Achiever Series",
@@ -34,6 +40,12 @@
    "torqueNm": 10.5,
    "dryWeightKg": 136,
    "seatHeightMm": 798
+  },
+  "photo": {
+   "file": "hero-hondaambition.webp",
+   "author": "Kamalesh Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Ambition_135_Left_Side_View.jpg"
   },
   "sources": [
    {
@@ -58,6 +70,12 @@
    "dryWeightKg": 142,
    "seatHeightMm": 805
   },
+  "photo": {
+   "file": "hero-hondacbzstar.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_CBZ_Star.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda CBZ Series",
@@ -81,6 +99,12 @@
    "dryWeightKg": 141,
    "seatHeightMm": 795
   },
+  "photo": {
+   "file": "hero-hondacbzxtreme.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_CBZ_Xtreme_2007_Model.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda CBZ Series",
@@ -102,6 +126,12 @@
    "cooling": "air",
    "seatHeightMm": 795,
    "tankL": 12.4
+  },
+  "photo": {
+   "file": "hero-hondahunk.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Hunk_2007_Model.jpg"
   },
   "sources": [
    {
@@ -126,6 +156,12 @@
    "dryWeightKg": 150,
    "seatHeightMm": 795
   },
+  "photo": {
+   "file": "hero-hondakarizma.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Karizma_2003_225cc.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda Karizma",
@@ -146,8 +182,7 @@
    "displacementCc": 223,
    "cooling": "air",
    "torqueNm": 19.7,
-   "tankL": 15,
-   "consumptionL100Km": 2.5
+   "tankL": 15
   },
   "sources": [
    {
@@ -192,6 +227,12 @@
    "dryWeightKg": 101,
    "tankL": 5
   },
+  "photo": {
+   "file": "hero-hondapleasure.webp",
+   "author": "Balaji Kasirajan",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Honda_Pleasure.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda Pleasure",
@@ -234,6 +275,12 @@
    "cooling": "air",
    "torqueNm": 8.1,
    "tankL": 12.8
+  },
+  "photo": {
+   "file": "hero-passion.webp",
+   "author": "User:GOPALGADHWAL",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_passion_pro_bike_2014-05-30_14-18.jpg"
   },
   "sources": [
    {

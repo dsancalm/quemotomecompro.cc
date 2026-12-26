@@ -17,7 +17,7 @@
    "topSpeedKmh": 80,
    "priceEur": 8241
   },
-  "registrations": 257,
+  "registrations": 277,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -41,7 +41,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 247,
-   "powerKw": 14,
    "weightKg": 88,
    "wheelbaseMm": 1310
   },
@@ -114,6 +113,12 @@
    "consumptionL100Km": 2.7
   },
   "registrations": 57,
+  "photo": {
+   "file": "montesa-cota4rt.webp",
+   "author": "m.caimary",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_COTA_4RT_TONI_BOU_2008.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -141,7 +146,13 @@
    "topSpeedKmh": 80,
    "priceEur": 7213
   },
-  "registrations": 830,
+  "registrations": 841,
+  "photo": {
+   "file": "montesa-cota4rt260.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_Cota_4RT_260_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -203,13 +214,14 @@
    "displacementCc": 298,
    "cylinders": 1,
    "weightKg": 80,
+   "seatHeightMm": 665,
    "wheelbaseMm": 1320,
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 80,
    "priceEur": 9700
   },
-  "registrations": 285,
+  "registrations": 327,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -220,6 +232,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/montesa/cota-4rt-301rr-2026",
+    "license": "Cita con enlace"
    }
   ]
  }

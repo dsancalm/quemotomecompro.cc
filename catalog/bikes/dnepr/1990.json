@@ -1,20 +1,20 @@
 [
  {
-  "id": "dnepr-mt-11-1990",
+  "id": "dnepr-11-1990",
   "brand": "Dnepr",
-  "model": "MT 11",
+  "model": "11",
   "yearFrom": 1990,
-  "yearTo": 1995,
+  "yearTo": 1994,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 649,
    "cylinders": 2,
    "powerKw": 27,
-   "weightKg": 242,
-   "wheelbaseMm": 1510
+   "weightKg": 197,
+   "wheelbaseMm": 1500
   },
-  "registrations": 36,
+  "registrations": 12,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -24,10 +24,40 @@
   ]
  },
  {
-  "id": "dnepr-mt-11-1996",
+  "id": "dnepr-mt-11-1990",
   "brand": "Dnepr",
   "model": "MT 11",
-  "yearFrom": 1996,
+  "yearFrom": 1990,
+  "yearTo": 1992,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 650,
+   "cylinders": 2,
+   "powerKw": 27,
+   "weightKg": 242,
+   "wheelbaseMm": 1510
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "dnepr-mt11.webp",
+   "author": "Jan Kameníček",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dnepr_MT11_in_the_Po%C5%99e%C5%BEany_museum.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "dnepr-mt-11-1993",
+  "brand": "Dnepr",
+  "model": "MT 11",
+  "yearFrom": 1993,
   "yearTo": 1999,
   "category": "classic",
   "fuel": "gasoline",
@@ -38,7 +68,13 @@
    "weightKg": 242,
    "wheelbaseMm": 1510
   },
-  "registrations": 8,
+  "registrations": 37,
+  "photo": {
+   "file": "dnepr-mt11.webp",
+   "author": "Jan Kameníček",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dnepr_MT11_in_the_Po%C5%99e%C5%BEany_museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -62,7 +98,7 @@
    "weightKg": 362,
    "wheelbaseMm": 1510
   },
-  "registrations": 32,
+  "registrations": 34,
   "sources": [
    {
     "name": "RDW Open Data",

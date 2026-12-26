@@ -10,7 +10,7 @@
    "wheelbaseMm": 1340,
    "rangeKm": 90
   },
-  "registrations": 172,
+  "registrations": 218,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -24,7 +24,7 @@
   "brand": "Sunra",
   "model": "Miku Super",
   "yearFrom": 2021,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "scooter",
   "fuel": "electric",
   "specs": {
@@ -33,7 +33,7 @@
    "topSpeedKmh": 80,
    "priceEur": 5263
   },
-  "registrations": 118,
+  "registrations": 144,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -57,11 +57,11 @@
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1230,
-   "rangeKm": 40,
+   "rangeKm": 98,
    "topSpeedKmh": 80,
    "priceEur": 3599
   },
-  "registrations": 213,
+  "registrations": 256,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

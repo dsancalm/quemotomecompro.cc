@@ -10,11 +10,17 @@
   "specs": {
    "displacementCc": 494,
    "cylinders": 1,
-   "powerKw": 25,
+   "powerKw": 20,
    "weightKg": 165,
    "wheelbaseMm": 1350
   },
   "registrations": 8,
+  "photo": {
+   "file": "mz-500r.webp",
+   "author": "Verein der Freunde und Förderer der Wehrtechnischen Studiensammlung Koblenz e. V.",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_500_RA_in_Wehrtechnische_Studiensammlung_Koblenz-Archiv-Siegfried-Mueller.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -43,6 +49,12 @@
    "wheelbaseMm": 1530
   },
   "registrations": 12,
+  "photo": {
+   "file": "mz-baghira.webp",
+   "author": "Markscheider",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_Baghira_Enduro.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -67,12 +79,18 @@
   "specs": {
    "displacementCc": 143,
    "cylinders": 1,
-   "powerKw": 11,
+   "powerKw": 10,
    "weightKg": 121,
    "wheelbaseMm": 1290,
    "topSpeedKmh": 105
   },
   "registrations": 3,
+  "photo": {
+   "file": "mz-etz150.webp",
+   "author": "Kamil Tomczak",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_ETZ_150_1990.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -92,11 +110,17 @@
   "specs": {
    "displacementCc": 243,
    "cylinders": 1,
-   "powerKw": 15.4,
+   "powerKw": 15,
    "weightKg": 150,
    "wheelbaseMm": 1340
   },
   "registrations": 59,
+  "photo": {
+   "file": "mz-etz251.webp",
+   "author": "Ch vik",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_ETZ_251,_Bj._1991.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -121,6 +145,12 @@
    "wheelbaseMm": 1320
   },
   "registrations": 14,
+  "photo": {
+   "file": "mz-etz301.webp",
+   "author": "Bilderguru22",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:110424_03_MZ_ETZ301.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -145,6 +175,12 @@
    "wheelbaseMm": 1420
   },
   "registrations": 79,
+  "photo": {
+   "file": "mz-skorpionsport.webp",
+   "author": "elenchos from Seattle, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_Skorpion_Sport.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

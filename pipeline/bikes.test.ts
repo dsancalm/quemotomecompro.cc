@@ -217,6 +217,35 @@ describe('toBikes', () => {
     expect(bikes[0]).toMatchObject({ registrations: 200 });
   });
 
+  it('no abre otra ficha para un motor que contradice el nombre', () => {
+    const versys = { model: 'VERSYS 650', displacementCc: 649 };
+    const bikes = toBikes(
+      {
+        dgt: [
+          row(versys),
+          row({ ...versys, displacementCc: 1043, units: 8 }),
+          row({ ...versys, displacementCc: 325, units: 8 }),
+        ],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bikes.map(({ specs }) => specs.displacementCc)).toEqual([649]);
+  });
+
+  it('deja vacío un dato que se ha comprobado erróneo', () => {
+    const tracer = { brand: 'YAMAHA', model: 'MT09', year: 2015 };
+    const [bike] = toBikes(
+      {
+        dgt: [row({ ...tracer, displacementCc: 847, weightKg: 210 })],
+        rdw: [],
+      },
+      [],
+    );
+    expect(bike?.id).toBe('yamaha-mt-09-2015');
+    expect(bike?.specs).not.toHaveProperty('weightKg');
+  });
+
   it('no publica una moto sin nombre ni una ficha sin datos', () => {
     const rows = [row({ model: 'N/A' }), row({ model: '---' })];
     const empty = article({ names: ['Bajaj Kub'], brand: 'Bajaj', specs: {} });

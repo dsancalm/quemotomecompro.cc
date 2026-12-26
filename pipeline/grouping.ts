@@ -21,8 +21,10 @@ export interface Model {
   rows: (Observation & { registry: Registry })[];
 }
 
-/** El grupo Piaggio matricula con su nombre motos de sus otras marcas. */
-const GROUP_BRAND = /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi) (?=.)/i;
+/** Un grupo matricula con su nombre motos de sus otras marcas. */
+const GROUPS = new Set(['Piaggio', 'KTM', 'Keeway', 'Ural']);
+const GROUP_BRAND =
+  /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi|Husaberg|Husqvarna|Morbidelli|Benelli|Ariic|Dnepr) (?=.)/i;
 
 function resolve({ brand: raw, model, year }: Observation) {
   const brand = canonicalBrand(raw);
@@ -33,7 +35,7 @@ function resolve({ brand: raw, model, year }: Observation) {
     return undefined;
   if (NOT_A_MOTORCYCLE.test(`${brand} ${found}`)) return undefined;
   const [prefix, member] =
-    (brand === 'Piaggio' && resolved.name.match(GROUP_BRAND)) || [];
+    (GROUPS.has(brand) && resolved.name.match(GROUP_BRAND)) || [];
   if (!prefix || !member) return { brand, ...resolved };
   const name = resolved.name.slice(prefix.length);
   return { ...resolved, brand: canonicalBrand(member) ?? brand, name };
@@ -90,8 +92,9 @@ function moveRows(
   }
 }
 
-const isSoldIn = ({ rows }: Model, year: number) =>
-  rows.some((row) => Math.abs(row.year - year) <= 1);
+/** El nombre corto y el completo de una moto llevan el mismo motor y se venden a la vez. */
+const SAME_CC = 0.015;
+const MAX_YEARS_APART = 3;
 
 /** «Vespa GTS» con 278 cc es la «Vespa GTS 300» que otras filas sí nombran entera. */
 function moveToSized(models: Map<string, Model>): void {
@@ -99,17 +102,22 @@ function moveToSized(models: Map<string, Model>): void {
     [...models.values()].filter(({ name }) => familyName(name) !== name),
     ({ brand, name }) => modelKey(brand, familyName(name)),
   );
-  const nominal = ({ name }: Model) => Number(name.match(/\d+/g)?.at(-1));
+  // Las filas propias de cada una, antes de mover ninguna.
+  const own = new Map([...models.values()].map((m) => [m, [...m.rows]]));
   moveRows(models, (key, model, { year, displacementCc: cc = 0 }) =>
-    (sized.get(key) ?? [])
-      .filter(
+    sized
+      .get(key)
+      ?.find(
         (sibling) =>
           sibling !== model &&
-          isNominal(nominal(sibling), cc) &&
-          isSoldIn(sibling, year),
-      )
-      .sort((a, b) => Math.abs(nominal(a) - cc) - Math.abs(nominal(b) - cc))
-      .at(0),
+          own
+            .get(sibling)
+            ?.some(
+              (row) =>
+                Math.abs(row.year - year) <= MAX_YEARS_APART &&
+                Math.abs((row.displacementCc ?? 0) - cc) <= cc * SAME_CC,
+            ),
+      ),
   );
 }
 

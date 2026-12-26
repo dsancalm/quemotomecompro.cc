@@ -19,7 +19,7 @@
    "topSpeedKmh": 88,
    "priceEur": 2699
   },
-  "registrations": 937,
+  "registrations": 1068,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -50,16 +50,22 @@
    "displacementCc": 124,
    "powerKw": 6.4,
    "weightKg": 107,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1265,
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 284,
+  "registrations": 306,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/avenis-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -86,7 +92,13 @@
    "topSpeedKmh": 132,
    "priceEur": 8699
   },
-  "registrations": 670,
+  "registrations": 821,
+  "photo": {
+   "file": "suzuki-burgman400.webp",
+   "author": "Gunnar Richter Namenlos.net",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Burgman_400.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -115,13 +127,19 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 6.3,
+   "powerKw": 6.1,
    "weightKg": 112,
    "wheelbaseMm": 1290,
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 1208,
+  "registrations": 1590,
+  "photo": {
+   "file": "suzuki-burgmanstreet125ex.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -149,7 +167,7 @@
    "topSpeedKmh": 139,
    "priceEur": 9699
   },
-  "registrations": 280,
+  "registrations": 349,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -169,6 +187,7 @@
   "model": "GSX-8S / GSX-8R",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 776,
@@ -178,10 +197,10 @@
    "wheelbaseMm": 1465,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 215,
+   "topSpeedKmh": 210,
    "priceEur": 9699
   },
-  "registrations": 2182,
+  "registrations": 2422,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -211,10 +230,16 @@
    "wheelbaseMm": 1470,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 215,
+   "topSpeedKmh": 210,
    "priceEur": 10699
   },
-  "registrations": 178,
+  "registrations": 201,
+  "photo": {
+   "file": "suzuki-gsx8t.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-8T_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -249,7 +274,7 @@
    "topSpeedKmh": 295,
    "priceEur": 21599
   },
-  "registrations": 44,
+  "registrations": 47,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -288,7 +313,13 @@
    "topSpeedKmh": 240,
    "priceEur": 16099
   },
-  "registrations": 852,
+  "registrations": 995,
+  "photo": {
+   "file": "suzuki-gsxs1000gt.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-S1000GT_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -327,7 +358,13 @@
    "topSpeedKmh": 215,
    "priceEur": 18100
   },
-  "registrations": 584,
+  "registrations": 673,
+  "photo": {
+   "file": "suzuki-gsxs1000gx.webp",
+   "author": "BernardVisagie",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-S1000GX_-_Side_View.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -366,7 +403,7 @@
    "topSpeedKmh": 210,
    "priceEur": 10999
   },
-  "registrations": 464,
+  "registrations": 516,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -398,13 +435,20 @@
    "cylinders": 2,
    "powerKw": 54,
    "weightKg": 211,
-   "wheelbaseMm": 1450,
+   "seatHeightMm": 795,
+   "wheelbaseMm": 1445,
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 190,
    "priceEur": 9399
   },
-  "registrations": 287,
+  "registrations": 344,
+  "photo": {
+   "file": "suzuki-sv7gx.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_SV-7_GX_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -415,6 +459,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/sv-7gx",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -444,7 +493,13 @@
    "topSpeedKmh": 205,
    "priceEur": 15900
   },
-  "registrations": 2466,
+  "registrations": 2639,
+  "photo": {
+   "file": "suzuki-vstrom1050.webp",
+   "author": "ShunyaIshiwatari",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1050.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -495,6 +550,12 @@
    "priceEur": 12399
   },
   "registrations": 561,
+  "photo": {
+   "file": "suzuki-vstrom800.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -542,14 +603,20 @@
    "weightKg": 223,
    "dryWeightKg": 223,
    "seatHeightMm": 855,
-   "wheelbaseMm": 1520,
+   "wheelbaseMm": 1515,
    "tankL": 20,
    "co2GKm": 104,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 192,
    "priceEur": 11699
   },
-  "registrations": 2086,
+  "registrations": 2420,
+  "photo": {
+   "file": "suzuki-vstrom800.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(2).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

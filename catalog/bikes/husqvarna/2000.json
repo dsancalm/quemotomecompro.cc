@@ -55,7 +55,7 @@
   "specs": {
    "displacementCc": 250,
    "cylinders": 1,
-   "powerKw": 24,
+   "powerKw": 23,
    "weightKg": 132,
    "wheelbaseMm": 1460
   },
@@ -154,30 +154,6 @@
    "wheelbaseMm": 1460
   },
   "registrations": 21,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-sm-125-2007",
-  "brand": "Husqvarna",
-  "model": "SM 125",
-  "yearFrom": 2007,
-  "yearTo": 2011,
-  "category": "supermoto",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "powerKw": 9,
-   "weightKg": 118,
-   "wheelbaseMm": 1460
-  },
-  "registrations": 4,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -304,7 +280,7 @@
    "powerKw": 39,
    "weightKg": 149,
    "wheelbaseMm": 1490,
-   "topSpeedKmh": 158
+   "topSpeedKmh": 145
   },
   "registrations": 51,
   "sources": [
@@ -511,30 +487,6 @@
   ]
  },
  {
-  "id": "husqvarna-te-510-2005",
-  "brand": "Husqvarna",
-  "model": "TE 510",
-  "yearFrom": 2005,
-  "yearTo": 2006,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 501,
-   "cylinders": 1,
-   "powerKw": 40,
-   "weightKg": 129,
-   "wheelbaseMm": 1470
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "husqvarna-te-510-2007",
   "brand": "Husqvarna",
   "model": "TE 510",
@@ -598,36 +550,6 @@
   },
   "registrations": 9,
   "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "husqvarna-wr-125-2007",
-  "brand": "Husqvarna",
-  "model": "WR 125",
-  "yearFrom": 2007,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "powerKw": 4,
-   "weightKg": 106,
-   "wheelbaseMm": 1470,
-   "priceEur": 5999
-  },
-  "registrations": 11,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",

@@ -73,29 +73,6 @@
   ]
  },
  {
-  "id": "mh-mh7-naked-125-2014",
-  "brand": "MH",
-  "model": "MH7 Naked 125",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 123,
-   "powerKw": 7.5,
-   "weightKg": 130,
-   "wheelbaseMm": 1310
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "mh-mh7-naked-125-2016",
   "brand": "MH",
   "model": "MH7 Naked 125",
@@ -123,7 +100,7 @@
   "brand": "MH",
   "model": "MHX 125",
   "yearFrom": 2018,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -132,7 +109,7 @@
    "weightKg": 132,
    "wheelbaseMm": 1405
   },
-  "registrations": 45,
+  "registrations": 46,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -201,7 +178,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1310
   },
-  "registrations": 151,
+  "registrations": 153,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -246,7 +223,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1310
   },
-  "registrations": 220,
+  "registrations": 239,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -339,7 +316,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1310
   },
-  "registrations": 51,
+  "registrations": 52,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

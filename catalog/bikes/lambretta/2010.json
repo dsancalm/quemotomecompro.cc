@@ -72,6 +72,12 @@
    "finalDrive": "belt",
    "seatHeightMm": 770
   },
+  "photo": {
+   "file": "lambretta-vspecial.webp",
+   "author": "Kenneth Lee",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Lambretta_V-Special.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Lambretta V-Special",
@@ -116,7 +122,7 @@
   "specs": {
    "displacementCc": 169,
    "cylinders": 1,
-   "powerKw": 9,
+   "powerKw": 8.8,
    "weightKg": 134,
    "wheelbaseMm": 1340,
    "co2GKm": 68,
@@ -124,7 +130,7 @@
    "topSpeedKmh": 100,
    "priceEur": 3899
   },
-  "registrations": 65,
+  "registrations": 68,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

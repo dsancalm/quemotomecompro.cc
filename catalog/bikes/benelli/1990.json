@@ -14,6 +14,12 @@
    "wheelbaseMm": 1460
   },
   "registrations": 5,
+  "photo": {
+   "file": "benelli-900sei.webp",
+   "author": "Triple-green",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_900_Sei_(35813579374).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -32,6 +38,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 50
+  },
+  "photo": {
+   "file": "benelli-pepe.webp",
+   "author": "Edna Winti",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Pepe_50.jpg"
   },
   "sources": [
    {

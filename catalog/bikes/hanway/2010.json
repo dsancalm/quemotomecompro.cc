@@ -118,11 +118,15 @@
    "powerKw": 6.5,
    "weightKg": 111,
    "seatHeightMm": 720,
-   "wheelbaseMm": 1355,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9
+   "wheelbaseMm": 1355
   },
   "registrations": 677,
+  "photo": {
+   "file": "hanway-raw125.webp",
+   "author": "Luis García ( Zaqarbal )",
+   "license": "CC-BY-SA-3.0-ES",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanway_Raw125_motorcycle_in_Madrid_(Spain)_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -154,6 +158,12 @@
    "consumptionL100Km": 1.8
   },
   "registrations": 362,
+  "photo": {
+   "file": "hanway-raw125.webp",
+   "author": "Luis García ( Zaqarbal )",
+   "license": "CC-BY-SA-3.0-ES",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hanway_Raw125_motorcycle_in_Madrid_(Spain)_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -179,9 +189,7 @@
    "displacementCc": 124,
    "powerKw": 6.5,
    "weightKg": 111,
-   "wheelbaseMm": 1320,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8
+   "wheelbaseMm": 1320
   },
   "registrations": 560,
   "sources": [

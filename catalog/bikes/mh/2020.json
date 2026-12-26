@@ -4,21 +4,27 @@
   "brand": "MH",
   "model": "Bogga 125",
   "yearFrom": 2022,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
    "powerKw": 6.8,
    "weightKg": 136,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1330
   },
-  "registrations": 233,
+  "registrations": 304,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mh-motorcycles/bogga-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -36,7 +42,7 @@
    "weightKg": 161,
    "wheelbaseMm": 1380
   },
-  "registrations": 49,
+  "registrations": 65,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -50,7 +56,7 @@
   "brand": "MH",
   "model": "RYX 125",
   "yearFrom": 2020,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -59,7 +65,7 @@
    "weightKg": 141,
    "wheelbaseMm": 1435
   },
-  "registrations": 159,
+  "registrations": 190,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -82,7 +88,7 @@
    "weightKg": 141,
    "wheelbaseMm": 1435
   },
-  "registrations": 18,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -106,7 +112,7 @@
    "seatHeightMm": 775,
    "wheelbaseMm": 1370
   },
-  "registrations": 1927,
+  "registrations": 2325,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -134,7 +140,7 @@
    "weightKg": 110,
    "wheelbaseMm": 1305
   },
-  "registrations": 47,
+  "registrations": 86,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -158,7 +164,7 @@
    "co2GKm": 75,
    "consumptionL100Km": 3.3
   },
-  "registrations": 139,
+  "registrations": 159,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -182,7 +188,7 @@
    "seatHeightMm": 775,
    "wheelbaseMm": 1343
   },
-  "registrations": 1607,
+  "registrations": 2053,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -209,7 +215,7 @@
    "weightKg": 158,
    "wheelbaseMm": 1322
   },
-  "registrations": 116,
+  "registrations": 168,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -219,10 +225,10 @@
   ]
  },
  {
-  "id": "mh-vrt-125-2024",
+  "id": "mh-vrt-125-2025",
   "brand": "MH",
   "model": "VRT 125",
-  "yearFrom": 2024,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "fuel": "gasoline",
   "specs": {
@@ -231,7 +237,7 @@
    "weightKg": 138,
    "wheelbaseMm": 1350
   },
-  "registrations": 403,
+  "registrations": 580,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -253,7 +259,7 @@
    "weightKg": 160,
    "wheelbaseMm": 1370
   },
-  "registrations": 114,
+  "registrations": 139,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

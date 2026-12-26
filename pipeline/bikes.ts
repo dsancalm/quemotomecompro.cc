@@ -5,7 +5,8 @@ import {
   dataFor,
   indexArticles,
 } from './articles.ts';
-import { sameEngine, toGenerations } from './generations.ts';
+import { ERRATA } from './errata.ts';
+import { type Generation, sameEngine, toGenerations } from './generations.ts';
 import {
   groupModels,
   isNominal,
@@ -17,6 +18,9 @@ import { resolveModel, withoutBrand } from './names/models.ts';
 import { FIRST_YEAR, LAST_YEAR, type Observation } from './observations.ts';
 import { plausible } from './plausible.ts';
 import type { Article } from './sources/wikipedia.ts';
+
+const sum = (generations: Generation[]) =>
+  generations.reduce((total, { units }) => total + units, 0);
 
 /** Con menos matriculaciones, una denominación sin regla suele ser una errata o un ejemplar único. */
 const MIN_UNITS = { known: 3, unknown: 10 };
@@ -49,10 +53,47 @@ const slugify = (text: string) =>
 /** El registro neerlandés anota en las antiguas unas veces el peso en seco y otras el lleno. */
 const RELIABLE_WEIGHT = 2005;
 
+/** Con menos parte de las unidades, un motor que no cuadra con el nombre es una errata. */
+const ODD_ENGINE = 0.1;
+/** Lo que suma el conductor en un peso anotado con él encima. */
+const RIDER_KG = { min: 65, max: 90 };
+
+/** «Versys 650» con 1043 cc es otra moto mal escrita, y con 325 cc, la de un solo cilindro. */
+function withoutOddities(
+  name: string,
+  generations: Generation[],
+): Generation[] {
+  const nominal = Number(name.match(/\d{2,4}/)?.[0]);
+  const units = Map.groupBy(generations, (g) => g.measures.displacementCc ?? 0);
+  const [main = 0, most = []] =
+    [...units].sort(([, a], [, b]) => sum(b) - sum(a))[0] ?? [];
+  const isOdd = ({ measures, units }: Generation) => {
+    const cc = measures.displacementCc;
+    if (!cc || !main || units > sum(most) * ODD_ENGINE) return false;
+    const isHalf = Math.abs(cc * 2 - main) <= main * 0.015;
+    return isHalf || (isNominal(nominal, main) && !isNominal(nominal, cc));
+  };
+  const kept = generations.filter((generation) => !isOdd(generation));
+  return kept.map((generation) => {
+    const { weightKg = 0, displacementCc } = generation.measures;
+    const isRidden = kept.some(({ measures }) => {
+      const extra = weightKg - (measures.weightKg ?? Infinity);
+      return (
+        sameEngine(displacementCc, measures.displacementCc) &&
+        extra >= RIDER_KG.min &&
+        extra <= RIDER_KG.max
+      );
+    });
+    if (!isRidden || (displacementCc ?? 0) > 300) return generation;
+    const { weightKg: _, ...measures } = generation.measures;
+    return { ...generation, measures };
+  });
+}
+
 function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
   const minimum = model.known ? MIN_UNITS.known : MIN_UNITS.unknown;
   const articles = articlesFor(index, model);
-  return toGenerations(model.rows)
+  return withoutOddities(model.name, toGenerations(model.rows))
     .filter(({ units }) => units >= minimum)
     .map(({ yearFrom, yearTo, units, electric, measures }) => {
       const matching = dataFor({ yearFrom, yearTo, specs: measures }, articles);
@@ -79,15 +120,22 @@ function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
           Object.keys(match.specs).length ||
           (!model.category && match === categorized),
       );
+      const id = slugify(`${model.brand} ${model.name} ${yearFrom}`);
+      const specs = plausible(
+        { ...described, ...measures },
+        electric,
+        category,
+      );
+      for (const wrong of ERRATA[id] ?? []) delete specs[wrong];
       return {
-        id: slugify(`${model.brand} ${model.name} ${yearFrom}`),
+        id,
         brand: model.brand,
         model: model.name,
         yearFrom,
         yearTo,
         ...(category && { category }),
         fuel: electric ? 'electric' : 'gasoline',
-        specs: plausible({ ...described, ...measures }, electric, category),
+        specs,
         registrations: units,
         sources: [
           ...(registries.has('dgt') ? [DGT] : []),

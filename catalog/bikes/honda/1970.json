@@ -10,8 +10,13 @@
   "specs": {
    "displacementCc": 72,
    "cooling": "air",
-   "dryWeightKg": 82,
-   "consumptionL100Km": 1.4
+   "dryWeightKg": 82
+  },
+  "photo": {
+   "file": "honda-cd70.webp",
+   "author": "Danish47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_cd_70.jpg"
   },
   "sources": [
    {
@@ -35,8 +40,13 @@
    "torqueNm": 9.5,
    "weightKg": 105,
    "dryWeightKg": 95,
-   "seatHeightMm": 764,
-   "consumptionL100Km": 2.5
+   "seatHeightMm": 764
+  },
+  "photo": {
+   "file": "honda-cg125.webp",
+   "author": "SEDJRO SETONDJI",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CG125.jpg"
   },
   "sources": [
    {
@@ -61,6 +71,12 @@
    "dryWeightKg": 139,
    "tankL": 13
   },
+  "photo": {
+   "file": "honda-cm125.webp",
+   "author": "Ianaré Sévi",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Graffiti_and_Honda_CM125_Rue_Vian_Marseille_(cropped).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda CM125",
@@ -75,13 +91,18 @@
   "model": "MT50",
   "yearFrom": 1979,
   "yearTo": 2000,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49.6,
    "finalDrive": "chain",
    "dryWeightKg": 82,
    "tankL": 6.8
+  },
+  "photo": {
+   "file": "honda-mt50.webp",
+   "author": "Larsson99 at English Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_MT50.jpg"
   },
   "sources": [
    {
@@ -97,7 +118,6 @@
   "model": "PA50",
   "yearFrom": 1976,
   "yearTo": 1991,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -145,6 +165,12 @@
    "cooling": "air",
    "tankL": 7
   },
+  "photo": {
+   "file": "honda-xl185.webp",
+   "author": "Samihasib at English Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_XL185.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda XL185",
@@ -163,6 +189,12 @@
   "specs": {
    "displacementCc": 49,
    "cooling": "air"
+  },
+  "photo": {
+   "file": "honda-z50r.webp",
+   "author": "Stahlkocher",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Z50RD_vr_TCE.jpg"
   },
   "sources": [
    {

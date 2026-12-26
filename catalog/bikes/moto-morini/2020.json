@@ -18,7 +18,13 @@
    "topSpeedKmh": 150,
    "priceEur": 5341
   },
-  "registrations": 53,
+  "registrations": 85,
+  "photo": {
+   "file": "motomorini-alltrhike.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Morini_Alltrhike_450_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -51,7 +57,13 @@
    "topSpeedKmh": 175,
    "priceEur": 8474
   },
-  "registrations": 158,
+  "registrations": 226,
+  "photo": {
+   "file": "motomorini-calibro.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Morini_Calibro_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -81,7 +93,13 @@
    "co2GKm": 119,
    "consumptionL100Km": 5.2
   },
-  "registrations": 65,
+  "registrations": 124,
+  "photo": {
+   "file": "motomorini-seiemmezzo.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Moto_Morini_Seiemmezzo_6.5,_Aug_2026_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -91,10 +109,10 @@
   ]
  },
  {
-  "id": "moto-morini-seiemmezzo-scr-2023",
+  "id": "moto-morini-seiemmezzo-scr-2022",
   "brand": "Moto Morini",
   "model": "Seiemmezzo SCR",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
@@ -109,7 +127,7 @@
    "topSpeedKmh": 170,
    "priceEur": 7999
   },
-  "registrations": 169,
+  "registrations": 182,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -142,7 +160,7 @@
    "topSpeedKmh": 170,
    "priceEur": 6674
   },
-  "registrations": 98,
+  "registrations": 110,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -169,13 +187,20 @@
    "cylinders": 2,
    "powerKw": 95,
    "weightKg": 283,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1550,
    "co2GKm": 152,
    "consumptionL100Km": 6.6,
    "topSpeedKmh": 220,
    "priceEur": 11610
   },
-  "registrations": 192,
+  "registrations": 361,
+  "photo": {
+   "file": "motomorini-xcape1200.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Morini_X-Cape_1200_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -186,6 +211,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/moto-morini/x-cape-1200",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -212,7 +242,7 @@
    "topSpeedKmh": 170,
    "priceEur": 8958
   },
-  "registrations": 846,
+  "registrations": 975,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -250,7 +280,13 @@
    "topSpeedKmh": 170,
    "priceEur": 7774
   },
-  "registrations": 118,
+  "registrations": 196,
+  "photo": {
+   "file": "motomorini-xcape700.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Morini_X-Cape_700_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

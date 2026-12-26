@@ -14,6 +14,12 @@
    "rangeKm": 71
   },
   "registrations": 2371,
+  "photo": {
+   "file": "torrot-muvi.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torrot_Muvi_Executive_2017.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

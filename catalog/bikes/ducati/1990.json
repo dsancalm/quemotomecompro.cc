@@ -4,37 +4,6 @@
   "brand": "Ducati",
   "model": "400 SS",
   "yearFrom": 1992,
-  "yearTo": 1992,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 398,
-   "cylinders": 2,
-   "cooling": "air",
-   "finalDrive": "chain",
-   "powerKw": 33,
-   "weightKg": 192,
-   "wheelbaseMm": 1410
-  },
-  "registrations": 8,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): Ducati 400 Supersport",
-    "url": "https://fr.wikipedia.org/wiki/Ducati_400_Supersport",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ducati-400-ss-1993",
-  "brand": "Ducati",
-  "model": "400 SS",
-  "yearFrom": 1993,
   "yearTo": 1994,
   "category": "sport",
   "fuel": "gasoline",
@@ -50,7 +19,7 @@
    "wheelbaseMm": 1410,
    "tankL": 17.5
   },
-  "registrations": 8,
+  "registrations": 16,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -85,6 +54,12 @@
    "tankL": 17.5
   },
   "registrations": 137,
+  "photo": {
+   "file": "ducati-600ss.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_600_SS_arri%C3%A8re.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -132,7 +107,7 @@
   "brand": "Ducati",
   "model": "748",
   "yearFrom": 1995,
-  "yearTo": 1998,
+  "yearTo": 1999,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -147,44 +122,13 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1410
   },
-  "registrations": 270,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Ducati 748",
-    "url": "https://en.wikipedia.org/wiki/Ducati_748",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (fr): Ducati 748",
-    "url": "https://fr.wikipedia.org/wiki/Ducati_748",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "ducati-748-1999",
-  "brand": "Ducati",
-  "model": "748",
-  "yearFrom": 1999,
-  "yearTo": 2000,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 748,
-   "cylinders": 2,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 72,
-   "weightKg": 227,
-   "wheelbaseMm": 1410
+  "registrations": 327,
+  "photo": {
+   "file": "ducati-748.webp",
+   "author": "Céline from Paris, France",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_748.jpg"
   },
-  "registrations": 232,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -243,6 +187,12 @@
    "wheelbaseMm": 1420
   },
   "registrations": 6,
+  "photo": {
+   "file": "ducati-750f1.webp",
+   "author": "Chuck Schultz",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1986_Ducati_750_F1_Montjuich.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -291,6 +241,12 @@
    "wheelbaseMm": 1450
   },
   "registrations": 103,
+  "photo": {
+   "file": "ducati-750paso.webp",
+   "author": "HombreDHojalata",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:V_Retro_Auto%26Moto_Galicia,_Ducati_Paso_750,_1990.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -351,6 +307,12 @@
    "topSpeedKmh": 205
   },
   "registrations": 511,
+  "photo": {
+   "file": "ducati-750ss.webp",
+   "author": "Steffen Wolf",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_750_SS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -382,6 +344,12 @@
    "wheelbaseMm": 1400
   },
   "registrations": 32,
+  "photo": {
+   "file": "ducati-750ss.webp",
+   "author": "Steffen Wolf",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_750_SS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -414,6 +382,12 @@
    "wheelbaseMm": 1440
   },
   "registrations": 68,
+  "photo": {
+   "file": "ducati-851.webp",
+   "author": "Glachlan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_851.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -455,6 +429,12 @@
    "topSpeedKmh": 234
   },
   "registrations": 72,
+  "photo": {
+   "file": "ducati-851.webp",
+   "author": "Glachlan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_851.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -487,11 +467,17 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 80,
+   "powerKw": 71,
    "weightKg": 197,
    "wheelbaseMm": 1430
   },
   "registrations": 4,
+  "photo": {
+   "file": "ducati-888.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_888,_parked.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -525,6 +511,12 @@
    "topSpeedKmh": 233
   },
   "registrations": 79,
+  "photo": {
+   "file": "ducati-888.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_888,_parked.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -558,6 +550,12 @@
    "topSpeedKmh": 234
   },
   "registrations": 39,
+  "photo": {
+   "file": "ducati-888.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_888,_parked.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -587,6 +585,12 @@
    "wheelbaseMm": 1430
   },
   "registrations": 108,
+  "photo": {
+   "file": "ducati-888sp.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_888_SPO,_front_(Greenwich_2026).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -613,6 +617,12 @@
    "wheelbaseMm": 1450
   },
   "registrations": 53,
+  "photo": {
+   "file": "ducati-900ss.webp",
+   "author": "Maysy",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_900ss_Nuda_01.jpeg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -639,7 +649,7 @@
    "cylinders": 2,
    "cooling": "oil",
    "finalDrive": "chain",
-   "powerKw": 58,
+   "powerKw": 56,
    "weightKg": 190,
    "dryWeightKg": 183,
    "seatHeightMm": 810,
@@ -647,6 +657,12 @@
    "topSpeedKmh": 217
   },
   "registrations": 956,
+  "photo": {
+   "file": "ducati-900ss.webp",
+   "author": "Maysy",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1993_Ducati_900ss_Nuda_01.jpeg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -676,12 +692,18 @@
   "specs": {
    "displacementCc": 904,
    "cylinders": 2,
-   "powerKw": 66,
+   "powerKw": 57,
    "weightKg": 193,
    "wheelbaseMm": 1430,
-   "topSpeedKmh": 220
+   "topSpeedKmh": 217
   },
   "registrations": 16,
+  "photo": {
+   "file": "ducati-900superlight.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Ducati_900_Superlight_in_Speed_Yellow,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -706,6 +728,12 @@
    "wheelbaseMm": 1460
   },
   "registrations": 49,
+  "photo": {
+   "file": "ducati-906paso.webp",
+   "author": "LarRan at English Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_906_Paso_1989_pic_1.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -730,6 +758,12 @@
    "wheelbaseMm": 1490
   },
   "registrations": 76,
+  "photo": {
+   "file": "ducati-907ie.webp",
+   "author": "Craig Howell from San Carlos, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_907_ie.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -759,9 +793,15 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1410,
    "tankL": 17,
-   "topSpeedKmh": 260
+   "topSpeedKmh": 249
   },
   "registrations": 481,
+  "photo": {
+   "file": "ducati-916.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2016_-_Ducati_916_Senna_II_-_1997_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -802,6 +842,12 @@
    "topSpeedKmh": 270
   },
   "registrations": 23,
+  "photo": {
+   "file": "ducati-916sps.webp",
+   "author": "Ferdagio",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Ducati_916_SPS_Foggy_Rep.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -829,6 +875,12 @@
    "wheelbaseMm": 1410
   },
   "registrations": 117,
+  "photo": {
+   "file": "ducati-996.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_Ducati_996_The_Matrix_Reloaded_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -876,7 +928,7 @@
   "brand": "Ducati",
   "model": "Monster 600",
   "yearFrom": 1994,
-  "yearTo": 2003,
+  "yearTo": 2001,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -891,7 +943,7 @@
    "wheelbaseMm": 1430,
    "topSpeedKmh": 175
   },
-  "registrations": 1062,
+  "registrations": 1008,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -923,9 +975,15 @@
    "dryWeightKg": 176,
    "seatHeightMm": 770,
    "wheelbaseMm": 1430,
-   "topSpeedKmh": 185
+   "topSpeedKmh": 180
   },
-  "registrations": 270,
+  "registrations": 223,
+  "photo": {
+   "file": "ducati-monster750.webp",
+   "author": "George Arriola from Potrero Hill, San Francisco, CA, United States",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_750_Monster_Yellow.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -952,7 +1010,7 @@
    "cylinders": 2,
    "cooling": "oil",
    "finalDrive": "chain",
-   "powerKw": 57,
+   "powerKw": 55,
    "weightKg": 195,
    "dryWeightKg": 185,
    "seatHeightMm": 770,
@@ -960,7 +1018,13 @@
    "tankL": 18,
    "topSpeedKmh": 210
   },
-  "registrations": 908,
+  "registrations": 1035,
+  "photo": {
+   "file": "ducati-monster900.webp",
+   "author": "Chris Olszewski",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_900_1994_at_QGOMA,_Brisbane,_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -998,6 +1062,12 @@
    "topSpeedKmh": 215
   },
   "registrations": 248,
+  "photo": {
+   "file": "ducati-st2.webp",
+   "author": "Xeuzuex",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_st2.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1016,7 +1086,7 @@
   "brand": "Ducati",
   "model": "ST4",
   "yearFrom": 1999,
-  "yearTo": 1999,
+  "yearTo": 2001,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -1029,7 +1099,13 @@
    "wheelbaseMm": 1430,
    "topSpeedKmh": 240
   },
-  "registrations": 56,
+  "registrations": 117,
+  "photo": {
+   "file": "ducati-st4.webp",
+   "author": "Simone.lippi",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_ST4.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

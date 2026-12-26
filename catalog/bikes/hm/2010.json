@@ -56,9 +56,7 @@
   "specs": {
    "displacementCc": 449,
    "weightKg": 115,
-   "wheelbaseMm": 1492,
-   "co2GKm": 75,
-   "consumptionL100Km": 3.3
+   "wheelbaseMm": 1492
   },
   "registrations": 3,
   "sources": [

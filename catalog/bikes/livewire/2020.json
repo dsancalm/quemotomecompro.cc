@@ -13,7 +13,7 @@
    "topSpeedKmh": 177,
    "priceEur": 25389
   },
-  "registrations": 24,
+  "registrations": 25,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -36,12 +36,12 @@
   "category": "naked",
   "fuel": "electric",
   "specs": {
-   "wheelbaseMm": 1450,
+   "wheelbaseMm": 1445,
    "rangeKm": 122,
    "topSpeedKmh": 159,
    "priceEur": 19148
   },
-  "registrations": 11,
+  "registrations": 13,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -69,7 +69,13 @@
    "topSpeedKmh": 163,
    "priceEur": 18790
   },
-  "registrations": 18,
+  "registrations": 19,
+  "photo": {
+   "file": "livewire-s2delmar.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LiveWire_S2_Del_Mar_SMCO_66.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -97,7 +103,7 @@
    "topSpeedKmh": 159,
    "priceEur": 19753
   },
-  "registrations": 11,
+  "registrations": 12,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

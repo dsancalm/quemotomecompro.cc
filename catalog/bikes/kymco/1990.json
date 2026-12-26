@@ -10,6 +10,12 @@
   "specs": {
    "displacementCc": 50
   },
+  "photo": {
+   "file": "kymco-people.webp",
+   "author": "dhyasama",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_01.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Kymco People",
@@ -34,6 +40,12 @@
    "dryWeightKg": 137,
    "seatHeightMm": 801,
    "tankL": 13.5
+  },
+  "photo": {
+   "file": "kymco-quannon.webp",
+   "author": "uKER ( talk )",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Quannon.jpg"
   },
   "sources": [
    {

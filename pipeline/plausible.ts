@@ -42,12 +42,22 @@ const MAX_KW_PER_CC = 0.2;
 const MAX_SPEED = 320;
 const MIN_EUR_PER_CC = 6;
 const isPlausibleCo2 = (co2: number, cc: number) =>
-  co2 >= 25 + cc * 0.03 && co2 <= 65 + cc * 0.2;
+  co2 >= 25 + Math.min(cc, 750) * 0.07 && co2 <= 65 + cc * 0.2;
 
-/** Una enduro de 450 se homologa con 10 kW para pasar la prueba y se vende con 40. */
+/** Una enduro de 450 se homologa con 10 kW para pasar la prueba y se vende con 40. Las de calle de 600 dan menos por centímetro. */
 const OFF_ROAD = new Set(['enduro', 'cross', 'supermoto', 'trial']);
 const isRestricted = (category: Bike['category'], kw: number, cc: number) =>
-  OFF_ROAD.has(category ?? '') && cc >= 200 && kw < cc * 0.05;
+  OFF_ROAD.has(category ?? '')
+    ? cc >= 100 && kw < cc * (cc < 350 ? 0.06 : cc < 600 ? 0.05 : 0.04)
+    : cc >= 100 && cc <= 700 && kw < cc * 0.03;
+
+/** Con más peso, una enduro ligera lleva anotado al conductor. */
+const isRidden = (category: Bike['category'], kg: number, cc: number) =>
+  OFF_ROAD.has(category ?? '') &&
+  cc > 0 &&
+  cc <= 300 &&
+  kg > 150 &&
+  kg < Infinity;
 
 /** Sin los datos que el esquema no admite o que son erratas de la fuente. */
 export function plausible(
@@ -78,6 +88,7 @@ export function plausible(
   if (cc) {
     if (powerKw > cc * MAX_KW_PER_CC || isRestricted(category, powerKw, cc))
       delete specs.powerKw;
+    if (isRidden(category, weightKg, cc)) delete specs.weightKg;
     if (priceEur < cc * MIN_EUR_PER_CC) delete specs.priceEur;
     if (co2GKm && isPlausibleCo2(co2GKm, cc))
       specs.consumptionL100Km = Math.round(co2GKm * LITRES_PER_CO2 * 10) / 10;

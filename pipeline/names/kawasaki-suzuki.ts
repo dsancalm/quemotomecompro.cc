@@ -186,7 +186,7 @@ export const kawasakiSuzuki: ModelRules = {
     [/^GSX\W*S\W*(125|750|950|1000)/, 'GSX-S$1', 'naked'],
     [/^GSX ?800 ?T/, 'GSX-8T', 'classic'],
     // Ambas comparten denominación y los registros no las distinguen.
-    [/^GSX ?800/, 'GSX-8S / GSX-8R'],
+    [/^GSX ?800/, 'GSX-8S / GSX-8R', 'naked'],
     [/^GSR ?(600|750)/, 'GSR$1', 'naked'],
     [/^GSX ?1300 ?BK/, 'B-King', 'naked'],
     [/^GSX ?1300|^HAYABUSA|^WVA ?1(?!\d)|^A1\/72/, 'Hayabusa', 'sport'],

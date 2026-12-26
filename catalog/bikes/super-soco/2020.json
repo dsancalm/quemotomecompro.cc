@@ -1,9 +1,9 @@
 [
  {
-  "id": "super-soco-citi-2025",
+  "id": "super-soco-citi-2026",
   "brand": "Super Soco",
   "model": "Citi",
-  "yearFrom": 2025,
+  "yearFrom": 2026,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
@@ -11,7 +11,7 @@
    "wheelbaseMm": 1330,
    "rangeKm": 107
   },
-  "registrations": 144,
+  "registrations": 261,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -34,7 +34,13 @@
    "topSpeedKmh": 90,
    "priceEur": 4905
   },
-  "registrations": 812,
+  "registrations": 978,
+  "photo": {
+   "file": "supersoco-cpx.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Super_Soco_CPX.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,7 +68,7 @@
    "topSpeedKmh": 105,
    "priceEur": 4299
   },
-  "registrations": 40,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -86,9 +92,9 @@
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1330,
-   "rangeKm": 65
+   "rangeKm": 70
   },
-  "registrations": 72,
+  "registrations": 83,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -111,7 +117,7 @@
    "topSpeedKmh": 120,
    "priceEur": 6199
   },
-  "registrations": 38,
+  "registrations": 57,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -130,14 +136,20 @@
   "brand": "Super Soco",
   "model": "TC",
   "yearFrom": 2021,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1307,
    "rangeKm": 49
   },
-  "registrations": 56,
+  "registrations": 69,
+  "photo": {
+   "file": "supersoco-tc.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Super_Soco_TC.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -158,7 +170,13 @@
    "wheelbaseMm": 1347,
    "rangeKm": 92
   },
-  "registrations": 489,
+  "registrations": 672,
+  "photo": {
+   "file": "supersoco-tcmax.webp",
+   "author": "Sebleouf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_-_Super_Soco_TC_Max_(sept_2023).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -179,7 +197,7 @@
    "wheelbaseMm": 1320,
    "rangeKm": 50
   },
-  "registrations": 58,
+  "registrations": 61,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -200,7 +218,7 @@
    "wheelbaseMm": 1323,
    "rangeKm": 52
   },
-  "registrations": 44,
+  "registrations": 54,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

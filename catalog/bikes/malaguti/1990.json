@@ -9,6 +9,12 @@
   "specs": {
    "dryWeightKg": 120
   },
+  "photo": {
+   "file": "malaguti-ciak.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Ciak.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Malaguti Ciak",

@@ -1,4 +1,6 @@
 const ATTEMPTS = 12;
+/** Una conexión que se queda colgada no debe parar la actualización. */
+const TIMEOUT_MS = 120_000;
 
 /** Wikimedia pide un contacto en el User-Agent; sin él responde, pero más despacio. */
 const contact = process.env.CATALOG_CONTACT;
@@ -15,6 +17,7 @@ export async function get(url: string | URL): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const response = await fetch(url, {
       headers: { 'user-agent': USER_AGENT },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     }).catch((error: Error) => error);
     if (response instanceof Response && response.ok) return response;
 

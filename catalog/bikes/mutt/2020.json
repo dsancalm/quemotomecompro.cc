@@ -12,10 +12,10 @@
    "powerKw": 8.2,
    "weightKg": 127,
    "wheelbaseMm": 1295,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5
+   "co2GKm": 45,
+   "consumptionL100Km": 2
   },
-  "registrations": 100,
+  "registrations": 125,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -43,7 +43,7 @@
    "topSpeedKmh": 110,
    "priceEur": 5090
   },
-  "registrations": 33,
+  "registrations": 36,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +76,7 @@
    "topSpeedKmh": 105,
    "priceEur": 4850
   },
-  "registrations": 12,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,11 +104,18 @@
    "powerKw": 20,
    "weightKg": 166,
    "wheelbaseMm": 1360,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
    "topSpeedKmh": 129,
    "priceEur": 5850
   },
-  "registrations": 7,
+  "registrations": 9,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -121,7 +128,7 @@
   "brand": "Mutt",
   "model": "Fat Sabbath",
   "yearFrom": 2021,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -135,7 +142,7 @@
    "topSpeedKmh": 97,
    "priceEur": 4144
   },
-  "registrations": 57,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -196,12 +203,12 @@
    "powerKw": 8.2,
    "weightKg": 127,
    "wheelbaseMm": 1295,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5,
+   "co2GKm": 45,
+   "consumptionL100Km": 2,
    "topSpeedKmh": 97,
    "priceEur": 4089
   },
-  "registrations": 21,
+  "registrations": 24,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -234,7 +241,7 @@
    "topSpeedKmh": 110,
    "priceEur": 5090
   },
-  "registrations": 8,
+  "registrations": 9,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -285,7 +292,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.5,
+   "powerKw": 8.2,
    "weightKg": 127,
    "wheelbaseMm": 1295,
    "co2GKm": 57,
@@ -293,7 +300,7 @@
    "topSpeedKmh": 97,
    "priceEur": 4090
   },
-  "registrations": 46,
+  "registrations": 51,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -326,7 +333,7 @@
    "topSpeedKmh": 110,
    "priceEur": 5090
   },
-  "registrations": 15,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -359,7 +366,7 @@
    "topSpeedKmh": 97,
    "priceEur": 4352
   },
-  "registrations": 40,
+  "registrations": 50,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -378,7 +385,7 @@
   "brand": "Mutt",
   "model": "Mastiff",
   "yearFrom": 2021,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -392,7 +399,7 @@
    "topSpeedKmh": 110,
    "priceEur": 5090
   },
-  "registrations": 14,
+  "registrations": 15,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -411,7 +418,7 @@
   "brand": "Mutt",
   "model": "Mongrel",
   "yearFrom": 2021,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -425,7 +432,7 @@
    "topSpeedKmh": 110,
    "priceEur": 4990
   },
-  "registrations": 9,
+  "registrations": 10,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -502,13 +509,13 @@
   "brand": "Mutt",
   "model": "Razorback",
   "yearFrom": 2021,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.5,
+   "powerKw": 8.2,
    "weightKg": 125,
    "wheelbaseMm": 1432,
    "co2GKm": 50,
@@ -516,7 +523,7 @@
    "topSpeedKmh": 95,
    "priceEur": 3950
   },
-  "registrations": 32,
+  "registrations": 36,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

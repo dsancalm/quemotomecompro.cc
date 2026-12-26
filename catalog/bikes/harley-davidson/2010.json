@@ -4,7 +4,7 @@
   "brand": "Harley-Davidson",
   "model": "Blackline",
   "yearFrom": 2011,
-  "yearTo": 2011,
+  "yearTo": 2014,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -14,35 +14,9 @@
    "weightKg": 306,
    "wheelbaseMm": 1670,
    "topSpeedKmh": 185,
-   "priceEur": 20335
+   "priceEur": 20203
   },
-  "registrations": 27,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-blackline-2012",
-  "brand": "Harley-Davidson",
-  "model": "Blackline",
-  "yearFrom": 2012,
-  "yearTo": 2014,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 57,
-   "weightKg": 306,
-   "wheelbaseMm": 1670,
-   "topSpeedKmh": 185,
-   "priceEur": 19495
-  },
-  "registrations": 27,
+  "registrations": 54,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -70,7 +44,7 @@
    "topSpeedKmh": 190,
    "priceEur": 28200
   },
-  "registrations": 278,
+  "registrations": 286,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -105,6 +79,12 @@
    "priceEur": 24000
   },
   "registrations": 689,
+  "photo": {
+   "file": "harleydavidson-breakout.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Harley-Davidson_Breakout_117_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -143,6 +123,12 @@
    "priceEur": 25600
   },
   "registrations": 59,
+  "photo": {
+   "file": "harleydavidson-breakout.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Harley-Davidson_Breakout_117_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -222,8 +208,6 @@
    "powerKw": 72,
    "weightKg": 431,
    "wheelbaseMm": 1630,
-   "co2GKm": 149,
-   "consumptionL100Km": 6.5,
    "topSpeedKmh": 180,
    "priceEur": 46500
   },
@@ -358,7 +342,13 @@
    "topSpeedKmh": 175,
    "priceEur": 48900
   },
-  "registrations": 129,
+  "registrations": 131,
+  "photo": {
+   "file": "harleydavidson-cvoroadglide.webp",
+   "author": "User:Lightburst",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Harley-Davidson_CVO_Road_Glide_in_Red_Pepper_%26_Magnetic_Grey_With_Black_Hole.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -386,8 +376,6 @@
    "powerKw": 72,
    "weightKg": 439,
    "wheelbaseMm": 1630,
-   "co2GKm": 149,
-   "consumptionL100Km": 6.5,
    "topSpeedKmh": 185,
    "priceEur": 43194
   },
@@ -439,31 +427,6 @@
   ]
  },
  {
-  "id": "harley-davidson-cvo-softail-convertible-2010",
-  "brand": "Harley-Davidson",
-  "model": "CVO Softail Convertible",
-  "yearFrom": 2010,
-  "yearTo": 2010,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1801,
-   "cylinders": 2,
-   "powerKw": 58,
-   "weightKg": 348,
-   "wheelbaseMm": 1640,
-   "priceEur": 33895
-  },
-  "registrations": 11,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-cvo-softail-convertible-2011",
   "brand": "Harley-Davidson",
   "model": "CVO Softail Convertible",
@@ -474,7 +437,7 @@
   "specs": {
    "displacementCc": 1801,
    "cylinders": 2,
-   "powerKw": 67,
+   "powerKw": 65,
    "weightKg": 355,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 185,
@@ -494,38 +457,6 @@
   "brand": "Harley-Davidson",
   "model": "CVO Softail Deluxe",
   "yearFrom": 2014,
-  "yearTo": 2014,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1801,
-   "cylinders": 2,
-   "powerKw": 71,
-   "weightKg": 356,
-   "wheelbaseMm": 1630,
-   "co2GKm": 129,
-   "consumptionL100Km": 5.6,
-   "priceEur": 35000
-  },
-  "registrations": 8,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-cvo-softail-deluxe-2015",
-  "brand": "Harley-Davidson",
-  "model": "CVO Softail Deluxe",
-  "yearFrom": 2015,
   "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
@@ -535,12 +466,10 @@
    "powerKw": 67,
    "weightKg": 356,
    "wheelbaseMm": 1630,
-   "co2GKm": 129,
-   "consumptionL100Km": 5.6,
    "topSpeedKmh": 180,
    "priceEur": 35500
   },
-  "registrations": 12,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -565,7 +494,7 @@
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 78,
+   "powerKw": 75,
    "weightKg": 398,
    "wheelbaseMm": 1630,
    "co2GKm": 132,
@@ -606,38 +535,13 @@
    "topSpeedKmh": 175,
    "priceEur": 47500
   },
-  "registrations": 264,
+  "registrations": 266,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-dyna-2013",
-  "brand": "Harley-Davidson",
-  "model": "Dyna",
-  "yearFrom": 2013,
-  "yearTo": 2017,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1688,
-   "cylinders": 2,
-   "powerKw": 65,
-   "weightKg": 300,
-   "wheelbaseMm": 1630,
-   "priceEur": 17349
-  },
-  "registrations": 5,
-  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -656,7 +560,7 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 80,
+   "powerKw": 57,
    "weightKg": 309,
    "wheelbaseMm": 1640,
    "topSpeedKmh": 190,
@@ -664,90 +568,6 @@
   },
   "registrations": 9,
   "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-dyna-super-glide-custom-2010",
-  "brand": "Harley-Davidson",
-  "model": "Dyna Super Glide Custom",
-  "yearFrom": 2010,
-  "yearTo": 2010,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 59,
-   "weightKg": 310,
-   "wheelbaseMm": 1630,
-   "priceEur": 16295
-  },
-  "registrations": 31,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-dyna-super-glide-custom-2011",
-  "brand": "Harley-Davidson",
-  "model": "Dyna Super Glide Custom",
-  "yearFrom": 2011,
-  "yearTo": 2012,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1584,
-   "cylinders": 2,
-   "powerKw": 69,
-   "weightKg": 310,
-   "wheelbaseMm": 1630,
-   "topSpeedKmh": 190,
-   "priceEur": 16650
-  },
-  "registrations": 77,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-dyna-super-glide-custom-2013",
-  "brand": "Harley-Davidson",
-  "model": "Dyna Super Glide Custom",
-  "yearFrom": 2013,
-  "yearTo": 2015,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 62,
-   "weightKg": 310,
-   "wheelbaseMm": 1630,
-   "co2GKm": 127,
-   "consumptionL100Km": 5.5,
-   "topSpeedKmh": 190,
-   "priceEur": 17295
-  },
-  "registrations": 42,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -766,7 +586,7 @@
   "specs": {
    "displacementCc": 1585,
    "cylinders": 2,
-   "powerKw": 62,
+   "powerKw": 60,
    "weightKg": 413,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 170,
@@ -792,7 +612,7 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 413,
    "wheelbaseMm": 1630,
    "priceEur": 27036
@@ -902,7 +722,7 @@
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 75,
+   "powerKw": 66,
    "weightKg": 383,
    "wheelbaseMm": 1630,
    "co2GKm": 142,
@@ -935,7 +755,7 @@
   "specs": {
    "displacementCc": 1746,
    "cylinders": 2,
-   "powerKw": 70,
+   "powerKw": 66,
    "weightKg": 372,
    "wheelbaseMm": 1630,
    "co2GKm": 135,
@@ -968,10 +788,10 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 411,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 175,
+   "topSpeedKmh": 170,
    "priceEur": 27494
   },
   "registrations": 78,
@@ -994,9 +814,10 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 391,
    "wheelbaseMm": 1630,
+   "topSpeedKmh": 175,
    "priceEur": 30999
   },
   "registrations": 43,
@@ -1013,79 +834,25 @@
   "brand": "Harley-Davidson",
   "model": "Electra Glide Ultra Classic",
   "yearFrom": 2015,
-  "yearTo": 2015,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1688,
-   "cylinders": 2,
-   "powerKw": 86,
-   "weightKg": 372,
-   "wheelbaseMm": 1630,
-   "co2GKm": 132,
-   "consumptionL100Km": 5.7,
-   "topSpeedKmh": 180,
-   "priceEur": 31000
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-ultra-classic-2016",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Ultra Classic",
-  "yearFrom": 2016,
   "yearTo": 2016,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1688,
    "cylinders": 2,
-   "powerKw": 65,
-   "weightKg": 368,
+   "powerKw": 62,
+   "weightKg": 372,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 205,
+   "topSpeedKmh": 175,
    "priceEur": 28000
   },
-  "registrations": 19,
+  "registrations": 38,
   "sources": [
    {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-ultra-classic-2017",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Ultra Classic",
-  "yearFrom": 2017,
-  "yearTo": 2019,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1746,
-   "cylinders": 2,
-   "powerKw": 70,
-   "weightKg": 394,
-   "wheelbaseMm": 1630,
-   "topSpeedKmh": 200,
-   "priceEur": 29104
-  },
-  "registrations": 17,
-  "sources": [
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1106,13 +873,13 @@
    "cylinders": 2,
    "powerKw": 69,
    "weightKg": 306,
-   "wheelbaseMm": 1620,
+   "wheelbaseMm": 1615,
    "co2GKm": 126,
    "consumptionL100Km": 5.5,
    "topSpeedKmh": 190,
-   "priceEur": 23890
+   "priceEur": 23390
   },
-  "registrations": 775,
+  "registrations": 1010,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1137,12 +904,12 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 59,
+   "powerKw": 58,
    "weightKg": 321,
    "seatHeightMm": 690,
    "wheelbaseMm": 1620,
-   "co2GKm": 130,
-   "consumptionL100Km": 5.6,
+   "co2GKm": 127,
+   "consumptionL100Km": 5.5,
    "topSpeedKmh": 195,
    "priceEur": 19300
   },
@@ -1166,39 +933,6 @@
   ]
  },
  {
-  "id": "harley-davidson-fat-bob-2017",
-  "brand": "Harley-Davidson",
-  "model": "Fat Bob",
-  "yearFrom": 2017,
-  "yearTo": 2020,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1745,
-   "cylinders": 2,
-   "powerKw": 64,
-   "weightKg": 306,
-   "wheelbaseMm": 1615,
-   "co2GKm": 125,
-   "consumptionL100Km": 5.4,
-   "topSpeedKmh": 190,
-   "priceEur": 20950
-  },
-  "registrations": 206,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-fat-boy-114-2017",
   "brand": "Harley-Davidson",
   "model": "Fat Boy 114",
@@ -1211,45 +945,19 @@
    "cylinders": 2,
    "powerKw": 70,
    "weightKg": 317,
-   "wheelbaseMm": 1670,
+   "wheelbaseMm": 1665,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 190,
    "priceEur": 28300
   },
-  "registrations": 562,
+  "registrations": 599,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-fat-boy-2011",
-  "brand": "Harley-Davidson",
-  "model": "Fat Boy",
-  "yearFrom": 2011,
-  "yearTo": 2011,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 58,
-   "weightKg": 330,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 185,
-   "priceEur": 23295
-  },
-  "registrations": 60,
-  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1271,42 +979,16 @@
    "powerKw": 58,
    "weightKg": 330,
    "wheelbaseMm": 1640,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
-   "topSpeedKmh": 195,
+   "topSpeedKmh": 190,
    "priceEur": 24195
   },
   "registrations": 104,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-fat-boy-2016",
-  "brand": "Harley-Davidson",
-  "model": "Fat Boy",
-  "yearFrom": 2016,
-  "yearTo": 2019,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1868,
-   "cylinders": 2,
-   "powerKw": 78,
-   "weightKg": 318,
-   "wheelbaseMm": 1660,
-   "priceEur": 27504
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
   },
-  "registrations": 9,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1340,6 +1022,12 @@
    "priceEur": 25700
   },
   "registrations": 121,
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1367,8 +1055,8 @@
    "powerKw": 68,
    "weightKg": 333,
    "wheelbaseMm": 1630,
-   "co2GKm": 133,
-   "consumptionL100Km": 5.8,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
    "topSpeedKmh": 195,
    "priceEur": 26900
   },
@@ -1391,7 +1079,7 @@
   "brand": "Harley-Davidson",
   "model": "Fat Boy Special",
   "yearFrom": 2012,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -1400,12 +1088,10 @@
    "powerKw": 58,
    "weightKg": 330,
    "wheelbaseMm": 1630,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
    "topSpeedKmh": 195,
-   "priceEur": 24494
+   "priceEur": 24270
   },
-  "registrations": 254,
+  "registrations": 232,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1430,10 +1116,10 @@
   "specs": {
    "displacementCc": 1802,
    "cylinders": 2,
-   "powerKw": 69,
+   "powerKw": 67,
    "weightKg": 372,
    "wheelbaseMm": 1650,
-   "topSpeedKmh": 210,
+   "topSpeedKmh": 180,
    "priceEur": 26700
   },
   "registrations": 13,
@@ -1451,27 +1137,35 @@
   ]
  },
  {
-  "id": "harley-davidson-fat-boy-special-2018",
+  "id": "harley-davidson-fat-boy-special-2017",
   "brand": "Harley-Davidson",
   "model": "Fat Boy Special",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2018,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1690,
+   "cylinders": 2,
    "powerKw": 55,
    "weightKg": 333,
    "wheelbaseMm": 1630,
    "co2GKm": 135,
-   "consumptionL100Km": 5.9
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 25454
   },
-  "registrations": 8,
+  "registrations": 30,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -1485,7 +1179,7 @@
   "specs": {
    "displacementCc": 1688,
    "cylinders": 2,
-   "powerKw": 66,
+   "powerKw": 60,
    "weightKg": 368,
    "wheelbaseMm": 1640,
    "priceEur": 27199
@@ -1510,16 +1204,22 @@
   "specs": {
    "displacementCc": 1202,
    "cylinders": 2,
-   "powerKw": 50,
+   "powerKw": 49,
    "weightKg": 252,
    "seatHeightMm": 710,
    "wheelbaseMm": 1500,
-   "co2GKm": 119,
+   "co2GKm": 120,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 190,
+   "topSpeedKmh": 180,
    "priceEur": 13400
   },
   "registrations": 2247,
+  "photo": {
+   "file": "harleydavidson-fortyeight.webp",
+   "author": "Nicholas Gemini",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_1200_Forty-Eight@Motodays_2016@Nuova_Fiera_di_Roma_10.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1594,6 +1294,12 @@
    "consumptionL100Km": 6.2
   },
   "registrations": 15,
+  "photo": {
+   "file": "harleydavidson-freewheeler.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_27_(2024_Freewheeler).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1627,7 +1333,13 @@
    "co2GKm": 151,
    "consumptionL100Km": 6.6
   },
-  "registrations": 46,
+  "registrations": 52,
+  "photo": {
+   "file": "harleydavidson-freewheeler.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_27_(2024_Freewheeler).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1656,6 +1368,12 @@
    "priceEur": 29390
   },
   "registrations": 130,
+  "photo": {
+   "file": "harleydavidson-fxdr114.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Harley-Davidson_FXDR_114_mid-year_2019.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1688,7 +1406,7 @@
    "topSpeedKmh": 175,
    "priceEur": 29900
   },
-  "registrations": 256,
+  "registrations": 274,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1707,7 +1425,7 @@
   "brand": "Harley-Davidson",
   "model": "Heritage Classic",
   "yearFrom": 2017,
-  "yearTo": 2018,
+  "yearTo": 2022,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -1719,42 +1437,15 @@
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 175,
-   "priceEur": 26900
+   "priceEur": 26504
   },
-  "registrations": 40,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-classic-2019",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Classic",
-  "yearFrom": 2019,
-  "yearTo": 2022,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1745,
-   "cylinders": 2,
-   "powerKw": 70,
-   "weightKg": 330,
-   "wheelbaseMm": 1630,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 175,
-   "priceEur": 26495
+  "registrations": 74,
+  "photo": {
+   "file": "harleydavidson-heritageclassic.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Heritage_Classic_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
   },
-  "registrations": 34,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1773,162 +1464,27 @@
   "brand": "Harley-Davidson",
   "model": "Heritage Softail Classic",
   "yearFrom": 2012,
-  "yearTo": 2012,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 58,
-   "weightKg": 341,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 165,
-   "priceEur": 24493
-  },
-  "registrations": 46,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-2013",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 2013,
-  "yearTo": 2013,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 64,
-   "weightKg": 341,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 165,
-   "priceEur": 24993
-  },
-  "registrations": 53,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-2014",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 2014,
-  "yearTo": 2014,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 69,
-   "weightKg": 339,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 190,
-   "priceEur": 24898
-  },
-  "registrations": 31,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-2015",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 2015,
-  "yearTo": 2015,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 55,
-   "weightKg": 339,
-   "wheelbaseMm": 1640,
-   "co2GKm": 135,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 165,
-   "priceEur": 25775
-  },
-  "registrations": 46,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-2016",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 2016,
   "yearTo": 2017,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 62,
-   "weightKg": 347,
+   "powerKw": 55,
+   "weightKg": 341,
    "wheelbaseMm": 1640,
-   "co2GKm": 135,
+   "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 165,
-   "priceEur": 25900
+   "priceEur": 24999
   },
-  "registrations": 91,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-2016-1748cc",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 2016,
-  "yearTo": 2022,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1748,
-   "cylinders": 2,
-   "powerKw": 73,
-   "weightKg": 328,
-   "wheelbaseMm": 1640,
-   "priceEur": 26504
+  "registrations": 267,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
   },
-  "registrations": 5,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1999,6 +1555,12 @@
    "priceEur": 34000
   },
   "registrations": 82,
+  "photo": {
+   "file": "harleydavidson-livewire.webp",
+   "author": "Ride Local Dream Global - Mike Mekinda",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Panamerica_and_Livewire.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2027,40 +1589,7 @@
   "brand": "Harley-Davidson",
   "model": "Low Rider",
   "yearFrom": 2014,
-  "yearTo": 2014,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 60,
-   "weightKg": 311,
-   "wheelbaseMm": 1630,
-   "co2GKm": 127,
-   "consumptionL100Km": 5.5,
-   "topSpeedKmh": 190,
-   "priceEur": 18000
-  },
-  "registrations": 40,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-low-rider-2015",
-  "brand": "Harley-Davidson",
-  "model": "Low Rider",
-  "yearFrom": 2015,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2069,45 +1598,18 @@
    "powerKw": 56,
    "weightKg": 311,
    "wheelbaseMm": 1630,
-   "co2GKm": 127,
+   "co2GKm": 126,
    "consumptionL100Km": 5.5,
    "topSpeedKmh": 190,
    "priceEur": 18200
   },
-  "registrations": 143,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-low-rider-2017",
-  "brand": "Harley-Davidson",
-  "model": "Low Rider",
-  "yearFrom": 2017,
-  "yearTo": 2017,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 67,
-   "weightKg": 307,
-   "wheelbaseMm": 1630,
-   "co2GKm": 126,
-   "consumptionL100Km": 5.5,
-   "topSpeedKmh": 190,
-   "priceEur": 19248
+  "registrations": 247,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
   },
-  "registrations": 64,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2141,6 +1643,12 @@
    "priceEur": 19498
   },
   "registrations": 96,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2227,22 +1735,29 @@
   ]
  },
  {
-  "id": "harley-davidson-night-rod-2013",
+  "id": "harley-davidson-road-glide-2010",
   "brand": "Harley-Davidson",
-  "model": "Night Rod",
-  "yearFrom": 2013,
-  "yearTo": 2017,
-  "category": "custom",
+  "model": "Road Glide",
+  "yearFrom": 2010,
+  "yearTo": 2010,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 1247,
+   "displacementCc": 1584,
    "cylinders": 2,
-   "powerKw": 92,
-   "weightKg": 302,
-   "wheelbaseMm": 1710,
-   "priceEur": 20529
+   "powerKw": 57,
+   "weightKg": 381,
+   "wheelbaseMm": 1640,
+   "topSpeedKmh": 180,
+   "priceEur": 25994
   },
-  "registrations": 4,
+  "registrations": 19,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2268,6 +1783,12 @@
    "priceEur": 33802
   },
   "registrations": 37,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2287,15 +1808,19 @@
   "specs": {
    "displacementCc": 1688,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 380,
    "wheelbaseMm": 1630,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
    "topSpeedKmh": 193,
    "priceEur": 29999
   },
   "registrations": 78,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2314,21 +1839,66 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide",
   "yearFrom": 2017,
-  "yearTo": 2023,
+  "yearTo": 2018,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1746,
    "cylinders": 2,
-   "powerKw": 72,
+   "powerKw": 69,
    "weightKg": 386,
+   "wheelbaseMm": 1630,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 175,
+   "priceEur": 32105
+  },
+  "registrations": 33,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-road-glide-2019",
+  "brand": "Harley-Davidson",
+  "model": "Road Glide",
+  "yearFrom": 2019,
+  "yearTo": 2020,
+  "category": "touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1746,
+   "cylinders": 2,
+   "powerKw": 65,
+   "weightKg": 380,
    "wheelbaseMm": 1630,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 205,
    "priceEur": 32105
   },
-  "registrations": 86,
+  "registrations": 28,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2347,23 +1917,31 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide Limited",
   "yearFrom": 2019,
-  "yearTo": 2019,
+  "yearTo": 2025,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
-   "powerKw": 66,
+   "cylinders": 2,
+   "powerKw": 65,
    "weightKg": 423,
    "wheelbaseMm": 1625,
    "co2GKm": 146,
-   "consumptionL100Km": 6.3
+   "consumptionL100Km": 6.3,
+   "topSpeedKmh": 175,
+   "priceEur": 38110
   },
-  "registrations": 4,
+  "registrations": 73,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -2381,12 +1959,16 @@
    "powerKw": 64,
    "weightKg": 385,
    "wheelbaseMm": 1630,
-   "co2GKm": 136,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 190,
+   "topSpeedKmh": 175,
    "priceEur": 30299
   },
   "registrations": 207,
+  "photo": {
+   "file": "harleydavidson-roadglidespecial.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_2023_Harley-Davidson_Road_Glide_Special_(Milwaukee-Eight_107)_on_sale_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2411,7 +1993,7 @@
   "specs": {
    "displacementCc": 1745,
    "cylinders": 2,
-   "powerKw": 70,
+   "powerKw": 66,
    "weightKg": 388,
    "wheelbaseMm": 1630,
    "co2GKm": 131,
@@ -2420,6 +2002,12 @@
    "priceEur": 32150
   },
   "registrations": 130,
+  "photo": {
+   "file": "harleydavidson-roadglidespecial.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_2023_Harley-Davidson_Road_Glide_Special_(Milwaukee-Eight_107)_on_sale_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2438,54 +2026,28 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide Special",
   "yearFrom": 2018,
-  "yearTo": 2018,
+  "yearTo": 2020,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
    "powerKw": 66,
-   "weightKg": 391,
+   "weightKg": 387,
+   "seatHeightMm": 695,
    "wheelbaseMm": 1630,
    "co2GKm": 139,
    "consumptionL100Km": 6,
    "topSpeedKmh": 175,
    "priceEur": 34390
   },
-  "registrations": 16,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-road-glide-special-2019",
-  "brand": "Harley-Davidson",
-  "model": "Road Glide Special",
-  "yearFrom": 2019,
-  "yearTo": 2022,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1868,
-   "cylinders": 2,
-   "powerKw": 73,
-   "weightKg": 387,
-   "wheelbaseMm": 1630,
-   "co2GKm": 142,
-   "consumptionL100Km": 6.2,
-   "topSpeedKmh": 175,
-   "priceEur": 34690
+  "registrations": 146,
+  "photo": {
+   "file": "harleydavidson-roadglidespecial.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_2023_Harley-Davidson_Road_Glide_Special_(Milwaukee-Eight_107)_on_sale_01.jpg"
   },
-  "registrations": 268,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2496,6 +2058,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/road-glide-special",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2535,7 +2102,7 @@
   "specs": {
    "displacementCc": 1688,
    "cylinders": 2,
-   "powerKw": 76,
+   "powerKw": 62,
    "weightKg": 387,
    "wheelbaseMm": 1630,
    "priceEur": 26694
@@ -2586,11 +2153,9 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 67,
+   "powerKw": 64,
    "weightKg": 424,
    "wheelbaseMm": 1630,
-   "co2GKm": 136,
-   "consumptionL100Km": 5.9,
    "topSpeedKmh": 175,
    "priceEur": 32404
   },
@@ -2613,7 +2178,7 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide Ultra",
   "yearFrom": 2017,
-  "yearTo": 2017,
+  "yearTo": 2021,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
@@ -2625,42 +2190,9 @@
    "co2GKm": 136,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 175,
-   "priceEur": 33655
-  },
-  "registrations": 26,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-road-glide-ultra-2018",
-  "brand": "Harley-Davidson",
-  "model": "Road Glide Ultra",
-  "yearFrom": 2018,
-  "yearTo": 2021,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1746,
-   "cylinders": 2,
-   "powerKw": 75,
-   "weightKg": 425,
-   "wheelbaseMm": 1630,
-   "co2GKm": 145,
-   "consumptionL100Km": 6.3,
-   "topSpeedKmh": 175,
    "priceEur": 34050
   },
-  "registrations": 23,
+  "registrations": 49,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2685,13 +2217,19 @@
   "specs": {
    "displacementCc": 1584,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 57,
    "weightKg": 362,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 170,
    "priceEur": 24183
   },
   "registrations": 15,
+  "photo": {
+   "file": "harleydavidson-roadking.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2705,57 +2243,6 @@
   "brand": "Harley-Davidson",
   "model": "Road King",
   "yearFrom": 2012,
-  "yearTo": 2012,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1688,
-   "cylinders": 2,
-   "powerKw": 69,
-   "weightKg": 368,
-   "wheelbaseMm": 1630,
-   "priceEur": 25795
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-road-king-2013",
-  "brand": "Harley-Davidson",
-  "model": "Road King",
-  "yearFrom": 2013,
-  "yearTo": 2013,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 87,
-   "weightKg": 368,
-   "wheelbaseMm": 1630,
-   "topSpeedKmh": 180,
-   "priceEur": 26495
-  },
-  "registrations": 35,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-road-king-2014",
-  "brand": "Harley-Davidson",
-  "model": "Road King",
-  "yearFrom": 2014,
   "yearTo": 2019,
   "category": "touring",
   "fuel": "gasoline",
@@ -2765,12 +2252,16 @@
    "powerKw": 64,
    "weightKg": 371,
    "wheelbaseMm": 1630,
-   "co2GKm": 136,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 200,
-   "priceEur": 27200
+   "topSpeedKmh": 175,
+   "priceEur": 27199
   },
-  "registrations": 115,
+  "registrations": 170,
+  "photo": {
+   "file": "harleydavidson-roadking.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2789,40 +2280,7 @@
   "brand": "Harley-Davidson",
   "model": "Road King",
   "yearFrom": 2016,
-  "yearTo": 2017,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1745,
-   "cylinders": 2,
-   "powerKw": 84,
-   "weightKg": 379,
-   "wheelbaseMm": 1630,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
-   "topSpeedKmh": 175,
-   "priceEur": 28480
-  },
-  "registrations": 67,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-road-king-2018",
-  "brand": "Harley-Davidson",
-  "model": "Road King",
-  "yearFrom": 2018,
-  "yearTo": 2023,
+  "yearTo": 2020,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
@@ -2830,13 +2288,19 @@
    "cylinders": 2,
    "powerKw": 66,
    "weightKg": 379,
-   "wheelbaseMm": 1625,
+   "wheelbaseMm": 1630,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 175,
-   "priceEur": 29200
+   "priceEur": 28480
   },
-  "registrations": 138,
+  "registrations": 149,
+  "photo": {
+   "file": "harleydavidson-roadking.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2861,7 +2325,7 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 368,
    "seatHeightMm": 715,
    "wheelbaseMm": 1630,
@@ -2871,6 +2335,12 @@
    "priceEur": 26495
   },
   "registrations": 465,
+  "photo": {
+   "file": "harleydavidson-roadkingclassic.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2909,6 +2379,12 @@
    "priceEur": 28850
   },
   "registrations": 118,
+  "photo": {
+   "file": "harleydavidson-roadkingclassic.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3012,22 +2488,22 @@
   "brand": "Harley-Davidson",
   "model": "Road King Special",
   "yearFrom": 2019,
-  "yearTo": 2020,
+  "yearTo": 2026,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 66,
-   "weightKg": 372,
+   "powerKw": 69,
+   "weightKg": 366,
    "seatHeightMm": 695,
    "wheelbaseMm": 1630,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
    "topSpeedKmh": 175,
-   "priceEur": 30500
+   "priceEur": 31000
   },
-  "registrations": 135,
+  "registrations": 458,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3086,31 +2562,6 @@
   ]
  },
  {
-  "id": "harley-davidson-rocker-c-2010",
-  "brand": "Harley-Davidson",
-  "model": "Rocker C",
-  "yearFrom": 2010,
-  "yearTo": 2011,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 54,
-   "weightKg": 320,
-   "wheelbaseMm": 1760,
-   "priceEur": 24375
-  },
-  "registrations": 13,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-seventy-two-2012",
   "brand": "Harley-Davidson",
   "model": "Seventy-Two",
@@ -3124,8 +2575,6 @@
    "powerKw": 49,
    "weightKg": 253,
    "wheelbaseMm": 1530,
-   "co2GKm": 119,
-   "consumptionL100Km": 5.2,
    "topSpeedKmh": 190,
    "priceEur": 12395
   },
@@ -3144,37 +2593,11 @@
   ]
  },
  {
-  "id": "harley-davidson-softail-deluxe-2010",
-  "brand": "Harley-Davidson",
-  "model": "Softail Deluxe",
-  "yearFrom": 2010,
-  "yearTo": 2011,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1585,
-   "cylinders": 2,
-   "powerKw": 57,
-   "weightKg": 330,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 185,
-   "priceEur": 23725
-  },
-  "registrations": 46,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-softail-deluxe-2012",
   "brand": "Harley-Davidson",
   "model": "Softail Deluxe",
   "yearFrom": 2012,
-  "yearTo": 2015,
+  "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -3183,45 +2606,16 @@
    "powerKw": 58,
    "weightKg": 330,
    "wheelbaseMm": 1640,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
    "topSpeedKmh": 195,
    "priceEur": 24025
   },
-  "registrations": 95,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-softail-deluxe-2016",
-  "brand": "Harley-Davidson",
-  "model": "Softail Deluxe",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 80,
-   "weightKg": 333,
-   "wheelbaseMm": 1640,
-   "co2GKm": 137,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 179,
-   "priceEur": 24550
+  "registrations": 113,
+  "photo": {
+   "file": "harleydavidson-softaildeluxe.webp",
+   "author": "InformationMasterTR",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Model_Harley-Davidson_Softail_Deluxe.jpg"
   },
-  "registrations": 18,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3254,6 +2648,12 @@
    "priceEur": 25050
   },
   "registrations": 19,
+  "photo": {
+   "file": "harleydavidson-softaildeluxe.webp",
+   "author": "InformationMasterTR",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Model_Harley-Davidson_Softail_Deluxe.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3287,6 +2687,12 @@
    "priceEur": 25200
   },
   "registrations": 76,
+  "photo": {
+   "file": "harleydavidson-softaildeluxe.webp",
+   "author": "InformationMasterTR",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Model_Harley-Davidson_Softail_Deluxe.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3305,7 +2711,7 @@
   "brand": "Harley-Davidson",
   "model": "Softail Slim",
   "yearFrom": 2012,
-  "yearTo": 2012,
+  "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -3313,39 +2719,12 @@
    "cylinders": 2,
    "powerKw": 58,
    "weightKg": 318,
+   "seatHeightMm": 650,
    "wheelbaseMm": 1640,
    "topSpeedKmh": 195,
-   "priceEur": 21695
+   "priceEur": 22195
   },
-  "registrations": 109,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-softail-slim-2013",
-  "brand": "Harley-Davidson",
-  "model": "Softail Slim",
-  "yearFrom": 2013,
-  "yearTo": 2017,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 58,
-   "weightKg": 318,
-   "wheelbaseMm": 1640,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
-   "topSpeedKmh": 195,
-   "priceEur": 22400
-  },
-  "registrations": 336,
+  "registrations": 376,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3356,6 +2735,50 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/softail-slim-2016",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-softail-slim-2017",
+  "brand": "Harley-Davidson",
+  "model": "Softail Slim",
+  "yearFrom": 2017,
+  "yearTo": 2017,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1690,
+   "cylinders": 2,
+   "powerKw": 55,
+   "weightKg": 321,
+   "seatHeightMm": 650,
+   "wheelbaseMm": 1635,
+   "co2GKm": 135,
+   "consumptionL100Km": 5.9,
+   "topSpeedKmh": 190,
+   "priceEur": 23350
+  },
+  "registrations": 69,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/softail-slim-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -3436,7 +2859,7 @@
   "specs": {
    "displacementCc": 1745,
    "cylinders": 2,
-   "powerKw": 62,
+   "powerKw": 61,
    "weightKg": 317,
    "seatHeightMm": 680,
    "wheelbaseMm": 1625,
@@ -3445,7 +2868,7 @@
    "topSpeedKmh": 190,
    "priceEur": 22495
   },
-  "registrations": 1279,
+  "registrations": 1348,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3475,7 +2898,7 @@
   "specs": {
    "displacementCc": 1200,
    "cylinders": 2,
-   "powerKw": 55,
+   "powerKw": 50,
    "weightKg": 248,
    "wheelbaseMm": 1510,
    "priceEur": 14284
@@ -3506,7 +2929,7 @@
    "powerKw": 43,
    "torqueNm": 58,
    "weightKg": 233,
-   "seatHeightMm": 635,
+   "seatHeightMm": 709,
    "wheelbaseMm": 1520,
    "tankL": 13.2,
    "co2GKm": 106,
@@ -3515,6 +2938,12 @@
    "priceEur": 8900
   },
   "registrations": 1091,
+  "photo": {
+   "file": "harleydavidson-street750.webp",
+   "author": "Ryan Urlacher from USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Harley-Davidson_Street_750_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3535,6 +2964,44 @@
     "name": "Wikipedia (ja): ハーレーダビッドソン・ストリート",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%BC%E3%83%AC%E3%83%BC%E3%83%80%E3%83%93%E3%83%83%E3%83%89%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/street-750",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-street-bob-114-2017",
+  "brand": "Harley-Davidson",
+  "model": "Street Bob 114",
+  "yearFrom": 2017,
+  "yearTo": 2020,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1745,
+   "cylinders": 2,
+   "powerKw": 64,
+   "weightKg": 297,
+   "wheelbaseMm": 1630,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
+   "topSpeedKmh": 190,
+   "priceEur": 17350
+  },
+  "registrations": 780,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -3549,16 +3016,22 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 62,
+   "powerKw": 57,
    "weightKg": 304,
    "seatHeightMm": 680,
    "wheelbaseMm": 1630,
-   "co2GKm": 127,
+   "co2GKm": 126,
    "consumptionL100Km": 5.5,
    "topSpeedKmh": 190,
    "priceEur": 16800
   },
   "registrations": 923,
+  "photo": {
+   "file": "harleydavidson-streetbob.webp",
+   "author": "GunnerVV",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Bob_2007.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3578,45 +3051,6 @@
   ]
  },
  {
-  "id": "harley-davidson-street-bob-2017",
-  "brand": "Harley-Davidson",
-  "model": "Street Bob",
-  "yearFrom": 2017,
-  "yearTo": 2020,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1745,
-   "cylinders": 2,
-   "powerKw": 64,
-   "weightKg": 297,
-   "seatHeightMm": 680,
-   "wheelbaseMm": 1630,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 190,
-   "priceEur": 17350
-  },
-  "registrations": 779,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/harley-davidson/street-bob-2018",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
   "id": "harley-davidson-street-glide-2011",
   "brand": "Harley-Davidson",
   "model": "Street Glide",
@@ -3627,16 +3061,20 @@
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 62,
    "weightKg": 369,
    "seatHeightMm": 715,
    "wheelbaseMm": 1630,
-   "co2GKm": 136,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 200,
+   "topSpeedKmh": 175,
    "priceEur": 27494
   },
   "registrations": 1451,
+  "photo": {
+   "file": "harleydavidson-streetglide.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3660,54 +3098,27 @@
   "brand": "Harley-Davidson",
   "model": "Street Glide",
   "yearFrom": 2017,
-  "yearTo": 2017,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1746,
-   "cylinders": 2,
-   "powerKw": 80,
-   "weightKg": 376,
-   "wheelbaseMm": 1630,
-   "co2GKm": 135,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 175,
-   "priceEur": 31504
-  },
-  "registrations": 62,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-street-glide-2018",
-  "brand": "Harley-Davidson",
-  "model": "Street Glide",
-  "yearFrom": 2018,
   "yearTo": 2023,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1746,
    "cylinders": 2,
-   "powerKw": 72,
+   "powerKw": 67,
    "weightKg": 372,
    "wheelbaseMm": 1630,
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
-   "topSpeedKmh": 190,
-   "priceEur": 31505
+   "topSpeedKmh": 170,
+   "priceEur": 31504
   },
-  "registrations": 214,
+  "registrations": 276,
+  "photo": {
+   "file": "harleydavidson-streetglide.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3732,13 +3143,19 @@
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 80,
+   "powerKw": 73,
    "weightKg": 368,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 200,
    "priceEur": 33496
   },
   "registrations": 10,
+  "photo": {
+   "file": "harleydavidson-streetglide.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3767,9 +3184,7 @@
    "weightKg": 372,
    "seatHeightMm": 685,
    "wheelbaseMm": 1630,
-   "co2GKm": 136,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 205,
+   "topSpeedKmh": 175,
    "priceEur": 29499
   },
   "registrations": 666,
@@ -3802,13 +3217,13 @@
   "specs": {
    "displacementCc": 1745,
    "cylinders": 2,
-   "powerKw": 69,
+   "powerKw": 66,
    "weightKg": 376,
    "seatHeightMm": 685,
    "wheelbaseMm": 1630,
    "co2GKm": 131,
    "consumptionL100Km": 5.7,
-   "topSpeedKmh": 210,
+   "topSpeedKmh": 175,
    "priceEur": 31640
   },
   "registrations": 573,
@@ -3835,22 +3250,22 @@
   "brand": "Harley-Davidson",
   "model": "Street Glide Special",
   "yearFrom": 2019,
-  "yearTo": 2020,
+  "yearTo": 2024,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 75,
-   "weightKg": 379,
+   "powerKw": 69,
+   "weightKg": 375,
    "seatHeightMm": 690,
    "wheelbaseMm": 1630,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
+   "co2GKm": 142,
+   "consumptionL100Km": 6.2,
    "topSpeedKmh": 175,
-   "priceEur": 33500
+   "priceEur": 34290
   },
-  "registrations": 473,
+  "registrations": 947,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3890,6 +3305,12 @@
    "priceEur": 9900
   },
   "registrations": 550,
+  "photo": {
+   "file": "harleydavidson-streetrod.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Rod_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3922,7 +3343,7 @@
    "powerKw": 50,
    "weightKg": 274,
    "wheelbaseMm": 1500,
-   "co2GKm": 119,
+   "co2GKm": 120,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 180,
    "priceEur": 14600
@@ -3955,8 +3376,8 @@
    "powerKw": 39,
    "weightKg": 258,
    "wheelbaseMm": 1500,
-   "co2GKm": 109,
-   "consumptionL100Km": 4.7,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
    "topSpeedKmh": 170,
    "priceEur": 9595
   },
@@ -3979,32 +3400,6 @@
   "brand": "Harley-Davidson",
   "model": "Switchback",
   "yearFrom": 2011,
-  "yearTo": 2011,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 56,
-   "weightKg": 330,
-   "wheelbaseMm": 1600,
-   "topSpeedKmh": 170,
-   "priceEur": 19495
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-switchback-2012",
-  "brand": "Harley-Davidson",
-  "model": "Switchback",
-  "yearFrom": 2012,
   "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
@@ -4014,68 +3409,16 @@
    "powerKw": 56,
    "weightKg": 330,
    "wheelbaseMm": 1600,
-   "co2GKm": 132,
-   "consumptionL100Km": 5.7,
    "topSpeedKmh": 170,
    "priceEur": 19495
   },
-  "registrations": 148,
+  "registrations": 168,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-tour-glide-2010",
-  "brand": "Harley-Davidson",
-  "model": "Tour Glide",
-  "yearFrom": 2010,
-  "yearTo": 2011,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1584,
-   "cylinders": 2,
-   "powerKw": 55,
-   "weightKg": 390,
-   "wheelbaseMm": 1630,
-   "priceEur": 29369
-  },
-  "registrations": 7,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-touring-2019",
-  "brand": "Harley-Davidson",
-  "model": "Touring",
-  "yearFrom": 2019,
-  "yearTo": 2021,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1868,
-   "cylinders": 2,
-   "powerKw": 79,
-   "weightKg": 386,
-   "wheelbaseMm": 1630,
-   "priceEur": 19102
-  },
-  "registrations": 3,
-  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -4148,19 +3491,22 @@
   "brand": "Harley-Davidson",
   "model": "Tri Glide Ultra",
   "yearFrom": 2018,
-  "yearTo": 2022,
+  "yearTo": 2026,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "engineLayout": "v",
    "powerKw": 65,
-   "weightKg": 564,
+   "weightKg": 561,
+   "dryWeightKg": 546,
+   "seatHeightMm": 735,
    "wheelbaseMm": 1670,
+   "tankL": 22.7,
    "co2GKm": 158,
    "consumptionL100Km": 6.9
   },
-  "registrations": 25,
+  "registrations": 64,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -4190,10 +3536,16 @@
    "wheelbaseMm": 1630,
    "co2GKm": 139,
    "consumptionL100Km": 6,
-   "topSpeedKmh": 210,
+   "topSpeedKmh": 175,
    "priceEur": 35250
   },
   "registrations": 181,
+  "photo": {
+   "file": "harleydavidson-ultralimited.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Ultra_Limited_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -4212,54 +3564,28 @@
   "brand": "Harley-Davidson",
   "model": "Ultra Limited",
   "yearFrom": 2018,
-  "yearTo": 2018,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1868,
-   "cylinders": 2,
-   "powerKw": 66,
-   "weightKg": 416,
-   "wheelbaseMm": 1630,
-   "co2GKm": 145,
-   "consumptionL100Km": 6.3,
-   "topSpeedKmh": 175,
-   "priceEur": 36700
-  },
-  "registrations": 14,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-ultra-limited-2019",
-  "brand": "Harley-Davidson",
-  "model": "Ultra Limited",
-  "yearFrom": 2019,
   "yearTo": 2026,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 66,
+   "powerKw": 65,
    "weightKg": 416,
+   "seatHeightMm": 740,
    "wheelbaseMm": 1630,
    "co2GKm": 146,
    "consumptionL100Km": 6.3,
    "topSpeedKmh": 175,
    "priceEur": 37200
   },
-  "registrations": 339,
+  "registrations": 369,
+  "photo": {
+   "file": "harleydavidson-ultralimited.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Ultra_Limited_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -4270,6 +3596,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/harley-davidson/ultra-limited",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -4287,9 +3618,7 @@
    "powerKw": 64,
    "weightKg": 414,
    "wheelbaseMm": 1630,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
-   "topSpeedKmh": 200,
+   "topSpeedKmh": 175,
    "priceEur": 33000
   },
   "registrations": 83,
@@ -4350,7 +3679,7 @@
   "specs": {
    "displacementCc": 1868,
    "cylinders": 2,
-   "powerKw": 75,
+   "powerKw": 66,
    "weightKg": 415,
    "wheelbaseMm": 1630,
    "co2GKm": 145,
@@ -4377,105 +3706,27 @@
   "brand": "Harley-Davidson",
   "model": "Wide Glide",
   "yearFrom": 2012,
-  "yearTo": 2012,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1688,
-   "cylinders": 2,
-   "powerKw": 63,
-   "weightKg": 310,
-   "wheelbaseMm": 1720,
-   "topSpeedKmh": 195,
-   "priceEur": 17695
-  },
-  "registrations": 41,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-2013",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 2013,
-  "yearTo": 2013,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 73,
-   "weightKg": 310,
-   "wheelbaseMm": 1720,
-   "topSpeedKmh": 195,
-   "priceEur": 18495
-  },
-  "registrations": 43,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-2014",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1690,
-   "cylinders": 2,
-   "powerKw": 80,
-   "weightKg": 307,
-   "wheelbaseMm": 1720,
-   "co2GKm": 130,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 195,
-   "priceEur": 18699
-  },
-  "registrations": 48,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-2017",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 2017,
   "yearTo": 2017,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1690,
    "cylinders": 2,
-   "powerKw": 59,
-   "weightKg": 307,
-   "wheelbaseMm": 1715,
+   "powerKw": 58,
+   "weightKg": 310,
+   "wheelbaseMm": 1720,
    "co2GKm": 127,
    "consumptionL100Km": 5.5,
-   "priceEur": 19455
+   "topSpeedKmh": 195,
+   "priceEur": 18495
   },
-  "registrations": 11,
+  "registrations": 143,
+  "photo": {
+   "file": "harleydavidson-wideglide.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

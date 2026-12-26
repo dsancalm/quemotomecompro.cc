@@ -87,6 +87,12 @@
    "cooling": "air",
    "tankL": 6.3
   },
+  "photo": {
+   "file": "sym-jeteurox.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-10-17_(120)_SYM_Jet_Euro_X_50_at_train_station_P%C3%B6chlarn,_Austria.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Sym Jet Euro X",
@@ -235,7 +241,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.2,
+   "powerKw": 8,
    "weightKg": 132,
    "wheelbaseMm": 1350,
    "topSpeedKmh": 100,

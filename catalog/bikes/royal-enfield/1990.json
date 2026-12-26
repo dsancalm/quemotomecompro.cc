@@ -10,11 +10,17 @@
   "specs": {
    "displacementCc": 346,
    "cylinders": 1,
-   "powerKw": 14,
+   "powerKw": 13,
    "weightKg": 169,
    "wheelbaseMm": 1400
   },
   "registrations": 90,
+  "photo": {
+   "file": "royalenfield-bullet350.webp",
+   "author": "Thomas Good",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Royal_Enfield_Bullet_350_Black_Gold.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -39,6 +45,12 @@
    "wheelbaseMm": 1390
   },
   "registrations": 149,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -63,6 +75,12 @@
    "wheelbaseMm": 1410
   },
   "registrations": 117,
+  "photo": {
+   "file": "royalenfield-bullet500.webp",
+   "author": "Ronald Saunders from Warrington, UK",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_ronsaunders47_-_THE_NEW_ROYAL_ENFIELD_BULLET_500_cc._SINGLE._2010..jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

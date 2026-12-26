@@ -16,7 +16,13 @@
    "co2GKm": 82,
    "consumptionL100Km": 3.6
   },
-  "registrations": 7,
+  "registrations": 8,
+  "photo": {
+   "file": "tvs-apacherr310.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_TVS_Apache_RR_310.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -91,7 +97,13 @@
    "co2GKm": 51,
    "consumptionL100Km": 2.2
   },
-  "registrations": 5,
+  "registrations": 7,
+  "photo": {
+   "file": "tvs-ntorq125.webp",
+   "author": "M.parvage",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:TVS_Ntorq_125_blue.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -121,7 +133,7 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 5,
+  "registrations": 6,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

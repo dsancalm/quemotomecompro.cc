@@ -14,7 +14,7 @@
    "topSpeedKmh": 90,
    "priceEur": 5793
   },
-  "registrations": 5690,
+  "registrations": 5911,
   "photo": {
    "file": "silence-s02.webp",
    "author": "Matti Blume",
@@ -51,7 +51,7 @@
    "wheelbaseMm": 1470,
    "rangeKm": 138
   },
-  "registrations": 453,
+  "registrations": 621,
   "photo": {
    "file": "silence-s02.webp",
    "author": "Matti Blume",
@@ -78,7 +78,7 @@
    "wheelbaseMm": 1427,
    "rangeKm": 133
   },
-  "registrations": 2359,
+  "registrations": 2903,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -99,7 +99,7 @@
    "wheelbaseMm": 1427,
    "rangeKm": 133
   },
-  "registrations": 79,
+  "registrations": 87,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

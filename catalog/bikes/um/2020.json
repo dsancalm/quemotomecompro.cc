@@ -14,7 +14,7 @@
    "co2GKm": 45,
    "consumptionL100Km": 2
   },
-  "registrations": 28,
+  "registrations": 38,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,7 +39,7 @@
    "co2GKm": 71,
    "consumptionL100Km": 3.1
   },
-  "registrations": 276,
+  "registrations": 320,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -60,16 +60,22 @@
    "displacementCc": 124,
    "powerKw": 10.8,
    "weightKg": 124,
+   "seatHeightMm": 910,
    "wheelbaseMm": 1530,
    "co2GKm": 88,
    "consumptionL100Km": 3.8
   },
-  "registrations": 247,
+  "registrations": 307,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-ex",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -89,7 +95,7 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 66,
+  "registrations": 84,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -114,7 +120,7 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5
   },
-  "registrations": 9,
+  "registrations": 10,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -139,7 +145,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 82,
+  "registrations": 95,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -164,7 +170,7 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5
   },
-  "registrations": 3,
+  "registrations": 6,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -198,10 +204,10 @@
   ]
  },
  {
-  "id": "um-wynwood-125-2026",
+  "id": "um-wynwood-125-2025",
   "brand": "UM",
   "model": "Wynwood 125",
-  "yearFrom": 2026,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "fuel": "gasoline",
   "specs": {
@@ -212,7 +218,7 @@
    "co2GKm": 70,
    "consumptionL100Km": 3
   },
-  "registrations": 8,
+  "registrations": 56,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -222,10 +228,10 @@
   ]
  },
  {
-  "id": "um-xtreet-rs-125-2023",
+  "id": "um-xtreet-rs-125-2022",
   "brand": "UM",
   "model": "Xtreet RS 125",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -237,7 +243,7 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 118,
+  "registrations": 124,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -147,7 +147,7 @@
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
-   "powerKw": 34,
+   "powerKw": 32,
    "weightKg": 127,
    "wheelbaseMm": 1500
   },
@@ -175,29 +175,6 @@
    "wheelbaseMm": 1490
   },
   "registrations": 31,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "hm-f-450-2007-488cc",
-  "brand": "HM",
-  "model": "F 450",
-  "yearFrom": 2007,
-  "yearTo": 2008,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 488,
-   "cylinders": 1,
-   "powerKw": 19,
-   "weightKg": 132,
-   "wheelbaseMm": 1490
-  },
-  "registrations": 4,
   "sources": [
    {
     "name": "RDW Open Data",

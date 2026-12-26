@@ -34,7 +34,7 @@
    "wheelbaseMm": 1300,
    "rangeKm": 86
   },
-  "registrations": 82,
+  "registrations": 105,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +76,7 @@
    "wheelbaseMm": 1330,
    "rangeKm": 148
   },
-  "registrations": 88,
+  "registrations": 115,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

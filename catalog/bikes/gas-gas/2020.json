@@ -18,7 +18,7 @@
    "topSpeedKmh": 100,
    "priceEur": 10990
   },
-  "registrations": 687,
+  "registrations": 752,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -55,7 +55,7 @@
    "topSpeedKmh": 105,
    "priceEur": 10535
   },
-  "registrations": 194,
+  "registrations": 231,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -87,7 +87,7 @@
    "topSpeedKmh": 105,
    "priceEur": 11059
   },
-  "registrations": 105,
+  "registrations": 111,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -120,7 +120,13 @@
    "topSpeedKmh": 100,
    "priceEur": 11250
   },
-  "registrations": 1309,
+  "registrations": 1473,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -154,10 +160,16 @@
    "wheelbaseMm": 1489,
    "co2GKm": 63,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 100,
+   "topSpeedKmh": 88,
    "priceEur": 11999
   },
-  "registrations": 110,
+  "registrations": 149,
+  "photo": {
+   "file": "gasgas-ec300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -190,7 +202,7 @@
    "topSpeedKmh": 110,
    "priceEur": 11850
   },
-  "registrations": 511,
+  "registrations": 563,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -227,7 +239,7 @@
    "topSpeedKmh": 112,
    "priceEur": 11819
   },
-  "registrations": 104,
+  "registrations": 105,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -259,7 +271,7 @@
    "topSpeedKmh": 114,
    "priceEur": 13055
   },
-  "registrations": 27,
+  "registrations": 31,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -286,13 +298,14 @@
    "cylinders": 1,
    "powerKw": 55,
    "weightKg": 160,
+   "seatHeightMm": 935,
    "wheelbaseMm": 1506,
    "co2GKm": 102,
    "consumptionL100Km": 4.4,
    "topSpeedKmh": 180,
    "priceEur": 13400
   },
-  "registrations": 283,
+  "registrations": 317,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -303,6 +316,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/gasgas/es-700",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -315,13 +333,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
-   "powerKw": 12,
    "weightKg": 140,
    "wheelbaseMm": 1531,
    "co2GKm": 82,
    "consumptionL100Km": 3.6
   },
-  "registrations": 12,
+  "registrations": 13,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -349,7 +366,7 @@
    "topSpeedKmh": 200,
    "priceEur": 13400
   },
-  "registrations": 257,
+  "registrations": 271,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -360,30 +377,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "gas-gas-txt-250-2025",
-  "brand": "Gas Gas",
-  "model": "TXT 250",
-  "yearFrom": 2025,
-  "yearTo": 2025,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 248,
-   "weightKg": 69,
-   "wheelbaseMm": 1320,
-   "co2GKm": 78,
-   "consumptionL100Km": 3.4
-  },
-  "registrations": 5,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  }

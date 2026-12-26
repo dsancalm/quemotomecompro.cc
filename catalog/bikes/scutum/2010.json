@@ -12,6 +12,12 @@
    "rangeKm": 141
   },
   "registrations": 2036,
+  "photo": {
+   "file": "scutum-s02.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scutum_S02_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -32,11 +32,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 320,
-   "powerKw": 16,
    "weightKg": 166,
-   "wheelbaseMm": 1670,
-   "co2GKm": 71,
-   "consumptionL100Km": 3.1
+   "wheelbaseMm": 1670
   },
   "registrations": 3,
   "sources": [
@@ -62,6 +59,12 @@
    "wheelbaseMm": 1650
   },
   "registrations": 79,
+  "photo": {
+   "file": "leonart-daytona.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leonart_Daytona_(6337395247).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -86,7 +89,7 @@
    "co2GKm": 71,
    "consumptionL100Km": 3.1
   },
-  "registrations": 16,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -111,7 +114,7 @@
    "co2GKm": 67,
    "consumptionL100Km": 2.9
   },
-  "registrations": 92,
+  "registrations": 97,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -131,12 +134,12 @@
   "specs": {
    "displacementCc": 125,
    "powerKw": 7.8,
-   "weightKg": 185,
+   "weightKg": 188,
    "wheelbaseMm": 1660,
    "co2GKm": 67,
    "consumptionL100Km": 2.9
   },
-  "registrations": 630,
+  "registrations": 750,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -157,9 +160,7 @@
    "displacementCc": 125,
    "powerKw": 7.8,
    "weightKg": 191,
-   "wheelbaseMm": 1850,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8
+   "wheelbaseMm": 1850
   },
   "registrations": 13,
   "sources": [

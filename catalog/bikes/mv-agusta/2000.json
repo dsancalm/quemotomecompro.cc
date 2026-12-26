@@ -13,7 +13,7 @@
    "powerKw": 108,
    "weightKg": 210,
    "wheelbaseMm": 1410,
-   "topSpeedKmh": 265,
+   "topSpeedKmh": 245,
    "priceEur": 17700
   },
   "registrations": 28,
@@ -36,7 +36,7 @@
   "specs": {
    "displacementCc": 1078,
    "cylinders": 4,
-   "powerKw": 117,
+   "powerKw": 108,
    "weightKg": 210,
    "wheelbaseMm": 1440,
    "co2GKm": 179,
@@ -114,6 +114,12 @@
    "topSpeedKmh": 251
   },
   "registrations": 7,
+  "photo": {
+   "file": "mvagusta-brutale750s.webp",
+   "author": "Maysy",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_750S_F4_2003_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -141,13 +147,19 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 101,
+   "powerKw": 100,
    "weightKg": 210,
    "wheelbaseMm": 1410,
    "topSpeedKmh": 257,
    "priceEur": 14900
   },
   "registrations": 103,
+  "photo": {
+   "file": "mvagusta-brutale910.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_910R_2008_(16660947630).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -178,6 +190,12 @@
    "priceEur": 14900
   },
   "registrations": 18,
+  "photo": {
+   "file": "mvagusta-brutale989r.webp",
+   "author": "Snowdog",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_989R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -237,6 +255,12 @@
    "topSpeedKmh": 301
   },
   "registrations": 156,
+  "photo": {
+   "file": "mvagusta-f41000.webp",
+   "author": "MVParker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_1000S.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -255,18 +279,33 @@
   "brand": "MV Agusta",
   "model": "F4 1000",
   "yearFrom": 2009,
-  "yearTo": 2010,
+  "yearTo": 2018,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
    "powerKw": 128,
-   "weightKg": 212,
-   "wheelbaseMm": 1420
+   "weightKg": 213,
+   "wheelbaseMm": 1430,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
+   "topSpeedKmh": 305,
+   "priceEur": 21500
   },
-  "registrations": 6,
+  "registrations": 16,
+  "photo": {
+   "file": "mvagusta-f41000.webp",
+   "author": "MVParker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_MV_Agusta_F4_1000S.JPG"
+  },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -291,6 +330,12 @@
    "topSpeedKmh": 307
   },
   "registrations": 6,
+  "photo": {
+   "file": "mvagusta-f41000tamburini.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F4-1000_Tamburini_(1).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -319,6 +364,12 @@
    "topSpeedKmh": 255
   },
   "registrations": 219,
+  "photo": {
+   "file": "mvagusta-f4750.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_MV_Agusta_F4_750S.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -346,9 +397,15 @@
    "powerKw": 134,
    "weightKg": 216,
    "wheelbaseMm": 1420,
-   "topSpeedKmh": 301
+   "topSpeedKmh": 249
   },
   "registrations": 24,
+  "photo": {
+   "file": "mvagusta-f4rr.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_MV_Agusta_Corsacorte_RR_F4.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -375,6 +432,12 @@
    "priceEur": 21999
   },
   "registrations": 30,
+  "photo": {
+   "file": "mvagusta-f4rr312.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F4_1078_RR_312_(9104355218).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

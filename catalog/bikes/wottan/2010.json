@@ -34,7 +34,7 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 9.3,
+   "powerKw": 8.45,
    "weightKg": 167,
    "wheelbaseMm": 1420,
    "co2GKm": 56,
@@ -61,7 +61,7 @@
   "brand": "Wottan",
   "model": "Storm 125",
   "yearFrom": 2016,
-  "yearTo": 2020,
+  "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -72,7 +72,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 4997,
+  "registrations": 6055,
   "photo": {
    "file": "wottan-storm125.webp",
    "author": "AVMOTO",
@@ -103,7 +103,7 @@
    "co2GKm": 100,
    "consumptionL100Km": 4.3
   },
-  "registrations": 850,
+  "registrations": 973,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

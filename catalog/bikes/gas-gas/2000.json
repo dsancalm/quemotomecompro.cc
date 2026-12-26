@@ -4,7 +4,7 @@
   "brand": "Gas Gas",
   "model": "EC",
   "yearFrom": 2003,
-  "yearTo": 2011,
+  "yearTo": 2013,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -16,7 +16,13 @@
    "topSpeedKmh": 82,
    "priceEur": 8012
   },
-  "registrations": 8,
+  "registrations": 9,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -26,22 +32,27 @@
   ]
  },
  {
-  "id": "gas-gas-ec-2005",
+  "id": "gas-gas-ec-2007",
   "brand": "Gas Gas",
   "model": "EC",
-  "yearFrom": 2005,
-  "yearTo": 2011,
+  "yearFrom": 2007,
+  "yearTo": 2012,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 299,
    "cylinders": 1,
-   "powerKw": 18,
    "weightKg": 120,
    "wheelbaseMm": 1460,
    "priceEur": 7795
   },
-  "registrations": 14,
+  "registrations": 13,
+  "photo": {
+   "file": "gasgas-ec.webp",
+   "author": "MC250 at English Wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Gas_Gas_EC_200.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -83,7 +94,6 @@
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
-   "powerKw": 10,
    "weightKg": 126,
    "wheelbaseMm": 1460
   },

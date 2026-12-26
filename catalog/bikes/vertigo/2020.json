@@ -1,9 +1,9 @@
 [
  {
-  "id": "vertigo-combat-250-2020",
+  "id": "vertigo-combat-250-2023",
   "brand": "Vertigo",
   "model": "Combat 250",
-  "yearFrom": 2020,
+  "yearFrom": 2023,
   "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
@@ -14,7 +14,7 @@
    "co2GKm": 64,
    "consumptionL100Km": 2.8
   },
-  "registrations": 38,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -24,21 +24,27 @@
   ]
  },
  {
-  "id": "vertigo-combat-300-2020",
+  "id": "vertigo-combat-300-2023",
   "brand": "Vertigo",
   "model": "Combat 300",
-  "yearFrom": 2020,
-  "yearTo": 2020,
+  "yearFrom": 2023,
+  "yearTo": 2025,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 247,
+   "displacementCc": 294,
    "weightKg": 74,
-   "wheelbaseMm": 1310,
-   "co2GKm": 69,
-   "consumptionL100Km": 3
+   "wheelbaseMm": 1315,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
   },
-  "registrations": 3,
+  "registrations": 71,
+  "photo": {
+   "file": "vertigo-combat300.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vertigo_Combat_300cc_2017.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,7 +68,7 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 31,
+  "registrations": 35,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -81,7 +87,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 5.9,
    "weightKg": 76,
    "wheelbaseMm": 1315,
    "co2GKm": 54,
@@ -111,7 +116,7 @@
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 7,
+  "registrations": 8,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -135,7 +140,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 34,
+  "registrations": 38,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -154,13 +159,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 7,
    "weightKg": 74,
    "wheelbaseMm": 1310,
    "co2GKm": 51,
    "consumptionL100Km": 2.2
   },
-  "registrations": 15,
+  "registrations": 18,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

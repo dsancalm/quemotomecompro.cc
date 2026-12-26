@@ -13,6 +13,12 @@
    "dryWeightKg": 139,
    "seatHeightMm": 805
   },
+  "photo": {
+   "file": "hero-achiever150.webp",
+   "author": "Sonachalam 2k Ramalingame",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Achiever_150_2017_2nd_generation_Model_in_Achiever_Series,_Showcased_at_Hero_Motocrop_Radjamani_Showroom,_Karaikal,_India.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Hero Honda Achiever Series",
@@ -73,6 +79,12 @@
   "specs": {
    "displacementCc": 163,
    "tankL": 12.1
+  },
+  "photo": {
+   "file": "hero-xtreme.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hero_Xtreme_160R_4V_2027.jpg"
   },
   "sources": [
    {

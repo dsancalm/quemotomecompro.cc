@@ -11,7 +11,7 @@
    "wheelbaseMm": 1325,
    "rangeKm": 75
   },
-  "registrations": 116,
+  "registrations": 139,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -32,7 +32,27 @@
    "wheelbaseMm": 1325,
    "rangeKm": 86
   },
-  "registrations": 184,
+  "registrations": 244,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "velca-dp01-2026",
+  "brand": "Velca",
+  "model": "DP01",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1400,
+   "rangeKm": 70
+  },
+  "registrations": 11,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -52,7 +72,7 @@
    "wheelbaseMm": 1400,
    "rangeKm": 135
   },
-  "registrations": 10,
+  "registrations": 14,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -73,7 +93,7 @@
    "wheelbaseMm": 1580,
    "rangeKm": 125
   },
-  "registrations": 159,
+  "registrations": 235,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -93,7 +113,7 @@
    "wheelbaseMm": 1410,
    "rangeKm": 145
   },
-  "registrations": 64,
+  "registrations": 121,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -114,7 +134,7 @@
    "wheelbaseMm": 1430,
    "rangeKm": 135
   },
-  "registrations": 486,
+  "registrations": 556,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -137,7 +157,7 @@
    "topSpeedKmh": 85,
    "priceEur": 6292
   },
-  "registrations": 273,
+  "registrations": 325,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -163,7 +183,7 @@
    "wheelbaseMm": 1420,
    "rangeKm": 120
   },
-  "registrations": 36,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -184,7 +204,7 @@
    "wheelbaseMm": 1410,
    "rangeKm": 145
   },
-  "registrations": 81,
+  "registrations": 132,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -1,0 +1,11 @@
+---
+import { describeLicense } from '~/catalog/licenses';
+
+interface Props {
+  license: string;
+}
+
+const { name, url } = describeLicense(Astro.props.license);
+---
+
+{url ? <a href={url} rel="license" class="underline">{name}</a> : name}

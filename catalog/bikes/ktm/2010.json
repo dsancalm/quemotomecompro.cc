@@ -16,12 +16,16 @@
    "weightKg": 230,
    "seatHeightMm": 850,
    "wheelbaseMm": 1544,
-   "co2GKm": 119,
-   "consumptionL100Km": 5.2,
    "topSpeedKmh": 200,
    "priceEur": 14688
   },
   "registrations": 359,
+  "photo": {
+   "file": "ktm-1050adventure.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1050_Adventure_HMT_2015.jpeg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -55,6 +59,7 @@
    "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 235,
+   "seatHeightMm": 850,
    "wheelbaseMm": 1544,
    "co2GKm": 131,
    "consumptionL100Km": 5.7,
@@ -77,6 +82,11 @@
     "name": "Wikipedia (es): KTM 1090 Adventure",
     "url": "https://es.wikipedia.org/wiki/KTM_1090_Adventure",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/1090-adventure-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -140,6 +150,12 @@
    "priceEur": 17480
   },
   "registrations": 958,
+  "photo": {
+   "file": "ktm-1190adventure.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1190_Adventure_-_HTM_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -181,13 +197,18 @@
    "cylinders": 2,
    "powerKw": 110,
    "weightKg": 235,
+   "seatHeightMm": 890,
    "wheelbaseMm": 1580,
-   "co2GKm": 117,
-   "consumptionL100Km": 5.1,
    "topSpeedKmh": 250,
    "priceEur": 17598
   },
   "registrations": 311,
+  "photo": {
+   "file": "ktm-1190adventurer.webp",
+   "author": "Armin Vogel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1190_Adventure_R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -198,6 +219,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/1190-adventure-r",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -220,8 +246,6 @@
    "seatHeightMm": 830,
    "wheelbaseMm": 1367,
    "tankL": 11,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 115,
    "priceEur": 4449
   },
@@ -264,7 +288,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 11,
-   "weightKg": 153,
+   "weightKg": 154,
    "dryWeightKg": 127,
    "seatHeightMm": 830,
    "wheelbaseMm": 1357,
@@ -274,7 +298,7 @@
    "topSpeedKmh": 114,
    "priceEur": 5100
   },
-  "registrations": 8816,
+  "registrations": 9719,
   "photo": {
    "file": "ktm-125duke.webp",
    "author": "base of this picture is the file named above by Benutzer:Priwo",
@@ -310,13 +334,19 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 4,
    "weightKg": 99,
+   "seatHeightMm": 960,
    "wheelbaseMm": 1482,
    "topSpeedKmh": 80,
    "priceEur": 7862
   },
   "registrations": 346,
+  "photo": {
+   "file": "ktm-125exc.webp",
+   "author": "Alex.calugaru09",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_125_EXC.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -327,6 +357,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/125-exc-2016",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -341,12 +376,17 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 5,
    "weightKg": 102,
    "wheelbaseMm": 1480,
    "priceEur": 7512
   },
   "registrations": 11,
+  "photo": {
+   "file": "ktm-125exc.webp",
+   "author": "Alex.calugaru09",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_125_EXC.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -381,12 +421,12 @@
    "seatHeightMm": 860,
    "wheelbaseMm": 1557,
    "tankL": 29.9,
-   "co2GKm": 129,
+   "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 250,
    "priceEur": 20903
   },
-  "registrations": 4863,
+  "registrations": 5149,
   "photo": {
    "file": "ktm-1290superadventure.webp",
    "author": "AlfredoGMx",
@@ -438,10 +478,16 @@
    "wheelbaseMm": 1590,
    "co2GKm": 129,
    "consumptionL100Km": 5.6,
-   "topSpeedKmh": 250,
+   "topSpeedKmh": 235,
    "priceEur": 20947
   },
   "registrations": 439,
+  "photo": {
+   "file": "ktm-1290superadventurer.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure,_right_view.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -540,7 +586,13 @@
    "topSpeedKmh": 260,
    "priceEur": 21299
   },
-  "registrations": 1874,
+  "registrations": 1908,
+  "photo": {
+   "file": "ktm-1290superdukegt.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_GT_1SEP2016.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -577,7 +629,7 @@
    "cylinders": 2,
    "engineLayout": "v",
    "finalDrive": "chain",
-   "powerKw": 132,
+   "powerKw": 130,
    "torqueNm": 144,
    "weightKg": 211,
    "dryWeightKg": 195,
@@ -586,10 +638,16 @@
    "tankL": 18.2,
    "co2GKm": 130,
    "consumptionL100Km": 5.6,
-   "topSpeedKmh": 290,
+   "topSpeedKmh": 280,
    "priceEur": 19399
   },
-  "registrations": 3205,
+  "registrations": 3264,
+  "photo": {
+   "file": "ktm-1290superduker.webp",
+   "author": "Nicholas Gemini",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R@Motodays_2017.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -619,7 +677,6 @@
   "specs": {
    "displacementCc": 144,
    "cylinders": 1,
-   "powerKw": 5,
    "weightKg": 108,
    "wheelbaseMm": 1471,
    "co2GKm": 61,
@@ -627,7 +684,7 @@
    "topSpeedKmh": 90,
    "priceEur": 9550
   },
-  "registrations": 242,
+  "registrations": 265,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -665,6 +722,12 @@
    "priceEur": 4654
   },
   "registrations": 53,
+  "photo": {
+   "file": "ktm-200duke.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_200_Duke_(16014684589).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -700,13 +763,18 @@
    "displacementCc": 193,
    "cylinders": 1,
    "cooling": "liquid",
-   "powerKw": 6,
    "weightKg": 99,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 85,
    "priceEur": 8147
   },
   "registrations": 17,
+  "photo": {
+   "file": "ktm-200exc.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -737,13 +805,18 @@
    "displacementCc": 193,
    "cylinders": 1,
    "cooling": "liquid",
-   "powerKw": 8.2,
    "weightKg": 99,
    "wheelbaseMm": 1482,
    "topSpeedKmh": 85,
    "priceEur": 8494
   },
   "registrations": 20,
+  "photo": {
+   "file": "ktm-200exc.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -774,12 +847,17 @@
    "displacementCc": 193,
    "cylinders": 1,
    "cooling": "liquid",
-   "powerKw": 5.4,
    "weightKg": 99,
    "wheelbaseMm": 1482,
    "priceEur": 8745
   },
   "registrations": 7,
+  "photo": {
+   "file": "ktm-200exc.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -815,6 +893,12 @@
    "priceEur": 9590
   },
   "registrations": 31,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -835,11 +919,20 @@
    "displacementCc": 249,
    "cylinders": 1,
    "weightKg": 109,
+   "seatHeightMm": 960,
    "wheelbaseMm": 1500,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
    "topSpeedKmh": 90,
    "priceEur": 9395
   },
   "registrations": 1202,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -850,6 +943,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/250-exc-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -858,21 +956,25 @@
   "brand": "KTM",
   "model": "250 EXC-F",
   "yearFrom": 2011,
-  "yearTo": 2016,
+  "yearTo": 2015,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 250,
    "cylinders": 1,
-   "powerKw": 13,
    "weightKg": 115,
-   "wheelbaseMm": 1480,
-   "co2GKm": 78,
-   "consumptionL100Km": 3.4,
-   "topSpeedKmh": 105,
-   "priceEur": 10129
+   "seatHeightMm": 970,
+   "wheelbaseMm": 1482,
+   "topSpeedKmh": 87,
+   "priceEur": 9799
   },
-  "registrations": 349,
+  "registrations": 169,
+  "photo": {
+   "file": "ktm-250excf.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -883,15 +985,20 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2016",
+    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "ktm-250-exc-f-2017",
+  "id": "ktm-250-exc-f-2016",
   "brand": "KTM",
   "model": "250 EXC-F",
-  "yearFrom": 2017,
-  "yearTo": 2026,
+  "yearFrom": 2016,
+  "yearTo": 2023,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -903,9 +1010,15 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 105,
-   "priceEur": 11550
+   "priceEur": 11049
   },
-  "registrations": 1286,
+  "registrations": 1232,
+  "photo": {
+   "file": "ktm-250excf.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_EXC%E2%80%91F_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -943,7 +1056,7 @@
    "topSpeedKmh": 100,
    "priceEur": 10858
   },
-  "registrations": 3147,
+  "registrations": 3319,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -967,7 +1080,7 @@
   "brand": "KTM",
   "model": "300 EXC",
   "yearFrom": 2012,
-  "yearTo": 2016,
+  "yearTo": 2015,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -975,15 +1088,13 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "weightKg": 109,
+   "weightKg": 107,
    "seatHeightMm": 960,
-   "wheelbaseMm": 1500,
-   "co2GKm": 71,
-   "consumptionL100Km": 3.1,
+   "wheelbaseMm": 1482,
    "topSpeedKmh": 95,
    "priceEur": 9749
   },
-  "registrations": 1066,
+  "registrations": 489,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1008,10 +1119,10 @@
   ]
  },
  {
-  "id": "ktm-300-exc-2017",
+  "id": "ktm-300-exc-2016",
   "brand": "KTM",
   "model": "300 EXC",
-  "yearFrom": 2017,
+  "yearFrom": 2016,
   "yearTo": 2018,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1021,13 +1132,14 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "weightKg": 109,
+   "seatHeightMm": 960,
    "wheelbaseMm": 1500,
    "co2GKm": 71,
    "consumptionL100Km": 3.1,
    "topSpeedKmh": 95,
    "priceEur": 10180
   },
-  "registrations": 97,
+  "registrations": 674,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1043,6 +1155,11 @@
     "name": "Wikipedia (en): KTM 300",
     "url": "https://en.wikipedia.org/wiki/KTM_300",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/300-exc-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1051,7 +1168,7 @@
   "brand": "KTM",
   "model": "300 EXC TPI",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2024,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1060,12 +1177,12 @@
    "weightKg": 115,
    "seatHeightMm": 960,
    "wheelbaseMm": 1471,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9,
    "topSpeedKmh": 100,
-   "priceEur": 11445
+   "priceEur": 11890
   },
-  "registrations": 3996,
+  "registrations": 5359,
   "photo": {
    "file": "ktm-300exctpi.webp",
    "author": "MalyGary",
@@ -1132,20 +1249,19 @@
   "brand": "KTM",
   "model": "350 EXC-F",
   "yearFrom": 2014,
-  "yearTo": 2016,
+  "yearTo": 2015,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 350,
    "cylinders": 1,
    "weightKg": 115,
-   "wheelbaseMm": 1480,
-   "co2GKm": 70,
-   "consumptionL100Km": 3,
+   "seatHeightMm": 970,
+   "wheelbaseMm": 1482,
    "topSpeedKmh": 110,
    "priceEur": 10859
   },
-  "registrations": 1076,
+  "registrations": 545,
   "photo": {
    "file": "ktm-350excf.webp",
    "author": "Y Sekiai",
@@ -1162,14 +1278,19 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2016",
+    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "ktm-350-exc-f-2017",
+  "id": "ktm-350-exc-f-2016",
   "brand": "KTM",
   "model": "350 EXC-F",
-  "yearFrom": 2017,
+  "yearFrom": 2016,
   "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1178,13 +1299,13 @@
    "cylinders": 1,
    "weightKg": 115,
    "seatHeightMm": 963,
-   "wheelbaseMm": 1471,
+   "wheelbaseMm": 1472,
    "co2GKm": 87,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 110,
-   "priceEur": 13350
+   "priceEur": 12697
   },
-  "registrations": 3651,
+  "registrations": 4363,
   "photo": {
    "file": "ktm-350excf.webp",
    "author": "Y Sekiai",
@@ -1229,12 +1350,16 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1367,
    "tankL": 13.5,
-   "co2GKm": 76,
-   "consumptionL100Km": 3.3,
    "topSpeedKmh": 160,
    "priceEur": 5550
   },
   "registrations": 851,
+  "photo": {
+   "file": "ktm-390duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_KTM_390_Duke_left.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1283,7 +1408,13 @@
    "topSpeedKmh": 160,
    "priceEur": 6050
   },
-  "registrations": 2708,
+  "registrations": 2870,
+  "photo": {
+   "file": "ktm-390duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_KTM_390_Duke_left.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1307,7 +1438,7 @@
   "brand": "KTM",
   "model": "450 EXC",
   "yearFrom": 2011,
-  "yearTo": 2013,
+  "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1317,41 +1448,9 @@
    "seatHeightMm": 970,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 116,
-   "priceEur": 10400
+   "priceEur": 10560
   },
-  "registrations": 340,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/ktm/450-exc-2016",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "ktm-450-exc-2014",
-  "brand": "KTM",
-  "model": "450 EXC",
-  "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "cylinders": 1,
-   "weightKg": 120,
-   "wheelbaseMm": 1480,
-   "co2GKm": 82,
-   "consumptionL100Km": 3.6,
-   "topSpeedKmh": 116,
-   "priceEur": 10895
-  },
-  "registrations": 516,
+  "registrations": 856,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1362,6 +1461,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/450-exc-2016",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1384,7 +1488,7 @@
    "topSpeedKmh": 112,
    "priceEur": 12870
   },
-  "registrations": 2748,
+  "registrations": 2861,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1408,26 +1512,17 @@
   "brand": "KTM",
   "model": "450 Rally Replica",
   "yearFrom": 2011,
-  "yearTo": 2015,
+  "yearTo": 2014,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
-   "weightKg": 164,
-   "wheelbaseMm": 1520,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
-   "topSpeedKmh": 100,
-   "priceEur": 10559
+   "weightKg": 170,
+   "wheelbaseMm": 1540
   },
-  "registrations": 16,
+  "registrations": 7,
   "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1436,10 +1531,10 @@
   ]
  },
  {
-  "id": "ktm-450-rally-replica-2016",
+  "id": "ktm-450-rally-replica-2015",
   "brand": "KTM",
   "model": "450 Rally Replica",
-  "yearFrom": 2016,
+  "yearFrom": 2015,
   "yearTo": 2017,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1448,12 +1543,10 @@
    "cylinders": 1,
    "weightKg": 164,
    "wheelbaseMm": 1520,
-   "co2GKm": 122,
-   "consumptionL100Km": 5.3,
    "topSpeedKmh": 100,
    "priceEur": 36294
   },
-  "registrations": 14,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1504,7 +1597,7 @@
   "brand": "KTM",
   "model": "500 EXC",
   "yearFrom": 2011,
-  "yearTo": 2013,
+  "yearTo": 2014,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1517,8 +1610,13 @@
    "topSpeedKmh": 118,
    "priceEur": 10520
   },
-  "registrations": 181,
+  "registrations": 234,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -1532,10 +1630,10 @@
   ]
  },
  {
-  "id": "ktm-500-exc-2014",
+  "id": "ktm-500-exc-2015",
   "brand": "KTM",
   "model": "500 EXC",
-  "yearFrom": 2014,
+  "yearFrom": 2015,
   "yearTo": 2016,
   "category": "enduro",
   "fuel": "gasoline",
@@ -1546,12 +1644,10 @@
    "finalDrive": "chain",
    "weightKg": 120,
    "wheelbaseMm": 1480,
-   "co2GKm": 90,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 118,
    "priceEur": 11020
   },
-  "registrations": 158,
+  "registrations": 105,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1583,7 +1679,7 @@
    "cylinders": 1,
    "weightKg": 120,
    "wheelbaseMm": 1472,
-   "co2GKm": 78,
+   "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 114,
    "priceEur": 11465
@@ -1621,7 +1717,7 @@
    "topSpeedKmh": 114,
    "priceEur": 13978
   },
-  "registrations": 616,
+  "registrations": 679,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1658,12 +1754,16 @@
    "seatHeightMm": 835,
    "wheelbaseMm": 1450,
    "tankL": 14,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 188,
    "priceEur": 8847
   },
   "registrations": 407,
+  "photo": {
+   "file": "ktm-690duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_Duke.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1706,6 +1806,12 @@
    "priceEur": 9500
   },
   "registrations": 360,
+  "photo": {
+   "file": "ktm-690duke.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_Duke.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1735,12 +1841,10 @@
   "specs": {
    "displacementCc": 690,
    "cylinders": 1,
-   "powerKw": 52,
+   "powerKw": 51.5,
    "weightKg": 160,
    "wheelbaseMm": 1450,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9,
-   "topSpeedKmh": 191,
+   "topSpeedKmh": 189,
    "priceEur": 11199
   },
   "registrations": 108,
@@ -1802,11 +1906,15 @@
    "displacementCc": 690,
    "powerKw": 49,
    "weightKg": 150,
-   "wheelbaseMm": 1498,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8
+   "wheelbaseMm": 1498
   },
   "registrations": 31,
+  "photo": {
+   "file": "ktm-690enduro.webp",
+   "author": "[Richard Linnander]",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_690_Enduro.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1867,13 +1975,14 @@
    "cylinders": 1,
    "powerKw": 55,
    "weightKg": 160,
+   "seatHeightMm": 910,
    "wheelbaseMm": 1506,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 190,
+   "topSpeedKmh": 180,
    "priceEur": 13500
   },
-  "registrations": 795,
+  "registrations": 859,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1884,6 +1993,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/690-enduro-r-2021",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1910,6 +2024,12 @@
    "priceEur": 10052
   },
   "registrations": 493,
+  "photo": {
+   "file": "ktm-690smcr.webp",
+   "author": "Nicholas Montagne De Blanc",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_SMC_R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1948,7 +2068,13 @@
    "topSpeedKmh": 200,
    "priceEur": 13199
   },
-  "registrations": 983,
+  "registrations": 1009,
+  "photo": {
+   "file": "ktm-690smcr.webp",
+   "author": "Nicholas Montagne De Blanc",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_KTM_690_SMC_R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1981,13 +2107,20 @@
    "engineLayout": "inline",
    "powerKw": 70,
    "weightKg": 218,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1509,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 200,
    "priceEur": 14399
   },
-  "registrations": 2514,
+  "registrations": 2635,
+  "photo": {
+   "file": "ktm-790adventure.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Adventure,_topcase.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2008,6 +2141,11 @@
     "name": "Wikipedia (de): KTM 790 Adventure",
     "url": "https://de.wikipedia.org/wiki/KTM_790_Adventure",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/790-adventure-2025",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2072,7 +2210,13 @@
    "topSpeedKmh": 235,
    "priceEur": 11599
   },
-  "registrations": 2210,
+  "registrations": 2211,
+  "photo": {
+   "file": "ktm-790duke.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Duke_2027_EICMA_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2092,6 +2236,61 @@
   ]
  },
  {
+  "id": "ktm-990-adventure-2012",
+  "brand": "KTM",
+  "model": "990 Adventure",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 85,
+   "weightKg": 220,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 220,
+   "priceEur": 15699
+  },
+  "registrations": 70,
+  "photo": {
+   "file": "ktm-990adventure.webp",
+   "author": "F Dekkers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 990 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 990 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): KTM 990 Adventure",
+    "url": "https://es.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "ktm-freeride-250-2016",
   "brand": "KTM",
   "model": "Freeride 250",
@@ -2105,6 +2304,12 @@
    "wheelbaseMm": 1430
   },
   "registrations": 3,
+  "photo": {
+   "file": "ktm-freeride250.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_Freeride_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2126,6 +2331,7 @@
    "cylinders": 1,
    "powerKw": 15,
    "weightKg": 104,
+   "seatHeightMm": 915,
    "wheelbaseMm": 1419,
    "co2GKm": 69,
    "consumptionL100Km": 3,
@@ -2143,6 +2349,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/freeride-250-f-2018",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2159,12 +2370,18 @@
    "cylinders": 1,
    "weightKg": 99,
    "wheelbaseMm": 1430,
-   "co2GKm": 93,
-   "consumptionL100Km": 4,
+   "co2GKm": 61,
+   "consumptionL100Km": 2.6,
    "topSpeedKmh": 70,
    "priceEur": 7299
   },
   "registrations": 262,
+  "photo": {
+   "file": "ktm-freeride250r.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_250_Freeride_R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2197,6 +2414,12 @@
    "priceEur": 7949
   },
   "registrations": 272,
+  "photo": {
+   "file": "ktm-freeride350.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_Freeride_350_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2245,140 +2468,13 @@
    "topSpeedKmh": 70,
    "priceEur": 10560
   },
-  "registrations": 214,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husqvarna-fe-250-2015",
-  "brand": "KTM",
-  "model": "Husqvarna FE 250",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "powerKw": 12.5,
-   "weightKg": 115,
-   "wheelbaseMm": 1495,
-   "co2GKm": 71,
-   "consumptionL100Km": 3.1
+  "registrations": 218,
+  "photo": {
+   "file": "ktm-freerideexc.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_Freeride_E-XC.jpg"
   },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husqvarna-fe-350-2016",
-  "brand": "KTM",
-  "model": "Husqvarna FE 350",
-  "yearFrom": 2016,
-  "yearTo": 2017,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 350,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1500,
-   "co2GKm": 86,
-   "consumptionL100Km": 3.7,
-   "priceEur": 10980
-  },
-  "registrations": 5,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husqvarna-fe-450-2015",
-  "brand": "KTM",
-  "model": "Husqvarna FE 450",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 449,
-   "weightKg": 120,
-   "wheelbaseMm": 1495,
-   "co2GKm": 84,
-   "consumptionL100Km": 3.6
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husqvarna-te-250-2014",
-  "brand": "KTM",
-  "model": "Husqvarna TE 250",
-  "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "weightKg": 107,
-   "wheelbaseMm": 1495
-  },
-  "registrations": 11,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "ktm-husqvarna-te-300-2016",
-  "brand": "KTM",
-  "model": "Husqvarna TE 300",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 107,
-   "wheelbaseMm": 1500,
-   "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "priceEur": 10205
-  },
-  "registrations": 9,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2405,13 +2501,20 @@
    "cylinders": 1,
    "powerKw": 11,
    "weightKg": 152,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1344,
    "co2GKm": 55,
    "consumptionL100Km": 2.4,
    "topSpeedKmh": 114,
    "priceEur": 5031
   },
-  "registrations": 1162,
+  "registrations": 1172,
+  "photo": {
+   "file": "ktm-rc125.webp",
+   "author": "Djbeck22",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_RC_125_(2017).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2422,6 +2525,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ktm/rc-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2442,14 +2550,20 @@
    "weightKg": 164,
    "dryWeightKg": 147,
    "seatHeightMm": 820,
-   "wheelbaseMm": 1344,
+   "wheelbaseMm": 1343,
    "tankL": 10,
-   "co2GKm": 80,
-   "consumptionL100Km": 3.5,
+   "co2GKm": 82,
+   "consumptionL100Km": 3.6,
    "topSpeedKmh": 160,
    "priceEur": 6251
   },
-  "registrations": 668,
+  "registrations": 680,
+  "photo": {
+   "file": "ktm-rc390.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_KTM_RC390_right.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -28,6 +28,8 @@ const SAME_ENGINE = 0.08;
 /** Un año o una generación con menos parte del máximo son restos de almacén o importaciones sueltas. */
 const RESIDUAL = 0.02;
 const MAX_GAP = 3;
+/** Tras un hueco, menos unidades son motos viejas que se vuelven a matricular. */
+const RELAUNCH_UNITS = 30;
 /** «1246» en una de 125 es una coma perdida: cuatro veces más no es otra versión. */
 const OTHER_SCALE = 3;
 /** Con menos unidades, la mediana de un año no distingue un cambio de una errata. */
@@ -122,7 +124,11 @@ export function toGenerations(rows: Observation[]): Generation[] {
       totalUnits(segment.flatMap(({ rows }) => rows)),
     );
     const residual = Math.max(...units) * RESIDUAL;
-    const isMain = (_: Year[], i: number) => (units[i] ?? 0) > residual;
+    const isMain = ([first]: Year[], i: number) => {
+      const before = segments[i - 1]?.at(-1)?.year ?? Infinity;
+      const isRelaunch = (first?.year ?? 0) - before > MAX_GAP;
+      return (units[i] ?? 0) > (isRelaunch ? RELAUNCH_UNITS : residual);
+    };
     return segments.filter(isMain).map((segment) => {
       const rows = segment.flatMap(({ rows }) => rows);
       return {

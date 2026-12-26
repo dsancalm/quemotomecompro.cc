@@ -4,7 +4,7 @@
   "brand": "Harley-Davidson",
   "model": "Bad Boy",
   "yearFrom": 1994,
-  "yearTo": 1996,
+  "yearTo": 1999,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -12,34 +12,10 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 287,
-   "wheelbaseMm": 1690
-  },
-  "registrations": 28,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-bad-boy-1997",
-  "brand": "Harley-Davidson",
-  "model": "Bad Boy",
-  "yearFrom": 1997,
-  "yearTo": 1999,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 41,
-   "weightKg": 300,
-   "wheelbaseMm": 1650,
+   "wheelbaseMm": 1690,
    "topSpeedKmh": 150
   },
-  "registrations": 12,
+  "registrations": 40,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -64,6 +40,12 @@
    "wheelbaseMm": 1630
   },
   "registrations": 62,
+  "photo": {
+   "file": "harleydavidson-dyna.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -101,30 +83,6 @@
   "brand": "Harley-Davidson",
   "model": "Dyna Convertible",
   "yearFrom": 1995,
-  "yearTo": 1995,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1340,
-   "cylinders": 2,
-   "powerKw": 49,
-   "weightKg": 289,
-   "wheelbaseMm": 1630
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-dyna-convertible-1996",
-  "brand": "Harley-Davidson",
-  "model": "Dyna Convertible",
-  "yearFrom": 1996,
   "yearTo": 1999,
   "category": "custom",
   "fuel": "gasoline",
@@ -132,10 +90,10 @@
    "displacementCc": 1340,
    "cylinders": 2,
    "powerKw": 41,
-   "weightKg": 295,
+   "weightKg": 289,
    "wheelbaseMm": 1630
   },
-  "registrations": 15,
+  "registrations": 24,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -193,10 +151,10 @@
   ]
  },
  {
-  "id": "harley-davidson-dyna-super-glide-1995",
+  "id": "harley-davidson-dyna-super-glide-1994",
   "brand": "Harley-Davidson",
   "model": "Dyna Super Glide",
-  "yearFrom": 1995,
+  "yearFrom": 1994,
   "yearTo": 2000,
   "category": "custom",
   "fuel": "gasoline",
@@ -208,7 +166,7 @@
    "wheelbaseMm": 1660,
    "topSpeedKmh": 160
   },
-  "registrations": 335,
+  "registrations": 339,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -257,6 +215,12 @@
    "wheelbaseMm": 1670
   },
   "registrations": 33,
+  "photo": {
+   "file": "harleydavidson-dynasuperglidecustom.webp",
+   "author": "Self-photographed by Jwh",
+   "license": "CC-BY-SA-3.0-LU",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Dyna_Super_Glide_Custom,_Diddeleng-101.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -301,11 +265,17 @@
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 65.7,
+   "powerKw": 47,
    "weightKg": 343,
    "wheelbaseMm": 1600
   },
   "registrations": 8,
+  "photo": {
+   "file": "harleydavidson-electraglide.webp",
+   "author": "Artaxerxes",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Electra_Glide_Sheffield_Field_Day_Sheffield_VT_September_2017.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -319,17 +289,17 @@
   "brand": "Harley-Davidson",
   "model": "Electra Glide Classic",
   "yearFrom": 1990,
-  "yearTo": 1993,
+  "yearTo": 2004,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
    "powerKw": 44,
-   "weightKg": 337,
-   "wheelbaseMm": 1580
+   "weightKg": 343,
+   "wheelbaseMm": 1590
   },
-  "registrations": 72,
+  "registrations": 172,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -343,113 +313,17 @@
   "brand": "Harley-Davidson",
   "model": "Electra Glide Classic",
   "yearFrom": 1994,
-  "yearTo": 1994,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1340,
-   "cylinders": 2,
-   "powerKw": 51,
-   "weightKg": 343,
-   "wheelbaseMm": 1590
-  },
-  "registrations": 15,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-classic-1994-1449cc",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Classic",
-  "yearFrom": 1994,
-  "yearTo": 1996,
+  "yearTo": 2000,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
    "powerKw": 49,
-   "weightKg": 349,
-   "wheelbaseMm": 1590
+   "weightKg": 357,
+   "wheelbaseMm": 1610
   },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-classic-1995",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Classic",
-  "yearFrom": 1995,
-  "yearTo": 1995,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1340,
-   "cylinders": 2,
-   "powerKw": 47,
-   "weightKg": 343,
-   "wheelbaseMm": 1590
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-classic-1996",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Classic",
-  "yearFrom": 1996,
-  "yearTo": 2004,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 44,
-   "weightKg": 355,
-   "wheelbaseMm": 1600
-  },
-  "registrations": 66,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-electra-glide-classic-1999",
-  "brand": "Harley-Davidson",
-  "model": "Electra Glide Classic",
-  "yearFrom": 1999,
-  "yearTo": 1999,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1450,
-   "cylinders": 2,
-   "powerKw": 53,
-   "weightKg": 365,
-   "wheelbaseMm": 1630
-  },
-  "registrations": 8,
+  "registrations": 23,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -469,7 +343,7 @@
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 48.8,
+   "powerKw": 44,
    "weightKg": 337,
    "wheelbaseMm": 1600,
    "topSpeedKmh": 145
@@ -585,17 +459,18 @@
   "brand": "Harley-Davidson",
   "model": "Electra Glide Standard",
   "yearFrom": 1998,
-  "yearTo": 1999,
+  "yearTo": 2003,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 1448,
+   "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 59,
-   "weightKg": 353,
-   "wheelbaseMm": 1590
+   "powerKw": 49,
+   "weightKg": 340,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 165
   },
-  "registrations": 14,
+  "registrations": 131,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -677,22 +552,22 @@
   ]
  },
  {
-  "id": "harley-davidson-electra-glide-ultra-classic-1999",
+  "id": "harley-davidson-electra-glide-ultra-classic-1998",
   "brand": "Harley-Davidson",
   "model": "Electra Glide Ultra Classic",
-  "yearFrom": 1999,
-  "yearTo": 2005,
+  "yearFrom": 1998,
+  "yearTo": 2003,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 49,
    "weightKg": 379,
    "wheelbaseMm": 1600,
-   "topSpeedKmh": 180
+   "topSpeedKmh": 155
   },
-  "registrations": 391,
+  "registrations": 269,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -716,9 +591,15 @@
    "powerKw": 35,
    "weightKg": 245,
    "wheelbaseMm": 1620,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 145
   },
   "registrations": 518,
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -737,7 +618,7 @@
   "brand": "Harley-Davidson",
   "model": "Fat Boy",
   "yearFrom": 1994,
-  "yearTo": 1999,
+  "yearTo": 2000,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -748,7 +629,13 @@
    "wheelbaseMm": 1620,
    "topSpeedKmh": 130
   },
-  "registrations": 780,
+  "registrations": 793,
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -768,12 +655,18 @@
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 48,
+   "powerKw": 47,
    "weightKg": 320,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 180
   },
   "registrations": 1795,
+  "photo": {
+   "file": "harleydavidson-fatboy.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -798,6 +691,12 @@
    "wheelbaseMm": 1620
   },
   "registrations": 181,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -823,6 +722,12 @@
    "topSpeedKmh": 148
   },
   "registrations": 642,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -848,6 +753,12 @@
    "topSpeedKmh": 190
   },
   "registrations": 777,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -861,7 +772,7 @@
   "brand": "Harley-Davidson",
   "model": "Heritage Softail Classic",
   "yearFrom": 1998,
-  "yearTo": 1998,
+  "yearTo": 2005,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -871,7 +782,13 @@
    "weightKg": 309,
    "wheelbaseMm": 1620
   },
-  "registrations": 131,
+  "registrations": 296,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -885,42 +802,24 @@
   "brand": "Harley-Davidson",
   "model": "Heritage Softail Classic",
   "yearFrom": 1999,
-  "yearTo": 2005,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 46,
-   "weightKg": 307,
-   "wheelbaseMm": 1620
-  },
-  "registrations": 165,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-softail-classic-1999-1449cc",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Softail Classic",
-  "yearFrom": 1999,
-  "yearTo": 2006,
+  "yearTo": 2007,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 49,
+   "powerKw": 47,
    "weightKg": 329,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 160
+   "topSpeedKmh": 158
   },
-  "registrations": 1551,
+  "registrations": 1559,
+  "photo": {
+   "file": "harleydavidson-heritagesoftailclassic.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Harley-Davidson_Heritage_Softail_Classic_%22La_Reina%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1003,46 +902,28 @@
   ]
  },
  {
-  "id": "harley-davidson-heritage-springer-1996",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Springer",
-  "yearFrom": 1996,
-  "yearTo": 1996,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 45,
-   "weightKg": 330,
-   "wheelbaseMm": 1600
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "harley-davidson-heritage-springer-1997",
   "brand": "Harley-Davidson",
   "model": "Heritage Springer",
   "yearFrom": 1997,
-  "yearTo": 1997,
+  "yearTo": 2000,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 41,
    "weightKg": 330,
    "wheelbaseMm": 1600,
    "topSpeedKmh": 190
   },
-  "registrations": 66,
+  "registrations": 159,
+  "photo": {
+   "file": "harleydavidson-heritagespringer.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_21_(1997_FLSTS_Heritage_Springer--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1056,7 +937,7 @@
   "brand": "Harley-Davidson",
   "model": "Heritage Springer",
   "yearFrom": 1997,
-  "yearTo": 2004,
+  "yearTo": 2007,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -1065,58 +946,15 @@
    "powerKw": 49,
    "weightKg": 334,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 175
   },
-  "registrations": 150,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-springer-1998",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Springer",
-  "yearFrom": 1998,
-  "yearTo": 1998,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 48.9,
-   "weightKg": 330,
-   "wheelbaseMm": 1600,
-   "topSpeedKmh": 155
+  "registrations": 171,
+  "photo": {
+   "file": "harleydavidson-heritagespringer.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_21_(1997_FLSTS_Heritage_Springer--OHV_V-Twin).jpg"
   },
-  "registrations": 55,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-heritage-springer-1999",
-  "brand": "Harley-Davidson",
-  "model": "Heritage Springer",
-  "yearFrom": 1999,
-  "yearTo": 2000,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 41,
-   "weightKg": 330,
-   "wheelbaseMm": 1600
-  },
-  "registrations": 38,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1142,6 +980,12 @@
    "topSpeedKmh": 145
   },
   "registrations": 98,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1166,6 +1010,12 @@
    "wheelbaseMm": 1630
   },
   "registrations": 68,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1190,6 +1040,12 @@
    "wheelbaseMm": 1660
   },
   "registrations": 31,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1203,18 +1059,24 @@
   "brand": "Harley-Davidson",
   "model": "Low Rider",
   "yearFrom": 1999,
-  "yearTo": 2000,
+  "yearTo": 2004,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
    "powerKw": 50,
-   "weightKg": 300,
-   "wheelbaseMm": 1660,
-   "topSpeedKmh": 170
+   "weightKg": 297,
+   "wheelbaseMm": 1640,
+   "topSpeedKmh": 151
   },
-  "registrations": 25,
+  "registrations": 186,
+  "photo": {
+   "file": "harleydavidson-lowrider.webp",
+   "author": "emperornie",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Low_Rider_(17149269014).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1358,17 +1220,24 @@
   "brand": "Harley-Davidson",
   "model": "Road Glide",
   "yearFrom": 1998,
-  "yearTo": 2000,
+  "yearTo": 2007,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 67,
-   "weightKg": 356,
-   "wheelbaseMm": 1600
+   "powerKw": 49,
+   "weightKg": 349,
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 155
   },
-  "registrations": 8,
+  "registrations": 57,
+  "photo": {
+   "file": "harleydavidson-roadglide.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Returning_on_Black_Harley-Davidson_Road_Glide_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1391,9 +1260,15 @@
    "powerKw": 44,
    "weightKg": 321,
    "wheelbaseMm": 1590,
-   "topSpeedKmh": 150
+   "topSpeedKmh": 145
   },
   "registrations": 536,
+  "photo": {
+   "file": "harleydavidson-roadking.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1413,13 +1288,19 @@
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 50,
    "weightKg": 345,
    "wheelbaseMm": 1610,
-   "topSpeedKmh": 171,
+   "topSpeedKmh": 165,
    "priceEur": 21950
   },
   "registrations": 706,
+  "photo": {
+   "file": "harleydavidson-roadking.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_Harley-Davidson_Road_King_%22In_Honor_of_You%22_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1445,6 +1326,12 @@
    "topSpeedKmh": 150
   },
   "registrations": 190,
+  "photo": {
+   "file": "harleydavidson-roadkingclassic.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1458,18 +1345,24 @@
   "brand": "Harley-Davidson",
   "model": "Road King Classic",
   "yearFrom": 1998,
-  "yearTo": 2006,
+  "yearTo": 2003,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 50,
    "weightKg": 340,
    "wheelbaseMm": 1590,
    "topSpeedKmh": 170
   },
-  "registrations": 1375,
+  "registrations": 925,
+  "photo": {
+   "file": "harleydavidson-roadkingclassic.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1489,7 +1382,7 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 47,
    "weightKg": 337,
    "wheelbaseMm": 1610
   },
@@ -1507,17 +1400,18 @@
   "brand": "Harley-Davidson",
   "model": "Road King Police",
   "yearFrom": 1997,
-  "yearTo": 1999,
+  "yearTo": 2006,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 50,
+   "powerKw": 52,
    "weightKg": 340,
-   "wheelbaseMm": 1640
+   "wheelbaseMm": 1620,
+   "topSpeedKmh": 155
   },
-  "registrations": 4,
+  "registrations": 70,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1537,11 +1431,17 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 43,
    "weightKg": 290,
    "wheelbaseMm": 1650
   },
   "registrations": 12,
+  "photo": {
+   "file": "harleydavidson-softail.webp",
+   "author": "Ardfern",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Heritage_Softail,_Delamont,_April_2010_(01).JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1555,18 +1455,24 @@
   "brand": "Harley-Davidson",
   "model": "Softail",
   "yearFrom": 1999,
-  "yearTo": 2000,
+  "yearTo": 2006,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 46,
+   "powerKw": 47,
    "weightKg": 327,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 158
   },
-  "registrations": 147,
+  "registrations": 285,
+  "photo": {
+   "file": "harleydavidson-softail.webp",
+   "author": "Ardfern",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Heritage_Softail,_Delamont,_April_2010_(01).JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1629,30 +1535,6 @@
   "brand": "Harley-Davidson",
   "model": "Softail Custom",
   "yearFrom": 1995,
-  "yearTo": 1996,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1340,
-   "cylinders": 2,
-   "powerKw": 41,
-   "weightKg": 287,
-   "wheelbaseMm": 1690
-  },
-  "registrations": 37,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-softail-custom-1997",
-  "brand": "Harley-Davidson",
-  "model": "Softail Custom",
-  "yearFrom": 1997,
   "yearTo": 1999,
   "category": "custom",
   "fuel": "gasoline",
@@ -1664,7 +1546,7 @@
    "wheelbaseMm": 1690,
    "priceEur": 17068
   },
-  "registrations": 34,
+  "registrations": 71,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1684,7 +1566,7 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
-   "powerKw": 58,
+   "powerKw": 48,
    "weightKg": 290,
    "wheelbaseMm": 1630
   },
@@ -1708,7 +1590,7 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
-   "powerKw": 47,
+   "powerKw": 45,
    "weightKg": 287,
    "wheelbaseMm": 1670,
    "topSpeedKmh": 160
@@ -1733,7 +1615,7 @@
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 50,
+   "powerKw": 43,
    "weightKg": 288,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 125
@@ -1752,42 +1634,18 @@
   "brand": "Harley-Davidson",
   "model": "Softail Standard",
   "yearFrom": 1993,
-  "yearTo": 1993,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 55,
-   "weightKg": 305,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 145
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-softail-standard-1994",
-  "brand": "Harley-Davidson",
-  "model": "Softail Standard",
-  "yearFrom": 1994,
   "yearTo": 1995,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 50,
    "weightKg": 305,
-   "wheelbaseMm": 1640
+   "wheelbaseMm": 1640,
+   "topSpeedKmh": 145
   },
-  "registrations": 27,
+  "registrations": 36,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1856,7 +1714,7 @@
   "specs": {
    "displacementCc": 1179,
    "cylinders": 2,
-   "powerKw": 49,
+   "powerKw": 43,
    "weightKg": 214,
    "wheelbaseMm": 1520
   },
@@ -1922,6 +1780,30 @@
   "brand": "Harley-Davidson",
   "model": "Sportster 1200",
   "yearFrom": 1994,
+  "yearTo": 1994,
+  "category": "custom",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1199,
+   "cylinders": 2,
+   "powerKw": 38,
+   "weightKg": 229,
+   "wheelbaseMm": 1530
+  },
+  "registrations": 33,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "harley-davidson-sportster-1200-1995",
+  "brand": "Harley-Davidson",
+  "model": "Sportster 1200",
+  "yearFrom": 1995,
   "yearTo": 1996,
   "category": "custom",
   "fuel": "gasoline",
@@ -1932,7 +1814,7 @@
    "weightKg": 229,
    "wheelbaseMm": 1530
   },
-  "registrations": 104,
+  "registrations": 71,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1946,17 +1828,17 @@
   "brand": "Harley-Davidson",
   "model": "Sportster 1200",
   "yearFrom": 1997,
-  "yearTo": 2000,
+  "yearTo": 2002,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1199,
    "cylinders": 2,
-   "powerKw": 45,
+   "powerKw": 43,
    "weightKg": 242,
    "wheelbaseMm": 1530
   },
-  "registrations": 98,
+  "registrations": 115,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2028,9 +1910,15 @@
    "powerKw": 36,
    "weightKg": 221,
    "wheelbaseMm": 1530,
-   "topSpeedKmh": 156
+   "topSpeedKmh": 145
   },
-  "registrations": 466,
+  "registrations": 465,
+  "photo": {
+   "file": "harleydavidson-sportster883.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Sportster_883.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2053,9 +1941,15 @@
    "powerKw": 37,
    "weightKg": 237,
    "wheelbaseMm": 1530,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 150
   },
   "registrations": 193,
+  "photo": {
+   "file": "harleydavidson-sportster883.webp",
+   "author": "Nacho from Oviedo, España",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Sportster_883.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2069,7 +1963,7 @@
   "brand": "Harley-Davidson",
   "model": "Sportster 883 Custom",
   "yearFrom": 1998,
-  "yearTo": 1999,
+  "yearTo": 2000,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2077,9 +1971,9 @@
    "cylinders": 2,
    "powerKw": 37,
    "weightKg": 242,
-   "wheelbaseMm": 1530
+   "wheelbaseMm": 1520
   },
-  "registrations": 98,
+  "registrations": 200,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2142,7 +2036,7 @@
   "brand": "Harley-Davidson",
   "model": "Sportster 883 Hugger",
   "yearFrom": 1998,
-  "yearTo": 1999,
+  "yearTo": 2000,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2152,7 +2046,7 @@
    "weightKg": 237,
    "wheelbaseMm": 1530
   },
-  "registrations": 71,
+  "registrations": 127,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2250,6 +2144,12 @@
    "wheelbaseMm": 1610
   },
   "registrations": 31,
+  "photo": {
+   "file": "harleydavidson-superglide.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_24_(2006_FXDI35_Super_Glide--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2272,9 +2172,15 @@
    "powerKw": 35,
    "weightKg": 268,
    "wheelbaseMm": 1610,
-   "topSpeedKmh": 168
+   "topSpeedKmh": 145
   },
   "registrations": 118,
+  "photo": {
+   "file": "harleydavidson-superglide.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_24_(2006_FXDI35_Super_Glide--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2324,6 +2230,12 @@
    "topSpeedKmh": 145
   },
   "registrations": 3,
+  "photo": {
+   "file": "harleydavidson-touring.webp",
+   "author": "Artaxerxes",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_touring_motorcycles_State_Street_downtown_Montpelier_VT_July_2016.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2337,65 +2249,23 @@
   "brand": "Harley-Davidson",
   "model": "Touring",
   "yearFrom": 1994,
-  "yearTo": 1996,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 49,
-   "weightKg": 329,
-   "wheelbaseMm": 1610
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-touring-1997",
-  "brand": "Harley-Davidson",
-  "model": "Touring",
-  "yearFrom": 1997,
-  "yearTo": 1997,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 44,
-   "weightKg": 342,
-   "wheelbaseMm": 1600
-  },
-  "registrations": 11,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-touring-1998",
-  "brand": "Harley-Davidson",
-  "model": "Touring",
-  "yearFrom": 1998,
   "yearTo": 2000,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1338,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 47.4,
    "weightKg": 337,
    "wheelbaseMm": 1600
   },
-  "registrations": 17,
+  "registrations": 34,
+  "photo": {
+   "file": "harleydavidson-touring.webp",
+   "author": "Artaxerxes",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_touring_motorcycles_State_Street_downtown_Montpelier_VT_July_2016.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2409,17 +2279,24 @@
   "brand": "Harley-Davidson",
   "model": "Touring",
   "yearFrom": 1999,
-  "yearTo": 1999,
+  "yearTo": 2003,
   "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 52,
+   "powerKw": 49,
    "weightKg": 352,
-   "wheelbaseMm": 1590
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 165
   },
-  "registrations": 37,
+  "registrations": 129,
+  "photo": {
+   "file": "harleydavidson-touring.webp",
+   "author": "Artaxerxes",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_touring_motorcycles_State_Street_downtown_Montpelier_VT_July_2016.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2445,6 +2322,12 @@
    "topSpeedKmh": 145
   },
   "registrations": 81,
+  "photo": {
+   "file": "harleydavidson-wideglide.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2458,7 +2341,7 @@
   "brand": "Harley-Davidson",
   "model": "Wide Glide",
   "yearFrom": 1995,
-  "yearTo": 1995,
+  "yearTo": 2002,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2466,82 +2349,16 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 281,
-   "wheelbaseMm": 1680
-  },
-  "registrations": 24,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-1996",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 1996,
-  "yearTo": 1996,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1340,
-   "cylinders": 2,
-   "powerKw": 49,
-   "weightKg": 281,
-   "wheelbaseMm": 1680
-  },
-  "registrations": 20,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-1997",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 1997,
-  "yearTo": 1997,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 49,
-   "weightKg": 302,
-   "wheelbaseMm": 1680
-  },
-  "registrations": 15,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "harley-davidson-wide-glide-1998",
-  "brand": "Harley-Davidson",
-  "model": "Wide Glide",
-  "yearFrom": 1998,
-  "yearTo": 2002,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1338,
-   "cylinders": 2,
-   "powerKw": 48,
-   "weightKg": 295,
    "wheelbaseMm": 1680,
    "topSpeedKmh": 160
   },
-  "registrations": 24,
+  "registrations": 83,
+  "photo": {
+   "file": "harleydavidson-wideglide.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2555,17 +2372,23 @@
   "brand": "Harley-Davidson",
   "model": "Wide Glide",
   "yearFrom": 1999,
-  "yearTo": 1999,
+  "yearTo": 2004,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 1448,
+   "displacementCc": 1449,
    "cylinders": 2,
-   "powerKw": 62,
-   "weightKg": 309,
+   "powerKw": 50,
+   "weightKg": 300,
    "wheelbaseMm": 1680
   },
-  "registrations": 19,
+  "registrations": 137,
+  "photo": {
+   "file": "harleydavidson-wideglide.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

@@ -81,6 +81,12 @@
    "topSpeedKmh": 260
   },
   "registrations": 62,
+  "photo": {
+   "file": "triumph-daytona1200.webp",
+   "author": "https://www.flickr.com/photos/skinheadsportbiker1/",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Daytona_1200.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -109,6 +115,12 @@
    "topSpeedKmh": 225
   },
   "registrations": 124,
+  "photo": {
+   "file": "triumph-daytona900.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_900_Daytona.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -141,6 +153,12 @@
    "topSpeedKmh": 245
   },
   "registrations": 40,
+  "photo": {
+   "file": "triumph-daytona955i.webp",
+   "author": "Muddytires",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2002_Triumph_Daytona_955i_Caspian_Blue.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -196,12 +214,18 @@
    "cylinders": 3,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "powerKw": 96,
+   "powerKw": 95,
    "weightKg": 205,
    "wheelbaseMm": 1440,
-   "topSpeedKmh": 259
+   "topSpeedKmh": 225
   },
   "registrations": 255,
+  "photo": {
+   "file": "triumph-daytonat595.webp",
+   "author": "James Willock",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Daytona_T595.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -233,11 +257,17 @@
    "cylinders": 3,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "powerKw": 96,
+   "powerKw": 95,
    "weightKg": 227,
    "wheelbaseMm": 1440
   },
   "registrations": 42,
+  "photo": {
+   "file": "triumph-daytonat595.webp",
+   "author": "James Willock",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Daytona_T595.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -321,6 +351,12 @@
    "topSpeedKmh": 211
   },
   "registrations": 112,
+  "photo": {
+   "file": "triumph-speedtriple.webp",
+   "author": "99spanners",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -350,6 +386,12 @@
    "wheelbaseMm": 1440
   },
   "registrations": 59,
+  "photo": {
+   "file": "triumph-speedtriple.webp",
+   "author": "99spanners",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -374,6 +416,12 @@
    "wheelbaseMm": 1510
   },
   "registrations": 18,
+  "photo": {
+   "file": "triumph-speedtriple.webp",
+   "author": "99spanners",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -399,6 +447,12 @@
    "topSpeedKmh": 240
   },
   "registrations": 73,
+  "photo": {
+   "file": "triumph-speedtriple.webp",
+   "author": "99spanners",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -424,6 +478,12 @@
    "topSpeedKmh": 222
   },
   "registrations": 71,
+  "photo": {
+   "file": "triumph-speedtriple.webp",
+   "author": "99spanners",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Modified_Triumph_Speed_Triple_1050cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -455,6 +515,12 @@
    "topSpeedKmh": 222
   },
   "registrations": 156,
+  "photo": {
+   "file": "triumph-sprint900.webp",
+   "author": "Fotograf Gerhard Kerkojus",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_900S_Baujahr_1995.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -492,11 +558,17 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 72,
+   "powerKw": 71,
    "weightKg": 252,
    "wheelbaseMm": 1510
   },
   "registrations": 77,
+  "photo": {
+   "file": "triumph-sprint900.webp",
+   "author": "Fotograf Gerhard Kerkojus",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_900S_Baujahr_1995.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -531,16 +603,22 @@
   "specs": {
    "displacementCc": 955,
    "cylinders": 3,
-   "powerKw": 80,
+   "powerKw": 79,
    "torqueNm": 103,
    "weightKg": 242,
    "dryWeightKg": 210,
    "seatHeightMm": 805,
    "wheelbaseMm": 1480,
    "tankL": 20,
-   "topSpeedKmh": 230
+   "topSpeedKmh": 225
   },
   "registrations": 116,
+  "photo": {
+   "file": "triumph-sprintst.webp",
+   "author": "Fotograf Jörg Hausladen",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_ST_1050_Baujahr_2006.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -559,17 +637,17 @@
   "brand": "Triumph",
   "model": "Sprint ST / RS",
   "yearFrom": 1999,
-  "yearTo": 2002,
+  "yearTo": 1999,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 956,
    "cylinders": 3,
    "powerKw": 76,
-   "weightKg": 237,
+   "weightKg": 242,
    "wheelbaseMm": 1480
   },
-  "registrations": 23,
+  "registrations": 9,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -600,6 +678,12 @@
    "topSpeedKmh": 186
   },
   "registrations": 79,
+  "photo": {
+   "file": "triumph-thunderbird900.webp",
+   "author": "Piero",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Thunderbird_900.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -625,7 +709,7 @@
    "displacementCc": 885,
    "cylinders": 3,
    "finalDrive": "chain",
-   "powerKw": 52,
+   "powerKw": 51,
    "torqueNm": 70,
    "weightKg": 237,
    "dryWeightKg": 220,
@@ -635,6 +719,12 @@
    "topSpeedKmh": 195
   },
   "registrations": 44,
+  "photo": {
+   "file": "triumph-thunderbird900.webp",
+   "author": "Piero",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Thunderbird_900.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -658,7 +748,7 @@
   "specs": {
    "displacementCc": 885,
    "cylinders": 3,
-   "powerKw": 53,
+   "powerKw": 51,
    "weightKg": 243,
    "wheelbaseMm": 1520,
    "topSpeedKmh": 190
@@ -696,10 +786,10 @@
   ]
  },
  {
-  "id": "triumph-thunderbird-sport-1997",
+  "id": "triumph-thunderbird-sport-1998",
   "brand": "Triumph",
   "model": "Thunderbird Sport",
-  "yearFrom": 1997,
+  "yearFrom": 1998,
   "yearTo": 2006,
   "category": "classic",
   "fuel": "gasoline",
@@ -711,7 +801,13 @@
    "wheelbaseMm": 1540,
    "topSpeedKmh": 205
   },
-  "registrations": 82,
+  "registrations": 80,
+  "photo": {
+   "file": "triumph-thunderbirdsport.webp",
+   "author": "Peter Beens from Niagara Falls, Canada",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Thunderbird_Sport.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -744,6 +840,12 @@
    "topSpeedKmh": 203
   },
   "registrations": 180,
+  "photo": {
+   "file": "triumph-tiger900.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -782,6 +884,12 @@
    "topSpeedKmh": 200
   },
   "registrations": 84,
+  "photo": {
+   "file": "triumph-tiger900.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_900.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -830,13 +938,19 @@
   "specs": {
    "displacementCc": 885,
    "cylinders": 3,
-   "powerKw": 72,
+   "powerKw": 71,
    "weightKg": 239,
    "dryWeightKg": 212,
    "seatHeightMm": 800,
    "wheelbaseMm": 1510
   },
-  "registrations": 76,
+  "registrations": 75,
+  "photo": {
+   "file": "triumph-trident900.webp",
+   "author": "Incalum",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Trident_900_(1992).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -866,6 +980,12 @@
    "wheelbaseMm": 1510
   },
   "registrations": 53,
+  "photo": {
+   "file": "triumph-trophy1200.webp",
+   "author": "meriden.triumph",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Hinckley_Triumph_Trophy_1200cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -879,61 +999,6 @@
   "brand": "Triumph",
   "model": "Trophy 1200",
   "yearFrom": 1996,
-  "yearTo": 1997,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1180,
-   "cylinders": 4,
-   "powerKw": 78.8,
-   "weightKg": 280,
-   "wheelbaseMm": 1510,
-   "topSpeedKmh": 213
-  },
-  "registrations": 42,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "triumph-trophy-1200-1996-885cc",
-  "brand": "Triumph",
-  "model": "Trophy 1200",
-  "yearFrom": 1996,
-  "yearTo": 2001,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 885,
-   "cylinders": 3,
-   "powerKw": 72,
-   "weightKg": 267,
-   "seatHeightMm": 800,
-   "wheelbaseMm": 1510
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Triumph Trophy (T300)",
-    "url": "https://en.wikipedia.org/wiki/Triumph_Trophy_(T300)",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "triumph-trophy-1200-1998",
-  "brand": "Triumph",
-  "model": "Trophy 1200",
-  "yearFrom": 1998,
   "yearTo": 2006,
   "category": "touring",
   "fuel": "gasoline",
@@ -945,7 +1010,13 @@
    "wheelbaseMm": 1510,
    "topSpeedKmh": 209
   },
-  "registrations": 48,
+  "registrations": 90,
+  "photo": {
+   "file": "triumph-trophy1200.webp",
+   "author": "meriden.triumph",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1991_Hinckley_Triumph_Trophy_1200cc.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -965,11 +1036,17 @@
   "specs": {
    "displacementCc": 885,
    "cylinders": 3,
-   "powerKw": 72,
+   "powerKw": 71,
    "weightKg": 242,
    "wheelbaseMm": 1510
   },
   "registrations": 77,
+  "photo": {
+   "file": "triumph-trophy900.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_900_Trophy.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -996,6 +1073,12 @@
    "topSpeedKmh": 208
   },
   "registrations": 129,
+  "photo": {
+   "file": "triumph-trophy900.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_900_Trophy.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

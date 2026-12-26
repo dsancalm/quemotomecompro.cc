@@ -16,6 +16,7 @@ let dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'registries-'));
   vi.spyOn(console, 'log').mockReturnValue();
+  vi.stubGlobal('setTimeout', (retry: () => void) => queueMicrotask(retry));
   vi.spyOn(console, 'warn').mockReturnValue();
 });
 afterEach(() => {
@@ -78,6 +79,24 @@ describe('updateRegistries', () => {
       expect.stringContaining('199106.zip'),
     );
     expect(existsSync(join(dir, 'dgt/1991.tsv'))).toBe(false);
+  });
+
+  it('insiste con un mes de la DGT que a ratos responde 404', async () => {
+    let failures = 2;
+    const fetch = mockFetch({
+      ...network,
+      '199106.zip': () =>
+        failures-- > 0
+          ? new Response('', { status: 404 })
+          : new Response(new Uint8Array(50), { status: 418 }),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1991 })).rejects.toThrow(
+      '418',
+    );
+    const asked = fetch.mock.calls.filter(([url]) =>
+      String(url).endsWith('199106.zip'),
+    );
+    expect(asked).toHaveLength(3);
   });
 
   it('no cambia un año por una respuesta con menos motos', async () => {

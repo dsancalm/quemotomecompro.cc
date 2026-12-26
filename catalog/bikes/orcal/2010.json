@@ -12,7 +12,7 @@
    "weightKg": 124,
    "wheelbaseMm": 1330
   },
-  "registrations": 47,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -26,7 +26,7 @@
   "brand": "Orcal",
   "model": "Street Classic 125",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -39,7 +39,7 @@
    "topSpeedKmh": 90,
    "priceEur": 4139
   },
-  "registrations": 353,
+  "registrations": 357,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

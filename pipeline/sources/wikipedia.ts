@@ -20,7 +20,6 @@ const EDITIONS = {
     torque: ['torque'],
     wet: ['wet_weight'],
     dry: ['dry_weight'],
-    consumption: ['fuel_consumption'],
   },
   de: {
     template: 'Vorlage:Infobox Motorrad',
@@ -52,7 +51,6 @@ const EDITIONS = {
     seat: ['altura_asiento'],
     tank: ['capacidad_combustible'],
     dry: ['peso_seco'],
-    consumption: ['consumo'],
   },
   ja: {
     template: 'Template:Infobox オートバイのスペック表',
@@ -91,7 +89,7 @@ export interface Article {
 }
 
 const CATEGORIES: [RegExp, Category][] = [
-  [/scooter|moped|underbone|step-?through/i, 'scooter'],
+  [/scooter|step-?through/i, 'scooter'],
   [/sport[- ]?tour/i, 'sport-touring'],
   [/super ?moto|motard/i, 'supermoto'],
   [/motocross|off-?road competition/i, 'cross'],
@@ -216,7 +214,7 @@ const NOT_ON_SALE =
   /^(?!sport)(.*\b)?(motogp|grands? prix|rac(e|ing)|watercraft|atv|prototype|concept)\b/i;
 /** Los mismos casos cuando la ficha no trae la clase, y artículos sobre familias o empresas. */
 const EXCLUDED =
-  /\b(NSR500V?|RS125R|RS250R|NSF250R|RC(\d+V|V1000R)|RGV500|YZE \d+|LC4 660R|450 Rally|MuZ 500|Concept|engine|Znen|parallel-twin|standard and sport motorcycles)$|\bConcept\b/i;
+  /\b(NSR500V?|RS125R|RS250R|NSF250R|RC(\d+V|V1000R)|RGV500|YZR\d+|YZE \d+|LC4 660R|450 Rally|MuZ 500|Concept|engine|Znen|parallel-twin|standard and sport motorcycles)$|\bConcept\b/i;
 
 export function toArticles(
   language: Language,
@@ -273,10 +271,6 @@ export function toArticles(
         torqueNm: round(measure(field('torque'), 'torque'), 1),
         weightKg: round(measure(field('wet'), 'mass')),
         dryWeightKg: round(measure(field('dry'), 'mass')),
-        consumptionL100Km: round(
-          measure(field('consumption'), 'consumption'),
-          1,
-        ),
         cooling: cooling(engine),
         engineLayout: only(engine, LAYOUT),
         finalDrive: only(drive, FINAL_DRIVE),

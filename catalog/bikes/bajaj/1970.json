@@ -12,6 +12,12 @@
    "torqueNm": 9.9,
    "tankL": 5
   },
+  "photo": {
+   "file": "bajaj-super.webp",
+   "author": "Peter Burka",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Super.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Bajaj Super",

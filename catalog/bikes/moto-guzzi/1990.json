@@ -78,9 +78,15 @@
    "powerKw": 66,
    "weightKg": 240,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 230
+   "topSpeedKmh": 220
   },
   "registrations": 99,
+  "photo": {
+   "file": "motoguzzi-1100sport.webp",
+   "author": "Pieroweert",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_1100_Sport.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -129,6 +135,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 5,
+  "photo": {
+   "file": "motoguzzi-850t5.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_850_T5.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -156,6 +168,12 @@
    "priceEur": 13944
   },
   "registrations": 1062,
+  "photo": {
+   "file": "motoguzzi-california1100.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_1100_EV_2001_(15272418352).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -183,11 +201,17 @@
    "engineLayout": "v",
    "cooling": "air",
    "finalDrive": "shaft",
-   "powerKw": 49,
+   "powerKw": 48,
    "weightKg": 279,
    "wheelbaseMm": 1580
   },
   "registrations": 352,
+  "photo": {
+   "file": "motoguzzi-californiaiii.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_III,_left_view.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -220,6 +244,12 @@
    "wheelbaseMm": 1550
   },
   "registrations": 200,
+  "photo": {
+   "file": "motoguzzi-californiaiii.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_California_III,_left_view.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -254,6 +284,12 @@
    "topSpeedKmh": 224
   },
   "registrations": 29,
+  "photo": {
+   "file": "motoguzzi-daytona1000.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Daytona_1000_1992.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -286,6 +322,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 20,
+  "photo": {
+   "file": "motoguzzi-daytona1000.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Daytona_1000_1992.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -319,6 +361,12 @@
    "topSpeedKmh": 210
   },
   "registrations": 47,
+  "photo": {
+   "file": "motoguzzi-lemans1000.webp",
+   "author": "Reg Mckenna",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Le_Mans_1000_red.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -350,12 +398,18 @@
    "cylinders": 2,
    "cooling": "air",
    "finalDrive": "shaft",
-   "powerKw": 49,
+   "powerKw": 48,
    "weightKg": 237,
    "seatHeightMm": 810,
    "wheelbaseMm": 1520
   },
   "registrations": 18,
+  "photo": {
+   "file": "motoguzzi-millegt.webp",
+   "author": "Rolf Kammeyer, Hameln",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Mille_GT_1991.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -385,6 +439,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 126,
+  "photo": {
+   "file": "motoguzzi-nevada750.webp",
+   "author": "CheminduCret",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Nevada_750_Club_1998-1999.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -529,6 +589,12 @@
    "topSpeedKmh": 190
   },
   "registrations": 23,
+  "photo": {
+   "file": "motoguzzi-quota1100es.webp",
+   "author": "Befrac",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Quota_1100_ES.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -556,6 +622,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 19,
+  "photo": {
+   "file": "motoguzzi-strada750.webp",
+   "author": "Luca Boldrini",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_750_Strada.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -592,6 +664,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 52,
+  "photo": {
+   "file": "motoguzzi-v10centauro.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V10_Centauro_1997.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -611,6 +689,7 @@
   "model": "V11 Sport",
   "yearFrom": 1999,
   "yearTo": 2008,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1064,
@@ -625,6 +704,12 @@
    "priceEur": 13349
   },
   "registrations": 173,
+  "photo": {
+   "file": "motoguzzi-v11sport.webp",
+   "author": "Guzzista76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V11_Sport_Rosso_Mandello_2001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -680,6 +765,12 @@
    "wheelbaseMm": 1440
   },
   "registrations": 6,
+  "photo": {
+   "file": "motoguzzi-v65.webp",
+   "author": "Eugenio Di Gioia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_guzzi_v65_sp.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -709,29 +800,6 @@
    "wheelbaseMm": 1510
   },
   "registrations": 141,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "moto-guzzi-v75-1995",
-  "brand": "Moto Guzzi",
-  "model": "V75",
-  "yearFrom": 1995,
-  "yearTo": 1995,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 744,
-   "cylinders": 2,
-   "powerKw": 35.2,
-   "weightKg": 215,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 6,
   "sources": [
    {
     "name": "RDW Open Data",

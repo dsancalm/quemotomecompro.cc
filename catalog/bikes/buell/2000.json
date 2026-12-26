@@ -46,6 +46,12 @@
    "priceEur": 14795
   },
   "registrations": 90,
+  "photo": {
+   "file": "buell-1125r.webp",
+   "author": "ATFIII",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midnight_Black_2009_Buell_1125R.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -72,8 +78,7 @@
    "cooling": "air",
    "weightKg": 181,
    "dryWeightKg": 163,
-   "tankL": 10.6,
-   "consumptionL100Km": 3.7
+   "tankL": 10.6
   },
   "sources": [
    {
@@ -94,12 +99,18 @@
   "specs": {
    "displacementCc": 984,
    "cylinders": 2,
-   "powerKw": 69,
+   "powerKw": 62,
    "weightKg": 202,
    "wheelbaseMm": 1320,
    "topSpeedKmh": 217
   },
   "registrations": 4,
+  "photo": {
+   "file": "buell-firebolt.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_April_2024_18_(2004_Buell_XB12R_Firebolt--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -125,6 +136,12 @@
    "topSpeedKmh": 217
   },
   "registrations": 28,
+  "photo": {
+   "file": "buell-firebolt.webp",
+   "author": "Michael Barera",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_April_2024_18_(2004_Buell_XB12R_Firebolt--OHV_V-Twin).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -139,6 +156,7 @@
   "model": "Firebolt / Lightning XB",
   "yearFrom": 2002,
   "yearTo": 2005,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 985,
@@ -162,6 +180,7 @@
   "model": "Firebolt / Lightning XB",
   "yearFrom": 2003,
   "yearTo": 2006,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1202,
@@ -181,45 +200,21 @@
   ]
  },
  {
-  "id": "buell-firebolt-xb12r-2004",
+  "id": "buell-firebolt-xb12r-2003",
   "brand": "Buell",
   "model": "Firebolt XB12R",
-  "yearFrom": 2004,
-  "yearTo": 2005,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1202,
-   "cylinders": 2,
-   "powerKw": 87,
-   "weightKg": 204,
-   "wheelbaseMm": 1320
-  },
-  "registrations": 12,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "buell-firebolt-xb12r-2006",
-  "brand": "Buell",
-  "model": "Firebolt XB12R",
-  "yearFrom": 2006,
+  "yearFrom": 2003,
   "yearTo": 2011,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1202,
    "cylinders": 2,
-   "powerKw": 77,
+   "powerKw": 75,
    "weightKg": 205,
    "wheelbaseMm": 1320
   },
-  "registrations": 29,
+  "registrations": 42,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -239,35 +234,11 @@
   "specs": {
    "displacementCc": 985,
    "cylinders": 2,
-   "powerKw": 69,
+   "powerKw": 62,
    "weightKg": 204,
    "wheelbaseMm": 1320
   },
   "registrations": 7,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "buell-lightning-2005",
-  "brand": "Buell",
-  "model": "Lightning",
-  "yearFrom": 2005,
-  "yearTo": 2006,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1202,
-   "cylinders": 2,
-   "powerKw": 75,
-   "weightKg": 207,
-   "wheelbaseMm": 1320
-  },
-  "registrations": 24,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -313,13 +284,19 @@
   "specs": {
    "displacementCc": 985,
    "cylinders": 2,
-   "powerKw": 63,
+   "powerKw": 62,
    "weightKg": 207,
    "wheelbaseMm": 1320,
    "topSpeedKmh": 211,
    "priceEur": 9895
   },
   "registrations": 167,
+  "photo": {
+   "file": "buell-lightningcityxxb9sx.webp",
+   "author": "StealthFX",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buell_Lightning_XB9SX_CityX.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -432,6 +409,12 @@
    "wheelbaseMm": 1320
   },
   "registrations": 77,
+  "photo": {
+   "file": "buell-lightningxb12s.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Buell_XB12S_Lightning.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -465,6 +448,12 @@
    "topSpeedKmh": 217
   },
   "registrations": 23,
+  "photo": {
+   "file": "buell-lightningxb12s.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Buell_XB12S_Lightning.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -543,12 +532,18 @@
    "engineLayout": "v",
    "cooling": "oil",
    "finalDrive": "belt",
-   "powerKw": 69,
+   "powerKw": 62,
    "weightKg": 207,
    "seatHeightMm": 765,
    "wheelbaseMm": 1320
   },
   "registrations": 13,
+  "photo": {
+   "file": "buell-lightningxb9s.webp",
+   "author": "StealthFX",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buell_Lightning_XB9SX_CityX.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -578,6 +573,12 @@
    "wheelbaseMm": 1410
   },
   "registrations": 69,
+  "photo": {
+   "file": "buell-m2cyclone.webp",
+   "author": "Nosferatu it",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buell_M2_Cyclone_white_2000_front.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

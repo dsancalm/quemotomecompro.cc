@@ -11,16 +11,22 @@
    "displacementCc": 125,
    "powerKw": 6.2,
    "weightKg": 112,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1335,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6
+   "co2GKm": 36,
+   "consumptionL100Km": 1.6
   },
-  "registrations": 306,
+  "registrations": 328,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/chill-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -152,7 +158,7 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 40,
+  "registrations": 45,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -172,7 +178,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 9,
+   "powerKw": 8.7,
    "weightKg": 172,
    "seatHeightMm": 770,
    "wheelbaseMm": 1530,
@@ -181,7 +187,7 @@
    "topSpeedKmh": 90,
    "priceEur": 5671
   },
-  "registrations": 512,
+  "registrations": 558,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -210,13 +216,13 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 9,
+   "powerKw": 8.7,
    "weightKg": 172,
    "wheelbaseMm": 1530,
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 395,
+  "registrations": 426,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -240,7 +246,7 @@
    "co2GKm": 70,
    "consumptionL100Km": 3
   },
-  "registrations": 141,
+  "registrations": 146,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -264,7 +270,7 @@
    "co2GKm": 70,
    "consumptionL100Km": 3
   },
-  "registrations": 44,
+  "registrations": 46,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -308,13 +314,13 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 7.2,
+   "powerKw": 7,
    "weightKg": 145,
    "wheelbaseMm": 1410,
    "co2GKm": 47,
    "consumptionL100Km": 2
   },
-  "registrations": 190,
+  "registrations": 219,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -333,18 +339,24 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 9,
+   "powerKw": 8.7,
    "weightKg": 172,
+   "seatHeightMm": 770,
    "wheelbaseMm": 1530,
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 295,
+  "registrations": 310,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/um-motorcycles/renegade-vegas-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -364,7 +376,7 @@
    "co2GKm": 46,
    "consumptionL100Km": 2
   },
-  "registrations": 61,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

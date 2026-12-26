@@ -19,6 +19,12 @@
    "tankL": 16
   },
   "registrations": 12,
+  "photo": {
+   "file": "bimota-bb1supermono.webp",
+   "author": "https://www.flickr.com/photos/bps-motorsport",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_BB1_Supermono.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -50,12 +56,18 @@
    "cylinders": 2,
    "cooling": "oil",
    "finalDrive": "chain",
-   "powerKw": 66,
+   "powerKw": 62,
    "weightKg": 171,
    "dryWeightKg": 168,
    "wheelbaseMm": 1380
   },
   "registrations": 9,
+  "photo": {
+   "file": "bimota-db2.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_DB2.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -90,6 +102,12 @@
    "tankL": 24
   },
   "registrations": 12,
+  "photo": {
+   "file": "bimota-db3mantra.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_DB3_MANTRA.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -124,6 +142,12 @@
    "tankL": 20
   },
   "registrations": 4,
+  "photo": {
+   "file": "bimota-db4.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_DB4.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -158,6 +182,12 @@
    "topSpeedKmh": 265
   },
   "registrations": 26,
+  "photo": {
+   "file": "bimota-sb6.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_SB6.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -187,6 +217,12 @@
    "seatHeightMm": 810,
    "tankL": 21
   },
+  "photo": {
+   "file": "bimota-sb8k.webp",
+   "author": "José Antonio Jiménez",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_SB8K_Gobert.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Bimota SB8K",
@@ -211,6 +247,12 @@
    "wheelbaseMm": 1390
   },
   "registrations": 4,
+  "photo": {
+   "file": "bimota-sb8r.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_SB8R.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -241,6 +283,12 @@
    "tankL": 20
   },
   "registrations": 5,
+  "photo": {
+   "file": "bimota-tesi1d.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Bimota_Tesi_1D_904SR,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -276,6 +324,12 @@
    "seatHeightMm": 818,
    "tankL": 20
   },
+  "photo": {
+   "file": "bimota-vdue.webp",
+   "author": "[1]",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_V-Due.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Bimota V Due",
@@ -305,6 +359,12 @@
    "topSpeedKmh": 270
   },
   "registrations": 9,
+  "photo": {
+   "file": "bimota-yb11.webp",
+   "author": "Philippe on fr.wikipedia.org",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_YB11.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -332,11 +392,17 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 107,
+   "powerKw": 103,
    "weightKg": 187,
    "wheelbaseMm": 1420
   },
   "registrations": 6,
+  "photo": {
+   "file": "bimota-yb6.webp",
+   "author": "Jens Roesner from Darmstadt, Germany",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Bimota_YB6_1000.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -355,7 +421,7 @@
   "brand": "Bimota",
   "model": "YB8",
   "yearFrom": 1990,
-  "yearTo": 1993,
+  "yearTo": 1992,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -365,13 +431,57 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 113,
-   "weightKg": 192,
+   "weightKg": 187,
    "dryWeightKg": 185,
-   "wheelbaseMm": 1420,
+   "wheelbaseMm": 1430,
    "tankL": 20,
    "topSpeedKmh": 255
   },
-  "registrations": 11,
+  "registrations": 6,
+  "photo": {
+   "file": "bimota-yb8.webp",
+   "author": "HRR916",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Furano_YB8.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Bimota YB8",
+    "url": "https://fr.wikipedia.org/wiki/Bimota_YB8",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "bimota-yb8-1993",
+  "brand": "Bimota",
+  "model": "YB8",
+  "yearFrom": 1993,
+  "yearTo": 1993,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1002,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 107,
+   "weightKg": 192,
+   "wheelbaseMm": 1420
+  },
+  "registrations": 5,
+  "photo": {
+   "file": "bimota-yb8.webp",
+   "author": "HRR916",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Furano_YB8.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -399,11 +509,17 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 113,
+   "powerKw": 107,
    "weightKg": 202,
    "wheelbaseMm": 1420
   },
   "registrations": 9,
+  "photo": {
+   "file": "bimota-yb8.webp",
+   "author": "HRR916",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Furano_YB8.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -437,6 +553,12 @@
    "tankL": 22
   },
   "registrations": 21,
+  "photo": {
+   "file": "bimota-yb9.webp",
+   "author": "Guillaume",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_YB9_SRI3-4.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

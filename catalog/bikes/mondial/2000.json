@@ -12,6 +12,12 @@
    "engineLayout": "v",
    "cooling": "liquid"
   },
+  "photo": {
+   "file": "mondial-piega1000.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Mondial_Piega_1000_EVO(1).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Mondial Piega 1000",

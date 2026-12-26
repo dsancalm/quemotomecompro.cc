@@ -19,7 +19,13 @@
    "topSpeedKmh": 125,
    "priceEur": 5000
   },
-  "registrations": 1834,
+  "registrations": 2406,
+  "photo": {
+   "file": "voge-300rally.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_300_Rally.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,10 +45,10 @@
   ]
  },
  {
-  "id": "voge-300ac-2021",
+  "id": "voge-300ac-2022",
   "brand": "Voge",
   "model": "300AC",
-  "yearFrom": 2021,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
@@ -57,7 +63,7 @@
    "topSpeedKmh": 128,
    "priceEur": 4650
   },
-  "registrations": 146,
+  "registrations": 105,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -90,7 +96,7 @@
    "topSpeedKmh": 128,
    "priceEur": 4850
   },
-  "registrations": 115,
+  "registrations": 139,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -109,6 +115,31 @@
   "brand": "Voge",
   "model": "300DS",
   "yearFrom": 2021,
+  "yearTo": 2021,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 292,
+   "powerKw": 19,
+   "weightKg": 170,
+   "wheelbaseMm": 1435,
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3
+  },
+  "registrations": 70,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "voge-300ds-2022",
+  "brand": "Voge",
+  "model": "300DS",
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "adventure",
   "fuel": "gasoline",
@@ -123,7 +154,7 @@
    "topSpeedKmh": 125,
    "priceEur": 4850
   },
-  "registrations": 283,
+  "registrations": 273,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -142,7 +173,7 @@
   "brand": "Voge",
   "model": "300R",
   "yearFrom": 2022,
-  "yearTo": 2024,
+  "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -156,7 +187,13 @@
    "topSpeedKmh": 128,
    "priceEur": 5599
   },
-  "registrations": 21,
+  "registrations": 26,
+  "photo": {
+   "file": "voge-300r.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loncin_Voge_Brivido_300R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -189,7 +226,13 @@
    "topSpeedKmh": 160,
    "priceEur": 7050
   },
-  "registrations": 179,
+  "registrations": 237,
+  "photo": {
+   "file": "voge-500ac.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_500_AC_Trofeo.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -221,6 +264,12 @@
    "consumptionL100Km": 3.7
   },
   "registrations": 131,
+  "photo": {
+   "file": "voge-500ds.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_Valico_500DS.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -247,13 +296,20 @@
    "cylinders": 2,
    "powerKw": 34.5,
    "weightKg": 205,
+   "seatHeightMm": 821,
    "wheelbaseMm": 1445,
    "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 160,
    "priceEur": 6750
   },
-  "registrations": 445,
+  "registrations": 506,
+  "photo": {
+   "file": "voge-500ds.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_Valico_500DS.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -264,6 +320,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/voge/500ds",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -286,7 +347,7 @@
    "topSpeedKmh": 160,
    "priceEur": 7619
   },
-  "registrations": 237,
+  "registrations": 307,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -301,10 +362,10 @@
   ]
  },
  {
-  "id": "voge-500r-2021",
+  "id": "voge-500r-2022",
   "brand": "Voge",
   "model": "500R",
-  "yearFrom": 2021,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "naked",
   "fuel": "gasoline",
@@ -314,12 +375,12 @@
    "powerKw": 34.5,
    "weightKg": 198,
    "wheelbaseMm": 1445,
-   "co2GKm": 85,
-   "consumptionL100Km": 3.7,
+   "co2GKm": 89,
+   "consumptionL100Km": 3.9,
    "topSpeedKmh": 160,
    "priceEur": 6350
   },
-  "registrations": 153,
+  "registrations": 112,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -338,7 +399,7 @@
   "brand": "Voge",
   "model": "525AC",
   "yearFrom": 2023,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -349,7 +410,7 @@
    "co2GKm": 90,
    "consumptionL100Km": 3.9
   },
-  "registrations": 117,
+  "registrations": 119,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -374,7 +435,7 @@
    "co2GKm": 88,
    "consumptionL100Km": 3.8
   },
-  "registrations": 184,
+  "registrations": 187,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -399,7 +460,7 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 137,
+  "registrations": 141,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -428,7 +489,7 @@
    "topSpeedKmh": 185,
    "priceEur": 6600
   },
-  "registrations": 426,
+  "registrations": 612,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -452,7 +513,7 @@
   "brand": "Voge",
   "model": "650DS",
   "yearFrom": 2021,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -466,7 +527,7 @@
    "topSpeedKmh": 160,
    "priceEur": 9000
   },
-  "registrations": 127,
+  "registrations": 155,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -499,7 +560,7 @@
    "topSpeedKmh": 160,
    "priceEur": 8350
   },
-  "registrations": 217,
+  "registrations": 275,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -518,7 +579,7 @@
   "brand": "Voge",
   "model": "AC350",
   "yearFrom": 2023,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -529,7 +590,7 @@
    "co2GKm": 84,
    "consumptionL100Km": 3.6
   },
-  "registrations": 156,
+  "registrations": 167,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -553,12 +614,12 @@
    "weightKg": 206,
    "seatHeightMm": 830,
    "wheelbaseMm": 1450,
-   "co2GKm": 90,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 86,
+   "consumptionL100Km": 3.7,
    "topSpeedKmh": 160,
    "priceEur": 5278
   },
-  "registrations": 3835,
+  "registrations": 4806,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -597,7 +658,13 @@
    "topSpeedKmh": 183,
    "priceEur": 5990
   },
-  "registrations": 2939,
+  "registrations": 4456,
+  "photo": {
+   "file": "voge-ds625x.webp",
+   "author": "Motodyva1995",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_DS625X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -635,7 +702,7 @@
    "topSpeedKmh": 210,
    "priceEur": 7486
   },
-  "registrations": 4744,
+  "registrations": 6690,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -668,7 +735,7 @@
    "topSpeedKmh": 210,
    "priceEur": 12400
   },
-  "registrations": 8029,
+  "registrations": 10906,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -687,14 +754,14 @@
   "brand": "Voge",
   "model": "ER10",
   "yearFrom": 2021,
-  "yearTo": 2022,
+  "yearTo": 2026,
   "category": "naked",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1410,
    "rangeKm": 75
   },
-  "registrations": 25,
+  "registrations": 28,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -723,7 +790,7 @@
    "topSpeedKmh": 110,
    "priceEur": 2892
   },
-  "registrations": 3625,
+  "registrations": 4648,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -759,7 +826,13 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 914,
+  "registrations": 1172,
+  "photo": {
+   "file": "voge-r125s.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_R125S_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -788,12 +861,18 @@
    "weightKg": 139,
    "seatHeightMm": 775,
    "wheelbaseMm": 1320,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7,
+   "co2GKm": 53,
+   "consumptionL100Km": 2.3,
    "topSpeedKmh": 97,
    "priceEur": 2785
   },
-  "registrations": 3265,
+  "registrations": 3951,
+  "photo": {
+   "file": "voge-sr1.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_SR1_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -832,7 +911,7 @@
    "topSpeedKmh": 97,
    "priceEur": 2785
   },
-  "registrations": 2546,
+  "registrations": 3365,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -881,7 +960,7 @@
   "brand": "Voge",
   "model": "SR16",
   "yearFrom": 2025,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -893,38 +972,13 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 517,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/voge/sr16",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "voge-sr16-2026",
-  "brand": "Voge",
-  "model": "SR16",
-  "yearFrom": 2026,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 9.5,
-   "weightKg": 142,
-   "seatHeightMm": 800,
-   "wheelbaseMm": 1358,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
+  "registrations": 1375,
+  "photo": {
+   "file": "voge-sr16.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_SR16_200_2025.jpg"
   },
-  "registrations": 438,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -954,7 +1008,13 @@
    "co2GKm": 48,
    "consumptionL100Km": 2.1
   },
-  "registrations": 131,
+  "registrations": 133,
+  "photo": {
+   "file": "voge-sr16air.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_SR16_Air_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -983,7 +1043,7 @@
    "topSpeedKmh": 125,
    "priceEur": 3675
   },
-  "registrations": 684,
+  "registrations": 991,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1019,10 +1079,16 @@
    "wheelbaseMm": 1565,
    "co2GKm": 84,
    "consumptionL100Km": 3.6,
-   "topSpeedKmh": 135,
+   "topSpeedKmh": 127,
    "priceEur": 7199
   },
-  "registrations": 1792,
+  "registrations": 2019,
+  "photo": {
+   "file": "voge-sr4max.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_SR4_Max_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1061,7 +1127,13 @@
    "topSpeedKmh": 139,
    "priceEur": 8699
   },
-  "registrations": 541,
+  "registrations": 752,
+  "photo": {
+   "file": "voge-sr450x.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_SR450X_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

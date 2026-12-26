@@ -19,6 +19,12 @@
    "priceEur": 41910
   },
   "registrations": 5,
+  "photo": {
+   "file": "bimota-kb4.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_KB4_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -50,6 +56,12 @@
    "priceEur": 46977
   },
   "registrations": 6,
+  "photo": {
+   "file": "bimota-tera.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BIMOTA_TERA_(2024).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -71,6 +83,12 @@
    "dryWeightKg": 207,
    "seatHeightMm": 840,
    "tankL": 17
+  },
+  "photo": {
+   "file": "bimota-tesih2.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Tesi_H2_(2020).jpg"
   },
   "sources": [
    {

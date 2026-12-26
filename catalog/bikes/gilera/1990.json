@@ -95,68 +95,24 @@
   "brand": "Gilera",
   "model": "Runner 125",
   "yearFrom": 1997,
-  "yearTo": 1997,
+  "yearTo": 2003,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 11,
+   "powerKw": 10,
    "weightKg": 116,
    "wheelbaseMm": 1290,
    "topSpeedKmh": 103
   },
-  "registrations": 28,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "gilera-runner-125-1998",
-  "brand": "Gilera",
-  "model": "Runner 125",
-  "yearFrom": 1998,
-  "yearTo": 2000,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 10.3,
-   "weightKg": 116,
-   "wheelbaseMm": 1290,
-   "topSpeedKmh": 103
+  "registrations": 864,
+  "photo": {
+   "file": "gilera-runner125.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_125_SP.jpg"
   },
-  "registrations": 879,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "gilera-runner-125-1998-176cc",
-  "brand": "Gilera",
-  "model": "Runner 125",
-  "yearFrom": 1998,
-  "yearTo": 1999,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 176,
-   "cylinders": 1,
-   "powerKw": 15.3,
-   "weightKg": 118,
-   "wheelbaseMm": 1280,
-   "topSpeedKmh": 118
-  },
-  "registrations": 6,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -170,7 +126,7 @@
   "brand": "Gilera",
   "model": "Runner 180",
   "yearFrom": 1998,
-  "yearTo": 2002,
+  "yearTo": 2003,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -179,9 +135,9 @@
    "powerKw": 14,
    "weightKg": 117,
    "wheelbaseMm": 1280,
-   "topSpeedKmh": 120
+   "topSpeedKmh": 118
   },
-  "registrations": 1448,
+  "registrations": 1509,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -191,29 +147,50 @@
   ]
  },
  {
-  "id": "gilera-runner-1998",
+  "id": "gilera-runner-180-1998-124cc",
   "brand": "Gilera",
-  "model": "Runner",
+  "model": "Runner 180",
   "yearFrom": 1998,
-  "yearTo": 1999,
+  "yearTo": 2001,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
+   "displacementCc": 124,
    "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "belt",
-   "powerKw": 14.5,
-   "weightKg": 116,
-   "wheelbaseMm": 1300,
-   "topSpeedKmh": 118
+   "powerKw": 10.3,
+   "weightKg": 118,
+   "wheelbaseMm": 1290,
+   "topSpeedKmh": 103
   },
-  "registrations": 3,
+  "registrations": 291,
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
+   }
+  ]
+ },
+ {
+  "id": "gilera-runner-1997",
+  "brand": "Gilera",
+  "model": "Runner",
+  "yearFrom": 1997,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 50,
+   "cooling": "liquid",
+   "finalDrive": "belt"
+  },
+  "photo": {
+   "file": "gilera-runner.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Runner_PJ_50_2007_2_Stroke.jpg"
+  },
+  "sources": [
    {
     "name": "Wikipedia (en): Gilera Runner",
     "url": "https://en.wikipedia.org/wiki/Gilera_Runner",
@@ -234,6 +211,12 @@
    "finalDrive": "chain"
   },
   "registrations": 7,
+  "photo": {
+   "file": "gilera-saturno500.webp",
+   "author": "Ponte at German Wikipedia",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gilera_Saturno_500_Bialbero_rot.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

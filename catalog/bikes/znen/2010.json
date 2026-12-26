@@ -23,28 +23,6 @@
   ]
  },
  {
-  "id": "znen-zn125t-2015",
-  "brand": "Znen",
-  "model": "ZN125T-",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 5.44,
-   "weightKg": 100,
-   "wheelbaseMm": 1280
-  },
-  "registrations": 52,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "znen-zn125t-22-2014",
   "brand": "Znen",
   "model": "ZN125T-22",
@@ -53,11 +31,11 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 5.6,
-   "weightKg": 105,
-   "wheelbaseMm": 1300
+   "powerKw": 5.4,
+   "weightKg": 100,
+   "wheelbaseMm": 1280
   },
-  "registrations": 36,
+  "registrations": 88,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

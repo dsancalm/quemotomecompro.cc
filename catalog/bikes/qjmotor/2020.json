@@ -19,7 +19,13 @@
    "topSpeedKmh": 105,
    "priceEur": 4324
   },
-  "registrations": 1789,
+  "registrations": 2443,
+  "photo": {
+   "file": "qjmotor-atr125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_ATR_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -53,7 +59,7 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 16,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -77,7 +83,13 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 25,
+  "registrations": 31,
+  "photo": {
+   "file": "qjmotor-cov125x.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_COV_125_X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -103,7 +115,7 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 734,
+  "registrations": 1053,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -133,7 +145,13 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 316,
+  "registrations": 400,
+  "photo": {
+   "file": "qjmotor-fort350.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_Fort_350.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -158,7 +176,7 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 23,
+  "registrations": 31,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -205,13 +223,14 @@
    "cylinders": 1,
    "powerKw": 10.8,
    "weightKg": 118,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1300,
-   "co2GKm": 51,
-   "consumptionL100Km": 2.2,
+   "co2GKm": 47,
+   "consumptionL100Km": 2,
    "topSpeedKmh": 104,
    "priceEur": 3299
   },
-  "registrations": 339,
+  "registrations": 474,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -222,6 +241,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/ltr-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -240,12 +264,12 @@
    "weightKg": 138,
    "seatHeightMm": 755,
    "wheelbaseMm": 1335,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2,
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3,
    "topSpeedKmh": 105,
    "priceEur": 3271
   },
-  "registrations": 2594,
+  "registrations": 3470,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -281,7 +305,13 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 575,
+  "registrations": 802,
+  "photo": {
+   "file": "qjmotor-sq16.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SQ16.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -311,7 +341,13 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 29,
+  "registrations": 37,
+  "photo": {
+   "file": "qjmotor-sq350.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SQ_350.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -336,7 +372,7 @@
    "co2GKm": 50,
    "consumptionL100Km": 2.2
   },
-  "registrations": 55,
+  "registrations": 95,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -369,7 +405,7 @@
    "topSpeedKmh": 99,
    "priceEur": 4674
   },
-  "registrations": 262,
+  "registrations": 350,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -407,12 +443,18 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1345,
    "tankL": 10,
-   "co2GKm": 58,
-   "consumptionL100Km": 2.5,
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
    "topSpeedKmh": 105,
    "priceEur": 3924
   },
-  "registrations": 1537,
+  "registrations": 1934,
+  "photo": {
+   "file": "qjmotor-srk125s.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_125S_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -447,7 +489,7 @@
    "co2GKm": 96,
    "consumptionL100Km": 4.2
   },
-  "registrations": 72,
+  "registrations": 100,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -522,12 +564,18 @@
    "powerKw": 41.2,
    "weightKg": 190,
    "wheelbaseMm": 1420,
-   "co2GKm": 90,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 95,
+   "consumptionL100Km": 4.1,
    "topSpeedKmh": 180,
    "priceEur": 7174
   },
-  "registrations": 87,
+  "registrations": 148,
+  "photo": {
+   "file": "qjmotor-srk600.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_QJmotor_SRK_600_July_2025_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -586,7 +634,13 @@
    "topSpeedKmh": 190,
    "priceEur": 6699
   },
-  "registrations": 51,
+  "registrations": 68,
+  "photo": {
+   "file": "qjmotor-srk700.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_700_C_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -619,7 +673,13 @@
    "topSpeedKmh": 215,
    "priceEur": 10174
   },
-  "registrations": 54,
+  "registrations": 59,
+  "photo": {
+   "file": "qjmotor-srk800.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_800.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -652,7 +712,13 @@
    "topSpeedKmh": 215,
    "priceEur": 10174
   },
-  "registrations": 48,
+  "registrations": 62,
+  "photo": {
+   "file": "qjmotor-srk800rr.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_QJMOTOR_SRK_800RR.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -686,6 +752,12 @@
    "priceEur": 12374
   },
   "registrations": 31,
+  "photo": {
+   "file": "qjmotor-srk921.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_921_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -717,6 +789,12 @@
    "priceEur": 15174
   },
   "registrations": 7,
+  "photo": {
+   "file": "qjmotor-srk921rr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_921_RR_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -744,7 +822,7 @@
    "topSpeedKmh": 99,
    "priceEur": 4674
   },
-  "registrations": 210,
+  "registrations": 263,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -774,7 +852,13 @@
    "co2GKm": 68,
    "consumptionL100Km": 3
   },
-  "registrations": 49,
+  "registrations": 63,
+  "photo": {
+   "file": "qjmotor-srt300dx.webp",
+   "author": "XDVRACE",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_300_DX.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -802,7 +886,13 @@
    "topSpeedKmh": 163,
    "priceEur": 7074
   },
-  "registrations": 167,
+  "registrations": 186,
+  "photo": {
+   "file": "qjmotor-srt450rx.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_450_RX.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -832,7 +922,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
-  "registrations": 180,
+  "registrations": 189,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -842,10 +932,10 @@
   ]
  },
  {
-  "id": "qjmotor-srt-550-2023",
+  "id": "qjmotor-srt-550-2022",
   "brand": "QJMotor",
   "model": "SRT 550",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "adventure",
   "fuel": "gasoline",
@@ -857,7 +947,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
-  "registrations": 150,
+  "registrations": 171,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -886,7 +976,13 @@
    "topSpeedKmh": 172,
    "priceEur": 8174
   },
-  "registrations": 628,
+  "registrations": 868,
+  "photo": {
+   "file": "qjmotor-srt600sx.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_600_SX.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -919,10 +1015,16 @@
    "weightKg": 235,
    "seatHeightMm": 795,
    "wheelbaseMm": 1505,
-   "co2GKm": 118,
-   "consumptionL100Km": 5.1
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9
   },
-  "registrations": 361,
+  "registrations": 503,
+  "photo": {
+   "file": "qjmotor-srt700.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_700_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -954,6 +1056,12 @@
    "priceEur": 9674
   },
   "registrations": 18,
+  "photo": {
+   "file": "qjmotor-srt700sx.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_700_SX.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -982,7 +1090,7 @@
    "topSpeedKmh": 190,
    "priceEur": 9299
   },
-  "registrations": 855,
+  "registrations": 1036,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1017,7 +1125,13 @@
    "co2GKm": 108,
    "consumptionL100Km": 4.7
   },
-  "registrations": 57,
+  "registrations": 58,
+  "photo": {
+   "file": "qjmotor-srt800.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_800_RX_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1044,6 +1158,12 @@
    "priceEur": 11399
   },
   "registrations": 22,
+  "photo": {
+   "file": "qjmotor-srt800sx.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_QJMotor_SRT_800_SX.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1053,10 +1173,10 @@
   ]
  },
  {
-  "id": "qjmotor-srt-800-x-2023",
+  "id": "qjmotor-srt-800-x-2022",
   "brand": "QJMotor",
   "model": "SRT 800 X",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
@@ -1068,7 +1188,13 @@
    "co2GKm": 108,
    "consumptionL100Km": 4.7
   },
-  "registrations": 93,
+  "registrations": 111,
+  "photo": {
+   "file": "qjmotor-srt800x.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJmotor_SRT800X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1089,16 +1215,28 @@
    "displacementCc": 904,
    "powerKw": 70,
    "weightKg": 257,
+   "seatHeightMm": 815,
    "wheelbaseMm": 1540,
    "co2GKm": 118,
    "consumptionL100Km": 5.1
   },
-  "registrations": 323,
+  "registrations": 550,
+  "photo": {
+   "file": "qjmotor-srt900s.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJmotor_SRT_900S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/srt-900s",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1115,13 +1253,20 @@
    "cylinders": 2,
    "powerKw": 70,
    "weightKg": 264,
+   "seatHeightMm": 835,
    "wheelbaseMm": 1420,
    "co2GKm": 118,
    "consumptionL100Km": 5.1,
    "topSpeedKmh": 211,
    "priceEur": 12474
   },
-  "registrations": 329,
+  "registrations": 560,
+  "photo": {
+   "file": "qjmotor-srt900sx.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_QJMotor_SRT_900_SX_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1132,6 +1277,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/srt-900sx",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1156,7 +1306,7 @@
    "co2GKm": 53,
    "consumptionL100Km": 2.3
   },
-  "registrations": 153,
+  "registrations": 202,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1191,10 +1341,16 @@
    "tankL": 14.7,
    "co2GKm": 58,
    "consumptionL100Km": 2.5,
-   "topSpeedKmh": 105,
+   "topSpeedKmh": 99,
    "priceEur": 3799
   },
-  "registrations": 1443,
+  "registrations": 1742,
+  "photo": {
+   "file": "qjmotor-srv125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRV_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1214,10 +1370,10 @@
   ]
  },
  {
-  "id": "qjmotor-srv-300-2023",
+  "id": "qjmotor-srv-300-2022",
   "brand": "QJMotor",
   "model": "SRV 300",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "custom",
   "fuel": "gasoline",
@@ -1229,7 +1385,13 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 108,
+  "registrations": 135,
+  "photo": {
+   "file": "qjmotor-srv300.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRV_300_A_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1257,7 +1419,7 @@
    "topSpeedKmh": 165,
    "priceEur": 6199
   },
-  "registrations": 55,
+  "registrations": 66,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1290,7 +1452,13 @@
    "topSpeedKmh": 180,
    "priceEur": 9274
   },
-  "registrations": 65,
+  "registrations": 77,
+  "photo": {
+   "file": "qjmotor-srv600v.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRV_600V.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1352,16 +1520,22 @@
    "displacementCc": 125,
    "powerKw": 8.2,
    "weightKg": 142,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1360,
    "co2GKm": 48,
    "consumptionL100Km": 2.1
   },
-  "registrations": 314,
+  "registrations": 379,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/qj-motor/trx-125",
+    "license": "Cita con enlace"
    }
   ]
  }

@@ -41,7 +41,7 @@ async function query(params: Record<string, string>) {
   return reply.query ?? { pages: [] };
 }
 
-/** Identificador SPDX de las licencias que dejan publicar y adaptar la foto. */
+/** Código, al estilo SPDX, de las licencias que dejan publicar y adaptar la foto. */
 export function toSpdx(name: string): string | undefined {
   if (/^public domain$/i.test(name)) return 'PDM-1.0';
   if (/^cc0( 1\.0)?$/i.test(name)) return 'CC0-1.0';
@@ -57,16 +57,32 @@ const stripHtml = (html: string) =>
     .replace(/<style[\s\S]*?<\/style>|<[^>]*>/g, ' ')
     .replace(/&#0?39;/g, "'")
     .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
     .replace(/&nbsp;|\s+/g, ' ')
     .trim();
+
+/** «Ana <ana@x.es>» es Ana: el correo no hace falta para atribuir. */
+function toAuthor(html: string): string {
+  const text = stripHtml(html);
+  const assumed = text.match(/^No machine-readable author.*?\. (.+) assumed/);
+  const author = (assumed?.[1] ?? text)
+    .replace(/[<(]?\s*(mailto:)?[\w.+-]+@[\w-]+\.[\w.]+\s*[>)]?/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s,]+|[\s,]+$/g, '')
+    .replace(/^\((.+)[)}]$/, '$1');
+  return /unknown author/i.test(author) ? '' : author;
+}
 
 export function toImage(page: Page): CommonsImage | undefined {
   const info = page.imageinfo?.[0];
   if (!info || !/jpeg|png|webp/.test(info.mime)) return undefined;
   if (info.width < MIN_WIDTH || info.height > info.width) return undefined;
   const license = toSpdx(info.extmetadata.LicenseShortName?.value ?? '');
-  const author = stripHtml(info.extmetadata.Artist?.value ?? '');
+  const author = toAuthor(info.extmetadata.Artist?.value ?? '');
+  if (/personality/i.test(info.extmetadata.Restrictions?.value ?? ''))
+    return undefined;
   // Sin autor no se puede cumplir la atribución de CC BY.
   if (!license || !author || author.length > 200) return undefined;
   return {
@@ -81,7 +97,7 @@ export function toImage(page: Page): CommonsImage | undefined {
 const IMAGE_INFO = {
   prop: 'imageinfo',
   iiprop: 'url|size|mime|extmetadata',
-  iiextmetadatafilter: 'Artist|LicenseShortName',
+  iiextmetadatafilter: 'Artist|LicenseShortName|Restrictions',
   iiurlwidth: String(WIDTH),
 };
 

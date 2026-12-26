@@ -18,7 +18,7 @@
    "topSpeedKmh": 128,
    "priceEur": 6817
   },
-  "registrations": 50,
+  "registrations": 63,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -48,7 +48,13 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 8,
+  "registrations": 18,
+  "photo": {
+   "file": "lambretta-j125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambretta_J125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -77,7 +83,7 @@
    "topSpeedKmh": 99,
    "priceEur": 3973
   },
-  "registrations": 1016,
+  "registrations": 1302,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -115,7 +121,7 @@
    "topSpeedKmh": 95,
    "priceEur": 5524
   },
-  "registrations": 78,
+  "registrations": 98,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -148,7 +154,13 @@
    "topSpeedKmh": 128,
    "priceEur": 6300
   },
-  "registrations": 71,
+  "registrations": 80,
+  "photo": {
+   "file": "lambretta-x300.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Lambretta_X300_77th_Anniversary_Limited_Edition.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

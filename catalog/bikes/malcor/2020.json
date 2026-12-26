@@ -8,12 +8,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 6.9,
+   "powerKw": 6.7,
    "weightKg": 137,
    "co2GKm": 75,
    "consumptionL100Km": 3.3
   },
-  "registrations": 21,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -54,14 +54,14 @@
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 124,
+   "displacementCc": 125,
    "powerKw": 6,
    "weightKg": 102,
    "wheelbaseMm": 1345,
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 43,
+  "registrations": 70,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

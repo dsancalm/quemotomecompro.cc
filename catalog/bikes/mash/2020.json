@@ -39,11 +39,57 @@
    "powerKw": 17.5,
    "weightKg": 184,
    "wheelbaseMm": 1560,
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
    "topSpeedKmh": 125,
    "priceEur": 4274
   },
-  "registrations": 11,
+  "registrations": 12,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "mash-black-seven-125-2022",
+  "brand": "Mash",
+  "model": "Black Seven 125",
+  "yearFrom": 2022,
+  "yearTo": 2023,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 8.2,
+   "weightKg": 127,
+   "wheelbaseMm": 1340,
+   "co2GKm": 44,
+   "consumptionL100Km": 1.9,
+   "topSpeedKmh": 101,
+   "priceEur": 4458
+  },
+  "registrations": 16,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -128,6 +174,12 @@
    "priceEur": 4499
   },
   "registrations": 18,
+  "photo": {
+   "file": "mash-tt40.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_TT40_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -159,7 +211,7 @@
    "topSpeedKmh": 101,
    "priceEur": 4274
   },
-  "registrations": 17,
+  "registrations": 19,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -191,7 +243,7 @@
    "topSpeedKmh": 150,
    "priceEur": 6846
   },
-  "registrations": 32,
+  "registrations": 34,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -223,7 +275,7 @@
    "topSpeedKmh": 150,
    "priceEur": 6127
   },
-  "registrations": 15,
+  "registrations": 16,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

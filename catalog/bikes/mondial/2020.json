@@ -4,7 +4,7 @@
   "brand": "Mondial",
   "model": "Flat Track 125",
   "yearFrom": 2020,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -15,7 +15,7 @@
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 66,
+  "registrations": 76,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -40,7 +40,7 @@
    "co2GKm": 74,
    "consumptionL100Km": 3.2
   },
-  "registrations": 5,
+  "registrations": 6,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,10 +62,10 @@
    "powerKw": 6.6,
    "weightKg": 121,
    "wheelbaseMm": 1340,
-   "co2GKm": 73,
+   "co2GKm": 74,
    "consumptionL100Km": 3.2
   },
-  "registrations": 45,
+  "registrations": 66,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -75,10 +75,10 @@
   ]
  },
  {
-  "id": "mondial-piega-125-2023",
+  "id": "mondial-piega-125-2022",
   "brand": "Mondial",
   "model": "Piega 125",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -90,7 +90,13 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 89,
+  "registrations": 107,
+  "photo": {
+   "file": "mondial-piega125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FB_Mondial_Piega_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -115,7 +121,13 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5
   },
-  "registrations": 32,
+  "registrations": 44,
+  "photo": {
+   "file": "mondial-piega452.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FB_Mondial_Piega_452_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -139,7 +151,13 @@
    "co2GKm": 54,
    "consumptionL100Km": 2.3
   },
-  "registrations": 20,
+  "registrations": 29,
+  "photo": {
+   "file": "mondial-smx125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FB_Mondial_SMX_125_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -164,7 +182,7 @@
    "co2GKm": 46,
    "consumptionL100Km": 2
   },
-  "registrations": 36,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

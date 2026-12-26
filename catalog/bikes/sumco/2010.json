@@ -10,9 +10,7 @@
    "displacementCc": 124,
    "powerKw": 5,
    "weightKg": 76,
-   "wheelbaseMm": 1075,
-   "co2GKm": 75,
-   "consumptionL100Km": 3.3
+   "wheelbaseMm": 1075
   },
   "registrations": 68,
   "sources": [
@@ -28,16 +26,16 @@
   "brand": "Sumco",
   "model": "Luna 125",
   "yearFrom": 2014,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 125,
+   "displacementCc": 124,
    "powerKw": 6.3,
    "weightKg": 97,
    "wheelbaseMm": 1255
   },
-  "registrations": 173,
+  "registrations": 134,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -47,10 +45,10 @@
   ]
  },
  {
-  "id": "sumco-luna-125-2018",
+  "id": "sumco-luna-125-2017",
   "brand": "Sumco",
   "model": "Luna 125",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2023,
   "category": "scooter",
   "fuel": "gasoline",
@@ -62,29 +60,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 336,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sumco-saiga-125-2015",
-  "brand": "Sumco",
-  "model": "Saiga 125",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 149,
-   "powerKw": 6,
-   "weightKg": 183,
-   "wheelbaseMm": 1410
-  },
-  "registrations": 3,
+  "registrations": 388,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -132,7 +108,7 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 70,
+  "registrations": 71,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -146,14 +122,15 @@
   "brand": "Sumco",
   "model": "Surf",
   "yearFrom": 2014,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 223,
+   "powerKw": 10,
    "weightKg": 130,
    "wheelbaseMm": 1374
   },
-  "registrations": 15,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -173,33 +150,9 @@
    "displacementCc": 124,
    "powerKw": 7,
    "weightKg": 130,
-   "wheelbaseMm": 1374,
-   "co2GKm": 54,
-   "consumptionL100Km": 2.3
-  },
-  "registrations": 31,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "sumco-surf-2017",
-  "brand": "Sumco",
-  "model": "Surf",
-  "yearFrom": 2017,
-  "yearTo": 2017,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 223,
-   "powerKw": 10,
-   "weightKg": 130,
    "wheelbaseMm": 1374
   },
-  "registrations": 5,
+  "registrations": 31,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

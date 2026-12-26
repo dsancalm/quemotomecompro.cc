@@ -15,6 +15,12 @@
    "wheelbaseMm": 1460
   },
   "registrations": 3,
+  "photo": {
+   "file": "voxan-blackmagic.webp",
+   "author": "StealthFX",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voxan_Black_Magic.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

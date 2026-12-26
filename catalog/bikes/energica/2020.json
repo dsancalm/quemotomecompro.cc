@@ -14,6 +14,12 @@
    "priceEur": 32180
   },
   "registrations": 39,
+  "photo": {
+   "file": "energica-evaribelle.webp",
+   "author": "Jan Ainali",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Energica_Eva_Ribelle_RS_Fully_Charged_Europe_2022_02.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -4,30 +4,6 @@
   "brand": "Vespa",
   "model": "GT 125",
   "yearFrom": 2003,
-  "yearTo": 2005,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 15,
-   "weightKg": 146,
-   "wheelbaseMm": 1400
-  },
-  "registrations": 21,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-gt-125-2006",
-  "brand": "Vespa",
-  "model": "GT 125",
-  "yearFrom": 2006,
   "yearTo": 2007,
   "category": "scooter",
   "fuel": "gasoline",
@@ -39,8 +15,39 @@
    "wheelbaseMm": 1400,
    "topSpeedKmh": 101
   },
-  "registrations": 22,
+  "registrations": 43,
   "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gt-125-2008",
+  "brand": "Vespa",
+  "model": "GT 125",
+  "yearFrom": 2008,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 154,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 101,
+   "priceEur": 5830
+  },
+  "registrations": 25,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -65,32 +72,12 @@
    "topSpeedKmh": 115
   },
   "registrations": 155,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-gt-2008",
-  "brand": "Vespa",
-  "model": "GT",
-  "yearFrom": 2008,
-  "yearTo": 2012,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 11,
-   "weightKg": 154,
-   "wheelbaseMm": 1400,
-   "topSpeedKmh": 101,
-   "priceEur": 4599
+  "photo": {
+   "file": "vespa-gt200.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GT_200_Granturismo.jpg"
   },
-  "registrations": 28,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -104,7 +91,7 @@
   "brand": "Vespa",
   "model": "GTS 250",
   "yearFrom": 2005,
-  "yearTo": 2012,
+  "yearTo": 2011,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -116,7 +103,13 @@
    "topSpeedKmh": 118,
    "priceEur": 5099
   },
-  "registrations": 645,
+  "registrations": 639,
+  "photo": {
+   "file": "vespa-gts250.webp",
+   "author": "Christine Zenino from Chicago, US",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS250ie.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -136,7 +129,7 @@
   "specs": {
    "displacementCc": 278,
    "cylinders": 1,
-   "powerKw": 16,
+   "powerKw": 15.8,
    "weightKg": 158,
    "seatHeightMm": 790,
    "wheelbaseMm": 1370,
@@ -188,32 +181,12 @@
    "priceEur": 3703
   },
   "registrations": 161,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-lx-125-2007",
-  "brand": "Vespa",
-  "model": "LX 125",
-  "yearFrom": 2007,
-  "yearTo": 2012,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 151,
-   "cylinders": 1,
-   "powerKw": 9,
-   "weightKg": 115,
-   "wheelbaseMm": 1280,
-   "topSpeedKmh": 95,
-   "priceEur": 3997
+  "photo": {
+   "file": "vespa-lx125.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX125_2006.JPG"
   },
-  "registrations": 4,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -240,60 +213,18 @@
    "priceEur": 3997
   },
   "registrations": 14,
+  "photo": {
+   "file": "vespa-lx150.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX150_3V_2013_Front_3.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-px-150-2004",
-  "brand": "Vespa",
-  "model": "PX 150",
-  "yearFrom": 2004,
-  "yearTo": 2008,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 151,
-   "cylinders": 1,
-   "powerKw": 6,
-   "weightKg": 113,
-   "wheelbaseMm": 1260
-  },
-  "registrations": 15,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-px-2003",
-  "brand": "Vespa",
-  "model": "PX",
-  "yearFrom": 2003,
-  "yearTo": 2003,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 151,
-   "cylinders": 1,
-   "powerKw": 6,
-   "weightKg": 113,
-   "wheelbaseMm": 1260
-  },
-  "registrations": 9,
-  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -318,6 +249,12 @@
    "topSpeedKmh": 87
   },
   "registrations": 6,
+  "photo": {
+   "file": "vespa-px.webp",
+   "author": "Dave",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -337,11 +274,17 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 7.9,
+   "powerKw": 7.65,
    "weightKg": 125,
    "wheelbaseMm": 1280
   },
   "registrations": 3,
+  "photo": {
+   "file": "vespa-s125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

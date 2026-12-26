@@ -11,16 +11,22 @@
    "displacementCc": 125,
    "powerKw": 6.8,
    "weightKg": 123,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1310,
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 556,
+  "registrations": 683,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/agility-carry-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -44,7 +50,7 @@
    "topSpeedKmh": 85,
    "priceEur": 2899
   },
-  "registrations": 11849,
+  "registrations": 12160,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -106,7 +112,7 @@
    "co2GKm": 51,
    "consumptionL100Km": 2.2
   },
-  "registrations": 822,
+  "registrations": 1221,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -171,7 +177,7 @@
    "topSpeedKmh": 95,
    "priceEur": 3299
   },
-  "registrations": 4911,
+  "registrations": 7594,
   "photo": {
    "file": "kymco-agilitys125.webp",
    "author": "AVMOTO",
@@ -201,7 +207,7 @@
   "brand": "Kymco",
   "model": "AK 550",
   "yearFrom": 2023,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -215,7 +221,13 @@
    "topSpeedKmh": 160,
    "priceEur": 13999
   },
-  "registrations": 204,
+  "registrations": 251,
+  "photo": {
+   "file": "kymco-ak550.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_AK550.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -246,7 +258,13 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8
   },
-  "registrations": 735,
+  "registrations": 997,
+  "photo": {
+   "file": "kymco-cv3.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_CV3_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -280,7 +298,7 @@
    "topSpeedKmh": 93,
    "priceEur": 7298
   },
-  "registrations": 6726,
+  "registrations": 8189,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -300,25 +318,26 @@
   ]
  },
  {
-  "id": "kymco-dtx-2025",
+  "id": "kymco-dtx-350-2022",
   "brand": "Kymco",
-  "model": "DTX",
-  "yearFrom": 2025,
+  "model": "DTX 350",
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 321,
    "cylinders": 1,
-   "powerKw": 20.4,
+   "powerKw": 21,
    "weightKg": 194,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1550,
-   "co2GKm": 88,
+   "co2GKm": 87,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 130,
-   "priceEur": 5199
+   "priceEur": 6999
   },
-  "registrations": 925,
+  "registrations": 4299,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -329,32 +348,6 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kymco-dtx-350-2022",
-  "brand": "Kymco",
-  "model": "DTX 350",
-  "yearFrom": 2022,
-  "yearTo": 2025,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 321,
-   "powerKw": 21,
-   "weightKg": 194,
-   "seatHeightMm": 800,
-   "wheelbaseMm": 1550,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8
-  },
-  "registrations": 2466,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -375,16 +368,22 @@
    "displacementCc": 276,
    "powerKw": 16.8,
    "weightKg": 200,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1545,
    "co2GKm": 77,
    "consumptionL100Km": 3.3
   },
-  "registrations": 254,
+  "registrations": 463,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/grand-dink-300",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -399,13 +398,19 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 6.5,
+   "powerKw": 6.4,
    "weightKg": 110,
    "wheelbaseMm": 1280,
-   "topSpeedKmh": 90,
+   "topSpeedKmh": 85,
    "priceEur": 2299
   },
   "registrations": 72,
+  "photo": {
+   "file": "kymco-micare125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Micare_125_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -415,10 +420,10 @@
   ]
  },
  {
-  "id": "kymco-people-s-125-2026",
+  "id": "kymco-people-s-125-2025",
   "brand": "Kymco",
   "model": "People S 125",
-  "yearFrom": 2026,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -426,11 +431,12 @@
    "displacementCc": 125,
    "powerKw": 7.8,
    "weightKg": 130,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1390,
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 412,
+  "registrations": 1554,
   "photo": {
    "file": "kymco-peoples125.webp",
    "author": "AVMOTO",
@@ -442,6 +448,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/people-s-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -489,6 +500,12 @@
    "priceEur": 5999
   },
   "registrations": 15,
+  "photo": {
+   "file": "kymco-peoples.webp",
+   "author": "Prolete",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_in_2012.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -517,7 +534,7 @@
    "topSpeedKmh": 95,
    "priceEur": 3249
   },
-  "registrations": 4518,
+  "registrations": 6217,
   "photo": {
    "file": "kymco-skytown125.webp",
    "author": "AVMOTO",
@@ -585,7 +602,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 1894,
+  "registrations": 2821,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -619,7 +636,7 @@
    "topSpeedKmh": 130,
    "priceEur": 7199
   },
-  "registrations": 1053,
+  "registrations": 1554,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -658,7 +675,7 @@
    "topSpeedKmh": 98,
    "priceEur": 4998
   },
-  "registrations": 1910,
+  "registrations": 2450,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -697,7 +714,7 @@
    "topSpeedKmh": 117,
    "priceEur": 4999
   },
-  "registrations": 1057,
+  "registrations": 1167,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -734,6 +751,12 @@
    "priceEur": 5699
   },
   "registrations": 8,
+  "photo": {
+   "file": "kymco-xtownst250.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_X-Town_ST_250i_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -755,13 +778,14 @@
    "cylinders": 1,
    "powerKw": 24.9,
    "weightKg": 213,
+   "seatHeightMm": 805,
    "wheelbaseMm": 1570,
    "co2GKm": 96,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 140,
    "priceEur": 7999
   },
-  "registrations": 280,
+  "registrations": 476,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -772,6 +796,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kymco/xciting-s-400",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -795,7 +824,7 @@
    "topSpeedKmh": 140,
    "priceEur": 8999
   },
-  "registrations": 845,
+  "registrations": 955,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

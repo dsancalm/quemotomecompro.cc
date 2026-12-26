@@ -4,23 +4,31 @@
   "brand": "Voge",
   "model": "300AC",
   "yearFrom": 2019,
-  "yearTo": 2020,
+  "yearTo": 2021,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 292,
-   "powerKw": 18.2,
+   "cylinders": 1,
+   "powerKw": 19,
    "weightKg": 170,
    "wheelbaseMm": 1360,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 128,
+   "priceEur": 4650
   },
-  "registrations": 38,
+  "registrations": 107,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -44,6 +52,12 @@
    "priceEur": 4150
   },
   "registrations": 78,
+  "photo": {
+   "file": "voge-300r.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Loncin_Voge_Brivido_300R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,7 +76,7 @@
   "brand": "Voge",
   "model": "300RR",
   "yearFrom": 2019,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -73,7 +87,13 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 28,
+  "registrations": 29,
+  "photo": {
+   "file": "voge-300rr.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Voge_300RR_motorcycle,_Sept_2025_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -87,7 +107,7 @@
   "brand": "Voge",
   "model": "500R",
   "yearFrom": 2019,
-  "yearTo": 2020,
+  "yearTo": 2021,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -99,9 +119,9 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7,
    "topSpeedKmh": 160,
-   "priceEur": 6497
+   "priceEur": 6150
   },
-  "registrations": 71,
+  "registrations": 152,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

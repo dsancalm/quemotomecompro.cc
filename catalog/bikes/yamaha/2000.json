@@ -13,7 +13,7 @@
    "powerKw": 6,
    "weightKg": 94,
    "wheelbaseMm": 1270,
-   "topSpeedKmh": 100
+   "topSpeedKmh": 83
   },
   "registrations": 69,
   "sources": [
@@ -45,6 +45,12 @@
    "topSpeedKmh": 180
   },
   "registrations": 638,
+  "photo": {
+   "file": "yamaha-bt1100bulldog.webp",
+   "author": "Jakkel at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_BT1100_Bulldog.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -87,6 +93,12 @@
    "topSpeedKmh": 180
   },
   "registrations": 142,
+  "photo": {
+   "file": "yamaha-bt1100bulldog.webp",
+   "author": "Jakkel at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_BT1100_Bulldog.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -186,12 +198,18 @@
   "specs": {
    "displacementCc": 1063,
    "cylinders": 2,
-   "powerKw": 46,
+   "powerKw": 45.2,
    "weightKg": 282,
    "wheelbaseMm": 1650,
    "topSpeedKmh": 160
   },
   "registrations": 17,
+  "photo": {
+   "file": "yamaha-dragstar.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_DragStar.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -219,6 +237,12 @@
    "topSpeedKmh": 108
   },
   "registrations": 20,
+  "photo": {
+   "file": "yamaha-dt125.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1990_Yamaha_DT_125R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -254,11 +278,41 @@
    "seatHeightMm": 790,
    "tankL": 13
   },
+  "photo": {
+   "file": "yamaha-enticer.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Enticer_125_2007_(9389630816).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha Enticer",
     "url": "https://en.wikipedia.org/wiki/Yamaha_Enticer",
     "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-fazer05-2002",
+  "brand": "Yamaha",
+  "model": "FAZER05",
+  "yearFrom": 2002,
+  "yearTo": 2007,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 599,
+   "cylinders": 4,
+   "powerKw": 72,
+   "weightKg": 210,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 227
+  },
+  "registrations": 58,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -286,6 +340,12 @@
    "topSpeedKmh": 245
   },
   "registrations": 908,
+  "photo": {
+   "file": "yamaha-fjr1300.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_FJR1300AS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -339,6 +399,12 @@
    "priceEur": 15257
   },
   "registrations": 1660,
+  "photo": {
+   "file": "yamaha-fjr1300.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_FJR1300AS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -376,7 +442,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "shaft",
-   "powerKw": 107.5,
+   "powerKw": 106,
    "torqueNm": 134.4,
    "weightKg": 291,
    "dryWeightKg": 264,
@@ -389,6 +455,12 @@
    "priceEur": 19998
   },
   "registrations": 3516,
+  "photo": {
+   "file": "yamaha-fjr1300.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_FJR1300AS.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -434,12 +506,16 @@
    "torqueNm": 106.8,
    "weightKg": 220,
    "wheelbaseMm": 1460,
-   "co2GKm": 140,
-   "consumptionL100Km": 6.1,
    "topSpeedKmh": 252,
    "priceEur": 11499
   },
   "registrations": 2010,
+  "photo": {
+   "file": "yamaha-fz1.webp",
+   "author": "Glen MacLarty",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Yamaha_FZ1_blue.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -479,6 +555,12 @@
    "priceEur": 13997
   },
   "registrations": 37,
+  "photo": {
+   "file": "yamaha-fz1fazer.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_FZ1_Fazer_2007TMS.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -539,97 +621,6 @@
   "brand": "Yamaha",
   "model": "FZ6 Fazer",
   "yearFrom": 2002,
-  "yearTo": 2003,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 599,
-   "cylinders": 4,
-   "powerKw": 72,
-   "weightKg": 207,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 220
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-fz6-fazer-2004",
-  "brand": "Yamaha",
-  "model": "FZ6 Fazer",
-  "yearFrom": 2004,
-  "yearTo": 2004,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 599,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 90,
-   "weightKg": 207,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 220
-  },
-  "registrations": 38,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha FZ6",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_FZ6",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-fz6-fazer-2005",
-  "brand": "Yamaha",
-  "model": "FZ6 Fazer",
-  "yearFrom": 2005,
-  "yearTo": 2005,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 600,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 82.21,
-   "weightKg": 207,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 227
-  },
-  "registrations": 29,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha FZ6",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_FZ6",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-fz6-fazer-2006",
-  "brand": "Yamaha",
-  "model": "FZ6 Fazer",
-  "yearFrom": 2006,
   "yearTo": 2009,
   "category": "sport-touring",
   "fuel": "gasoline",
@@ -644,9 +635,9 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1440,
    "tankL": 19.4,
-   "topSpeedKmh": 225
+   "topSpeedKmh": 220
   },
-  "registrations": 83,
+  "registrations": 152,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -681,6 +672,12 @@
    "topSpeedKmh": 250
   },
   "registrations": 1024,
+  "photo": {
+   "file": "yamaha-fzs1000fazer.webp",
+   "author": "Cagivamito125",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZS1000_Fazer.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -709,6 +706,12 @@
    "seatHeightMm": 790,
    "tankL": 13
   },
+  "photo": {
+   "file": "yamaha-gladiator.webp",
+   "author": "Atulalex at en.wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Gladiator_JA_Type_2007.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha Gladiator",
@@ -723,7 +726,6 @@
   "model": "Lexam",
   "yearFrom": 2009,
   "yearTo": 2026,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 113.7,
@@ -755,6 +757,12 @@
    "seatHeightMm": 800,
    "tankL": 13
   },
+  "photo": {
+   "file": "yamaha-libero.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_Libero_LX_YBR110N_Yamaha_Communication_Plaza.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha Libero (G5)",
@@ -779,6 +787,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 15,
+  "photo": {
+   "file": "yamaha-majesty150.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Majesty_150.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -833,6 +847,12 @@
    "topSpeedKmh": 123
   },
   "registrations": 104,
+  "photo": {
+   "file": "yamaha-majesty250.webp",
+   "author": "Neruru",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MAJESTY_250_2007_Model_JBK-SG20J_DeepRedMetalic_K,_Japan.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -866,10 +886,15 @@
    "seatHeightMm": 762,
    "wheelbaseMm": 1570,
    "tankL": 14,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 150
   },
   "registrations": 136,
+  "photo": {
+   "file": "yamaha-majesty400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Majesty_400.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -906,11 +931,16 @@
    "seatHeightMm": 762,
    "wheelbaseMm": 1570,
    "tankL": 14,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 150,
    "priceEur": 8198
   },
   "registrations": 287,
+  "photo": {
+   "file": "yamaha-majesty400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Majesty_400.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -994,6 +1024,12 @@
    "seatHeightMm": 750,
    "tankL": 4.1
   },
+  "photo": {
+   "file": "yamaha-mio.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Yamaha_Mio_Soul_115_(20201109).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha Mio",
@@ -1023,10 +1059,16 @@
    "seatHeightMm": 825,
    "wheelbaseMm": 1530,
    "tankL": 15,
-   "topSpeedKmh": 270,
+   "topSpeedKmh": 210,
    "priceEur": 15861
   },
   "registrations": 431,
+  "photo": {
+   "file": "yamaha-mt01.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MT-01_2008_Yamaha_Communication_Plaza.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1074,6 +1116,12 @@
    "topSpeedKmh": 160
   },
   "registrations": 269,
+  "photo": {
+   "file": "yamaha-mt03.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Yamaha_MT-03,_June_2025_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1117,12 +1165,16 @@
    "seatHeightMm": 805,
    "wheelbaseMm": 1420,
    "tankL": 15,
-   "co2GKm": 73,
-   "consumptionL100Km": 3.2,
-   "topSpeedKmh": 185,
+   "topSpeedKmh": 160,
    "priceEur": 6498
   },
   "registrations": 650,
+  "photo": {
+   "file": "yamaha-mt03.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Yamaha_MT-03,_June_2025_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1162,7 +1214,7 @@
   "specs": {
    "displacementCc": 101,
    "cylinders": 1,
-   "powerKw": 6,
+   "powerKw": 5,
    "weightKg": 92,
    "wheelbaseMm": 1280,
    "topSpeedKmh": 85,
@@ -1210,6 +1262,12 @@
    "cooling": "air",
    "seatHeightMm": 735
   },
+  "photo": {
+   "file": "yamaha-sr250.webp",
+   "author": "Akidjoh",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_SR250_(2nd_gen.).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha SR250",
@@ -1237,10 +1295,16 @@
    "seatHeightMm": 825,
    "wheelbaseMm": 1490,
    "tankL": 20,
-   "topSpeedKmh": 218,
+   "topSpeedKmh": 210,
    "priceEur": 10799
   },
   "registrations": 1116,
+  "photo": {
+   "file": "yamaha-tdm900.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_TDM900_ABS_2008_Yamaha_Communication_Plaza.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1267,18 +1331,22 @@
    "cylinders": 2,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "powerKw": 63.4,
+   "powerKw": 63,
    "torqueNm": 81.3,
    "weightKg": 226,
    "seatHeightMm": 825,
    "wheelbaseMm": 1490,
    "tankL": 20,
-   "co2GKm": 109,
-   "consumptionL100Km": 4.7,
    "topSpeedKmh": 210,
    "priceEur": 10998
   },
   "registrations": 606,
+  "photo": {
+   "file": "yamaha-tdm900.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_TDM900_ABS_2008_Yamaha_Communication_Plaza.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1356,12 +1424,12 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "belt",
-   "powerKw": 33,
+   "powerKw": 32,
    "weightKg": 225,
    "seatHeightMm": 795,
    "wheelbaseMm": 1580,
    "tankL": 14,
-   "topSpeedKmh": 165,
+   "topSpeedKmh": 161,
    "priceEur": 11498
   },
   "registrations": 576,
@@ -1399,7 +1467,7 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 21,
+   "powerKw": 15,
    "weightKg": 131,
    "wheelbaseMm": 1410
   },
@@ -1423,6 +1491,12 @@
   "specs": {
    "displacementCc": 124,
    "cooling": "air"
+  },
+  "photo": {
+   "file": "yamaha-ttr125.webp",
+   "author": "2geriatrics2furious",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Yamaha_TT-R125L_Image_3.jpg"
   },
   "sources": [
    {
@@ -1506,6 +1580,12 @@
    "priceEur": 23499
   },
   "registrations": 215,
+  "photo": {
+   "file": "yamaha-vmax.webp",
+   "author": "Banan van Dyk",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Yamaha_Vmax.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1573,8 +1653,13 @@
    "weightKg": 109,
    "dryWeightKg": 104,
    "seatHeightMm": 760,
-   "tankL": 4.5,
-   "consumptionL100Km": 4.2
+   "tankL": 4.5
+  },
+  "photo": {
+   "file": "yamaha-vino125.webp",
+   "author": "Kb9vrg at English Wikipedia",
+   "license": "CC-BY-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Vino_125_2006.jpg"
   },
   "sources": [
    {
@@ -1679,13 +1764,19 @@
   "specs": {
    "displacementCc": 250,
    "cylinders": 1,
-   "powerKw": 23,
+   "powerKw": 22.6,
    "weightKg": 134,
    "wheelbaseMm": 1420,
-   "topSpeedKmh": 134,
+   "topSpeedKmh": 130,
    "priceEur": 7279
   },
   "registrations": 169,
+  "photo": {
+   "file": "yamaha-wr250r.webp",
+   "author": "MKFI",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_WR250_R_Merivoimien_vuosip%C3%A4iv%C3%A4_2014_01.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1717,6 +1808,12 @@
    "priceEur": 6798
   },
   "registrations": 22,
+  "photo": {
+   "file": "yamaha-wr250x.webp",
+   "author": "Tr-909",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_WR250X.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1776,6 +1873,12 @@
    "priceEur": 9999
   },
   "registrations": 691,
+  "photo": {
+   "file": "yamaha-wr450f.webp",
+   "author": "Jamesm113",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Yamaha_WR450f,_Feb_2019.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1841,6 +1944,12 @@
    "topSpeedKmh": 120
   },
   "registrations": 87,
+  "photo": {
+   "file": "yamaha-xg250tricker.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Yamaha_Tricker_XG250.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1873,6 +1982,12 @@
    "priceEur": 8198
   },
   "registrations": 1995,
+  "photo": {
+   "file": "yamaha-xj6.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_XJ6_NA.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1926,7 +2041,7 @@
   "brand": "Yamaha",
   "model": "XJR1300",
   "yearFrom": 2002,
-  "yearTo": 2008,
+  "yearTo": 2006,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1939,10 +2054,16 @@
    "seatHeightMm": 780,
    "wheelbaseMm": 1510,
    "tankL": 21,
-   "topSpeedKmh": 225,
+   "topSpeedKmh": 215,
    "priceEur": 9917
   },
-  "registrations": 673,
+  "registrations": 595,
+  "photo": {
+   "file": "yamaha-xjr1300.webp",
+   "author": "Hoepfi5 at de.wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XJR_1300_Jg._2003.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1957,10 +2078,10 @@
   ]
  },
  {
-  "id": "yamaha-xjr1300-2009",
+  "id": "yamaha-xjr1300-2007",
   "brand": "Yamaha",
   "model": "XJR1300",
-  "yearFrom": 2009,
+  "yearFrom": 2007,
   "yearTo": 2018,
   "category": "naked",
   "fuel": "gasoline",
@@ -1969,7 +2090,7 @@
    "cylinders": 4,
    "engineLayout": "inline",
    "finalDrive": "chain",
-   "powerKw": 72,
+   "powerKw": 71.9,
    "weightKg": 240,
    "seatHeightMm": 780,
    "wheelbaseMm": 1500,
@@ -1979,7 +2100,13 @@
    "topSpeedKmh": 213,
    "priceEur": 10999
   },
-  "registrations": 396,
+  "registrations": 474,
+  "photo": {
+   "file": "yamaha-xjr1300.webp",
+   "author": "Hoepfi5 at de.wikipedia",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XJR_1300_Jg._2003.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2013,8 +2140,6 @@
    "weightKg": 181,
    "seatHeightMm": 792,
    "wheelbaseMm": 1525,
-   "co2GKm": 72,
-   "consumptionL100Km": 3.1,
    "topSpeedKmh": 125,
    "priceEur": 5398
   },
@@ -2048,7 +2173,6 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 7,
    "weightKg": 120,
    "wheelbaseMm": 1340
   },
@@ -2083,6 +2207,12 @@
    "priceEur": 2598
   },
   "registrations": 8,
+  "photo": {
+   "file": "yamaha-xt125r.webp",
+   "author": "Tmr5555 at en.wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT125R_side.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2101,44 +2231,24 @@
   "brand": "Yamaha",
   "model": "XT125X",
   "yearFrom": 2005,
-  "yearTo": 2006,
-  "category": "supermoto",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 7,
-   "weightKg": 119,
-   "wheelbaseMm": 1340,
-   "topSpeedKmh": 94
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-xt125x-2007",
-  "brand": "Yamaha",
-  "model": "XT125X",
-  "yearFrom": 2007,
   "yearTo": 2010,
   "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8,
    "weightKg": 120,
    "wheelbaseMm": 1340,
    "topSpeedKmh": 94,
    "priceEur": 3148
   },
-  "registrations": 14,
+  "registrations": 18,
+  "photo": {
+   "file": "yamaha-xt125x.webp",
+   "author": "Leeb219",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_2006_Yamaha_XT125X.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2153,6 +2263,7 @@
   "model": "XT660",
   "yearFrom": 2004,
   "yearTo": 2016,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 660,
@@ -2160,11 +2271,15 @@
    "powerKw": 35.3,
    "weightKg": 189,
    "wheelbaseMm": 1490,
-   "co2GKm": 95,
-   "consumptionL100Km": 4.1,
-   "topSpeedKmh": 185
+   "topSpeedKmh": 160
   },
   "registrations": 1315,
+  "photo": {
+   "file": "yamaha-xt660.webp",
+   "author": "André Banyai",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_660_(2622181655).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2201,6 +2316,12 @@
    "priceEur": 7499
   },
   "registrations": 155,
+  "photo": {
+   "file": "yamaha-xt660r.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_660R_(15042330230).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2233,12 +2354,16 @@
    "powerKw": 35.3,
    "weightKg": 181,
    "wheelbaseMm": 1490,
-   "co2GKm": 83,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 185,
    "priceEur": 7797
   },
   "registrations": 88,
+  "photo": {
+   "file": "yamaha-xt660x.webp",
+   "author": "Nikostrd",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT660_X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2272,12 +2397,16 @@
    "seatHeightMm": 895,
    "wheelbaseMm": 1500,
    "tankL": 23,
-   "co2GKm": 68,
-   "consumptionL100Km": 3,
    "topSpeedKmh": 160,
    "priceEur": 8499
   },
   "registrations": 896,
+  "photo": {
+   "file": "yamaha-xt660ztenere.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT660Z_T%C3%A9n%C3%A9r%C3%A9_HMT_2015.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2322,8 +2451,6 @@
    "finalDrive": "belt",
    "powerKw": 46,
    "torqueNm": 134,
-   "weightKg": 410,
-   "dryWeightKg": 395,
    "seatHeightMm": 710,
    "wheelbaseMm": 1690,
    "tankL": 20,
@@ -2359,7 +2486,7 @@
   "specs": {
    "displacementCc": 1670,
    "cylinders": 2,
-   "powerKw": 64,
+   "powerKw": 63,
    "weightKg": 290,
    "wheelbaseMm": 1690,
    "topSpeedKmh": 183
@@ -2427,30 +2554,6 @@
   "brand": "Yamaha",
   "model": "XV1700 Road Star Warrior",
   "yearFrom": 2002,
-  "yearTo": 2002,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1670,
-   "cylinders": 2,
-   "powerKw": 87,
-   "weightKg": 300,
-   "wheelbaseMm": 1690
-  },
-  "registrations": 13,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-xv1700-road-star-warrior-2003",
-  "brand": "Yamaha",
-  "model": "XV1700 Road Star Warrior",
-  "yearFrom": 2003,
   "yearTo": 2014,
   "category": "custom",
   "fuel": "gasoline",
@@ -2462,7 +2565,7 @@
    "wheelbaseMm": 1660,
    "topSpeedKmh": 185
   },
-  "registrations": 80,
+  "registrations": 93,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2484,7 +2587,7 @@
    "cylinders": 2,
    "engineLayout": "v",
    "finalDrive": "belt",
-   "powerKw": 75,
+   "powerKw": 72,
    "torqueNm": 167.2,
    "weightKg": 331,
    "seatHeightMm": 695,
@@ -2511,7 +2614,7 @@
   "brand": "Yamaha",
   "model": "XV1900A Midnight Star",
   "yearFrom": 2006,
-  "yearTo": 2012,
+  "yearTo": 2018,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2527,10 +2630,16 @@
    "seatHeightMm": 705,
    "wheelbaseMm": 1720,
    "tankL": 17,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 190,
+   "priceEur": 16852
   },
-  "registrations": 261,
+  "registrations": 305,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -2553,7 +2662,7 @@
   "brand": "Yamaha",
   "model": "XVS1300A Midnight Star",
   "yearFrom": 2007,
-  "yearTo": 2015,
+  "yearTo": 2016,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2571,7 +2680,7 @@
    "topSpeedKmh": 174,
    "priceEur": 11399
   },
-  "registrations": 314,
+  "registrations": 320,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2597,8 +2706,13 @@
    "displacementCc": 249,
    "engineLayout": "v",
    "cooling": "air",
-   "dryWeightKg": 137,
-   "consumptionL100Km": 3
+   "dryWeightKg": 137
+  },
+  "photo": {
+   "file": "yamaha-xvs250dragstar.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XVS250_Drag_Star.JPG"
   },
   "sources": [
    {
@@ -2626,8 +2740,6 @@
    "weightKg": 278,
    "seatHeightMm": 673,
    "wheelbaseMm": 1690,
-   "co2GKm": 105,
-   "consumptionL100Km": 4.6,
    "topSpeedKmh": 155,
    "priceEur": 9498
   },
@@ -2662,7 +2774,7 @@
    "displacementCc": 1294,
    "cylinders": 4,
    "engineLayout": "v",
-   "powerKw": 73,
+   "powerKw": 71.5,
    "weightKg": 349,
    "wheelbaseMm": 1720
   },
@@ -2704,6 +2816,12 @@
    "priceEur": 2599
   },
   "registrations": 116,
+  "photo": {
+   "file": "yamaha-ybr125.webp",
+   "author": "Tatawidepine",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YBR125ED_JPN_2014_model_Feb_22_2017.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2773,45 +2891,16 @@
    "dryWeightKg": 95,
    "tankL": 8.4
   },
+  "photo": {
+   "file": "yamaha-yd100.webp",
+   "author": "Ali zeb",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YD100.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha YD 100",
     "url": "https://en.wikipedia.org/wiki/Yamaha_YD_100",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "yamaha-yz250-2003",
-  "brand": "Yamaha",
-  "model": "YZ250",
-  "yearFrom": 2003,
-  "yearTo": 2003,
-  "category": "cross",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "weightKg": 117,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 13,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Yamaha YZ250",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_YZ250",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (fr): Yamaha YZ",
-    "url": "https://fr.wikipedia.org/wiki/Yamaha_YZ",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -2829,7 +2918,7 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 47,
+   "powerKw": 42,
    "weightKg": 113,
    "wheelbaseMm": 1470
   },
@@ -2891,6 +2980,12 @@
    "wheelbaseMm": 1500
   },
   "registrations": 7,
+  "photo": {
+   "file": "yamaha-yz450f.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZ450F_2010-1_Yamaha_Communication_Plaza.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2909,6 +3004,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449
+  },
+  "photo": {
+   "file": "yamaha-yz450f.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_YZ450F_2010-1_Yamaha_Communication_Plaza.jpg"
   },
   "sources": [
    {
@@ -2939,10 +3040,16 @@
    "seatHeightMm": 856,
    "wheelbaseMm": 1400,
    "tankL": 17,
-   "topSpeedKmh": 277,
+   "topSpeedKmh": 271,
    "priceEur": 14862
   },
   "registrations": 982,
+  "photo": {
+   "file": "yamaha-yzfr1.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2980,12 +3087,18 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 129,
+   "powerKw": 126,
    "weightKg": 185,
    "wheelbaseMm": 1400,
    "topSpeedKmh": 285
   },
   "registrations": 1241,
+  "photo": {
+   "file": "yamaha-yzfr1.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -3018,18 +3131,22 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 134,
+   "powerKw": 133.9,
    "torqueNm": 113,
    "weightKg": 206,
    "dryWeightKg": 179,
    "seatHeightMm": 856,
    "wheelbaseMm": 1420,
    "tankL": 17,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
    "topSpeedKmh": 285
   },
   "registrations": 1129,
+  "photo": {
+   "file": "yamaha-yzfr1.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1998_Yamaha_YZF-R1_in_the_Yamaha_Communication_Plaza.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3131,6 +3248,12 @@
    "cooling": "liquid",
    "seatHeightMm": 800
   },
+  "photo": {
+   "file": "yamaha-yzfr15.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Yamaha_YZF-R15.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Yamaha YZF-R15",
@@ -3153,14 +3276,20 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 88,
+   "powerKw": 86,
    "weightKg": 176,
    "seatHeightMm": 820,
    "wheelbaseMm": 1380,
    "tankL": 17,
-   "topSpeedKmh": 265
+   "topSpeedKmh": 260
   },
   "registrations": 1260,
+  "photo": {
+   "file": "yamaha-yzfr6.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -3203,17 +3332,21 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 95,
+   "powerKw": 93,
    "weightKg": 183,
    "seatHeightMm": 850,
    "wheelbaseMm": 1380,
    "tankL": 17.5,
-   "co2GKm": 135,
-   "consumptionL100Km": 5.9,
    "topSpeedKmh": 270,
    "priceEur": 12998
   },
   "registrations": 1621,
+  "photo": {
+   "file": "yamaha-yzfr6.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

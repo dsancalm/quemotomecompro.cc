@@ -11,9 +11,7 @@
    "displacementCc": 125,
    "powerKw": 6.15,
    "weightKg": 150,
-   "wheelbaseMm": 1570,
-   "co2GKm": 80,
-   "consumptionL100Km": 3.5
+   "wheelbaseMm": 1570
   },
   "registrations": 315,
   "sources": [
@@ -105,9 +103,7 @@
    "displacementCc": 124,
    "powerKw": 5.4,
    "weightKg": 94,
-   "wheelbaseMm": 1285,
-   "co2GKm": 78,
-   "consumptionL100Km": 3.4
+   "wheelbaseMm": 1285
   },
   "registrations": 370,
   "sources": [
@@ -134,7 +130,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 403,
+  "registrations": 453,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -156,7 +152,7 @@
    "weightKg": 125,
    "wheelbaseMm": 1410
   },
-  "registrations": 37,
+  "registrations": 39,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

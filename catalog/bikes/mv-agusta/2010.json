@@ -19,6 +19,12 @@
    "priceEur": 15790
   },
   "registrations": 11,
+  "photo": {
+   "file": "mvagusta-brutale1090.webp",
+   "author": "Decio \"desmodex\"",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_1090_Special_Edition_%22Corse%22_(10760160763).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -108,12 +114,16 @@
    "powerKw": 92,
    "weightKg": 184,
    "wheelbaseMm": 1380,
-   "co2GKm": 117,
-   "consumptionL100Km": 5.1,
    "topSpeedKmh": 245,
    "priceEur": 11690
   },
   "registrations": 134,
+  "photo": {
+   "file": "mvagusta-brutale800.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mv_Agusta_Brutale_800_(2019).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -142,88 +152,6 @@
   "brand": "MV Agusta",
   "model": "Brutale 800",
   "yearFrom": 2016,
-  "yearTo": 2017,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 798,
-   "cylinders": 3,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 92,
-   "weightKg": 199,
-   "wheelbaseMm": 1400,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 245,
-   "priceEur": 14490
-  },
-  "registrations": 92,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): MV Agusta Brutale",
-    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Brutale",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "mv-agusta-brutale-800-2018",
-  "brand": "MV Agusta",
-  "model": "Brutale 800",
-  "yearFrom": 2018,
-  "yearTo": 2018,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 798,
-   "cylinders": 3,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 103,
-   "weightKg": 199,
-   "wheelbaseMm": 1400,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 237,
-   "priceEur": 14490
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): MV Agusta Brutale",
-    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Brutale",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "mv-agusta-brutale-800-2019",
-  "brand": "MV Agusta",
-  "model": "Brutale 800",
-  "yearFrom": 2019,
   "yearTo": 2021,
   "category": "naked",
   "fuel": "gasoline",
@@ -241,7 +169,13 @@
    "topSpeedKmh": 237,
    "priceEur": 14790
   },
-  "registrations": 66,
+  "registrations": 168,
+  "photo": {
+   "file": "mvagusta-brutale800.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mv_Agusta_Brutale_800_(2019).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -307,12 +241,12 @@
    "powerKw": 103,
    "weightKg": 199,
    "wheelbaseMm": 1400,
-   "co2GKm": 163,
-   "consumptionL100Km": 7.1,
+   "co2GKm": 138,
+   "consumptionL100Km": 6,
    "topSpeedKmh": 244,
    "priceEur": 17990
   },
-  "registrations": 154,
+  "registrations": 165,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -364,7 +298,7 @@
   "brand": "MV Agusta",
   "model": "Dragster 800",
   "yearFrom": 2014,
-  "yearTo": 2014,
+  "yearTo": 2018,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -373,38 +307,18 @@
    "powerKw": 92,
    "weightKg": 193,
    "wheelbaseMm": 1380,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
    "topSpeedKmh": 245,
    "priceEur": 15289
   },
-  "registrations": 40,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "mv-agusta-dragster-800-2015",
-  "brand": "MV Agusta",
-  "model": "Dragster 800",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 798,
-   "cylinders": 3,
-   "powerKw": 103,
-   "weightKg": 193,
-   "wheelbaseMm": 1380,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
-   "topSpeedKmh": 245,
-   "priceEur": 15289
+  "registrations": 130,
+  "photo": {
+   "file": "mvagusta-dragster800.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_MV_Agusta_Brutale_Dragster_800_RC,_right_side_view.jpg"
   },
-  "registrations": 90,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -431,13 +345,19 @@
    "cylinders": 3,
    "powerKw": 103,
    "weightKg": 199,
-   "wheelbaseMm": 1390,
+   "wheelbaseMm": 1400,
    "co2GKm": 139,
    "consumptionL100Km": 6,
-   "topSpeedKmh": 245,
+   "topSpeedKmh": 244,
    "priceEur": 18290
   },
-  "registrations": 317,
+  "registrations": 327,
+  "photo": {
+   "file": "mvagusta-dragster800rr.webp",
+   "author": "M1KSF7",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Dragster_800RR_America,_No._039_of_200..jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -456,7 +376,7 @@
   "brand": "MV Agusta",
   "model": "F3 675",
   "yearFrom": 2012,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -465,7 +385,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 94.2,
+   "powerKw": 94,
    "weightKg": 190,
    "dryWeightKg": 173,
    "seatHeightMm": 805,
@@ -473,7 +393,7 @@
    "topSpeedKmh": 260,
    "priceEur": 13989
   },
-  "registrations": 209,
+  "registrations": 210,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -510,7 +430,7 @@
    "cylinders": 3,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 109,
+   "powerKw": 108.8,
    "weightKg": 190,
    "wheelbaseMm": 1380,
    "co2GKm": 216,
@@ -519,6 +439,12 @@
    "priceEur": 17089
   },
   "registrations": 90,
+  "photo": {
+   "file": "mvagusta-f3800.webp",
+   "author": "Decio \"desmodex\"",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_-_F3_800_Special_Edition_%22Ago%22_(10759967754).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -547,7 +473,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 798,
-   "powerKw": 108.8,
+   "powerKw": 108,
    "weightKg": 199,
    "wheelbaseMm": 1380,
    "co2GKm": 157,
@@ -563,43 +489,11 @@
   ]
  },
  {
-  "id": "mv-agusta-f4-1000-2014",
-  "brand": "MV Agusta",
-  "model": "F4 1000",
-  "yearFrom": 2014,
-  "yearTo": 2018,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 998,
-   "cylinders": 4,
-   "powerKw": 143.5,
-   "weightKg": 213,
-   "wheelbaseMm": 1430,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
-   "priceEur": 21990
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "mv-agusta-f4-r-2010",
   "brand": "MV Agusta",
   "model": "F4 R",
   "yearFrom": 2010,
-  "yearTo": 2011,
+  "yearTo": 2012,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -611,7 +505,13 @@
    "topSpeedKmh": 305,
    "priceEur": 21700
   },
-  "registrations": 25,
+  "registrations": 32,
+  "photo": {
+   "file": "mvagusta-f4r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2017_-_MV_Agusta_F4_1000_R_-_2010_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -621,10 +521,10 @@
   ]
  },
  {
-  "id": "mv-agusta-f4-r-2012",
+  "id": "mv-agusta-f4-r-2013",
   "brand": "MV Agusta",
   "model": "F4 R",
-  "yearFrom": 2012,
+  "yearFrom": 2013,
   "yearTo": 2018,
   "category": "sport",
   "fuel": "gasoline",
@@ -634,12 +534,16 @@
    "powerKw": 144,
    "weightKg": 213,
    "wheelbaseMm": 1430,
-   "co2GKm": 132,
-   "consumptionL100Km": 5.7,
-   "topSpeedKmh": 310,
-   "priceEur": 21700
+   "topSpeedKmh": 223,
+   "priceEur": 21814
   },
-  "registrations": 22,
+  "registrations": 15,
+  "photo": {
+   "file": "mvagusta-f4r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2017_-_MV_Agusta_F4_1000_R_-_2010_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -672,6 +576,12 @@
    "priceEur": 42690
   },
   "registrations": 9,
+  "photo": {
+   "file": "mvagusta-f4rc.webp",
+   "author": "Daniel Hartwig from San Mateo, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_F4_RC_(19625709669).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -705,6 +615,12 @@
    "priceEur": 25900
   },
   "registrations": 19,
+  "photo": {
+   "file": "mvagusta-f4rr.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_MV_Agusta_Corsacorte_RR_F4.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -744,6 +660,12 @@
    "priceEur": 14290
   },
   "registrations": 66,
+  "photo": {
+   "file": "mvagusta-rivale800.webp",
+   "author": "Decio \"desmodex\"",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_-_Rivale_800_%22urban_camo%22_Special_Edition_(10759920586).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -832,7 +754,7 @@
   "brand": "MV Agusta",
   "model": "Turismo Veloce",
   "yearFrom": 2015,
-  "yearTo": 2021,
+  "yearTo": 2026,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -853,7 +775,13 @@
    "topSpeedKmh": 230,
    "priceEur": 17690
   },
-  "registrations": 75,
+  "registrations": 84,
+  "photo": {
+   "file": "mvagusta-turismoveloce.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Turismo_Veloce_800_HMT_2015.jpeg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -896,7 +824,13 @@
    "topSpeedKmh": 230,
    "priceEur": 20188
   },
-  "registrations": 95,
+  "registrations": 105,
+  "photo": {
+   "file": "mvagusta-turismovelocelusso.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Turismo_Veloce_800_Lusso_SCS_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

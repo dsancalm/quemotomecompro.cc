@@ -19,6 +19,12 @@
    "priceEur": 34388
   },
   "registrations": 11,
+  "photo": {
+   "file": "mvagusta-brutale1000rr.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_MV_Agusta_Brutale_1000_RR_N%C3%BCrburgring,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -51,7 +57,13 @@
    "topSpeedKmh": 305,
    "priceEur": 30799
   },
-  "registrations": 17,
+  "registrations": 22,
+  "photo": {
+   "file": "mvagusta-brutale1000rr.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_MV_Agusta_Brutale_1000_RR_N%C3%BCrburgring,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -84,7 +96,13 @@
    "topSpeedKmh": 305,
    "priceEur": 27870
   },
-  "registrations": 30,
+  "registrations": 37,
+  "photo": {
+   "file": "mvagusta-brutale1000rr.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_MV_Agusta_Brutale_1000_RR_N%C3%BCrburgring,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -117,7 +135,13 @@
    "topSpeedKmh": 305,
    "priceEur": 30759
   },
-  "registrations": 34,
+  "registrations": 36,
+  "photo": {
+   "file": "mvagusta-brutale1000rs.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_MV_Agusta_Brutale_1000_RS_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -150,7 +174,7 @@
    "topSpeedKmh": 237,
    "priceEur": 12800
   },
-  "registrations": 62,
+  "registrations": 70,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -183,7 +207,7 @@
    "topSpeedKmh": 237,
    "priceEur": 15200
   },
-  "registrations": 35,
+  "registrations": 40,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -217,6 +241,12 @@
    "priceEur": 14899
   },
   "registrations": 9,
+  "photo": {
+   "file": "mvagusta-dragster800.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_MV_Agusta_Brutale_Dragster_800_RC,_right_side_view.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -249,7 +279,13 @@
    "topSpeedKmh": 237,
    "priceEur": 17400
   },
-  "registrations": 69,
+  "registrations": 81,
+  "photo": {
+   "file": "mvagusta-dragsterr.webp",
+   "author": "Klaus Nahr",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Brutale_800_Dragster_RR.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -277,12 +313,12 @@
    "powerKw": 82,
    "weightKg": 199,
    "wheelbaseMm": 1400,
-   "co2GKm": 117,
-   "consumptionL100Km": 5.1,
+   "co2GKm": 113,
+   "consumptionL100Km": 4.9,
    "topSpeedKmh": 237,
    "priceEur": 17400
   },
-  "registrations": 33,
+  "registrations": 35,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -315,7 +351,13 @@
    "topSpeedKmh": 240,
    "priceEur": 19611
   },
-  "registrations": 41,
+  "registrations": 44,
+  "photo": {
+   "file": "mvagusta-enduroveloce.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_Agusta_Enduro_Veloce.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -367,7 +409,7 @@
   "brand": "MV Agusta",
   "model": "F3 Rosso",
   "yearFrom": 2021,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -381,7 +423,7 @@
    "topSpeedKmh": 240,
    "priceEur": 19457
   },
-  "registrations": 17,
+  "registrations": 27,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -414,7 +456,13 @@
    "topSpeedKmh": 240,
    "priceEur": 17959
   },
-  "registrations": 36,
+  "registrations": 41,
+  "photo": {
+   "file": "mvagusta-f3rr.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mv_Agusta_F3_RR_(2021).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -447,7 +495,13 @@
    "topSpeedKmh": 240,
    "priceEur": 31097
   },
-  "registrations": 20,
+  "registrations": 23,
+  "photo": {
+   "file": "mvagusta-lxporioli.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_AGUSTA_LXP_ORIOLI_(2024).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -483,7 +537,13 @@
    "topSpeedKmh": 305,
    "priceEur": 40456
   },
-  "registrations": 30,
+  "registrations": 32,
+  "photo": {
+   "file": "mvagusta-rush.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_AGUSTA_RUSH_1000_(2023).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -516,11 +576,24 @@
    "powerKw": 153,
    "weightKg": 219,
    "wheelbaseMm": 1420,
+   "co2GKm": 158,
+   "consumptionL100Km": 6.9,
    "topSpeedKmh": 305,
    "priceEur": 33333
   },
-  "registrations": 4,
+  "registrations": 5,
+  "photo": {
+   "file": "mvagusta-superveloce1000.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MV_AGUSTA_SUPERVELOCE_1000_SERIE_ORO_(2024).jpg"
+  },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -548,7 +621,13 @@
    "topSpeedKmh": 240,
    "priceEur": 20699
   },
-  "registrations": 124,
+  "registrations": 143,
+  "photo": {
+   "file": "mvagusta-superveloce.webp",
+   "author": "Peter Campbell",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_MV_Agusta_Superveloce.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -568,52 +647,6 @@
   ]
  },
  {
-  "id": "mv-agusta-turismo-veloce-2025",
-  "brand": "MV Agusta",
-  "model": "Turismo Veloce",
-  "yearFrom": 2025,
-  "yearTo": 2026,
-  "category": "sport-touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 798,
-   "cylinders": 3,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 81,
-   "weightKg": 228,
-   "wheelbaseMm": 1450,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
-   "topSpeedKmh": 230,
-   "priceEur": 8235
-  },
-  "registrations": 8,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): MV Agusta Turismo Veloce",
-    "url": "https://en.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (fr): MV Agusta Turismo Veloce 800",
-    "url": "https://fr.wikipedia.org/wiki/MV_Agusta_Turismo_Veloce_800",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "mv-agusta-turismo-veloce-r-2023",
   "brand": "MV Agusta",
   "model": "Turismo Veloce R",
@@ -626,13 +659,13 @@
    "cylinders": 3,
    "powerKw": 81,
    "weightKg": 228,
-   "wheelbaseMm": 1450,
+   "wheelbaseMm": 1445,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 230,
    "priceEur": 11352
   },
-  "registrations": 38,
+  "registrations": 44,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -665,7 +698,7 @@
    "topSpeedKmh": 230,
    "priceEur": 18259
   },
-  "registrations": 20,
+  "registrations": 22,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

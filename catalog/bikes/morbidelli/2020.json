@@ -18,7 +18,13 @@
    "topSpeedKmh": 198,
    "priceEur": 10236
   },
-  "registrations": 86,
+  "registrations": 126,
+  "photo": {
+   "file": "morbidelli-c1002v.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_C1002V_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -51,7 +57,7 @@
    "topSpeedKmh": 170,
    "priceEur": 5276
   },
-  "registrations": 17,
+  "registrations": 23,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -77,16 +83,28 @@
    "displacementCc": 125,
    "powerKw": 10.8,
    "weightKg": 143,
+   "seatHeightMm": 795,
    "wheelbaseMm": 1420,
    "co2GKm": 47,
    "consumptionL100Km": 2
   },
-  "registrations": 242,
+  "registrations": 363,
+  "photo": {
+   "file": "morbidelli-f125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_F125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/morbidelli-mbp/f125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -109,7 +127,7 @@
    "topSpeedKmh": 155,
    "priceEur": 4877
   },
-  "registrations": 42,
+  "registrations": 61,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -124,22 +142,28 @@
   ]
  },
  {
-  "id": "morbidelli-f352-2025-250cc",
+  "id": "morbidelli-m502n-2022",
   "brand": "Morbidelli",
-  "model": "F352",
-  "yearFrom": 2025,
-  "yearTo": 2025,
+  "model": "M502N",
+  "yearFrom": 2022,
+  "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 250,
-   "powerKw": 23.5,
-   "weightKg": 175,
-   "wheelbaseMm": 1375,
+   "displacementCc": 486,
+   "powerKw": 35,
+   "weightKg": 208,
+   "wheelbaseMm": 1420,
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 6,
+  "registrations": 156,
+  "photo": {
+   "file": "morbidelli-m502n.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_M502N_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -164,7 +188,13 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 24,
+  "registrations": 26,
+  "photo": {
+   "file": "morbidelli-n125v.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_N125V.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -192,7 +222,7 @@
    "topSpeedKmh": 102,
    "priceEur": 2570
   },
-  "registrations": 49,
+  "registrations": 63,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -222,7 +252,7 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 198,
+  "registrations": 274,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -232,10 +262,10 @@
   ]
  },
  {
-  "id": "morbidelli-sc125-lx-2025",
+  "id": "morbidelli-sc125-lx-2024",
   "brand": "Morbidelli",
   "model": "SC125 LX",
-  "yearFrom": 2025,
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -247,7 +277,13 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 176,
+  "registrations": 295,
+  "photo": {
+   "file": "morbidelli-sc125lx.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_SC125LX_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -272,7 +308,13 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 129,
+  "registrations": 170,
+  "photo": {
+   "file": "morbidelli-sc125re.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_SC125RE_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -297,7 +339,13 @@
    "co2GKm": 75,
    "consumptionL100Km": 3.3
   },
-  "registrations": 25,
+  "registrations": 47,
+  "photo": {
+   "file": "morbidelli-sc300.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_SC300_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -319,13 +367,20 @@
    "cylinders": 2,
    "powerKw": 65,
    "weightKg": 265,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1581,
    "co2GKm": 109,
    "consumptionL100Km": 4.7,
    "topSpeedKmh": 195,
    "priceEur": 10263
   },
-  "registrations": 297,
+  "registrations": 466,
+  "photo": {
+   "file": "morbidelli-t1002vx.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_T1002VX_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -336,6 +391,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/morbidelli-mbp/t1002vx",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -355,7 +415,13 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 36,
+  "registrations": 60,
+  "photo": {
+   "file": "morbidelli-t125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_T125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -380,7 +446,13 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 139,
+  "registrations": 211,
+  "photo": {
+   "file": "morbidelli-t125x.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_T125X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -408,7 +480,13 @@
    "topSpeedKmh": 155,
    "priceEur": 3554
   },
-  "registrations": 106,
+  "registrations": 146,
+  "photo": {
+   "file": "morbidelli-t352x.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_T352X_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -441,7 +519,13 @@
    "topSpeedKmh": 160,
    "priceEur": 5276
   },
-  "registrations": 216,
+  "registrations": 280,
+  "photo": {
+   "file": "morbidelli-t502x.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbidelli_T502X_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -1,8 +1,10 @@
 {
+ "ajp-pr7-2021": null,
  "aprilia-dorsoduro-750-2008": {
   "seatHeightMm": 870,
   "url": "https://www.motofichas.com/marcas/aprilia/dorsoduro-750"
  },
+ "aprilia-etv-1000-caponord-2001": null,
  "aprilia-pegaso-650-1997": {
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/aprilia/pegaso-650"
@@ -11,6 +13,13 @@
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/aprilia/rs-125"
  },
+ "aprilia-rs-660-2025": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/aprilia/rs-660"
+ },
+ "aprilia-rsv-1000-r-tuono-1000-r-2006": null,
+ "aprilia-rsv-mille-2001": null,
+ "aprilia-rsv-mille-tuono-1000-2003": null,
  "aprilia-rx-125-2018": {
   "seatHeightMm": 905,
   "url": "https://www.motofichas.com/marcas/aprilia/rx-125"
@@ -46,6 +55,10 @@
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns125"
  },
+ "bajaj-pulsar-ns400z-2025": {
+  "seatHeightMm": 807,
+  "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns400z-2025"
+ },
  "benelli-502-c-2019": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/benelli/502c"
@@ -53,6 +66,10 @@
  "benelli-bn-125-2018": {
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/benelli/bn-125"
+ },
+ "benelli-bn-302-2015": {
+  "seatHeightMm": 795,
+  "url": "https://www.motofichas.com/marcas/benelli/bn-302"
  },
  "benelli-leoncino-125-2022": {
   "seatHeightMm": 795,
@@ -90,11 +107,19 @@
   "seatHeightMm": 660,
   "url": "https://www.motofichas.com/marcas/beta/evo-factory-300-2t-2018"
  },
- "beta-rr-2t-250-2016": {
+ "beta-evo-2t-300-2018": {
+  "seatHeightMm": 660,
+  "url": "https://www.motofichas.com/marcas/beta/evo-2t-300"
+ },
+ "beta-evo-2t-300-factory-2018": {
+  "seatHeightMm": 660,
+  "url": "https://www.motofichas.com/marcas/beta/evo-factory-300-2t-2018"
+ },
+ "beta-rr-2t-250-2017": {
   "seatHeightMm": 930,
   "url": "https://www.motofichas.com/marcas/beta/rr-250-2t-2023"
  },
- "beta-rr-2t-300-2016": {
+ "beta-rr-2t-300-2017": {
   "seatHeightMm": 930,
   "url": "https://www.motofichas.com/marcas/beta/rr-300-2t-2023"
  },
@@ -106,9 +131,17 @@
   "seatHeightMm": 910,
   "url": "https://www.motofichas.com/marcas/beta/xtrainer-300-2025"
  },
+ "beta-xtrainer-300-2021": {
+  "seatHeightMm": 910,
+  "url": "https://www.motofichas.com/marcas/beta/xtrainer-300-2025"
+ },
  "bmw-c-400-gt-2019": {
   "seatHeightMm": 765,
   "url": "https://www.motofichas.com/marcas/bmw/c-400-gt"
+ },
+ "bmw-c-400-x-2018": {
+  "seatHeightMm": 775,
+  "url": "https://www.motofichas.com/marcas/bmw/c-400-x"
  },
  "bmw-c-600-sport-2012": {
   "seatHeightMm": 810,
@@ -122,6 +155,10 @@
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/bmw/c-650-sport-2018"
  },
+ "bmw-c-evolution-2014": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/bmw/c-evolution"
+ },
  "bmw-f-450-gs-2026": {
   "seatHeightMm": 845,
   "url": "https://www.motofichas.com/marcas/bmw/f-450-gs"
@@ -130,6 +167,10 @@
  "bmw-f-700-gs-2012": {
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/bmw/f-700-gs-2018"
+ },
+ "bmw-f-800-gs-2008": {
+  "seatHeightMm": 880,
+  "url": "https://www.motofichas.com/marcas/bmw/f-800-gs-2018"
  },
  "bmw-f-800-gs-2024": {
   "seatHeightMm": 815,
@@ -155,6 +196,7 @@
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/bmw/f-900-xr"
  },
+ "bmw-k-100-lt-1990": null,
  "bmw-k-100-rs-1990": null,
  "bmw-k-1100-lt-1992": null,
  "bmw-k-1100-rs-1993": null,
@@ -174,6 +216,7 @@
  },
  "bmw-k-75-1990": null,
  "bmw-k-75-rt-1990": null,
+ "bmw-k-75-s-1990": null,
  "bmw-m-1000-r-2023": {
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/bmw/m-1000-r"
@@ -186,11 +229,23 @@
  "bmw-r-100-r-1992": null,
  "bmw-r-1100-r-1994": null,
  "bmw-r-1150-r-2001": null,
+ "bmw-r-12-2024": {
+  "seatHeightMm": 754,
+  "url": "https://www.motofichas.com/marcas/bmw/r-12"
+ },
+ "bmw-r-12-g-s-2025": {
+  "seatHeightMm": 860,
+  "url": "https://www.motofichas.com/marcas/bmw/r-12-gs"
+ },
  "bmw-r-12-ninet-2024": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/bmw/r-12-ninet"
  },
  "bmw-r-1200-gs-2004": {
+  "seatHeightMm": 850,
+  "url": "https://www.motofichas.com/marcas/bmw/r-1200-gs"
+ },
+ "bmw-r-1200-gs-2010": {
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/bmw/r-1200-gs"
  },
@@ -247,6 +302,10 @@
   "seatHeightMm": 870,
   "url": "https://www.motofichas.com/marcas/bmw/r-1300-gs-adventure"
  },
+ "bmw-r-1300-r-2025": {
+  "seatHeightMm": 785,
+  "url": "https://www.motofichas.com/marcas/bmw/r-1300-r"
+ },
  "bmw-r-1300-rs-2025": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/bmw/r-1300-rs"
@@ -255,7 +314,10 @@
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/bmw/r-1300-rt"
  },
- "bmw-r-850-r-1994": null,
+ "bmw-r-850-r-1100-1994": null,
+ "bmw-r-850-r-1100-1996": null,
+ "bmw-r-850-r-2006": null,
+ "bmw-r-850-rt-1996": null,
  "bmw-r-ninet-pure-2017": {
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/bmw/r-ninet-pure"
@@ -268,11 +330,21 @@
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/bmw/r-ninet-urban-gs"
  },
+ "bmw-s-1000-r-2025": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/bmw/s-1000-r"
+ },
  "bmw-s-1000-xr-2015": {
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/bmw/s-1000-xr"
  },
+ "bmw-s-1000-xr-2024": {
+  "seatHeightMm": 850,
+  "url": "https://www.motofichas.com/marcas/bmw/s-1000-xr"
+ },
+ "brixton-bx-125-2016": null,
  "brixton-bx-125-x-2017": null,
+ "brixton-classic-125-2017": null,
  "brixton-cromwell-125-2020": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/brixton/cromwell-125"
@@ -290,9 +362,17 @@
   "seatHeightMm": 870,
   "url": "https://www.motofichas.com/marcas/cfmoto/1000mt-x"
  },
+ "cfmoto-125nk-2025": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/cfmoto/125nk"
+ },
  "cfmoto-450mt-2024": {
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/cfmoto/450mt"
+ },
+ "cfmoto-650mt-2021": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/cfmoto/650mt"
  },
  "cfmoto-675nk-2025": {
   "seatHeightMm": 810,
@@ -330,6 +410,7 @@
   "seatHeightMm": 720,
   "url": "https://www.motofichas.com/marcas/daelim/daystar-125-2017"
  },
+ "daelim-roadwin-125-2014": null,
  "daelim-s16-125-2017": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/daelim/s16-125"
@@ -351,10 +432,28 @@
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/ducati/959-panigale"
  },
+ "ducati-desertx-2022": {
+  "seatHeightMm": 875,
+  "url": "https://www.motofichas.com/marcas/ducati/desertx-2022"
+ },
+ "ducati-hypermotard-698-mono-2024": {
+  "seatHeightMm": 904,
+  "url": "https://www.motofichas.com/marcas/ducati/hypermotard-698-mono"
+ },
+ "ducati-hypermotard-950-2016": {
+  "seatHeightMm": 870,
+  "url": "https://www.motofichas.com/marcas/ducati/hypermotard-950-rve"
+ },
+ "ducati-monster-1000-2003": null,
  "ducati-monster-1200-s-2013": {
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/ducati/monster-1200-s"
  },
+ "ducati-monster-2021": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/ducati/monster-2021"
+ },
+ "ducati-monster-600-2002": null,
  "ducati-monster-796-2010": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/ducati/monster-796"
@@ -380,9 +479,21 @@
   "url": "https://www.motofichas.com/marcas/ducati/multistrada-1200-s-2017"
  },
  "ducati-multistrada-1260-s-2017": null,
+ "ducati-multistrada-950-2016": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/ducati/multistrada-950"
+ },
  "ducati-multistrada-950-s-2019": {
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/ducati/multistrada-950-s-2019"
+ },
+ "ducati-multistrada-v2-2025": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/ducati/multistrada-v2"
+ },
+ "ducati-multistrada-v2-s-2021": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/ducati/multistrada-v2-s-2022"
  },
  "ducati-multistrada-v2-s-2025": {
   "seatHeightMm": 830,
@@ -396,9 +507,17 @@
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4-pikes-peak"
  },
+ "ducati-multistrada-v4-rally-2023": {
+  "seatHeightMm": 870,
+  "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4-rally"
+ },
  "ducati-multistrada-v4-s-2021": {
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/ducati/multistrada-v4-s"
+ },
+ "ducati-panigale-v4-s-2017": {
+  "seatHeightMm": 850,
+  "url": "https://www.motofichas.com/marcas/ducati/panigale-v4-s-2023"
  },
  "ducati-scrambler-2015": {
   "seatHeightMm": 798,
@@ -408,7 +527,7 @@
   "seatHeightMm": 860,
   "url": "https://www.motofichas.com/marcas/ducati/scrambler-desert-sled"
  },
- "ducati-streetfighter-v2-2021": {
+ "ducati-streetfighter-v2-2022": {
   "seatHeightMm": 845,
   "url": "https://www.motofichas.com/marcas/ducati/streetfighter-v2-2022"
  },
@@ -424,16 +543,19 @@
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/ducati/supersport-s-2019"
  },
+ "efun-lion-2025": null,
  "efun-puma-2019": null,
+ "efun-pusa-90-2019": null,
  "efun-tiger-100-2021": null,
  "gas-gas-ec-250-2020": {
   "seatHeightMm": 956,
   "url": "https://www.motofichas.com/marcas/gasgas/ec-250"
  },
- "gas-gas-ec-300-2013": {
+ "gas-gas-ec-300-2015": {
   "seatHeightMm": 940,
   "url": "https://www.motofichas.com/marcas/gasgas/ec-300-racing-12"
  },
+ "gas-gas-ec-300-2017": null,
  "gas-gas-ec-300-2020": {
   "seatHeightMm": 956,
   "url": "https://www.motofichas.com/marcas/gasgas/ec-300-2025"
@@ -442,9 +564,16 @@
   "seatHeightMm": 956,
   "url": "https://www.motofichas.com/marcas/gasgas/ec-350f"
  },
+ "gas-gas-es-700-2022": {
+  "seatHeightMm": 935,
+  "url": "https://www.motofichas.com/marcas/gasgas/es-700"
+ },
  "gas-gas-txt-300-2017": null,
+ "gilera-fuoco-500-lt-2014": null,
  "gilera-runner-125-1997": null,
  "gilera-runner-180-1998": null,
+ "goes-funrider-125-2018": null,
+ "goes-g-125-gp-2017": null,
  "goes-g-125-gt-2016": null,
  "hanway-black-cafe-125-2017": null,
  "hanway-furious-125-2018": null,
@@ -467,29 +596,41 @@
   "seatHeightMm": 660,
   "url": "https://www.motofichas.com/marcas/harley-davidson/softail-breakout-2017"
  },
+ "harley-davidson-dyna-super-glide-1994": null,
+ "harley-davidson-dyna-super-glide-custom-2006": {
+  "seatHeightMm": 710,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-super-glide-custom-fxdc-13"
+ },
  "harley-davidson-dyna-super-glide-sport-1998": null,
- "harley-davidson-electra-glide-ultra-classic-1999": null,
+ "harley-davidson-electra-glide-ultra-classic-1998": null,
  "harley-davidson-electra-glide-ultra-classic-2007": null,
  "harley-davidson-fat-bob-114-2017": null,
- "harley-davidson-fat-bob-2008": null,
+ "harley-davidson-fat-bob-2007": null,
  "harley-davidson-fat-bob-2013": {
   "seatHeightMm": 690,
   "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-fat-bob-2017"
  },
  "harley-davidson-fat-boy-114-2017": null,
+ "harley-davidson-fat-boy-1990": null,
  "harley-davidson-fat-boy-1994": null,
  "harley-davidson-fat-boy-1999": null,
- "harley-davidson-fat-boy-2007": null,
+ "harley-davidson-fat-boy-2006": null,
  "harley-davidson-forty-eight-2010": {
   "seatHeightMm": 710,
   "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-xl-1200x-forty-eight-14"
  },
  "harley-davidson-heritage-softail-classic-1991": null,
  "harley-davidson-heritage-softail-classic-1994": null,
- "harley-davidson-heritage-softail-classic-1999-1449cc": null,
+ "harley-davidson-heritage-softail-classic-1999": null,
+ "harley-davidson-heritage-softail-classic-2006": null,
+ "harley-davidson-heritage-softail-special-1994": null,
  "harley-davidson-iron-1200-2018": {
   "seatHeightMm": 735,
   "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-iron-1200"
+ },
+ "harley-davidson-iron-883-2009": {
+  "seatHeightMm": 735,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-xl-883n-iron-14"
  },
  "harley-davidson-low-rider-s-2019": {
   "seatHeightMm": 690,
@@ -508,10 +649,21 @@
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/harley-davidson/pan-america-1250-special"
  },
+ "harley-davidson-road-glide-2024": {
+  "seatHeightMm": 720,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/road-glide"
+ },
+ "harley-davidson-road-glide-special-2018": {
+  "seatHeightMm": 695,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/road-glide-special"
+ },
  "harley-davidson-road-king-1994": null,
  "harley-davidson-road-king-1998": null,
  "harley-davidson-road-king-classic-1998": null,
+ "harley-davidson-road-king-classic-2004": null,
  "harley-davidson-road-king-classic-2006": null,
+ "harley-davidson-road-king-classic-2007": null,
+ "harley-davidson-road-king-classic-2009": null,
  "harley-davidson-road-king-classic-2011": {
   "seatHeightMm": 715,
   "url": "https://www.motofichas.com/marcas/harley-davidson/road-king-classic-2017"
@@ -524,21 +676,40 @@
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/harley-davidson/roadster"
  },
+ "harley-davidson-softail-custom-1990": null,
+ "harley-davidson-softail-deluxe-2004": null,
+ "harley-davidson-softail-slim-2012": {
+  "seatHeightMm": 650,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/softail-slim-2016"
+ },
+ "harley-davidson-softail-slim-2017": {
+  "seatHeightMm": 650,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/softail-slim-2017"
+ },
  "harley-davidson-sport-glide-2018": {
   "seatHeightMm": 680,
   "url": "https://www.motofichas.com/marcas/harley-davidson/sport-glide"
  },
+ "harley-davidson-sportster-1200-custom-2000": null,
  "harley-davidson-sportster-1200-custom-2004": {
   "seatHeightMm": 710,
   "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-1200-custom-2017"
  },
+ "harley-davidson-sportster-883-1990": null,
  "harley-davidson-sportster-883-custom-1998": null,
+ "harley-davidson-sportster-883-custom-2001": null,
  "harley-davidson-sportster-883-hugger-1991": null,
  "harley-davidson-sportster-s-2021": {
   "seatHeightMm": 765,
   "url": "https://www.motofichas.com/marcas/harley-davidson/sportster-s"
  },
+ "harley-davidson-street-750-2014": {
+  "seatHeightMm": 709,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/street-750"
+ },
+ "harley-davidson-street-bob-114-2017": null,
  "harley-davidson-street-bob-114-2021": null,
+ "harley-davidson-street-bob-2005": null,
  "harley-davidson-street-bob-2006": {
   "seatHeightMm": 680,
   "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-street-bob-fxdb-13"
@@ -546,10 +717,6 @@
  "harley-davidson-street-bob-2014": {
   "seatHeightMm": 680,
   "url": "https://www.motofichas.com/marcas/harley-davidson/dyna-street-bob-2017"
- },
- "harley-davidson-street-bob-2017": {
-  "seatHeightMm": 680,
-  "url": "https://www.motofichas.com/marcas/harley-davidson/street-bob-2018"
  },
  "harley-davidson-street-glide-2009": null,
  "harley-davidson-street-glide-2011": {
@@ -572,10 +739,6 @@
   "seatHeightMm": 690,
   "url": "https://www.motofichas.com/marcas/harley-davidson/street-glide-special-2020"
  },
- "harley-davidson-street-glide-special-2021": {
-  "seatHeightMm": 690,
-  "url": "https://www.motofichas.com/marcas/harley-davidson/street-glide-special"
- },
  "harley-davidson-street-rod-2017": {
   "seatHeightMm": 765,
   "url": "https://www.motofichas.com/marcas/harley-davidson/street-rod-2017"
@@ -585,11 +748,24 @@
   "seatHeightMm": 740,
   "url": "https://www.motofichas.com/marcas/harley-davidson/ultra-limited-2016"
  },
+ "harley-davidson-ultra-limited-2018": {
+  "seatHeightMm": 740,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/ultra-limited"
+ },
+ "harley-davidson-v-rod-2002": null,
+ "harley-davidson-v-rod-muscle-2008": {
+  "seatHeightMm": 705,
+  "url": "https://www.motofichas.com/marcas/harley-davidson/v-rod-muscle-vrscf-13"
+ },
  "honda-adv350-2022": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/honda/adv350"
  },
  "honda-cb-seven-fifty-1992": null,
+ "honda-cb1000-hornet-2025": {
+  "seatHeightMm": 809,
+  "url": "https://www.motofichas.com/marcas/honda/cb1000-hornet"
+ },
  "honda-cb1000-hornet-sp-2024": {
   "seatHeightMm": 809,
   "url": "https://www.motofichas.com/marcas/honda/cb1000-hornet-sp"
@@ -631,6 +807,12 @@
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/honda/cbf600-s"
  },
+ "honda-cbr1000f-1990": null,
+ "honda-cbr1000rr-fireblade-2004": null,
+ "honda-cbr1000rr-r-fireblade-sp-2020": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/honda/cbr1000rr-r-fireblade-sp-2024"
+ },
  "honda-cbr500r-2013": {
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/honda/cbr500r"
@@ -638,6 +820,10 @@
  "honda-cbr600f-1991": null,
  "honda-cbr600f-1999": null,
  "honda-cbr600f-2001": null,
+ "honda-cbr600rr-2024": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/honda/cbr600rr-2024"
+ },
  "honda-cbr650f-2014": {
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/honda/cbr-650-f"
@@ -646,6 +832,10 @@
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/honda/cbr650r"
  },
+ "honda-cbr900rr-fireblade-2000": null,
+ "honda-cbr900rr-fireblade-2001": null,
+ "honda-cbr900rr-fireblade-2002": null,
+ "honda-cr250r-1992": null,
  "honda-crf1000l-africa-twin-adventure-sports-2018": {
   "seatHeightMm": 900,
   "url": "https://www.motofichas.com/marcas/honda/crf1000l-africa-twin-adventure-sports-2018"
@@ -658,9 +848,14 @@
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/honda/crf1100l-africa-twin-adventure-sports"
  },
+ "honda-crf1100l-africa-twin-adventure-sports-2024": null,
  "honda-crf250l-2012": {
   "seatHeightMm": 875,
   "url": "https://www.motofichas.com/marcas/honda/crf250l"
+ },
+ "honda-crf250l-2017": {
+  "seatHeightMm": 875,
+  "url": "https://www.motofichas.com/marcas/honda/crf250l-2017"
  },
  "honda-crf300-rally-2021": {
   "seatHeightMm": 885,
@@ -669,6 +864,10 @@
  "honda-crf300l-2021": {
   "seatHeightMm": 880,
   "url": "https://www.motofichas.com/marcas/honda/crf300l"
+ },
+ "honda-dax-125-2022": {
+  "seatHeightMm": 775,
+  "url": "https://www.motofichas.com/marcas/honda/st125-dax"
  },
  "honda-forza-125-2015": {
   "seatHeightMm": 780,
@@ -686,15 +885,25 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/honda/gb350s"
  },
+ "honda-gl1500-gold-wing-1990": null,
+ "honda-gl1500-gold-wing-1998": null,
  "honda-gl1800-gold-wing-tour-2018": {
   "seatHeightMm": 745,
   "url": "https://www.motofichas.com/marcas/honda/gl-1800-gold-wing-2018"
+ },
+ "honda-monkey-125-2018": {
+  "seatHeightMm": 776,
+  "url": "https://www.motofichas.com/marcas/honda/monkey-125"
  },
  "honda-nc700x-2012": {
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/honda/nc700x"
  },
  "honda-nc750d-integra-2014": null,
+ "honda-nc750s-2014": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/honda/nc750s-2017"
+ },
  "honda-nc750x-2014": {
   "seatHeightMm": 802,
   "url": "https://www.motofichas.com/marcas/honda/nc750x"
@@ -708,7 +917,7 @@
   "url": "https://www.motofichas.com/marcas/honda/nt700v-deauville"
  },
  "honda-pc800-pacific-coast-1990": null,
- "honda-pcx125-2011": {
+ "honda-pcx125-2014": {
   "seatHeightMm": 761,
   "url": "https://www.motofichas.com/marcas/honda/pcx-125"
  },
@@ -725,7 +934,7 @@
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/honda/sh300i-top-box-abs-11"
  },
- "honda-sh300i-2016": {
+ "honda-sh300i-2015": {
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/honda/sh300i-2017"
  },
@@ -739,6 +948,7 @@
   "url": "https://www.motofichas.com/marcas/honda/st1300-pan-european"
  },
  "honda-super-cub-125-2018": null,
+ "honda-vf750c-magna-1990": null,
  "honda-vfr800f-1997": {
   "seatHeightMm": 789,
   "url": "https://www.motofichas.com/marcas/honda/vfr800f-2017"
@@ -748,12 +958,17 @@
   "url": "https://www.motofichas.com/marcas/honda/vision-110"
  },
  "honda-vt1100-shadow-1990": null,
- "honda-vt1100-shadow-1992": null,
+ "honda-vt1100-shadow-1991": null,
  "honda-vt1100c2-shadow-1995": null,
+ "honda-vt1100c3-shadow-1998": null,
  "honda-vt750c-shadow-1997": null,
  "honda-vt750c-shadow-1999": null,
+ "honda-vt750c-shadow-2004": null,
+ "honda-vtr1000-sp-2000": null,
+ "honda-vtx1300-2003": null,
+ "honda-vtx1800-2001": null,
  "honda-xl600v-transalp-1990": null,
- "honda-xl600v-transalp-1993": null,
+ "honda-xl600v-transalp-1991": null,
  "honda-xl650v-transalp-2000": null,
  "honda-xl700v-transalp-2007": {
   "seatHeightMm": 841,
@@ -764,13 +979,17 @@
   "url": "https://www.motofichas.com/marcas/honda/xl750-transalp"
  },
  "horwin-ek3-2021": null,
- "husqvarna-701-enduro-2016": {
+ "husqvarna-701-enduro-2017": {
   "seatHeightMm": 920,
   "url": "https://www.motofichas.com/marcas/husqvarna/701-enduro"
  },
- "husqvarna-701-supermoto-2016": {
+ "husqvarna-701-supermoto-2015": {
   "seatHeightMm": 899,
   "url": "https://www.motofichas.com/marcas/husqvarna/701-supermoto"
+ },
+ "husqvarna-701-supermoto-2017": {
+  "seatHeightMm": 890,
+  "url": "https://www.motofichas.com/marcas/husqvarna/701-supermoto-2021"
  },
  "husqvarna-fe-250-2017": {
   "seatHeightMm": 952,
@@ -780,11 +999,11 @@
   "seatHeightMm": 970,
   "url": "https://www.motofichas.com/marcas/husqvarna/fe-350-2016"
  },
- "husqvarna-fe-350-2017": {
+ "husqvarna-fe-350-2016": {
   "seatHeightMm": 952,
   "url": "https://www.motofichas.com/marcas/husqvarna/fe-350-2026"
  },
- "husqvarna-fe-450-2017": {
+ "husqvarna-fe-450-2016": {
   "seatHeightMm": 952,
   "url": "https://www.motofichas.com/marcas/husqvarna/fe-450-2026"
  },
@@ -816,9 +1035,17 @@
   "seatHeightMm": 960,
   "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2017"
  },
+ "husqvarna-te-300-2016": {
+  "seatHeightMm": 960,
+  "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2017"
+ },
  "husqvarna-te-300-2023": {
   "seatHeightMm": 952,
   "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2025"
+ },
+ "husqvarna-te-300-2026": {
+  "seatHeightMm": 952,
+  "url": "https://www.motofichas.com/marcas/husqvarna/te-300-2026"
  },
  "husqvarna-te-300i-2017": {
   "seatHeightMm": 950,
@@ -828,6 +1055,7 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/husqvarna/vitpilen-401-2021"
  },
+ "hyosung-aquila-125-2014": null,
  "hyosung-aquila-125-2018": null,
  "hyosung-gv125s-2021": null,
  "indian-scout-bobber-2017": {
@@ -838,6 +1066,16 @@
   "seatHeightMm": 735,
   "url": "https://www.motofichas.com/marcas/kawasaki/eliminator-500-2026"
  },
+ "kawasaki-en500-1990": null,
+ "kawasaki-er-6n-2005": {
+  "seatHeightMm": 785,
+  "url": "https://www.motofichas.com/marcas/kawasaki/er-6n-abs-11"
+ },
+ "kawasaki-er-6n-2012": {
+  "seatHeightMm": 805,
+  "url": "https://www.motofichas.com/marcas/kawasaki/er-6n-abs-12"
+ },
+ "kawasaki-gpz500s-1990": null,
  "kawasaki-kle500-2026": {
   "seatHeightMm": 870,
   "url": "https://www.motofichas.com/marcas/kawasaki/kle500"
@@ -850,8 +1088,33 @@
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/kawasaki/ninja-500"
  },
+ "kawasaki-ninja-h2-sx-2018": {
+  "seatHeightMm": 835,
+  "url": "https://www.motofichas.com/marcas/kawasaki/ninja-h2-sx"
+ },
  "kawasaki-ninja-zx-6r-1995": null,
+ "kawasaki-ninja-zx-6r-2000": null,
+ "kawasaki-ninja-zx-6r-2002": null,
+ "kawasaki-ninja-zx-6r-2005": null,
+ "kawasaki-ninja-zx-6r-2007": {
+  "seatHeightMm": 815,
+  "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r-2011"
+ },
+ "kawasaki-ninja-zx-6r-2013": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r-2020"
+ },
+ "kawasaki-ninja-zx-6r-2023": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r-2026"
+ },
+ "kawasaki-ninja-zx-9r-1994": null,
+ "kawasaki-ninja-zx-9r-1998": null,
  "kawasaki-versys-1000-2012": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/kawasaki/versys-1000"
+ },
+ "kawasaki-versys-1000-2019": {
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/kawasaki/versys-1000"
  },
@@ -861,9 +1124,15 @@
  },
  "kawasaki-versys-x-300-2017": null,
  "kawasaki-vn1500-1990": null,
+ "kawasaki-vn750-1990": null,
+ "kawasaki-vn800-1995": null,
  "kawasaki-vulcan-s-2015": {
   "seatHeightMm": 705,
   "url": "https://www.motofichas.com/marcas/kawasaki/vulcan-s"
+ },
+ "kawasaki-z-h2-2020": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/kawasaki/z-h2"
  },
  "kawasaki-z1000sx-2011": {
   "seatHeightMm": 820,
@@ -873,20 +1142,36 @@
   "seatHeightMm": 815,
   "url": "https://www.motofichas.com/marcas/kawasaki/z1100-2026"
  },
+ "kawasaki-z500-2024": {
+  "seatHeightMm": 785,
+  "url": "https://www.motofichas.com/marcas/kawasaki/z500"
+ },
  "kawasaki-z650rs-2021": {
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/kawasaki/z650rs"
+ },
+ "kawasaki-z750-2012": {
+  "seatHeightMm": 815,
+  "url": "https://www.motofichas.com/marcas/kawasaki/z750-abs-12"
  },
  "kawasaki-z750r-2011": {
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/kawasaki/z750-r-abs-12"
  },
+ "kawasaki-zxr750-1991": null,
  "kawasaki-zxr750-1993": null,
  "keeway-city-blade-125-2015": {
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/keeway/cityblade-125"
  },
  "keeway-easymax-125-2020": null,
+ "keeway-easymax-125-2022": null,
+ "keeway-fact-evo-125-2021": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/keeway/fact-evo-125"
+ },
+ "keeway-gemma-125-2025": null,
+ "keeway-icon-125-s-2025": null,
  "keeway-k-light-125-2018": {
   "seatHeightMm": 715,
   "url": "https://www.motofichas.com/marcas/keeway/k-light-125"
@@ -894,6 +1179,14 @@
  "keeway-matrix-125-2017": null,
  "keeway-outlook-2015": null,
  "keeway-outlook-2017": null,
+ "keeway-rk-v125c-2022": {
+  "seatHeightMm": 690,
+  "url": "https://www.motofichas.com/marcas/keeway/rkv-125-c-2023"
+ },
+ "keeway-rkf-125-2025": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/keeway/rkf-125-abs"
+ },
  "keeway-rks-125-2014": null,
  "keeway-rks-125-2017": null,
  "keeway-rks-125-2025": {
@@ -915,15 +1208,11 @@
   "seatHeightMm": 690,
   "url": "https://www.motofichas.com/marcas/keeway/v-cruise-125"
  },
- "keeway-versilia-125-2023": {
+ "keeway-versilia-125-2024": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/keeway/versilia-125"
  },
  "keeway-vieste-125-2023": null,
- "keeway-vieste-125-2024": {
-  "seatHeightMm": 760,
-  "url": "https://www.motofichas.com/marcas/keeway/vieste-125lx"
- },
  "keeway-vieste-125-xdv-2023": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/keeway/vieste-125-xdv"
@@ -953,11 +1242,27 @@
   "seatHeightMm": 875,
   "url": "https://www.motofichas.com/marcas/kove/800x-pro"
  },
+ "kove-800x-rally-2025": {
+  "seatHeightMm": 895,
+  "url": "https://www.motofichas.com/marcas/kove/800x-rally"
+ },
  "ktm-1050-adventure-2015": {
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/ktm/1050-adventure"
  },
+ "ktm-1090-adventure-2016": {
+  "seatHeightMm": 850,
+  "url": "https://www.motofichas.com/marcas/ktm/1090-adventure-2017"
+ },
  "ktm-1090-adventure-r-2017": null,
+ "ktm-1190-adventure-r-2013": {
+  "seatHeightMm": 890,
+  "url": "https://www.motofichas.com/marcas/ktm/1190-adventure-r"
+ },
+ "ktm-125-exc-2010": {
+  "seatHeightMm": 960,
+  "url": "https://www.motofichas.com/marcas/ktm/125-exc-2016"
+ },
  "ktm-1290-super-adventure-2015": {
   "seatHeightMm": 849,
   "url": "https://www.motofichas.com/marcas/ktm/1290-super-adventure"
@@ -974,7 +1279,28 @@
   "seatHeightMm": 835,
   "url": "https://www.motofichas.com/marcas/ktm/1290-super-duke-gt"
  },
- "ktm-250-exc-f-2017": {
+ "ktm-1390-super-adventure-2025": null,
+ "ktm-1390-super-duke-r-2023": {
+  "seatHeightMm": 834,
+  "url": "https://www.motofichas.com/marcas/ktm/1390-super-duke-r-2024"
+ },
+ "ktm-250-exc-2014": {
+  "seatHeightMm": 960,
+  "url": "https://www.motofichas.com/marcas/ktm/250-exc-2017"
+ },
+ "ktm-250-exc-2023": {
+  "seatHeightMm": 963,
+  "url": "https://www.motofichas.com/marcas/ktm/250-exc"
+ },
+ "ktm-250-exc-f-2011": {
+  "seatHeightMm": 970,
+  "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2016"
+ },
+ "ktm-250-exc-f-2016": {
+  "seatHeightMm": 963,
+  "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2026"
+ },
+ "ktm-250-exc-f-2024": {
   "seatHeightMm": 963,
   "url": "https://www.motofichas.com/marcas/ktm/250-exc-f-2026"
  },
@@ -985,6 +1311,10 @@
  "ktm-300-exc-2012": {
   "seatHeightMm": 960,
   "url": "https://www.motofichas.com/marcas/ktm/300-exc-2016"
+ },
+ "ktm-300-exc-2016": {
+  "seatHeightMm": 960,
+  "url": "https://www.motofichas.com/marcas/ktm/300-exc-2017"
  },
  "ktm-300-exc-2023": {
   "seatHeightMm": 963,
@@ -998,7 +1328,11 @@
   "seatHeightMm": 970,
   "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2016"
  },
- "ktm-350-exc-f-2017": {
+ "ktm-350-exc-f-2014": {
+  "seatHeightMm": 970,
+  "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2016"
+ },
+ "ktm-350-exc-f-2016": {
   "seatHeightMm": 963,
   "url": "https://www.motofichas.com/marcas/ktm/350-exc-f-2026"
  },
@@ -1010,6 +1344,15 @@
   "seatHeightMm": 870,
   "url": "https://www.motofichas.com/marcas/ktm/390-adventure-r-2025"
  },
+ "ktm-390-duke-2024": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/ktm/390-duke"
+ },
+ "ktm-390-enduro-r-2025": {
+  "seatHeightMm": 890,
+  "url": "https://www.motofichas.com/marcas/ktm/390-enduro-r-2025"
+ },
+ "ktm-450-exc-2002": null,
  "ktm-450-exc-2011": {
   "seatHeightMm": 970,
   "url": "https://www.motofichas.com/marcas/ktm/450-exc-2016"
@@ -1022,10 +1365,15 @@
   "seatHeightMm": 963,
   "url": "https://www.motofichas.com/marcas/ktm/500-exc-f-2026"
  },
+ "ktm-520-exc-2000": null,
  "ktm-525-exc-2003": null,
  "ktm-530-exc-2007": {
   "seatHeightMm": 985,
   "url": "https://www.motofichas.com/marcas/ktm/exc-530-sixdays"
+ },
+ "ktm-690-enduro-r-2019": {
+  "seatHeightMm": 910,
+  "url": "https://www.motofichas.com/marcas/ktm/690-enduro-r-2021"
  },
  "ktm-690-smc-r-2012": {
   "seatHeightMm": 890,
@@ -1035,9 +1383,17 @@
   "seatHeightMm": 899,
   "url": "https://www.motofichas.com/marcas/ktm/690-smc-r"
  },
+ "ktm-790-adventure-2019": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/ktm/790-adventure-2025"
+ },
  "ktm-790-adventure-r-2019": {
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/ktm/790-adventure-r"
+ },
+ "ktm-790-duke-2023": {
+  "seatHeightMm": 825,
+  "url": "https://www.motofichas.com/marcas/ktm/790-duke-2026"
  },
  "ktm-890-adventure-r-2020": null,
  "ktm-890-duke-2021": {
@@ -1052,6 +1408,10 @@
   "seatHeightMm": 860,
   "url": "https://www.motofichas.com/marcas/ktm/890-smt"
  },
+ "ktm-990-duke-2024": {
+  "seatHeightMm": 825,
+  "url": "https://www.motofichas.com/marcas/ktm/990-duke"
+ },
  "ktm-990-super-duke-2005": {
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/ktm/990-super-duke"
@@ -1061,7 +1421,19 @@
   "seatHeightMm": 855,
   "url": "https://www.motofichas.com/marcas/ktm/990-supermoto-t"
  },
+ "ktm-freeride-250-f-2017": {
+  "seatHeightMm": 915,
+  "url": "https://www.motofichas.com/marcas/ktm/freeride-250-f-2018"
+ },
+ "ktm-rc-125-2014": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/ktm/rc-125"
+ },
  "kymco-agility-carry-125-2018": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/kymco/agility-carry-125"
+ },
+ "kymco-agility-carry-125-2021": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/kymco/agility-carry-125"
  },
@@ -1098,7 +1470,6 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/kymco/dtx-125"
  },
- "kymco-dtx-2025": null,
  "kymco-dtx-350-2022": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/kymco/dtx-350"
@@ -1113,6 +1484,10 @@
   "url": "https://www.motofichas.com/marcas/kymco/grand-dink-125-2016"
  },
  "kymco-grand-dink-300-2016": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/kymco/grand-dink-300"
+ },
+ "kymco-grand-dink-300-2022": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/kymco/grand-dink-300"
  },
@@ -1132,6 +1507,10 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/kymco/people-s-125"
  },
+ "kymco-people-s-125-2025": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/kymco/people-s-125"
+ },
  "kymco-skytown-125-2024": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/kymco/sky-town-125-abs"
@@ -1140,11 +1519,11 @@
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/kymco/super-dink-125-2017"
  },
- "kymco-super-dink-125-2018": {
+ "kymco-super-dink-125-2017": {
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/kymco/super-dink-125"
  },
- "kymco-super-dink-300-2015": null,
+ "kymco-super-dink-300-2014": null,
  "kymco-super-dink-350-2017": {
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/kymco/super-dink-350"
@@ -1173,6 +1552,10 @@
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/kymco/xciting-s-400"
  },
+ "kymco-xciting-s-400-2022": {
+  "seatHeightMm": 805,
+  "url": "https://www.motofichas.com/marcas/kymco/xciting-s-400"
+ },
  "kymco-xciting-vs-400-2023": {
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/kymco/xciting-vs-400"
@@ -1190,6 +1573,11 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/macbor/eight-mile"
  },
+ "macbor-eight-mile-125-lc-2023": {
+  "seatHeightMm": 731,
+  "url": "https://www.motofichas.com/marcas/macbor/eight-mile-125-lc"
+ },
+ "macbor-fun-125-2019": null,
  "macbor-fun-125-2021": null,
  "macbor-johnny-be-good-125-2018": {
   "seatHeightMm": 770,
@@ -1207,24 +1595,48 @@
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/macbor/montana-xr1-125-evo"
  },
+ "macbor-montana-xr5-2020": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/macbor/montana-xr5-2020"
+ },
  "macbor-montana-xr5-510-2024": {
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/macbor/montana-xr5-510"
  },
  "macbor-rockster-125-2019": null,
  "macbor-rockster-125-2022": null,
+ "macbor-rockster-125-2025": {
+  "seatHeightMm": 730,
+  "url": "https://www.motofichas.com/marcas/macbor/rockster-125-2025"
+ },
+ "macbor-rockster-410-2024": {
+  "seatHeightMm": 735,
+  "url": "https://www.motofichas.com/marcas/macbor/rockster-410"
+ },
  "macbor-rockster-flat-125-2019": null,
  "macbor-rockster-flat-125-2022": {
   "seatHeightMm": 730,
   "url": "https://www.motofichas.com/marcas/macbor/rockster-flat"
  },
+ "macbor-rockster-flat-125-2026": {
+  "seatHeightMm": 730,
+  "url": "https://www.motofichas.com/marcas/macbor/rockster-flat-125-evo-2025"
+ },
  "macbor-rx1-125-2017": null,
  "macbor-stormer-r-125-2019": null,
  "macbor-zii-125-2017": null,
+ "mash-black-seven-125-2017": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/mash/black-seven-125-2017"
+ },
  "mash-seventy-five-125-2014": null,
  "mh-bogga-125-2017": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/mh-motorcycles/bogga-125-2017"
+ },
+ "mh-bogga-125-2022": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/mh-motorcycles/bogga-125"
  },
  "mh-tray-125-2023": {
   "seatHeightMm": 775,
@@ -1234,7 +1646,7 @@
   "seatHeightMm": 775,
   "url": "https://www.motofichas.com/marcas/mh-motorcycles/vr10"
  },
- "mh-vrt-125-2024": null,
+ "mh-vrt-125-2025": null,
  "mitt-125-gp-2021": {
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/mitt/125-gp-limited"
@@ -1243,9 +1655,27 @@
   "seatHeightMm": 730,
   "url": "https://www.motofichas.com/marcas/mitt/gts-125"
  },
- "mitt-125-r1-2021": null,
+ "mitt-125-r1-2022": null,
+ "mitt-adv-pro-125-2026": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/mitt/adv-pro-125"
+ },
+ "mitt-adv-xtreme-125-2023": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/mitt/adv-xtreme-125"
+ },
  "mitt-emperor-125-2022": null,
+ "mitt-funrider-2022": null,
+ "mitt-gt-s-125-2025": {
+  "seatHeightMm": 730,
+  "url": "https://www.motofichas.com/marcas/mitt/gts-125"
+ },
  "mitt-supper-125-2020": null,
+ "mitt-t-rox-125-2025": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/mitt/t-rox-125"
+ },
+ "mitt-xrs-125-2021": null,
  "mondial-hps-2017": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/mondial/hps-125-cbs"
@@ -1253,6 +1683,18 @@
  "montesa-cota-4rt-260-2014": {
   "seatHeightMm": 650,
   "url": "https://www.motofichas.com/marcas/montesa/cota-4rt260"
+ },
+ "montesa-cota-4rt-301rr-2019": {
+  "seatHeightMm": 665,
+  "url": "https://www.motofichas.com/marcas/montesa/cota-4rt-301rr-2026"
+ },
+ "morbidelli-f125-2025": {
+  "seatHeightMm": 795,
+  "url": "https://www.motofichas.com/marcas/morbidelli-mbp/f125"
+ },
+ "morbidelli-t1002vx-2024": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/morbidelli-mbp/t1002vx"
  },
  "moto-guzzi-california-1100-1994": {
   "seatHeightMm": 780,
@@ -1272,8 +1714,21 @@
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/moto-guzzi/v7-stone"
  },
+ "moto-guzzi-v85-tt-2025": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/moto-guzzi/v85-tt"
+ },
+ "moto-morini-x-cape-1200-2026": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/moto-morini/x-cape-1200"
+ },
  "moto-morini-x-cape-650-2022": null,
+ "motron-ventura-125-2022": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/motron/ventura-125"
+ },
  "motron-x-nord-125-2021": null,
+ "mv-agusta-dragster-800-rr-2015": null,
  "nerva-exe-2022": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/nerva/exe"
@@ -1282,23 +1737,42 @@
   "seatHeightMm": 816,
   "url": "https://www.motofichas.com/marcas/niu/mqi-gt"
  },
+ "niu-nqi-gt-cargo-2020": null,
+ "niu-nqi-gts-2020": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/niu/nqi-gts-2026"
+ },
  "nuuk-cityk-2023": null,
  "nuuk-ziclyk-2023": null,
+ "orcal-sk01-125-2022": null,
+ "orcal-street-classic-125-2017": null,
  "peugeot-belville-2017": null,
- "peugeot-citystar-2014": {
+ "peugeot-citystar-2015": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/peugeot/citystar-125-lc-rs"
  },
+ "peugeot-citystar-2018": null,
  "peugeot-django-2014": {
   "seatHeightMm": 778,
   "url": "https://www.motofichas.com/marcas/peugeot/django-evo-125-sport"
  },
  "peugeot-kisbee-m-125-2025": null,
+ "peugeot-metropolis-400-2021": null,
  "peugeot-pulsion-125-2019": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/peugeot/pulsion-125"
  },
- "peugeot-tweet-125-2015": {
+ "peugeot-pulsion-evo-125-2026": null,
+ "peugeot-satelis-125-2014": {
+  "seatHeightMm": 784,
+  "url": "https://www.motofichas.com/marcas/peugeot/satelis-125-2018"
+ },
+ "peugeot-speedfight-2019": null,
+ "peugeot-tweet-125-2014": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/peugeot/tweet-125-s"
+ },
+ "peugeot-tweet-125-2016": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/peugeot/tweet-125-s"
  },
@@ -1314,7 +1788,7 @@
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/piaggio/beverly-300-2016"
  },
- "piaggio-beverly-300-2021": {
+ "piaggio-beverly-300-2022": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/piaggio/beverly-300"
  },
@@ -1330,6 +1804,7 @@
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/piaggio/beverly-400-2025"
  },
+ "piaggio-beverly-500-2002": null,
  "piaggio-fly-125-2014": null,
  "piaggio-liberty-125-2014": {
   "seatHeightMm": 787,
@@ -1349,6 +1824,7 @@
   "seatHeightMm": 799,
   "url": "https://www.motofichas.com/marcas/piaggio/medley-125-2025"
  },
+ "piaggio-mp3-300-2017": null,
  "piaggio-mp3-300-2019": {
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/piaggio/mp3-300"
@@ -1369,7 +1845,7 @@
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/piaggio/mp3-500-lt-2017"
  },
- "piaggio-mp3-500-2018": {
+ "piaggio-mp3-500-2019": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/piaggio/mp3-500"
  },
@@ -1378,9 +1854,11 @@
   "url": "https://www.motofichas.com/marcas/piaggio/mp3-530"
  },
  "piaggio-mp3-yourban-300-2014": null,
+ "piaggio-mp3-yourban-300-2017": null,
  "piaggio-skr-125-1993": null,
  "piaggio-x-evo-125-2014": null,
  "piaggio-x-evo-250-2015": null,
+ "piaggio-x10-350-2014": null,
  "qjmotor-atr-125-2024": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/qj-motor/atr-125"
@@ -1388,6 +1866,11 @@
  "qjmotor-fort-125-2025": {
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/qj-motor/fort-125n"
+ },
+ "qjmotor-fort-350-2024": null,
+ "qjmotor-ltr-125-2024": {
+  "seatHeightMm": 760,
+  "url": "https://www.motofichas.com/marcas/qj-motor/ltr-125"
  },
  "qjmotor-mtx-125-2024": {
   "seatHeightMm": 755,
@@ -1413,7 +1896,19 @@
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/qj-motor/srt-700x"
  },
+ "qjmotor-srt-900-s-2025": {
+  "seatHeightMm": 815,
+  "url": "https://www.motofichas.com/marcas/qj-motor/srt-900s"
+ },
+ "qjmotor-srt-900-sx-2025": {
+  "seatHeightMm": 835,
+  "url": "https://www.motofichas.com/marcas/qj-motor/srt-900sx"
+ },
  "qjmotor-srv-125-2023": null,
+ "qjmotor-trx-125-2023": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/qj-motor/trx-125"
+ },
  "quadro-qv3-2018": null,
  "rieju-aventura-125-2023": {
   "seatHeightMm": 780,
@@ -1454,6 +1949,11 @@
   "url": "https://www.motofichas.com/marcas/rieju/strada-125"
  },
  "rieju-tango-125-2014": null,
+ "rieju-tango-125-2017": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/rieju/tango-125-2018"
+ },
+ "riya-adonis-125-2015": null,
  "riya-rome-125-2015": null,
  "riya-rome-125-2018": null,
  "riya-t9-125-2017": null,
@@ -1465,6 +1965,14 @@
   "seatHeightMm": 820,
   "url": "https://www.motofichas.com/marcas/royal-enfield/classic-500-2017"
  },
+ "royal-enfield-classic-650-2025": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/royal-enfield/classic-650"
+ },
+ "royal-enfield-guerrilla-450-2024": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/royal-enfield/guerrilla-450"
+ },
  "royal-enfield-himalayan-450-2024": {
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/royal-enfield/himalayan-450"
@@ -1473,9 +1981,14 @@
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/royal-enfield/hunter-350"
  },
+ "royal-enfield-interceptor-bear-650-2025": null,
  "royal-enfield-meteor-350-2021": {
   "seatHeightMm": 765,
   "url": "https://www.motofichas.com/marcas/royal-enfield/meteor-350"
+ },
+ "royal-enfield-shotgun-650-2024": {
+  "seatHeightMm": 795,
+  "url": "https://www.motofichas.com/marcas/royal-enfield/shotgun-650"
  },
  "royal-enfield-super-meteor-650-2023": {
   "seatHeightMm": 740,
@@ -1486,6 +1999,7 @@
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/scomadi/tl125-2017"
  },
+ "scutum-s02-2015": null,
  "segway-e300se-2023": {
   "seatHeightMm": 780,
   "url": "https://www.motofichas.com/marcas/segway/e300se"
@@ -1506,6 +2020,10 @@
   "seatHeightMm": 950,
   "url": "https://www.motofichas.com/marcas/sherco/300-sef-r"
  },
+ "sherco-st-300-2017": {
+  "seatHeightMm": 685,
+  "url": "https://www.motofichas.com/marcas/sherco/300-st-2017"
+ },
  "silence-s01-2019": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/silence/s01"
@@ -1518,12 +2036,17 @@
  "silence-s02-2026": null,
  "silence-seat-mo-125-2020": null,
  "stark-varg-2025": null,
+ "sumco-luna-125-2017": null,
  "super-soco-cpx-2022": null,
  "super-soco-tc-max-2022": null,
  "suzuki-address-110-2015": null,
  "suzuki-address-125-2023": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/suzuki/address-125"
+ },
+ "suzuki-avenis-125-2023": {
+  "seatHeightMm": 780,
+  "url": "https://www.motofichas.com/marcas/suzuki/avenis-125"
  },
  "suzuki-bandit-1250-s-2007": {
   "seatHeightMm": 790,
@@ -1539,18 +2062,44 @@
   "seatHeightMm": 735,
   "url": "https://www.motofichas.com/marcas/suzuki/burgman-125-2017"
  },
+ "suzuki-burgman-125-2017": {
+  "seatHeightMm": 735,
+  "url": "https://www.motofichas.com/marcas/suzuki/burgman-125-2017"
+ },
+ "suzuki-burgman-200-2007": {
+  "seatHeightMm": 705,
+  "url": "https://www.motofichas.com/marcas/suzuki/burgman-200"
+ },
  "suzuki-burgman-400-1999": null,
+ "suzuki-burgman-400-2006": {
+  "seatHeightMm": 750,
+  "url": "https://www.motofichas.com/marcas/suzuki/burgman-400-2017"
+ },
  "suzuki-burgman-650-2002": {
   "seatHeightMm": 750,
   "url": "https://www.motofichas.com/marcas/suzuki/burgman-650-executive-13"
  },
  "suzuki-burgman-street-125ex-2023": null,
+ "suzuki-dr-z4s-dr-z4sm-2025": null,
+ "suzuki-gn250-1990": null,
  "suzuki-gsx-8s-gsx-8r-2023": null,
+ "suzuki-gsx-r1000-2005": null,
+ "suzuki-gsx-r1000-2017": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/suzuki/gsx-r1000-2017"
+ },
  "suzuki-gsx-r1100-1990": null,
  "suzuki-gsx-r1100-1993": null,
  "suzuki-gsx-r125-2017": {
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/suzuki/gsx-r125-2025"
+ },
+ "suzuki-gsx-r600-1998": null,
+ "suzuki-gsx-r600-2001": null,
+ "suzuki-gsx-r750-2000": null,
+ "suzuki-gsx-r750-2006": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/suzuki/gsx-r-750"
  },
  "suzuki-gsx-s1000gt-2022": {
   "seatHeightMm": 810,
@@ -1566,8 +2115,16 @@
  },
  "suzuki-gsx1100f-1990": null,
  "suzuki-gsx1400-2001": null,
+ "suzuki-gsx600f-1998": null,
+ "suzuki-gsx600f-2003": null,
+ "suzuki-gsx750f-1990": null,
+ "suzuki-gsx750f-1998": null,
+ "suzuki-gsx750f-2003": null,
  "suzuki-intruder-1400-1990": null,
+ "suzuki-intruder-600-1995": null,
  "suzuki-intruder-750-1990": null,
+ "suzuki-intruder-800-1992": null,
+ "suzuki-intruder-800-1996": null,
  "suzuki-intruder-c1500-2005": null,
  "suzuki-intruder-c800-2005": {
   "seatHeightMm": 700,
@@ -1575,6 +2132,11 @@
  },
  "suzuki-marauder-800-1996": null,
  "suzuki-rf600r-1993": null,
+ "suzuki-sv-7gx-2026": {
+  "seatHeightMm": 795,
+  "url": "https://www.motofichas.com/marcas/suzuki/sv-7gx"
+ },
+ "suzuki-sv1000s-2004": null,
  "suzuki-sv650s-1999": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/suzuki/sv-650-s"
@@ -1587,6 +2149,11 @@
   "seatHeightMm": 855,
   "url": "https://www.motofichas.com/marcas/suzuki/v-strom-800de"
  },
+ "suzuki-vanvan-125-2013": {
+  "seatHeightMm": 770,
+  "url": "https://www.motofichas.com/marcas/suzuki/vanvan-125"
+ },
+ "suzuki-vl800-volusia-2001": null,
  "swm-outlaw-125-2019": null,
  "sym-adx-125-2023": {
   "seatHeightMm": 810,
@@ -1601,10 +2168,19 @@
   "url": "https://www.motofichas.com/marcas/sym/cruisym-125"
  },
  "sym-cruisym-300-2017": null,
+ "sym-cruisym-300-2022": null,
  "sym-fiddle-125-2016": null,
  "sym-fiddle-125-2021": null,
  "sym-fiddle-iii-125-2014": null,
+ "sym-fugue-125-2025": {
+  "seatHeightMm": 770,
+  "url": "https://www.motofichas.com/marcas/sym/fugue-125"
+ },
  "sym-hd-125-2014": null,
+ "sym-hd-300-2019": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/sym/hd-300-219"
+ },
  "sym-jet-14-125-2017": null,
  "sym-jet-14-125-2021": {
   "seatHeightMm": 785,
@@ -1617,7 +2193,11 @@
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/sym/jet-x-125-2025"
  },
- "sym-joymax-125-2015": {
+ "sym-joymax-125-2014": {
+  "seatHeightMm": 760,
+  "url": "https://www.motofichas.com/marcas/sym/joymax-125i-sport"
+ },
+ "sym-joymax-125-2016": {
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/sym/joymax-125i-sport"
  },
@@ -1625,13 +2205,25 @@
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/sym/joymax-300i-comfort"
  },
+ "sym-joymax-300-2017": {
+  "seatHeightMm": 760,
+  "url": "https://www.motofichas.com/marcas/sym/joymax-300i-sport-abs"
+ },
  "sym-joymax-z-125-2021": null,
+ "sym-joymax-z-300-2025": {
+  "seatHeightMm": 755,
+  "url": "https://www.motofichas.com/marcas/sym/joymax-z-300"
+ },
  "sym-joyride-125-2015": null,
  "sym-joyride-300-2023": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/sym/joyride-300"
  },
  "sym-maxsym-400-2012": null,
+ "sym-maxsym-400-2021": {
+  "seatHeightMm": 800,
+  "url": "https://www.motofichas.com/marcas/sym/maxsym-400i-2020"
+ },
  "sym-maxsym-600-2014": {
   "seatHeightMm": 755,
   "url": "https://www.motofichas.com/marcas/sym/maxsym-600i-abs"
@@ -1642,11 +2234,13 @@
   "url": "https://www.motofichas.com/marcas/sym/maxsym-tl-508-2026"
  },
  "sym-symphony-125-2015": null,
+ "sym-symphony-125-2017": null,
  "sym-symphony-cargo-125-2021": null,
  "sym-symphony-s-125-2015": null,
+ "sym-symphony-s-125-2016": null,
  "sym-symphony-s-125-2021": null,
  "sym-symphony-sr-125-2015": null,
- "sym-symphony-sr-125-2017": null,
+ "sym-symphony-sr-125-2019": null,
  "sym-symphony-sr-125-2021": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/sym/symphony-sr-125-cbs"
@@ -1662,6 +2256,8 @@
  "sym-symphony-st-125-2022": null,
  "sym-symphony-st-125-lc-2018": null,
  "sym-symphony-st-125-lc-2021": null,
+ "sym-symphony-st-200-2016": null,
+ "tgb-express-125-2014": null,
  "triumph-bonneville-2007": {
   "seatHeightMm": 740,
   "url": "https://www.motofichas.com/marcas/triumph/bonneville"
@@ -1670,9 +2266,21 @@
   "seatHeightMm": 705,
   "url": "https://www.motofichas.com/marcas/triumph/bonneville-speedmaster"
  },
+ "triumph-bonneville-t120-2016": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/triumph/bonneville-t120"
+ },
+ "triumph-daytona-660-2024": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/triumph/daytona-660"
+ },
  "triumph-daytona-675-2006": {
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/triumph/daytona-675"
+ },
+ "triumph-scrambler-1200-xc-2019": {
+  "seatHeightMm": 840,
+  "url": "https://www.motofichas.com/marcas/triumph/scrambler-1200-xc-xe-2019"
  },
  "triumph-scrambler-1200-xe-2019": {
   "seatHeightMm": 870,
@@ -1681,6 +2289,14 @@
  "triumph-scrambler-400-x-2024": {
   "seatHeightMm": 835,
   "url": "https://www.motofichas.com/marcas/triumph/scrambler-400-x"
+ },
+ "triumph-scrambler-900-2020": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/triumph/scrambler-900"
+ },
+ "triumph-speed-triple-1200-rs-2021": {
+  "seatHeightMm": 830,
+  "url": "https://www.motofichas.com/marcas/triumph/speed-triple-1200-rs"
  },
  "triumph-speed-triple-rs-2018": null,
  "triumph-speed-twin-900-2022": {
@@ -1696,7 +2312,15 @@
   "seatHeightMm": 805,
   "url": "https://www.motofichas.com/marcas/triumph/street-triple-r"
  },
+ "triumph-street-triple-r-2017": {
+  "seatHeightMm": 826,
+  "url": "https://www.motofichas.com/marcas/triumph/street-triple-r-2023"
+ },
  "triumph-street-triple-rs-2017": {
+  "seatHeightMm": 836,
+  "url": "https://www.motofichas.com/marcas/triumph/street-triple-rs-2023"
+ },
+ "triumph-street-triple-rs-2023": {
   "seatHeightMm": 836,
   "url": "https://www.motofichas.com/marcas/triumph/street-triple-rs-2023"
  },
@@ -1721,6 +2345,18 @@
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-gt-pro-2025"
  },
+ "triumph-tiger-1200-rally-pro-2022": {
+  "seatHeightMm": 875,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-rally-pro-2025"
+ },
+ "triumph-tiger-1200-xc-2018": {
+  "seatHeightMm": 835,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-xc-2018"
+ },
+ "triumph-tiger-1200-xr-2018": {
+  "seatHeightMm": 835,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-1200-xr-2018"
+ },
  "triumph-tiger-800-2010": {
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/triumph/tiger-800"
@@ -1728,6 +2364,14 @@
  "triumph-tiger-800-xc-2011": {
   "seatHeightMm": 845,
   "url": "https://www.motofichas.com/marcas/triumph/tiger-800-xc"
+ },
+ "triumph-tiger-800-xr-2015": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-800-xr-2018"
+ },
+ "triumph-tiger-850-sport-2021": {
+  "seatHeightMm": 820,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-850-sport"
  },
  "triumph-tiger-900-gt-2020": null,
  "triumph-tiger-900-gt-pro-2020": {
@@ -1750,12 +2394,26 @@
   "seatHeightMm": 840,
   "url": "https://www.motofichas.com/marcas/triumph/tiger-explorer"
  },
+ "triumph-tiger-explorer-xc-2013": {
+  "seatHeightMm": 837,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-explorer-xc"
+ },
+ "triumph-tiger-explorer-xr-2016": {
+  "seatHeightMm": 837,
+  "url": "https://www.motofichas.com/marcas/triumph/tiger-explorer-xr-2016"
+ },
  "triumph-tiger-sport-1050-2013": {
   "seatHeightMm": 830,
   "url": "https://www.motofichas.com/marcas/triumph/tiger-1050-sport"
  },
- "trs-one-300-2017": null,
+ "trs-one-300-2018": null,
+ "trs-one-300-2021": null,
+ "um-chill-125-2019": {
+  "seatHeightMm": 810,
+  "url": "https://www.motofichas.com/marcas/um-motorcycles/chill-125"
+ },
  "um-dsr-adventure-125-2017": null,
+ "um-dsr-adventure-125-2022": null,
  "um-dsr-adventure-tt-125-2017": {
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-adventure-tt-2021"
@@ -1764,15 +2422,25 @@
   "seatHeightMm": 910,
   "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-ex-2020"
  },
+ "um-dsr-ex-125-2022": {
+  "seatHeightMm": 910,
+  "url": "https://www.motofichas.com/marcas/um-motorcycles/dsr-ex"
+ },
  "um-renegade-commando-125-2017": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/um-motorcycles/renegade-commando"
  },
  "um-renegade-commando-classic-125-2017": null,
+ "um-renegade-vegas-125-2018": {
+  "seatHeightMm": 770,
+  "url": "https://www.motofichas.com/marcas/um-motorcycles/renegade-vegas-125"
+ },
+ "urbet-gyd2000-a-2020": null,
  "velca-one-2023": null,
+ "velca-tramontana-s-2021": null,
+ "vertigo-combat-300-2018": null,
  "vespa-gts-125-2014": null,
  "vespa-gts-125-2017": null,
- "vespa-gts-125-2018": null,
  "vespa-gts-125-2021": {
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/vespa/gts-125"
@@ -1794,6 +2462,10 @@
   "seatHeightMm": 790,
   "url": "https://www.motofichas.com/marcas/vespa/primavera-125"
  },
+ "vespa-primavera-125-2025": {
+  "seatHeightMm": 790,
+  "url": "https://www.motofichas.com/marcas/vespa/primavera-125"
+ },
  "vespa-px-125-2014": null,
  "vespa-sprint-125-2014": {
   "seatHeightMm": 790,
@@ -1807,6 +2479,11 @@
   "seatHeightMm": 821,
   "url": "https://www.motofichas.com/marcas/voge/500ds"
  },
+ "voge-500ds-2021": {
+  "seatHeightMm": 821,
+  "url": "https://www.motofichas.com/marcas/voge/500ds"
+ },
+ "voge-500dsx-2021": null,
  "voge-625r-2025": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/voge/625r"
@@ -1841,10 +2518,6 @@
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/voge/sr16"
  },
- "voge-sr16-2026": {
-  "seatHeightMm": 800,
-  "url": "https://www.motofichas.com/marcas/voge/sr16"
- },
  "voge-sr3-2025": {
   "seatHeightMm": 770,
   "url": "https://www.motofichas.com/marcas/voge/sr3"
@@ -1862,17 +2535,20 @@
   "url": "https://www.motofichas.com/marcas/wottan/gt2-125"
  },
  "wottan-storm-125-2016": null,
- "wottan-storm-125-2021": {
+ "wottan-storm-125-2022": {
   "seatHeightMm": 760,
   "url": "https://www.motofichas.com/marcas/wottan/storm-125"
  },
+ "wottan-storm-r-2022": null,
  "wottan-storm-s-300-2019": null,
  "wottan-storm-t-125-2021": null,
  "wottan-storm-v-125-2023": null,
+ "wottan-storm-x-2025": null,
  "yamaha-d-elight-115-2014": null,
  "yamaha-d-elight-125-2017": null,
  "yamaha-fj1200-1990": null,
  "yamaha-fz1-2006": null,
+ "yamaha-fzs600-fazer-1998": null,
  "yamaha-majesty-s-2014": null,
  "yamaha-mt-03-2016": {
   "seatHeightMm": 780,
@@ -1890,7 +2566,7 @@
   "seatHeightMm": 825,
   "url": "https://www.motofichas.com/marcas/yamaha/mt-10-sp"
  },
- "yamaha-mt-125-2014": {
+ "yamaha-mt-125-2015": {
   "seatHeightMm": 810,
   "url": "https://www.motofichas.com/marcas/yamaha/mt-125-2025"
  },
@@ -1918,9 +2594,17 @@
   "seatHeightMm": 845,
   "url": "https://www.motofichas.com/marcas/yamaha/tracer-7-gt"
  },
+ "yamaha-tracer-900-2017": {
+  "seatHeightMm": 845,
+  "url": "https://www.motofichas.com/marcas/yamaha/tracer-900-2017"
+ },
  "yamaha-tracer-900-gt-2018": {
   "seatHeightMm": 850,
   "url": "https://www.motofichas.com/marcas/yamaha/tracer-900-gt-2018-2019"
+ },
+ "yamaha-tricity-125-2022": {
+  "seatHeightMm": 785,
+  "url": "https://www.motofichas.com/marcas/yamaha/tricity-125"
  },
  "yamaha-tricity-300-2020": {
   "seatHeightMm": 795,
@@ -1934,6 +2618,7 @@
   "seatHeightMm": 990,
   "url": "https://www.motofichas.com/marcas/yamaha/wr450f-12"
  },
+ "yamaha-x-city-250-2007": null,
  "yamaha-xenter-125-2013": {
   "seatHeightMm": 785,
   "url": "https://www.motofichas.com/marcas/yamaha/x-enter-125"
@@ -1941,6 +2626,7 @@
  "yamaha-xj600s-diversion-1991": null,
  "yamaha-xj600s-diversion-1996": null,
  "yamaha-xj900f-1990": null,
+ "yamaha-xj900f-1991": null,
  "yamaha-xj900s-diversion-1994": null,
  "yamaha-xmax-125-2014": {
   "seatHeightMm": 785,
@@ -1949,10 +2635,6 @@
  "yamaha-xmax-125-2021": {
   "seatHeightMm": 800,
   "url": "https://www.motofichas.com/marcas/yamaha/xmax-125-2021"
- },
- "yamaha-xmax-125-2022": {
-  "seatHeightMm": 800,
-  "url": "https://www.motofichas.com/marcas/yamaha/xmax-125"
  },
  "yamaha-xmax-250-2007": {
   "seatHeightMm": 792,
@@ -1974,13 +2656,32 @@
   "seatHeightMm": 815,
   "url": "https://www.motofichas.com/marcas/yamaha/xsr125"
  },
+ "yamaha-xsr900-gp-2024": {
+  "seatHeightMm": 835,
+  "url": "https://www.motofichas.com/marcas/yamaha/xsr900-gp"
+ },
  "yamaha-xt600e-1991": null,
- "yamaha-xt600e-1999": null,
+ "yamaha-xt600e-1997": null,
+ "yamaha-xt660-2004": null,
+ "yamaha-xv535-virago-1990": null,
+ "yamaha-xv750-virago-1990": null,
+ "yamaha-xv750-virago-1995": null,
+ "yamaha-xvs650-drag-star-1997": null,
+ "yamaha-ybr125-custom-2014": null,
  "yamaha-ys125-2017": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/yamaha/ys125-2017"
  },
+ "yamaha-yzf-r1-2004": null,
+ "yamaha-yzf-r1-2015": {
+  "seatHeightMm": 855,
+  "url": "https://www.motofichas.com/marcas/yamaha/yzf-r1-2020"
+ },
  "yamaha-yzf-r6-1999": null,
+ "zero-ds-2011": {
+  "seatHeightMm": 828,
+  "url": "https://www.motofichas.com/marcas/zero-motorcycles/ds"
+ },
  "zontes-125-g-2020": null,
  "zontes-125-g1-2023": {
   "seatHeightMm": 830,
@@ -2044,9 +2745,17 @@
   "seatHeightMm": 765,
   "url": "https://www.motofichas.com/marcas/zontes/e350-2023"
  },
+ "zontes-350m-2023": {
+  "seatHeightMm": 760,
+  "url": "https://www.motofichas.com/marcas/zontes/m350"
+ },
  "zontes-350r-2022": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/zontes/350r"
+ },
+ "zontes-350s-2023": {
+  "seatHeightMm": 750,
+  "url": "https://www.motofichas.com/marcas/zontes/350s"
  },
  "zontes-350t-2022": {
   "seatHeightMm": 795,
@@ -2076,6 +2785,7 @@
   "seatHeightMm": 845,
   "url": "https://www.motofichas.com/marcas/zontes/703f"
  },
+ "zontes-703r-2026": null,
  "zontes-703rr-2025": {
   "seatHeightMm": 795,
   "url": "https://www.motofichas.com/marcas/zontes/703rr-2025"

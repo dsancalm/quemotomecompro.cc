@@ -18,7 +18,13 @@
    "topSpeedKmh": 126,
    "priceEur": 4598
   },
-  "registrations": 123,
+  "registrations": 169,
+  "photo": {
+   "file": "bsa-bantam350.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSA_Bantam_350_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -51,7 +57,13 @@
    "topSpeedKmh": 161,
    "priceEur": 8348
   },
-  "registrations": 141,
+  "registrations": 154,
+  "photo": {
+   "file": "bsa-goldstar650.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSA_Goldstar_650_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -84,7 +96,13 @@
    "topSpeedKmh": 161,
    "priceEur": 7698
   },
-  "registrations": 33,
+  "registrations": 42,
+  "photo": {
+   "file": "bsa-scrambler650.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BSA_Scrambler_650_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

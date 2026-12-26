@@ -9,7 +9,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 6.3,
+   "powerKw": 6,
    "weightKg": 97,
    "wheelbaseMm": 1260,
    "co2GKm": 60,
@@ -17,6 +17,12 @@
    "priceEur": 1050
   },
   "registrations": 49,
+  "photo": {
+   "file": "znen-zn125te.webp",
+   "author": "Gunnar Creutz",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scooter_Znen_ZN125T-E_2014_-_8829.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

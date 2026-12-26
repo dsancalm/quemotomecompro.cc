@@ -14,7 +14,7 @@
    "co2GKm": 161,
    "consumptionL100Km": 7
   },
-  "registrations": 10,
+  "registrations": 12,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -38,7 +38,13 @@
    "co2GKm": 143,
    "consumptionL100Km": 6.2
   },
-  "registrations": 68,
+  "registrations": 88,
+  "photo": {
+   "file": "canam-rykersport.webp",
+   "author": "Matti Blume",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Can-Am_Ryker_Sport,_Auto_2024,_Zurich_(PANA0113).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

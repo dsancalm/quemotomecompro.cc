@@ -57,7 +57,7 @@
   "specs": {
    "displacementCc": 399,
    "cylinders": 1,
-   "powerKw": 25,
+   "powerKw": 24,
    "weightKg": 142,
    "wheelbaseMm": 1500
   },
@@ -152,7 +152,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 11,
+   "powerKw": 8,
    "weightKg": 102,
    "wheelbaseMm": 1500
   },

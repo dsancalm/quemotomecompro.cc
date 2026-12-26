@@ -64,7 +64,9 @@ export function toSheet(html: string): Sheet {
       ?.match(/<div class="rd">([^<]*)/)?.[1]
       ?.replace(/(\d)\.(\d{3})\b/g, '$1$2') ?? '';
   const number = (text: string) => Number(text.match(/\d+(\.\d+)?/)?.[0]) || 0;
-  const heights = new Set(row('Altura de asiento').match(/\d{3,4}/g));
+  const heights = new Set(
+    row('Altura de asiento').match(/\b([4-9]\d\d|1[01]\d\d)\b/g),
+  );
   const [seat] = heights.size === 1 ? heights : [];
   const year = number(row('Año'));
   const cc = number(row('Cilindrada exacta'));

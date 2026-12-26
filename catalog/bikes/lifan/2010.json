@@ -74,7 +74,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 7.88,
+   "powerKw": 7.86,
    "weightKg": 124,
    "wheelbaseMm": 1285
   },
@@ -120,9 +120,7 @@
    "displacementCc": 124,
    "powerKw": 8,
    "weightKg": 134,
-   "wheelbaseMm": 1405,
-   "co2GKm": 74,
-   "consumptionL100Km": 3.2
+   "wheelbaseMm": 1405
   },
   "registrations": 28,
   "sources": [
@@ -143,11 +141,11 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 9.42,
+   "powerKw": 9.2,
    "weightKg": 170,
    "wheelbaseMm": 1540
   },
-  "registrations": 16,
+  "registrations": 18,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -172,9 +170,7 @@
    "displacementCc": 125,
    "powerKw": 5.5,
    "weightKg": 127,
-   "wheelbaseMm": 1440,
-   "co2GKm": 74,
-   "consumptionL100Km": 3.2
+   "wheelbaseMm": 1440
   },
   "registrations": 26,
   "sources": [
@@ -196,9 +192,7 @@
    "displacementCc": 194,
    "powerKw": 11.5,
    "weightKg": 177,
-   "wheelbaseMm": 1620,
-   "co2GKm": 75,
-   "consumptionL100Km": 3.3
+   "wheelbaseMm": 1620
   },
   "registrations": 19,
   "sources": [

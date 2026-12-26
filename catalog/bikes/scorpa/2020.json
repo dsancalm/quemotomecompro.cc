@@ -1,9 +1,9 @@
 [
  {
-  "id": "scorpa-300-cc-2023",
+  "id": "scorpa-300-cc-2022",
   "brand": "Scorpa",
   "model": "300 cc",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
@@ -14,7 +14,13 @@
    "co2GKm": 68,
    "consumptionL100Km": 3
   },
-  "registrations": 22,
+  "registrations": 36,
+  "photo": {
+   "file": "scorpa-300cc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scorpa_SC_Factory_300cc_2017_a.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,7 +45,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 63,
+  "registrations": 90,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

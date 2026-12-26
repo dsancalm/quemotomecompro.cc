@@ -16,6 +16,12 @@
    "consumptionL100Km": 2.7
   },
   "registrations": 185,
+  "photo": {
+   "file": "malaguti-dune125.webp",
+   "author": "Cagivissima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Dune_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -29,7 +35,7 @@
   "brand": "Malaguti",
   "model": "Dune X 125",
   "yearFrom": 2019,
-  "yearTo": 2021,
+  "yearTo": 2020,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -40,7 +46,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 85,
+  "registrations": 44,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -68,7 +74,13 @@
    "topSpeedKmh": 110,
    "priceEur": 4750
   },
-  "registrations": 113,
+  "registrations": 127,
+  "photo": {
+   "file": "malaguti-madison300.webp",
+   "author": "Darkflag752",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Madison_300_2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -98,7 +110,7 @@
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 60,
+  "registrations": 66,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -123,7 +135,7 @@
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 63,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -148,7 +160,13 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 104,
+  "registrations": 105,
+  "photo": {
+   "file": "malaguti-xsm125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_XSM_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -173,7 +191,13 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 240,
+  "registrations": 242,
+  "photo": {
+   "file": "malaguti-xtm125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_XTM_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

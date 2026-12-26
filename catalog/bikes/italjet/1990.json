@@ -13,9 +13,15 @@
    "powerKw": 10,
    "weightKg": 112,
    "wheelbaseMm": 1310,
-   "topSpeedKmh": 103
+   "topSpeedKmh": 100
   },
   "registrations": 15,
+  "photo": {
+   "file": "italjet-dragster125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_125_2026.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -38,9 +44,15 @@
    "powerKw": 14,
    "weightKg": 119,
    "wheelbaseMm": 1320,
-   "topSpeedKmh": 140
+   "topSpeedKmh": 110
   },
-  "registrations": 52,
+  "registrations": 51,
+  "photo": {
+   "file": "italjet-dragster180.webp",
+   "author": "Eric",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_180_(yellow).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -88,7 +100,7 @@
    "powerKw": 10,
    "weightKg": 122,
    "wheelbaseMm": 1290,
-   "topSpeedKmh": 114
+   "topSpeedKmh": 100
   },
   "registrations": 38,
   "sources": [

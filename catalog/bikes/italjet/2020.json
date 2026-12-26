@@ -18,7 +18,13 @@
    "topSpeedKmh": 96,
    "priceEur": 5999
   },
-  "registrations": 93,
+  "registrations": 126,
+  "photo": {
+   "file": "italjet-dragster125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_125_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -51,7 +57,7 @@
    "topSpeedKmh": 108,
    "priceEur": 6250
   },
-  "registrations": 161,
+  "registrations": 183,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -84,7 +90,13 @@
    "topSpeedKmh": 124,
    "priceEur": 7999
   },
-  "registrations": 73,
+  "registrations": 84,
+  "photo": {
+   "file": "italjet-dragster300.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_300_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -118,6 +130,12 @@
    "priceEur": 11999
   },
   "registrations": 33,
+  "photo": {
+   "file": "italjet-dragster459.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_459_Twin_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -150,7 +168,13 @@
    "topSpeedKmh": 180,
    "priceEur": 18300
   },
-  "registrations": 97,
+  "registrations": 140,
+  "photo": {
+   "file": "italjet-dragster700.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Italjet_Dragster_700_Twin_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -12,10 +12,16 @@
    "powerKw": 29.4,
    "weightKg": 192,
    "wheelbaseMm": 1453,
-   "co2GKm": 84,
-   "consumptionL100Km": 3.6
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
   },
-  "registrations": 185,
+  "registrations": 280,
+  "photo": {
+   "file": "bajaj-dominar400.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Dominar_400_green,_Aug_2026_04.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,7 +64,7 @@
    "co2GKm": 43,
    "consumptionL100Km": 1.9
   },
-  "registrations": 61,
+  "registrations": 91,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -80,8 +86,7 @@
    "cooling": "oil",
    "torqueNm": 21.5,
    "seatHeightMm": 795,
-   "tankL": 14,
-   "consumptionL100Km": 2.4
+   "tankL": 14
   },
   "sources": [
    {
@@ -108,7 +113,13 @@
    "co2GKm": 46,
    "consumptionL100Km": 2
   },
-  "registrations": 642,
+  "registrations": 881,
+  "photo": {
+   "file": "bajaj-pulsarns125.webp",
+   "author": "Kolomoiskii",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Pulsar_Ns_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -139,7 +150,13 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 104,
+  "registrations": 162,
+  "photo": {
+   "file": "bajaj-pulsarns200.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Bajaj_Pulsar_NS200_red,_Oct_2026_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,16 +182,22 @@
    "displacementCc": 373,
    "powerKw": 29.4,
    "weightKg": 249,
+   "seatHeightMm": 807,
    "wheelbaseMm": 1344,
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 220,
+  "registrations": 354,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bajaj/pulsar-ns400z-2025",
+    "license": "Cita con enlace"
    }
   ]
  }

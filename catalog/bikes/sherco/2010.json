@@ -17,7 +17,7 @@
    "topSpeedKmh": 75,
    "priceEur": 9326
   },
-  "registrations": 905,
+  "registrations": 1033,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -48,9 +48,7 @@
    "displacementCc": 249,
    "cylinders": 1,
    "weightKg": 118,
-   "wheelbaseMm": 1480,
-   "co2GKm": 61,
-   "consumptionL100Km": 2.6
+   "wheelbaseMm": 1480
   },
   "registrations": 161,
   "sources": [
@@ -77,7 +75,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 12.8,
    "weightKg": 118,
    "seatHeightMm": 950,
    "wheelbaseMm": 1480,
@@ -86,7 +83,7 @@
    "topSpeedKmh": 120,
    "priceEur": 10750
   },
-  "registrations": 668,
+  "registrations": 704,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -144,12 +141,12 @@
    "powerKw": 17.7,
    "weightKg": 128,
    "wheelbaseMm": 1480,
-   "co2GKm": 75,
-   "consumptionL100Km": 3.3,
-   "topSpeedKmh": 124,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 123,
    "priceEur": 10104
   },
-  "registrations": 60,
+  "registrations": 66,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -176,8 +173,6 @@
    "cylinders": 1,
    "weightKg": 118,
    "wheelbaseMm": 1480,
-   "co2GKm": 62,
-   "consumptionL100Km": 2.7,
    "priceEur": 6208
   },
   "registrations": 87,
@@ -213,7 +208,7 @@
    "topSpeedKmh": 122,
    "priceEur": 11599
   },
-  "registrations": 1572,
+  "registrations": 1756,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -284,7 +279,7 @@
    "topSpeedKmh": 124,
    "priceEur": 11215
   },
-  "registrations": 580,
+  "registrations": 631,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -318,7 +313,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 88,
    "consumptionL100Km": 3.8,
-   "topSpeedKmh": 124,
+   "topSpeedKmh": 116,
    "priceEur": 7180
   },
   "registrations": 17,
@@ -348,12 +343,12 @@
    "cylinders": 1,
    "weightKg": 128,
    "wheelbaseMm": 1480,
-   "co2GKm": 88,
-   "consumptionL100Km": 3.8,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
    "topSpeedKmh": 116,
    "priceEur": 10980
   },
-  "registrations": 116,
+  "registrations": 129,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -385,7 +380,7 @@
    "topSpeedKmh": 118,
    "priceEur": 11980
   },
-  "registrations": 44,
+  "registrations": 46,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -432,7 +427,6 @@
   "specs": {
    "displacementCc": 248,
    "cylinders": 1,
-   "powerKw": 13.4,
    "weightKg": 128,
    "wheelbaseMm": 1480,
    "co2GKm": 88,
@@ -465,7 +459,6 @@
   "specs": {
    "displacementCc": 290,
    "cylinders": 1,
-   "powerKw": 16,
    "weightKg": 128,
    "wheelbaseMm": 1490,
    "topSpeedKmh": 126,
@@ -485,38 +478,6 @@
   "brand": "Sherco",
   "model": "SE 3.0i",
   "yearFrom": 2014,
-  "yearTo": 2014,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 303,
-   "cylinders": 1,
-   "powerKw": 16,
-   "weightKg": 128,
-   "wheelbaseMm": 1480,
-   "co2GKm": 95,
-   "consumptionL100Km": 4.1,
-   "priceEur": 6592
-  },
-  "registrations": 9,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "sherco-se-3-0i-2015",
-  "brand": "Sherco",
-  "model": "SE 3.0i",
-  "yearFrom": 2015,
   "yearTo": 2017,
   "category": "enduro",
   "fuel": "gasoline",
@@ -527,9 +488,9 @@
    "wheelbaseMm": 1480,
    "co2GKm": 95,
    "consumptionL100Km": 4.1,
-   "priceEur": 6500
+   "priceEur": 6592
   },
-  "registrations": 283,
+  "registrations": 292,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -553,11 +514,10 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 7.7,
    "weightKg": 78,
    "wheelbaseMm": 1325,
-   "co2GKm": 59,
-   "consumptionL100Km": 2.6
+   "co2GKm": 45,
+   "consumptionL100Km": 2
   },
   "registrations": 25,
   "sources": [
@@ -573,17 +533,37 @@
   "brand": "Sherco",
   "model": "ST 250",
   "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 78,
+   "wheelbaseMm": 1325
+  },
+  "registrations": 4,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sherco-st-250-2016",
+  "brand": "Sherco",
+  "model": "ST 250",
+  "yearFrom": 2016,
   "yearTo": 2016,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,
    "weightKg": 78,
-   "wheelbaseMm": 1325,
-   "co2GKm": 68,
-   "consumptionL100Km": 3
+   "wheelbaseMm": 1325
   },
-  "registrations": 11,
+  "registrations": 7,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -607,7 +587,7 @@
    "co2GKm": 69,
    "consumptionL100Km": 3
   },
-  "registrations": 46,
+  "registrations": 47,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -627,9 +607,7 @@
   "specs": {
    "displacementCc": 272,
    "weightKg": 78,
-   "wheelbaseMm": 1325,
-   "co2GKm": 69,
-   "consumptionL100Km": 3
+   "wheelbaseMm": 1325
   },
   "registrations": 22,
   "sources": [
@@ -651,9 +629,7 @@
   "specs": {
    "displacementCc": 295,
    "weightKg": 78,
-   "wheelbaseMm": 1325,
-   "co2GKm": 71,
-   "consumptionL100Km": 3.1
+   "wheelbaseMm": 1325
   },
   "registrations": 31,
   "sources": [
@@ -675,16 +651,22 @@
   "specs": {
    "displacementCc": 295,
    "weightKg": 78,
+   "seatHeightMm": 685,
    "wheelbaseMm": 1325,
    "co2GKm": 68,
    "consumptionL100Km": 3
   },
-  "registrations": 345,
+  "registrations": 362,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sherco/300-st-2017",
+    "license": "Cita con enlace"
    }
   ]
  },

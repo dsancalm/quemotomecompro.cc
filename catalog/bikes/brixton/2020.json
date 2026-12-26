@@ -18,7 +18,13 @@
    "topSpeedKmh": 198,
    "priceEur": 11249
   },
-  "registrations": 31,
+  "registrations": 40,
+  "photo": {
+   "file": "brixton-cromwell1200.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brixton_Cromwell_1200X_2025_EICMA_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -43,7 +49,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.3,
+   "powerKw": 8.2,
    "weightKg": 134,
    "seatHeightMm": 770,
    "wheelbaseMm": 1320,
@@ -52,7 +58,7 @@
    "topSpeedKmh": 99,
    "priceEur": 3195
   },
-  "registrations": 630,
+  "registrations": 732,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +82,7 @@
   "brand": "Brixton",
   "model": "Cromwell 250",
   "yearFrom": 2022,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -87,7 +93,7 @@
    "co2GKm": 71,
    "consumptionL100Km": 3.1
   },
-  "registrations": 20,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -112,7 +118,7 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 97,
+  "registrations": 120,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -138,7 +144,7 @@
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 480,
+  "registrations": 556,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -157,7 +163,7 @@
   "brand": "Brixton",
   "model": "Crossfire 500",
   "yearFrom": 2020,
-  "yearTo": 2026,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -168,7 +174,32 @@
    "co2GKm": 92,
    "consumptionL100Km": 4
   },
-  "registrations": 171,
+  "registrations": 192,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-crossfire-500-2026",
+  "brand": "Brixton",
+  "model": "Crossfire 500",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 486,
+   "powerKw": 35,
+   "weightKg": 209,
+   "wheelbaseMm": 1441,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2
+  },
+  "registrations": 12,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -197,6 +228,12 @@
    "priceEur": 5495
   },
   "registrations": 20,
+  "photo": {
+   "file": "brixton-crossfire500x.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brixton_Crossfire_500_X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -229,7 +266,7 @@
    "topSpeedKmh": 160,
    "priceEur": 8798
   },
-  "registrations": 15,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -260,7 +297,7 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 467,
+  "registrations": 548,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -290,7 +327,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 80,
+  "registrations": 92,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -315,7 +352,7 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 18,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -340,7 +377,7 @@
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 9,
+  "registrations": 10,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -364,7 +401,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 63,
+  "registrations": 65,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -383,13 +420,13 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.3,
+   "powerKw": 8.2,
    "weightKg": 134,
    "wheelbaseMm": 1320,
    "co2GKm": 53,
    "consumptionL100Km": 2.3
   },
-  "registrations": 96,
+  "registrations": 121,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -408,50 +445,18 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.3,
+   "powerKw": 8.2,
    "weightKg": 134,
    "wheelbaseMm": 1320,
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 78,
+  "registrations": 91,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "brixton-tr-125-2020",
-  "brand": "Brixton",
-  "model": "TR 125",
-  "yearFrom": 2020,
-  "yearTo": 2022,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 10,
-   "weightKg": 140,
-   "wheelbaseMm": 1395,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 99,
-   "priceEur": 3804
-  },
-  "registrations": 12,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  }

@@ -14,6 +14,12 @@
    "priceEur": 5746
   },
   "registrations": 6,
+  "photo": {
+   "file": "yamaha-e01.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_E01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -67,15 +73,15 @@
    "tankL": 14,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
-   "topSpeedKmh": 233,
+   "topSpeedKmh": 215,
    "priceEur": 11799
   },
-  "registrations": 5301,
+  "registrations": 5971,
   "photo": {
    "file": "yamaha-mt09.webp",
-   "author": "Laitche",
+   "author": "Kuro202",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MT-09_Tracer,_photographed_in_Takurazaki,_October_2024_-_7956.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
   },
   "sources": [
    {
@@ -122,15 +128,21 @@
    "displacementCc": 890,
    "cylinders": 3,
    "powerKw": 87.5,
-   "weightKg": 193,
+   "weightKg": 194,
    "seatHeightMm": 825,
    "wheelbaseMm": 1430,
    "co2GKm": 116,
    "consumptionL100Km": 5,
-   "topSpeedKmh": 233,
+   "topSpeedKmh": 215,
    "priceEur": 13698
   },
-  "registrations": 2888,
+  "registrations": 3371,
+  "photo": {
+   "file": "yamaha-mt09sp.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09_SP.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -168,7 +180,13 @@
    "topSpeedKmh": 190,
    "priceEur": 16211
   },
-  "registrations": 48,
+  "registrations": 52,
+  "photo": {
+   "file": "yamaha-nikengt.webp",
+   "author": "Llann Wé²",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:W9749_Yamaha_Niken_GT_Landreau_Briace_ACAL2026_20260607_144458822PXL.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -201,6 +219,12 @@
    "priceEur": 4599
   },
   "registrations": 85,
+  "photo": {
+   "file": "yamaha-nmax155.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Yamaha_NMAX_155_ABS_(20200810)_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -234,7 +258,7 @@
    "topSpeedKmh": 84,
    "priceEur": 2705
   },
-  "registrations": 5582,
+  "registrations": 7338,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -264,16 +288,16 @@
   "specs": {
    "displacementCc": 689,
    "cylinders": 2,
-   "powerKw": 55,
+   "powerKw": 54,
    "weightKg": 220,
    "seatHeightMm": 890,
    "wheelbaseMm": 1595,
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 188,
+   "topSpeedKmh": 186,
    "priceEur": 14699
   },
-  "registrations": 2040,
+  "registrations": 2347,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -314,7 +338,7 @@
    "topSpeedKmh": 200,
    "priceEur": 10494
   },
-  "registrations": 4446,
+  "registrations": 4871,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -355,10 +379,10 @@
    "wheelbaseMm": 1495,
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
-   "topSpeedKmh": 200,
+   "topSpeedKmh": 188,
    "priceEur": 11199
   },
-  "registrations": 864,
+  "registrations": 1109,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -397,7 +421,7 @@
    "topSpeedKmh": 188,
    "priceEur": 12698
   },
-  "registrations": 792,
+  "registrations": 981,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -441,7 +465,13 @@
    "topSpeedKmh": 218,
    "priceEur": 13499
   },
-  "registrations": 1941,
+  "registrations": 2211,
+  "photo": {
+   "file": "yamaha-tracer9.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_9_2025_EICMA_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -494,7 +524,7 @@
    "topSpeedKmh": 218,
    "priceEur": 17299
   },
-  "registrations": 6421,
+  "registrations": 7237,
   "photo": {
    "file": "yamaha-tracer9gt.webp",
    "author": "Babounet",
@@ -533,13 +563,14 @@
    "finalDrive": "belt",
    "powerKw": 9,
    "weightKg": 168,
+   "seatHeightMm": 785,
    "wheelbaseMm": 1410,
    "co2GKm": 54,
    "consumptionL100Km": 2.3,
    "topSpeedKmh": 93,
    "priceEur": 6138
   },
-  "registrations": 2078,
+  "registrations": 2440,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -555,6 +586,11 @@
     "name": "Wikipedia (ja): ヤマハ・トリシティ",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AA%E3%82%B7%E3%83%86%E3%82%A3",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tricity-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -575,7 +611,7 @@
    "co2GKm": 77,
    "consumptionL100Km": 3.3
   },
-  "registrations": 5592,
+  "registrations": 6696,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -609,7 +645,7 @@
    "topSpeedKmh": 104,
    "priceEur": 5498
   },
-  "registrations": 510,
+  "registrations": 785,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -633,22 +669,22 @@
   "brand": "Yamaha",
   "model": "XMAX 125",
   "yearFrom": 2021,
-  "yearTo": 2021,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 10.5,
-   "weightKg": 166,
+   "powerKw": 9,
+   "weightKg": 167,
    "seatHeightMm": 800,
    "wheelbaseMm": 1570,
    "co2GKm": 56,
    "consumptionL100Km": 2.4,
-   "topSpeedKmh": 110,
+   "topSpeedKmh": 99,
    "priceEur": 5406
   },
-  "registrations": 3429,
+  "registrations": 23982,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -663,45 +699,6 @@
    {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/yamaha/xmax-125-2021",
-    "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "yamaha-xmax-125-2022",
-  "brand": "Yamaha",
-  "model": "XMAX 125",
-  "yearFrom": 2022,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 9,
-   "weightKg": 167,
-   "seatHeightMm": 800,
-   "wheelbaseMm": 1570,
-   "co2GKm": 56,
-   "consumptionL100Km": 2.4,
-   "topSpeedKmh": 99,
-   "priceEur": 4844
-  },
-  "registrations": 15962,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/yamaha/xmax-125",
     "license": "Cita con enlace"
    }
   ]
@@ -726,7 +723,7 @@
    "topSpeedKmh": 116,
    "priceEur": 4699
   },
-  "registrations": 2366,
+  "registrations": 2877,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -767,10 +764,16 @@
    "tankL": 14,
    "co2GKm": 116,
    "consumptionL100Km": 5,
-   "topSpeedKmh": 234,
+   "topSpeedKmh": 215,
    "priceEur": 12698
   },
-  "registrations": 722,
+  "registrations": 835,
+  "photo": {
+   "file": "yamaha-xsr900.webp",
+   "author": "O1dm0n",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Yamaha_XSR900.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -807,13 +810,20 @@
    "cylinders": 3,
    "powerKw": 87.5,
    "weightKg": 200,
+   "seatHeightMm": 835,
    "wheelbaseMm": 1500,
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 235,
    "priceEur": 14699
   },
-  "registrations": 293,
+  "registrations": 369,
+  "photo": {
+   "file": "yamaha-xsr900gp.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XSR900_GP.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -824,6 +834,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/xsr900-gp",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -849,10 +864,16 @@
    "tankL": 13,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 216,
+   "topSpeedKmh": 211,
    "priceEur": 10699
   },
-  "registrations": 2277,
+  "registrations": 2579,
+  "photo": {
+   "file": "yamaha-yzfr7.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Yamaha_YZF-R7.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -907,7 +928,13 @@
    "topSpeedKmh": 248,
    "priceEur": 15199
   },
-  "registrations": 608,
+  "registrations": 788,
+  "photo": {
+   "file": "yamaha-yzfr9.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Yamaha_YZF-R9.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

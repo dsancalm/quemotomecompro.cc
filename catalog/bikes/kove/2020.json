@@ -15,7 +15,7 @@
    "co2GKm": 87,
    "consumptionL100Km": 3.8
   },
-  "registrations": 60,
+  "registrations": 78,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -44,7 +44,13 @@
    "topSpeedKmh": 170,
    "priceEur": 11699
   },
-  "registrations": 591,
+  "registrations": 725,
+  "photo": {
+   "file": "kove-450rally.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_450_Rally_EX_-_EICMA_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -79,7 +85,7 @@
    "co2GKm": 131,
    "consumptionL100Km": 5.7
   },
-  "registrations": 33,
+  "registrations": 40,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,7 +110,7 @@
    "co2GKm": 111,
    "consumptionL100Km": 4.8
   },
-  "registrations": 161,
+  "registrations": 221,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -184,7 +190,13 @@
    "topSpeedKmh": 210,
    "priceEur": 11999
   },
-  "registrations": 433,
+  "registrations": 705,
+  "photo": {
+   "file": "kove-800xgt.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_800X_GT.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -220,7 +232,7 @@
    "co2GKm": 108,
    "consumptionL100Km": 4.7
   },
-  "registrations": 1589,
+  "registrations": 2130,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -247,13 +259,20 @@
    "cylinders": 2,
    "powerKw": 69.5,
    "weightKg": 176,
+   "seatHeightMm": 895,
    "wheelbaseMm": 1545,
    "co2GKm": 108,
    "consumptionL100Km": 4.7,
    "topSpeedKmh": 180,
    "priceEur": 13449
   },
-  "registrations": 233,
+  "registrations": 420,
+  "photo": {
+   "file": "kove-800xrally.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_800X_Rally_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -264,6 +283,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kove/800x-rally",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -283,7 +307,7 @@
    "co2GKm": 52,
    "consumptionL100Km": 2.3
   },
-  "registrations": 147,
+  "registrations": 215,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

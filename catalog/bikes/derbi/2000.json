@@ -10,7 +10,7 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8,
+   "powerKw": 7.65,
    "weightKg": 121,
    "wheelbaseMm": 1340,
    "topSpeedKmh": 94,
@@ -123,9 +123,7 @@
    "cylinders": 1,
    "powerKw": 11,
    "weightKg": 122,
-   "wheelbaseMm": 1330,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2
+   "wheelbaseMm": 1330
   },
   "registrations": 28,
   "sources": [
@@ -154,11 +152,15 @@
    "powerKw": 35,
    "weightKg": 173,
    "wheelbaseMm": 1390,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
    "priceEur": 7998
   },
   "registrations": 17,
+  "photo": {
+   "file": "derbi-mulhacen659.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derbi_Mulhacen_659_Hot_Bob_2007.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -184,13 +186,19 @@
    "displacementCc": 124,
    "cylinders": 1,
    "cooling": "liquid",
-   "powerKw": 8.2,
+   "powerKw": 8,
    "weightKg": 118,
    "wheelbaseMm": 1420,
    "topSpeedKmh": 101,
    "priceEur": 4481
   },
   "registrations": 6,
+  "photo": {
+   "file": "derbi-sendasm125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Derbi_Senda_DRD_125_4T_4V_SM.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

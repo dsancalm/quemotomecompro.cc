@@ -19,7 +19,7 @@
    "topSpeedKmh": 169,
    "priceEur": 7699
   },
-  "registrations": 1366,
+  "registrations": 1623,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,7 +58,13 @@
    "topSpeedKmh": 158,
    "priceEur": 8199
   },
-  "registrations": 538,
+  "registrations": 752,
+  "photo": {
+   "file": "kawasaki-kle500.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -92,6 +98,12 @@
    "weightKg": 207,
    "seatHeightMm": 889
   },
+  "photo": {
+   "file": "kawasaki-klr650.webp",
+   "author": "Carsamar",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_black_Kawasaki_KLR_650.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Kawasaki KLR650",
@@ -124,7 +136,13 @@
    "topSpeedKmh": 249,
    "priceEur": 15799
   },
-  "registrations": 1469,
+  "registrations": 1554,
+  "photo": {
+   "file": "kawasaki-ninja1000sx.webp",
+   "author": "サフィル",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_1000SX_2020_SlantView.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -168,7 +186,7 @@
    "topSpeedKmh": 251,
    "priceEur": 18449
   },
-  "registrations": 366,
+  "registrations": 429,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -207,7 +225,13 @@
    "topSpeedKmh": 113,
    "priceEur": 5999
   },
-  "registrations": 136,
+  "registrations": 198,
+  "photo": {
+   "file": "kawasaki-ninja125.webp",
+   "author": "Moto Argento",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_ninja_125.png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -249,7 +273,13 @@
    "topSpeedKmh": 179,
    "priceEur": 7449
   },
-  "registrations": 898,
+  "registrations": 1125,
+  "photo": {
+   "file": "kawasaki-ninja500.webp",
+   "author": "Nathan Bittinger from Rochester, NY, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kawasaki_Ninja_500R_front-right.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -293,7 +323,7 @@
    "topSpeedKmh": 193,
    "priceEur": 13995
   },
-  "registrations": 64,
+  "registrations": 71,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -327,7 +357,7 @@
    "topSpeedKmh": 99,
    "priceEur": 9768
   },
-  "registrations": 18,
+  "registrations": 19,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -360,6 +390,12 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "torqueNm": 21.2
+  },
+  "photo": {
+   "file": "kawasaki-ninjazx25r.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Kawasaki_Ninja_ZX-25R_ABS_SE_250_(20221105).jpg"
   },
   "sources": [
    {
@@ -394,7 +430,13 @@
    "topSpeedKmh": 228,
    "priceEur": 10399
   },
-  "registrations": 902,
+  "registrations": 1104,
+  "photo": {
+   "file": "kawasaki-ninjazx4r.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-4R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -444,13 +486,20 @@
    "finalDrive": "chain",
    "powerKw": 91,
    "weightKg": 198,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1400,
    "co2GKm": 145,
    "consumptionL100Km": 6.3,
    "topSpeedKmh": 234,
    "priceEur": 13399
   },
-  "registrations": 1442,
+  "registrations": 1803,
+  "photo": {
+   "file": "kawasaki-ninjazx6r.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -471,6 +520,11 @@
     "name": "Wikipedia (ja): カワサキ・ニンジャZX-6R",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BB%E3%83%8B%E3%83%B3%E3%82%B8%E3%83%A3ZX-6R",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/ninja-zx-6r-2026",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -491,10 +545,16 @@
    "wheelbaseMm": 1520,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
-   "topSpeedKmh": 234,
+   "topSpeedKmh": 226,
    "priceEur": 18149
   },
-  "registrations": 995,
+  "registrations": 1170,
+  "photo": {
+   "file": "kawasaki-versys1100.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_1100_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -514,10 +574,10 @@
   ]
  },
  {
-  "id": "kawasaki-w230-2024",
+  "id": "kawasaki-w230-2025",
   "brand": "Kawasaki",
   "model": "W230",
-  "yearFrom": 2024,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
@@ -538,7 +598,13 @@
    "topSpeedKmh": 113,
    "priceEur": 5999
   },
-  "registrations": 89,
+  "registrations": 101,
+  "photo": {
+   "file": "kawasaki-w230.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_W230_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -577,7 +643,13 @@
    "topSpeedKmh": 99,
    "priceEur": 9071
   },
-  "registrations": 34,
+  "registrations": 39,
+  "photo": {
+   "file": "kawasaki-ze1.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z_e-1_EV.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -609,13 +681,20 @@
    "cylinders": 4,
    "powerKw": 147.1,
    "weightKg": 239,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1460,
    "co2GKm": 139,
    "consumptionL100Km": 6,
    "topSpeedKmh": 267,
    "priceEur": 20248
   },
-  "registrations": 443,
+  "registrations": 452,
+  "photo": {
+   "file": "kawasaki-zh2.webp",
+   "author": "サフィル",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z_H2_Display.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -626,6 +705,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z-h2",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -649,7 +733,7 @@
    "topSpeedKmh": 247,
    "priceEur": 12899
   },
-  "registrations": 478,
+  "registrations": 604,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -689,7 +773,13 @@
    "topSpeedKmh": 113,
    "priceEur": 5499
   },
-  "registrations": 147,
+  "registrations": 221,
+  "photo": {
+   "file": "kawasaki-z125.webp",
+   "author": "Rikita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z125_pro.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -728,13 +818,20 @@
    "cooling": "liquid",
    "powerKw": 33.4,
    "weightKg": 168,
+   "seatHeightMm": 785,
    "wheelbaseMm": 1375,
    "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 175,
    "priceEur": 6849
   },
-  "registrations": 1173,
+  "registrations": 1479,
+  "photo": {
+   "file": "kawasaki-z500.webp",
+   "author": "Revvnramen",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z500_(ER500)_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -750,6 +847,11 @@
     "name": "Wikipedia (de): Kawasaki Z 500",
     "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_500",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z500",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -773,7 +875,13 @@
    "topSpeedKmh": 191,
    "priceEur": 8947
   },
-  "registrations": 1474,
+  "registrations": 1719,
+  "photo": {
+   "file": "kawasaki-z650rs.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650RS.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -803,7 +911,7 @@
   "specs": {
    "displacementCc": 451,
    "cylinders": 2,
-   "powerKw": 44.4,
+   "powerKw": 43.5,
    "weightKg": 212,
    "wheelbaseMm": 1540,
    "co2GKm": 92,
@@ -811,7 +919,7 @@
    "topSpeedKmh": 185,
    "priceEur": 11995
   },
-  "registrations": 81,
+  "registrations": 99,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

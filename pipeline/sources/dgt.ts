@@ -41,11 +41,16 @@ export async function listMonths(): Promise<Month[]> {
   }));
 }
 
+/** Un mes ocupa unos 60 MB; más de esto no es un fichero de la DGT. */
+const MAX_BYTES = 2 ** 30;
+
 /** Los ficheros de la DGT son un ZIP con una única entrada. */
 function unzipSingle(zip: Buffer): Buffer {
   const nameLength = zip.readUInt16LE(26);
   const extraLength = zip.readUInt16LE(28);
-  return inflateRawSync(zip.subarray(30 + nameLength + extraLength));
+  return inflateRawSync(zip.subarray(30 + nameLength + extraLength), {
+    maxOutputLength: MAX_BYTES,
+  });
 }
 
 export function parseVehicle(line: string, year: number): Vehicle | undefined {

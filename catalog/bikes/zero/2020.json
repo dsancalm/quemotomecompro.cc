@@ -1,5 +1,39 @@
 [
  {
+  "id": "zero-ds-2025",
+  "brand": "Zero",
+  "model": "DS",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "adventure",
+  "fuel": "electric",
+  "specs": {
+   "wheelbaseMm": 1525,
+   "rangeKm": 185,
+   "topSpeedKmh": 139,
+   "priceEur": 18400
+  },
+  "registrations": 94,
+  "photo": {
+   "file": "zero-ds.webp",
+   "author": "Muc10",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_DS_2011.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "zero-dsr-2024",
   "brand": "Zero",
   "model": "DSR",
@@ -13,7 +47,13 @@
    "topSpeedKmh": 150,
    "priceEur": 19890
   },
-  "registrations": 45,
+  "registrations": 50,
+  "photo": {
+   "file": "zero-dsr.webp",
+   "author": "Lmenut",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -41,7 +81,13 @@
    "topSpeedKmh": 180,
    "priceEur": 24300
   },
-  "registrations": 221,
+  "registrations": 233,
+  "photo": {
+   "file": "zero-dsrx.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR-X_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -69,7 +115,7 @@
    "topSpeedKmh": 132,
    "priceEur": 14000
   },
-  "registrations": 61,
+  "registrations": 70,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -97,7 +143,7 @@
    "topSpeedKmh": 99,
    "priceEur": 5400
   },
-  "registrations": 110,
+  "registrations": 124,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -125,7 +171,7 @@
    "topSpeedKmh": 200,
    "priceEur": 24140
   },
-  "registrations": 136,
+  "registrations": 145,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -152,7 +198,7 @@
    "topSpeedKmh": 85,
    "priceEur": 6915
   },
-  "registrations": 40,
+  "registrations": 47,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

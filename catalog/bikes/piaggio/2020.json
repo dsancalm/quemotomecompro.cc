@@ -15,7 +15,13 @@
    "topSpeedKmh": 60,
    "priceEur": 3299
   },
-  "registrations": 299,
+  "registrations": 385,
+  "photo": {
+   "file": "piaggio-1.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_1_Active_2022.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -40,10 +46,10 @@
   ]
  },
  {
-  "id": "piaggio-beverly-300-2021",
+  "id": "piaggio-beverly-300-2022",
   "brand": "Piaggio",
   "model": "Beverly 300",
-  "yearFrom": 2021,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "scooter",
   "fuel": "gasoline",
@@ -57,9 +63,9 @@
    "co2GKm": 77,
    "consumptionL100Km": 3.3,
    "topSpeedKmh": 127,
-   "priceEur": 6089
+   "priceEur": 5999
   },
-  "registrations": 1350,
+  "registrations": 1062,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -97,7 +103,13 @@
    "topSpeedKmh": 129,
    "priceEur": 6350
   },
-  "registrations": 117,
+  "registrations": 171,
+  "photo": {
+   "file": "piaggio-beverly310.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Beverly_S_310_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -122,7 +134,7 @@
   "specs": {
    "displacementCc": 399,
    "cylinders": 1,
-   "powerKw": 26.4,
+   "powerKw": 26,
    "weightKg": 195,
    "seatHeightMm": 795,
    "wheelbaseMm": 1550,
@@ -131,7 +143,7 @@
    "topSpeedKmh": 139,
    "priceEur": 7199
   },
-  "registrations": 2312,
+  "registrations": 2577,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -169,7 +181,7 @@
    "topSpeedKmh": 90,
    "priceEur": 3199
   },
-  "registrations": 1132,
+  "registrations": 1514,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -203,7 +215,7 @@
    "topSpeedKmh": 99,
    "priceEur": 3899
   },
-  "registrations": 12093,
+  "registrations": 13619,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -223,39 +235,6 @@
   ]
  },
  {
-  "id": "piaggio-medley-125-2020-155cc",
-  "brand": "Piaggio",
-  "model": "Medley 125",
-  "yearFrom": 2020,
-  "yearTo": 2020,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 155,
-   "cylinders": 1,
-   "powerKw": 12.1,
-   "weightKg": 144,
-   "wheelbaseMm": 1395,
-   "co2GKm": 59,
-   "consumptionL100Km": 2.6,
-   "topSpeedKmh": 106,
-   "priceEur": 5361
-  },
-  "registrations": 16,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "piaggio-medley-150-2021",
   "brand": "Piaggio",
   "model": "Medley 150",
@@ -271,7 +250,7 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 68,
+  "registrations": 75,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -299,7 +278,7 @@
    "topSpeedKmh": 114,
    "priceEur": 4199
   },
-  "registrations": 163,
+  "registrations": 203,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -330,7 +309,13 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 528,
+  "registrations": 698,
+  "photo": {
+   "file": "piaggio-mp3310.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MP3_310_Sport.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -354,14 +339,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 399,
-   "powerKw": 26.4,
+   "powerKw": 26,
    "weightKg": 260,
    "seatHeightMm": 790,
    "wheelbaseMm": 1580,
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 1085,
+  "registrations": 1341,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -385,14 +370,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 530,
-   "powerKw": 33,
+   "powerKw": 32.5,
    "weightKg": 280,
    "seatHeightMm": 790,
    "wheelbaseMm": 1550,
    "co2GKm": 93,
    "consumptionL100Km": 4
   },
-  "registrations": 1368,
+  "registrations": 1628,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -430,7 +415,13 @@
    "topSpeedKmh": 74,
    "priceEur": 7445
   },
-  "registrations": 87,
+  "registrations": 193,
+  "photo": {
+   "file": "piaggio-mymoover125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_MyMoover_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

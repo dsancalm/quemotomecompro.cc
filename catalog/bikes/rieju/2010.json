@@ -16,7 +16,7 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 1085,
+  "registrations": 1224,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -43,9 +43,7 @@
    "powerKw": 11,
    "weightKg": 160,
    "seatHeightMm": 800,
-   "wheelbaseMm": 1410,
-   "co2GKm": 40,
-   "consumptionL100Km": 1.7
+   "wheelbaseMm": 1410
   },
   "registrations": 377,
   "sources": [
@@ -98,43 +96,20 @@
   "brand": "Rieju",
   "model": "Marathon 125",
   "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 11,
-   "weightKg": 110,
-   "wheelbaseMm": 1405
-  },
-  "registrations": 997,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "rieju-marathon-125-2017",
-  "brand": "Rieju",
-  "model": "Marathon 125",
-  "yearFrom": 2017,
   "yearTo": 2017,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 9.9,
+   "powerKw": 7.8,
    "weightKg": 110,
    "wheelbaseMm": 1405,
    "co2GKm": 50,
    "consumptionL100Km": 2.2,
    "priceEur": 5500
   },
-  "registrations": 212,
+  "registrations": 1209,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -178,19 +153,18 @@
   "brand": "Rieju",
   "model": "Marathon 125 AC",
   "yearFrom": 2017,
-  "yearTo": 2017,
+  "yearTo": 2021,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 6.5,
-   "weightKg": 105,
+   "weightKg": 110,
    "seatHeightMm": 890,
    "wheelbaseMm": 1380,
    "co2GKm": 58,
    "consumptionL100Km": 2.5
   },
-  "registrations": 189,
+  "registrations": 510,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -201,31 +175,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/rieju/marathon-125-ac",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "rieju-marathon-125-ac-2018",
-  "brand": "Rieju",
-  "model": "Marathon 125 AC",
-  "yearFrom": 2018,
-  "yearTo": 2020,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 7,
-   "weightKg": 110,
-   "wheelbaseMm": 1380,
-   "co2GKm": 58,
-   "consumptionL100Km": 2.5
-  },
-  "registrations": 315,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -242,6 +191,12 @@
    "rangeKm": 36
   },
   "registrations": 30,
+  "photo": {
+   "file": "rieju-mius30.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Mius_3_0_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -286,7 +241,7 @@
    "wheelbaseMm": 1420,
    "rangeKm": 130
   },
-  "registrations": 2023,
+  "registrations": 2573,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -315,6 +270,12 @@
    "wheelbaseMm": 1335
   },
   "registrations": 15,
+  "photo": {
+   "file": "rieju-rs3125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_RS3_125_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -343,7 +304,7 @@
    "topSpeedKmh": 99,
    "priceEur": 2599
   },
-  "registrations": 495,
+  "registrations": 499,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -367,18 +328,22 @@
   "brand": "Rieju",
   "model": "Tango 125",
   "yearFrom": 2014,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "powerKw": 8.5,
    "weightKg": 106,
-   "wheelbaseMm": 1305,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2
+   "wheelbaseMm": 1305
   },
-  "registrations": 630,
+  "registrations": 425,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -388,27 +353,38 @@
   ]
  },
  {
-  "id": "rieju-tango-125-2018",
+  "id": "rieju-tango-125-2017",
   "brand": "Rieju",
   "model": "Tango 125",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2018,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 6.3,
    "weightKg": 106,
+   "seatHeightMm": 830,
    "wheelbaseMm": 1330,
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 157,
+  "registrations": 362,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/rieju/tango-125-2018",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -429,6 +405,12 @@
    "consumptionL100Km": 2.3
   },
   "registrations": 150,
+  "photo": {
+   "file": "rieju-tango125.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Tango_125_2015.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -442,38 +424,15 @@
   "brand": "Rieju",
   "model": "Tango 250",
   "yearFrom": 2014,
-  "yearTo": 2017,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 223,
-   "weightKg": 114,
-   "wheelbaseMm": 1305
-  },
-  "registrations": 172,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "rieju-tango-250-2018",
-  "brand": "Rieju",
-  "model": "Tango 250",
-  "yearFrom": 2018,
   "yearTo": 2018,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 223,
-   "powerKw": 11.9,
    "weightKg": 114,
    "wheelbaseMm": 1305
   },
-  "registrations": 5,
+  "registrations": 177,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

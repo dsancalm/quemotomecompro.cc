@@ -16,10 +16,16 @@
    "wheelbaseMm": 1350,
    "co2GKm": 63,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 125,
+   "topSpeedKmh": 120,
    "priceEur": 5999
   },
-  "registrations": 616,
+  "registrations": 757,
+  "photo": {
+   "file": "aprilia-rs125.webp",
+   "author": "Bumper12",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Aprilia_RS125_GP_Replica.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -61,7 +67,13 @@
    "topSpeedKmh": 190,
    "priceEur": 7799
   },
-  "registrations": 454,
+  "registrations": 581,
+  "photo": {
+   "file": "aprilia-rs457.webp",
+   "author": "NicoWmann",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_457.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -105,7 +117,13 @@
    "topSpeedKmh": 230,
    "priceEur": 12999
   },
-  "registrations": 1853,
+  "registrations": 2013,
+  "photo": {
+   "file": "aprilia-rs660.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Aprilia_RS_660_in_Athens_on_10-30-2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -149,13 +167,20 @@
    "finalDrive": "chain",
    "powerKw": 77.2,
    "weightKg": 183,
+   "seatHeightMm": 820,
    "wheelbaseMm": 1370,
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 230,
    "priceEur": 13199
   },
-  "registrations": 410,
+  "registrations": 559,
+  "photo": {
+   "file": "aprilia-rs660.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Aprilia_RS_660_in_Athens_on_10-30-2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -176,6 +201,11 @@
     "name": "Wikipedia (fr): Aprilia RS 660",
     "url": "https://fr.wikipedia.org/wiki/Aprilia_RS_660",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/aprilia/rs-660",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -198,7 +228,7 @@
    "topSpeedKmh": 230,
    "priceEur": 15450
   },
-  "registrations": 113,
+  "registrations": 141,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -223,7 +253,7 @@
   "specs": {
    "displacementCc": 1099,
    "cylinders": 4,
-   "powerKw": 161.8,
+   "powerKw": 159.5,
    "weightKg": 202,
    "wheelbaseMm": 1435,
    "co2GKm": 160,
@@ -231,7 +261,13 @@
    "topSpeedKmh": 305,
    "priceEur": 22699
   },
-  "registrations": 174,
+  "registrations": 207,
+  "photo": {
+   "file": "aprilia-rsv4.webp",
+   "author": "Kawasaki ninja 400",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Aprilia_RSV4_1100.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -256,7 +292,7 @@
   "specs": {
    "displacementCc": 1099,
    "cylinders": 4,
-   "powerKw": 161.8,
+   "powerKw": 159.5,
    "weightKg": 202,
    "wheelbaseMm": 1435,
    "co2GKm": 160,
@@ -264,7 +300,13 @@
    "topSpeedKmh": 305,
    "priceEur": 27999
   },
-  "registrations": 145,
+  "registrations": 169,
+  "photo": {
+   "file": "aprilia-rsv4factory.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RSV4_Factory_-_EICMA_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -298,7 +340,7 @@
    "topSpeedKmh": 99,
    "priceEur": 4399
   },
-  "registrations": 6188,
+  "registrations": 8044,
   "photo": {
    "file": "aprilia-srgt125.webp",
    "author": "Corvettec6r",
@@ -343,7 +385,13 @@
    "topSpeedKmh": 114,
    "priceEur": 4699
   },
-  "registrations": 883,
+  "registrations": 958,
+  "photo": {
+   "file": "aprilia-srgt200.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Aprilia_SR_GT_200_Sport.png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -382,7 +430,13 @@
    "topSpeedKmh": 139,
    "priceEur": 7550
   },
-  "registrations": 367,
+  "registrations": 450,
+  "photo": {
+   "file": "aprilia-srgt400.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_SR_GT_400_Brno_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -411,6 +465,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49
+  },
+  "photo": {
+   "file": "aprilia-sxr.webp",
+   "author": "Sporty76",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_SXR_50_2023.jpg"
   },
   "sources": [
    {
@@ -446,7 +506,13 @@
    "topSpeedKmh": 190,
    "priceEur": 13549
   },
-  "registrations": 1345,
+  "registrations": 1516,
+  "photo": {
+   "file": "aprilia-tuareg660.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuareg_660_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -489,7 +555,13 @@
    "topSpeedKmh": 190,
    "priceEur": 15450
   },
-  "registrations": 125,
+  "registrations": 154,
+  "photo": {
+   "file": "aprilia-tuareg660rally.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuareg_Rally_660_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -522,7 +594,13 @@
    "topSpeedKmh": 180,
    "priceEur": 7199
   },
-  "registrations": 117,
+  "registrations": 162,
+  "photo": {
+   "file": "aprilia-tuono457.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuono_457_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -558,7 +636,7 @@
    "topSpeedKmh": 215,
    "priceEur": 11899
   },
-  "registrations": 336,
+  "registrations": 350,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -582,7 +660,7 @@
   "brand": "Aprilia",
   "model": "Tuono 660 Factory",
   "yearFrom": 2022,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -596,7 +674,13 @@
    "topSpeedKmh": 230,
    "priceEur": 12499
   },
-  "registrations": 150,
+  "registrations": 197,
+  "photo": {
+   "file": "aprilia-tuono660factory.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuono_660_Factory.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -611,10 +695,10 @@
   ]
  },
  {
-  "id": "aprilia-tuono-660-factory-2025",
+  "id": "aprilia-tuono-660-factory-2026",
   "brand": "Aprilia",
   "model": "Tuono 660 Factory",
-  "yearFrom": 2025,
+  "yearFrom": 2026,
   "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
@@ -624,12 +708,18 @@
    "powerKw": 77.2,
    "weightKg": 181,
    "wheelbaseMm": 1370,
-   "co2GKm": 116,
-   "consumptionL100Km": 5,
+   "co2GKm": 110,
+   "consumptionL100Km": 4.8,
    "topSpeedKmh": 230,
-   "priceEur": 12499
+   "priceEur": 14450
   },
-  "registrations": 50,
+  "registrations": 26,
+  "photo": {
+   "file": "aprilia-tuono660factory.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Tuono_660_Factory.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

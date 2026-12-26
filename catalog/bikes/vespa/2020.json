@@ -19,7 +19,13 @@
    "topSpeedKmh": 98,
    "priceEur": 6399
   },
-  "registrations": 3088,
+  "registrations": 3692,
+  "photo": {
+   "file": "vespa-gts125.webp",
+   "author": "Carabo Spain",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTS_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,27 +45,41 @@
   ]
  },
  {
-  "id": "vespa-gts-2024",
+  "id": "vespa-gts-2026",
   "brand": "Vespa",
   "model": "GTS",
-  "yearFrom": 2024,
-  "yearTo": 2024,
+  "yearFrom": 2026,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cylinders": 1,
    "powerKw": 17.5,
    "weightKg": 163,
    "wheelbaseMm": 1380,
    "co2GKm": 75,
-   "consumptionL100Km": 3.3
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 123,
+   "priceEur": 7599
   },
-  "registrations": 631,
+  "registrations": 29,
+  "photo": {
+   "file": "vespa-gts.webp",
+   "author": "Aethonatic",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS_(WR23_DVC)_-_21_June_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -83,7 +103,13 @@
    "topSpeedKmh": 127,
    "priceEur": 7850
   },
-  "registrations": 1125,
+  "registrations": 1386,
+  "photo": {
+   "file": "vespa-gts310.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTS_310_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -121,7 +147,13 @@
    "topSpeedKmh": 120,
    "priceEur": 7799
   },
-  "registrations": 194,
+  "registrations": 199,
+  "photo": {
+   "file": "vespa-gtv.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTV_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -154,7 +186,13 @@
    "topSpeedKmh": 125,
    "priceEur": 8099
   },
-  "registrations": 136,
+  "registrations": 169,
+  "photo": {
+   "file": "vespa-gtv.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTV_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -181,13 +219,14 @@
    "cylinders": 1,
    "powerKw": 8.1,
    "weightKg": 132,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1340,
    "co2GKm": 60,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 91,
    "priceEur": 5399
   },
-  "registrations": 1918,
+  "registrations": 2845,
   "photo": {
    "file": "vespa-primavera125.webp",
    "author": "GT1976",
@@ -204,6 +243,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/vespa/primavera-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -221,7 +265,7 @@
    "topSpeedKmh": 67,
    "priceEur": 8800
   },
-  "registrations": 9,
+  "registrations": 11,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

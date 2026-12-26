@@ -19,7 +19,13 @@
    "topSpeedKmh": 99,
    "priceEur": 5256
   },
-  "registrations": 412,
+  "registrations": 414,
+  "photo": {
+   "file": "rieju-aventura125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,7 +64,13 @@
    "topSpeedKmh": 110,
    "priceEur": 9451
   },
-  "registrations": 444,
+  "registrations": 491,
+  "photo": {
+   "file": "rieju-aventura500.webp",
+   "author": "ADVrache155",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_500.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -92,7 +104,7 @@
    "co2GKm": 75,
    "consumptionL100Km": 3.3
   },
-  "registrations": 38,
+  "registrations": 46,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -116,7 +128,13 @@
    "co2GKm": 90,
    "consumptionL100Km": 3.9
   },
-  "registrations": 32,
+  "registrations": 48,
+  "photo": {
+   "file": "rieju-coaster407.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Coaster_407.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -137,7 +155,7 @@
    "wheelbaseMm": 1308,
    "rangeKm": 60
   },
-  "registrations": 67,
+  "registrations": 69,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -157,7 +175,6 @@
   "specs": {
    "displacementCc": 199,
    "cylinders": 1,
-   "powerKw": 5.7,
    "weightKg": 120,
    "wheelbaseMm": 1475,
    "co2GKm": 80,
@@ -165,7 +182,13 @@
    "topSpeedKmh": 69,
    "priceEur": 9457
   },
-  "registrations": 5,
+  "registrations": 7,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -180,10 +203,10 @@
   ]
  },
  {
-  "id": "rieju-mr-2023",
+  "id": "rieju-mr-2024",
   "brand": "Rieju",
   "model": "MR",
-  "yearFrom": 2023,
+  "yearFrom": 2024,
   "yearTo": 2025,
   "category": "enduro",
   "fuel": "gasoline",
@@ -197,7 +220,51 @@
    "topSpeedKmh": 81,
    "priceEur": 9849
   },
-  "registrations": 29,
+  "registrations": 17,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "rieju-mr-2025",
+  "brand": "Rieju",
+  "model": "MR",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 293,
+   "cylinders": 1,
+   "weightKg": 120,
+   "wheelbaseMm": 1475,
+   "co2GKm": 87,
+   "consumptionL100Km": 3.8,
+   "topSpeedKmh": 83,
+   "priceEur": 9949
+  },
+  "registrations": 50,
+  "photo": {
+   "file": "rieju-mr.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -216,7 +283,7 @@
   "brand": "Rieju",
   "model": "MR 250",
   "yearFrom": 2020,
-  "yearTo": 2022,
+  "yearTo": 2023,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -226,7 +293,7 @@
    "co2GKm": 88,
    "consumptionL100Km": 3.8
   },
-  "registrations": 20,
+  "registrations": 39,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -254,6 +321,12 @@
    "priceEur": 7937
   },
   "registrations": 80,
+  "photo": {
+   "file": "rieju-mr300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR_300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -272,7 +345,7 @@
   "brand": "Rieju",
   "model": "MR 300",
   "yearFrom": 2021,
-  "yearTo": 2025,
+  "yearTo": 2024,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -286,7 +359,13 @@
    "topSpeedKmh": 83,
    "priceEur": 9951
   },
-  "registrations": 766,
+  "registrations": 820,
+  "photo": {
+   "file": "rieju-mr300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_MR_300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -325,7 +404,13 @@
    "topSpeedKmh": 110,
    "priceEur": 3974
   },
-  "registrations": 598,
+  "registrations": 906,
+  "photo": {
+   "file": "rieju-nkd125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_NKD_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -359,7 +444,13 @@
    "co2GKm": 50,
    "consumptionL100Km": 2.2
   },
-  "registrations": 12,
+  "registrations": 13,
+  "photo": {
+   "file": "rieju-nkx125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_NKX_125_concept.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -387,7 +478,13 @@
    "topSpeedKmh": 128,
    "priceEur": 5374
   },
-  "registrations": 1357,
+  "registrations": 2405,
+  "photo": {
+   "file": "rieju-rally307.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Aventura_Rally_307.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -402,10 +499,10 @@
   ]
  },
  {
-  "id": "rieju-ray-7-7-2026",
+  "id": "rieju-ray-7-7-2025",
   "brand": "Rieju",
   "model": "Ray 7.7",
-  "yearFrom": 2026,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
@@ -413,7 +510,7 @@
    "wheelbaseMm": 1452,
    "rangeKm": 154
   },
-  "registrations": 5,
+  "registrations": 31,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -438,7 +535,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 48,
+  "registrations": 67,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -463,7 +560,13 @@
    "co2GKm": 85,
    "consumptionL100Km": 3.7
   },
-  "registrations": 58,
+  "registrations": 84,
+  "photo": {
+   "file": "rieju-xover357.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_X-Over_357_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -488,7 +591,13 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2
   },
-  "registrations": 40,
+  "registrations": 52,
+  "photo": {
+   "file": "rieju-xplora557.webp",
+   "author": "ADVrache155",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Xplora_557.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -513,7 +622,7 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2
   },
-  "registrations": 21,
+  "registrations": 28,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -538,7 +647,13 @@
    "co2GKm": 111,
    "consumptionL100Km": 4.8
   },
-  "registrations": 83,
+  "registrations": 120,
+  "photo": {
+   "file": "rieju-xplora707.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rieju_Xplora_707_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -563,7 +678,7 @@
    "co2GKm": 111,
    "consumptionL100Km": 4.8
   },
-  "registrations": 25,
+  "registrations": 54,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

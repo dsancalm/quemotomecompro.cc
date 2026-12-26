@@ -10,7 +10,7 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8.5,
+   "powerKw": 8.3,
    "weightKg": 153,
    "wheelbaseMm": 1405,
    "co2GKm": 67,
@@ -18,7 +18,7 @@
    "topSpeedKmh": 93,
    "priceEur": 10800
   },
-  "registrations": 154,
+  "registrations": 163,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -43,16 +43,48 @@
   "specs": {
    "wheelbaseMm": 1350,
    "rangeKm": 80,
-   "topSpeedKmh": 70,
+   "topSpeedKmh": 67,
    "priceEur": 6689
   },
-  "registrations": 156,
+  "registrations": 172,
+  "photo": {
+   "file": "vespa-elettrica.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Elettrica_Concept_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
    },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-gt-2010",
+  "brand": "Vespa",
+  "model": "GT",
+  "yearFrom": 2010,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 11,
+   "weightKg": 149,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 101,
+   "priceEur": 4599
+  },
+  "registrations": 4,
+  "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -72,11 +104,15 @@
    "displacementCc": 124,
    "powerKw": 11,
    "weightKg": 158,
-   "wheelbaseMm": 1370,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2
+   "wheelbaseMm": 1370
   },
   "registrations": 699,
+  "photo": {
+   "file": "vespa-gts125.webp",
+   "author": "Carabo Spain",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTS_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -90,39 +126,6 @@
   "brand": "Vespa",
   "model": "GTS 125",
   "yearFrom": 2017,
-  "yearTo": 2017,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "powerKw": 11,
-   "weightKg": 147,
-   "wheelbaseMm": 1380,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6,
-   "topSpeedKmh": 95,
-   "priceEur": 5339
-  },
-  "registrations": 528,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "vespa-gts-125-2018",
-  "brand": "Vespa",
-  "model": "GTS 125",
-  "yearFrom": 2018,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -135,9 +138,15 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 95,
-   "priceEur": 5169
+   "priceEur": 5299
   },
-  "registrations": 1913,
+  "registrations": 2441,
+  "photo": {
+   "file": "vespa-gts125.webp",
+   "author": "Carabo Spain",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_GTS_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -152,11 +161,42 @@
   ]
  },
  {
+  "id": "vespa-gts-2012",
+  "brand": "Vespa",
+  "model": "GTS",
+  "yearFrom": 2012,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 244,
+   "cylinders": 1,
+   "powerKw": 16,
+   "weightKg": 153,
+   "wheelbaseMm": 1370,
+   "priceEur": 5099
+  },
+  "registrations": 9,
+  "photo": {
+   "file": "vespa-gts.webp",
+   "author": "Aethonatic",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTS_(WR23_DVC)_-_21_June_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "vespa-gts-300-2019",
   "brand": "Vespa",
   "model": "GTS 300",
   "yearFrom": 2019,
-  "yearTo": 2026,
+  "yearTo": 2025,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -168,10 +208,10 @@
    "wheelbaseMm": 1380,
    "co2GKm": 74,
    "consumptionL100Km": 3.2,
-   "topSpeedKmh": 123,
+   "topSpeedKmh": 120,
    "priceEur": 6669
   },
-  "registrations": 4811,
+  "registrations": 5669,
   "photo": {
    "file": "vespa-gts300.webp",
    "author": "George E. Koronaios",
@@ -210,9 +250,17 @@
    "powerKw": 8.5,
    "weightKg": 125,
    "wheelbaseMm": 1280,
+   "co2GKm": 60,
+   "consumptionL100Km": 2.6,
    "priceEur": 3859
   },
   "registrations": 70,
+  "photo": {
+   "file": "vespa-lx125.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_LX125_2006.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -237,11 +285,17 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8,
+   "powerKw": 7.9,
    "weightKg": 128,
    "wheelbaseMm": 1280
   },
   "registrations": 4,
+  "photo": {
+   "file": "vespa-lxv125.webp",
+   "author": "Oller Roller, Vespaforum.de",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_LXV_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -266,7 +320,7 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8.1,
+   "powerKw": 7.9,
    "weightKg": 126,
    "seatHeightMm": 790,
    "wheelbaseMm": 1340,
@@ -275,7 +329,7 @@
    "topSpeedKmh": 91,
    "priceEur": 4719
   },
-  "registrations": 16753,
+  "registrations": 17619,
   "photo": {
    "file": "vespa-primavera125.webp",
    "author": "GT1976",
@@ -348,40 +402,17 @@
    "wheelbaseMm": 1250
   },
   "registrations": 449,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "vespa-px-150-2014",
-  "brand": "Vespa",
-  "model": "PX 150",
-  "yearFrom": 2014,
-  "yearTo": 2014,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 150,
-   "cylinders": 1,
-   "powerKw": 6,
-   "weightKg": 113,
-   "wheelbaseMm": 1250
+  "photo": {
+   "file": "vespa-px125.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017-09-28_(667)_Vespa_PX_125_at_Bahnhof_Tullnerfeld,_Austria.jpg"
   },
-  "registrations": 4,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },
@@ -400,6 +431,12 @@
    "wheelbaseMm": 1250
   },
   "registrations": 94,
+  "photo": {
+   "file": "vespa-px150.webp",
+   "author": "pinkyracer",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX_150_2010.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -413,7 +450,7 @@
   "brand": "Vespa",
   "model": "S 125",
   "yearFrom": 2015,
-  "yearTo": 2019,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -421,11 +458,15 @@
    "cylinders": 1,
    "powerKw": 8.5,
    "weightKg": 125,
-   "wheelbaseMm": 1280,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2
+   "wheelbaseMm": 1280
   },
-  "registrations": 23,
+  "registrations": 16,
+  "photo": {
+   "file": "vespa-s125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -436,6 +477,35 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "vespa-s-125-2017",
+  "brand": "Vespa",
+  "model": "S 125",
+  "yearFrom": 2017,
+  "yearTo": 2019,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 7.9,
+   "weightKg": 125,
+   "wheelbaseMm": 1280
+  },
+  "registrations": 7,
+  "photo": {
+   "file": "vespa-s125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -459,6 +529,12 @@
    "priceEur": 6189
   },
   "registrations": 222,
+  "photo": {
+   "file": "vespa-seigiorni.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTV_Sei_Giorni.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -491,7 +567,13 @@
    "topSpeedKmh": 120,
    "priceEur": 6439
   },
-  "registrations": 269,
+  "registrations": 291,
+  "photo": {
+   "file": "vespa-seigiorni.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_GTV_Sei_Giorni.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -516,16 +598,22 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8.1,
+   "powerKw": 7.9,
    "weightKg": 126,
    "seatHeightMm": 790,
    "wheelbaseMm": 1340,
-   "co2GKm": 61,
+   "co2GKm": 60,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 91,
    "priceEur": 5199
   },
-  "registrations": 1734,
+  "registrations": 1835,
+  "photo": {
+   "file": "vespa-sprint125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -10,7 +10,7 @@
    "wheelbaseMm": 1560,
    "rangeKm": 76
   },
-  "registrations": 30,
+  "registrations": 34,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -54,7 +54,7 @@
    "wheelbaseMm": 1410,
    "rangeKm": 123
   },
-  "registrations": 21,
+  "registrations": 30,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +76,7 @@
    "topSpeedKmh": 100,
    "priceEur": 4990
   },
-  "registrations": 239,
+  "registrations": 273,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -101,7 +101,7 @@
    "wheelbaseMm": 1410,
    "rangeKm": 123
   },
-  "registrations": 33,
+  "registrations": 39,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -111,17 +111,17 @@
   ]
  },
  {
-  "id": "ebroh-smart-2023",
+  "id": "ebroh-smart-2022",
   "brand": "Ebroh",
   "model": "Smart",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1390,
    "rangeKm": 100
   },
-  "registrations": 6,
+  "registrations": 7,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -168,7 +168,7 @@
    "wheelbaseMm": 1345,
    "rangeKm": 117
   },
-  "registrations": 127,
+  "registrations": 153,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -254,7 +254,7 @@
   "brand": "Cagiva",
   "model": "Elefant 900",
   "yearFrom": 1990,
-  "yearTo": 1993,
+  "yearTo": 1992,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -264,13 +264,11 @@
    "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 227,
-   "dryWeightKg": 188,
-   "seatHeightMm": 896,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1570,
-   "tankL": 24,
    "topSpeedKmh": 185
   },
-  "registrations": 45,
+  "registrations": 31,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -290,10 +288,10 @@
   ]
  },
  {
-  "id": "cagiva-elefant-900-1994",
+  "id": "cagiva-elefant-900-1993",
   "brand": "Cagiva",
   "model": "Elefant 900",
-  "yearFrom": 1994,
+  "yearFrom": 1993,
   "yearTo": 1998,
   "category": "adventure",
   "fuel": "gasoline",
@@ -309,7 +307,7 @@
    "wheelbaseMm": 1560,
    "tankL": 24
   },
-  "registrations": 41,
+  "registrations": 55,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -341,6 +339,12 @@
    "wheelbaseMm": 1380
   },
   "registrations": 13,
+  "photo": {
+   "file": "cagiva-frecciac12.webp",
+   "author": "Klaus Nahr",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Freccia_C12R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -396,9 +400,15 @@
    "seatHeightMm": 760,
    "wheelbaseMm": 1380,
    "tankL": 14,
-   "topSpeedKmh": 164
+   "topSpeedKmh": 127
   },
   "registrations": 139,
+  "photo": {
+   "file": "cagiva-mito125.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995_Cagiva_Mito125_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -414,30 +424,6 @@
     "name": "Wikipedia (de): Cagiva Mito",
     "url": "https://de.wikipedia.org/wiki/Cagiva_Mito",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "cagiva-mito-125-1992",
-  "brand": "Cagiva",
-  "model": "Mito 125",
-  "yearFrom": 1992,
-  "yearTo": 1999,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 349,
-   "cylinders": 2,
-   "powerKw": 49,
-   "weightKg": 128,
-   "wheelbaseMm": 1380
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },

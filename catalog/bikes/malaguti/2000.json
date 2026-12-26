@@ -59,6 +59,12 @@
    "dryWeightKg": 162,
    "tankL": 9.2
   },
+  "photo": {
+   "file": "malaguti-password.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Password_250.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Malaguti Password",
@@ -78,7 +84,7 @@
   "specs": {
    "displacementCc": 459,
    "cylinders": 1,
-   "powerKw": 31,
+   "powerKw": 30,
    "weightKg": 230,
    "dryWeightKg": 204,
    "seatHeightMm": 760,
@@ -87,6 +93,12 @@
    "priceEur": 8950
   },
   "registrations": 9,
+  "photo": {
+   "file": "malaguti-spidermax.webp",
+   "author": "Laura Buononome",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Spidermax_500.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

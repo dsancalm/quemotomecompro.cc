@@ -21,7 +21,7 @@ export const others: ModelRules = {
     [/^ZT125-G1/, '125 G1', 'classic'],
     [/^G125/, '125 G', 'classic'],
     [/^ZT125-U1/, '125 U1', 'adventure'],
-    [/^(?:ZT125-U|U125)/, '125 U'],
+    [/^(?:ZT125-U|U125)/, '125 U', 'adventure'],
     [/^ZT125-Z2/, '125 Z2', 'naked'],
   ],
   Voge: [
@@ -129,7 +129,7 @@ export const others: ModelRules = {
     [/^RX3I EVO/, 'Montana XR3', 'adventure'],
     [/^ROCKSTER[- ]FLAT/, 'Rockster Flat 125', 'classic'],
     [/^ROCKSTER (125|410)/, 'Rockster $1', 'classic'],
-    [/^ZII/, 'ZII 125'],
+    [/^ZII/, 'ZII 125', 'naked'],
     [/^EIGHT MILE 125 LC/, 'Eight Mile 125 LC', 'classic'],
     [/^EIGHT MILE/, 'Eight Mile 125', 'classic'],
     [/^8 MILE 500 (STR|SCR)/, 'Eight Mile 500 $1', 'classic'],
@@ -628,7 +628,7 @@ export const others: ModelRules = {
     [/^XB ?(9|12) ?R\b/, 'Firebolt XB$1R', 'sport'],
     [/^FIREBOLT/, 'Firebolt', 'sport'],
     // Tipo común a la Firebolt y la Lightning.
-    [/^XB ?1$/, 'Firebolt / Lightning XB'],
+    [/^XB ?1$/, 'Firebolt / Lightning XB', 'naked'],
     [/^1125 ?(CR|R)/, '1125$1', 'sport'],
     [/^M ?2/, 'M2 Cyclone', 'naked'],
     [/^S ?1(?: ?W\b|.*WHITE)/, 'S1 White Lightning', 'naked'],

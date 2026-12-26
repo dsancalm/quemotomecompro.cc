@@ -4,16 +4,23 @@
   "brand": "Zero",
   "model": "DS",
   "yearFrom": 2011,
-  "yearTo": 2026,
+  "yearTo": 2024,
   "category": "adventure",
   "fuel": "electric",
   "specs": {
+   "seatHeightMm": 828,
    "wheelbaseMm": 1427,
    "rangeKm": 169,
-   "topSpeedKmh": 157,
+   "topSpeedKmh": 139,
    "priceEur": 16260
   },
-  "registrations": 481,
+  "registrations": 414,
+  "photo": {
+   "file": "zero-ds.webp",
+   "author": "Muc10",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_DS_2011.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -24,6 +31,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/zero-motorcycles/ds",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -41,7 +53,13 @@
    "topSpeedKmh": 163,
    "priceEur": 19110
   },
-  "registrations": 167,
+  "registrations": 168,
+  "photo": {
+   "file": "zero-dsr.webp",
+   "author": "Lmenut",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zero_Motorcycles_DSR_2018.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -69,7 +87,13 @@
    "topSpeedKmh": 137,
    "priceEur": 12700
   },
-  "registrations": 155,
+  "registrations": 164,
+  "photo": {
+   "file": "zero-fx.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:United_States_Army_Zero_FX_ZF_5.7_-_2022_STEM_Event.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -128,6 +152,12 @@
    "priceEur": 15360
   },
   "registrations": 20,
+  "photo": {
+   "file": "zero-s.webp",
+   "author": "CecilT77",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Zero_Motorcycles_Zero_S.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -159,11 +189,17 @@
    "dryWeightKg": 142,
    "seatHeightMm": 808,
    "wheelbaseMm": 1448,
-   "rangeKm": 200,
+   "rangeKm": 193,
    "topSpeedKmh": 139,
    "priceEur": 17330
   },
-  "registrations": 223,
+  "registrations": 247,
+  "photo": {
+   "file": "zero-s.webp",
+   "author": "CecilT77",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Zero_Motorcycles_Zero_S.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -215,10 +251,10 @@
   "specs": {
    "wheelbaseMm": 1450,
    "rangeKm": 152,
-   "topSpeedKmh": 169,
+   "topSpeedKmh": 163,
    "priceEur": 18590
   },
-  "registrations": 124,
+  "registrations": 129,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -246,7 +282,7 @@
    "topSpeedKmh": 200,
    "priceEur": 23380
   },
-  "registrations": 183,
+  "registrations": 185,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

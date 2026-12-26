@@ -37,7 +37,7 @@
   "brand": "Mash",
   "model": "Black Seven 125",
   "yearFrom": 2017,
-  "yearTo": 2022,
+  "yearTo": 2021,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -45,13 +45,20 @@
    "cylinders": 1,
    "powerKw": 8.5,
    "weightKg": 127,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1370,
    "co2GKm": 53,
    "consumptionL100Km": 2.3,
-   "topSpeedKmh": 101,
+   "topSpeedKmh": 95,
    "priceEur": 2895
   },
-  "registrations": 527,
+  "registrations": 524,
+  "photo": {
+   "file": "mash-blackseven125.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Black_Seven_125,_left_view.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,6 +69,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/mash/black-seven-125-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -98,10 +110,10 @@
   ]
  },
  {
-  "id": "mash-cafe-racer-125-2015",
+  "id": "mash-cafe-racer-125-2014",
   "brand": "Mash",
   "model": "Café Racer 125",
-  "yearFrom": 2015,
+  "yearFrom": 2014,
   "yearTo": 2016,
   "category": "classic",
   "fuel": "gasoline",
@@ -113,7 +125,7 @@
    "wheelbaseMm": 1350,
    "priceEur": 2995
   },
-  "registrations": 200,
+  "registrations": 205,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -177,6 +189,12 @@
    "priceEur": 3995
   },
   "registrations": 18,
+  "photo": {
+   "file": "mash-caferacer250.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Caf%C3%A9_Racer_250_Black_Edition.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -210,6 +228,12 @@
    "priceEur": 3195
   },
   "registrations": 33,
+  "photo": {
+   "file": "mash-dirttrack.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -241,6 +265,12 @@
    "priceEur": 4449
   },
   "registrations": 3,
+  "photo": {
+   "file": "mash-dirttrack.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -269,6 +299,12 @@
    "priceEur": 6549
   },
   "registrations": 15,
+  "photo": {
+   "file": "mash-dirttrack650.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_650_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -331,7 +367,13 @@
    "topSpeedKmh": 115,
    "priceEur": 4995
   },
-  "registrations": 416,
+  "registrations": 421,
+  "photo": {
+   "file": "mash-fivehundred.webp",
+   "author": "Nicholas Gemini",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Five_Hundred@Motodays_2017_03.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -397,6 +439,12 @@
    "wheelbaseMm": 1295
   },
   "registrations": 94,
+  "photo": {
+   "file": "mash-scrambler.webp",
+   "author": "Mash motociklai",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Scrambler_.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -419,12 +467,18 @@
    "powerKw": 20.4,
    "weightKg": 160,
    "wheelbaseMm": 1420,
-   "co2GKm": 95,
-   "consumptionL100Km": 4.1,
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
    "topSpeedKmh": 115,
    "priceEur": 5495
   },
   "registrations": 52,
+  "photo": {
+   "file": "mash-scrambler.webp",
+   "author": "Mash motociklai",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Scrambler_.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -479,7 +533,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.5,
+   "powerKw": 8.2,
    "weightKg": 127,
    "wheelbaseMm": 1340,
    "co2GKm": 53,
@@ -487,7 +541,7 @@
    "topSpeedKmh": 97,
    "priceEur": 2766
   },
-  "registrations": 260,
+  "registrations": 278,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -512,11 +566,9 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.5,
+   "powerKw": 8.3,
    "weightKg": 115,
    "wheelbaseMm": 1280,
-   "co2GKm": 53,
-   "consumptionL100Km": 2.3,
    "topSpeedKmh": 90,
    "priceEur": 2795
   },
@@ -642,6 +694,12 @@
    "priceEur": 5995
   },
   "registrations": 16,
+  "photo": {
+   "file": "mash-tt40.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_TT40_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -673,6 +731,12 @@
    "priceEur": 3895
   },
   "registrations": 74,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -705,6 +769,12 @@
    "priceEur": 3995
   },
   "registrations": 41,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -723,39 +793,6 @@
   "brand": "Mash",
   "model": "Two Fifty",
   "yearFrom": 2018,
-  "yearTo": 2018,
-  "category": "classic",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "cylinders": 1,
-   "powerKw": 14.1,
-   "weightKg": 141,
-   "wheelbaseMm": 1400,
-   "co2GKm": 50,
-   "consumptionL100Km": 2.2,
-   "topSpeedKmh": 115,
-   "priceEur": 4095
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "mash-two-fifty-2019",
-  "brand": "Mash",
-  "model": "Two Fifty",
-  "yearFrom": 2019,
   "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
@@ -767,10 +804,16 @@
    "wheelbaseMm": 1400,
    "co2GKm": 50,
    "consumptionL100Km": 2.2,
-   "topSpeedKmh": 115,
-   "priceEur": 4299
+   "topSpeedKmh": 110,
+   "priceEur": 4249
   },
-  "registrations": 41,
+  "registrations": 60,
+  "photo": {
+   "file": "mash-twofifty.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Two_Fifty.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

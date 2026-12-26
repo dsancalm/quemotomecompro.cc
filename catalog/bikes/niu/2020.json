@@ -11,7 +11,7 @@
    "wheelbaseMm": 1350,
    "rangeKm": 91
   },
-  "registrations": 89,
+  "registrations": 116,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -35,6 +35,12 @@
    "priceEur": 3699
   },
   "registrations": 15,
+  "photo": {
+   "file": "niu-fqix300.webp",
+   "author": "Globetrotter19",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Autofreier_Tag,_Niu_FQiX_150_und_300,_2026_L%C3%A1gym%C3%A1nyos.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -63,7 +69,7 @@
    "topSpeedKmh": 70,
    "priceEur": 4324
   },
-  "registrations": 1190,
+  "registrations": 1274,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -96,7 +102,7 @@
    "topSpeedKmh": 100,
    "priceEur": 4324
   },
-  "registrations": 131,
+  "registrations": 177,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -115,14 +121,14 @@
   "brand": "NIU",
   "model": "NQi GT Cargo",
   "yearFrom": 2020,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1280,
    "rangeKm": 120
   },
-  "registrations": 340,
+  "registrations": 347,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -140,12 +146,13 @@
   "category": "scooter",
   "fuel": "electric",
   "specs": {
+   "seatHeightMm": 810,
    "wheelbaseMm": 1325,
    "rangeKm": 88,
-   "topSpeedKmh": 80,
+   "topSpeedKmh": 70,
    "priceEur": 4324
   },
-  "registrations": 471,
+  "registrations": 542,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -156,6 +163,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/niu/nqi-gts-2026",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -171,7 +183,13 @@
    "wheelbaseMm": 1350,
    "rangeKm": 118
   },
-  "registrations": 33,
+  "registrations": 39,
+  "photo": {
+   "file": "niu-nqix300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Niu_NQIX300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -194,7 +212,7 @@
    "topSpeedKmh": 100,
    "priceEur": 4324
   },
-  "registrations": 127,
+  "registrations": 159,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -222,7 +240,13 @@
    "topSpeedKmh": 110,
    "priceEur": 4324
   },
-  "registrations": 82,
+  "registrations": 94,
+  "photo": {
+   "file": "niu-rqisport.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:NIU_RQi_Sport.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

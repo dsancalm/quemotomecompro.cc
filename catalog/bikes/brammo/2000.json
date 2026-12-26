@@ -13,6 +13,12 @@
    "dryWeightKg": 147,
    "seatHeightMm": 813
   },
+  "photo": {
+   "file": "brammo-enertia.webp",
+   "author": "Tommi Nummelin",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brammo_Enertia_in_Green.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Brammo Enertia",

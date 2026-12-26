@@ -32,9 +32,7 @@
    "displacementCc": 346,
    "powerKw": 19.8,
    "weightKg": 208,
-   "wheelbaseMm": 1560,
-   "co2GKm": 86,
-   "consumptionL100Km": 3.7
+   "wheelbaseMm": 1560
   },
   "registrations": 11,
   "sources": [
@@ -75,7 +73,7 @@
   "brand": "Quadro",
   "model": "Quadro4",
   "yearFrom": 2016,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -86,7 +84,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
-  "registrations": 8,
+  "registrations": 26,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -96,10 +94,10 @@
   ]
  },
  {
-  "id": "quadro-quadro4-2017",
+  "id": "quadro-quadro4-2018",
   "brand": "Quadro",
   "model": "Quadro4",
-  "yearFrom": 2017,
+  "yearFrom": 2018,
   "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
@@ -111,7 +109,7 @@
    "co2GKm": 105,
    "consumptionL100Km": 4.6
   },
-  "registrations": 39,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -125,7 +123,7 @@
   "brand": "Quadro",
   "model": "QV3",
   "yearFrom": 2018,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -136,7 +134,13 @@
    "co2GKm": 92,
    "consumptionL100Km": 4
   },
-  "registrations": 461,
+  "registrations": 470,
+  "photo": {
+   "file": "quadro-qv3.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Quadro_QV3.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -161,7 +165,7 @@
    "co2GKm": 122,
    "consumptionL100Km": 5.3
   },
-  "registrations": 146,
+  "registrations": 153,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

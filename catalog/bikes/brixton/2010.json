@@ -19,6 +19,12 @@
    "priceEur": 2922
   },
   "registrations": 891,
+  "photo": {
+   "file": "brixton-bx125.webp",
+   "author": "GT1976",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019-05-24_(100)_Brixton_125_BX_as_the_main_prize_at_the_Wei%C3%9Fenbachler_Feuerwehrfest_2019_in_Frankenfels_at_Figl_Car_Colors_in_Hofstetten-Gr%C3%BCnau.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,7 +68,7 @@
   "brand": "Brixton",
   "model": "BX 125 R",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -76,7 +82,7 @@
    "topSpeedKmh": 101,
    "priceEur": 2699
   },
-  "registrations": 223,
+  "registrations": 225,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -156,7 +162,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.2,
+   "powerKw": 8,
    "weightKg": 140,
    "wheelbaseMm": 1340,
    "co2GKm": 48,
@@ -176,7 +182,7 @@
   "brand": "Brixton",
   "model": "Demonio 125",
   "yearFrom": 2018,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -186,7 +192,7 @@
    "co2GKm": 60,
    "consumptionL100Km": 2.6
   },
-  "registrations": 29,
+  "registrations": 30,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -200,7 +206,7 @@
   "brand": "Brixton",
   "model": "Glanville 250 X",
   "yearFrom": 2019,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -211,7 +217,7 @@
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 55,
+  "registrations": 57,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -262,7 +268,7 @@
    "consumptionL100Km": 3.1,
    "priceEur": 4212
   },
-  "registrations": 61,
+  "registrations": 66,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -328,7 +334,7 @@
   "brand": "Brixton",
   "model": "TR 125",
   "yearFrom": 2017,
-  "yearTo": 2019,
+  "yearTo": 2017,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -338,12 +344,44 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 15,
+  "registrations": 7,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "brixton-tr-125-2018",
+  "brand": "Brixton",
+  "model": "TR 125",
+  "yearFrom": 2018,
+  "yearTo": 2022,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 10,
+   "weightKg": 140,
+   "wheelbaseMm": 1395,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
+   "topSpeedKmh": 99,
+   "priceEur": 3804
+  },
+  "registrations": 20,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -352,30 +390,6 @@
   "brand": "Brixton",
   "model": "TR 125 X",
   "yearFrom": 2017,
-  "yearTo": 2017,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 11,
-   "weightKg": 140,
-   "wheelbaseMm": 1420,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "brixton-tr-125-x-2018",
-  "brand": "Brixton",
-  "model": "TR 125 X",
-  "yearFrom": 2018,
   "yearTo": 2021,
   "fuel": "gasoline",
   "specs": {
@@ -386,7 +400,7 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 19,
+  "registrations": 25,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -432,30 +446,6 @@
   "brand": "Brixton",
   "model": "TW 125",
   "yearFrom": 2018,
-  "yearTo": 2018,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 8.6,
-   "weightKg": 138,
-   "wheelbaseMm": 1440,
-   "co2GKm": 44,
-   "consumptionL100Km": 1.9
-  },
-  "registrations": 15,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "brixton-tw-125-2019",
-  "brand": "Brixton",
-  "model": "TW 125",
-  "yearFrom": 2019,
   "yearTo": 2021,
   "fuel": "gasoline",
   "specs": {
@@ -466,7 +456,7 @@
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 125,
+  "registrations": 140,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

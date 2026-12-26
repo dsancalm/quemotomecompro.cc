@@ -13,6 +13,12 @@
    "torqueNm": 12.5,
    "weightKg": 137
   },
+  "photo": {
+   "file": "honda-cbtrigger.webp",
+   "author": "AntanO",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB_Trigger.JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda CB Trigger",
@@ -36,12 +42,18 @@
    "weightKg": 213,
    "seatHeightMm": 830,
    "wheelbaseMm": 1455,
-   "co2GKm": 140,
-   "consumptionL100Km": 6.1,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
    "topSpeedKmh": 230,
    "priceEur": 15498
   },
-  "registrations": 948,
+  "registrations": 987,
+  "photo": {
+   "file": "honda-cb1000r.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Honda_CB1000R_Black_Edition.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -87,6 +99,12 @@
    "priceEur": 12810
   },
   "registrations": 78,
+  "photo": {
+   "file": "honda-cb1100.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Honda_CB1100_left.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -260,6 +278,12 @@
    "priceEur": 4799
   },
   "registrations": 2574,
+  "photo": {
+   "file": "honda-cb125r.webp",
+   "author": "Luenibaer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB125R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -297,8 +321,7 @@
    "finalDrive": "chain",
    "torqueNm": 27.1,
    "weightKg": 158,
-   "seatHeightMm": 787,
-   "consumptionL100Km": 3
+   "seatHeightMm": 787
   },
   "sources": [
    {
@@ -322,7 +345,7 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 22.9,
-   "weightKg": 145,
+   "weightKg": 144,
    "seatHeightMm": 799,
    "wheelbaseMm": 1355,
    "tankL": 10,
@@ -331,7 +354,13 @@
    "topSpeedKmh": 142,
    "priceEur": 5599
   },
-  "registrations": 871,
+  "registrations": 942,
+  "photo": {
+   "file": "honda-cb300r.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Honda_CB300R.png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -371,10 +400,10 @@
    "tankL": 15.7,
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
-   "topSpeedKmh": 176,
+   "topSpeedKmh": 175,
    "priceEur": 6799
   },
-  "registrations": 7721,
+  "registrations": 8050,
   "photo": {
    "file": "honda-cb500f.webp",
    "author": "Chanokchon",
@@ -432,7 +461,7 @@
    "topSpeedKmh": 175,
    "priceEur": 7499
   },
-  "registrations": 12050,
+  "registrations": 12878,
   "photo": {
    "file": "honda-cb500x.webp",
    "author": "Blacktav",
@@ -471,16 +500,22 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 66,
+   "powerKw": 64,
    "weightKg": 208,
    "seatHeightMm": 810,
    "wheelbaseMm": 1450,
    "co2GKm": 109,
    "consumptionL100Km": 4.7,
-   "topSpeedKmh": 197,
+   "topSpeedKmh": 195,
    "priceEur": 7999
   },
   "registrations": 2369,
+  "photo": {
+   "file": "honda-cb650f.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Honda_CB650F_ABS_(20150604).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -516,10 +551,10 @@
    "wheelbaseMm": 1450,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
-   "topSpeedKmh": 197,
+   "topSpeedKmh": 192,
    "priceEur": 9399
   },
-  "registrations": 11468,
+  "registrations": 12963,
   "photo": {
    "file": "honda-cb650r.webp",
    "author": "Chanokchon",
@@ -562,12 +597,16 @@
    "weightKg": 245,
    "seatHeightMm": 795,
    "wheelbaseMm": 1500,
-   "co2GKm": 127,
-   "consumptionL100Km": 5.5,
    "topSpeedKmh": 230,
    "priceEur": 12249
   },
   "registrations": 358,
+  "photo": {
+   "file": "honda-cbf1000f.webp",
+   "author": "Stiopa",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBF_1000-fot.1.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -588,54 +627,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/honda/cbf1000-f",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "honda-cbr1000rr-fireblade-2014",
-  "brand": "Honda",
-  "model": "CBR1000RR Fireblade",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 999,
-   "cylinders": 4,
-   "engineLayout": "inline",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 133,
-   "weightKg": 211,
-   "seatHeightMm": 820,
-   "wheelbaseMm": 1410,
-   "tankL": 17.7,
-   "co2GKm": 133,
-   "consumptionL100Km": 5.8,
-   "topSpeedKmh": 293,
-   "priceEur": 17997
-  },
-  "registrations": 61,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda CBR1000RR",
-    "url": "https://en.wikipedia.org/wiki/Honda_CBR1000RR",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (ja): ホンダ・CBR1000RR",
-    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBCBR1000RR",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -664,6 +655,12 @@
    "priceEur": 22497
   },
   "registrations": 191,
+  "photo": {
+   "file": "honda-cbr1000rrfireblade.webp",
+   "author": "Pittigrilli",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_1000_RR_Fireblade,_c._2005_model.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -701,12 +698,16 @@
    "powerKw": 133,
    "weightKg": 210,
    "wheelbaseMm": 1410,
-   "co2GKm": 133,
-   "consumptionL100Km": 5.8,
    "topSpeedKmh": 293,
    "priceEur": 20498
   },
   "registrations": 37,
+  "photo": {
+   "file": "honda-cbr1000rrfirebladesp.webp",
+   "author": "Wilzz99",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR1000RR_Fireblade_SP_-_Jakarta_Fair_2016_-_June_21_2016.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -740,6 +741,12 @@
    "priceEur": 27899
   },
   "registrations": 115,
+  "photo": {
+   "file": "honda-cbr1000rrfirebladesp.webp",
+   "author": "Wilzz99",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR1000RR_Fireblade_SP_-_Jakarta_Fair_2016_-_June_21_2016.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -805,12 +812,16 @@
    "seatHeightMm": 793,
    "wheelbaseMm": 1310,
    "tankL": 13,
-   "co2GKm": 30,
-   "consumptionL100Km": 1.3,
    "topSpeedKmh": 110,
    "priceEur": 3598
   },
   "registrations": 735,
+  "photo": {
+   "file": "honda-cbr125r.webp",
+   "author": "Eddiehimself at English Wikipedia",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Honda_CBR125R.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -858,11 +869,16 @@
    "seatHeightMm": 780,
    "wheelbaseMm": 1370,
    "tankL": 13,
-   "consumptionL100Km": 4.1,
    "topSpeedKmh": 140,
    "priceEur": 4790
   },
   "registrations": 130,
+  "photo": {
+   "file": "honda-cbr250r.webp",
+   "author": "Thomas T. from citizen of Earth",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Honda_CBR250R_black_left_Motosalon.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -902,6 +918,12 @@
   "specs": {
    "displacementCc": 293.52
   },
+  "photo": {
+   "file": "honda-cbr250r.webp",
+   "author": "Thomas T. from citizen of Earth",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Honda_CBR250R_black_left_Motosalon.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda CBR250R, CBR300R, and CB300F",
@@ -924,8 +946,13 @@
    "finalDrive": "chain",
    "weightKg": 165,
    "seatHeightMm": 790,
-   "tankL": 14.5,
-   "consumptionL100Km": 4.2
+   "tankL": 14.5
+  },
+  "photo": {
+   "file": "honda-cbr250rr.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Honda_CBR250RR.jpg"
   },
   "sources": [
    {
@@ -946,7 +973,7 @@
   "specs": {
    "displacementCc": 286,
    "cylinders": 1,
-   "powerKw": 23,
+   "powerKw": 22.7,
    "weightKg": 164,
    "wheelbaseMm": 1380,
    "co2GKm": 76,
@@ -955,6 +982,12 @@
    "priceEur": 4990
   },
   "registrations": 37,
+  "photo": {
+   "file": "honda-cbr300r.webp",
+   "author": "Boulder19952",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_CBR300r_(my_model).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -988,10 +1021,10 @@
    "wheelbaseMm": 1410,
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
-   "topSpeedKmh": 176,
+   "topSpeedKmh": 175,
    "priceEur": 7298
   },
-  "registrations": 3580,
+  "registrations": 3932,
   "photo": {
    "file": "honda-cbr500r.webp",
    "author": "Chanokchon",
@@ -1043,6 +1076,12 @@
    "priceEur": 9999
   },
   "registrations": 224,
+  "photo": {
+   "file": "honda-cbr600f.webp",
+   "author": "Steelpulse90",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1994_Honda_CBR600F2.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1077,12 +1116,16 @@
    "seatHeightMm": 823,
    "wheelbaseMm": 1380,
    "tankL": 18.1,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
    "topSpeedKmh": 265,
    "priceEur": 13990
   },
   "registrations": 218,
+  "photo": {
+   "file": "honda-cbr600rr.webp",
+   "author": "Heselnut",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Honda_CBR_600_RR.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1117,7 +1160,7 @@
   "model": "CBR650F",
   "yearFrom": 2014,
   "yearTo": 2020,
-  "category": "sport-touring",
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 649,
@@ -1131,10 +1174,16 @@
    "wheelbaseMm": 1450,
    "co2GKm": 109,
    "consumptionL100Km": 4.7,
-   "topSpeedKmh": 197,
+   "topSpeedKmh": 195,
    "priceEur": 9199
   },
   "registrations": 658,
+  "photo": {
+   "file": "honda-cbr650f.webp",
+   "author": "69PAULWALKER69",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR650F.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1167,13 +1216,14 @@
    "cooling": "liquid",
    "powerKw": 70,
    "weightKg": 208,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1450,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
    "topSpeedKmh": 197,
    "priceEur": 11150
   },
-  "registrations": 5767,
+  "registrations": 6675,
   "photo": {
    "file": "honda-cbr650r.webp",
    "author": "Chanokchon",
@@ -1195,6 +1245,11 @@
     "name": "Wikipedia (de): Honda CBR 650 R",
     "url": "https://de.wikipedia.org/wiki/Honda_CBR_650_R",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/cbr650r",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1221,7 +1276,7 @@
    "topSpeedKmh": 155,
    "priceEur": 7299
   },
-  "registrations": 8880,
+  "registrations": 9782,
   "photo": {
    "file": "honda-cmx500rebel.webp",
    "author": "Chris Woodrich",
@@ -1262,6 +1317,12 @@
    "consumptionL100Km": 2.7
   },
   "registrations": 25,
+  "photo": {
+   "file": "honda-cota4rt.webp",
+   "author": "TTTNIS",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Cota_4RT.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1281,11 +1342,15 @@
   "specs": {
    "displacementCc": 288,
    "weightKg": 80,
-   "wheelbaseMm": 1320,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
+   "wheelbaseMm": 1320
   },
   "registrations": 3,
+  "photo": {
+   "file": "honda-cota4rt.webp",
+   "author": "TTTNIS",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Cota_4RT.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1305,7 +1370,7 @@
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
-   "powerKw": 44,
+   "powerKw": 36,
    "weightKg": 105,
    "wheelbaseMm": 1500,
    "priceEur": 9082
@@ -1439,7 +1504,7 @@
    "topSpeedKmh": 199,
    "priceEur": 17798
   },
-  "registrations": 4336,
+  "registrations": 4946,
   "photo": {
    "file": "honda-crf1100lafricatwin.webp",
    "author": "Chanokchon",
@@ -1489,7 +1554,7 @@
    "topSpeedKmh": 199,
    "priceEur": 21999
   },
-  "registrations": 2480,
+  "registrations": 2648,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1523,6 +1588,12 @@
    "weightKg": 122,
    "seatHeightMm": 869,
    "tankL": 7.2
+  },
+  "photo": {
+   "file": "honda-crf150l.webp",
+   "author": "Solomon203",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CRF150L_left_side_at_Krafton_booth_20230716.jpg"
   },
   "sources": [
    {
@@ -1584,12 +1655,16 @@
    "seatHeightMm": 875,
    "wheelbaseMm": 1445,
    "tankL": 7.7,
-   "co2GKm": 70,
-   "consumptionL100Km": 3,
    "topSpeedKmh": 124,
    "priceEur": 4924
   },
   "registrations": 499,
+  "photo": {
+   "file": "honda-crf250l.webp",
+   "author": "www.mgaylard.co.uk and thanks for looking",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CRF250L_%E2%80%98Rhonda_the_Honda%E2%80%99.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1637,6 +1712,7 @@
    "cooling": "liquid",
    "powerKw": 18.2,
    "weightKg": 146,
+   "seatHeightMm": 875,
    "wheelbaseMm": 1445,
    "co2GKm": 70,
    "consumptionL100Km": 3,
@@ -1644,6 +1720,12 @@
    "priceEur": 5599
   },
   "registrations": 940,
+  "photo": {
+   "file": "honda-crf250l.webp",
+   "author": "www.mgaylard.co.uk and thanks for looking",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CRF250L_%E2%80%98Rhonda_the_Honda%E2%80%99.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1659,6 +1741,11 @@
     "name": "Wikipedia (en): Honda CRF250L",
     "url": "https://en.wikipedia.org/wiki/Honda_CRF250L",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/crf250l-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1676,8 +1763,6 @@
    "powerKw": 17,
    "weightKg": 146,
    "wheelbaseMm": 1445,
-   "co2GKm": 70,
-   "consumptionL100Km": 3,
    "topSpeedKmh": 124,
    "priceEur": 5417
   },
@@ -1735,6 +1820,42 @@
   ]
  },
  {
+  "id": "honda-crf450r-2010",
+  "brand": "Honda",
+  "model": "CRF450R",
+  "yearFrom": 2010,
+  "yearTo": 2010,
+  "category": "cross",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 41,
+   "weightKg": 116,
+   "wheelbaseMm": 1490
+  },
+  "registrations": 10,
+  "photo": {
+   "file": "honda-crf450r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CRF_450R_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CRF450R",
+    "url": "https://en.wikipedia.org/wiki/Honda_CRF450R",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "honda-crf450r-2011",
   "brand": "Honda",
   "model": "CRF450R",
@@ -1751,6 +1872,12 @@
    "priceEur": 7990
   },
   "registrations": 8,
+  "photo": {
+   "file": "honda-crf450r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CRF_450R_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1783,6 +1910,12 @@
    "priceEur": 7990
   },
   "registrations": 27,
+  "photo": {
+   "file": "honda-crf450r.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salon_de_la_Moto_et_du_Scooter_de_Paris_2013_-_Honda_-_CRF_450R_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1806,7 +1939,7 @@
   "brand": "Honda",
   "model": "CRF450RX",
   "yearFrom": 2017,
-  "yearTo": 2020,
+  "yearTo": 2022,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -1819,7 +1952,7 @@
    "topSpeedKmh": 116,
    "priceEur": 8536
   },
-  "registrations": 10,
+  "registrations": 11,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1830,6 +1963,37 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "honda-crf450x-2011",
+  "brand": "Honda",
+  "model": "CRF450X",
+  "yearFrom": 2011,
+  "yearTo": 2011,
+  "category": "enduro",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 449,
+   "cylinders": 1,
+   "cooling": "liquid",
+   "powerKw": 41,
+   "weightKg": 122,
+   "wheelbaseMm": 1480,
+   "priceEur": 8289
+  },
+  "registrations": 5,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Honda CRF450X",
+    "url": "https://en.wikipedia.org/wiki/Honda_CRF450X",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1955,6 +2119,12 @@
    "priceEur": 9997
   },
   "registrations": 159,
+  "photo": {
+   "file": "honda-ctx700.webp",
+   "author": "E_Nonymous",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CTX700.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1982,12 +2152,16 @@
    "powerKw": 35,
    "weightKg": 227,
    "wheelbaseMm": 1530,
-   "co2GKm": 84,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 158,
    "priceEur": 8999
   },
   "registrations": 74,
+  "photo": {
+   "file": "honda-ctx700n.webp",
+   "author": "Helmut.klassen",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CTX_700_N.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2036,7 +2210,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 11,
+   "powerKw": 10.7,
    "weightKg": 162,
    "dryWeightKg": 162,
    "seatHeightMm": 780,
@@ -2047,7 +2221,7 @@
    "topSpeedKmh": 108,
    "priceEur": 5399
   },
-  "registrations": 36076,
+  "registrations": 41122,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2063,29 +2237,6 @@
     "name": "Wikipedia (fr): Honda Forza",
     "url": "https://fr.wikipedia.org/wiki/Honda_Forza",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-forza-250-2015",
-  "brand": "Honda",
-  "model": "Forza 250",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "powerKw": 16,
-   "weightKg": 279,
-   "wheelbaseMm": 1545
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -2150,6 +2301,7 @@
    "finalDrive": "belt",
    "powerKw": 18.5,
    "weightKg": 182,
+   "seatHeightMm": 780,
    "wheelbaseMm": 1510,
    "co2GKm": 72,
    "consumptionL100Km": 3.1,
@@ -2178,6 +2330,11 @@
     "name": "Wikipedia (fr): Honda Forza",
     "url": "https://fr.wikipedia.org/wiki/Honda_Forza",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/forza-300-2018",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2203,6 +2360,12 @@
    "priceEur": 35976
   },
   "registrations": 194,
+  "photo": {
+   "file": "honda-gl1800goldwing.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_GL_1800_Gold_Wing_DSCF0719.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2245,7 +2408,13 @@
    "topSpeedKmh": 180,
    "priceEur": 32198
   },
-  "registrations": 285,
+  "registrations": 315,
+  "photo": {
+   "file": "honda-gl1800goldwing.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_GL_1800_Gold_Wing_DSCF0719.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2276,15 +2445,15 @@
    "displacementCc": 1833,
    "cylinders": 6,
    "powerKw": 93,
-   "weightKg": 384,
+   "weightKg": 385,
    "seatHeightMm": 745,
    "wheelbaseMm": 1695,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
    "topSpeedKmh": 180,
    "priceEur": 42498
   },
-  "registrations": 731,
+  "registrations": 781,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2317,9 +2486,7 @@
    "powerKw": 87,
    "weightKg": 385,
    "wheelbaseMm": 1690,
-   "co2GKm": 154,
-   "consumptionL100Km": 6.7,
-   "topSpeedKmh": 225,
+   "topSpeedKmh": 200,
    "priceEur": 27498
   },
   "registrations": 35,
@@ -2347,11 +2514,9 @@
   "specs": {
    "displacementCc": 1832,
    "cylinders": 6,
-   "powerKw": 87,
+   "powerKw": 86,
    "weightKg": 342,
    "wheelbaseMm": 1710,
-   "co2GKm": 134,
-   "consumptionL100Km": 5.8,
    "topSpeedKmh": 200,
    "priceEur": 25538
   },
@@ -2408,13 +2573,20 @@
    "finalDrive": "chain",
    "powerKw": 6.9,
    "weightKg": 105,
+   "seatHeightMm": 776,
    "wheelbaseMm": 1150,
-   "co2GKm": 34,
+   "co2GKm": 35,
    "consumptionL100Km": 1.5,
    "topSpeedKmh": 91,
    "priceEur": 4550
   },
-  "registrations": 1881,
+  "registrations": 2061,
+  "photo": {
+   "file": "honda-monkey125.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_Monkey_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2430,6 +2602,11 @@
     "name": "Wikipedia (fr): Honda Monkey",
     "url": "https://fr.wikipedia.org/wiki/Honda_Monkey",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/monkey-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2446,7 +2623,7 @@
    "cylinders": 1,
    "cooling": "air",
    "finalDrive": "chain",
-   "powerKw": 7.4,
+   "powerKw": 7.2,
    "weightKg": 104,
    "dryWeightKg": 102,
    "seatHeightMm": 754,
@@ -2454,10 +2631,10 @@
    "tankL": 5.5,
    "co2GKm": 34,
    "consumptionL100Km": 1.5,
-   "topSpeedKmh": 94,
+   "topSpeedKmh": 92,
    "priceEur": 3899
   },
-  "registrations": 4605,
+  "registrations": 4846,
   "photo": {
    "file": "honda-msx125grom.webp",
    "author": "MotorideSA",
@@ -2500,8 +2677,7 @@
    "cooling": "air",
    "weightKg": 106,
    "seatHeightMm": 762,
-   "tankL": 3.4,
-   "consumptionL100Km": 2.1
+   "tankL": 3.4
   },
   "sources": [
    {
@@ -2525,7 +2701,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 38.1,
+   "powerKw": 38,
    "weightKg": 238,
    "seatHeightMm": 790,
    "wheelbaseMm": 1530,
@@ -2536,6 +2712,12 @@
    "priceEur": 9499
   },
   "registrations": 172,
+  "photo": {
+   "file": "honda-nc700dintegra.webp",
+   "author": "FlyingOtter",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Honda_NC700D_Integra.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2574,12 +2756,16 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1530,
    "tankL": 14.1,
-   "co2GKm": 85,
-   "consumptionL100Km": 3.7,
    "topSpeedKmh": 160,
    "priceEur": 6896
   },
   "registrations": 684,
+  "photo": {
+   "file": "honda-nc700s.webp",
+   "author": "Adriankitch",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Honda_NC700SA.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2633,10 +2819,16 @@
    "seatHeightMm": 830,
    "wheelbaseMm": 1540,
    "tankL": 14,
-   "topSpeedKmh": 165,
+   "topSpeedKmh": 160,
    "priceEur": 7389
   },
   "registrations": 1338,
+  "photo": {
+   "file": "honda-nc700x.webp",
+   "author": "Cweinandt",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_nc700x_sw_03.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2674,12 +2866,16 @@
    "weightKg": 218,
    "wheelbaseMm": 1540,
    "tankL": 14,
-   "co2GKm": 85,
-   "consumptionL100Km": 3.7,
    "topSpeedKmh": 160,
    "priceEur": 7499
   },
   "registrations": 138,
+  "photo": {
+   "file": "honda-nc700x.webp",
+   "author": "Cweinandt",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_nc700x_sw_03.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2751,13 +2947,20 @@
    "finalDrive": "chain",
    "powerKw": 40.3,
    "weightKg": 217,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1525,
-   "co2GKm": 82,
-   "consumptionL100Km": 3.6,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
    "topSpeedKmh": 170,
    "priceEur": 7298
   },
   "registrations": 1934,
+  "photo": {
+   "file": "honda-nc750s.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750S_(2BL-RC88)_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2773,6 +2976,11 @@
     "name": "Wikipedia (fr): Honda NC700",
     "url": "https://fr.wikipedia.org/wiki/Honda_NC700",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/nc750s-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2796,6 +3004,12 @@
    "priceEur": 8398
   },
   "registrations": 162,
+  "photo": {
+   "file": "honda-nc750s.webp",
+   "author": "Tokumeigakarinoaoshima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750S_(2BL-RC88)_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2881,8 +3095,8 @@
    "seatHeightMm": 650,
    "wheelbaseMm": 1645,
    "tankL": 11.6,
-   "co2GKm": 83,
-   "consumptionL100Km": 3.6,
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5,
    "topSpeedKmh": 168,
    "priceEur": 12490
   },
@@ -2911,34 +3125,11 @@
   ]
  },
  {
-  "id": "honda-nsr250r-2017",
-  "brand": "Honda",
-  "model": "NSR250R",
-  "yearFrom": 2017,
-  "yearTo": 2025,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "powerKw": 35.5,
-   "weightKg": 151,
-   "wheelbaseMm": 1340
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-pcx125-2011",
+  "id": "honda-pcx125-2014",
   "brand": "Honda",
   "model": "PCX125",
-  "yearFrom": 2011,
-  "yearTo": 2024,
+  "yearFrom": 2014,
+  "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -2946,15 +3137,18 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "belt",
-   "powerKw": 9.2,
+   "powerKw": 8.6,
+   "torqueNm": 12,
    "weightKg": 130,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1315,
+   "tankL": 8,
    "co2GKm": 47,
    "consumptionL100Km": 2,
-   "topSpeedKmh": 98,
-   "priceEur": 2699
+   "topSpeedKmh": 97,
+   "priceEur": 3398
   },
-  "registrations": 58804,
+  "registrations": 31945,
   "photo": {
    "file": "honda-pcx125.webp",
    "author": "Fatklind Maraj",
@@ -2997,34 +3191,17 @@
    "priceEur": 2899
   },
   "registrations": 557,
+  "photo": {
+   "file": "honda-pcx150.webp",
+   "author": "Khaosaming",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_PCX150_2013.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "honda-ps125i-2015",
-  "brand": "Honda",
-  "model": "PS125i",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 10.1,
-   "weightKg": 135,
-   "wheelbaseMm": 1340
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -3039,7 +3216,7 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 8.7,
+   "powerKw": 8.4,
    "weightKg": 118,
    "seatHeightMm": 765,
    "wheelbaseMm": 1305,
@@ -3048,7 +3225,7 @@
    "topSpeedKmh": 93,
    "priceEur": 2799
   },
-  "registrations": 9772,
+  "registrations": 11327,
   "photo": {
    "file": "honda-shmode125.webp",
    "author": "Alex.bjelica1",
@@ -3097,6 +3274,12 @@
    "priceEur": 3578
   },
   "registrations": 29275,
+  "photo": {
+   "file": "honda-sh125i.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_in_Fisciano.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3116,10 +3299,10 @@
   ]
  },
  {
-  "id": "honda-sh150i-2014",
+  "id": "honda-sh150i-2013",
   "brand": "Honda",
   "model": "SH150i",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2019,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3138,7 +3321,13 @@
    "topSpeedKmh": 103,
    "priceEur": 3699
   },
-  "registrations": 220,
+  "registrations": 271,
+  "photo": {
+   "file": "honda-sh150i.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_150i_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3158,10 +3347,10 @@
   ]
  },
  {
-  "id": "honda-sh300i-2016",
+  "id": "honda-sh300i-2015",
   "brand": "Honda",
   "model": "SH300i",
-  "yearFrom": 2016,
+  "yearFrom": 2015,
   "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3177,7 +3366,7 @@
    "topSpeedKmh": 128,
    "priceEur": 5999
   },
-  "registrations": 6539,
+  "registrations": 7987,
   "photo": {
    "file": "honda-sh300i.webp",
    "author": "Khaosaming",
@@ -3208,21 +3397,20 @@
   "model": "Super Cub 125",
   "yearFrom": 2018,
   "yearTo": 2026,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 125,
+   "displacementCc": 124,
    "cylinders": 1,
    "cooling": "air",
    "powerKw": 7.2,
-   "weightKg": 109,
+   "weightKg": 110,
    "wheelbaseMm": 1245,
    "co2GKm": 34,
    "consumptionL100Km": 1.5,
    "topSpeedKmh": 95,
    "priceEur": 4000
   },
-  "registrations": 583,
+  "registrations": 637,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3298,12 +3486,16 @@
    "seatHeightMm": 815,
    "wheelbaseMm": 1550,
    "tankL": 18.5,
-   "co2GKm": 151,
-   "consumptionL100Km": 6.6,
    "topSpeedKmh": 250,
    "priceEur": 16990
   },
   "registrations": 557,
+  "photo": {
+   "file": "honda-vfr1200f.webp",
+   "author": "Majorcaptain",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR_1200F_in_mumbai_2012.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3382,31 +3574,6 @@
   ]
  },
  {
-  "id": "honda-vfr750r-2018",
-  "brand": "Honda",
-  "model": "VFR750R",
-  "yearFrom": 2018,
-  "yearTo": 2024,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 748,
-   "powerKw": 88,
-   "weightKg": 210,
-   "wheelbaseMm": 1410,
-   "co2GKm": 200,
-   "consumptionL100Km": 8.7
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "honda-vfr800x-crossrunner-2011",
   "brand": "Honda",
   "model": "VFR800X Crossrunner",
@@ -3426,12 +3593,16 @@
    "seatHeightMm": 816,
    "wheelbaseMm": 1475,
    "tankL": 21.5,
-   "co2GKm": 125,
-   "consumptionL100Km": 5.4,
-   "topSpeedKmh": 209,
+   "topSpeedKmh": 200,
    "priceEur": 12499
   },
   "registrations": 740,
+  "photo": {
+   "file": "honda-vfr800xcrossrunner.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR_800X_Crossrunner.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3481,6 +3652,12 @@
    "priceEur": 13499
   },
   "registrations": 451,
+  "photo": {
+   "file": "honda-vfr800xcrossrunner.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR_800X_Crossrunner.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3508,18 +3685,19 @@
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 108,
+   "displacementCc": 109,
    "cylinders": 1,
    "cooling": "air",
-   "powerKw": 6.5,
-   "weightKg": 102,
-   "wheelbaseMm": 1285,
+   "powerKw": 6.4,
+   "weightKg": 100,
+   "seatHeightMm": 785,
+   "wheelbaseMm": 1280,
    "co2GKm": 43,
    "consumptionL100Km": 1.9,
-   "topSpeedKmh": 89,
+   "topSpeedKmh": 88,
    "priceEur": 2400
   },
-  "registrations": 23610,
+  "registrations": 26461,
   "photo": {
    "file": "honda-vision110.webp",
    "author": "Millermaster",
@@ -3541,35 +3719,11 @@
     "name": "Wikipedia (en): Honda Vision",
     "url": "https://en.wikipedia.org/wiki/Honda_Vision",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-vision-110-2015",
-  "brand": "Honda",
-  "model": "Vision 110",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 6.2,
-   "weightKg": 102,
-   "wheelbaseMm": 1285
-  },
-  "registrations": 6,
-  "photo": {
-   "file": "honda-vision110.webp",
-   "author": "Millermaster",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Vision_110-002.JPG"
-  },
-  "sources": [
+   },
    {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/honda/vision-110",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -3584,7 +3738,7 @@
   "specs": {
    "displacementCc": 1312,
    "cylinders": 2,
-   "powerKw": 54,
+   "powerKw": 50,
    "weightKg": 301,
    "wheelbaseMm": 1790,
    "priceEur": 16990
@@ -3612,12 +3766,16 @@
    "powerKw": 32,
    "weightKg": 232,
    "wheelbaseMm": 1560,
-   "co2GKm": 92,
-   "consumptionL100Km": 4,
    "topSpeedKmh": 153,
    "priceEur": 7490
   },
   "registrations": 100,
+  "photo": {
+   "file": "honda-vt750s.webp",
+   "author": "Nevilleg",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Honda_VT750S.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3632,43 +3790,53 @@
   ]
  },
  {
-  "id": "honda-vtr250-2010",
+  "id": "honda-wave-110i-2014",
   "brand": "Honda",
-  "model": "VTR250",
-  "yearFrom": 2010,
-  "yearTo": 2011,
-  "category": "naked",
+  "model": "Wave 110i",
+  "yearFrom": 2014,
+  "yearTo": 2014,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 250,
-   "cylinders": 2,
-   "engineLayout": "v",
+   "displacementCc": 109,
+   "cylinders": 1,
    "finalDrive": "chain",
-   "powerKw": 22,
-   "weightKg": 161,
-   "wheelbaseMm": 1410,
-   "topSpeedKmh": 154,
-   "priceEur": 4080
+   "powerKw": 6,
+   "weightKg": 99,
+   "wheelbaseMm": 1230,
+   "topSpeedKmh": 91,
+   "priceEur": 2336
   },
-  "registrations": 6,
+  "registrations": 8,
+  "photo": {
+   "file": "honda-wave110i.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Honda_Wave_110i_(Alloy).png"
+  },
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
    },
    {
-    "name": "Wikipedia (en): Honda VTR250",
-    "url": "https://en.wikipedia.org/wiki/Honda_VTR250",
+    "name": "Wikipedia (de): Honda Wave 110i",
+    "url": "https://de.wikipedia.org/wiki/Honda_Wave_110i",
     "license": "CC-BY-SA-4.0"
    }
   ]
  },
  {
-  "id": "honda-wave-110i-2014",
+  "id": "honda-wave-110i-2015",
   "brand": "Honda",
   "model": "Wave 110i",
-  "yearFrom": 2014,
+  "yearFrom": 2015,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
@@ -3680,12 +3848,16 @@
    "weightKg": 99,
    "seatHeightMm": 760,
    "wheelbaseMm": 1230,
-   "co2GKm": 80,
-   "consumptionL100Km": 3.5,
    "topSpeedKmh": 91,
    "priceEur": 2099
   },
-  "registrations": 215,
+  "registrations": 207,
+  "photo": {
+   "file": "honda-wave110i.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Honda_Wave_110i_(Alloy).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3710,7 +3882,6 @@
   "model": "Winner",
   "yearFrom": 2016,
   "yearTo": 2026,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149.16,
@@ -3718,8 +3889,13 @@
    "torqueNm": 14.2,
    "weightKg": 119,
    "seatHeightMm": 786,
-   "tankL": 4.5,
-   "consumptionL100Km": 2.2
+   "tankL": 4.5
+  },
+  "photo": {
+   "file": "honda-winner.webp",
+   "author": "Phan long hậu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_winner_in_anthoi_phuquoc.jpg"
   },
   "sources": [
    {
@@ -3780,37 +3956,6 @@
    {
     "name": "Wikipedia (ja): ホンダ・X-ADV",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%B3%E3%83%80%E3%83%BBX-ADV",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "honda-xl125v-varadero-2015",
-  "brand": "Honda",
-  "model": "XL125V Varadero",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 11,
-   "weightKg": 169,
-   "wheelbaseMm": 1450
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Wikipedia (en): Honda XL125V Varadero",
-    "url": "https://en.wikipedia.org/wiki/Honda_XL125V_Varadero",
     "license": "CC-BY-SA-4.0"
    }
   ]

@@ -12,6 +12,12 @@
    "priceEur": 9065
   },
   "registrations": 43,
+  "photo": {
+   "file": "volta-bcn.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volta_BCN_City_2016_a.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -37,6 +43,12 @@
    "rangeKm": 84
   },
   "registrations": 43,
+  "photo": {
+   "file": "volta-motorbikes.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volta_Motorbikes_a.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

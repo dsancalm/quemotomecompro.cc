@@ -24,7 +24,13 @@
    "topSpeedKmh": 220,
    "priceEur": 18799
   },
-  "registrations": 443,
+  "registrations": 518,
+  "photo": {
+   "file": "motoguzzi-stelvio.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_-_EICMA_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -73,7 +79,13 @@
    "topSpeedKmh": 230,
    "priceEur": 16999
   },
-  "registrations": 226,
+  "registrations": 236,
+  "photo": {
+   "file": "motoguzzi-v100mandello.webp",
+   "author": "Benutzer HerzoGuzzi auf https://www.guzzisti.de/forum",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V100_Mandello_2023_left.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -121,7 +133,13 @@
    "topSpeedKmh": 230,
    "priceEur": 19999
   },
-  "registrations": 224,
+  "registrations": 236,
+  "photo": {
+   "file": "motoguzzi-v100mandellos.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V100_Mandello_S_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -146,15 +164,21 @@
   "specs": {
    "displacementCc": 853,
    "cylinders": 2,
-   "powerKw": 49.5,
+   "powerKw": 47.8,
    "weightKg": 223,
    "wheelbaseMm": 1450,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 180,
+   "topSpeedKmh": 175,
    "priceEur": 11399
   },
-  "registrations": 187,
+  "registrations": 211,
+  "photo": {
+   "file": "motoguzzi-v7special.webp",
+   "author": "CheminduCret",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_Special_2022.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -187,7 +211,13 @@
    "topSpeedKmh": 180,
    "priceEur": 12550
   },
-  "registrations": 114,
+  "registrations": 146,
+  "photo": {
+   "file": "motoguzzi-v7sport.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_Sport_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -212,16 +242,22 @@
   "specs": {
    "displacementCc": 853,
    "cylinders": 2,
-   "powerKw": 49.5,
+   "powerKw": 47.8,
    "weightKg": 218,
    "seatHeightMm": 780,
    "wheelbaseMm": 1450,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 180,
+   "topSpeedKmh": 175,
    "priceEur": 10799
   },
-  "registrations": 981,
+  "registrations": 1110,
+  "photo": {
+   "file": "motoguzzi-v7stone.webp",
+   "author": "CheminduCret",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_Stone_2022.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -259,7 +295,13 @@
    "topSpeedKmh": 195,
    "priceEur": 13999
   },
-  "registrations": 130,
+  "registrations": 154,
+  "photo": {
+   "file": "motoguzzi-v85strada.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_Strada_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -274,11 +316,11 @@
   ]
  },
  {
-  "id": "moto-guzzi-v85-tt-2022",
+  "id": "moto-guzzi-v85-tt-2021",
   "brand": "Moto Guzzi",
   "model": "V85 TT",
-  "yearFrom": 2022,
-  "yearTo": 2023,
+  "yearFrom": 2021,
+  "yearTo": 2024,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -297,7 +339,13 @@
    "topSpeedKmh": 195,
    "priceEur": 13799
   },
-  "registrations": 789,
+  "registrations": 1857,
+  "photo": {
+   "file": "motoguzzi-v85tt.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_V85TT_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -317,10 +365,10 @@
   ]
  },
  {
-  "id": "moto-guzzi-v85-tt-2024",
+  "id": "moto-guzzi-v85-tt-2025",
   "brand": "Moto Guzzi",
   "model": "V85 TT",
-  "yearFrom": 2024,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
@@ -331,13 +379,20 @@
    "finalDrive": "shaft",
    "powerKw": 58.9,
    "weightKg": 230,
-   "wheelbaseMm": 1530,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1525,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 195,
-   "priceEur": 14999
+   "priceEur": 15050
   },
-  "registrations": 480,
+  "registrations": 249,
+  "photo": {
+   "file": "motoguzzi-v85tt.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_V85TT_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -353,6 +408,11 @@
     "name": "Wikipedia (fr): Moto Guzzi V85 TT",
     "url": "https://fr.wikipedia.org/wiki/Moto_Guzzi_V85_TT",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/moto-guzzi/v85-tt",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -369,13 +429,19 @@
    "cylinders": 2,
    "powerKw": 58.9,
    "weightKg": 243,
-   "wheelbaseMm": 1530,
+   "wheelbaseMm": 1525,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 195,
    "priceEur": 15999
   },
-  "registrations": 146,
+  "registrations": 165,
+  "photo": {
+   "file": "motoguzzi-v85tttravel.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_TT_Travel.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -408,7 +474,13 @@
    "topSpeedKmh": 175,
    "priceEur": 12999
   },
-  "registrations": 89,
+  "registrations": 102,
+  "photo": {
+   "file": "motoguzzi-v9bobber.webp",
+   "author": "CheminduCret",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V9_Bobber_Centenario_2021_museum.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -441,6 +513,12 @@
    "consumptionL100Km": 5.2
   },
   "registrations": 6,
+  "photo": {
+   "file": "motoguzzi-v9roamer.webp",
+   "author": "CheminduCret",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V9_Roamer_2022.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

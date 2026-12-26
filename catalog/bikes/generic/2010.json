@@ -99,9 +99,7 @@
    "displacementCc": 125,
    "powerKw": 8.9,
    "weightKg": 130,
-   "wheelbaseMm": 1320,
-   "co2GKm": 90,
-   "consumptionL100Km": 3.9
+   "wheelbaseMm": 1320
   },
   "registrations": 122,
   "sources": [
@@ -123,9 +121,7 @@
    "displacementCc": 125,
    "powerKw": 8.6,
    "weightKg": 130,
-   "wheelbaseMm": 1440,
-   "co2GKm": 30,
-   "consumptionL100Km": 1.3
+   "wheelbaseMm": 1440
   },
   "registrations": 91,
   "sources": [
@@ -192,9 +188,7 @@
    "displacementCc": 125,
    "powerKw": 9,
    "weightKg": 146,
-   "wheelbaseMm": 1415,
-   "co2GKm": 42,
-   "consumptionL100Km": 1.8
+   "wheelbaseMm": 1415
   },
   "registrations": 80,
   "sources": [

@@ -15,7 +15,32 @@
    "co2GKm": 35,
    "consumptionL100Km": 1.5
   },
-  "registrations": 566,
+  "registrations": 600,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "ariic-125-2026",
+  "brand": "Ariic",
+  "model": "125",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "powerKw": 8.9,
+   "weightKg": 145,
+   "wheelbaseMm": 1325,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 33,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -40,7 +65,7 @@
    "co2GKm": 87,
    "consumptionL100Km": 3.8
   },
-  "registrations": 130,
+  "registrations": 172,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

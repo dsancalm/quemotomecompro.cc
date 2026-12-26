@@ -13,6 +13,12 @@
    "priceEur": 15367
   },
   "registrations": 21,
+  "photo": {
+   "file": "brammo-empulse.webp",
+   "author": "ACBahn",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brammo_Empulse_AC.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,6 +45,12 @@
    "priceEur": 17787
   },
   "registrations": 22,
+  "photo": {
+   "file": "brammo-empulser.webp",
+   "author": "big-ashb",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brammo_2014_Empulse_R_(14572068714).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

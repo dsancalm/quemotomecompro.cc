@@ -23,29 +23,6 @@
   ]
  },
  {
-  "id": "benelli-d1-2005",
-  "brand": "Benelli",
-  "model": "D1",
-  "yearFrom": 2005,
-  "yearTo": 2010,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "cylinders": 1,
-   "powerKw": 8,
-   "weightKg": 152,
-   "wheelbaseMm": 1440
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "benelli-m7-2000",
   "brand": "Benelli",
   "model": "M7",
@@ -85,6 +62,12 @@
    "topSpeedKmh": 260
   },
   "registrations": 68,
+  "photo": {
+   "file": "benelli-tnt1130.webp",
+   "author": "Piero at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TnT_1130_Caf%C3%A9_Racer.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -110,6 +93,12 @@
    "priceEur": 11390
   },
   "registrations": 8,
+  "photo": {
+   "file": "benelli-tnt899.webp",
+   "author": "RL GNZLZ",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TNT_899.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -123,6 +112,49 @@
   "brand": "Benelli",
   "model": "Tornado Tre 900",
   "yearFrom": 2003,
+  "yearTo": 2003,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 898,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 100,
+   "weightKg": 220,
+   "wheelbaseMm": 1410
+  },
+  "registrations": 14,
+  "photo": {
+   "file": "benelli-tornadotre900.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_Tre_900-RS_(15111445015).jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Benelli Tornado Tre 900",
+    "url": "https://en.wikipedia.org/wiki/Benelli_Tornado_Tre_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Benelli Tornado Tre",
+    "url": "https://fr.wikipedia.org/wiki/Benelli_Tornado_Tre",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-tornado-tre-900-2004",
+  "brand": "Benelli",
+  "model": "Tornado Tre 900",
+  "yearFrom": 2004,
   "yearTo": 2009,
   "category": "sport",
   "fuel": "gasoline",
@@ -138,10 +170,15 @@
    "seatHeightMm": 810,
    "wheelbaseMm": 1420,
    "tankL": 18,
-   "consumptionL100Km": 6.9,
    "topSpeedKmh": 260
   },
-  "registrations": 43,
+  "registrations": 29,
+  "photo": {
+   "file": "benelli-tornadotre900.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_Tre_900-RS_(15111445015).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -199,12 +236,16 @@
    "weightKg": 240,
    "seatHeightMm": 850,
    "wheelbaseMm": 1520,
-   "co2GKm": 148,
-   "consumptionL100Km": 6.4,
    "topSpeedKmh": 245,
    "priceEur": 9999
   },
   "registrations": 32,
+  "photo": {
+   "file": "benelli-trek1130.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tre-K_1130_(2011).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -239,6 +280,12 @@
    "wheelbaseMm": 1530
   },
   "registrations": 4,
+  "photo": {
+   "file": "benelli-trek1130amazonas.webp",
+   "author": "Cfstar1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tre-K_Amazonas_1130.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

@@ -1,9 +1,9 @@
 [
  {
-  "id": "yadea-c1s-pro-2021",
+  "id": "yadea-c1s-pro-2022",
   "brand": "Yadea",
   "model": "C1S Pro",
-  "yearFrom": 2021,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
@@ -11,7 +11,7 @@
    "wheelbaseMm": 1265,
    "rangeKm": 77
   },
-  "registrations": 59,
+  "registrations": 130,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -32,7 +32,7 @@
    "wheelbaseMm": 1290,
    "rangeKm": 115
   },
-  "registrations": 103,
+  "registrations": 171,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -42,10 +42,10 @@
   ]
  },
  {
-  "id": "yadea-y1s-pro-2023",
+  "id": "yadea-y1s-pro-2022",
   "brand": "Yadea",
   "model": "Y1S Pro",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
@@ -53,7 +53,7 @@
    "wheelbaseMm": 1335,
    "rangeKm": 85
   },
-  "registrations": 86,
+  "registrations": 136,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -20,6 +20,12 @@
    "topSpeedKmh": 281
   },
   "registrations": 111,
+  "photo": {
+   "file": "mvagusta-f4750.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_MV_Agusta_F4_750S.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

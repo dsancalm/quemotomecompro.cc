@@ -22,6 +22,12 @@
    "topSpeedKmh": 163
   },
   "registrations": 1019,
+  "photo": {
+   "file": "bmw-f650.webp",
+   "author": "C Guzzi",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F650_Funduro_1994._On_Terschelling.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -68,6 +74,12 @@
    "topSpeedKmh": 163
   },
   "registrations": 185,
+  "photo": {
+   "file": "bmw-f650st.webp",
+   "author": "ChiemseeMan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_650_ST.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -142,6 +154,12 @@
    "wheelbaseMm": 1550
   },
   "registrations": 312,
+  "photo": {
+   "file": "bmw-k100lt.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100LT_at_Reno_BMW,_1991.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -176,6 +194,12 @@
    "wheelbaseMm": 1570
   },
   "registrations": 432,
+  "photo": {
+   "file": "bmw-k100rs.webp",
+   "author": "yoppy",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100RS_abs.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -199,6 +223,12 @@
    "wheelbaseMm": 1550
   },
   "registrations": 13,
+  "photo": {
+   "file": "bmw-k100rt.webp",
+   "author": "sv1ambo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K100RT_ambulance_motorcycle_(5349820441).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -311,6 +341,12 @@
    "topSpeedKmh": 225
   },
   "registrations": 596,
+  "photo": {
+   "file": "bmw-k1100rs.webp",
+   "author": "DaveVoorhis ( talk )",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1100RS_1993.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -384,10 +420,15 @@
    "dryWeightKg": 266,
    "wheelbaseMm": 1560,
    "tankL": 20.5,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 225
   },
   "registrations": 654,
+  "photo": {
+   "file": "bmw-k1200rs.webp",
+   "author": "Spurzem - Lothar Spurzem",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_1200_RS_(2007-06-15)_ret.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -430,7 +471,6 @@
    "weightKg": 243,
    "dryWeightKg": 229,
    "wheelbaseMm": 1520,
-   "consumptionL100Km": 4,
    "topSpeedKmh": 190
   },
   "registrations": 910,
@@ -501,6 +541,12 @@
    "topSpeedKmh": 184
   },
   "registrations": 1529,
+  "photo": {
+   "file": "bmw-k75rt.webp",
+   "author": "Ominae",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_75_RT_closeup.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -531,6 +577,12 @@
    "topSpeedKmh": 204
   },
   "registrations": 302,
+  "photo": {
+   "file": "bmw-k75s.webp",
+   "author": "Marc Mongenet",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K75S.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -562,6 +614,12 @@
    "tankL": 22
   },
   "registrations": 206,
+  "photo": {
+   "file": "bmw-k1.webp",
+   "author": "Stahlkocher",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1_blue_1993_r_TCE.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -602,6 +660,12 @@
    "topSpeedKmh": 181
   },
   "registrations": 22,
+  "photo": {
+   "file": "bmw-r100.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100_at_Reno_BMW,_1991.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -631,6 +695,12 @@
    "wheelbaseMm": 1510
   },
   "registrations": 7,
+  "photo": {
+   "file": "bmw-r100.webp",
+   "author": "Lankyrider",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100_at_Reno_BMW,_1991.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -666,6 +736,12 @@
    "topSpeedKmh": 181
   },
   "registrations": 359,
+  "photo": {
+   "file": "bmw-r100gs.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100GS.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -702,9 +778,15 @@
    "weightKg": 205,
    "seatHeightMm": 800,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 185
+   "topSpeedKmh": 181
   },
   "registrations": 372,
+  "photo": {
+   "file": "bmw-r100r.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025-05-01_Muensingen_BMW_R100R_Boxer.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -736,6 +818,12 @@
    "wheelbaseMm": 1450
   },
   "registrations": 16,
+  "photo": {
+   "file": "bmw-r100rs.webp",
+   "author": "Alf van Beem",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ausfahrt_Rund_ums_Schloss_2017,_BMW_R_100RS_Motorrad.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -766,6 +854,12 @@
    "topSpeedKmh": 181
   },
   "registrations": 205,
+  "photo": {
+   "file": "bmw-r100rt.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100RT_(1993)_right.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -798,6 +892,12 @@
    "priceEur": 10988
   },
   "registrations": 1330,
+  "photo": {
+   "file": "bmw-r1100gs.webp",
+   "author": "joergens.mi",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW-R1100GS_jm21094.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -845,6 +945,12 @@
    "priceEur": 12164
   },
   "registrations": 836,
+  "photo": {
+   "file": "bmw-r1100r.webp",
+   "author": "Martin1833",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100R_1999_Motorcycle.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -890,6 +996,12 @@
    "topSpeedKmh": 215
   },
   "registrations": 1060,
+  "photo": {
+   "file": "bmw-r1100rs.webp",
+   "author": "Sharshar",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100RS_1994_in_Tiberias.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -931,6 +1043,12 @@
    "priceEur": 14668
   },
   "registrations": 2397,
+  "photo": {
+   "file": "bmw-r1100rt.webp",
+   "author": "Ярослав2017",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100RT_RED_1996.webp"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -970,10 +1088,15 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1480,
    "tankL": 18,
-   "consumptionL100Km": 5.9,
    "topSpeedKmh": 226
   },
   "registrations": 801,
+  "photo": {
+   "file": "bmw-r1100s.webp",
+   "author": "Malber",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R1100S.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1012,10 +1135,16 @@
    "dryWeightKg": 229,
    "seatHeightMm": 840,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 210,
+   "topSpeedKmh": 195,
    "priceEur": 14036
   },
   "registrations": 2053,
+  "photo": {
+   "file": "bmw-r1150gs.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1061,6 +1190,12 @@
    "topSpeedKmh": 168
   },
   "registrations": 688,
+  "photo": {
+   "file": "bmw-r1200c.webp",
+   "author": "sv1ambo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R_1200_C_motorcycle_-_James_Bond_(5962985413).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1098,6 +1233,12 @@
    "topSpeedKmh": 150
   },
   "registrations": 8,
+  "photo": {
+   "file": "bmw-r65.webp",
+   "author": "Txemari. (Navarra). from Navarra, España",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespino_AL_-_BMW_R_65_-_Yamaha_SR_500._(54955056104).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1130,6 +1271,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 31,
+  "photo": {
+   "file": "bmw-r65gs.webp",
+   "author": "Honeybee20253",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_65_GS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1167,6 +1314,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 18,
+  "photo": {
+   "file": "bmw-r65gs.webp",
+   "author": "Honeybee20253",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_65_GS.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1230,6 +1383,12 @@
    "topSpeedKmh": 168
   },
   "registrations": 136,
+  "photo": {
+   "file": "bmw-r80gs.webp",
+   "author": "David Merrett from Daventry, England",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R80_G_S_(32687456117).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1265,6 +1424,12 @@
    "topSpeedKmh": 173
   },
   "registrations": 3,
+  "photo": {
+   "file": "bmw-r80gs.webp",
+   "author": "David Merrett from Daventry, England",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R80_G_S_(32687456117).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1290,6 +1455,12 @@
    "topSpeedKmh": 168
   },
   "registrations": 48,
+  "photo": {
+   "file": "bmw-r80r.webp",
+   "author": "Felix Schmittecker",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_80_GS.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1315,6 +1486,12 @@
    "topSpeedKmh": 170
   },
   "registrations": 125,
+  "photo": {
+   "file": "bmw-r80rt.webp",
+   "author": "ChiemseeMan",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_80_RT.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1362,7 +1539,7 @@
   "brand": "BMW",
   "model": "R 850 GS",
   "yearFrom": 1998,
-  "yearTo": 2000,
+  "yearTo": 2001,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -1377,7 +1554,13 @@
    "tankL": 24,
    "topSpeedKmh": 187
   },
-  "registrations": 81,
+  "registrations": 86,
+  "photo": {
+   "file": "bmw-r850gs.webp",
+   "author": "Museo8bits",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850GS.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1396,43 +1579,20 @@
   "brand": "BMW",
   "model": "R 850 / R 1100",
   "yearFrom": 1994,
-  "yearTo": 1995,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1085,
-   "cylinders": 2,
-   "powerKw": 59,
-   "weightKg": 250,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 47,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r-850-r-1100-1994-848cc",
-  "brand": "BMW",
-  "model": "R 850 / R 1100",
-  "yearFrom": 1994,
-  "yearTo": 2002,
+  "yearTo": 2004,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
    "cooling": "air",
    "finalDrive": "shaft",
-   "powerKw": 54,
-   "weightKg": 247,
-   "dryWeightKg": 192,
+   "powerKw": 52,
+   "weightKg": 246,
    "wheelbaseMm": 1480,
-   "tankL": 24
+   "topSpeedKmh": 187,
+   "priceEur": 12964
   },
-  "registrations": 124,
+  "registrations": 977,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1451,7 +1611,7 @@
   "brand": "BMW",
   "model": "R 850 / R 1100",
   "yearFrom": 1996,
-  "yearTo": 1999,
+  "yearTo": 2001,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 1085,
@@ -1461,45 +1621,12 @@
    "wheelbaseMm": 1500,
    "topSpeedKmh": 197
   },
-  "registrations": 541,
+  "registrations": 628,
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r-850-r-1994",
-  "brand": "BMW",
-  "model": "R 850 R",
-  "yearFrom": 1994,
-  "yearTo": 2007,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 848,
-   "cylinders": 2,
-   "cooling": "air",
-   "finalDrive": "shaft",
-   "powerKw": 52,
-   "weightKg": 246,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 187,
-   "priceEur": 12964
-  },
-  "registrations": 893,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): BMW R 850 R",
-    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_R",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1535,30 +1662,6 @@
     "name": "Wikipedia (fr): BMW R 850 RT",
     "url": "https://fr.wikipedia.org/wiki/BMW_R_850_RT",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r1100-1994",
-  "brand": "BMW",
-  "model": "R1100",
-  "yearFrom": 1994,
-  "yearTo": 2000,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1085,
-   "cylinders": 2,
-   "powerKw": 66,
-   "weightKg": 247,
-   "wheelbaseMm": 1500,
-   "topSpeedKmh": 197
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  }

@@ -9,7 +9,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 4.9,
    "weightKg": 110,
    "wheelbaseMm": 1340
   },
@@ -32,7 +31,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 5.3,
    "weightKg": 105,
    "wheelbaseMm": 1360,
    "co2GKm": 45,
@@ -90,7 +88,6 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 5.3,
    "weightKg": 110,
    "wheelbaseMm": 1380,
    "co2GKm": 45,
@@ -122,7 +119,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 198,
-   "powerKw": 11.5,
    "weightKg": 110,
    "wheelbaseMm": 1400
   },
@@ -228,7 +224,7 @@
   "brand": "AJP",
   "model": "PR7",
   "yearFrom": 2017,
-  "yearTo": 2021,
+  "yearTo": 2020,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -237,12 +233,18 @@
    "powerKw": 20.75,
    "weightKg": 140,
    "wheelbaseMm": 1540,
-   "co2GKm": 95,
-   "consumptionL100Km": 4.1,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 128,
    "priceEur": 11749
   },
-  "registrations": 78,
+  "registrations": 14,
+  "photo": {
+   "file": "ajp-pr7.webp",
+   "author": "Ajp90",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AJP_PR7_600_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

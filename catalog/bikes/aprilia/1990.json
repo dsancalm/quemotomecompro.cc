@@ -17,6 +17,12 @@
    "wheelbaseMm": 1370
   },
   "registrations": 36,
+  "photo": {
+   "file": "aprilia-af1125.webp",
+   "author": "Joost J. Bakker from IJmuiden",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_AF1_125_FUTURA_1990.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -68,7 +74,7 @@
    "powerKw": 8,
    "weightKg": 148,
    "wheelbaseMm": 1550,
-   "topSpeedKmh": 114
+   "topSpeedKmh": 103
   },
   "registrations": 6,
   "sources": [
@@ -113,12 +119,18 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8,
+   "powerKw": 7.5,
    "weightKg": 120,
    "wheelbaseMm": 1330,
    "topSpeedKmh": 91
   },
   "registrations": 8,
+  "photo": {
+   "file": "aprilia-habana125.webp",
+   "author": "Patrik Tschudin",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Habana_125.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -169,6 +181,12 @@
    "topSpeedKmh": 106
   },
   "registrations": 38,
+  "photo": {
+   "file": "aprilia-leonardo150.webp",
+   "author": "Cfstar1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Leonardo_150.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -191,7 +209,7 @@
    "powerKw": 14,
    "weightKg": 156,
    "wheelbaseMm": 1340,
-   "topSpeedKmh": 125
+   "topSpeedKmh": 120
   },
   "registrations": 24,
   "sources": [
@@ -212,6 +230,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49
+  },
+  "photo": {
+   "file": "aprilia-mojito.webp",
+   "author": "Anne-Sophie",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Mojito_Custom.jpg"
   },
   "sources": [
    {
@@ -241,6 +265,12 @@
    "topSpeedKmh": 150
   },
   "registrations": 255,
+  "photo": {
+   "file": "aprilia-moto65.webp",
+   "author": "Silosarg",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Moto_6.5_1995_Barber.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -270,6 +300,12 @@
    "wheelbaseMm": 1480
   },
   "registrations": 66,
+  "photo": {
+   "file": "aprilia-pegaso650.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Pegaso_650_Trail_2008_(14595674397).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -296,6 +332,12 @@
    "topSpeedKmh": 155
   },
   "registrations": 368,
+  "photo": {
+   "file": "aprilia-pegaso650.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Pegaso_650_Trail_2008_(14595674397).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -310,10 +352,10 @@
   ]
  },
  {
-  "id": "aprilia-red-rose-125-1992",
+  "id": "aprilia-red-rose-125-1991",
   "brand": "Aprilia",
   "model": "Red Rose 125",
-  "yearFrom": 1992,
+  "yearFrom": 1991,
   "yearTo": 1994,
   "category": "custom",
   "fuel": "gasoline",
@@ -324,7 +366,13 @@
    "weightKg": 140,
    "wheelbaseMm": 1500
   },
-  "registrations": 5,
+  "registrations": 6,
+  "photo": {
+   "file": "aprilia-redrose125.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Red_Rose_125_20210816_094218.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -346,17 +394,22 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 23,
+   "powerKw": 22,
    "torqueNm": 19,
    "weightKg": 137,
    "dryWeightKg": 127,
    "seatHeightMm": 805,
    "wheelbaseMm": 1350,
    "tankL": 14,
-   "consumptionL100Km": 5.9,
-   "topSpeedKmh": 171
+   "topSpeedKmh": 120
   },
   "registrations": 378,
+  "photo": {
+   "file": "aprilia-rs125.webp",
+   "author": "Bumper12",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Aprilia_RS125_GP_Replica.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -389,15 +442,21 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 46,
+   "powerKw": 45,
    "torqueNm": 39.7,
    "weightKg": 162,
    "dryWeightKg": 141,
    "seatHeightMm": 810,
    "wheelbaseMm": 1360,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 187
   },
   "registrations": 385,
+  "photo": {
+   "file": "aprilia-rs250.webp",
+   "author": "Shohei ninomiya",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RS250_reggiani_campion_model_1995.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -422,7 +481,7 @@
   "model": "RS50",
   "yearFrom": 1992,
   "yearTo": 2020,
-  "category": "scooter",
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49.9,
@@ -431,6 +490,12 @@
    "dryWeightKg": 90,
    "seatHeightMm": 810,
    "tankL": 13
+  },
+  "photo": {
+   "file": "aprilia-rs50.webp",
+   "author": "Momko2610",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RS_50_Tetsuya.jpg"
   },
   "sources": [
    {
@@ -460,9 +525,15 @@
    "seatHeightMm": 825,
    "wheelbaseMm": 1420,
    "tankL": 21,
-   "topSpeedKmh": 272
+   "topSpeedKmh": 265
   },
   "registrations": 549,
+  "photo": {
+   "file": "aprilia-rsvmille.webp",
+   "author": "Calreyn88",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_Aprilia_RSV_1000_Mille.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -486,7 +557,7 @@
   "brand": "Aprilia",
   "model": "Scarabeo 125",
   "yearFrom": 1999,
-  "yearTo": 2003,
+  "yearTo": 2008,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -496,7 +567,7 @@
    "weightKg": 157,
    "wheelbaseMm": 1380
   },
-  "registrations": 3,
+  "registrations": 5,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -521,6 +592,12 @@
    "wheelbaseMm": 1380
   },
   "registrations": 6,
+  "photo": {
+   "file": "aprilia-scarabeo150.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_Scarabeo_150i.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -606,7 +683,7 @@
   "specs": {
    "displacementCc": 150,
    "cylinders": 1,
-   "powerKw": 10.2,
+   "powerKw": 10,
    "weightKg": 117,
    "wheelbaseMm": 1330,
    "topSpeedKmh": 109
@@ -636,6 +713,12 @@
    "wheelbaseMm": 1250
   },
   "registrations": 3,
+  "photo": {
+   "file": "aprilia-sr50.webp",
+   "author": "Chalkocat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Aprilia_SR50.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

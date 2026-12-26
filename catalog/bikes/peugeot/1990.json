@@ -83,6 +83,12 @@
   "specs": {
    "displacementCc": 50
   },
+  "photo": {
+   "file": "peugeot-speedfight.webp",
+   "author": "VSchagow",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024031305_Kleinroller_Peugeot_Speedfight_3.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Peugeot Speedfight",
@@ -107,6 +113,12 @@
    "wheelbaseMm": 1270
   },
   "registrations": 35,
+  "photo": {
+   "file": "peugeot-sv125.webp",
+   "author": "Zornfeld",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_SV125_restauriert_mit_angefertigter_Aluminiumverkleidung.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

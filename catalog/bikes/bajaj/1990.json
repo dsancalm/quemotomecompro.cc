@@ -15,6 +15,12 @@
    "wheelbaseMm": 1200
   },
   "registrations": 6,
+  "photo": {
+   "file": "bajaj-chetak.webp",
+   "author": "Kiran Jonnalagadda",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Chetak.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -77,6 +83,12 @@
    "displacementCc": 50,
    "dryWeightKg": 63,
    "tankL": 3.5
+  },
+  "photo": {
+   "file": "bajaj-sunny.webp",
+   "author": "Mohylek",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_sunny.jpg"
   },
   "sources": [
    {

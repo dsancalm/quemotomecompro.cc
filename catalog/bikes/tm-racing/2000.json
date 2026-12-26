@@ -1,29 +1,5 @@
 [
  {
-  "id": "tm-racing-125-2t-2009",
-  "brand": "TM Racing",
-  "model": "125 2T",
-  "yearFrom": 2009,
-  "yearTo": 2014,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "powerKw": 6,
-   "weightKg": 110,
-   "wheelbaseMm": 1500,
-   "priceEur": 5190
-  },
-  "registrations": 5,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "tm-racing-300-2t-2009",
   "brand": "TM Racing",
   "model": "300 2T",
@@ -36,8 +12,6 @@
    "powerKw": 9,
    "weightKg": 115,
    "wheelbaseMm": 1500,
-   "co2GKm": 74,
-   "consumptionL100Km": 3.2,
    "topSpeedKmh": 104,
    "priceEur": 5490
   },

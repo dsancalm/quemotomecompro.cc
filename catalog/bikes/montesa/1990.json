@@ -14,6 +14,12 @@
    "wheelbaseMm": 1330
   },
   "registrations": 13,
+  "photo": {
+   "file": "montesa-cota310.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_Cota_310_1989_c.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -37,6 +43,12 @@
    "wheelbaseMm": 1330
   },
   "registrations": 20,
+  "photo": {
+   "file": "montesa-cota311.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gabino_Renales_Montesa_Cota_311_Petra_1992.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -83,6 +95,12 @@
    "wheelbaseMm": 1330
   },
   "registrations": 6,
+  "photo": {
+   "file": "montesa-cota315r.webp",
+   "author": "Montesita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_Cota_315_R_2000_249cc_a.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

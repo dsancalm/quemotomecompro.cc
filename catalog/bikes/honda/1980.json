@@ -36,6 +36,12 @@
    "weightKg": 153,
    "tankL": 14
   },
+  "photo": {
+   "file": "honda-cbr250f.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR250_Four_in_the_Honda_Collection_Hall..JPG"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda CBR250F",
@@ -59,6 +65,12 @@
    "seatHeightMm": 744,
    "tankL": 10.5
   },
+  "photo": {
+   "file": "honda-cd200roadmaster.webp",
+   "author": "Samihasib",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Roadmaster_CD200_(1980).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda CD200 RoadMaster",
@@ -80,6 +92,12 @@
    "cooling": "air",
    "seatHeightMm": 770,
    "tankL": 10
+  },
+  "photo": {
+   "file": "honda-cd250u.webp",
+   "author": "SG2012",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CD250U-K_(1992)_-_29843841311.jpg"
   },
   "sources": [
    {
@@ -124,8 +142,13 @@
    "cooling": "air",
    "weightKg": 110,
    "dryWeightKg": 105,
-   "seatHeightMm": 755,
-   "consumptionL100Km": 2.2
+   "seatHeightMm": 755
+  },
+  "photo": {
+   "file": "honda-gyroup.webp",
+   "author": "Ypy31",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Collection_Hall_Honda_Gyro_Up.jpg"
   },
   "sources": [
    {
@@ -148,8 +171,13 @@
    "weightKg": 100,
    "dryWeightKg": 95,
    "seatHeightMm": 735,
-   "tankL": 5,
-   "consumptionL100Km": 2.2
+   "tankL": 5
+  },
+  "photo": {
+   "file": "honda-gyrox.webp",
+   "author": "Ypy31",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Collection_Hall_Honda_Gyro_X.jpg"
   },
   "sources": [
    {
@@ -192,6 +220,12 @@
    "finalDrive": "chain",
    "seatHeightMm": 780
   },
+  "photo": {
+   "file": "honda-ns125.webp",
+   "author": "Rikita",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:HONDA_NS125R.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Honda NS125",
@@ -206,7 +240,6 @@
   "model": "SH50 H and K models",
   "yearFrom": 1984,
   "yearTo": 1996,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,

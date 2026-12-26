@@ -38,7 +38,7 @@
    "co2GKm": 76,
    "consumptionL100Km": 3.3
   },
-  "registrations": 20,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -62,7 +62,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 194,
+  "registrations": 206,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -86,7 +86,7 @@
    "co2GKm": 76,
    "consumptionL100Km": 3.3
   },
-  "registrations": 23,
+  "registrations": 25,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -110,7 +110,7 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 126,
+  "registrations": 154,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -135,7 +135,7 @@
    "co2GKm": 34,
    "consumptionL100Km": 1.5
   },
-  "registrations": 65,
+  "registrations": 75,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

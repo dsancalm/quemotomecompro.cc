@@ -37,7 +37,7 @@
    "weightKg": 72,
    "wheelbaseMm": 1325
   },
-  "registrations": 14,
+  "registrations": 15,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -59,7 +59,7 @@
    "weightKg": 72,
    "wheelbaseMm": 1325
   },
-  "registrations": 5,
+  "registrations": 8,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -73,17 +73,15 @@
   "brand": "Sherco",
   "model": "ST 300",
   "yearFrom": 2023,
-  "yearTo": 2025,
+  "yearTo": 2024,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 294,
    "weightKg": 72,
-   "wheelbaseMm": 1325,
-   "co2GKm": 34,
-   "consumptionL100Km": 1.5
+   "wheelbaseMm": 1325
   },
-  "registrations": 115,
+  "registrations": 98,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -93,21 +91,19 @@
   ]
  },
  {
-  "id": "sherco-st-300-2026",
+  "id": "sherco-st-300-2025",
   "brand": "Sherco",
   "model": "ST 300",
-  "yearFrom": 2026,
+  "yearFrom": 2025,
   "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 294,
    "weightKg": 72,
-   "wheelbaseMm": 1325,
-   "co2GKm": 34,
-   "consumptionL100Km": 1.5
+   "wheelbaseMm": 1325
   },
-  "registrations": 18,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

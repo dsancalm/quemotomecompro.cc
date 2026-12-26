@@ -10,6 +10,12 @@
    "cooling": "air",
    "tankL": 12
   },
+  "photo": {
+   "file": "suzuki-ax100.webp",
+   "author": "UnclePulltab",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_AX100.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Suzuki AX100",
@@ -54,6 +60,12 @@
    "dryWeightKg": 60,
    "seatHeightMm": 650
   },
+  "photo": {
+   "file": "suzuki-pv50.webp",
+   "author": "Santeri Viinamäki",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_PV50_1990.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Suzuki PV 50",
@@ -75,6 +87,12 @@
    "finalDrive": "chain",
    "dryWeightKg": 97,
    "tankL": 7
+  },
+  "photo": {
+   "file": "suzuki-ts50x.webp",
+   "author": "Engstrom99",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_TS50X.jpg"
   },
   "sources": [
    {

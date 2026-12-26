@@ -14,7 +14,7 @@
    "co2GKm": 104,
    "consumptionL100Km": 4.5
   },
-  "registrations": 12,
+  "registrations": 18,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -39,7 +39,7 @@
    "co2GKm": 84,
    "consumptionL100Km": 3.6
   },
-  "registrations": 118,
+  "registrations": 170,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -73,7 +73,7 @@
   "brand": "Leonart",
   "model": "Tracker 125",
   "yearFrom": 2022,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -83,7 +83,31 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 27,
+  "registrations": 34,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "leonart-u3-125-2026",
+  "brand": "Leonart",
+  "model": "U3(125)",
+  "yearFrom": 2026,
+  "yearTo": 2026,
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 9.2,
+   "weightKg": 150,
+   "wheelbaseMm": 1385,
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7
+  },
+  "registrations": 10,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -107,7 +131,7 @@
    "co2GKm": 67,
    "consumptionL100Km": 2.9
   },
-  "registrations": 15,
+  "registrations": 20,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

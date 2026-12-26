@@ -62,7 +62,7 @@
   "brand": "CFMoto",
   "model": "650GT",
   "yearFrom": 2019,
-  "yearTo": 2022,
+  "yearTo": 2020,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -71,12 +71,12 @@
    "powerKw": 46,
    "weightKg": 226,
    "wheelbaseMm": 1415,
-   "co2GKm": 109,
-   "consumptionL100Km": 4.7,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 170,
    "priceEur": 7650
   },
-  "registrations": 125,
+  "registrations": 41,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -95,7 +95,7 @@
   "brand": "CFMoto",
   "model": "650MT",
   "yearFrom": 2018,
-  "yearTo": 2021,
+  "yearTo": 2020,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -107,9 +107,9 @@
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 170,
-   "priceEur": 7250
+   "priceEur": 7050
   },
-  "registrations": 226,
+  "registrations": 125,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -128,7 +128,7 @@
   "brand": "CFMoto",
   "model": "650NK",
   "yearFrom": 2018,
-  "yearTo": 2022,
+  "yearTo": 2021,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -140,9 +140,9 @@
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 170,
-   "priceEur": 6750
+   "priceEur": 6650
   },
-  "registrations": 81,
+  "registrations": 61,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -193,9 +193,7 @@
    "displacementCc": 649,
    "powerKw": 45,
    "weightKg": 229,
-   "wheelbaseMm": 1415,
-   "co2GKm": 94,
-   "consumptionL100Km": 4.1
+   "wheelbaseMm": 1415
   },
   "registrations": 6,
   "sources": [

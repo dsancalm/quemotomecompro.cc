@@ -1,18 +1,18 @@
 [
  {
-  "id": "montesa-cota-310-2021",
+  "id": "montesa-cota-348-2020",
   "brand": "Montesa",
-  "model": "Cota 310",
-  "yearFrom": 2021,
-  "yearTo": 2024,
+  "model": "Cota 348",
+  "yearFrom": 2020,
+  "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 258,
-   "weightKg": 90,
-   "wheelbaseMm": 1330
+   "displacementCc": 305,
+   "weightKg": 95,
+   "wheelbaseMm": 1310
   },
-  "registrations": 4,
+  "registrations": 5,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -22,17 +22,17 @@
   ]
  },
  {
-  "id": "montesa-cota-348-2020",
+  "id": "montesa-cota-349-2021",
   "brand": "Montesa",
-  "model": "Cota 348",
-  "yearFrom": 2020,
-  "yearTo": 2022,
+  "model": "Cota 349",
+  "yearFrom": 2021,
+  "yearTo": 2025,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 305,
-   "weightKg": 95,
-   "wheelbaseMm": 1310
+   "displacementCc": 3496,
+   "weightKg": 94,
+   "wheelbaseMm": 1315
   },
   "registrations": 3,
   "sources": [

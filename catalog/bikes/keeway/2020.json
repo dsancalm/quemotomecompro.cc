@@ -1,30 +1,5 @@
 [
  {
-  "id": "keeway-ariic-125-2026",
-  "brand": "Keeway",
-  "model": "Ariic 125",
-  "yearFrom": 2026,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 8.9,
-   "weightKg": 145,
-   "wheelbaseMm": 1325,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
-  },
-  "registrations": 25,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "keeway-aventerra-125-2026",
   "brand": "Keeway",
   "model": "Aventerra 125",
@@ -40,7 +15,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 29,
+  "registrations": 44,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -75,31 +50,6 @@
   ]
  },
  {
-  "id": "keeway-easymax-125-2020-278cc",
-  "brand": "Keeway",
-  "model": "EasyMax 125",
-  "yearFrom": 2020,
-  "yearTo": 2021,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 278,
-   "powerKw": 16,
-   "weightKg": 147,
-   "wheelbaseMm": 1390,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5
-  },
-  "registrations": 26,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "keeway-easymax-125-2022",
   "brand": "Keeway",
   "model": "EasyMax 125",
@@ -115,7 +65,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 499,
+  "registrations": 723,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -129,7 +79,7 @@
   "brand": "Keeway",
   "model": "EasyMax 300",
   "yearFrom": 2020,
-  "yearTo": 2022,
+  "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -140,7 +90,7 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 127,
+  "registrations": 84,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -150,10 +100,10 @@
   ]
  },
  {
-  "id": "keeway-easymax-300-2023",
+  "id": "keeway-easymax-300-2022",
   "brand": "Keeway",
   "model": "EasyMax 300",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2024,
   "category": "scooter",
   "fuel": "gasoline",
@@ -165,7 +115,7 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 18,
+  "registrations": 106,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -186,16 +136,22 @@
    "displacementCc": 125,
    "powerKw": 6.4,
    "weightKg": 115,
+   "seatHeightMm": 790,
    "wheelbaseMm": 1310,
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 276,
+  "registrations": 322,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/fact-evo-125",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -215,7 +171,7 @@
    "co2GKm": 42,
    "consumptionL100Km": 1.8
   },
-  "registrations": 275,
+  "registrations": 408,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -240,32 +196,13 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 256,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "keeway-morbidelli-m502n-2022",
-  "brand": "Keeway",
-  "model": "Morbidelli M502N",
-  "yearFrom": 2022,
-  "yearTo": 2026,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 486,
-   "powerKw": 35,
-   "weightKg": 208,
-   "wheelbaseMm": 1420,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9
+  "registrations": 389,
+  "photo": {
+   "file": "keeway-icon125s.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway_Icon_125S.jpg"
   },
-  "registrations": 121,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -275,52 +212,33 @@
   ]
  },
  {
-  "id": "keeway-morbidelli-sc125lx-2024",
-  "brand": "Keeway",
-  "model": "Morbidelli SC125LX",
-  "yearFrom": 2024,
-  "yearTo": 2024,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 8.3,
-   "weightKg": 145,
-   "wheelbaseMm": 1420,
-   "co2GKm": 65,
-   "consumptionL100Km": 2.8
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "keeway-rk-v125c-2023",
+  "id": "keeway-rk-v125c-2022",
   "brand": "Keeway",
   "model": "RK V125C",
-  "yearFrom": 2023,
+  "yearFrom": 2022,
   "yearTo": 2025,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 10.3,
+   "powerKw": 10.2,
    "weightKg": 164,
+   "seatHeightMm": 690,
    "wheelbaseMm": 1460,
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 353,
+  "registrations": 405,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/rkv-125-c-2023",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -337,11 +255,18 @@
    "cooling": "liquid",
    "powerKw": 11,
    "weightKg": 147,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1345,
    "co2GKm": 54,
    "consumptionL100Km": 2.3
   },
-  "registrations": 301,
+  "registrations": 443,
+  "photo": {
+   "file": "keeway-rkf125.webp",
+   "author": "Qjracer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway_RKF125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -352,6 +277,11 @@
     "name": "Wikipedia (en): Keeway RKF",
     "url": "https://en.wikipedia.org/wiki/Keeway_RKF",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/keeway/rkf-125-abs",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -372,7 +302,7 @@
    "co2GKm": 48,
    "consumptionL100Km": 2.1
   },
-  "registrations": 403,
+  "registrations": 599,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -402,7 +332,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 149,
+  "registrations": 170,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -416,7 +346,7 @@
   "brand": "Keeway",
   "model": "Sixties 300",
   "yearFrom": 2023,
-  "yearTo": 2023,
+  "yearTo": 2024,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -427,7 +357,7 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 6,
+  "registrations": 48,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -437,10 +367,10 @@
   ]
  },
  {
-  "id": "keeway-sixties-300-2024",
+  "id": "keeway-sixties-300-2025",
   "brand": "Keeway",
   "model": "Sixties 300",
-  "yearFrom": 2024,
+  "yearFrom": 2025,
   "yearTo": 2025,
   "category": "scooter",
   "fuel": "gasoline",
@@ -452,7 +382,7 @@
    "co2GKm": 76,
    "consumptionL100Km": 3.3
   },
-  "registrations": 63,
+  "registrations": 42,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -471,14 +401,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 10.3,
+   "powerKw": 10.2,
    "weightKg": 164,
    "seatHeightMm": 690,
    "wheelbaseMm": 1420,
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 1134,
+  "registrations": 1412,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -508,7 +438,13 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 209,
+  "registrations": 248,
+  "photo": {
+   "file": "keeway-v302c.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway-Benda_V302C_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -547,7 +483,7 @@
   "brand": "Keeway",
   "model": "Versilia 125",
   "yearFrom": 2022,
-  "yearTo": 2022,
+  "yearTo": 2023,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -558,7 +494,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 9,
+  "registrations": 136,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -568,10 +504,10 @@
   ]
  },
  {
-  "id": "keeway-versilia-125-2023",
+  "id": "keeway-versilia-125-2024",
   "brand": "Keeway",
   "model": "Versilia 125",
-  "yearFrom": 2023,
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -581,7 +517,7 @@
    "weightKg": 107,
    "seatHeightMm": 790,
    "wheelbaseMm": 1360,
-   "co2GKm": 62,
+   "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
   "registrations": 372,
@@ -603,54 +539,23 @@
   "brand": "Keeway",
   "model": "Vieste 125",
   "yearFrom": 2023,
-  "yearTo": 2023,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 7.5,
-   "weightKg": 134,
-   "wheelbaseMm": 1385,
-   "co2GKm": 65,
-   "consumptionL100Km": 2.8
-  },
-  "registrations": 429,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "keeway-vieste-125-2024",
-  "brand": "Keeway",
-  "model": "Vieste 125",
-  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.5,
+   "powerKw": 7.3,
    "weightKg": 137,
-   "seatHeightMm": 760,
    "wheelbaseMm": 1385,
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 1134,
+  "registrations": 1892,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/keeway/vieste-125lx",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -671,7 +576,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 798,
+  "registrations": 918,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -690,6 +595,31 @@
   "brand": "Keeway",
   "model": "Vieste 300",
   "yearFrom": 2023,
+  "yearTo": 2023,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 278,
+   "powerKw": 14,
+   "weightKg": 147,
+   "wheelbaseMm": 1390,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2
+  },
+  "registrations": 40,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "keeway-vieste-300-2024",
+  "brand": "Keeway",
+  "model": "Vieste 300",
+  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -701,7 +631,7 @@
    "co2GKm": 76,
    "consumptionL100Km": 3.3
   },
-  "registrations": 88,
+  "registrations": 60,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -727,7 +657,7 @@
    "co2GKm": 91,
    "consumptionL100Km": 3.9
   },
-  "registrations": 449,
+  "registrations": 487,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -757,7 +687,13 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1
   },
-  "registrations": 179,
+  "registrations": 198,
+  "photo": {
+   "file": "keeway-xlight125.webp",
+   "author": "Qjracer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway_X-Light_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -782,7 +718,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 891,
+  "registrations": 1255,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -796,7 +732,7 @@
   "brand": "Keeway",
   "model": "Zahara 125",
   "yearFrom": 2022,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -808,7 +744,7 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 418,
+  "registrations": 497,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

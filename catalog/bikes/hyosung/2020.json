@@ -22,7 +22,13 @@
    "topSpeedKmh": 98,
    "priceEur": 5299
   },
-  "registrations": 696,
+  "registrations": 851,
+  "photo": {
+   "file": "hyosung-gv125s.webp",
+   "author": "Foggy67",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyosung_GV125S_2024_droit.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -57,10 +63,16 @@
    "wheelbaseMm": 1425,
    "co2GKm": 75,
    "consumptionL100Km": 3.3,
-   "topSpeedKmh": 135,
+   "topSpeedKmh": 128,
    "priceEur": 5999
   },
-  "registrations": 202,
+  "registrations": 233,
+  "photo": {
+   "file": "hyosung-gv300s.webp",
+   "author": "Foggy67",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hyosung_GV300S_2023_droit.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

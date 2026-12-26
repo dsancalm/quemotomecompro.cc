@@ -221,7 +221,7 @@ export const yamaha: ModelRules = {
     [/^XT ?660 ?X/, 'XT660X', 'supermoto'],
     [/^XT ?660 ?R/, 'XT660R', 'adventure'],
     // El registro no distingue la R de la X en estas denominaciones.
-    [/^XT ?660|^DM ?01/, 'XT660'],
+    [/^XT ?660|^DM ?01/, 'XT660', 'adventure'],
     [/^XT ?600 ?Z/, 'XT600Z Ténéré', 'adventure'],
     [/^XT ?600|^3 ?(TB|UW)\b|^DJ02\b/, 'XT600E', 'adventure'],
     [/^XT ?125 ?(X|SM)/, 'XT125X', 'supermoto'],
@@ -246,7 +246,7 @@ export const yamaha: ModelRules = {
     [/^TT ?(\d{3})/, 'TT$1', 'enduro'],
     [/^DE06/, 'DT125', 'enduro'],
     [/^DT ?(\d+)/, 'DT$1', 'enduro'],
-    [/^TW ?125|^DE0[15]/, 'TW125'],
+    [/^TW ?125|^DE0[15]/, 'TW125', 'adventure'],
     [/^(TW|TDR) ?(\d+)/, '$1$2'],
 
     // Clásicas y utilitarias
@@ -265,7 +265,7 @@ export const yamaha: ModelRules = {
     [/^SB04/, 'Ovetto 100', 'scooter'],
     [/^MT ?125/, 'MT-125', 'naked'],
     [/^XT ?660 ?X/, 'XT660X', 'supermoto'],
-    [/^XT ?660|^DM01/, 'XT660'],
+    [/^XT ?660|^DM01/, 'XT660', 'adventure'],
     [/^WR ?125 ?R/, 'WR125R', 'enduro'],
     [/^WR ?125 ?X/, 'WR125X', 'supermoto'],
     [/^YZF-?R125/, 'YZF-R125', 'sport'],

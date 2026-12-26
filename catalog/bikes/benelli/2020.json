@@ -14,7 +14,7 @@
    "co2GKm": 53,
    "consumptionL100Km": 2.3
   },
-  "registrations": 105,
+  "registrations": 169,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -41,7 +41,13 @@
    "topSpeedKmh": 99,
    "priceEur": 3627
   },
-  "registrations": 31,
+  "registrations": 52,
+  "photo": {
+   "file": "benelli-bkx125s.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_BKX_125S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -73,7 +79,13 @@
    "topSpeedKmh": 129,
    "priceEur": 4662
   },
-  "registrations": 10,
+  "registrations": 14,
+  "photo": {
+   "file": "benelli-bkx300.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_BKX300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,6 +116,12 @@
    "priceEur": 3496
   },
   "registrations": 3,
+  "photo": {
+   "file": "benelli-bkx300s.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_BKX_300S.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -132,7 +150,13 @@
    "topSpeedKmh": 99,
    "priceEur": 3541
   },
-  "registrations": 554,
+  "registrations": 691,
+  "photo": {
+   "file": "benelli-leoncino125.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Leoncino_125_(2022).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -156,6 +180,39 @@
   "brand": "Benelli",
   "model": "Leoncino 800",
   "yearFrom": 2022,
+  "yearTo": 2022,
+  "category": "classic",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 754,
+   "cylinders": 2,
+   "powerKw": 56,
+   "weightKg": 234,
+   "wheelbaseMm": 1480,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
+   "topSpeedKmh": 190,
+   "priceEur": 8195
+  },
+  "registrations": 54,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "benelli-leoncino-800-2023",
+  "brand": "Benelli",
+  "model": "Leoncino 800",
+  "yearFrom": 2023,
   "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
@@ -165,12 +222,12 @@
    "powerKw": 56,
    "weightKg": 222,
    "wheelbaseMm": 1460,
-   "co2GKm": 97,
-   "consumptionL100Km": 4.2,
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9,
    "topSpeedKmh": 190,
    "priceEur": 7161
   },
-  "registrations": 136,
+  "registrations": 119,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -203,7 +260,13 @@
    "topSpeedKmh": 190,
    "priceEur": 7419
   },
-  "registrations": 147,
+  "registrations": 169,
+  "photo": {
+   "file": "benelli-leoncino800trail.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Leoncino_Trail_800_(2022).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -236,7 +299,13 @@
    "topSpeedKmh": 139,
    "priceEur": 5954
   },
-  "registrations": 42,
+  "registrations": 54,
+  "photo": {
+   "file": "benelli-leoncinobobber400.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Leoncino_Bobber_400_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -269,7 +338,13 @@
    "topSpeedKmh": 175,
    "priceEur": 5633
   },
-  "registrations": 26,
+  "registrations": 37,
+  "photo": {
+   "file": "benelli-tornado550.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_Tornado_550_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -303,7 +378,13 @@
    "topSpeedKmh": 180,
    "priceEur": 7678
   },
-  "registrations": 796,
+  "registrations": 896,
+  "photo": {
+   "file": "benelli-trk702.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_702_(2024).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -342,7 +423,13 @@
    "topSpeedKmh": 180,
    "priceEur": 8195
   },
-  "registrations": 1608,
+  "registrations": 1765,
+  "photo": {
+   "file": "benelli-trk702x.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_702X_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -380,7 +467,13 @@
    "topSpeedKmh": 209,
    "priceEur": 7058
   },
-  "registrations": 83,
+  "registrations": 130,
+  "photo": {
+   "file": "benelli-trk902stradale.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_902_Stradale_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -413,7 +506,13 @@
    "topSpeedKmh": 209,
    "priceEur": 7557
   },
-  "registrations": 126,
+  "registrations": 163,
+  "photo": {
+   "file": "benelli-trk902xplorer.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_902_Xplorer.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

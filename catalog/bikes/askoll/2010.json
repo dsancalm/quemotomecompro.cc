@@ -12,6 +12,12 @@
    "rangeKm": 96
   },
   "registrations": 191,
+  "photo": {
+   "file": "askoll-es3.webp",
+   "author": "Kattesmile2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Askoll_ES3_Cannes.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -32,7 +38,7 @@
    "wheelbaseMm": 1245,
    "rangeKm": 96
   },
-  "registrations": 42,
+  "registrations": 43,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

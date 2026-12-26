@@ -52,10 +52,22 @@ describe('toImage', () => {
   });
 
   it.each([
+    ['Ana, &lt; mailto:ana@x.es &gt;', 'Ana'],
+    ['ana@x.es (Ana Ruiz)', 'Ana Ruiz'],
+    ['No machine-readable author provided. Ana assumed (based on x).', 'Ana'],
+    ['HORURUN@SRV250', 'HORURUN@SRV250'],
+  ])('de «%s» publica solo el nombre', (value, author) => {
+    const image = toImage(page('a.jpg', {}, { Artist: { value } }));
+    expect(image?.author).toBe(author);
+  });
+
+  it.each([
     ['sin autor', {}, { Artist: { value: '' } }],
     ['sin licencia libre', {}, { LicenseShortName: { value: 'GFDL' } }],
     ['demasiado pequeña', { width: 400, height: 300 }, {}],
     ['vertical', { width: 1000, height: 1600 }, {}],
+    ['de autor desconocido', {}, { Artist: { value: 'Unknown author' } }],
+    ['con una persona', {}, { Restrictions: { value: 'personality' } }],
     ['que es un vídeo', { mime: 'video/webm' }, {}],
   ])('descarta una foto %s', (_, info, meta) => {
     expect(toImage(page('a.jpg', info, meta))).toBeUndefined();

@@ -10,7 +10,6 @@
    "displacementCc": 125,
    "cylinders": 1,
    "powerKw": 5.5,
-   "weightKg": 185,
    "wheelbaseMm": 1495,
    "topSpeedKmh": 97,
    "priceEur": 9743
@@ -61,7 +60,6 @@
   "specs": {
    "displacementCc": 249,
    "powerKw": 8.5,
-   "weightKg": 190,
    "wheelbaseMm": 1495
   },
   "registrations": 69,
@@ -106,7 +104,6 @@
    "displacementCc": 293,
    "cylinders": 1,
    "powerKw": 9,
-   "weightKg": 190,
    "wheelbaseMm": 1495,
    "priceEur": 7202
   },
@@ -165,9 +162,7 @@
    "displacementCc": 449,
    "powerKw": 22,
    "weightKg": 205,
-   "wheelbaseMm": 1495,
-   "co2GKm": 80,
-   "consumptionL100Km": 3.5
+   "wheelbaseMm": 1495
   },
   "registrations": 5,
   "sources": [

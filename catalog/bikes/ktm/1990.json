@@ -10,11 +10,16 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 6,
    "weightKg": 117,
    "wheelbaseMm": 1470
   },
   "registrations": 29,
+  "photo": {
+   "file": "ktm-125exc.webp",
+   "author": "Alex.calugaru09",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_125_EXC.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -38,6 +43,12 @@
    "wheelbaseMm": 1460
   },
   "registrations": 11,
+  "photo": {
+   "file": "ktm-125lc2.webp",
+   "author": "Tizian97",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_LC2_125.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -58,7 +69,6 @@
    "displacementCc": 193,
    "cylinders": 1,
    "cooling": "liquid",
-   "powerKw": 8,
    "weightKg": 110,
    "dryWeightKg": 100,
    "seatHeightMm": 960,
@@ -67,6 +77,12 @@
    "topSpeedKmh": 80
   },
   "registrations": 29,
+  "photo": {
+   "file": "ktm-200exc.webp",
+   "author": "Rainmaker47",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ktm_200_exc_with_powerparts_tokyo_motorcycle_show_2014.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -95,6 +111,12 @@
    "wheelbaseMm": 1470
   },
   "registrations": 46,
+  "photo": {
+   "file": "ktm-250exc.webp",
+   "author": "Peprovira",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_EXC_250_2015.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -201,29 +223,6 @@
   "brand": "KTM",
   "model": "600 LC4",
   "yearFrom": 1991,
-  "yearTo": 1992,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 553,
-   "cylinders": 1,
-   "weightKg": 130,
-   "wheelbaseMm": 1500
-  },
-  "registrations": 92,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-600-lc4-1993",
-  "brand": "KTM",
-  "model": "600 LC4",
-  "yearFrom": 1993,
   "yearTo": 1997,
   "category": "enduro",
   "fuel": "gasoline",
@@ -233,7 +232,7 @@
    "weightKg": 130,
    "wheelbaseMm": 1500
   },
-  "registrations": 69,
+  "registrations": 161,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -247,29 +246,6 @@
   "brand": "KTM",
   "model": "620 Duke",
   "yearFrom": 1994,
-  "yearTo": 1994,
-  "category": "supermoto",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 609,
-   "cylinders": 1,
-   "weightKg": 147,
-   "wheelbaseMm": 1450
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-620-duke-1995",
-  "brand": "KTM",
-  "model": "620 Duke",
-  "yearFrom": 1995,
   "yearTo": 1995,
   "category": "supermoto",
   "fuel": "gasoline",
@@ -280,7 +256,7 @@
    "weightKg": 147,
    "wheelbaseMm": 1450
   },
-  "registrations": 9,
+  "registrations": 12,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -294,29 +270,6 @@
   "brand": "KTM",
   "model": "620 Duke",
   "yearFrom": 1996,
-  "yearTo": 1996,
-  "category": "supermoto",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 609,
-   "cylinders": 1,
-   "weightKg": 147,
-   "wheelbaseMm": 1450
-  },
-  "registrations": 7,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "ktm-620-duke-1997",
-  "brand": "KTM",
-  "model": "620 Duke",
-  "yearFrom": 1997,
   "yearTo": 2002,
   "category": "supermoto",
   "fuel": "gasoline",
@@ -326,7 +279,7 @@
    "weightKg": 147,
    "wheelbaseMm": 1450
   },
-  "registrations": 25,
+  "registrations": 32,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -349,7 +302,7 @@
    "weightKg": 148,
    "wheelbaseMm": 1500
   },
-  "registrations": 282,
+  "registrations": 281,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -363,7 +316,7 @@
   "brand": "KTM",
   "model": "620 Super Competition",
   "yearFrom": 1999,
-  "yearTo": 2004,
+  "yearTo": 2000,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -372,7 +325,7 @@
    "weightKg": 135,
    "wheelbaseMm": 1480
   },
-  "registrations": 18,
+  "registrations": 5,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -397,6 +350,12 @@
    "wheelbaseMm": 1520
   },
   "registrations": 15,
+  "photo": {
+   "file": "ktm-640adventure.webp",
+   "author": "Loadedagain",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2002_KTM_640_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -443,12 +402,18 @@
    "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 37,
+   "powerKw": 36,
    "weightKg": 157,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 152
+   "topSpeedKmh": 150
   },
-  "registrations": 36,
+  "registrations": 35,
+  "photo": {
+   "file": "ktm-640lc4.webp",
+   "author": "MKFI",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_640_LC4_Enduro_Kotka_2013.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

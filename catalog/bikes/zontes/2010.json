@@ -74,7 +74,7 @@
    "topSpeedKmh": 129,
    "priceEur": 3100
   },
-  "registrations": 210,
+  "registrations": 232,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -105,6 +105,12 @@
    "consumptionL100Km": 3.6
   },
   "registrations": 113,
+  "photo": {
+   "file": "zontes-310x.webp",
+   "author": "Sporty76",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_310X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

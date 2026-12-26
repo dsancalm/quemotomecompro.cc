@@ -9,7 +9,6 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 5.3,
    "weightKg": 105,
    "wheelbaseMm": 1360,
    "co2GKm": 45,
@@ -25,17 +24,16 @@
   ]
  },
  {
-  "id": "ajp-pr7-2022",
+  "id": "ajp-pr7-2021",
   "brand": "AJP",
   "model": "PR7",
-  "yearFrom": 2022,
+  "yearFrom": 2021,
   "yearTo": 2024,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 600,
    "cylinders": 1,
-   "powerKw": 16.5,
    "weightKg": 140,
    "wheelbaseMm": 1540,
    "co2GKm": 95,
@@ -43,7 +41,13 @@
    "topSpeedKmh": 120,
    "priceEur": 13435
   },
-  "registrations": 322,
+  "registrations": 399,
+  "photo": {
+   "file": "ajp-pr7.webp",
+   "author": "Ajp90",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AJP_PR7_600_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +80,13 @@
    "topSpeedKmh": 128,
    "priceEur": 13800
   },
-  "registrations": 168,
+  "registrations": 233,
+  "photo": {
+   "file": "ajp-pr7.webp",
+   "author": "Ajp90",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AJP_PR7_600_Adventure.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -100,13 +110,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 4.15,
    "weightKg": 115,
    "wheelbaseMm": 1360,
    "co2GKm": 41,
    "consumptionL100Km": 1.8
   },
-  "registrations": 15,
+  "registrations": 21,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -133,7 +142,7 @@
    "topSpeedKmh": 90,
    "priceEur": 5725
   },
-  "registrations": 13,
+  "registrations": 17,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,7 +174,7 @@
    "topSpeedKmh": 90,
    "priceEur": 7585
   },
-  "registrations": 5,
+  "registrations": 6,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -197,7 +206,7 @@
    "topSpeedKmh": 95,
    "priceEur": 10505
   },
-  "registrations": 14,
+  "registrations": 15,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -229,7 +238,7 @@
    "topSpeedKmh": 95,
    "priceEur": 11060
   },
-  "registrations": 7,
+  "registrations": 8,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -13,6 +13,12 @@
    "seatHeightMm": 730,
    "tankL": 5.3
   },
+  "photo": {
+   "file": "peugeot-sc.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_SC_Metropolis.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Peugeot SC",

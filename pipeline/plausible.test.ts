@@ -39,8 +39,28 @@ describe('dropRowTypos', () => {
 
 describe('plausible', () => {
   it('no da por buena la potencia limitada con la que se homologa una enduro', () => {
-    const specs = { displacementCc: 450, powerKw: 10 };
+    const specs = { displacementCc: 450, powerKw: 20 };
     expect(plausible(specs, false, 'enduro')).toEqual({ displacementCc: 450 });
     expect(plausible(specs, false, 'custom')).toEqual(specs);
+  });
+
+  it('conserva la de una trail de calle, que da pocos kW por centímetro', () => {
+    const specs = { displacementCc: 644, powerKw: 29 };
+    expect(plausible(specs, false, 'enduro')).toEqual(specs);
+  });
+
+  it('quita el peso de una enduro ligera con el conductor encima', () => {
+    const specs = { displacementCc: 125, weightKg: 190 };
+    expect(plausible(specs, false, 'enduro')).toEqual({ displacementCc: 125 });
+    expect(plausible(specs, false, 'scooter')).toEqual(specs);
+  });
+
+  it('no calcula un consumo de ciclomotor para una moto grande', () => {
+    const specs = { displacementCc: 599, co2GKm: 44 };
+    expect(plausible(specs)).toEqual({ displacementCc: 599 });
+    expect(plausible({ displacementCc: 125, co2GKm: 44 })).toHaveProperty(
+      'consumptionL100Km',
+      1.9,
+    );
   });
 });

@@ -16,6 +16,12 @@
    "priceEur": 32610
   },
   "registrations": 25,
+  "photo": {
+   "file": "energica-ego.webp",
+   "author": "Jan Ainali",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Energica_Ego_Fully_Charged_Europe_2022_01.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -76,7 +82,7 @@
    "topSpeedKmh": 200,
    "priceEur": 28339
   },
-  "registrations": 55,
+  "registrations": 56,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

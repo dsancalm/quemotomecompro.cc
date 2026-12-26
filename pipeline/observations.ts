@@ -1,7 +1,7 @@
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { writeText } from './files.ts';
 import type { Article } from './sources/wikipedia.ts';
-import { weightedMedian, weightedTop } from './stats.ts';
+import { unlimitedPower, weightedMedian } from './stats.ts';
 
 export const MEASURES = [
   'cylinders',
@@ -30,12 +30,9 @@ export interface Observation extends Vehicle {
   units: number;
 }
 
-/** Lo que cambia en la versión limitada para el carnet A2. */
-const LIMITED = new Set<string>(['powerKw', 'topSpeedKmh']);
-
 /** Algunas altas llevan el bastidor en la casilla del modelo: identifica a una moto concreta. */
 const FRAME_NUMBER =
-  /\b[A-HJ-NPR-Z0-9]{11,13}\d{4}\b|\b[A-Z]{2}[A-Z0-9]*\d{6}\b/i;
+  /\b[A-HJ-NPR-Z0-9]{11,13}\d{4}\b|\b[A-Z]{2}[A-Z0-9]*\d{6}\b|[- ]\d{6,}\b/i;
 
 export function aggregate(vehicles: Vehicle[]): Observation[] {
   const anonymous = vehicles
@@ -74,7 +71,9 @@ export function summarize(rows: (Vehicle & { units?: number })[]): Measures {
         const value = row[name];
         return value ? [[value, row.units ?? 1]] : [];
       });
-      const value = (LIMITED.has(name) ? weightedTop : weightedMedian)(values);
+      const value = (name === 'powerKw' ? unlimitedPower : weightedMedian)(
+        values,
+      );
       return value === undefined ? [] : [[name, value]];
     }),
   );

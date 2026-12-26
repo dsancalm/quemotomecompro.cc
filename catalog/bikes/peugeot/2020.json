@@ -1,38 +1,5 @@
 [
  {
-  "id": "peugeot-django-2026",
-  "brand": "Peugeot",
-  "model": "Django",
-  "yearFrom": 2026,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "cylinders": 1,
-   "powerKw": 9.3,
-   "weightKg": 135,
-   "wheelbaseMm": 1360,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5,
-   "topSpeedKmh": 90,
-   "priceEur": 3541
-  },
-  "registrations": 221,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "peugeot-kisbee-m-125-2025",
   "brand": "Peugeot",
   "model": "Kisbee M 125",
@@ -48,7 +15,13 @@
    "co2GKm": 56,
    "consumptionL100Km": 2.4
   },
-  "registrations": 1241,
+  "registrations": 2143,
+  "photo": {
+   "file": "peugeot-kisbeem125.webp",
+   "author": "AXMaccess",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Kisbee_M_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -74,7 +47,13 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 874,
+  "registrations": 1004,
+  "photo": {
+   "file": "peugeot-metropolis400.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Metropolis_400_RS_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,7 +83,13 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 205,
+  "registrations": 297,
+  "photo": {
+   "file": "peugeot-metropolis400.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Metropolis_400_RS_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -129,7 +114,13 @@
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 256,
+  "registrations": 290,
+  "photo": {
+   "file": "peugeot-pm01.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_PM-01_125_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -154,7 +145,13 @@
    "co2GKm": 77,
    "consumptionL100Km": 3.3
   },
-  "registrations": 30,
+  "registrations": 46,
+  "photo": {
+   "file": "peugeot-pm03.webp",
+   "author": "AXMaccess",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_PM-03_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -179,7 +176,13 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 287,
+  "registrations": 463,
+  "photo": {
+   "file": "peugeot-pulsionevo125.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_Pulsion_Evo_125_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -208,7 +211,7 @@
    "topSpeedKmh": 99,
    "priceEur": 3198
   },
-  "registrations": 9037,
+  "registrations": 10577,
   "photo": {
    "file": "peugeot-tweet125.webp",
    "author": "2022mmbcu",
@@ -252,7 +255,13 @@
    "topSpeedKmh": 137,
    "priceEur": 8541
   },
-  "registrations": 277,
+  "registrations": 299,
+  "photo": {
+   "file": "peugeot-xp400.webp",
+   "author": "Pulsion125",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peugeot_XP400_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

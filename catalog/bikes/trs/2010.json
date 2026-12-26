@@ -9,37 +9,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 5.11,
    "weightKg": 71,
    "wheelbaseMm": 1335,
    "co2GKm": 47,
    "consumptionL100Km": 2
   },
-  "registrations": 96,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "trs-one-250-2016",
-  "brand": "TRS",
-  "model": "One 250",
-  "yearFrom": 2016,
-  "yearTo": 2016,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 247,
-   "weightKg": 71,
-   "wheelbaseMm": 1335,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5
-  },
-  "registrations": 5,
+  "registrations": 104,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -63,7 +38,7 @@
    "co2GKm": 67,
    "consumptionL100Km": 2.9
   },
-  "registrations": 242,
+  "registrations": 270,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -85,11 +60,11 @@
    "cylinders": 1,
    "weightKg": 71,
    "wheelbaseMm": 1335,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9,
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
    "priceEur": 3845
   },
-  "registrations": 201,
+  "registrations": 214,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -108,7 +83,7 @@
   "brand": "TRS",
   "model": "One 300",
   "yearFrom": 2016,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -118,7 +93,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 45,
+  "registrations": 115,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -128,11 +103,11 @@
   ]
  },
  {
-  "id": "trs-one-300-2017",
+  "id": "trs-one-300-2018",
   "brand": "TRS",
   "model": "One 300",
-  "yearFrom": 2017,
-  "yearTo": 2019,
+  "yearFrom": 2018,
+  "yearTo": 2020,
   "category": "trial",
   "fuel": "gasoline",
   "specs": {
@@ -142,9 +117,10 @@
    "wheelbaseMm": 1335,
    "co2GKm": 67,
    "consumptionL100Km": 2.9,
+   "topSpeedKmh": 75,
    "priceEur": 3845
   },
-  "registrations": 358,
+  "registrations": 534,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

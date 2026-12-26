@@ -1,29 +1,5 @@
 [
  {
-  "id": "cagiva-canyon-500-2006",
-  "brand": "Cagiva",
-  "model": "Canyon 500",
-  "yearFrom": 2006,
-  "yearTo": 2008,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 498,
-   "cylinders": 1,
-   "powerKw": 28,
-   "weightKg": 175,
-   "wheelbaseMm": 1400
-  },
-  "registrations": 10,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "cagiva-m1-2005",
   "brand": "Cagiva",
   "model": "M1",
@@ -65,10 +41,16 @@
    "seatHeightMm": 760,
    "wheelbaseMm": 1380,
    "tankL": 14,
-   "topSpeedKmh": 164,
+   "topSpeedKmh": 120,
    "priceEur": 6487
   },
   "registrations": 22,
+  "photo": {
+   "file": "cagiva-mito125.webp",
+   "author": "Mike Schinkel",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1995_Cagiva_Mito125_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -104,6 +86,12 @@
    "topSpeedKmh": 221
   },
   "registrations": 59,
+  "photo": {
+   "file": "cagiva-navigator1000.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Navigator_1000_2002_(12578124695).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -117,7 +105,7 @@
   "brand": "Cagiva",
   "model": "Raptor 1000",
   "yearFrom": 2000,
-  "yearTo": 2003,
+  "yearTo": 2004,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -128,7 +116,13 @@
    "wheelbaseMm": 1440,
    "topSpeedKmh": 241
   },
-  "registrations": 98,
+  "registrations": 116,
+  "photo": {
+   "file": "cagiva-raptor1000.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Raptor_1000_DSCF4678.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -162,10 +156,10 @@
   ]
  },
  {
-  "id": "cagiva-raptor-2004",
+  "id": "cagiva-raptor-2005",
   "brand": "Cagiva",
   "model": "Raptor",
-  "yearFrom": 2004,
+  "yearFrom": 2005,
   "yearTo": 2011,
   "category": "naked",
   "fuel": "gasoline",
@@ -173,11 +167,17 @@
    "displacementCc": 996,
    "cylinders": 2,
    "powerKw": 82,
-   "weightKg": 213,
+   "weightKg": 206,
    "wheelbaseMm": 1440,
    "priceEur": 10810
   },
-  "registrations": 44,
+  "registrations": 26,
+  "photo": {
+   "file": "cagiva-raptor.webp",
+   "author": "Mark Brown from Hampton, New Brunswick, Canada",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cagiva_Raptor.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -202,6 +202,12 @@
    "wheelbaseMm": 1440
   },
   "registrations": 40,
+  "photo": {
+   "file": "cagiva-raptor650.webp",
+   "author": "User:Pierreem",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_cagiva_raptor_650ie.jpeg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -227,6 +233,12 @@
    "priceEur": 6946
   },
   "registrations": 78,
+  "photo": {
+   "file": "cagiva-raptor650.webp",
+   "author": "User:Pierreem",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_cagiva_raptor_650ie.jpeg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

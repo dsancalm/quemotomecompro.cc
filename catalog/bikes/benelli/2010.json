@@ -15,7 +15,13 @@
    "co2GKm": 108,
    "consumptionL100Km": 4.7
   },
-  "registrations": 98,
+  "registrations": 103,
+  "photo": {
+   "file": "benelli-302r.webp",
+   "author": "RL GNZLZ",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_302R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -44,7 +50,13 @@
    "topSpeedKmh": 160,
    "priceEur": 6471
   },
-  "registrations": 616,
+  "registrations": 643,
+  "photo": {
+   "file": "benelli-502c.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_502C.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -82,7 +94,13 @@
    "topSpeedKmh": 190,
    "priceEur": 6816
   },
-  "registrations": 184,
+  "registrations": 195,
+  "photo": {
+   "file": "benelli-752s.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_752_S_(2020).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -118,7 +136,7 @@
    "topSpeedKmh": 95,
    "priceEur": 3024
   },
-  "registrations": 4274,
+  "registrations": 4870,
   "photo": {
    "file": "benelli-bn125.webp",
    "author": "Herodotptlomeu",
@@ -212,13 +230,14 @@
    "finalDrive": "chain",
    "powerKw": 28,
    "weightKg": 196,
+   "seatHeightMm": 795,
    "wheelbaseMm": 1410,
-   "co2GKm": 91,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
    "topSpeedKmh": 160,
    "priceEur": 4662
   },
-  "registrations": 870,
+  "registrations": 878,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -234,6 +253,11 @@
     "name": "Wikipedia (es): Benelli TNT300A",
     "url": "https://es.wikipedia.org/wiki/Benelli_TNT300A",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/benelli/bn-302",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -278,7 +302,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 91,
    "consumptionL100Km": 3.9,
-   "topSpeedKmh": 190,
+   "topSpeedKmh": 185,
    "priceEur": 6674
   },
   "registrations": 22,
@@ -319,7 +343,13 @@
    "topSpeedKmh": 120,
    "priceEur": 3929
   },
-  "registrations": 617,
+  "registrations": 661,
+  "photo": {
+   "file": "benelli-imperiale400.webp",
+   "author": "Mojmir Churavy",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motorcycle_Benelli_Imperiale_400_Tetin_Czech_Republic_2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -343,7 +373,7 @@
   "brand": "Benelli",
   "model": "Leoncino 250",
   "yearFrom": 2019,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -358,7 +388,7 @@
    "topSpeedKmh": 129,
    "priceEur": 4212
   },
-  "registrations": 382,
+  "registrations": 418,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -397,7 +427,7 @@
    "topSpeedKmh": 160,
    "priceEur": 6471
   },
-  "registrations": 1086,
+  "registrations": 1110,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -435,7 +465,7 @@
    "topSpeedKmh": 160,
    "priceEur": 6471
   },
-  "registrations": 182,
+  "registrations": 202,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -459,7 +489,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.7,
+   "powerKw": 8.6,
    "weightKg": 137,
    "wheelbaseMm": 1380
   },
@@ -490,6 +520,12 @@
    "priceEur": 12490
   },
   "registrations": 11,
+  "photo": {
+   "file": "benelli-tnt1130.webp",
+   "author": "Piero at Dutch Wikipedia",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TnT_1130_Caf%C3%A9_Racer.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -509,7 +545,7 @@
   "specs": {
    "displacementCc": 1131,
    "cylinders": 3,
-   "powerKw": 116,
+   "powerKw": 78,
    "weightKg": 215,
    "wheelbaseMm": 1440,
    "priceEur": 15248
@@ -545,7 +581,13 @@
    "topSpeedKmh": 95,
    "priceEur": 2679
   },
-  "registrations": 3315,
+  "registrations": 3472,
+  "photo": {
+   "file": "benelli-tnt125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TNT_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -561,31 +603,6 @@
     "name": "Wikipedia (fr): Benelli TNT",
     "url": "https://fr.wikipedia.org/wiki/Benelli_TNT",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "benelli-tnt-899-2015",
-  "brand": "Benelli",
-  "model": "TNT 899",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "category": "naked",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 898,
-   "powerKw": 88,
-   "weightKg": 215,
-   "wheelbaseMm": 1443,
-   "co2GKm": 147,
-   "consumptionL100Km": 6.4
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -606,7 +623,7 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 416,
+  "registrations": 457,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -643,7 +660,7 @@
    "topSpeedKmh": 165,
    "priceEur": 7448
   },
-  "registrations": 5339,
+  "registrations": 5567,
   "photo": {
    "file": "benelli-trk502.webp",
    "author": "Quelle: AVMOTO / Freisteller, Bildbearbeitung & Retusche von Auge=mit",
@@ -693,7 +710,13 @@
    "topSpeedKmh": 165,
    "priceEur": 7445
   },
-  "registrations": 1680,
+  "registrations": 2040,
+  "photo": {
+   "file": "benelli-trk502x.webp",
+   "author": "RL GNZLZ",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_502X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -709,29 +732,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/benelli/trk-502-x-2021",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "benelli-velvet-125-2015",
-  "brand": "Benelli",
-  "model": "Velvet 125",
-  "yearFrom": 2015,
-  "yearTo": 2018,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 8,
-   "weightKg": 129,
-   "wheelbaseMm": 1460
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },

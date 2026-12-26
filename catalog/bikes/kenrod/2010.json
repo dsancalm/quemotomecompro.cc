@@ -4,18 +4,16 @@
   "brand": "Kenrod",
   "model": "Bravo 125",
   "yearFrom": 2015,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "powerKw": 6,
    "weightKg": 102,
-   "wheelbaseMm": 1305,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
+   "wheelbaseMm": 1305
   },
-  "registrations": 139,
+  "registrations": 119,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -25,10 +23,10 @@
   ]
  },
  {
-  "id": "kenrod-bravo-125-2018",
+  "id": "kenrod-bravo-125-2017",
   "brand": "Kenrod",
   "model": "Bravo 125",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
@@ -40,7 +38,7 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 78,
+  "registrations": 98,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,7 +102,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 8.44,
+   "powerKw": 8.4,
    "weightKg": 133,
    "wheelbaseMm": 1405
   },

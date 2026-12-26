@@ -1,9 +1,33 @@
 [
  {
-  "id": "trs-one-300-2020",
+  "id": "trs-one-300-2021",
   "brand": "TRS",
   "model": "One 300",
-  "yearFrom": 2020,
+  "yearFrom": 2021,
+  "yearTo": 2025,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 294,
+   "weightKg": 71,
+   "wheelbaseMm": 1335,
+   "co2GKm": 66,
+   "consumptionL100Km": 2.9
+  },
+  "registrations": 878,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "trs-one-300-2026",
+  "brand": "TRS",
+  "model": "One 300",
+  "yearFrom": 2026,
   "yearTo": 2026,
   "category": "trial",
   "fuel": "gasoline",
@@ -12,12 +36,11 @@
    "cylinders": 1,
    "weightKg": 71,
    "wheelbaseMm": 1335,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9,
-   "topSpeedKmh": 75,
-   "priceEur": 3845
+   "co2GKm": 63,
+   "consumptionL100Km": 2.7,
+   "priceEur": 12706
   },
-  "registrations": 1093,
+  "registrations": 134,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

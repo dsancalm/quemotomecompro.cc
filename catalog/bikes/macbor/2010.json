@@ -16,7 +16,7 @@
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 600,
+  "registrations": 638,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -64,14 +64,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 7.33,
+   "powerKw": 7.1,
    "weightKg": 126,
    "seatHeightMm": 770,
    "wheelbaseMm": 1330,
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 420,
+  "registrations": 445,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -95,14 +95,14 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
-   "powerKw": 7.21,
+   "powerKw": 7.1,
    "weightKg": 126,
    "seatHeightMm": 770,
    "wheelbaseMm": 1330,
    "co2GKm": 44,
    "consumptionL100Km": 1.9
   },
-  "registrations": 495,
+  "registrations": 547,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -247,6 +247,7 @@
   "model": "ZII 125",
   "yearFrom": 2017,
   "yearTo": 2021,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

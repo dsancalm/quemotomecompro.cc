@@ -18,17 +18,27 @@ interface Options {
   force?: number[];
 }
 
-async function fetchDgtYear(months: dgt.Month[]): Promise<Vehicle[]> {
-  const vehicles: Vehicle[] = [];
-  for (const month of months) {
+const DGT_ATTEMPTS = 6;
+const DGT_PAUSE_MS = 10_000;
+
+/** La DGT responde 404 a ratos a un mes que sí existe, y enlaza alguno que no. */
+async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[]> {
+  for (let attempt = 1; attempt <= DGT_ATTEMPTS; attempt++) {
     try {
-      vehicles.push(...(await dgt.fetchMonth(month)));
+      return await dgt.fetchMonth(month);
     } catch (error) {
-      // La DGT enlaza algún mes que no está publicado.
       if ((error as Error).cause !== 404) throw error;
-      console.warn(`Falta ${month.url}`);
+      if (attempt < DGT_ATTEMPTS)
+        await new Promise((resolve) => setTimeout(resolve, DGT_PAUSE_MS));
     }
   }
+  console.warn(`Falta ${month.url}`);
+  return [];
+}
+
+async function fetchDgtYear(months: dgt.Month[]): Promise<Vehicle[]> {
+  const vehicles: Vehicle[] = [];
+  for (const month of months) vehicles.push(...(await fetchDgtMonth(month)));
   return vehicles;
 }
 

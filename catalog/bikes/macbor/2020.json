@@ -11,16 +11,22 @@
    "displacementCc": 124,
    "powerKw": 9.5,
    "weightKg": 139,
+   "seatHeightMm": 731,
    "wheelbaseMm": 1440,
    "co2GKm": 61,
    "consumptionL100Km": 2.6
   },
-  "registrations": 339,
+  "registrations": 432,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/eight-mile-125-lc",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -40,7 +46,7 @@
    "co2GKm": 90,
    "consumptionL100Km": 3.9
   },
-  "registrations": 156,
+  "registrations": 212,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -65,7 +71,7 @@
    "co2GKm": 90,
    "consumptionL100Km": 3.9
   },
-  "registrations": 207,
+  "registrations": 238,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -82,14 +88,14 @@
   "yearTo": 2025,
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 125,
+   "displacementCc": 124,
    "powerKw": 7.2,
    "weightKg": 125,
    "wheelbaseMm": 1268,
    "co2GKm": 43,
    "consumptionL100Km": 1.9
   },
-  "registrations": 630,
+  "registrations": 708,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -146,7 +152,7 @@
    "co2GKm": 65,
    "consumptionL100Km": 2.8
   },
-  "registrations": 1166,
+  "registrations": 1639,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,48 +171,29 @@
   "brand": "Macbor",
   "model": "Montana XR5",
   "yearFrom": 2020,
-  "yearTo": 2021,
+  "yearTo": 2024,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 471,
    "powerKw": 32.5,
    "weightKg": 206,
-   "wheelbaseMm": 1479,
-   "co2GKm": 86,
-   "consumptionL100Km": 3.7
-  },
-  "registrations": 927,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "macbor-montana-xr5-510-2021",
-  "brand": "Macbor",
-  "model": "Montana XR5 510",
-  "yearFrom": 2021,
-  "yearTo": 2023,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 471,
-   "powerKw": 32.5,
-   "weightKg": 206,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1479,
    "co2GKm": 98,
    "consumptionL100Km": 4.3
   },
-  "registrations": 1213,
+  "registrations": 2521,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/montana-xr5-2020",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -227,7 +214,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
-  "registrations": 717,
+  "registrations": 863,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -252,12 +239,12 @@
   "specs": {
    "displacementCc": 125,
    "powerKw": 7,
-   "weightKg": 141,
-   "wheelbaseMm": 1415,
+   "weightKg": 143,
+   "wheelbaseMm": 1435,
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 481,
+  "registrations": 574,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -278,16 +265,22 @@
    "displacementCc": 125,
    "powerKw": 9,
    "weightKg": 147,
+   "seatHeightMm": 730,
    "wheelbaseMm": 1415,
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 321,
+  "registrations": 442,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/rockster-125-2025",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -303,16 +296,28 @@
    "displacementCc": 401,
    "powerKw": 31,
    "weightKg": 185,
+   "seatHeightMm": 735,
    "wheelbaseMm": 1490,
    "co2GKm": 99,
    "consumptionL100Km": 4.3
   },
-  "registrations": 240,
+  "registrations": 315,
+  "photo": {
+   "file": "macbor-rockster410.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Macbor_Rockster_410_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/rockster-410",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -321,7 +326,7 @@
   "brand": "Macbor",
   "model": "Rockster Flat 125",
   "yearFrom": 2022,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -333,7 +338,7 @@
    "co2GKm": 55,
    "consumptionL100Km": 2.4
   },
-  "registrations": 466,
+  "registrations": 801,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -348,10 +353,10 @@
   ]
  },
  {
-  "id": "macbor-rockster-flat-125-2025",
+  "id": "macbor-rockster-flat-125-2026",
   "brand": "Macbor",
   "model": "Rockster Flat 125",
-  "yearFrom": 2025,
+  "yearFrom": 2026,
   "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
@@ -359,16 +364,22 @@
    "displacementCc": 125,
    "powerKw": 9,
    "weightKg": 147,
+   "seatHeightMm": 730,
    "wheelbaseMm": 1415,
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 327,
+  "registrations": 204,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/macbor/rockster-flat-125-evo-2025",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -388,7 +399,7 @@
    "co2GKm": 50,
    "consumptionL100Km": 2.2
   },
-  "registrations": 131,
+  "registrations": 168,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

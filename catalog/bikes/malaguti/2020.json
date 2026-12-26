@@ -15,7 +15,13 @@
    "co2GKm": 59,
    "consumptionL100Km": 2.6
   },
-  "registrations": 32,
+  "registrations": 38,
+  "photo": {
+   "file": "malaguti-drakon125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Drakon_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -29,7 +35,7 @@
   "brand": "Malaguti",
   "model": "Dune 125",
   "yearFrom": 2022,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -43,7 +49,13 @@
    "topSpeedKmh": 99,
    "priceEur": 3721
   },
-  "registrations": 77,
+  "registrations": 118,
+  "photo": {
+   "file": "malaguti-dune125.webp",
+   "author": "Cagivissima",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Dune_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,11 +70,11 @@
   ]
  },
  {
-  "id": "malaguti-dune-x-125-2022",
+  "id": "malaguti-dune-x-125-2021",
   "brand": "Malaguti",
   "model": "Dune X 125",
-  "yearFrom": 2022,
-  "yearTo": 2025,
+  "yearFrom": 2021,
+  "yearTo": 2026,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -73,7 +85,7 @@
    "co2GKm": 73,
    "consumptionL100Km": 3.2
   },
-  "registrations": 69,
+  "registrations": 138,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -98,7 +110,7 @@
    "co2GKm": 53,
    "consumptionL100Km": 2.3
   },
-  "registrations": 8,
+  "registrations": 12,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -121,7 +133,13 @@
    "weightKg": 154,
    "wheelbaseMm": 1450
   },
-  "registrations": 84,
+  "registrations": 118,
+  "photo": {
+   "file": "malaguti-mission125.webp",
+   "author": "Ijet50",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Mission_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -159,7 +177,7 @@
   "brand": "Malaguti",
   "model": "Spectre 125",
   "yearFrom": 2023,
-  "yearTo": 2024,
+  "yearTo": 2026,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -170,7 +188,13 @@
    "co2GKm": 45,
    "consumptionL100Km": 2
   },
-  "registrations": 11,
+  "registrations": 14,
+  "photo": {
+   "file": "malaguti-spectre125.webp",
+   "author": "Spectru125gp2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Malaguti_Spectre_125_GP.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

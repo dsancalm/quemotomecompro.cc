@@ -9,7 +9,7 @@
   "specs": {
    "rangeKm": 131
   },
-  "registrations": 49,
+  "registrations": 69,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -28,7 +28,7 @@
   "specs": {
    "rangeKm": 290
   },
-  "registrations": 248,
+  "registrations": 382,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -48,7 +48,7 @@
    "wheelbaseMm": 1255,
    "rangeKm": 82
   },
-  "registrations": 15,
+  "registrations": 19,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -68,7 +68,7 @@
    "wheelbaseMm": 1510,
    "rangeKm": 170
   },
-  "registrations": 421,
+  "registrations": 570,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

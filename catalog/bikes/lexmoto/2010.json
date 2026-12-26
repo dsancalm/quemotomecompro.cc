@@ -63,6 +63,12 @@
    "consumptionL100Km": 2.7
   },
   "registrations": 10,
+  "photo": {
+   "file": "lexmoto-vienna.webp",
+   "author": "Ben Salter",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lexmoto_Vienna.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

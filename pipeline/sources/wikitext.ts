@@ -1,6 +1,6 @@
-type Quantity = 'length' | 'volume' | 'torque' | 'mass' | 'consumption';
+type Quantity = 'length' | 'volume' | 'torque' | 'mass';
 
-/** Conversión de cada unidad de la plantilla Convert a mm, l, Nm, kg o l/100 km. */
+/** Conversión de cada unidad de la plantilla Convert a mm, l, Nm o kg. */
 const UNITS: Record<Quantity, Record<string, (value: number) => number>> = {
   length: {
     mm: (v) => v,
@@ -24,12 +24,6 @@ const UNITS: Record<Quantity, Record<string, (value: number) => number>> = {
     kgfm: (v) => v * 9.80665,
   },
   mass: { kg: (v) => v, lb: (v) => v * 0.45359, lbs: (v) => v * 0.45359 },
-  consumption: {
-    'l/100km': (v) => v,
-    mpgus: (v) => 235.215 / v,
-    mpgimp: (v) => 282.481 / v,
-    'km/l': (v) => 100 / v,
-  },
 };
 
 /** Medidas distintas en la misma casilla son versiones distintas: no se elige una. */
@@ -59,7 +53,7 @@ function plainQuantities(text: string): [number, string][] {
   const plain = text.replace(/\{\{[^{}]*\}\}/g, ' ');
   return [
     ...plain.matchAll(
-      /(\d+(?:\.\d+)?)(?:\s|&nbsp;)*(l\/100(?:\s|&nbsp;)*km|km\/l|[a-z]+(?:[·.\-⋅・･ ][a-z]+)?)/gi,
+      /(\d+(?:\.\d+)?)(?:\s|&nbsp;)*([a-z]+(?:[·.\-⋅・･ ][a-z]+)?)/gi,
     ),
   ].map(([, value, unit = '']) => [Number(value), unit]);
 }

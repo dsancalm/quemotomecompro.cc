@@ -11,7 +11,7 @@
    "displacementCc": 1639,
    "cylinders": 2,
    "engineLayout": "v",
-   "powerKw": 63,
+   "powerKw": 53,
    "weightKg": 325,
    "wheelbaseMm": 1740,
    "topSpeedKmh": 172
@@ -42,7 +42,7 @@
    "displacementCc": 1639,
    "cylinders": 2,
    "engineLayout": "v",
-   "powerKw": 63,
+   "powerKw": 47.4,
    "weightKg": 347,
    "wheelbaseMm": 1730
   },
@@ -74,9 +74,7 @@
    "engineLayout": "v",
    "powerKw": 25,
    "weightKg": 337,
-   "wheelbaseMm": 1730,
-   "co2GKm": 132,
-   "consumptionL100Km": 5.7
+   "wheelbaseMm": 1730
   },
   "registrations": 19,
   "sources": [
@@ -108,11 +106,17 @@
   "specs": {
    "displacementCc": 1639,
    "cylinders": 2,
-   "powerKw": 71,
+   "powerKw": 55,
    "weightKg": 337,
    "wheelbaseMm": 1740
   },
   "registrations": 3,
+  "photo": {
+   "file": "indian-chiefvintage.webp",
+   "author": "Kuroczynski",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22IMG_8498%22_Indian_Chief_Vintage_(2003).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -133,12 +137,18 @@
    "displacementCc": 1442,
    "cylinders": 2,
    "engineLayout": "v",
-   "powerKw": 56,
+   "powerKw": 55,
    "weightKg": 287,
    "seatHeightMm": 673,
    "wheelbaseMm": 1700
   },
   "registrations": 8,
+  "photo": {
+   "file": "indian-scout.webp",
+   "author": "Psychguy38",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Indian_Scout.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -163,7 +173,7 @@
   "specs": {
    "displacementCc": 1442,
    "cylinders": 2,
-   "powerKw": 63,
+   "powerKw": 52,
    "weightKg": 290,
    "wheelbaseMm": 1700
   },

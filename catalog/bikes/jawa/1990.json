@@ -17,6 +17,12 @@
    "wheelbaseMm": 1360
   },
   "registrations": 235,
+  "photo": {
+   "file": "jawa-350.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jawa_350_(2000).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -48,6 +54,12 @@
    "wheelbaseMm": 1360
   },
   "registrations": 10,
+  "photo": {
+   "file": "jawa-350.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jawa_350_(2000).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

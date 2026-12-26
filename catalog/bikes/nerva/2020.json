@@ -4,7 +4,7 @@
   "brand": "Nerva",
   "model": "Exe",
   "yearFrom": 2022,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "scooter",
   "fuel": "electric",
   "specs": {
@@ -12,7 +12,7 @@
    "wheelbaseMm": 1617,
    "rangeKm": 105
   },
-  "registrations": 472,
+  "registrations": 648,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -40,7 +40,7 @@
    "topSpeedKmh": 120,
    "priceEur": 8490
   },
-  "registrations": 54,
+  "registrations": 74,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -66,7 +66,7 @@
    "wheelbaseMm": 1415,
    "rangeKm": 90
   },
-  "registrations": 22,
+  "registrations": 26,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

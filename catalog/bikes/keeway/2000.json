@@ -4,7 +4,7 @@
   "brand": "Keeway",
   "model": "ARN 125",
   "yearFrom": 2006,
-  "yearTo": 2014,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -17,7 +17,7 @@
    "topSpeedKmh": 82,
    "priceEur": 1280
   },
-  "registrations": 14,
+  "registrations": 36,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -12,6 +12,12 @@
    "cooling": "oil",
    "tankL": 14
   },
+  "photo": {
+   "file": "bajaj-avenger.webp",
+   "author": "Destination8infinity",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj-Avenger-150-Street-bike-1-r.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Bajaj Avenger",
@@ -31,6 +37,12 @@
   "specs": {
    "displacementCc": 99.2,
    "seatHeightMm": 678
+  },
+  "photo": {
+   "file": "bajaj-ct100.webp",
+   "author": "Cherubino",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_CT100.JPG"
   },
   "sources": [
    {
@@ -89,6 +101,12 @@
   "specs": {
    "displacementCc": 99.3,
    "cooling": "air"
+  },
+  "photo": {
+   "file": "bajaj-platina.webp",
+   "author": "Rameshpayan27",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bajaj_Platina_110_cc.jpg"
   },
   "sources": [
    {

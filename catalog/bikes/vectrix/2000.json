@@ -11,10 +11,16 @@
    "seatHeightMm": 775,
    "wheelbaseMm": 1525,
    "rangeKm": 120,
-   "topSpeedKmh": 110,
+   "topSpeedKmh": 100,
    "priceEur": 12500
   },
   "registrations": 106,
+  "photo": {
+   "file": "vectrix-vx1.webp",
+   "author": "Herodotptlomeu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vectrix_VX-1_-_Barcelona.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

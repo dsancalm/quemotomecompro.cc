@@ -13,8 +13,6 @@
    "powerKw": 6.8,
    "weightKg": 112,
    "wheelbaseMm": 1270,
-   "co2GKm": 90,
-   "consumptionL100Km": 3.9,
    "topSpeedKmh": 92,
    "priceEur": 2950
   },
@@ -42,7 +40,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 6.8,
+   "powerKw": 6.04,
    "weightKg": 121,
    "wheelbaseMm": 1235
   },
@@ -66,6 +64,7 @@
   "specs": {
    "displacementCc": 150,
    "cooling": "air",
+   "powerKw": 6.75,
    "weightKg": 121,
    "wheelbaseMm": 1235
   },
@@ -84,26 +83,34 @@
   ]
  },
  {
-  "id": "lml-star-deluxe-151-2014",
+  "id": "lml-star-deluxe-151-2011",
   "brand": "LML",
   "model": "Star Deluxe 151",
-  "yearFrom": 2014,
+  "yearFrom": 2011,
   "yearTo": 2015,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 150,
+   "cylinders": 1,
    "cooling": "air",
    "powerKw": 6.75,
    "weightKg": 121,
-   "wheelbaseMm": 1235
+   "wheelbaseMm": 1235,
+   "topSpeedKmh": 90,
+   "priceEur": 3803
   },
-  "registrations": 4,
+  "registrations": 5,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    },
    {
     "name": "Wikipedia (en): LML Star",
@@ -123,15 +130,19 @@
   "specs": {
    "displacementCc": 199,
    "cylinders": 1,
-   "powerKw": 8.7,
+   "powerKw": 8.58,
    "weightKg": 122,
    "wheelbaseMm": 1245,
-   "co2GKm": 86,
-   "consumptionL100Km": 3.7,
    "topSpeedKmh": 100,
    "priceEur": 3651
   },
   "registrations": 153,
+  "photo": {
+   "file": "lml-stardeluxe.webp",
+   "author": "@markheybo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:LML_Star_De_Luxe.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

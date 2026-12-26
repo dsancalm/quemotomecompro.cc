@@ -10,13 +10,19 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 7,
+   "powerKw": 6.9,
    "weightKg": 109,
    "wheelbaseMm": 1315,
    "topSpeedKmh": 85,
    "priceEur": 1899
   },
   "registrations": 237,
+  "photo": {
+   "file": "kymco-agility125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_RS-X_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -56,6 +62,38 @@
   ]
  },
  {
+  "id": "kymco-dink-125-2008",
+  "brand": "Kymco",
+  "model": "Dink 125",
+  "yearFrom": 2008,
+  "yearTo": 2013,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 125,
+   "cylinders": 1,
+   "powerKw": 9,
+   "weightKg": 153,
+   "wheelbaseMm": 1400,
+   "topSpeedKmh": 108,
+   "priceEur": 2515
+  },
+  "registrations": 4,
+  "photo": {
+   "file": "kymco-dink125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Dink_R_125_2025.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "kymco-dink-150-2000",
   "brand": "Kymco",
   "model": "Dink 150",
@@ -71,6 +109,12 @@
    "wheelbaseMm": 1350
   },
   "registrations": 3,
+  "photo": {
+   "file": "kymco-dink150.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kymco_Dink_150_LX_front.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -96,6 +140,36 @@
    "priceEur": 2999
   },
   "registrations": 23,
+  "photo": {
+   "file": "kymco-dink.webp",
+   "author": "Spectru125gp2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Dink_50_first_generation.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kymco-people-s-200-2006",
+  "brand": "Kymco",
+  "model": "People S 200",
+  "yearFrom": 2006,
+  "yearTo": 2009,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 163,
+   "cylinders": 1,
+   "powerKw": 8.5,
+   "weightKg": 126,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 7,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -106,31 +180,6 @@
  },
  {
   "id": "kymco-people-s-2008",
-  "brand": "Kymco",
-  "model": "People S",
-  "yearFrom": 2008,
-  "yearTo": 2016,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 163,
-   "cylinders": 1,
-   "powerKw": 8.5,
-   "weightKg": 126,
-   "wheelbaseMm": 1330,
-   "priceEur": 2749
-  },
-  "registrations": 21,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kymco-people-s-2008-270cc",
   "brand": "Kymco",
   "model": "People S",
   "yearFrom": 2008,
@@ -146,6 +195,12 @@
    "priceEur": 3999
   },
   "registrations": 34,
+  "photo": {
+   "file": "kymco-peoples.webp",
+   "author": "Prolete",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_in_2012.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -195,6 +250,12 @@
    "priceEur": 4634
   },
   "registrations": 7,
+  "photo": {
+   "file": "kymco-xciting.webp",
+   "author": "sea seaend lin",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Xciting_in_Taiwan.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -219,6 +280,12 @@
    "wheelbaseMm": 1590
   },
   "registrations": 3,
+  "photo": {
+   "file": "kymco-xciting250.webp",
+   "author": "MattJo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Xciting_250_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -245,6 +312,12 @@
    "priceEur": 6299
   },
   "registrations": 72,
+  "photo": {
+   "file": "kymco-xciting500.webp",
+   "author": "MattJo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Xciting_500_01.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

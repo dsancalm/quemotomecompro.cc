@@ -17,6 +17,12 @@
    "priceEur": 4261
   },
   "registrations": 6,
+  "photo": {
+   "file": "jawa-350ohc.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jawa_350_OHC.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

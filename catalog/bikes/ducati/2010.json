@@ -24,6 +24,12 @@
    "priceEur": 22490
   },
   "registrations": 152,
+  "photo": {
+   "file": "ducati-1199panigale.webp",
+   "author": "Roberta F.",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_1199_Panigale_052012_roberta_f.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -80,6 +86,12 @@
    "priceEur": 35790
   },
   "registrations": 19,
+  "photo": {
+   "file": "ducati-1199panigaler.webp",
+   "author": "Tony Hisgett from Birmingham, UK",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_1199_Panigale_R_(8226624471).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -112,12 +124,16 @@
    "powerKw": 135,
    "weightKg": 192,
    "wheelbaseMm": 1440,
-   "co2GKm": 210,
-   "consumptionL100Km": 9.1,
    "topSpeedKmh": 296,
    "priceEur": 27790
   },
   "registrations": 136,
+  "photo": {
+   "file": "ducati-1199panigales.webp",
+   "author": "https://www.flickr.com/photos/klausnahr/",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_1199_Panigale_S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -149,6 +165,12 @@
    "priceEur": 75798
   },
   "registrations": 6,
+  "photo": {
+   "file": "ducati-1199superleggera.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Ducati_1199_Superleggera.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -174,8 +196,6 @@
    "weightKg": 192,
    "seatHeightMm": 830,
    "wheelbaseMm": 1450,
-   "co2GKm": 149,
-   "consumptionL100Km": 6.5,
    "topSpeedKmh": 299,
    "priceEur": 24290
   },
@@ -249,6 +269,12 @@
    "priceEur": 29290
   },
   "registrations": 90,
+  "photo": {
+   "file": "ducati-1299panigales.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_1299_Panigale_S_Anniversario_-_Mondial_de_l%27Automobile_de_Paris_2016_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -314,6 +340,12 @@
    "priceEur": 16090
   },
   "registrations": 167,
+  "photo": {
+   "file": "ducati-848evo.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Ducati_-_848_EVO_Corse_Special_Edition_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -344,12 +376,16 @@
    "weightKg": 192,
    "seatHeightMm": 830,
    "wheelbaseMm": 1430,
-   "co2GKm": 131,
-   "consumptionL100Km": 5.7,
    "topSpeedKmh": 270,
    "priceEur": 17550
   },
   "registrations": 260,
+  "photo": {
+   "file": "ducati-899panigale.webp",
+   "author": "Decio \"desmodex\"",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Discussing_Ducati_899_Panigale_(10760417104).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -391,6 +427,12 @@
    "priceEur": 18790
   },
   "registrations": 398,
+  "photo": {
+   "file": "ducati-959panigale.webp",
+   "author": "hoge asdf",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_959_Panigale_(27768163304).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -410,61 +452,6 @@
   ]
  },
  {
-  "id": "ducati-diavel-1260-2014",
-  "brand": "Ducati",
-  "model": "Diavel 1260",
-  "yearFrom": 2014,
-  "yearTo": 2018,
-  "category": "custom",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 1198,
-   "cylinders": 2,
-   "engineLayout": "v",
-   "cooling": "liquid",
-   "finalDrive": "chain",
-   "powerKw": 114,
-   "torqueNm": 130.5,
-   "weightKg": 245,
-   "dryWeightKg": 210,
-   "seatHeightMm": 770,
-   "wheelbaseMm": 1590,
-   "tankL": 17,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
-   "topSpeedKmh": 255,
-   "priceEur": 25491
-  },
-  "registrations": 49,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): Ducati Diavel",
-    "url": "https://en.wikipedia.org/wiki/Ducati_Diavel",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (fr): Ducati Diavel",
-    "url": "https://fr.wikipedia.org/wiki/Ducati_Diavel",
-    "license": "CC-BY-SA-4.0"
-   },
-   {
-    "name": "Wikipedia (ja): ドゥカティ・ディアベル",
-    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%87%E3%82%A3%E3%82%A2%E3%83%99%E3%83%AB",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "ducati-diavel-1260-2019",
   "brand": "Ducati",
   "model": "Diavel 1260",
@@ -478,7 +465,7 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 119.3,
+   "powerKw": 116.7,
    "torqueNm": 130.5,
    "weightKg": 247,
    "dryWeightKg": 210,
@@ -490,7 +477,13 @@
    "topSpeedKmh": 252,
    "priceEur": 26590
   },
-  "registrations": 143,
+  "registrations": 139,
+  "photo": {
+   "file": "ducati-diavel1260.webp",
+   "author": "Earthshaker13",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Diavel_1260_Lamborghini.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -533,12 +526,18 @@
    "powerKw": 119.3,
    "weightKg": 247,
    "wheelbaseMm": 1600,
-   "co2GKm": 128,
+   "co2GKm": 129,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 252,
    "priceEur": 26589
   },
-  "registrations": 210,
+  "registrations": 221,
+  "photo": {
+   "file": "ducati-diavel1260s.webp",
+   "author": "Matti Blume",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Diavel_1260S,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0854).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -576,7 +575,13 @@
    "topSpeedKmh": 255,
    "priceEur": 19890
   },
-  "registrations": 347,
+  "registrations": 348,
+  "photo": {
+   "file": "ducati-diavel.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Diavel_AMG_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -605,7 +610,7 @@
   "brand": "Ducati",
   "model": "Diavel",
   "yearFrom": 2014,
-  "yearTo": 2017,
+  "yearTo": 2019,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -621,12 +626,18 @@
    "seatHeightMm": 770,
    "wheelbaseMm": 1590,
    "tankL": 17,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
+   "co2GKm": 133,
+   "consumptionL100Km": 5.8,
    "topSpeedKmh": 255,
-   "priceEur": 20990
+   "priceEur": 21290
   },
-  "registrations": 261,
+  "registrations": 315,
+  "photo": {
+   "file": "ducati-diavel.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Diavel_AMG_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -724,8 +735,6 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1510,
    "tankL": 16,
-   "co2GKm": 112,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 220,
    "priceEur": 12990
   },
@@ -767,7 +776,7 @@
    "topSpeedKmh": 222,
    "priceEur": 13690
   },
-  "registrations": 265,
+  "registrations": 231,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -815,10 +824,10 @@
   ]
  },
  {
-  "id": "ducati-hypermotard-950-2019",
+  "id": "ducati-hypermotard-950-2016",
   "brand": "Ducati",
   "model": "Hypermotard 950",
-  "yearFrom": 2019,
+  "yearFrom": 2016,
   "yearTo": 2026,
   "category": "supermoto",
   "fuel": "gasoline",
@@ -827,13 +836,14 @@
    "cylinders": 2,
    "powerKw": 84,
    "weightKg": 205,
+   "seatHeightMm": 870,
    "wheelbaseMm": 1510,
    "co2GKm": 122,
    "consumptionL100Km": 5.3,
    "topSpeedKmh": 223,
    "priceEur": 15584
   },
-  "registrations": 758,
+  "registrations": 852,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -844,6 +854,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/hypermotard-950-rve",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -872,7 +887,7 @@
    "topSpeedKmh": 223,
    "priceEur": 19084
   },
-  "registrations": 340,
+  "registrations": 349,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -908,8 +923,6 @@
    "seatHeightMm": 870,
    "wheelbaseMm": 1510,
    "tankL": 16,
-   "co2GKm": 112,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 220,
    "priceEur": 16390
   },
@@ -949,12 +962,16 @@
    "seatHeightMm": 810,
    "wheelbaseMm": 1510,
    "tankL": 16,
-   "co2GKm": 112,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 220,
    "priceEur": 14290
   },
   "registrations": 145,
+  "photo": {
+   "file": "ducati-hyperstrada.webp",
+   "author": "Clarkjapan",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Hyperstrada821.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1026,6 +1043,12 @@
    "priceEur": 13390
   },
   "registrations": 232,
+  "photo": {
+   "file": "ducati-monster1100evo.webp",
+   "author": "Passfahrer",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_1100_EVO.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1055,12 +1078,16 @@
    "powerKw": 94,
    "weightKg": 211,
    "wheelbaseMm": 1510,
-   "co2GKm": 115,
-   "consumptionL100Km": 5,
    "topSpeedKmh": 250,
    "priceEur": 15289
   },
   "registrations": 186,
+  "photo": {
+   "file": "ducati-monster1200.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Ducati_Monster_1200.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1101,6 +1128,12 @@
    "priceEur": 18900
   },
   "registrations": 206,
+  "photo": {
+   "file": "ducati-monster1200.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_Ducati_Monster_1200.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1133,7 +1166,7 @@
    "powerKw": 112,
    "weightKg": 212,
    "wheelbaseMm": 1510,
-   "co2GKm": 126,
+   "co2GKm": 127,
    "consumptionL100Km": 5.5,
    "topSpeedKmh": 255,
    "priceEur": 20990
@@ -1172,12 +1205,16 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1510,
    "tankL": 16.5,
-   "co2GKm": 113,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 255,
    "priceEur": 17790
   },
   "registrations": 219,
+  "photo": {
+   "file": "ducati-monster1200s.webp",
+   "author": "Monster1200",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:DUCATI_Monster_1200S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1226,6 +1263,12 @@
    "priceEur": 19390
   },
   "registrations": 190,
+  "photo": {
+   "file": "ducati-monster1200s.webp",
+   "author": "Monster1200",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:DUCATI_Monster_1200S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1259,12 +1302,16 @@
    "weightKg": 186,
    "seatHeightMm": 800,
    "wheelbaseMm": 1450,
-   "co2GKm": 98,
-   "consumptionL100Km": 4.3,
    "topSpeedKmh": 215,
    "priceEur": 10580
   },
   "registrations": 456,
+  "photo": {
+   "file": "ducati-monster796.webp",
+   "author": "4dimensionalUSB",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_monster_796_-_2012.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1304,6 +1351,12 @@
    "priceEur": 10290
   },
   "registrations": 1189,
+  "photo": {
+   "file": "ducati-monster797.webp",
+   "author": "Mr.Clean1977",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_797.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1343,6 +1396,12 @@
    "priceEur": 12790
   },
   "registrations": 2978,
+  "photo": {
+   "file": "ducati-monster821.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Monster_821_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1386,6 +1445,12 @@
    "priceEur": 17790
   },
   "registrations": 227,
+  "photo": {
+   "file": "ducati-multistrada1200.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Multistrada_1200_-_001.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1435,6 +1500,12 @@
    "priceEur": 19990
   },
   "registrations": 578,
+  "photo": {
+   "file": "ducati-multistrada1200.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Ducati_-_Multistrada_1200_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1541,7 +1612,7 @@
    "wheelbaseMm": 1530,
    "co2GKm": 115,
    "consumptionL100Km": 5,
-   "topSpeedKmh": 250,
+   "topSpeedKmh": 245,
    "priceEur": 26089
   },
   "registrations": 175,
@@ -1573,12 +1644,16 @@
    "weightKg": 233,
    "seatHeightMm": 850,
    "wheelbaseMm": 1530,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
    "topSpeedKmh": 245,
    "priceEur": 21690
   },
   "registrations": 634,
+  "photo": {
+   "file": "ducati-multistrada1200s.webp",
+   "author": "Jakub \"Flyz1\" Maciejewski",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1200S_(MSP15).JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1618,6 +1693,12 @@
    "priceEur": 22790
   },
   "registrations": 867,
+  "photo": {
+   "file": "ducati-multistrada1200s.webp",
+   "author": "Jakub \"Flyz1\" Maciejewski",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1200S_(MSP15).JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1734,6 +1815,12 @@
    "priceEur": 29090
   },
   "registrations": 205,
+  "photo": {
+   "file": "ducati-multistrada1260pikespeak.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1260_Pikes_Peak_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1767,6 +1854,12 @@
    "priceEur": 23790
   },
   "registrations": 1064,
+  "photo": {
+   "file": "ducati-multistrada1260s.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1260_S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1795,6 +1888,7 @@
    "finalDrive": "chain",
    "powerKw": 83,
    "weightKg": 236,
+   "seatHeightMm": 840,
    "wheelbaseMm": 1594,
    "co2GKm": 124,
    "consumptionL100Km": 5.4,
@@ -1802,6 +1896,12 @@
    "priceEur": 15490
   },
   "registrations": 1052,
+  "photo": {
+   "file": "ducati-multistrada950.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_950_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1817,6 +1917,11 @@
     "name": "Wikipedia (fr): Ducati Multistrada",
     "url": "https://fr.wikipedia.org/wiki/Ducati_Multistrada",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/multistrada-950",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1825,7 +1930,7 @@
   "brand": "Ducati",
   "model": "Multistrada 950 S",
   "yearFrom": 2019,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -1840,7 +1945,13 @@
    "topSpeedKmh": 215,
    "priceEur": 18584
   },
-  "registrations": 890,
+  "registrations": 898,
+  "photo": {
+   "file": "ducati-multistrada950s.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_950s_in_Athens_front-side-view_on_2024-05.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1895,12 +2006,10 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
-   "powerKw": 145,
+   "powerKw": 144,
    "weightKg": 186,
    "wheelbaseMm": 1450,
-   "co2GKm": 158,
-   "consumptionL100Km": 6.9,
-   "topSpeedKmh": 299,
+   "topSpeedKmh": 250,
    "priceEur": 36290
   },
   "registrations": 20,
@@ -1942,7 +2051,13 @@
    "topSpeedKmh": 270,
    "priceEur": 23160
   },
-  "registrations": 614,
+  "registrations": 658,
+  "photo": {
+   "file": "ducati-panigalev2.webp",
+   "author": "Terragio67",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_955_Panigale_V2_(IMG_9845).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1985,18 +2100,24 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 158.9,
+   "powerKw": 157.5,
    "torqueNm": 124,
    "weightKg": 200,
    "seatHeightMm": 830,
    "wheelbaseMm": 1465,
    "tankL": 16,
-   "co2GKm": 165,
-   "consumptionL100Km": 7.2,
+   "co2GKm": 175,
+   "consumptionL100Km": 7.6,
    "topSpeedKmh": 299,
    "priceEur": 26090
   },
-  "registrations": 299,
+  "registrations": 309,
+  "photo": {
+   "file": "ducati-panigalev4.webp",
+   "author": "Monkinvideos",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati-Panigale-V4-clarkintlspeedwayph-californiasuperbike-trackday-7285-2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2036,7 +2157,7 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
-   "powerKw": 162.3,
+   "powerKw": 160.4,
    "weightKg": 200,
    "wheelbaseMm": 1470,
    "co2GKm": 182,
@@ -2045,6 +2166,12 @@
    "priceEur": 49360
   },
   "registrations": 67,
+  "photo": {
+   "file": "ducati-panigalev4r.webp",
+   "author": "Ducati",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Ducati_Panigale_V4R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2069,15 +2196,22 @@
   "specs": {
    "displacementCc": 1103,
    "cylinders": 4,
-   "powerKw": 158.5,
+   "powerKw": 157.5,
    "weightKg": 200,
+   "seatHeightMm": 850,
    "wheelbaseMm": 1470,
-   "co2GKm": 165,
-   "consumptionL100Km": 7.2,
+   "co2GKm": 175,
+   "consumptionL100Km": 7.6,
    "topSpeedKmh": 299,
    "priceEur": 32784
   },
-  "registrations": 365,
+  "registrations": 379,
+  "photo": {
+   "file": "ducati-panigalev4s.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4S_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2088,6 +2222,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/ducati/panigale-v4-s-2023",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -2108,6 +2247,12 @@
    "consumptionL100Km": 7.6
   },
   "registrations": 39,
+  "photo": {
+   "file": "ducati-panigalev4s.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Panigale_V4S_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2166,12 +2311,12 @@
    "weightKg": 212,
    "seatHeightMm": 810,
    "wheelbaseMm": 1515,
-   "co2GKm": 120,
+   "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 204,
    "priceEur": 14996
   },
-  "registrations": 400,
+  "registrations": 422,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2205,12 +2350,12 @@
    "weightKg": 192,
    "seatHeightMm": 798,
    "wheelbaseMm": 1450,
-   "co2GKm": 117,
-   "consumptionL100Km": 5.1,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 195,
    "priceEur": 10789
   },
-  "registrations": 4061,
+  "registrations": 4333,
   "photo": {
    "file": "ducati-scrambler.webp",
    "author": "MotorideSA",
@@ -2236,45 +2381,6 @@
   ]
  },
  {
-  "id": "ducati-scrambler-2016",
-  "brand": "Ducati",
-  "model": "Scrambler",
-  "yearFrom": 2016,
-  "yearTo": 2021,
-  "category": "classic",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 399,
-   "cylinders": 2,
-   "powerKw": 29.5,
-   "weightKg": 185,
-   "wheelbaseMm": 1460,
-   "co2GKm": 107,
-   "consumptionL100Km": 4.6,
-   "topSpeedKmh": 155,
-   "priceEur": 8790
-  },
-  "registrations": 242,
-  "photo": {
-   "file": "ducati-scrambler.webp",
-   "author": "MotorideSA",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_2026.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "ducati-scrambler-cafe-racer-2017",
   "brand": "Ducati",
   "model": "Scrambler Café Racer",
@@ -2294,6 +2400,12 @@
    "priceEur": 12488
   },
   "registrations": 178,
+  "photo": {
+   "file": "ducati-scramblercaferacer.webp",
+   "author": "TaurusEmerald",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_Cafe_Racer_Petersen_Automotive_Museum.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2327,7 +2439,13 @@
    "topSpeedKmh": 195,
    "priceEur": 12690
   },
-  "registrations": 473,
+  "registrations": 483,
+  "photo": {
+   "file": "ducati-scramblerdesertsled.webp",
+   "author": "Artem Lepesin",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Scrambler_Desert_Sled_2019.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2363,12 +2481,16 @@
    "seatHeightMm": 840,
    "wheelbaseMm": 1470,
    "tankL": 16.5,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
    "topSpeedKmh": 240,
    "priceEur": 14389
   },
   "registrations": 349,
+  "photo": {
+   "file": "ducati-streetfighter848.webp",
+   "author": "A1AA1A",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_848.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2392,7 +2514,7 @@
   "brand": "Ducati",
   "model": "SuperSport",
   "yearFrom": 2017,
-  "yearTo": 2019,
+  "yearTo": 2017,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -2406,7 +2528,7 @@
    "topSpeedKmh": 240,
    "priceEur": 16490
   },
-  "registrations": 157,
+  "registrations": 101,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2425,7 +2547,7 @@
   "brand": "Ducati",
   "model": "SuperSport 950",
   "yearFrom": 2018,
-  "yearTo": 2024,
+  "yearTo": 2025,
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
@@ -2443,9 +2565,9 @@
    "co2GKm": 134,
    "consumptionL100Km": 5.8,
    "topSpeedKmh": 240,
-   "priceEur": 18584
+   "priceEur": 17584
   },
-  "registrations": 394,
+  "registrations": 495,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2485,6 +2607,12 @@
    "priceEur": 16790
   },
   "registrations": 405,
+  "photo": {
+   "file": "ducati-supersports.webp",
+   "author": "Kazisdaman",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018_Ducati_Supersport_S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2508,7 +2636,7 @@
   "brand": "Ducati",
   "model": "XDiavel",
   "yearFrom": 2016,
-  "yearTo": 2019,
+  "yearTo": 2020,
   "category": "custom",
   "fuel": "gasoline",
   "specs": {
@@ -2520,9 +2648,15 @@
    "co2GKm": 124,
    "consumptionL100Km": 5.4,
    "topSpeedKmh": 252,
-   "priceEur": 24090
+   "priceEur": 24189
   },
-  "registrations": 208,
+  "registrations": 227,
+  "photo": {
+   "file": "ducati-xdiavel.webp",
+   "author": "Crisco 1492",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_XDiavel,_Windsor,_Ontario,_2025-07-01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

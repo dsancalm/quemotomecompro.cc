@@ -12,6 +12,12 @@
    "torqueNm": 116.6,
    "dryWeightKg": 255
   },
+  "photo": {
+   "file": "livewire-livewire.webp",
+   "author": "Ride Local Dream Global - Mike Mekinda",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Panamerica_and_Livewire.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): LiveWire (motorcycle)",

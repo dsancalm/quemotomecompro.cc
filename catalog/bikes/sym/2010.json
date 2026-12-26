@@ -144,9 +144,7 @@
    "displacementCc": 263,
    "powerKw": 16.9,
    "weightKg": 182,
-   "wheelbaseMm": 1505,
-   "co2GKm": 77,
-   "consumptionL100Km": 3.3
+   "wheelbaseMm": 1505
   },
   "registrations": 17,
   "sources": [
@@ -197,6 +195,12 @@
    "wheelbaseMm": 1380
   },
   "registrations": 55,
+  "photo": {
+   "file": "sym-combiz125.webp",
+   "author": "misco",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_ComBiz_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -220,12 +224,12 @@
    "weightKg": 179,
    "seatHeightMm": 750,
    "wheelbaseMm": 1550,
-   "co2GKm": 64,
+   "co2GKm": 65,
    "consumptionL100Km": 2.8,
    "topSpeedKmh": 99,
    "priceEur": 4920
   },
-  "registrations": 5383,
+  "registrations": 6032,
   "photo": {
    "file": "sym-cruisym125.webp",
    "author": "ROEZGOEZ",
@@ -294,13 +298,19 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 7.3,
+   "powerKw": 6.5,
    "weightKg": 111,
    "wheelbaseMm": 1320,
    "topSpeedKmh": 95,
    "priceEur": 2130
   },
   "registrations": 41,
+  "photo": {
+   "file": "sym-fiddle125.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Fiddle_125_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -334,6 +344,12 @@
    "priceEur": 2223
   },
   "registrations": 1182,
+  "photo": {
+   "file": "sym-fiddle125.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Fiddle_125_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -380,7 +396,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
-   "powerKw": 7.5,
+   "powerKw": 7.3,
    "weightKg": 117,
    "wheelbaseMm": 1330,
    "co2GKm": 62,
@@ -400,7 +416,7 @@
   "brand": "SYM",
   "model": "GTS 125 Evo",
   "yearFrom": 2014,
-  "yearTo": 2015,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -412,7 +428,7 @@
    "topSpeedKmh": 105,
    "priceEur": 3300
   },
-  "registrations": 114,
+  "registrations": 133,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -427,29 +443,6 @@
   ]
  },
  {
-  "id": "sym-gts-125-evo-2016",
-  "brand": "SYM",
-  "model": "GTS 125 Evo",
-  "yearFrom": 2016,
-  "yearTo": 2017,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "powerKw": 9.66,
-   "weightKg": 167,
-   "wheelbaseMm": 1495
-  },
-  "registrations": 19,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "sym-gts-300-evo-2010",
   "brand": "SYM",
   "model": "GTS 300 Evo",
@@ -460,11 +453,9 @@
   "specs": {
    "displacementCc": 264,
    "cylinders": 1,
-   "powerKw": 21.3,
+   "powerKw": 17,
    "weightKg": 190,
    "wheelbaseMm": 1500,
-   "co2GKm": 83,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 128,
    "priceEur": 4729
   },
@@ -497,6 +488,12 @@
    "wheelbaseMm": 1385
   },
   "registrations": 432,
+  "photo": {
+   "file": "sym-hd125.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_HD_125_2027_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -518,13 +515,20 @@
    "cylinders": 1,
    "powerKw": 20,
    "weightKg": 174,
+   "seatHeightMm": 800,
    "wheelbaseMm": 1505,
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 129,
    "priceEur": 4489
   },
-  "registrations": 344,
+  "registrations": 346,
+  "photo": {
+   "file": "sym-hd300.webp",
+   "author": "Qjracer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_HD300_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -535,6 +539,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/hd-300-219",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -562,25 +571,33 @@
   ]
  },
  {
-  "id": "sym-hd2-200-2014",
+  "id": "sym-hd2-200-2013",
   "brand": "SYM",
   "model": "HD2 200",
-  "yearFrom": 2014,
+  "yearFrom": 2013,
   "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 171,
+   "cylinders": 1,
    "powerKw": 11.4,
    "weightKg": 145,
-   "wheelbaseMm": 1385
+   "wheelbaseMm": 1385,
+   "topSpeedKmh": 109,
+   "priceEur": 3159
   },
-  "registrations": 40,
+  "registrations": 42,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -604,6 +621,12 @@
    "priceEur": 2593
   },
   "registrations": 3134,
+  "photo": {
+   "file": "sym-jet14125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_Evo_125_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -647,16 +670,18 @@
   "brand": "SYM",
   "model": "Jet 4 125",
   "yearFrom": 2014,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "powerKw": 6.5,
    "weightKg": 113,
-   "wheelbaseMm": 1330
+   "wheelbaseMm": 1330,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
   },
-  "registrations": 184,
+  "registrations": 270,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -666,22 +691,22 @@
   ]
  },
  {
-  "id": "sym-jet-4-125-2017",
+  "id": "sym-jet-4-125-2018",
   "brand": "SYM",
   "model": "Jet 4 125",
-  "yearFrom": 2017,
+  "yearFrom": 2018,
   "yearTo": 2019,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
    "powerKw": 7.5,
-   "weightKg": 113,
+   "weightKg": 117,
    "wheelbaseMm": 1330,
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 108,
+  "registrations": 22,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -691,26 +716,24 @@
   ]
  },
  {
-  "id": "sym-joymax-125-2015",
+  "id": "sym-joymax-125-2014",
   "brand": "SYM",
   "model": "Joymax 125",
-  "yearFrom": 2015,
-  "yearTo": 2018,
+  "yearFrom": 2014,
+  "yearTo": 2015,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 11,
+   "powerKw": 9,
    "weightKg": 177,
    "seatHeightMm": 760,
    "wheelbaseMm": 1550,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8,
    "topSpeedKmh": 110,
    "priceEur": 3964
   },
-  "registrations": 4731,
+  "registrations": 980,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -730,28 +753,41 @@
   ]
  },
  {
-  "id": "sym-joymax-250-2013",
+  "id": "sym-joymax-125-2016",
   "brand": "SYM",
-  "model": "Joymax 250",
-  "yearFrom": 2013,
-  "yearTo": 2015,
+  "model": "Joymax 125",
+  "yearFrom": 2016,
+  "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 249,
+   "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 17,
-   "weightKg": 187,
+   "powerKw": 10.5,
+   "weightKg": 177,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1550,
-   "topSpeedKmh": 128,
-   "priceEur": 4998
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8,
+   "topSpeedKmh": 99,
+   "priceEur": 6386
   },
-  "registrations": 6,
+  "registrations": 3794,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/joymax-125i-sport",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -760,7 +796,7 @@
   "brand": "SYM",
   "model": "Joymax 300",
   "yearFrom": 2014,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -770,12 +806,16 @@
    "weightKg": 198,
    "seatHeightMm": 760,
    "wheelbaseMm": 1550,
-   "co2GKm": 83,
-   "consumptionL100Km": 3.6,
    "topSpeedKmh": 135,
    "priceEur": 5335
   },
-  "registrations": 1436,
+  "registrations": 1009,
+  "photo": {
+   "file": "sym-joymax300.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Joymax_Z%2B_300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -795,10 +835,10 @@
   ]
  },
  {
-  "id": "sym-joymax-300-2018",
+  "id": "sym-joymax-300-2017",
   "brand": "SYM",
   "model": "Joymax 300",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
@@ -807,13 +847,20 @@
    "cylinders": 1,
    "powerKw": 20.1,
    "weightKg": 196,
+   "seatHeightMm": 760,
    "wheelbaseMm": 1550,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 129,
-   "priceEur": 5898
+   "priceEur": 4920
   },
-  "registrations": 254,
+  "registrations": 681,
+  "photo": {
+   "file": "sym-joymax300.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Joymax_Z%2B_300.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -824,6 +871,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/sym/joymax-300i-sport-abs",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -832,7 +884,7 @@
   "brand": "SYM",
   "model": "Joymax Z",
   "yearFrom": 2019,
-  "yearTo": 2022,
+  "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -845,7 +897,7 @@
    "topSpeedKmh": 129,
    "priceEur": 4317
   },
-  "registrations": 28,
+  "registrations": 18,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -930,13 +982,13 @@
   "brand": "SYM",
   "model": "Maxsym 400",
   "yearFrom": 2012,
-  "yearTo": 2020,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 399,
    "cylinders": 1,
-   "powerKw": 26.1,
+   "powerKw": 24.5,
    "weightKg": 229,
    "wheelbaseMm": 1555,
    "co2GKm": 91,
@@ -944,7 +996,13 @@
    "topSpeedKmh": 145,
    "priceEur": 6499
   },
-  "registrations": 564,
+  "registrations": 409,
+  "photo": {
+   "file": "sym-maxsym400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_400i_2021.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -955,6 +1013,37 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-maxsym-400-2018",
+  "brand": "SYM",
+  "model": "Maxsym 400",
+  "yearFrom": 2018,
+  "yearTo": 2020,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 399,
+   "powerKw": 26.1,
+   "weightKg": 234,
+   "wheelbaseMm": 1555,
+   "co2GKm": 94,
+   "consumptionL100Km": 4.1
+  },
+  "registrations": 155,
+  "photo": {
+   "file": "sym-maxsym400.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Maxsym_400i_2021.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -973,8 +1062,8 @@
    "weightKg": 243,
    "seatHeightMm": 755,
    "wheelbaseMm": 1555,
-   "co2GKm": 94,
-   "consumptionL100Km": 4.1,
+   "co2GKm": 107,
+   "consumptionL100Km": 4.6,
    "topSpeedKmh": 165,
    "priceEur": 7075
   },
@@ -1002,7 +1091,7 @@
   "brand": "SYM",
   "model": "Mio 115",
   "yearFrom": 2018,
-  "yearTo": 2021,
+  "yearTo": 2022,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -1016,7 +1105,7 @@
    "topSpeedKmh": 90,
    "priceEur": 2501
   },
-  "registrations": 187,
+  "registrations": 190,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1036,15 +1125,13 @@
   "model": "Sport Rider 125i",
   "yearFrom": 2016,
   "yearTo": 2026,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 123,
    "cooling": "air",
    "torqueNm": 10.8,
    "dryWeightKg": 107,
-   "tankL": 4.2,
-   "consumptionL100Km": 1.8
+   "tankL": 4.2
   },
   "sources": [
    {
@@ -1059,6 +1146,35 @@
   "brand": "SYM",
   "model": "Symphony 125",
   "yearFrom": 2015,
+  "yearTo": 2015,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 120,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 122,
+  "photo": {
+   "file": "sym-symphony125.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-symphony-125-2017",
+  "brand": "SYM",
+  "model": "Symphony 125",
+  "yearFrom": 2017,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1073,7 +1189,7 @@
    "topSpeedKmh": 95,
    "priceEur": 2501
   },
-  "registrations": 6010,
+  "registrations": 5817,
   "photo": {
    "file": "sym-symphony125.webp",
    "author": "AVMOTO",
@@ -1146,16 +1262,16 @@
   "brand": "SYM",
   "model": "Symphony S 125",
   "yearFrom": 2015,
-  "yearTo": 2018,
+  "yearTo": 2015,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 124,
-   "powerKw": 7.5,
+   "displacementCc": 125,
+   "powerKw": 7.3,
    "weightKg": 109,
    "wheelbaseMm": 1330
   },
-  "registrations": 2488,
+  "registrations": 908,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1165,10 +1281,33 @@
   ]
  },
  {
-  "id": "sym-symphony-s-125-2019",
+  "id": "sym-symphony-s-125-2016",
   "brand": "SYM",
   "model": "Symphony S 125",
-  "yearFrom": 2019,
+  "yearFrom": 2016,
+  "yearTo": 2016,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "powerKw": 6.5,
+   "weightKg": 109,
+   "wheelbaseMm": 1330
+  },
+  "registrations": 1512,
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "sym-symphony-s-125-2017",
+  "brand": "SYM",
+  "model": "Symphony S 125",
+  "yearFrom": 2017,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1180,7 +1319,7 @@
    "co2GKm": 62,
    "consumptionL100Km": 2.7
   },
-  "registrations": 75,
+  "registrations": 143,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1194,18 +1333,16 @@
   "brand": "SYM",
   "model": "Symphony SR 125",
   "yearFrom": 2015,
-  "yearTo": 2016,
+  "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "powerKw": 6.5,
    "weightKg": 120,
-   "wheelbaseMm": 1330,
-   "co2GKm": 77,
-   "consumptionL100Km": 3.3
+   "wheelbaseMm": 1330
   },
-  "registrations": 3807,
+  "registrations": 4534,
   "photo": {
    "file": "sym-symphonysr125.webp",
    "author": "AVMOTO",
@@ -1221,10 +1358,10 @@
   ]
  },
  {
-  "id": "sym-symphony-sr-125-2017",
+  "id": "sym-symphony-sr-125-2019",
   "brand": "SYM",
   "model": "Symphony SR 125",
-  "yearFrom": 2017,
+  "yearFrom": 2019,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1233,10 +1370,10 @@
    "powerKw": 7.5,
    "weightKg": 120,
    "wheelbaseMm": 1330,
-   "co2GKm": 62,
+   "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 6265,
+  "registrations": 5538,
   "photo": {
    "file": "sym-symphonysr125.webp",
    "author": "AVMOTO",
@@ -1262,15 +1399,21 @@
   "specs": {
    "displacementCc": 125,
    "cylinders": 1,
-   "powerKw": 7.5,
+   "powerKw": 7.3,
    "weightKg": 127,
    "seatHeightMm": 792,
    "wheelbaseMm": 1350,
-   "co2GKm": 83,
-   "consumptionL100Km": 3.6,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "priceEur": 2299
   },
   "registrations": 2372,
+  "photo": {
+   "file": "sym-symphonyst125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_ST_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1306,10 +1449,16 @@
    "wheelbaseMm": 1350,
    "co2GKm": 62,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 99,
+   "topSpeedKmh": 95,
    "priceEur": 2501
   },
   "registrations": 829,
+  "photo": {
+   "file": "sym-symphonyst125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_ST_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1384,14 +1533,12 @@
   "model": "VF3i",
   "yearFrom": 2018,
   "yearTo": 2026,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 174.5,
    "cooling": "liquid",
    "dryWeightKg": 124,
-   "tankL": 7,
-   "consumptionL100Km": 1.9
+   "tankL": 7
   },
   "sources": [
    {
@@ -1412,12 +1559,18 @@
   "specs": {
    "displacementCc": 124,
    "cylinders": 1,
-   "powerKw": 8,
+   "powerKw": 7.95,
    "weightKg": 155,
    "wheelbaseMm": 1320,
    "priceEur": 3599
   },
   "registrations": 48,
+  "photo": {
+   "file": "sym-wolf125.webp",
+   "author": "玄史生",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chunghwa_Post_SYM_Wolf_125EFi_at_Lane_110,_Sanmin_Road,_Taipei_20150603.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1488,16 +1641,18 @@
   "brand": "SYM",
   "model": "X-Pro 125",
   "yearFrom": 2016,
-  "yearTo": 2016,
+  "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
    "powerKw": 6.5,
    "weightKg": 123,
-   "wheelbaseMm": 1325
+   "wheelbaseMm": 1325,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
   },
-  "registrations": 85,
+  "registrations": 190,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1507,10 +1662,10 @@
   ]
  },
  {
-  "id": "sym-x-pro-125-2017",
+  "id": "sym-x-pro-125-2018",
   "brand": "SYM",
   "model": "X-Pro 125",
-  "yearFrom": 2017,
+  "yearFrom": 2018,
   "yearTo": 2020,
   "category": "scooter",
   "fuel": "gasoline",
@@ -1525,7 +1680,7 @@
    "topSpeedKmh": 95,
    "priceEur": 2047
   },
-  "registrations": 200,
+  "registrations": 95,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

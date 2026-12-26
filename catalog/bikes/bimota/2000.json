@@ -20,6 +20,12 @@
    "tankL": 16
   },
   "registrations": 5,
+  "photo": {
+   "file": "bimota-db6delirio.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Bimota_DB6_Delirio.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -47,10 +53,16 @@
    "powerKw": 66,
    "weightKg": 177,
    "wheelbaseMm": 1430,
-   "topSpeedKmh": 228,
+   "topSpeedKmh": 170,
    "priceEur": 13630
   },
   "registrations": 6,
+  "photo": {
+   "file": "bimota-db6delirio.webp",
+   "author": "Stefanobiondo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Bimota_DB6_Delirio.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -98,6 +110,12 @@
    "dryWeightKg": 168,
    "seatHeightMm": 850,
    "tankL": 16
+  },
+  "photo": {
+   "file": "bimota-tesi3d.webp",
+   "author": "m.caimary from Bruguers (Gavà), Catalunya",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_Tesi_3D.jpg"
   },
   "sources": [
    {

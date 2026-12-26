@@ -4,7 +4,7 @@
   "brand": "Mondial",
   "model": "HPS",
   "yearFrom": 2017,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "classic",
   "fuel": "gasoline",
   "specs": {
@@ -19,7 +19,13 @@
    "topSpeedKmh": 99,
    "priceEur": 4430
   },
-  "registrations": 1920,
+  "registrations": 2044,
+  "photo": {
+   "file": "mondial-hps.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_FB_Mondial_HPS_125_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -58,6 +64,12 @@
    "priceEur": 6736
   },
   "registrations": 140,
+  "photo": {
+   "file": "mondial-hps.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_FB_Mondial_HPS_125_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -87,7 +99,7 @@
    "co2GKm": 54,
    "consumptionL100Km": 2.3
   },
-  "registrations": 179,
+  "registrations": 197,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -112,7 +124,13 @@
    "co2GKm": 57,
    "consumptionL100Km": 2.5
   },
-  "registrations": 80,
+  "registrations": 84,
+  "photo": {
+   "file": "mondial-smx125motard.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FB_Mondial_SMX_125_Motard.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -137,7 +155,7 @@
    "co2GKm": 70,
    "consumptionL100Km": 3
   },
-  "registrations": 120,
+  "registrations": 135,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

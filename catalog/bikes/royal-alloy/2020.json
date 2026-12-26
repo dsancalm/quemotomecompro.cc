@@ -1,59 +1,9 @@
 [
  {
-  "id": "royal-alloy-gp-125-2022",
-  "brand": "Royal Alloy",
-  "model": "GP 125",
-  "yearFrom": 2022,
-  "yearTo": 2023,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 7.1,
-   "weightKg": 130,
-   "wheelbaseMm": 1390,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9
-  },
-  "registrations": 31,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "royal-alloy-gp-125-2024",
-  "brand": "Royal Alloy",
-  "model": "GP 125",
-  "yearFrom": 2024,
-  "yearTo": 2026,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 9.8,
-   "weightKg": 130,
-   "wheelbaseMm": 1390,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9
-  },
-  "registrations": 12,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "royal-alloy-gp-300-2020",
+  "id": "royal-alloy-gp-300-2022",
   "brand": "Royal Alloy",
   "model": "GP 300",
-  "yearFrom": 2020,
+  "yearFrom": 2022,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -65,7 +15,13 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 25,
+  "registrations": 27,
+  "photo": {
+   "file": "royalalloy-gp300.webp",
+   "author": "Aethonatic",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Royal_Alloy_GP_300S_(RE20_BYV)_-_21_June_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -90,7 +46,7 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 6,
+  "registrations": 11,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -104,31 +60,6 @@
   "brand": "Royal Alloy",
   "model": "TG 125",
   "yearFrom": 2021,
-  "yearTo": 2023,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 125,
-   "powerKw": 7.1,
-   "weightKg": 130,
-   "wheelbaseMm": 1390,
-   "co2GKm": 89,
-   "consumptionL100Km": 3.9
-  },
-  "registrations": 24,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "royal-alloy-tg-125-2024",
-  "brand": "Royal Alloy",
-  "model": "TG 125",
-  "yearFrom": 2024,
   "yearTo": 2026,
   "category": "scooter",
   "fuel": "gasoline",
@@ -140,7 +71,7 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
-  "registrations": 13,
+  "registrations": 41,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,7 +96,7 @@
    "co2GKm": 81,
    "consumptionL100Km": 3.5
   },
-  "registrations": 33,
+  "registrations": 44,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

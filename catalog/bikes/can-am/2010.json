@@ -14,7 +14,13 @@
    "co2GKm": 127,
    "consumptionL100Km": 5.5
   },
-  "registrations": 84,
+  "registrations": 94,
+  "photo": {
+   "file": "canam-ryker600.webp",
+   "author": "Tjhiggin",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2019_Can-Am_Ryker_600.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -41,7 +47,13 @@
    "co2GKm": 143,
    "consumptionL100Km": 6.2
   },
-  "registrations": 103,
+  "registrations": 117,
+  "photo": {
+   "file": "canam-ryker900.webp",
+   "author": "Oleg Yunakov",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Can-Am_Ryker_Sport_900_ACE_-_1.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -70,7 +82,7 @@
    "co2GKm": 143,
    "consumptionL100Km": 6.2
   },
-  "registrations": 91,
+  "registrations": 104,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -91,10 +103,16 @@
    "powerKw": 83,
    "weightKg": 428,
    "wheelbaseMm": 1709,
-   "co2GKm": 160,
-   "consumptionL100Km": 6.9
+   "co2GKm": 155,
+   "consumptionL100Km": 6.7
   },
-  "registrations": 236,
+  "registrations": 256,
+  "photo": {
+   "file": "canam-spyderf3.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Can-Am_Spyder_F3-S.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -119,7 +137,13 @@
    "co2GKm": 155,
    "consumptionL100Km": 6.7
   },
-  "registrations": 185,
+  "registrations": 208,
+  "photo": {
+   "file": "canam-spyderrt.webp",
+   "author": "Calreyn88",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Can-Am_Spyder_RT_Limited.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

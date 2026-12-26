@@ -15,6 +15,12 @@
    "dryWeightKg": 180,
    "seatHeightMm": 745
   },
+  "photo": {
+   "file": "kawasaki-454ltd.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_454_LTD_DSCF3940.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Kawasaki 454 LTD",
@@ -29,7 +35,6 @@
   "model": "AR50",
   "yearFrom": 1981,
   "yearTo": 1994,
-  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -56,6 +61,12 @@
    "displacementCc": 900,
    "engineLayout": "inline"
   },
+  "photo": {
+   "file": "kawasaki-eliminator.webp",
+   "author": "Ohgud.kibn7ewyu2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Eliminator_at_50th_Tokyo_Motorcycle_Show_(2023).jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Kawasaki Eliminator",
@@ -79,8 +90,7 @@
    "torqueNm": 25.5,
    "weightKg": 161,
    "seatHeightMm": 782,
-   "tankL": 16.5,
-   "consumptionL100Km": 3
+   "tankL": 16.5
   },
   "sources": [
    {
@@ -127,6 +137,12 @@
    "dryWeightKg": 100,
    "seatHeightMm": 940
   },
+  "photo": {
+   "file": "kawasaki-kx500.webp",
+   "author": "Robert Tadlock from Westminster",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KX_500.jpg"
+  },
   "sources": [
    {
     "name": "Wikipedia (en): Kawasaki KX500",
@@ -148,8 +164,13 @@
    "cooling": "liquid",
    "torqueNm": 41.9,
    "seatHeightMm": 770,
-   "tankL": 15.9,
-   "consumptionL100Km": 3.7
+   "tankL": 15.9
+  },
+  "photo": {
+   "file": "kawasaki-ninja500.webp",
+   "author": "Nathan Bittinger from Rochester, NY, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kawasaki_Ninja_500R_front-right.jpg"
   },
   "sources": [
    {
@@ -169,6 +190,12 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 2000
+  },
+  "photo": {
+   "file": "kawasaki-vulcan.webp",
+   "author": "Cupcub",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Kawasaki_Vulcan_1500_Meanstreak.jpg"
   },
   "sources": [
    {

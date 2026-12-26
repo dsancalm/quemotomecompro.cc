@@ -12,13 +12,14 @@
    "cylinders": 1,
    "powerKw": 25,
    "weightKg": 214,
+   "seatHeightMm": 765,
    "wheelbaseMm": 1565,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 139,
    "priceEur": 10955
   },
-  "registrations": 6162,
+  "registrations": 7137,
   "photo": {
    "file": "bmw-c400gt.webp",
    "author": "Kaule79",
@@ -35,6 +36,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c-400-gt",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -51,13 +57,20 @@
    "cylinders": 1,
    "powerKw": 25,
    "weightKg": 206,
+   "seatHeightMm": 775,
    "wheelbaseMm": 1560,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 139,
    "priceEur": 9894
   },
-  "registrations": 4256,
+  "registrations": 4863,
+  "photo": {
+   "file": "bmw-c400x.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -68,6 +81,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c-400-x",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -91,12 +109,16 @@
    "seatHeightMm": 810,
    "wheelbaseMm": 1605,
    "tankL": 16,
-   "co2GKm": 107,
-   "consumptionL100Km": 4.6,
    "topSpeedKmh": 175,
    "priceEur": 13157
   },
   "registrations": 593,
+  "photo": {
+   "file": "bmw-c600sport.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C600_Sport_2023-08-02.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -148,6 +170,12 @@
    "priceEur": 13442
   },
   "registrations": 3298,
+  "photo": {
+   "file": "bmw-c650gt.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024-05_BMW_C650GT.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -187,6 +215,12 @@
    "priceEur": 13497
   },
   "registrations": 4810,
+  "photo": {
+   "file": "bmw-c650sport.webp",
+   "author": "Jakub \"Flyz1\" Maciejewski",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C650_Sport_(MSP16)-resized.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -215,12 +249,19 @@
   "fuel": "electric",
   "specs": {
    "finalDrive": "belt",
+   "seatHeightMm": 780,
    "wheelbaseMm": 1610,
    "rangeKm": 160,
    "topSpeedKmh": 129,
    "priceEur": 16054
   },
   "registrations": 953,
+  "photo": {
+   "file": "bmw-cevolution.webp",
+   "author": "Bergfalke2",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C_Evolution_2014-05-25.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -236,6 +277,11 @@
     "name": "Wikipedia (fr): BMW C evolution",
     "url": "https://fr.wikipedia.org/wiki/BMW_C_evolution",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/c-evolution",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -257,12 +303,18 @@
    "weightKg": 209,
    "seatHeightMm": 820,
    "wheelbaseMm": 1590,
-   "co2GKm": 92,
-   "consumptionL100Km": 4,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
    "topSpeedKmh": 192,
    "priceEur": 10977
   },
   "registrations": 3370,
+  "photo": {
+   "file": "bmw-f700gs.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F700GS_Polizia.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -311,7 +363,7 @@
    "topSpeedKmh": 190,
    "priceEur": 13151
   },
-  "registrations": 6232,
+  "registrations": 6583,
   "photo": {
    "file": "bmw-f750gs.webp",
    "author": "Stuetze9",
@@ -358,12 +410,18 @@
    "weightKg": 229,
    "seatHeightMm": 890,
    "wheelbaseMm": 1590,
-   "co2GKm": 91,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
    "topSpeedKmh": 193,
    "priceEur": 15837
   },
   "registrations": 1538,
+  "photo": {
+   "file": "bmw-f800gsadventure.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_800_GS_Adventure_2013.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -408,6 +466,12 @@
    "priceEur": 13451
   },
   "registrations": 1975,
+  "photo": {
+   "file": "bmw-f800gt.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_800_GT_2013.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -447,7 +511,7 @@
    "finalDrive": "chain",
    "powerKw": 70,
    "torqueNm": 92,
-   "weightKg": 229,
+   "weightKg": 233,
    "dryWeightKg": 229,
    "seatHeightMm": 860,
    "wheelbaseMm": 1593,
@@ -457,7 +521,7 @@
    "topSpeedKmh": 210,
    "priceEur": 16525
   },
-  "registrations": 4668,
+  "registrations": 4907,
   "photo": {
    "file": "bmw-f850gs.webp",
    "author": "Stuetze9",
@@ -514,10 +578,16 @@
    "wheelbaseMm": 1593,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 201,
+   "topSpeedKmh": 197,
    "priceEur": 18151
   },
-  "registrations": 2266,
+  "registrations": 2396,
+  "photo": {
+   "file": "bmw-f850gsadventure.webp",
+   "author": "Franken-Guzzista",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F850GS_Adventure_Rallye_2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -561,7 +631,13 @@
    "topSpeedKmh": 216,
    "priceEur": 11834
   },
-  "registrations": 6562,
+  "registrations": 7409,
+  "photo": {
+   "file": "bmw-f900r.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F900R_Motosalon_Brno_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -615,7 +691,7 @@
    "topSpeedKmh": 216,
    "priceEur": 16255
   },
-  "registrations": 5376,
+  "registrations": 6099,
   "photo": {
    "file": "bmw-f900xr.webp",
    "author": "Lothar Spurzem",
@@ -655,16 +731,22 @@
    "finalDrive": "chain",
    "powerKw": 25,
    "torqueNm": 28,
-   "weightKg": 170,
+   "weightKg": 175,
    "seatHeightMm": 835,
-   "wheelbaseMm": 1410,
+   "wheelbaseMm": 1420,
    "tankL": 11,
-   "co2GKm": 77,
-   "consumptionL100Km": 3.3,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
    "topSpeedKmh": 143,
    "priceEur": 6705
   },
-  "registrations": 2425,
+  "registrations": 2595,
+  "photo": {
+   "file": "bmw-g310gs.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G310_GS_2023-04.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -711,7 +793,13 @@
    "topSpeedKmh": 143,
    "priceEur": 5649
   },
-  "registrations": 2173,
+  "registrations": 2323,
+  "photo": {
+   "file": "bmw-g310r.webp",
+   "author": "Erluw",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G_310_R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -750,12 +838,16 @@
    "seatHeightMm": 780,
    "wheelbaseMm": 1500,
    "tankL": 14,
-   "co2GKm": 86,
-   "consumptionL100Km": 3.7,
    "topSpeedKmh": 170,
    "priceEur": 8399
   },
   "registrations": 635,
+  "photo": {
+   "file": "bmw-g650gs.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G_650_GS_Modell_2013.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -802,12 +894,16 @@
    "weightKg": 199,
    "seatHeightMm": 820,
    "wheelbaseMm": 1430,
-   "co2GKm": 142,
-   "consumptionL100Km": 6.2,
    "topSpeedKmh": 299,
    "priceEur": 27498
   },
   "registrations": 83,
+  "photo": {
+   "file": "bmw-hp4.webp",
+   "author": "Klaus Nahr",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_HP4.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -851,7 +947,13 @@
    "topSpeedKmh": 200,
    "priceEur": 31715
   },
-  "registrations": 462,
+  "registrations": 490,
+  "photo": {
+   "file": "bmw-k1600b.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1600B_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -890,12 +992,18 @@
    "seatHeightMm": 810,
    "wheelbaseMm": 1620,
    "tankL": 24,
-   "co2GKm": 133,
-   "consumptionL100Km": 5.8,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
    "topSpeedKmh": 250,
    "priceEur": 28761
   },
-  "registrations": 2264,
+  "registrations": 2330,
+  "photo": {
+   "file": "bmw-k1600gt.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_K_1600_GT_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -941,12 +1049,18 @@
    "weightKg": 350,
    "seatHeightMm": 750,
    "wheelbaseMm": 1620,
-   "co2GKm": 133,
-   "consumptionL100Km": 5.8,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
    "topSpeedKmh": 220,
    "priceEur": 28960
   },
-  "registrations": 1385,
+  "registrations": 1445,
+  "photo": {
+   "file": "bmw-k1600gtl.webp",
+   "author": "Noah Wulf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couple_Exiting_on_Grey_BMW_K1600GTL_-_Las_Vegas_Ride_for_Kids_2019.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -986,6 +1100,7 @@
    "finalDrive": "shaft",
    "powerKw": 81,
    "weightKg": 229,
+   "seatHeightMm": 850,
    "wheelbaseMm": 1520,
    "topSpeedKmh": 215,
    "priceEur": 18148
@@ -1022,6 +1137,11 @@
     "name": "Wikipedia (es): BMW R1200 GS",
     "url": "https://es.wikipedia.org/wiki/BMW_R1200_GS",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/r-1200-gs",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -1043,8 +1163,6 @@
    "weightKg": 238,
    "seatHeightMm": 850,
    "wheelbaseMm": 1550,
-   "co2GKm": 108,
-   "consumptionL100Km": 4.7,
    "topSpeedKmh": 219,
    "priceEur": 20168
   },
@@ -1258,12 +1376,18 @@
    "weightKg": 231,
    "seatHeightMm": 790,
    "wheelbaseMm": 1515,
-   "co2GKm": 110,
-   "consumptionL100Km": 4.8,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
    "topSpeedKmh": 230,
    "priceEur": 17364
   },
   "registrations": 1492,
+  "photo": {
+   "file": "bmw-r1200r.webp",
+   "author": "Jeffrey M Dean",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_bmw_r1200r.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1322,6 +1446,12 @@
    "priceEur": 18791
   },
   "registrations": 1605,
+  "photo": {
+   "file": "bmw-r1200rs.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200RS_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1371,8 +1501,8 @@
    "seatHeightMm": 805,
    "wheelbaseMm": 1490,
    "tankL": 25,
-   "co2GKm": 110,
-   "consumptionL100Km": 4.8,
+   "co2GKm": 115,
+   "consumptionL100Km": 5,
    "topSpeedKmh": 225,
    "priceEur": 23900
   },
@@ -1441,7 +1571,7 @@
    "topSpeedKmh": 219,
    "priceEur": 26315
   },
-  "registrations": 11102,
+  "registrations": 11879,
   "photo": {
    "file": "bmw-r1250gs.webp",
    "author": "Lothar Spurzem",
@@ -1491,7 +1621,7 @@
    "topSpeedKmh": 213,
    "priceEur": 27661
   },
-  "registrations": 11437,
+  "registrations": 12013,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1533,7 +1663,13 @@
    "topSpeedKmh": 230,
    "priceEur": 20939
   },
-  "registrations": 1118,
+  "registrations": 1166,
+  "photo": {
+   "file": "bmw-r1250r.webp",
+   "author": "Riddler3123",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_R_.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1582,7 +1718,13 @@
    "topSpeedKmh": 228,
    "priceEur": 21492
   },
-  "registrations": 1732,
+  "registrations": 1844,
+  "photo": {
+   "file": "bmw-r1250rs.webp",
+   "author": "Lothar Spurzem",
+   "license": "CC-BY-SA-3.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_RS,_re._Seite_(2024-04-29_Sp).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1629,7 +1771,13 @@
    "topSpeedKmh": 225,
    "priceEur": 27389
   },
-  "registrations": 5290,
+  "registrations": 5584,
+  "photo": {
+   "file": "bmw-r1250rt.webp",
+   "author": "Wikisympathisant",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:06-2024_BMW_R1250_RT_front.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1654,51 +1802,6 @@
   ]
  },
  {
-  "id": "bmw-r-65-2014",
-  "brand": "BMW",
-  "model": "R 65",
-  "yearFrom": 2014,
-  "yearTo": 2020,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 649,
-   "powerKw": 37,
-   "weightKg": 198,
-   "wheelbaseMm": 1400
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r-80-rt-2014",
-  "brand": "BMW",
-  "model": "R 80 RT",
-  "yearFrom": 2014,
-  "yearTo": 2016,
-  "category": "touring",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 797,
-   "powerKw": 37,
-   "weightKg": 227,
-   "wheelbaseMm": 1447
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "bmw-r-ninet-2014",
   "brand": "BMW",
   "model": "R nineT",
@@ -1717,12 +1820,18 @@
    "weightKg": 222,
    "seatHeightMm": 785,
    "wheelbaseMm": 1490,
-   "co2GKm": 119,
-   "consumptionL100Km": 5.2,
+   "co2GKm": 123,
+   "consumptionL100Km": 5.3,
    "topSpeedKmh": 217,
    "priceEur": 17304
   },
-  "registrations": 2154,
+  "registrations": 2209,
+  "photo": {
+   "file": "bmw-rninet.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_nineT_(2014).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1761,12 +1870,12 @@
    "weightKg": 219,
    "seatHeightMm": 805,
    "wheelbaseMm": 1490,
-   "co2GKm": 123,
-   "consumptionL100Km": 5.3,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 217,
    "priceEur": 16241
   },
-  "registrations": 878,
+  "registrations": 920,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1841,7 +1950,7 @@
    "topSpeedKmh": 217,
    "priceEur": 16278
   },
-  "registrations": 1788,
+  "registrations": 1850,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1883,7 +1992,13 @@
    "topSpeedKmh": 217,
    "priceEur": 16700
   },
-  "registrations": 841,
+  "registrations": 864,
+  "photo": {
+   "file": "bmw-rnineturbangs.webp",
+   "author": "Peter Campbell",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_Nine_T_Urban_GS_motorcycle.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1922,12 +2037,18 @@
    "seatHeightMm": 814,
    "wheelbaseMm": 1450,
    "tankL": 17.5,
-   "co2GKm": 153,
-   "consumptionL100Km": 6.6,
-   "topSpeedKmh": 258,
+   "co2GKm": 154,
+   "consumptionL100Km": 6.7,
+   "topSpeedKmh": 255,
    "priceEur": 17718
   },
-  "registrations": 2036,
+  "registrations": 2088,
+  "photo": {
+   "file": "bmw-s1000r.webp",
+   "author": "dzejdzej",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000R_(K47).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1977,12 +2098,18 @@
    "seatHeightMm": 832,
    "wheelbaseMm": 1438,
    "tankL": 17,
-   "co2GKm": 149,
-   "consumptionL100Km": 6.5,
+   "co2GKm": 156,
+   "consumptionL100Km": 6.8,
    "topSpeedKmh": 299,
    "priceEur": 20428
   },
   "registrations": 1363,
+  "photo": {
+   "file": "bmw-s1000rr.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000RR_right.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2032,7 +2159,13 @@
    "topSpeedKmh": 306,
    "priceEur": 23725
   },
-  "registrations": 2021,
+  "registrations": 2328,
+  "photo": {
+   "file": "bmw-s1000rr.webp",
+   "author": "Dennis Bratland",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2014_BMW_S1000RR_right.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2061,7 +2194,7 @@
   "brand": "BMW",
   "model": "S 1000 XR",
   "yearFrom": 2015,
-  "yearTo": 2026,
+  "yearTo": 2023,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -2070,16 +2203,16 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 125,
-   "weightKg": 227,
+   "powerKw": 121,
+   "weightKg": 228,
    "seatHeightMm": 840,
-   "wheelbaseMm": 1552,
+   "wheelbaseMm": 1555,
    "co2GKm": 144,
    "consumptionL100Km": 6.2,
-   "topSpeedKmh": 255,
-   "priceEur": 22194
+   "topSpeedKmh": 250,
+   "priceEur": 21379
   },
-  "registrations": 7008,
+  "registrations": 5791,
   "photo": {
    "file": "bmw-s1000xr.webp",
    "author": "Andrew Napier",

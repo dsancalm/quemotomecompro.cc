@@ -18,9 +18,15 @@
    "seatHeightMm": 701,
    "wheelbaseMm": 1480,
    "tankL": 10,
-   "topSpeedKmh": 120
+   "topSpeedKmh": 102
   },
   "registrations": 208,
+  "photo": {
+   "file": "bmw-c1125.webp",
+   "author": "Dennis Elzinga",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C1_125_(16262701158).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -35,38 +41,6 @@
    {
     "name": "Wikipedia (de): BMW C1",
     "url": "https://de.wikipedia.org/wiki/BMW_C1",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "bmw-c1-125-2000-176cc",
-  "brand": "BMW",
-  "model": "C1 125",
-  "yearFrom": 2000,
-  "yearTo": 2001,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 176,
-   "cylinders": 1,
-   "powerKw": 13,
-   "weightKg": 193,
-   "dryWeightKg": 185,
-   "wheelbaseMm": 1500,
-   "tankL": 9.7,
-   "topSpeedKmh": 120
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): BMW C1",
-    "url": "https://en.wikipedia.org/wiki/BMW_C1",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -88,6 +62,12 @@
    "topSpeedKmh": 112
   },
   "registrations": 197,
+  "photo": {
+   "file": "bmw-c1200.webp",
+   "author": "Im Fokus",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wuppertal,_Gartenstr._%C3%B6stl._Querung_Elisenstr.,_BMW_C1_200,_Bild_1.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -114,11 +94,16 @@
    "dryWeightKg": 170,
    "wheelbaseMm": 1480,
    "tankL": 15,
-   "consumptionL100Km": 5.1,
-   "topSpeedKmh": 178,
+   "topSpeedKmh": 175,
    "priceEur": 8628
   },
   "registrations": 491,
+  "photo": {
+   "file": "bmw-f650csscarver.webp",
+   "author": "John Wright",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F650CS_scarver.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -162,9 +147,15 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1490,
    "tankL": 17.3,
-   "topSpeedKmh": 170
+   "topSpeedKmh": 165
   },
   "registrations": 1188,
+  "photo": {
+   "file": "bmw-f650gs.webp",
+   "author": "Stephen Burns from Los Gatos, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F650GS_2008.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -208,6 +199,12 @@
    "priceEur": 10273
   },
   "registrations": 1112,
+  "photo": {
+   "file": "bmw-f650gs.webp",
+   "author": "Stephen Burns from Los Gatos, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F650GS_2008.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -241,9 +238,15 @@
    "seatHeightMm": 871,
    "wheelbaseMm": 1480,
    "tankL": 17.3,
-   "topSpeedKmh": 170
+   "topSpeedKmh": 165
   },
   "registrations": 265,
+  "photo": {
+   "file": "bmw-f650gsdakar.webp",
+   "author": "order_242 from Chile",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_650_GS_Dakar_2004_(14558100221).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -274,11 +277,11 @@
    "powerKw": 63,
    "weightKg": 214,
    "dryWeightKg": 182,
-   "seatHeightMm": 820,
+   "seatHeightMm": 880,
    "wheelbaseMm": 1590,
    "tankL": 16,
-   "co2GKm": 91,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 99,
+   "consumptionL100Km": 4.3,
    "topSpeedKmh": 204,
    "priceEur": 12733
   },
@@ -314,6 +317,11 @@
     "name": "Wikipedia (es): BMW F800 GS",
     "url": "https://es.wikipedia.org/wiki/BMW_F800_GS",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/bmw/f-800-gs-2018",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -340,7 +348,7 @@
    "tankL": 16,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 218,
+   "topSpeedKmh": 210,
    "priceEur": 10586
   },
   "registrations": 5254,
@@ -408,6 +416,12 @@
    "priceEur": 11570
   },
   "registrations": 255,
+  "photo": {
+   "file": "bmw-f800s.webp",
+   "author": "Dirk Ingo Franke",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F800S_Berlin_graffiti_mueller_breslau_04.2012_12-cropped.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -456,6 +470,12 @@
    "priceEur": 11798
   },
   "registrations": 555,
+  "photo": {
+   "file": "bmw-f800st.webp",
+   "author": "Stillhere140",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_BMW_F800ST_motorcycle_at_sunset.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -498,6 +518,12 @@
    "priceEur": 9689
   },
   "registrations": 56,
+  "photo": {
+   "file": "bmw-g450x.webp",
+   "author": "https://www.flickr.com/photos/63019370@N06/",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G450X.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -538,6 +564,12 @@
    "topSpeedKmh": 170
   },
   "registrations": 58,
+  "photo": {
+   "file": "bmw-g650xchallenge.webp",
+   "author": "R. Hilger",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_G650X_Challenge.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -665,6 +697,12 @@
    "priceEur": 20599
   },
   "registrations": 42,
+  "photo": {
+   "file": "bmw-hp2megamoto.webp",
+   "author": "Reg Mckenna from UK",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_HP2_Megamoto.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -703,6 +741,12 @@
    "priceEur": 24964
   },
   "registrations": 61,
+  "photo": {
+   "file": "bmw-hp2sport.webp",
+   "author": "Massimiliano Lincetto",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_HP2_Sport_-_BMW_Welt.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -744,6 +788,12 @@
    "priceEur": 18588
   },
   "registrations": 324,
+  "photo": {
+   "file": "bmw-k1200gt.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1200GT_2006.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -780,6 +830,12 @@
    "priceEur": 20377
   },
   "registrations": 502,
+  "photo": {
+   "file": "bmw-k1200gt.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1200GT_2006.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -858,6 +914,12 @@
    "priceEur": 15599
   },
   "registrations": 354,
+  "photo": {
+   "file": "bmw-k1200r.webp",
+   "author": "Rico Shen",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008AutoTronicsTaipei_MotorcycleTaiwan_JointOpening_BMW_K1200R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -899,6 +961,12 @@
    "priceEur": 15999
   },
   "registrations": 98,
+  "photo": {
+   "file": "bmw-k1200rsport.webp",
+   "author": "Paul Parker",
+   "license": "CC-BY-SA-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1200R_Sport_on_semi_derelict_Queens_Parade_-_geograph.org.uk_-_6368463.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -937,10 +1005,15 @@
    "dryWeightKg": 266,
    "wheelbaseMm": 1540,
    "tankL": 20.5,
-   "consumptionL100Km": 4.9,
    "topSpeedKmh": 245
   },
   "registrations": 618,
+  "photo": {
+   "file": "bmw-k1200rs.webp",
+   "author": "Spurzem - Lothar Spurzem",
+   "license": "CC-BY-SA-2.0-DE",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K_1200_RS_(2007-06-15)_ret.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -985,6 +1058,12 @@
    "priceEur": 18477
   },
   "registrations": 620,
+  "photo": {
+   "file": "bmw-k1200s.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1200S,_right_view.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1020,6 +1099,12 @@
    "priceEur": 20400
   },
   "registrations": 331,
+  "photo": {
+   "file": "bmw-k1300gt.webp",
+   "author": "Stephen Burns from Los Gatos, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_K1300GT.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1054,12 +1139,16 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1590,
    "tankL": 19,
-   "co2GKm": 147,
-   "consumptionL100Km": 6.4,
    "topSpeedKmh": 270,
    "priceEur": 19152
   },
   "registrations": 255,
+  "photo": {
+   "file": "bmw-k1300r.webp",
+   "author": "LWKH",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_BMW_K1300R_Carbon_in_Canary_Wharf,_London.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1101,12 +1190,16 @@
    "dryWeightKg": 228,
    "seatHeightMm": 820,
    "wheelbaseMm": 1590,
-   "co2GKm": 149,
-   "consumptionL100Km": 6.5,
    "topSpeedKmh": 285,
    "priceEur": 20679
   },
   "registrations": 454,
+  "photo": {
+   "file": "bmw-k1300s.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_K_1300_S_HP_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1151,11 +1244,16 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1480,
    "tankL": 18,
-   "consumptionL100Km": 5.9,
    "topSpeedKmh": 226,
    "priceEur": 13771
   },
   "registrations": 467,
+  "photo": {
+   "file": "bmw-r1100s.webp",
+   "author": "Malber",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R1100S.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1198,6 +1296,12 @@
    "priceEur": 14167
   },
   "registrations": 701,
+  "photo": {
+   "file": "bmw-r1150gsadventure.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS_Adventure.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1240,10 +1344,16 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1480,
    "tankL": 21,
-   "topSpeedKmh": 205,
+   "topSpeedKmh": 195,
    "priceEur": 12596
   },
   "registrations": 988,
+  "photo": {
+   "file": "bmw-r1150r.webp",
+   "author": "Muddy250",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150R.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1284,6 +1394,12 @@
    "priceEur": 12868
   },
   "registrations": 247,
+  "photo": {
+   "file": "bmw-r1150rrockster.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150R_Rockster.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1352,11 +1468,16 @@
    "seatHeightMm": 845,
    "wheelbaseMm": 1480,
    "tankL": 25.2,
-   "consumptionL100Km": 5.3,
    "topSpeedKmh": 202,
    "priceEur": 16550
   },
   "registrations": 2776,
+  "photo": {
+   "file": "bmw-r1150rt.webp",
+   "author": "sv1ambo",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_BMW_R1150RT_ambulance_motorcycle_(5349803617).jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1418,6 +1539,12 @@
    "priceEur": 18948
   },
   "registrations": 95,
+  "photo": {
+   "file": "bmw-r1200cl.webp",
+   "author": "Dédélembrouille",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200CL.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1440,11 +1567,11 @@
    "engineLayout": "boxer",
    "cooling": "oil",
    "finalDrive": "shaft",
-   "powerKw": 77,
+   "powerKw": 74,
    "weightKg": 225,
    "seatHeightMm": 850,
    "wheelbaseMm": 1520,
-   "topSpeedKmh": 212,
+   "topSpeedKmh": 208,
    "priceEur": 16466
   },
   "registrations": 4646,
@@ -1537,18 +1664,22 @@
    "engineLayout": "boxer",
    "cooling": "oil",
    "finalDrive": "shaft",
-   "powerKw": 81,
+   "powerKw": 80,
    "torqueNm": 124.7,
    "weightKg": 223,
    "dryWeightKg": 198,
    "wheelbaseMm": 1500,
    "tankL": 18,
-   "co2GKm": 116,
-   "consumptionL100Km": 5,
-   "topSpeedKmh": 220,
+   "topSpeedKmh": 215,
    "priceEur": 15587
   },
   "registrations": 1060,
+  "photo": {
+   "file": "bmw-r1200r.webp",
+   "author": "Jeffrey M Dean",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_bmw_r1200r.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1598,7 +1729,6 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1480,
    "tankL": 25,
-   "consumptionL100Km": 5.7,
    "topSpeedKmh": 223,
    "priceEur": 18160
   },
@@ -1657,6 +1787,12 @@
    "priceEur": 15409
   },
   "registrations": 229,
+  "photo": {
+   "file": "bmw-r1200s.webp",
+   "author": "Advantage.powering.linguists",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200S.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1699,6 +1835,12 @@
    "topSpeedKmh": 230
   },
   "registrations": 235,
+  "photo": {
+   "file": "bmw-r1200st.webp",
+   "author": "Jgardner240",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2005_BMW_R1200ST,_near_San_Leandro_Reservoir,_May_2010.jpg"
+  },
   "sources": [
    {
     "name": "RDW Open Data",
@@ -1718,51 +1860,51 @@
   ]
  },
  {
-  "id": "bmw-r-850-gs-2001",
+  "id": "bmw-r-850-r-1100-2005",
   "brand": "BMW",
-  "model": "R 850 GS",
-  "yearFrom": 2001,
-  "yearTo": 2001,
-  "category": "adventure",
+  "model": "R 850 / R 1100",
+  "yearFrom": 2005,
+  "yearTo": 2005,
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
-   "finalDrive": "shaft",
-   "powerKw": 57,
-   "weightKg": 240,
+   "powerKw": 52,
+   "weightKg": 231,
    "wheelbaseMm": 1480
   },
-  "registrations": 5,
+  "registrations": 20,
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (fr): BMW R 850 GS",
-    "url": "https://fr.wikipedia.org/wiki/BMW_R_850_GS",
-    "license": "CC-BY-SA-4.0"
    }
   ]
  },
  {
-  "id": "bmw-r-850-r-1100-2000",
+  "id": "bmw-r-850-r-2006",
   "brand": "BMW",
-  "model": "R 850 / R 1100",
-  "yearFrom": 2000,
-  "yearTo": 2000,
+  "model": "R 850 R",
+  "yearFrom": 2006,
+  "yearTo": 2008,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 1085,
+   "displacementCc": 848,
    "cylinders": 2,
-   "powerKw": 66,
-   "weightKg": 277,
-   "wheelbaseMm": 1500
+   "powerKw": 52,
+   "weightKg": 238,
+   "wheelbaseMm": 1480,
+   "topSpeedKmh": 187
   },
-  "registrations": 76,
+  "registrations": 21,
+  "photo": {
+   "file": "bmw-r850r.webp",
+   "author": "User:Dédélembrouille",
+   "license": "CC-BY-SA-2.5",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R850R.JPG"
+  },
   "sources": [
    {
     "name": "RDW Open Data",

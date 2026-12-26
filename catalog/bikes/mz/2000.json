@@ -13,8 +13,13 @@
    "finalDrive": "chain",
    "torqueNm": 97.6,
    "weightKg": 233,
-   "seatHeightMm": 820,
-   "consumptionL100Km": 5.9
+   "seatHeightMm": 820
+  },
+  "photo": {
+   "file": "mz-1000s.webp",
+   "author": "MZ-Nico",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:MZ_1000_S.jpg"
   },
   "sources": [
    {

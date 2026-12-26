@@ -13,12 +13,12 @@
    "powerKw": 6.7,
    "weightKg": 97,
    "wheelbaseMm": 1260,
-   "co2GKm": 47,
-   "consumptionL100Km": 2,
+   "co2GKm": 49,
+   "consumptionL100Km": 2.1,
    "topSpeedKmh": 95,
    "priceEur": 2199
   },
-  "registrations": 5080,
+  "registrations": 5081,
   "photo": {
    "file": "suzuki-address110.webp",
    "author": "Aprilia rs125r",
@@ -43,7 +43,7 @@
   "brand": "Suzuki",
   "model": "Burgman 125",
   "yearFrom": 2014,
-  "yearTo": 2017,
+  "yearTo": 2016,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
@@ -53,18 +53,16 @@
    "finalDrive": "belt",
    "powerKw": 9.1,
    "weightKg": 159,
+   "seatHeightMm": 735,
    "wheelbaseMm": 1465,
-   "co2GKm": 68,
-   "consumptionL100Km": 3,
-   "topSpeedKmh": 105,
    "priceEur": 3999
   },
-  "registrations": 6209,
+  "registrations": 4967,
   "photo": {
    "file": "suzuki-burgman125.webp",
    "author": "Chanokchon",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Burgman_Street_125_GL.jpg"
   },
   "sources": [
    {
@@ -81,33 +79,42 @@
     "name": "Wikipedia (fr): Suzuki 125 Burgman",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/burgman-125-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
  {
-  "id": "suzuki-burgman-125-2018",
+  "id": "suzuki-burgman-125-2017",
   "brand": "Suzuki",
   "model": "Burgman 125",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
+   "cylinders": 1,
    "cooling": "liquid",
    "finalDrive": "belt",
    "powerKw": 8,
    "weightKg": 162,
+   "seatHeightMm": 735,
    "wheelbaseMm": 1465,
    "co2GKm": 68,
-   "consumptionL100Km": 3
+   "consumptionL100Km": 3,
+   "topSpeedKmh": 105,
+   "priceEur": 2441
   },
-  "registrations": 3079,
+  "registrations": 4321,
   "photo": {
    "file": "suzuki-burgman125.webp",
    "author": "Chanokchon",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Suzuki_Burgman_Street_125_EX.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Suzuki_Burgman_Street_125_GL.jpg"
   },
   "sources": [
    {
@@ -116,9 +123,19 @@
     "license": "CC-BY-4.0"
    },
    {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
     "name": "Wikipedia (fr): Suzuki 125 Burgman",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_125_Burgman",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/burgman-125-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -146,6 +163,12 @@
    "priceEur": 4999
   },
   "registrations": 1601,
+  "photo": {
+   "file": "suzuki-burgman200.webp",
+   "author": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leipzig_-_V%C3%B6lkerschlachtdenkmal_-_Suzuki_Burgman_UH_200_-_2019-05-15_13-16-34.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -165,30 +188,10 @@
   ]
  },
  {
-  "id": "suzuki-burgman-250-2014",
-  "brand": "Suzuki",
-  "model": "Burgman 250",
-  "yearFrom": 2014,
-  "yearTo": 2015,
-  "category": "scooter",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "suzuki-burgman-400-2018",
+  "id": "suzuki-burgman-400-2017",
   "brand": "Suzuki",
   "model": "Burgman 400",
-  "yearFrom": 2018,
+  "yearFrom": 2017,
   "yearTo": 2021,
   "category": "scooter",
   "fuel": "gasoline",
@@ -207,7 +210,13 @@
    "topSpeedKmh": 135,
    "priceEur": 8299
   },
-  "registrations": 1483,
+  "registrations": 2034,
+  "photo": {
+   "file": "suzuki-burgman400.webp",
+   "author": "Gunnar Richter Namenlos.net",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Burgman_400.JPG"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -242,6 +251,12 @@
    "weightKg": 135,
    "seatHeightMm": 780,
    "tankL": 12
+  },
+  "photo": {
+   "file": "suzuki-gixxer.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Suzuki_Gixxer_SF_250_(20220317).jpg"
   },
   "sources": [
    {
@@ -278,6 +293,12 @@
    "priceEur": 8999
   },
   "registrations": 1440,
+  "photo": {
+   "file": "suzuki-gsr750.webp",
+   "author": "TheMalsa",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSR750.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -326,13 +347,14 @@
    "finalDrive": "chain",
    "powerKw": 148.5,
    "weightKg": 203,
+   "seatHeightMm": 810,
    "wheelbaseMm": 1420,
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 295,
    "priceEur": 19999
   },
-  "registrations": 377,
+  "registrations": 378,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -348,6 +370,11 @@
     "name": "Wikipedia (ja): スズキ・GSX-R1000",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGSX-R1000",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/gsx-r1000-2017",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -372,7 +399,13 @@
    "topSpeedKmh": 112,
    "priceEur": 5199
   },
-  "registrations": 774,
+  "registrations": 874,
+  "photo": {
+   "file": "suzuki-gsxr125.webp",
+   "author": "J&S Accessories",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gsxr125_Suzuki.png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -410,18 +443,24 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 112,
+   "powerKw": 110,
    "torqueNm": 107.9,
    "weightKg": 210,
    "seatHeightMm": 810,
    "wheelbaseMm": 1460,
    "tankL": 17,
-   "co2GKm": 122,
-   "consumptionL100Km": 5.3,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
    "topSpeedKmh": 240,
    "priceEur": 14299
   },
-  "registrations": 2159,
+  "registrations": 2287,
+  "photo": {
+   "file": "suzuki-gsxs1000.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Suzuki_GSX-S1000_(20150610).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -464,16 +503,16 @@
    "finalDrive": "chain",
    "powerKw": 11,
    "torqueNm": 11,
-   "weightKg": 133,
+   "weightKg": 135,
    "seatHeightMm": 785,
    "wheelbaseMm": 1300,
    "tankL": 11,
-   "co2GKm": 54,
-   "consumptionL100Km": 2.3,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4,
    "topSpeedKmh": 107,
    "priceEur": 4699
   },
-  "registrations": 1490,
+  "registrations": 1613,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -566,6 +605,12 @@
    "priceEur": 10999
   },
   "registrations": 244,
+  "photo": {
+   "file": "suzuki-gsx1250fa.webp",
+   "author": "Olinone",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX_1250_FA_(2010).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -592,6 +637,12 @@
    "dryWeightKg": 135,
    "seatHeightMm": 790,
    "tankL": 11
+  },
+  "photo": {
+   "file": "suzuki-gsx150.webp",
+   "author": "Wilzz99",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX150_Bandit_-_Gaikindo_Indonesia_International_Auto_Show_2018_-_August_9_2018.jpg"
   },
   "sources": [
    {
@@ -627,6 +678,12 @@
    "priceEur": 5499
   },
   "registrations": 182,
+  "photo": {
+   "file": "suzuki-gsx250r.webp",
+   "author": "Webike バイク選び",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gsx250r_2023_twin_liquid_suzuki.png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -670,7 +727,7 @@
    "seatHeightMm": 780,
    "wheelbaseMm": 1430,
    "tankL": 13.3,
-   "topSpeedKmh": 182,
+   "topSpeedKmh": 135,
    "priceEur": 4699
   },
   "registrations": 567,
@@ -775,7 +832,7 @@
    "topSpeedKmh": 240,
    "priceEur": 14599
   },
-  "registrations": 146,
+  "registrations": 147,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -791,29 +848,6 @@
     "name": "Wikipedia (ja): スズキ・カタナ",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BB%E3%82%AB%E3%82%BF%E3%83%8A",
     "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "suzuki-rgv250-gamma-2017",
-  "brand": "Suzuki",
-  "model": "RGV250 Gamma",
-  "yearFrom": 2017,
-  "yearTo": 2019,
-  "category": "sport",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 249,
-   "powerKw": 45.6,
-   "weightKg": 151,
-   "wheelbaseMm": 1380
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
    }
   ]
  },
@@ -856,8 +890,6 @@
    "powerKw": 34,
    "weightKg": 126,
    "wheelbaseMm": 1485,
-   "co2GKm": 88,
-   "consumptionL100Km": 3.8,
    "topSpeedKmh": 98,
    "priceEur": 10497
   },
@@ -889,18 +921,18 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 56,
+   "powerKw": 54,
    "torqueNm": 64,
    "weightKg": 198,
    "seatHeightMm": 785,
    "wheelbaseMm": 1445,
    "tankL": 13,
-   "co2GKm": 91,
-   "consumptionL100Km": 3.9,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
    "topSpeedKmh": 205,
    "priceEur": 7299
   },
-  "registrations": 3792,
+  "registrations": 3959,
   "photo": {
    "file": "suzuki-sv650.webp",
    "author": "Arnaullv",
@@ -955,7 +987,13 @@
    "topSpeedKmh": 205,
    "priceEur": 12999
   },
-  "registrations": 2927,
+  "registrations": 2928,
+  "photo": {
+   "file": "suzuki-vstrom1000.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1000_(2014).jpeg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1008,6 +1046,12 @@
    "priceEur": 4699
   },
   "registrations": 263,
+  "photo": {
+   "file": "suzuki-vstrom250.webp",
+   "author": "George E. Koronaios",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_250_in_Athens_on_11-1-2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1052,7 +1096,7 @@
    "topSpeedKmh": 185,
    "priceEur": 9099
   },
-  "registrations": 9387,
+  "registrations": 9762,
   "photo": {
    "file": "suzuki-vstrom650.webp",
    "author": "Anubis85 KH",
@@ -1097,11 +1141,18 @@
    "finalDrive": "chain",
    "powerKw": 8.5,
    "weightKg": 128,
+   "seatHeightMm": 770,
    "wheelbaseMm": 1385,
    "topSpeedKmh": 100,
    "priceEur": 3699
   },
   "registrations": 923,
+  "photo": {
+   "file": "suzuki-vanvan125.webp",
+   "author": "A7N8X",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Van_Van_125_4T.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1117,6 +1168,11 @@
     "name": "Wikipedia (fr): Suzuki RV125",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_RV125",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/suzuki/vanvan-125",
+    "license": "Cita con enlace"
    }
   ]
  },
