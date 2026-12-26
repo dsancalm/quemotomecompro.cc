@@ -321,3 +321,66 @@ describe('ningún dato se pierde ni cambia por el camino', () => {
     ).not.toContain('no he usado');
   });
 });
+
+describe('un «no» acaba en lo que niega', () => {
+  it.each([
+    [
+      'que no sea honda de 4 cilindros',
+      ['Cuatro cilindros', 'Que no sea Honda'],
+    ],
+    [
+      'menos de 100 cv no quiero deportivas',
+      ['Potencia: menos de 100 CV', 'Que no sea deportiva'],
+    ],
+    [
+      'odio las custom y unos 6000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 6000 €', 'Que no sea custom'],
+    ],
+    [
+      'no quiero ktm que gaste menos de 5 litros',
+      ['Consumo: menos de 5 l/100 km', 'Que no sea KTM'],
+    ],
+    [
+      'que no gaste mucho y honda o yamaha',
+      ['Consumo bajo', 'Marca: Honda o Yamaha'],
+    ],
+    [
+      'que no sea vieja no muy pesada',
+      ['Ligera', 'De los últimos 10 años: desde 2016'],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
+  });
+});
+
+describe('cada cifra va con lo suyo', () => {
+  it.each([
+    [
+      'con mas de 15 litros de deposito y menos de 4 litros',
+      'Depósito: más de 15 l',
+    ],
+    ['bajo consumo de 60 a 80 cv', 'Potencia: de 60 a 80 CV'],
+    ['bajo consumo para alguien de 1,60', 'Consumo bajo'],
+    ['con mucha autonomia y de 2018', 'Año 2018'],
+    ['que no cueste mucho con menos de 10 años', 'Desde 2016'],
+    [
+      'de aire y de 1000 no mas de 4 litros a los 100',
+      'Consumo: hasta 4 l/100 km',
+    ],
+    ['triumph entre 600 y 900', 'Cilindrada: de 600 a 900 cc'],
+    ['como mucho de 2015', 'Hasta 2015'],
+  ])('«%s»: «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toContain(criterion);
+  });
+});
+
+describe('la moto que ya se tiene', () => {
+  it.each([
+    ['tengo una cb500, de 2018', ['Año 2018']],
+    ['tengo una z900, no muy pesada', ['Ligera']],
+    ['tengo una z900, bajo consumo', ['Consumo bajo']],
+    ['tuve una z900, y 125cc', ['Cilindrada: de 113 a 138 cc']],
+  ])('«%s» ni se compara ni sirve de medida', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+});

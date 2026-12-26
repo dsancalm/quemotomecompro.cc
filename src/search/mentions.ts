@@ -52,7 +52,7 @@ const MEASURES = new RegExp(
   [
     `\\bentre (?:(?:el|los) )?${YEAR} y (?:(?:el|los) )?${YEAR}\\b|\\bdel? ${YEAR} al? ${YEAR}\\b|\\b${YEAR}-${YEAR}\\b`,
     `(?:\\b(?:entre|de) (?!${YEAR} )\\d[\\d.]*(?: ?(?:cc|${UNIT}))? (?:y|a) |\\b\\d+-)\\d[\\d.]* ?(?:cc\\b|${UNIT})`,
-    '\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b',
+    '\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b|\\bentre \\d{3,4} y \\d{3,4}\\b',
     `(?:\\b(?:deposito|autonomia|asiento|sillin|pese|haga) (?:de |a )?)?${limited(`\\b\\d+(?:\\.\\d+)? ?${UNIT}`)}`,
     '(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b',
   ].join('|'),

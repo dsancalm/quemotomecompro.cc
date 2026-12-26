@@ -71,12 +71,46 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       `entre ${1990 + (PARTS_OF_DECADE[from]?.[0] ?? 0)} y ${2000 + (PARTS_OF_DECADE[to]?.[1] ?? 9)}`,
   ],
   [/\btampoco\b/g, 'no'],
+  [/\bsin que sea\b/g, ', que no sea'],
+  [/\bsin prisas?\b/g, ', '],
+  [/\bautonomia grande\b/g, 'mucha autonomia'],
+  [
+    /\b(?:de )?(?:los |anos )+(?:19)?80 (?:o|y) (?:los )?(?:19)?90\b/g,
+    ', entre 1980 y 1999',
+  ],
+  [
+    new RegExp(`(\\b${TYPE} no) (?=(?:pero|que|con|para|mido|soy)\\b)`, 'g'),
+    '$1, ',
+  ],
+  // "De 1000 no más de 4 litros" no es un intervalo.
+  [
+    /(?<=[a-z\d€])(?<!\b(?:y|e|o|ni|que|pero|si|es|sea|esta|aunque|una?|moto|algo)) (?=no (?:mas de \d|(?:muy|tan) [a-z]))/g,
+    ', ',
+  ],
+  [
+    /\b(no (?:pese|gaste|consuma|cueste|valga|corra|chupe|beba) (?:mucho|demasiado|tanto)) (?=[a-z\d])(?!(?:y|e|o|ni|no|pero|de|en|al|a|por|para)\b)/g,
+    '$1, ',
+  ],
+  // "Menos de 100 CV no quiero deportivas" son dos frases.
+  [
+    /(?<=[a-z\d€]) (?<!\b(?:y|e|o|que|si|pero|pues|yo|porque|aunque|como|cuando) )(?=(?:no (?:(?:quiero|busco) (?!(?:y|pero|nada|ni|mucho|gastar|pagar)\b)|me (?:gustan?|van?|convencen?|molan?) (?:las?|los|el) |puedo (?:gastar|pagar) )|odio |detesto |paso de )[a-z\d])/g,
+    ', ',
+  ],
   // "No quiero una moto con cadena" rechaza la cadena.
   [
     /\bno (?:quiero|busco) (?:(?:una?|ninguna|la) )?(?:motos? )?(?:que (?:lleve|tenga) |con )(?!(?:mas|menos|mucho|poco|carnet|el|la)\b|\d)/g,
     'no quiero ',
   ],
   [/\bno (?:quiero|busco) (?:una )?motos? para\b/g, 'no para'],
+  // "No quiero cadena con más de 15 litros" y "no quiero KTM que gaste menos de 5".
+  [
+    /\b((?:no (?:quiero|busco)|que no (?:sea|lleve|tenga)|sin|ni|nada) (?:de )?(?:cadena|cardan|correa)) (?=[a-z\d])(?!(?:y|e|o|ni|no|si)\b)/g,
+    '$1, ',
+  ],
+  [
+    /\b((?:no (?:quiero|busco|me gustan?)|paso de|odio|nada de) (?:(?:una|las?|los) )?(?!(?:motos?|nada|algo|cosas?|una?|que)\b)[a-z]+) (?=que (?:no|(?:gaste|consuma|pese|cueste|valga) (?:menos|poco))\b)/g,
+    '$1, ',
+  ],
   [/\b(no (?:quiero|busco) [a-z ]+?) con (?=(?:mas|menos) de \d)/g, '$1 de '],
   [
     /\b(no (?:quiero|busco) (?:una )?[a-z]+) con (?=(?:cadena|cardan|correa)\b)/g,
