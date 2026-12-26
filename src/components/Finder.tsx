@@ -67,7 +67,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       })
       .then((bikes: IndexedBike[]) => {
         // La primera búsqueda prepara los nombres y tarda más: se adelanta aquí.
-        setTimeout(() => answer('z900', bikes));
+        setTimeout(() => searched.current || answer('z900', bikes));
         return bikes;
       })
       .catch((error) => {
@@ -82,7 +82,9 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     searched.current = asked;
     setQuery(text);
     // Con el catálogo ya cargado no llega a verse «Buscando…».
-    const waiting = setTimeout(() => setStatus('loading'), NOTICEABLE_MS);
+    const waiting = setTimeout(() => {
+      if (location.search === asked) setStatus('loading');
+    }, NOTICEABLE_MS);
     let bikes: IndexedBike[];
     try {
       bikes = await loadCatalog();

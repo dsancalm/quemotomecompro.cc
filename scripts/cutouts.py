@@ -112,7 +112,11 @@ if __name__ == '__main__':
     record = json.loads(RECORD.read_text())
     session = new_session('birefnet-general-lite')
     for path in map(Path, sys.argv[1:]):
-        photo = Image.open(path).convert('RGB')
+        photo = Image.open(path)
+        # Recortarla otra vez le quita calidad.
+        if photo.mode == 'RGBA':
+            continue
+        photo = photo.convert('RGB')
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
         # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
         record[path.name] = describe(shot)

@@ -29,7 +29,6 @@ export const distributionsOf = (peers: Bike[]) =>
 
 interface Standing {
   key: RankedSpec;
-  /** Vacío si no hay motos bastantes para situarla. */
   text: string;
   /** Altura de cada barra del histograma, de 0 a 1. */
   bars: number[];
@@ -48,7 +47,7 @@ export function standingsOf(
     const value = specs[key];
     if (value === undefined) return [];
     const values = distributions?.[key] ?? [];
-    if (values.length < MIN_PEERS) return [{ key, text: '', bars: [], own: 0 }];
+    if (values.length < MIN_PEERS) return [];
     const below = values.filter((other) => other < value).length;
     const above = values.filter((other) => other > value).length;
     // Ella misma está entre las de su tipo: nunca gana al 100 %.

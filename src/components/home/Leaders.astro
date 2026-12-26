@@ -60,7 +60,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     const type = section?.querySelector<HTMLInputElement>('input:checked')?.value;
     const next = panels.find((panel) => panel.dataset.type === type);
     asked = next;
-    if (!next) return;
+    if (!next || next === shown) return;
     const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (shown && !isCalm) {
       // El tipo anterior se queda debajo hasta que el nuevo lo tapa, ya con sus motos.
@@ -97,6 +97,8 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   }
   section?.addEventListener('change', show);
   show();
+  // Al volver atrás, el navegador recupera el tipo elegido.
+  addEventListener('pageshow', show);
 </script>
 
 <style>
@@ -169,6 +171,11 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 
     .over {
       z-index: 1;
+    }
+
+    /* Hasta que arranca, para no pedir las fotos de todos los tipos. */
+    .panels:not(:has(.over)) .panel:not(:first-child) {
+      display: none;
     }
   }
 

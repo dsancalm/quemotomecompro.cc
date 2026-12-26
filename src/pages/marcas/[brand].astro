@@ -81,15 +81,15 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     )
   }
   {
-    types.map(({ id, name, pictured, listed }) => (
+    types.map(({ id, name, pictured, listed }, order) => (
       <section id={id} class:list={['type', modelCount < 4 && 'few']}>
         <div class="heading"><h2>{name}</h2></div>
         {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
           const cards = (
             <ul class="cards four arriving">
-              {models.map(({ model, versions, shown }) => (
+              {models.map(({ model, versions, shown }, place) => (
                 shown && (
-                  <BikeCard bike={indexBike(shown)} baseUrl={base}>
+                  <BikeCard bike={indexBike(shown)} baseUrl={base} isEager={order + index === 0 && place < 2}>
                     {versions.length > 1 && (
                       <details>
                         <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>

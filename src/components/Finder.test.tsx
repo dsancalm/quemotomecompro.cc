@@ -109,6 +109,13 @@ describe('Finder', () => {
     expect(table.textContent).toContain('(la mejor)');
     expect(table.textContent).toContain('Sin dato');
     expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
+    // El veredicto y lo que falta no se quedan dentro del resumen plegado.
+    expect(document.querySelector('.verdict')?.textContent).toMatch(/^Elige /);
+    expect(
+      screen
+        .getAllByText(/^Sin datos/)
+        .every((line) => !line.closest('details')),
+    ).toBe(true);
   });
 
   it('dice qué motos de la comparativa no ha encontrado', async () => {
@@ -188,6 +195,21 @@ describe('Finder', () => {
     });
     expect(values).toContain(Infinity);
     expect(values).toEqual(values.toSorted((a, b) => (a < b ? -1 : 1)));
+  });
+
+  it('al volver a la búsqueda, la tabla sigue con la más potente delante', async () => {
+    start(async () => Response.json(testBikes));
+    search('naked');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Potencia' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Tabla' }));
+    cleanup();
+    start(async () => Response.json(testBikes));
+    const table = await screen.findByRole('table');
+    const powers = [...table.querySelectorAll('td[data-order="true"]')]
+      .map((cell) => Number(cell.textContent))
+      .filter(Number.isFinite);
+    expect(powers.length).toBeGreaterThan(1);
+    expect(powers).toEqual(powers.toSorted((a, b) => b - a));
   });
 
   it('busca con un ejemplo y con la tecla Intro', async () => {

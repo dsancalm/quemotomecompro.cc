@@ -34,13 +34,8 @@ describe('standingsOf', () => {
     expect(standingOf(200, withGiant)?.own).toBe(standingOf(200)?.own);
   });
 
-  it('con pocas motos de su tipo da la cifra sin compararla', () => {
-    expect(standingOf(200, peers.slice(0, 10))).toEqual({
-      key: 'weightKg',
-      text: '',
-      bars: [],
-      own: 0,
-    });
-    expect(standingsOf({ specs: { powerKw: 50 } }, undefined)).toHaveLength(1);
+  it('con pocas motos de su tipo no la compara', () => {
+    expect(standingOf(200, peers.slice(0, 10))).toBeUndefined();
+    expect(standingsOf({ specs: { powerKw: 50 } }, undefined)).toEqual([]);
   });
 });

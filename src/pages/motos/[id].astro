@@ -85,9 +85,7 @@ const licence = licenceFor(indexedBike);
 const peers =
   bike.category &&
   `${CATEGORY_PLURALS[bike.category]}${bike.fuel === 'electric' ? ' eléctricas' : ''}`;
-const standings = standingsOf(bike, distributions, peers).filter(
-  ({ text }) => text,
-);
+const standings = standingsOf(bike, distributions, peers);
 const figures = figuresOf(bike, KEY_FIGURES).slice(0, licence ? 5 : 6);
 const title = `${name} (${version})`;
 const summary = [
