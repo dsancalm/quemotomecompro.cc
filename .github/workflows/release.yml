@@ -17,8 +17,6 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -38,7 +36,9 @@ jobs:
         timeout-minutes: 60
         continue-on-error: true
       - if: steps.catalogo.outcome == 'failure'
-        run: echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
+        run: |
+          echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
+          node pipeline/build.ts
 
       - run: npm test
       - run: npm run build
@@ -50,10 +50,12 @@ jobs:
           git add catalog
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'chore: actualizar el catálogo'
-          git pull --rebase origin main
+          # Si main ha avanzado, el push falla: no se publica nada sin probar.
           git push origin HEAD:main
 
       - name: Publicar la prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
           changes=$(git log --format=%s "${last:+$last..}HEAD")
@@ -61,9 +63,11 @@ jobs:
           next=$(node scripts/next-version.ts "$last" <<< "$changes")
           # Los asientos citados ya van en cada ficha, con su enlace.
           tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json catalog
-          tar -czf "web-$next.tar.gz" -C dist .
+          tar -czf "web-$next.tar.gz" THIRD-PARTY-NOTICES.md -C dist .
           gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
             --generate-notes --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
 
       # Un push con el token de Actions no lanza otros workflows.
       - run: gh workflow run ci.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
