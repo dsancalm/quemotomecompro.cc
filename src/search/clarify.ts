@@ -77,6 +77,25 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/\btampoco\b/g, 'no'],
   [
+    /\bsin limites?(?: de (?:presupuesto|precio|dinero|cilindrada|potencia))?(?! de)\b:?|\b(?:el )?(?:dinero|precio|presupuesto) no es (?:un )?problema\b/g,
+    ', ',
+  ],
+  [/\bsin (?:montar|conducir|coger (?:una )?moto)\b/g, ' '],
+  [/\bpar abajo\b/g, 'par'],
+  [/\bde las (?:de antes|antiguas|viejas)\b/g, 'anterior a 2005'],
+  [
+    /\b(?:que )?no pese mucho mas(?! (?:de|que)\b)/g,
+    'el mismo peso o algo mas',
+  ],
+  [/\bbaratill(?=[ao]s?\b)/g, 'barat'],
+  [/\biniciarme\b/g, 'empezar'],
+  [/\btriciclo\b/g, 'moto de 3 ruedas'],
+  // "Más por campo que por carretera".
+  [
+    /\bmas (?:por |de |para )?(campo|carretera|ciudad|pistas?|autovia|autopista) que (?:por |de |para )?(?:el |la )?(?:campo|carretera|ciudad|pistas?|autovia|autopista)\b/g,
+    'por $1',
+  ],
+  [
     /\b(?:tengo|sumo|con) (\d\d) (?:palos|primaveras|castanas)\b/g,
     'tengo $1 anos',
   ],

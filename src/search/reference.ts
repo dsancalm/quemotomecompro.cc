@@ -20,6 +20,7 @@ import {
   findBrands,
   findModel,
   isOfBrands,
+  type ModelMatch,
   modelKey,
   splitBrand,
 } from './names';
@@ -174,6 +175,8 @@ const YEAR = /^ *(?:del? )?(?:ano )?((?:19|20)\d\d)\b/;
 
 /** Cuánto puede cambiar la cilindrada de una moto parecida. */
 const SIMILAR_SIZE = 0.35;
+/** De una 300 se pasa a una 400 sin cambiar de clase. */
+const SIMILAR_SMALL_SIZE = 0.4;
 
 export interface Reference {
   criteria: Criterion[];
@@ -194,8 +197,8 @@ const isAbout = (value: number | undefined, wanted: number, margin = 0.1) =>
 export function readReference(
   text: string,
   catalog: IndexedBike[],
-  /** Cuántas más se citan como ejemplo de lo mismo. */
-  examples = 0,
+  /** Las demás que se citan como ejemplo de lo mismo. */
+  examples: ModelMatch[] = [],
 ): Reference | undefined {
   // "Tipo NSR o RS 125": la cifra vale para las dos.
   text = text.replace(SHARED_NUMBER, (all, first, second, number) =>
@@ -253,7 +256,7 @@ export function readReference(
     return readReference(
       `${lead.slice(0, first.end)} ${text.slice(model.end)}`,
       catalog,
-      examples + 1,
+      [...examples, model],
     );
   const { like, detail = '', own, replaced } = role?.groups ?? {};
   const introduction = role ? `${lead.slice(0, role.index)} ${detail}` : lead;
@@ -300,7 +303,7 @@ export function readReference(
       )
         break;
       after = after.slice(next.end);
-      examples += 1;
+      examples = [...examples, next];
     }
   const isAlsoValid = !like && OR_SIMILAR.test(after);
   // "Me gusta la Tracer 9, pero la quiero con cardán".
@@ -338,7 +341,12 @@ export function readReference(
     isCriticized ||= isComplaint;
     const wished = wish.exec(after) ?? wish.exec(before);
     // "Tengo una PCX, no muy pesada" no se mide con la PCX.
-    if ((own || replaced) && wished && /\bno muy\b/.test(wished[0])) continue;
+    if (
+      (own || replaced || isAlsoValid) &&
+      wished &&
+      /\bno muy\b/.test(wished[0])
+    )
+      continue;
     if (!isComplaint && !wished) continue;
     after = after.replace(wish, ' | ');
     before = before.replace(wish, ' | ');
@@ -374,7 +382,7 @@ export function readReference(
   }
   for (const [spec, words, adjective] of SAME) {
     const wish = new RegExp(
-      `\\b(?:con |de |que (?:tenga |sea )?)?(?:el |la |los )?(?:mism[oa]s? (?:${words})${adjective ? `|igual de ${adjective}` : ''})\\b(?: o (?<more>mas|mayor|superior)\\b| o (?<less>menos|menor|inferior)\\b)?`,
+      `\\b(?:con |de |que (?:tenga |sea )?)?(?:el |la |los )?(?:mism[oa]s? (?:${words})${adjective ? `|igual de ${adjective}` : ''})\\b(?: o (?<bit>algo mas)\\b| o (?<more>mas|mayor|superior)\\b| o (?<less>menos|menor|inferior)\\b)?`,
     );
     const wished = wish.exec(after) ?? wish.exec(before);
     if (!wished) continue;
@@ -386,15 +394,15 @@ export function readReference(
       unknown.push(`«${specLabel(spec)}» de ${name}`);
       continue;
     }
-    const { more, less } = wished.groups ?? {};
+    const { bit, more, less } = wished.groups ?? {};
     criteria.push(
       within(
         spec,
         {
-          min: less ? 0 : value * (more ? 1 : 1 - ALIKE),
+          min: less || bit ? 0 : value * (more ? 1 : 1 - ALIKE),
           ...(more ? {} : { max: value * (less ? 1 : 1 + ALIKE) }),
         },
-        `${specLabel(spec)} como ${name}: ${more ? 'desde' : less ? 'hasta' : 'unos'} ${formatSpec(spec, specs)}`,
+        `${specLabel(spec)} como ${name}: ${more ? 'desde' : less ? 'hasta' : bit ? 'hasta poco más de' : 'unos'} ${formatSpec(spec, specs)}`,
       ),
     );
   }
@@ -406,7 +414,12 @@ export function readReference(
   const newer =
     /(?<!\bo )\b(?:que sea )?(?:algo )?mas (?:nuev|modern|actual)[ao]?\b/;
   const isNewer = newer.test(`${before} | ${after}`);
-  if (isNewer) {
+  // "Más moderna, de 2015 en adelante": manda el año que se dice.
+  const isDated = /\b(?:19|20)\d\d\b/.test(`${before} | ${after}`);
+  if (isNewer && isDated) {
+    before = before.replace(newer, ' | ');
+    after = after.replace(newer, ' | ');
+  } else if (isNewer) {
     before = before.replace(newer, ' | ');
     after = after.replace(newer, ' | ');
     // De la que ya no se vende, cuenta el último año.
@@ -434,17 +447,17 @@ export function readReference(
 
   const wishes = `${earlier} ${before} ${after} ${others}`;
   // De la moto que se tiene solo se sabe que se quiere cambiar.
+  const isSameKind = !(own || replaced) || isCriticized || isLike || isNewer;
   if (
-    !(own || replaced) ||
-    isCriticized ||
-    isLike ||
-    isNewer ||
-    (isAnother && (replaced || isChanged))
+    isSameKind ||
+    (isAnother && (replaced || isChanged)) ||
+    /^(?:sustitu|reemplaz|renov|jubil)/.test(replaced ?? '')
   ) {
     const isTyped = CATEGORY_WORDS.some(([, words]) =>
       new RegExp(`\\b(?:${words})\\b`).test(wishes),
     );
-    if (bike.category && !isTyped) inherited.push(isOneOf([bike.category]));
+    if (bike.category && !isTyped && isSameKind)
+      inherited.push(isOneOf([bike.category]));
     const { displacementCc: size } = specs;
     if (
       size &&
@@ -456,22 +469,32 @@ export function readReference(
       !(size > 750 && /\ba-?2\b/.test(wishes)) &&
       !(size > 125 && /\ba-?1\b/.test(wishes))
     ) {
-      const biggest = size * (1 + SIMILAR_SIZE) + (isStronger ? 250 : 0);
+      const biggest =
+        size * (1 + (size < 500 ? SIMILAR_SMALL_SIZE : SIMILAR_SIZE)) +
+        (isStronger ? 250 : 0);
       const [min, max] = [size * (1 - SIMILAR_SIZE), biggest].map(
         (value) => Math.round(value / 10) * 10,
       );
+      // "Una naked con más par que la MT-09" no pone techo a la cilindrada.
+      const isOpen = isTyped && Boolean(role?.groups?.than) && !isLike;
       inherited.push(
         within(
           'displacementCc',
-          { min: min ?? size, max: max ?? size },
-          `Cilindrada parecida a la de ${name}: de ${formatNumber(min ?? size)} a ${formatNumber(max ?? size)} cc`,
+          isOpen
+            ? { min: min ?? size }
+            : { min: min ?? size, max: max ?? size },
+          `Cilindrada parecida ${isOpen ? 'o mayor que' : 'a'} la de ${name}: ${
+            isOpen
+              ? `desde ${formatNumber(min ?? size)}`
+              : `de ${formatNumber(min ?? size)} a ${formatNumber(max ?? size)}`
+          } cc`,
         ),
       );
     }
   }
   // "Una clásica tipo Bonneville": la Bonneville también vale.
   const isExample =
-    examples > 0 || /(?:tipo|estilo|plan|rollo)$/.test(like ?? '');
+    examples.length > 0 || /(?:tipo|estilo|plan|rollo)$/.test(like ?? '');
   if (own || !(isAlsoValid || isExample) || isRefused || isChanged)
     criteria.push(
       isNotNamed(
@@ -488,10 +511,11 @@ export function readReference(
     ).test(wishes)
   )
     inherited.push({
-      label: `Modelo: «${model.name}», si puede ser`,
+      label: `Modelo: ${[model, ...examples].map((it) => `«${it.name}»`).join(' o ')}, si puede ser`,
       required: false,
       weight: 1,
-      score: (one) => Number(model.bikes.includes(one)),
+      score: (one) =>
+        Number([model, ...examples].some(({ bikes }) => bikes.includes(one))),
     });
   const rest = `${earlier} ${before} | ${isLike ? after.replace(OR_SIMILAR, ' | ') : after} ${others}`;
   // "Más potente que la Z900 pero más barata que la Super Duke".
@@ -500,7 +524,7 @@ export function readReference(
     criteria: [...criteria, ...(next?.criteria ?? [])],
     inherited: inherited.length ? inherited : (next?.inherited ?? []),
     unknown: [...unknown, ...(next?.unknown ?? [])],
-    count: 1 + examples + (next?.count ?? 0),
+    count: 1 + examples.length + (next?.count ?? 0),
     rest: next?.rest ?? rest,
   };
 }

@@ -167,7 +167,7 @@ const COMMON_WORDS = new Set(
   ),
 );
 
-interface ModelMatch {
+export interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
   /** La primera se llama justo así y es el único modelo que se llama así. */

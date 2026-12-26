@@ -28,7 +28,7 @@ const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
 /** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
-  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
+  /\b(?:no se nada|no (?:lo )?(?:se|tengo|estoy|soy|llego|me (?:importa|decido)|hace falta|necesito|obstante)|sin (?:duda|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:un )?problema|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|solo)\b/;
@@ -78,6 +78,10 @@ export function findUnused(
     (number) =>
       Number(number) >= 10 &&
       !isNumberTold(number, told) &&
+      // La cifra de "Deauville 700", si el nombre ya se ha contado.
+      !(told.match(/«[^»]+(?=»)/g) ?? []).some((name) =>
+        text.includes(`${name.slice(1)} ${number}`),
+      ) &&
       // Los 35 kW o 48 CV del A2, y la cilindrada a la que equivale una eléctrica.
       !(/^(?:35|4[78])$/.test(number) && told.includes('a2')) &&
       !told.includes('equivale'),

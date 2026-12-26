@@ -148,6 +148,41 @@ describe('con otra moto como medida', () => {
     ).toMatchObject({ total: 1 });
   });
 
+  it('«no muy cara» junto a «o algo parecido» no se mide con ella', () => {
+    expect(criteriaFor('z900 o algo parecido, no muy cara')).toEqual([
+      'Tipo: naked',
+      'Cilindrada parecida a la de la Kawasaki Z900: de 620 a 1280 cc',
+      'Modelo: «z900», si puede ser',
+      'Precio bajo',
+    ]);
+  });
+
+  it('pedir más que otra de un tipo que se dice no pone techo a la cilindrada', () => {
+    expect(criteriaFor('naked con más par que la mt07')).toContain(
+      'Cilindrada parecida o mayor que la de la Yamaha MT-07: desde 450 cc',
+    );
+  });
+
+  it('el año que se dice manda sobre «más moderna»', () => {
+    const criteria = criteriaFor('como la z900 pero más moderna, desde 2015');
+    expect(criteria).toContain('Desde 2015');
+    expect(criteria.join()).not.toContain('Más nueva');
+  });
+
+  it('«no pese mucho más» admite un peso parecido', () => {
+    expect(
+      criteriaFor('tengo una mt07, algo más potente que no pese mucho más'),
+    ).toContainEqual(
+      expect.stringContaining('como la Yamaha MT-07: hasta poco más de'),
+    );
+  });
+
+  it('todas las que se ponen de ejemplo valen', () => {
+    expect(criteriaFor('algo tipo z900 o mt07')).toContain(
+      'Modelo: «z900» o «mt07», si puede ser',
+    );
+  });
+
   it('la que se quiere sustituir no se recomienda', () => {
     expect(matching('sustituta para mi mt07')).not.toContain('MT-07');
   });

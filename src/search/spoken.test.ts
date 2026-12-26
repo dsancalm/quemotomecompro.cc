@@ -464,6 +464,12 @@ describe('como lo dice quien no sabe de motos', () => {
       'naked, que no cueste 9 mil pavos',
       ['Precio de tarifa en Países Bajos: hasta 9000 €', 'Tipo: naked'],
     ],
+    [
+      'sin limite de presupuesto: la deportiva mas potente que haya',
+      ['Tipo: deportiva', 'La más potente'],
+    ],
+    ['naked de las antiguas', ['Tipo: naked', 'Hasta 2004']],
+    ['touring, el dinero no es problema', ['Tipo: touring']],
     ['trail, el cardan me da igual', ['Tipo: trail']],
     ['naked, por correa no me importa', ['Tipo: naked']],
     ['naked con mas de 18 litros', ['Depósito: más de 18 l', 'Tipo: naked']],
