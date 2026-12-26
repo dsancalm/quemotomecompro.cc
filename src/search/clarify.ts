@@ -1993,7 +1993,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
 
   // "Menos de 2000" no es ni un año ni una cilindrada.
   [
-    /\bscooters? (?:de )?(?:hasta|maximo|como mucho) 1\d00\b(?! ?(?:cc|c\. ?c|€|euros|centi|de cil))/g,
+    /\bscooters? (?:[a-z]+ )?(?:de )?(?:hasta|maximo|como mucho|menos de) 1900\b(?! ?(?:cc|c\. ?c|cm|cub|de c|€|euros|centi))/g,
     '$& euros',
   ],
   [

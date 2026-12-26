@@ -275,15 +275,15 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // Los años de la moto que ya se tiene.
   [
-    /(?<=\b(?:tengo una|la mia|mi moto)(?: (?!(?:y|mi|con|para)\b)[a-z\d-]+){0,3}),?(?: (?:que|y|ya))* tiene (?:ya )?(?:\d|1[0-4]) anos\b(?! de)/g,
+    /(?<=\b(?:tengo una(?= (?:[a-z]+ )?[a-z-]*\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para)\b)[a-z\d-]+){0,3}),?(?: (?:que|y|ya))* tiene (?:ya )?(?:\d|1[0-4]) anos\b(?! de)/g,
     '',
   ],
-  [/(?<=\b(?:velocidad|ritmo)) (?:de )?crucero\b/g, ''],
   [
-    /\bcontrol (?:de )?velocidad(?: (?:de )?crucero)?\b|\bcrucero adaptativo\b|\bcruise control\b/g,
+    /\bcontrol (?:de )?velocidad(?: (?:de )?crucero)?\b|\bcrucero (?:adaptativo|automatico)\b|\bmodo crucero\b|\bcruise control\b/g,
     'control de crucero',
   ],
-  [/(?<!\b(?:de|control|velocidad|ritmo|marcha) )\bcrucer[oa]s?\b/g, 'custom'],
+  [/(?<=\b(?:velocidad|ritmo)) crucero\b/g, ' de crucero'],
+  [/(?<!\b(?:de|control) )\bcrucer[oa]s?\b/g, 'custom'],
   [
     /\b(?:del|con el|en el) (?:mismo )?(?:estilo|rollo|corte) de (?=(?:la|una) )/g,
     'como ',

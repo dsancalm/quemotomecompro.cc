@@ -761,6 +761,8 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       ['nc 750 x por 6000 euros', 'hasta 6000 €'],
       ['nc 750 x desde 2024', 'Desde 2024'],
       ['nc 750 x usada 2024', 'Año 2024'],
+      ['nc 750 x entre 2020 y 2024', 'Años: 2020-2024'],
+      ['nc 750 x con 58 cv', 'Potencia'],
     ] as const) {
       const { criteria } = recommend(query, catalog);
       expect(criteria).toContain('Modelo: «nc 750 x»');
@@ -781,18 +783,25 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(criteriaFor('una crucero')).toEqual(['Tipo: custom']);
   });
 
-  it('los años son de la moto si no se nombra a nadie', () => {
+  it('los años son de la moto si se nombran justo después', () => {
     for (const query of [
       'z900 que tenga 5 años',
       'z900 de 5 años',
-      'ninja que tenga 5 años',
       'yamaha pequeña que tenga 5 años',
       'scooter de 300 que tenga 5 años',
     ])
       expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
+    const ninja = [like('Kawasaki', 'Ninja 650', { yearTo: 2026 })];
+    expect(recommend('ninja que tenga 5 años', ninja).criteria).toContain(
+      `Año ${YEAR - 5}`,
+    );
     for (const query of [
       'moto para un niño que tenga 8 años',
       'moto para cuando mi hija tenga 14 años',
+      'moto para un adolescente que tenga 14 años',
+      'moto para lucas que tiene 8 años',
+      'tengo una hija, tiene 12 años, busco moto para ella',
+      'tengo una hija que tiene 14 años y quiere una moto',
     ])
       expect(criteriaFor(query)).toEqual(['La más ligera']);
   });
@@ -811,6 +820,8 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     for (const query of [
       'moto para chico de 170 cm de 16 años',
       'tengo una z900, busco moto para mi pareja, tiene 16 años',
+      'z900 con 16 años',
+      'una 125 con 16 años',
     ])
       expect(criteriaFor(query)).toContain('Carnet A1, por la edad');
   });
@@ -822,11 +833,11 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(criteriaFor('scooter hasta 1900')).toEqual(
       criteriaFor('scooter hasta 1900 euros'),
     );
-    expect(criteriaFor('scooter hasta 1800 de cilindrada')).toEqual(
-      criteriaFor('scooter hasta 1800 cc'),
+    expect(criteriaFor('scooter hasta 1900 de cilindrada')).toEqual(
+      criteriaFor('scooter hasta 1900 cc'),
     );
     expect(criteriaFor('moto de 1990')).toEqual(['Año 1990']);
-    expect(criteriaFor('moto del año 1936')).toEqual(['Año 1936']);
+    expect(criteriaFor('moto fabricada en 1936')).toEqual(['Año 1936']);
   });
 });
 

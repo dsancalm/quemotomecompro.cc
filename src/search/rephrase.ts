@@ -1,5 +1,6 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
+import { isFiller } from './filler';
 import { brandPattern, brandsIn, isModelWord } from './names';
 import { REJECTED_AFTER } from './reader';
 import { CATEGORY_WORDS } from './vocabulary';
@@ -19,9 +20,40 @@ const PERSONAL_AGE = new RegExp(
   'g',
 );
 
-/** Si antes se nombra a alguien, los años son suyos. */
-const SOMEONE =
-  '\\b(?:personas?|alguien|quien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|marido|pareja|ti[oa]s?|hij[oa]s?|niet[oa]s?|sobrin[oa]s?|herman[oa]s?|prim[oa]s?|ahijad[oa]s?|cunad[oa]s?|suegr[oa]s?|padres?|madres?|abuel[oa]s?|novi[oa]s?|amig[oa]s?|colegas?|companer[oa]s?|nin[oa]s?|cri[oa]s?|nen[oa]s?|nan[oa]s?|peques?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?|uno|yo|cuando|para mis?)\\b[^|]*';
+/** "Z900 que tenga 5 años": solo si justo antes va una moto; si no, puede ser la edad de cualquiera. */
+const datedByBike =
+  (catalog: IndexedBike[]) =>
+  (text: string): string => {
+    const brand = new RegExp(brandsIn(catalog).map(brandPattern).join('|'));
+    const isName = (word: string) =>
+      /[a-z]/.test(word) &&
+      !/^(?:cm|kg|kilos|euros)$/.test(word) &&
+      !isFiller(word) &&
+      (/\d/.test(word) || brand.test(word) || isModelWord(word, catalog));
+    const words = (before: string) => before.match(/[a-z\d]+/g) ?? [];
+    return text.replace(
+      /\b(que tenga|que tiene|de|con)(?: unos)? (\d|1[0-4]) anos\b(?! (?:de|(?:con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia)|conduciendo|montando)\b)/g,
+      (all, link: string, age: string, at: number) => {
+        const before = text.slice(0, at).trimEnd();
+        const made = `| de ${THIS_YEAR - Number(age)}`;
+        if (!link.startsWith('que')) {
+          const [name = '', ...rest] = words(
+            before.replace(/^(?:(?:busco|quiero|una?) )+/, ''),
+          );
+          return isName(name) && rest.length < 3 && !rest.includes('para')
+            ? made
+            : all;
+        }
+        const isMeasure =
+          /\b(?:50|125|(?:[2-9]\d\d|\d{4})(?: ?(?:kg|kilos|euros|€))?)$|\b\d+ ?(?:cc|cv|caballos)$/.test(
+            before,
+          );
+        if (!isMeasure && !words(before).slice(-2).some(isName)) return all;
+        // La que ya se tiene no es la que se busca.
+        return /\btengo una? [^|,;]*$/.test(before) ? '' : made;
+      },
+    );
+  };
 
 /** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
 const datedByAge = (text: string) =>
@@ -47,18 +79,6 @@ const datedByAge = (text: string) =>
     .replace(
       /\b(?:tenga|con|de(?: hace)?) (?:mas de|desde) (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|moto|conduciendo|montando)\b)/g,
       (_, age) => `| hasta ${THIS_YEAR - age}`,
-    )
-    // Sin nombrar a nadie, los años son de la moto.
-    .replace(
-      new RegExp(
-        `(?<!${SOMEONE})\\bque (?:tenga|tiene(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|licencia|permiso|experiencia|garantia|conduciendo|montando)\\b)`,
-        'g',
-      ),
-      'de hace $1 anos',
-    )
-    .replace(
-      /^((?:(?:busco|quiero|una?) )*[a-z]{1,4}[ -]?\d{2,4}[a-z]*) (?:de|con)(?: unos)? (\d\d?) anos(?= *(?:$|[,.;]))(?<!^(?:de|con|mido|peso|a) ?\d.*)/g,
-      '$1 de hace $2 anos',
     )
     // "Una naked de 10 años".
     .replace(
@@ -289,6 +309,7 @@ const rejectOutgrown = (text: string, brands: string) =>
 /** Reescribe el texto para que cada regla se pueda leer por separado. */
 export function rephrase(text: string, catalog: IndexedBike[]): string {
   const steps = [
+    datedByBike(catalog),
     datedByAge,
     withoutOtherNumbers,
     spellOutDisplacement,
