@@ -15,7 +15,8 @@
     "typecheck": "astro check",
     "test": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "catalog": "node pipeline/fetch.ts && node pipeline/build.ts && node pipeline/fetch-photos.ts && node pipeline/build.ts && node pipeline/fetch-seats.ts && node pipeline/build.ts",
+    "catalog": "npm run catalog:data && node pipeline/fetch-photos.ts && node pipeline/build.ts",
+    "catalog:data": "node pipeline/fetch.ts && node pipeline/build.ts && node pipeline/fetch-seats.ts && node pipeline/build.ts",
     "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react;react;react-dom;scheduler;tailwindcss' --json | node scripts/notices.ts"
   },
   "dependencies": {

@@ -3,9 +3,9 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   test: {
-    include: ['{src,pipeline}/**/*.test.{ts,tsx}'],
+    include: ['{src,pipeline,scripts}/**/*.test.{ts,tsx}'],
     coverage: {
-      include: ['{src,pipeline}/**/*.{ts,tsx}'],
+      include: ['{src,pipeline}/**/*.{ts,tsx}', 'scripts/next-version.ts'],
       // Los puntos de entrada solo encadenan módulos que sí tienen tests.
       exclude: [
         'src/pages/**',
