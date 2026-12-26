@@ -6,14 +6,23 @@ import Illustration from '~/components/Illustration.astro';
 import License from '~/components/License.astro';
 import Base from '~/layouts/Base.astro';
 
-export const getStaticPaths = () =>
-  catalog.map((bike) => ({ params: { id: bike.id }, props: { bike } }));
+export const getStaticPaths = () => {
+  const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.file);
+  return catalog.map((bike) => ({
+    params: { id: bike.id },
+    props: {
+      bike,
+      isSharedPhoto: (photoUses.get(bike.photo?.file)?.length ?? 0) > 1,
+    },
+  }));
+};
 
 interface Props {
   bike: Bike;
+  isSharedPhoto: boolean;
 }
 
-const { bike } = Astro.props;
+const { bike, isSharedPhoto } = Astro.props;
 const name = `${bike.brand} ${bike.model}`;
 const photoUrl =
   bike.photo && `${import.meta.env.BASE_URL}photos/${bike.photo.file}`;
@@ -36,6 +45,7 @@ const specs = SPEC_KEYS.flatMap((key) => {
         <img src={photoUrl} alt={name} class="aspect-3/2 w-full object-contain">
         <figcaption class="text-sm text-zinc-400">
           <a href={bike.photo.sourceUrl} class="underline">Foto</a> de {bike.photo.author}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).
+          {isSharedPhoto && ' Puede ser de otra generación del modelo.'}
         </figcaption>
       </figure>
     ) : (
