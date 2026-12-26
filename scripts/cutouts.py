@@ -2,8 +2,9 @@
 
     uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp …
 
-Hay que mirar el resultado a ojo. Si un recorte sale mal, se recupera la foto con
-`git checkout` y se deja su nombre con `null` en el JSON: la web la enseña con su fondo.
+Las fotos nuevas se añaden antes con `git add`, porque el recorte se guarda encima. Hay
+que mirarlo a ojo: si sale mal, se recupera la foto con `git checkout` y se deja su
+nombre con `null` en el JSON, y la web la enseña con su fondo.
 """
 
 import json

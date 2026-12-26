@@ -42,7 +42,10 @@ test('las flechas pasean por los años', async ({ page, isMobile }) => {
   await expect(seventh).not.toBeInViewport();
   const next = page.getByRole('button', { name: 'Motos siguientes' });
   await next.click();
-  await page.waitForTimeout(600);
+  // Pulsada a medio camino, el segundo paso se quedaría corto.
+  await expect(page.locator('.walk .tile').nth(4)).toBeInViewport({
+    ratio: 0.9,
+  });
   await next.click();
   await expect(seventh).toBeInViewport();
 });

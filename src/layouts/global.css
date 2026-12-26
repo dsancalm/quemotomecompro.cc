@@ -722,6 +722,7 @@
 /* Al reordenar, cada hueco sigue en su sitio y la moto nueva barre a la que había: viajando, dejaban su color vacío y cruzaban por encima de los textos. */
 :root:active-view-transition-type(order) .ranked {
   .shot {
+    /* biome-ignore lint/complexity/noImportantStyles: el nombre va escrito en cada foto, y una regla normal no lo quita. */
     view-transition-name: none !important;
   }
 

@@ -89,6 +89,8 @@ describe('Finder', () => {
         }),
     );
     search('naked');
+    // Hasta aquí la búsqueda ni siquiera espera al catálogo.
+    await screen.findByText('Buscando…');
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
     respond(Response.json(toColumns(testBikes)));
@@ -295,20 +297,8 @@ describe('Finder', () => {
     );
   });
 
-  it('las motos que llegan de la barra solo dejan de entrar rodando esa vez', async () => {
+  it('abre sin recargar la comparativa de la barra, y solo esa vez las motos no entran rodando', async () => {
     const { dataset } = document.documentElement;
-    start();
-    const detail =
-      '/?q=z900 vs cb650r&id=kawasaki-z900-2025&id=honda-cb650r-2019';
-    dispatchEvent(new CustomEvent('versus', { detail, cancelable: true }));
-    await screen.findByRole('list', { name: 'Motos comparadas' });
-    expect(dataset.flown).toBe('');
-    search('kawasaki');
-    await screen.findByRole('list', { name: 'Motos recomendadas' });
-    expect(dataset.flown).toBeUndefined();
-  });
-
-  it('abre la comparativa que pide la barra sin salir de la página', async () => {
     start();
     const isFree = dispatchEvent(
       new CustomEvent('versus', {
@@ -320,6 +310,10 @@ describe('Finder', () => {
     expect(isFree).toBe(false);
     await screen.findByRole('list', { name: 'Motos comparadas' });
     expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
+    expect(dataset.flown).toBe('');
+    search('kawasaki');
+    await screen.findByRole('list', { name: 'Motos recomendadas' });
+    expect(dataset.flown).toBeUndefined();
   });
 
   it('ordena por consumo y deja al final las que no tienen el dato', async () => {
