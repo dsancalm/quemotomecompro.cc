@@ -266,7 +266,7 @@ export function readReference(
     /\bme (?:gusta|encanta) *$/.test(lead.replace(/ (?:la|el)$/, '')) ||
     /^ *me (?:gusta|encanta)\b/.test(after);
   const isAlternative =
-    isLiked && /^[^.;|]*\bpero (?!(?:no )?(?:la|el) [a-z]*\d)/.test(after);
+    isLiked && /^[^.;|]*\bpero (?!\||(?:no )?(?:la|el) [a-z]*\d)/.test(after);
   const isLike = Boolean(like) || isAlsoValid || isAlternative;
   const isContrasted =
     role || isLike || /^ *,?(?:[^,.;|]*,)? *pero\b/.test(after);

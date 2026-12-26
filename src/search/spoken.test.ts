@@ -253,6 +253,18 @@ describe('ningún dato se pierde ni cambia por el camino', () => {
     expect(criteria).toContain('Peso en orden de marcha: menos de 200 kg');
   });
 
+  it('el punto de «1,60» no parte lo que se desea', () => {
+    expect(
+      recommend('naked, a ser posible para una persona de 1,60').criteria,
+    ).toContain('Estatura de 1,60 m: asiento hasta 780 mm, si puede ser');
+  });
+
+  it('una cilindrada tras la de referencia no es otra moto que comparar', () => {
+    expect(recommend('mas ligera que la z900 y de 500 cc').criteria).toContain(
+      'Cilindrada: de 450 a 550 cc',
+    );
+  });
+
   it('un modelo «a ser posible» se busca', () => {
     expect(
       recommend('una moto, a ser posible la z900').candidates[0]?.bike.model,
@@ -382,5 +394,59 @@ describe('la moto que ya se tiene', () => {
     ['tuve una z900, y 125cc', ['Cilindrada: de 113 a 138 cc']],
   ])('«%s» ni se compara ni sirve de medida', (query, criteria) => {
     expect(recommend(query).criteria).toEqual(criteria);
+  });
+});
+
+describe('como lo dice quien no sabe de motos', () => {
+  it.each([
+    ['custom para mi marido por su 50 cumpleaños', ['Tipo: custom']],
+    [
+      'que no sea ni muy alta ni muy pesada',
+      ['Ligera', 'Asiento bajo', 'Peso contenido'],
+    ],
+    [
+      'no quiero gastar mucho en gasolina ni que me cueste mas de 5000',
+      ['Precio de tarifa en Países Bajos: hasta 5000 €', 'Consumo bajo'],
+    ],
+    ['que no cueste un dineral', ['Precio bajo']],
+    ['me gustan las que parecen antiguas', ['Tipo: clásica']],
+    ['con el a2 pero que no corra mucho', ['Carnet A2', 'Potencia tranquila']],
+    [
+      'honda 125 marchas',
+      [
+        'Marca: Honda',
+        'Con marchas: que no sea scooter',
+        'Cilindrada: de 113 a 138 cc',
+      ],
+    ],
+  ])('«%s»', (query, criteria) => {
+    expect([...recommend(query).criteria].sort()).toEqual([...criteria].sort());
+  });
+
+  it('la 125 que se deja atrás no es la que se busca', () => {
+    expect(
+      recommend('moto grande despues de años con una 125').criteria.join(),
+    ).not.toContain('113');
+  });
+
+  it('dudar de la moto que gusta no la descarta', () => {
+    expect(
+      recommend('me gusta la mt07 pero no se si es mucha moto').candidates[0]
+        ?.bike.model,
+    ).toBe('MT-07');
+  });
+
+  it('la que se quiere quitar no se recomienda', () => {
+    expect(
+      recommend(
+        'quiero quitarme la z900 y busco algo mas ligero',
+      ).candidates.map(({ bike }) => bike.model),
+    ).not.toContain('Z900');
+  });
+
+  it('si las dos cumplen lo que se pide, lo dice', () => {
+    expect(
+      compare('mt-07 vs z900 de menos de 230 kg').summary.join(' '),
+    ).toContain('Las dos cumplen «Peso en orden de marcha: menos de 230 kg».');
   });
 });

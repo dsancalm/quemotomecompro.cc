@@ -54,6 +54,8 @@ const MEASURES = new RegExp(
     `(?:\\b(?:entre|de) (?!${YEAR} )\\d[\\d.]*(?: ?(?:cc|${UNIT}))? (?:y|a) |\\b\\d+-)\\d[\\d.]* ?(?:cc\\b|${UNIT})`,
     '\\b(?:desde|hasta|(?:mas|menos) de|maximo|minimo) \\d+ ?cc\\b|\\bentre \\d{3,4} y \\d{3,4}\\b',
     `(?:\\b(?:deposito|autonomia|asiento|sillin|pese|haga) (?:de |a )?)?${limited(`\\b\\d+(?:\\.\\d+)? ?${UNIT}`)}`,
+    // "Más ligera que la Z900 y de 500 cc".
+    '(?<=(?: y|,) )de \\d+ ?cc\\b',
     '(?:\\b(?:no|limitables?) (?:[a-z]+ ){0,4})?\\ba[12]\\b',
   ].join('|'),
   'g',

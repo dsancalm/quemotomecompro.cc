@@ -47,6 +47,8 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
+export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
+
 type Rule = [pattern: string, criteria: Criterion[]];
 
 /** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
@@ -135,7 +137,7 @@ export const RULES: Rule[] = [
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
   // La única pista del catálogo: los scooters no llevan marchas.
   [
-    '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|\\bcambio manual\\b',
+    '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|(?<=\\b\\d{3} )marchas\\b|\\bcambio manual\\b',
     [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
   ],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
@@ -184,7 +186,7 @@ export const RULES: Rule[] = [
   ],
   [
     '\\b(?:no muy|poco) (?:potente|rapid[ao])s?\\b|\\bpoca potencia\\b|\\b(?:no|sin) (?:[a-z]+ ){0,3}(?:mucha|tanta|demasiada) potencia\\b|\\bno corra mucho\\b|\\btranquil(?:it)?[ao]s?\\b|\\bsuavecit[ao]s?\\b|\\bsuav(?:es?|it[ao]s?)\\b',
-    [prefer('powerKw', 15, 90, 'Potencia tranquila')],
+    [calm],
   ],
   [
     '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b',

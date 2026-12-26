@@ -146,7 +146,12 @@ function tryCompare(
   const comparison = compare(compared);
   // Los nombres que no se encuentran ya tienen su propio aviso.
   const ignored = request.ignored.filter(
-    (words) => !unknown.some((name) => name.includes(words)),
+    (words) =>
+      !unknown.some((name) => name.includes(words)) &&
+      // La tabla ya lo enseña.
+      !/^(?:consumo|peso|potencia|precio|asiento|altura|par|autonomia)$/.test(
+        words,
+      ),
   );
   if (criteria.length && compared.length > 1)
     // Lo que se pregunta se contesta antes que las cifras.

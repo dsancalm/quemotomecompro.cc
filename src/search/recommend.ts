@@ -316,7 +316,19 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const winning = [...new Set(bests)];
   const verdicts = winning.map((best) => {
     const items = known.filter((_, i) => bests[i] === best);
-    if (!best) return `Para ${list(items)} no hay una que destaque.`;
+    if (!best) {
+      const met = items.filter(
+        ({ required, score }) =>
+          required && bikes.every((bike) => score(bike) === 1),
+      );
+      const even = items.filter((item) => !met.includes(item));
+      return [
+        ...(met.length
+          ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
+          : []),
+        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
+      ].join(' ');
+    }
     const names = best
       .split(',')
       .flatMap((index) => bikes[Number(index)] ?? [])
@@ -379,7 +391,11 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
       ({ bike }) => guess?.score(bike) !== undefined,
     ).length;
     if (guess && isGuessed)
-      guessed.push(`${gap(isGuessed)} (por ${guess.basis})`);
+      guessed.push(
+        required && missing.length > isGuessed
+          ? `${gap(missing.length)} (en ${isGuessed} me guío por ${guess.basis})`
+          : `${gap(isGuessed)} (por ${guess.basis})`,
+      );
     if (missing.length > isGuessed && !required && !isExtreme)
       unknown.push(gap(missing.length - isGuessed));
   }

@@ -74,6 +74,42 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\bsin que sea\b/g, ', que no sea'],
   [/\bsin prisas?\b/g, ', '],
   [/\bautonomia grande\b/g, 'mucha autonomia'],
+  [/\b(?:(?:por|para) (?:su|mi|el) )?\d+ cumpleanos\b/g, ', '],
+  // "Después de años con una 125" habla de la de antes.
+  [
+    /\b(?:despues de|tras) (?:[a-z]+ ){0,3}con (?:una?|la|mi) (?=[a-z\d])/g,
+    ', vengo de una ',
+  ],
+  [/\b(?:quitarme|deshacerme de|librarme de) (?=(?:la|mi)\b)/g, 'vender '],
+  [/\b(quiero|busco|toca|voy a) vender (?=(?:la|mi)\b)/g, 'vendo '],
+  [/\b([346]) en linea\b/g, '$1 cilindros en linea'],
+  [
+    /\bno (?:(?:que )?sea|quiero) ni (?=(?:muy|tan|demasiado)\b)(?!muy (?:grande|pequena) ni)/g,
+    'no ',
+  ],
+  [/ ni (?=(?:muy|tan|demasiado) (?!grande|pequen)[a-z])/g, ', no '],
+  [
+    /\bno (?:quiero )?(?:gastar|gaste) (?:mucho|demasiado|tanto) en (?:gasolina|combustible|gasofa)\b,?/g,
+    'bajo consumo, ',
+  ],
+  [
+    /\b(?:cueste|valga|gastar(?:me)?|dejarme) (?:un (?:dineral|rinon|riñon|ojo(?: de la cara)?|pastizal)|una (?:pasta|fortuna|millonada))\b/g,
+    'cueste mucho',
+  ],
+  [
+    /\bparec(?:e|en|ida|idas) (?:a las )?(?:muy )?antiguas?\b|\bcon pinta (?:de )?antigua\b/g,
+    'clasica',
+  ],
+  [/\bno llega (?:bien )?al suelo\b|\bpiernas cortas\b/g, 'llegar al suelo'],
+  [
+    /\bno (?:quiero (?:una )?(?:moto )?que )?corra (?=quiero|busco|prefiero)/g,
+    'no corra mucho, ',
+  ],
+  [
+    /\b(?:que )?no sea (?:una? )?(?:burra|tanque|mastodonte|trasto|mamotreto|armatoste|muy gord[ao])\b/g,
+    'no pese mucho',
+  ],
+  [/\bno sea (?:muy )?enorme\b/g, 'no sea muy grande'],
   [
     /\b(?:de )?(?:los |anos )+(?:19)?80 (?:o|y) (?:los )?(?:19)?90\b/g,
     ', entre 1980 y 1999',
@@ -703,7 +739,7 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   // "Que no pese ni gaste mucho", "ni muy cara ni pesada".
   [
     new RegExp(
-      `\\b(?:no|ni|sin)(?: (?:quiero|que|me))* ${VERBS}(?: (?:mucho|demasiado|tanto)\\b|(?= *(?:[,.;|]|$|ni (?!\\d))))`,
+      `\\b(?:no|ni|sin)(?: (?:quiero|que|me))* ${VERBS}(?: (?:mucho|demasiado|tanto)\\b|(?= *(?:[,.;|]|$|(?:y|pero)\\b|ni (?!\\d))))`,
       'g',
     ),
     'no $1 mucho',
