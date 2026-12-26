@@ -1,5 +1,5 @@
+import { fullName, yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
-import { fullName, yearRange } from '~/search/names';
 
 interface Props {
   result: Comparison;

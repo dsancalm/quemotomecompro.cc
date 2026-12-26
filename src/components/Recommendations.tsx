@@ -1,4 +1,4 @@
-import { fullName, yearRange } from '~/search/names';
+import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
 
 interface Props {

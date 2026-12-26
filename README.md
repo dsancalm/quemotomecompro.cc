@@ -43,8 +43,9 @@ Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa ma
 
 `answer()`, en `src/search/answer.ts`, recibe el texto y el catálogo y decide qué responder:
 
-- **Comparativa:** `mentions.ts` localiza las motos citadas y `compare.ts` monta la tabla y el resumen.
-- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. Las palabras que se reconocen están en `vocabulary.ts`; las cantidades, en `interpret.ts`; y la estatura, en `rider.ts`.
+- **Comparativa:** `mentions.ts` localiza las motos citadas con `names.ts` y `compare.ts` monta la tabla y el resumen.
+- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. Las palabras que se reconocen están en `vocabulary.ts`; las cantidades, en `quantities.ts`; la estatura, en `rider.ts`; y las frases que se reescriben antes de leerlas, en `rephrase.ts`.
+- **Erratas:** `typos.ts` corrige las marcas, los modelos conocidos y las palabras clave mal escritas, y la respuesta dice cómo los ha leído.
 
 ### Publicación
 

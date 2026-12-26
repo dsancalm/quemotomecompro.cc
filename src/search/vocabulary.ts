@@ -1,4 +1,5 @@
 import type { Category } from '~/catalog/schema';
+import { THIS_YEAR } from './bikes';
 import {
   type Criterion,
   equals,
@@ -11,7 +12,6 @@ import {
   suits,
   within,
 } from './criteria';
-import { THIS_YEAR } from './names';
 
 // 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre,
 // y 'classic' antes que 'naked' porque una "naked retro" es una clásica.
@@ -19,10 +19,10 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['sport-touring', 'sport[ -]?(?:touring|turismo)|turismo deportiv[oa]'],
   [
     'classic',
-    '(?:nakeds? )?(?:clasicas?|(?:neo-?)?retro|cafe racers?|scramblers?|vintage)(?: nakeds?)?',
+    '(?:nakeds? )?(?:clasic[oa]s?|(?:neo-?)?retro|cafe racers?|scramblers?|vintage)(?: nakeds?)?',
   ],
   ['naked', 'na[kq]u?(?:eds?|es)|desnudas?|roadsters?'],
-  ['sport', 'deporti[vb]as?|superbikes?|supersport|carenadas?'],
+  ['sport', 'deporti[vb][oa]s?|superbikes?|supersport|carenadas?'],
   ['touring', '(?:gran )?touring|gran turismo|turisticas?'],
   [
     'adventure',
@@ -97,7 +97,7 @@ export const RULES: Rule[] = [
   ],
   ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
-    '\\b(?:monocilindric[ao]s?|(?:un|1) (?:solo )?cilindro)\\b',
+    '\\b(?:monocilindric[ao]s?|(?:un|1|solo) cilindro)\\b',
     [equals('cylinders', 1, 'Un cilindro')],
   ],
   [
@@ -126,15 +126,15 @@ export const RULES: Rule[] = [
   ['\\bcadena\\b', [equals('finalDrive', 'chain', 'Transmisión por cadena')]],
   ['\\bcorrea\\b', [equals('finalDrive', 'belt', 'Transmisión por correa')]],
   [
-    '\\bconsum[a-z]* muy (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\b(?:la )?que menos (?:gast|consum)[a-z]*',
+    '\\bconsum[a-z]* mu[iy] (?:bajo|poco|reducido)|\\bmuy (?:bajo|poco) consumo|\\b(?:gaste|consuma) muy poco|\\bminimo consumo|\\bque menos (?:gast|consum)[a-z]*',
     [prefer('consumptionL100Km', 2, 7, 'Consumo muy bajo', 5)],
   ],
   [
-    '\\b(?:no|sin) (?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
+    '\\b(?:no|sin) (?:quiero )?(?:gast|consum)[a-z]* (?:mucho|mucha|demasiad[oa])(?: (?:en )?gasolina)?|\\bconsumo (?:bajo|reducido|contenido|minimo)|\\b(?:bajo|poco) consumo|\\b(?:gast|consum)[a-z]* (?:poco|poca|menos)(?: gasolina)?|\\bahorr[a-z]*(?: en)?(?: gasolina)?|\\beconomica de (?:consumo|gasolina)|\\bmecher[oa]\\b',
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:pese mucho|(?:(?:quiero|sea|una?|moto|muy|demasiado) )*pesada)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bpese poco\\b|\\bmotos? pequenas?\\b|\\bno (?:(?:quiero|que|sea|una?|moto|muy|demasiado|tan) )*(?:pese mucho|pesada)\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
@@ -151,7 +151,7 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\b(?:mi |de )?primera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b',
+    '\\bprincipiantes?\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempezar\\b|\\bsin experiencia\\b|\\b(?:soy )?nuev[oa] en (?:esto|las? motos?|el mundo)\\b',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -162,7 +162,7 @@ export const RULES: Rule[] = [
     [prefer('priceEur', 2000, 15000, 'Precio bajo')],
   ],
   [
-    '\\bnuev[ao]s?\\b|\\bmodern[ao]s?\\b|\\bactual(?:es)?\\b',
+    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bactual(?:es)?\\b',
     [
       madeBetween(
         { min: THIS_YEAR - 1 },
@@ -189,7 +189,7 @@ export const RULES: Rule[] = [
     [within('displacementCc', { max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a )?diario\\b',
+    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?al? (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\bdiario\\b',
     [
       suits('Ciudad', {
         scooter: 1,
@@ -276,6 +276,8 @@ export const RULES: Rule[] = [
 ];
 
 export const UNSUPPORTED: [string, string][] = [
+  // Lo pone `rephrase` en lugar de "como la mt07".
+  ['\\bparecido\\b', 'el parecido con otra moto'],
   ['\\bfiab[a-z]*\\b|\\baver[a-z]*\\b', 'la fiabilidad'],
   ['\\bcomod[a-z]*\\b|\\bconfort[a-z]*\\b', 'la comodidad'],
   [

@@ -1,16 +1,7 @@
 import type { IndexedBike } from '~/catalog/schema';
+import { demandFor } from './bikes';
+import { isFiller } from './filler';
 import { atoms } from './text';
-
-export const fullName = (bike: IndexedBike) => `${bike.brand} ${bike.model}`;
-
-export const yearRange = ({ yearFrom, yearTo }: IndexedBike) =>
-  yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
-
-export const THIS_YEAR = new Date().getFullYear();
-
-/** Matriculaciones, que cuentan la mitad a los 7 años de dejar de venderse: una de 1995 ya casi no se encuentra. */
-export const demandFor = ({ registrations = 0, yearTo }: IndexedBike) =>
-  registrations / (1 + ((THIS_YEAR - yearTo) / 7) ** 2);
 
 interface Name {
   text: string;
@@ -18,10 +9,10 @@ interface Name {
   edges: Set<number>;
 }
 
-const names = new WeakMap<IndexedBike, Name>();
+const nameCache = new WeakMap<IndexedBike, Name>();
 
 function nameOf(bike: IndexedBike): Name {
-  const cached = names.get(bike);
+  const cached = nameCache.get(bike);
   if (cached) return cached;
   let text = '';
   const edges = new Set([0]);
@@ -30,7 +21,7 @@ function nameOf(bike: IndexedBike): Name {
     edges.add(text.length);
   }
   const name = { text, edges };
-  names.set(bike, name);
+  nameCache.set(bike, name);
   return name;
 }
 
@@ -134,21 +125,6 @@ export const findBrands = (text: string, catalog: IndexedBike[]): string[] =>
     .brands.filter(([, pattern]) => pattern.test(text))
     .map(([brand]) => brand);
 
-const FILLER = new Set(
-  `a acabo actual al alcance algo alguien algun alguna alguno altura ano anos asiento aunque bien
-  buena buenas bueno busca busco cada carnet chica chico como comprar comprarme compro con
-  conducir consuma cual cualquier cuesta cueste da de del desde dia diario diarios dias domingos
-  dos duda dudo e el ella en entre es esta este estilo esto estoy euros favor gasta gastar gaste
-  gracias gran grande gusta gustaria hace hacer haga hago hasta hija hijo hola hombre kilometros
-  la las le llegue llevar lo los marca marido mas matriculada maxima maximo mayor me mejor menos
-  mi mide mido minima minimo mis moto motor motos mucha mucho mujer muy necesito ni no novia novio
-  o otra pa para parezca pequena pero persona pese peso poco por porque potencia prefiero
-  presupuesto pueda puede puedo que quiere quiero quisiera recomiendas sacar saque se sea sean ser
-  si sin sobre solo soy su sus tambien tan tener tenga tengo tia tiene tio tipo toda todas todo
-  todos trabajar tu u un una unas uno unos usar uso vale valga velocidad ver versus vs wena y ya
-  yo`.split(/\s+/),
-);
-
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
   `abs adventure alto aventura base bike black california centro chopper city classic cosa cross
@@ -157,12 +133,10 @@ const COMMON_WORDS = new Set(
   terra tour touring track trail trial two white`.split(/\s+/),
 );
 
-export const isFiller = (text: string) =>
-  (text.match(/[a-z\d]+/g) ?? []).every((word) => FILLER.has(word));
-
 interface ModelMatch {
   /** De la más a la menos probable. */
   bikes: IndexedBike[];
+  /** La primera se llama justo así. */
   isExact: boolean;
   /** El nombre tal como se ha escrito. */
   name: string;
@@ -192,6 +166,14 @@ export function findModel(
   const isDistinctive = (word: string) =>
     hasBrand || (word.length > (isAlone ? 1 : 2) && !COMMON_WORDS.has(word));
 
+  // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
+  const isPartOfOther = (start: number) => {
+    const previous = words[start - 1] ?? '|';
+    return (
+      previous !== '|' && !isFiller(previous) && !COMMON_WORDS.has(previous)
+    );
+  };
+
   const search = (wanted: string, onlyExact: boolean): IndexedBike[] => {
     const isNumber = /^\d+$/.test(wanted);
     const canBeName = isNumber
@@ -209,18 +191,21 @@ export function findModel(
     for (let start = 0; start + length <= words.length; start++) {
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
+      if (numbers && /^\d+$/.test(span.join('')) && isPartOfOther(start))
+        continue;
       // "Zontes 125 U" es un nombre; "una 125", no.
       const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
       for (const wanted of isPadded ? [joined(span)] : spellings(span)) {
-        const bikes = search(wanted, isPadded || wanted.length === 1);
-        if (!bikes.length) continue;
+        const bikes = search(wanted, isPadded || wanted.length === 1).sort(
+          (a, b) =>
+            likelihood(b, wanted) - likelihood(a, wanted) ||
+            Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)),
+        );
+        const [likeliest] = bikes;
+        if (!likeliest) continue;
         return {
-          bikes: bikes.sort(
-            (a, b) =>
-              likelihood(b, wanted) - likelihood(a, wanted) ||
-              Number(isNamed(b, wanted)) - Number(isNamed(a, wanted)),
-          ),
-          isExact: bikes.slice(0, 1).some((bike) => isNamed(bike, wanted)),
+          bikes,
+          isExact: isNamed(likeliest, wanted),
           name: span.join(' '),
           before: words.slice(0, start).join(' '),
           after: words.slice(start + length).join(' '),

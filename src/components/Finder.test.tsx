@@ -14,10 +14,12 @@ function search(query: string) {
   fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
 }
 
-const start = () => {
-  vi.stubGlobal('fetch', async () => Response.json(catalog));
-  render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
-};
+function start(
+  fetch: () => Promise<Response> = async () => Response.json(catalog),
+) {
+  vi.stubGlobal('fetch', fetch);
+  render(<Finder indexUrl="/c.json" bikesUrl="/base/motos/" />);
+}
 
 afterEach(() => {
   cleanup();
@@ -28,8 +30,7 @@ afterEach(() => {
 describe('Finder', () => {
   it('enlaza la ficha encontrada y descarga el catálogo una sola vez', async () => {
     const fetch = vi.fn(async () => Response.json(catalog));
-    vi.stubGlobal('fetch', fetch);
-    render(<Finder indexUrl="/c.json" bikesUrl="/base/motos/" />);
+    start(fetch);
     search('z900');
     const link = await screen.findByRole('link', { name: 'Kawasaki Z900' });
     expect(link.getAttribute('href')).toBe('/base/motos/kawasaki-z900-2025/');
@@ -43,8 +44,7 @@ describe('Finder', () => {
       .fn<() => Promise<Response>>()
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValue(Response.json(catalog));
-    vi.stubGlobal('fetch', fetch);
-    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    start(fetch);
     search('z900');
     await screen.findByText(/No se ha podido cargar/);
     search('z900');
@@ -55,8 +55,7 @@ describe('Finder', () => {
   });
 
   it('al volver a la portada quita el aviso de fallo', async () => {
-    vi.stubGlobal('fetch', async () => new Response(null, { status: 503 }));
-    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    start(async () => new Response(null, { status: 503 }));
     search('z900');
     await screen.findByText(/No se ha podido cargar/);
     history.replaceState(null, '', '/');
@@ -66,14 +65,12 @@ describe('Finder', () => {
 
   it('no muestra los resultados de una búsqueda ya abandonada', async () => {
     let respond = (_: Response) => {};
-    vi.stubGlobal(
-      'fetch',
+    start(
       () =>
-        new Promise<Response>((resolve) => {
+        new Promise((resolve) => {
           respond = resolve;
         }),
     );
-    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
     search('naked');
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
@@ -97,8 +94,7 @@ describe('Finder', () => {
       .fn<() => Promise<Response>>()
       .mockRejectedValueOnce(new Error('sin red'))
       .mockResolvedValue(Response.json(catalog));
-    vi.stubGlobal('fetch', fetch);
-    render(<Finder indexUrl="/c.json" bikesUrl="/motos/" />);
+    start(fetch);
     fireEvent.focus(screen.getByRole('textbox'));
     await new Promise((resolve) => setTimeout(resolve));
     fireEvent.click(screen.getByRole('link', { name: 'Z900 vs CB650R' }));

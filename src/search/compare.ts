@@ -8,9 +8,11 @@ import {
   specLabel,
   withRange,
 } from '~/catalog/specs';
+import { fullName, yearRange } from './bikes';
 import { licenceFor } from './licence';
-import { fullName, yearRange } from './names';
 import { joinList } from './text';
+
+export const MAX_COMPARED = 4;
 
 interface Row {
   label: string;

@@ -1,15 +1,16 @@
 import type { IndexedBike } from '~/catalog/schema';
+import { fullName, yearRange } from './bikes';
+import { MAX_COMPARED } from './compare';
+import { isFiller } from './filler';
 import {
   brandPattern,
   findBrands,
   findModel,
-  fullName,
   generationsOf,
-  isFiller,
   modelKey,
   withoutBrand,
-  yearRange,
 } from './names';
+import { limited } from './reader';
 import { atoms, joinList } from './text';
 
 interface Mentions {
@@ -26,6 +27,11 @@ interface Mentions {
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
 const PARTS = /(?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] /;
+/** Lo que se pide además de comparar, que no es parte de ningún nombre. */
+const MEASURES = new RegExp(
+  `(?:\\bdeposito (?:de )?)?${limited('\\b\\d+(?:\\.\\d+)? ?(?:cv|kw|kg|km/h|km|caballos|kilos|litros(?: de deposito)?|euros)\\b')}|\\ba[12]\\b`,
+  'g',
+);
 const LOOKS_LIKE_YEAR = /^(?:19|20)\d\d$/;
 
 /** Si el número que acompaña al nombre no es de ese modelo ni su cilindrada, es otra moto. */
@@ -41,58 +47,64 @@ function hasNumber(bike: IndexedBike, number: string): boolean {
   );
 }
 
-const lastWord = /(?: |^)(\d{3,4})$/;
-const firstWord = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)|^(\d\d?)$/;
-
-function read(text: string, catalog: IndexedBike[], found: Mentions): void {
+/** El modelo citado; si se dice la marca, solo entre las suyas. */
+function findCited(text: string, catalog: IndexedBike[]) {
   const position = (name: string) => text.search(brandPattern(name));
   const [brand] = findBrands(text, catalog).sort(
     (a, b) => position(a) - position(b),
   );
-  const match = brand
+  return brand
     ? findModel(withoutBrand(text, brand), catalog, {
         brands: [brand],
         numbers: true,
       })
     : findModel(text, catalog);
+}
+
+const NUMBER_BEFORE = /(?: |^)(\d{3,4})$/;
+const NUMBER_AFTER = /^(?:(?:del?|ano) )*(\d{3,4})(?: |$)|^(\d\d?)$/;
+
+/** Añade a `found` las motos citadas en `text`, de izquierda a derecha. */
+function readMentions(
+  text: string,
+  catalog: IndexedBike[],
+  found: Mentions,
+): void {
+  const match = findCited(text, catalog);
   if (!match) {
     found.rest.push(text);
     return;
   }
-
-  let { bikes, before, after } = match;
+  let { bikes } = match;
   let year: number | undefined;
-  const take = (number: string | undefined) => {
-    if (!number) return '';
+  /** El número que va pegado al nombre es parte de él o el año. */
+  const narrow = (number: string) => {
     const same = bikes.filter((bike) => hasNumber(bike, number));
     if (!same.length && LOOKS_LIKE_YEAR.test(number)) year = Number(number);
     else bikes = same;
     return '|';
   };
-  before = before.replace(lastWord, (_, number) => take(number));
-  after = after.replace(firstWord, (_, number, short) => take(number ?? short));
-
-  read(before, catalog, found);
-  const inYear = bikes.find(
-    ({ yearFrom, yearTo }) => year && yearFrom <= year && year <= yearTo,
+  const before = match.before.replace(NUMBER_BEFORE, (_, number) =>
+    narrow(number),
   );
+  const after = match.after.replace(NUMBER_AFTER, (_, number, short) =>
+    narrow(number ?? short),
+  );
+
+  readMentions(before, catalog, found);
   const [likeliest] = bikes;
-  const closest = inYear ?? likeliest;
-  if (likeliest && closest) {
-    const generations = generationsOf(closest, bikes);
-    // Una generación con cuatro matrículas sueltas suele ser un error de fechas.
-    const latest = generations.find(
-      ({ registrations = 0 }) =>
-        registrations >= (closest.registrations ?? 0) * 0.02,
-    );
-    const bike = inYear ?? latest ?? closest;
+  if (likeliest) {
+    const bike = chooseGeneration(likeliest, bikes, year);
     found.bikes.push(bike);
     const name = `la ${fullName(bike)}`;
-    if (year && !inYear)
+    // De la que se deja fuera no se puede decir que se usa.
+    const isUsed = new Set(found.bikes).size <= MAX_COMPARED;
+    if (isUsed && year && !isFrom(bike, year))
       found.notices.push(
         `No tengo ${name} de ${year}: uso la de ${yearRange(bike)}.`,
       );
     if (
+      isUsed &&
       !(match.isExact && modelKey(bike) === modelKey(likeliest)) &&
       bikes.some((other) => modelKey(other) !== modelKey(bike))
     )
@@ -100,7 +112,26 @@ function read(text: string, catalog: IndexedBike[], found: Mentions): void {
         `Hay varios modelos con ese nombre: uso ${name}. Escribe el nombre completo para elegir otro.`,
       );
   } else found.unknown.push(clean(text));
-  read(after, catalog, found);
+  readMentions(after, catalog, found);
+}
+
+const isFrom = ({ yearFrom, yearTo }: IndexedBike, year: number) =>
+  yearFrom <= year && year <= yearTo;
+
+/** La del año pedido o, si no se pide o no existe, la última generación de la más probable. */
+function chooseGeneration(
+  likeliest: IndexedBike,
+  bikes: IndexedBike[],
+  year: number | undefined,
+): IndexedBike {
+  const inYear = year && bikes.find((bike) => isFrom(bike, year));
+  if (inYear) return inYear;
+  // Una generación con cuatro matrículas sueltas suele ser un error de fechas.
+  const minimum = (likeliest.registrations ?? 0) * 0.02;
+  const latest = generationsOf(likeliest, bikes).find(
+    ({ registrations = 0 }) => registrations >= minimum,
+  );
+  return latest ?? likeliest;
 }
 
 const clean = (text: string) =>
@@ -113,31 +144,39 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const names = text
     .replace(/\b(?:compar[a-z]*|diferencias?)\b/g, '|')
     .replace(/(\d) ?cc\b/g, '$1')
-    .replace(
-      /\b\d+(?:\.\d+)? ?(?:cv|kw|kg|km\/h|km|caballos|kilos|litros|euros)\b|\ba[12]\b/g,
-      (words) => {
-        found.rest.push(words);
-        return '|';
-      },
-    );
+    .replace(MEASURES, (words) => {
+      found.rest.push(words);
+      return '|';
+    });
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
-    for (const part of side.split(PARTS)) read(part, catalog, found);
+    for (const part of side.split(PARTS)) readMentions(part, catalog, found);
     const isUnknown = found.bikes.length + found.unknown.length === known;
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }
   if (found.unknown.length)
-    found.notices.push(explainUnknown(found.unknown, catalog));
+    found.notices.push(...explainUnknown(found.unknown, catalog));
   return found;
 }
 
-function explainUnknown(unknown: string[], catalog: IndexedBike[]): string {
-  const brands = unknown.flatMap((name) => {
+function explainUnknown(unknown: string[], catalog: IndexedBike[]): string[] {
+  const brands: string[] = [];
+  const names: string[] = [];
+  for (const name of unknown) {
     const [brand] = findBrands(name, catalog);
-    return brand && isFiller(withoutBrand(name, brand)) ? [brand] : [];
-  });
-  if (brands.length === unknown.length)
-    return `Para comparar necesito el modelo, además de la marca: ${joinList(brands)}.`;
-  const names = unknown.map((name) => `«${name}»`);
-  return `No encuentro en el catálogo: ${names.join(', ')}. Revisa el nombre o escribe también la marca.`;
+    if (brand && isFiller(withoutBrand(name, brand))) brands.push(brand);
+    else names.push(`«${name}»`);
+  }
+  return [
+    ...(brands.length
+      ? [
+          `Para comparar necesito el modelo, además de la marca: ${joinList(brands)}.`,
+        ]
+      : []),
+    ...(names.length
+      ? [
+          `No encuentro en el catálogo: ${names.join(', ')}. Revisa el nombre o escribe también la marca.`,
+        ]
+      : []),
+  ];
 }

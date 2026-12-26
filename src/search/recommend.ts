@@ -1,8 +1,9 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
+import { demandFor, fullName, yearRange } from './bikes';
 import type { Criterion } from './criteria';
 import type { Request } from './interpret';
-import { demandFor, fullName, isOfBrands, modelKey, yearRange } from './names';
+import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
 
 const MAX_RESULTS = 12;
@@ -95,15 +96,16 @@ function choosePool(
   { criteria, brands, excludedBrands, named }: Request,
   catalog: IndexedBike[],
 ): IndexedBike[] {
+  const isExcluded = isOfBrands(excludedBrands);
+  // Ni la marca ni el tipo descartan una moto citada: "multistrada enduro" es un nombre.
+  if (named) return named.filter((bike) => !isExcluded(bike));
   const filters = criteria.filter(({ isFilter }) => isFilter);
   const isWanted = isOfBrands(brands);
-  const isExcluded = isOfBrands(excludedBrands);
-  return (named ?? catalog).filter(
+  return catalog.filter(
     (bike) =>
-      (named || !brands.length || isWanted(bike)) &&
+      (!brands.length || isWanted(bike)) &&
       !isExcluded(bike) &&
-      // El tipo puede ser parte del nombre: "multistrada enduro".
-      (named || filters.every(({ score }) => score(bike) === 1)),
+      filters.every(({ score }) => score(bike) === 1),
   );
 }
 
@@ -238,11 +240,27 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   ];
 }
 
+/** Lo que se pide y no se puede responder, para no callarlo. */
+export const explainLimits = ({
+  unsupported,
+  ignored,
+}: Pick<Request, 'unsupported' | 'ignored'>): string[] => [
+  ...(unsupported.length
+    ? [
+        `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
+      ]
+    : []),
+  ...(ignored.length
+    ? [`No he entendido ${joinList(ignored.map((words) => `«${words}»`))}.`]
+    : []),
+];
+
 function summarize(
-  { criteria, named, unsupported, ignored }: Request,
+  request: Request,
   candidates: Candidate[],
   total: number,
 ): string[] {
+  const { criteria, named } = request;
   const [first, ...others] = candidates;
   if (!first)
     return ['No hay en el catálogo ninguna moto de esa marca o de ese tipo.'];
@@ -275,13 +293,6 @@ function summarize(
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
   summary.push(...explainGaps(criteria, candidates));
-  if (unsupported.length)
-    summary.push(
-      `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
-    );
-  if (ignored.length)
-    summary.push(
-      `No he entendido ${joinList(ignored.map((words) => `«${words}»`))}.`,
-    );
+  summary.push(...explainLimits(request));
   return summary;
 }

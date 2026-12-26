@@ -184,6 +184,9 @@ export const suits = (
   fact: describeCategory,
 });
 
+/** Con más cilindrada no hace falta saber la potencia para descartarla. */
+const MAX_CC = { AM: 50, A1: 125 };
+
 export const ridableWith = (
   licence: Exclude<Licence, 'A'>,
   label: string,
@@ -193,7 +196,9 @@ export const ridableWith = (
   weight: 2,
   score: (bike) => {
     const needed = licenceFor(bike);
-    if (!needed) return undefined;
+    const isTooBig =
+      licence !== 'A2' && (bike.specs.displacementCc ?? 0) > MAX_CC[licence];
+    if (!needed) return isTooBig ? 0 : undefined;
     if (LICENCES.indexOf(needed) <= LICENCES.indexOf(licence)) return 1;
     return licence === 'A2' && canBeRestricted(bike) ? 0.5 : 0;
   },

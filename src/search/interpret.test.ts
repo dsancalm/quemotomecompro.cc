@@ -1,0 +1,306 @@
+import { describe, expect, it } from 'vitest';
+import { recommend } from './testSearch';
+
+describe('lo que se entiende de una descripción', () => {
+  it.each([
+    ['entre 600 y 700 cc', 'Cilindrada: de 600 a 700 cc'],
+    ['de 700 a 600cc', 'Cilindrada: de 600 a 700 cc'],
+    ['menos de 125 cc', 'Cilindrada: hasta 125 cc'],
+    ['125 cc o menos', 'Cilindrada: hasta 125 cc'],
+    ['al menos 1.000 c.c.', 'Cilindrada: desde 1000 cc'],
+    ['una moto de 600', 'Cilindrada: de 540 a 660 cc'],
+    ['mas de 100 caballos', 'Potencia: desde 100 CV'],
+    ['maximo 35 kW', 'Potencia: hasta 35 kW'],
+    ['menos de 200 kilos', 'Peso en orden de marcha: hasta 200 kg'],
+    ['que no pese mas de 180 kg', 'Peso en orden de marcha: hasta 180 kg'],
+    ['que no gaste mas de 4', 'Consumo: hasta 4 l/100 km'],
+    [
+      'que no me cueste mas de 5000 euros',
+      'Precio de tarifa en Países Bajos: hasta 5000 €',
+    ],
+    [
+      'menos de 2,5 mil euros',
+      'Precio de tarifa en Países Bajos: hasta 2500 €',
+    ],
+    ['que gaste menos de 4', 'Consumo: hasta 4 l/100 km'],
+    ['consumo de 3,5 litros a los 100', 'Consumo: hasta 3,5 l/100 km'],
+    ['deposito de 20 litros', 'Depósito: desde 20 l'],
+    ['asiento a 80 cm', 'Altura del asiento: hasta 80 cm'],
+    ['presupuesto de 6000', 'Precio de tarifa en Países Bajos: hasta 6000 €'],
+    ['moto por 7000', 'Precio de tarifa en Países Bajos: hasta 7000 €'],
+    ['que no gaste mas de 5 litros', 'Consumo: hasta 5 l/100 km'],
+    ['no menos de 600cc', 'Cilindrada: desde 600 cc'],
+    ['1000 o mas', 'Cilindrada: desde 1000 cc'],
+    ['650cc o superior', 'Cilindrada: desde 650 cc'],
+    [
+      'no quiero gastarme mas de 6000',
+      'Precio de tarifa en Países Bajos: hasta 6000 €',
+    ],
+    ['por 2,5k', 'Precio de tarifa en Países Bajos: hasta 2500 €'],
+    ['mas de 600 cc y menos de 900 cc', 'Cilindrada: de 600 a 900 cc'],
+    ['minimo 100 cv y maximo 150 cv', 'Potencia: de 100 a 150 CV'],
+    [
+      'peso 80 kg y que sea de menos de 200 kg',
+      'Peso en orden de marcha: hasta 200 kg',
+    ],
+    [
+      'de 5 a 7 mil euros',
+      'Precio de tarifa en Países Bajos: de 5000 a 7000 €',
+    ],
+    ['por menos de 200 kg', 'Peso en orden de marcha: hasta 200 kg'],
+    ['mas de 20 litros de deposito', 'Depósito: desde 20 l'],
+    ['no supere los 80 cm de asiento', 'Altura del asiento: hasta 80 cm'],
+    ['mas de 300 km de autonomia', 'Autonomía estimada: desde 300 km'],
+    ['autonomia de 400 km', 'Autonomía estimada: desde 400 km'],
+    ['potencia maxima 48 cv', 'Potencia: hasta 48 CV'],
+    ['125 o 250', 'Cilindrada: de 113 a 275 cc'],
+    ['que pese menos de 200', 'Peso en orden de marcha: hasta 200 kg'],
+    ['altura de asiento 780', 'Altura del asiento: hasta 780 mm'],
+    ['que llegue a 120', 'Velocidad máxima: desde 120 km/h'],
+    ['moto del 98', 'Año 1998'],
+    ['moto de 2008 en adelante', 'Desde 2008'],
+    ['de 2010 a 2015', 'Años: 2010-2015'],
+    ['antes de 2000', 'Hasta 1999'],
+    ['posterior a 2015', 'Desde 2016'],
+    ['hasta 2010', 'Hasta 2010'],
+    ['a partir de 2020', 'Desde 2020'],
+    ['del año 2015', 'Año 2015'],
+    ['de los años 90', 'Años: 1990-1999'],
+    ['de los años 2000', 'Años: 2000-2009'],
+    ['de 2015 o 2016', 'Años: 2015-2016'],
+    ['posterior a 2010 y anterior a 2015', 'Años: 2011-2014'],
+    ['de 1000 a 3000', 'Precio de tarifa en Países Bajos: de 1000 a 3000 €'],
+    ['que haga 400 km sin repostar', 'Autonomía estimada: desde 400 km'],
+    ['busco moto, por favor de 125', 'Cilindrada: de 113 a 138 cc'],
+    ['mas de 125 caballos', 'Potencia: desde 125 CV'],
+    [
+      'presupuesto de 5 000 €',
+      'Precio de tarifa en Países Bajos: hasta 5000 €',
+    ],
+    ['moto de 1 000 cc', 'Cilindrada: de 900 a 1100 cc'],
+    ['que pese 120 kg', 'Peso en orden de marcha: hasta 120 kg'],
+    ['de 2020 o mas nueva', 'Desde 2020'],
+    ['tengo una moto de 125 y quiero una naked', 'Tipo: naked'],
+    ['cambio de una vespa a una naked', 'Tipo: naked'],
+    ['no quiero gastar mucho en gasolina', 'Consumo bajo'],
+    ['no quiero que pese mucho', 'Ligera'],
+    ['que ande a 140', 'Velocidad máxima: desde 140 km/h'],
+  ])('«%s» se entiende como «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toEqual([criterion]);
+  });
+
+  it.each([
+    ['mi hijo de 16 anos', ['Carnet A1, por la edad']],
+    ['estilo clasico', ['Tipo: clásica']],
+    ['maxitrail', ['Cilindrada: desde 900 cc', 'Tipo: trail']],
+    ['scooter grande', ['Cilindrada: desde 250 cc', 'Tipo: scooter']],
+    ['maxiscooter de 500', ['Tipo: scooter', 'Cilindrada: de 450 a 550 cc']],
+    ['no quiero maxiscooter', ['Que no sea scooter']],
+    ['con marchas', ['Que no sea scooter']],
+    ['cambio automatico de marchas', []],
+    ['para dos', ['Llevar pasajero']],
+    ['limitable a2', ['Limitable a A2']],
+    ['limitable para el carnet a2', ['Limitable a A2']],
+    ['de los 80', ['Años: 1980-1989']],
+    ['80% campo', ['Campo']],
+    ['naked retro', ['Tipo: clásica']],
+    ['naked o retro', ['Tipo: clásica o naked']],
+    ['esquter', ['Tipo: scooter']],
+    ['nakes', ['Tipo: naked']],
+    ['moto de aventura', ['Tipo: trail']],
+    ['moto para el centro', ['Ciudad', 'Ágil entre el tráfico']],
+    ['poco peso naked', ['Tipo: naked', 'Ligera']],
+    ['sin gastar mucho una naked', ['Tipo: naked', 'Consumo bajo']],
+    [
+      'sin experiencia naked',
+      ['Tipo: naked', 'Potencia fácil de llevar', 'Peso contenido'],
+    ],
+    ['soy nuevo en esto', ['Potencia fácil de llevar', 'Peso contenido']],
+    [
+      'no quiero una 125 ni una 250',
+      ['No: Cilindrada: 125 cc', 'No: Cilindrada: 250 cc'],
+    ],
+    ['honda no, yamaha si', ['Marca: Yamaha', 'Que no sea Honda']],
+    ['custom bajita', ['Tipo: custom', 'Asiento bajo', 'Peso contenido']],
+  ])('«%s» se entiende como %j', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    [
+      'minimo 100cv maximo 200 kg',
+      ['Potencia: desde 100 CV', 'Peso en orden de marcha: hasta 200 kg'],
+    ],
+    [
+      'una 125 y 15 cv',
+      ['Potencia: de 14 a 17 CV', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    [
+      'a2, 2020 y 5000 euros',
+      [
+        'Precio de tarifa en Países Bajos: hasta 5000 €',
+        'Carnet A2',
+        'Potencia propia del A2',
+        'Año 2020',
+      ],
+    ],
+    [
+      'que gaste poco y sea de 125',
+      ['Consumo bajo', 'Cilindrada: de 113 a 138 cc'],
+    ],
+    ['soy de 1,70 y 75kg', ['Estatura de 1,70 m: asiento hasta 830 mm']],
+    [
+      'asiento bajo porque mido 165 cm',
+      ['Estatura de 1,65 m: asiento hasta 805 mm', 'Peso contenido'],
+    ],
+    ['que no pese mucho de 500', ['Ligera', 'Cilindrada: de 450 a 550 cc']],
+    ['que gaste poco scooter', ['Tipo: scooter', 'Consumo bajo']],
+    [
+      'que gaste poco y mido 1,60',
+      [
+        'Consumo bajo',
+        'Estatura de 1,60 m: asiento hasta 780 mm',
+        'Peso contenido',
+      ],
+    ],
+    [
+      'presupuesto para una scooter 3000',
+      ['Precio de tarifa en Países Bajos: hasta 3000 €', 'Tipo: scooter'],
+    ],
+    [
+      'asiento bajo naked 125',
+      [
+        'Tipo: naked',
+        'Asiento bajo',
+        'Peso contenido',
+        'Cilindrada: de 113 a 138 cc',
+      ],
+    ],
+    [
+      'moto de 2018 hasta 5000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 5000 €', 'Año 2018'],
+    ],
+    [
+      'con mucha autonomia que llegue a 220 km/h',
+      ['Velocidad máxima: desde 220 km/h', 'Mucha autonomía'],
+    ],
+    [
+      'no quiero scooter por menos de 3000 euros',
+      ['Precio de tarifa en Países Bajos: hasta 3000 €', 'Que no sea scooter'],
+    ],
+    [
+      'moto con la que llegue al suelo de 500',
+      ['Asiento bajo', 'Peso contenido', 'Cilindrada: de 450 a 550 cc'],
+    ],
+    ...['125 de menos de 3000', 'moto de 125 y 3 mil euros'].map(
+      (query): [string, string[]] => [
+        query,
+        [
+          'Precio de tarifa en Países Bajos: hasta 3000 €',
+          'Cilindrada: de 113 a 138 cc',
+        ],
+      ],
+    ),
+  ])('no mezcla los datos de «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(criteria);
+  });
+
+  it.each([
+    'mido 1,60',
+    'mido 160 cm',
+    'mido 1m60',
+    'mido 1 metro 60',
+    'mido metro sesenta',
+    'estatura 160',
+  ])('entiende la estatura escrita como «%s»', (query) => {
+    expect(recommend(query).criteria).toContain(
+      'Estatura de 1,60 m: asiento hasta 780 mm',
+    );
+  });
+
+  it.each([
+    [
+      'ni yamaha ni honda, naked de 600',
+      ['Que no sea Honda ni Yamaha', 'Tipo: naked'],
+    ],
+    [
+      'no quiero scooter ni custom, trail',
+      ['Tipo: trail', 'Que no sea custom ni scooter'],
+    ],
+  ])('lo que va tras la lista de rechazos se pide: «%s»', (query, criteria) => {
+    expect(recommend(query).criteria).toEqual(expect.arrayContaining(criteria));
+  });
+
+  it('no confunde el peso del conductor con el de la moto', () => {
+    expect(recommend('peso 90 kg y quiero una naked').criteria).toEqual([
+      'Tipo: naked',
+    ]);
+  });
+
+  it.each([
+    ['no quiero cardan', 'No: Transmisión por cardán'],
+    ['que no sea de 4 cilindros', 'No: Cuatro cilindros'],
+    ['no electrica', 'No: Eléctrica'],
+    ['odio las scooter', 'Que no sea scooter'],
+    ['que no sea bmw', 'Que no sea BMW'],
+    ['no quiero scooter ni custom', 'Que no sea custom ni scooter'],
+    ['no me gustan las custom y las scooter', 'Que no sea custom ni scooter'],
+    ['no quiero honda, yamaha ni bmw', 'Que no sea Honda ni Yamaha ni BMW'],
+    ['no quiero una 125', 'No: Cilindrada: 125 cc'],
+    ['ninguna deportiva', 'Que no sea deportiva'],
+    ['scooter no', 'Que no sea scooter'],
+    ['que no corra mucho', 'Potencia tranquila'],
+    ['no tengo experiencia busco scooter', 'Tipo: scooter'],
+    ['no tengo el a2, tengo el b', 'Carnet de coche con más de 3 años'],
+  ])('entiende la negación de «%s»', (query, criterion) => {
+    expect(recommend(query).criteria).toEqual([criterion]);
+  });
+
+  it.each([
+    'no es para ciudad',
+    'no soy muy alto',
+    'tengo 50 años y vuelvo a las motos',
+    'hago 50 km diarios',
+    'de 0 a 100 en 3 segundos',
+    '0 a 100 en 3 segundos',
+    'con arranque electrico',
+  ])('no convierte «%s» en un requisito', (query) => {
+    expect(recommend(query).criteria).toEqual([]);
+  });
+
+  it('no busca la moto que el usuario ya tiene', () => {
+    expect(
+      recommend('vendo mi mt07 y busco una trail').candidates.map(
+        ({ bike }) => bike.category,
+      ),
+    ).toEqual(['adventure', 'adventure', 'adventure']);
+  });
+
+  it('la moto que ya se tiene no se lleva por delante la frase siguiente', () => {
+    expect(recommend('Tengo una CB500F. Necesito una trail').criteria).toEqual([
+      'Tipo: trail',
+    ]);
+    expect(recommend('tengo una vespa necesito una naked').criteria).toEqual([
+      'Tipo: naked',
+    ]);
+  });
+
+  it('lo que pasa de 200 caracteres no cuenta', () => {
+    expect(recommend(`${'moto '.repeat(39)}naked`).criteria).toEqual([
+      'Tipo: naked',
+    ]);
+    expect(recommend(`${'moto '.repeat(40)}naked`).criteria).toEqual([]);
+  });
+
+  it('dice lo que no ha entendido', () => {
+    expect(recommend('naked amarilla').summary.at(-1)).toBe(
+      'No he entendido «amarilla».',
+    );
+    expect(recommend('quiero una naked, gracias').summary.join()).not.toContain(
+      'No he entendido',
+    );
+    expect(
+      recommend('alguna marca que llegue a 200 km/h').summary.join(),
+    ).not.toContain('No he entendido');
+  });
+});

@@ -8,6 +8,7 @@ export function normalize(text: string): string {
     .replace(/\p{M}/gu, '')
     .toLowerCase()
     .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
+    .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
     .replace(/(\d),(\d)/g, '$1.$2')
     .replace(THOUSANDS_RANGE, (all, from, link, to) =>
       Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,

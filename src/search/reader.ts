@@ -11,6 +11,14 @@ const AFTER_MAX =
   'como mucho|como maximo|de maximo|maximo|max|o menos|o inferior|para abajo';
 const AFTER_MIN =
   'como minimo|de minimo|minimo|min|al menos|por lo menos|o mas|o superior|en adelante|para arriba';
+
+/** En "mínimo 100 cv máximo 200 kg", el "máximo" es de lo que sigue. */
+const NOT_NEXT_LIMIT = '\\b(?! ?(?:de )?\\d)';
+
+/** Un número con unidad y el límite que lo acompaña: "no más de 100 cv", "100 cv o más". */
+export const limited = (quantity: string) =>
+  `(?:\\b(?:no (?:[a-z]+ ){0,3}?)?(?:${MAX}|${MIN}) ?)?${quantity}(?: (?:${AFTER_MAX}|${AFTER_MIN})${NOT_NEXT_LIMIT})?`;
+
 const NUMBER = '(?<![a-z\\d.])(?<value>\\d+(?:\\.\\d+)?)';
 
 /**
@@ -28,7 +36,7 @@ const MAX_RANGE_RATIO = 4;
 
 /** Una negación y hasta tres palabras, sin pasar a otra idea: "no quiero que sea ...". */
 const NOT =
-  '\\b(?:no|sin|nunca|nada|ni|tampoco|excepto|salvo|odio|(?<!\\b(?:gast|consum|pes)[a-z]* )(?:poc[oa]|menos))(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
+  '\\b(?:no|sin|nunca|nada|ni|ningun[oa]?|tampoco|excepto|salvo|odio|(?<!\\b(?:gast|consum|pes)[a-z]* )menos)(?: (?:es|sea|la quiero|seria) para)?(?: (?!(?:y|e|o|ni|pero|sino|solo|si|para|por|con|mejor|experiencia|(?:gast|consum)[a-z]*)\\b|(?<!\\bno(?: l[ao]s?)? )(?:quiero|busco|necesito|prefiero)\\b)[a-z\\d]+){0,3} ';
 
 /** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
 export class Reader {
@@ -46,7 +54,11 @@ export class Reader {
 
   /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
   takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
-    if (this.take(`${NOT}(?:${pattern})`)) return 'rejected';
+    // La regla con la negación es mucho más lenta: solo si aparece lo que podría negar.
+    if (!new RegExp(pattern).test(this.rest)) return undefined;
+    // "No quiero scooter" y "scooter no".
+    if (this.take(`${NOT}(?:${pattern})|(?:${pattern}) no ?(?=[,.;|]|$)`))
+      return 'rejected';
     return this.take(pattern) && 'wanted';
   }
 
@@ -98,7 +110,7 @@ export class Reader {
       }
     }
     const single = this.take(
-      `${before}(?:(?<![a-z-])(?:(?<max>${MAX})|(?<min>${MIN})) ?(?:los |las |unos )?)?${NUMBER} ?(?:${unit})(?: ?(?:(?<afterMax>${AFTER_MAX})|(?<afterMin>${AFTER_MIN}))\\b(?! ?(?:de )?\\d))?`,
+      `${before}(?:(?<![a-z-])(?:(?<max>${MAX})|(?<min>${MIN})) ?(?:los |las |unos )?)?${NUMBER} ?(?:${unit})(?: ?(?:(?<afterMax>${AFTER_MAX})|(?<afterMin>${AFTER_MIN}))${NOT_NEXT_LIMIT})?`,
     );
     if (!single?.groups) return undefined;
     const { max, min, afterMax, afterMin } = single.groups;
@@ -134,7 +146,7 @@ export class Reader {
       return { min: Math.min(a, b), max: Math.max(a, b) };
     }
     const single = this.take(
-      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:el |la |ano |l )*)?(?<![a-z\\d.])${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
+      `(?:\\b(?:(antes de|anterior(?:es)? a)|(despues de|posterior(?:es)? a)|(${MAX})|(${MIN})) ?(?:el |la |ano |l )*)?(?<![a-z\\d.])${year}(?: (?:(${AFTER_MAX}|o anterior(?:es)?)|(o mas (?:nuev|modern)[ao]s?|${AFTER_MIN}|o posterior(?:es)?))\\b)?`,
     );
     if (!single) return undefined;
     const value = Number(single[5]);

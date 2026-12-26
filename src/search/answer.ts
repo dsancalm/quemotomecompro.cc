@@ -1,19 +1,26 @@
 import type { IndexedBike } from '~/catalog/schema';
-import { type Comparison, compare } from './compare';
+import { fullName, yearRange } from './bikes';
+import { type Comparison, compare, MAX_COMPARED } from './compare';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
-import { fullName, joinExactName, yearRange } from './names';
-import { chooseFor, type Recommendation, recommend } from './recommend';
-import { normalize } from './text';
+import { joinExactName } from './names';
+import {
+  chooseFor,
+  explainLimits,
+  type Recommendation,
+  recommend,
+} from './recommend';
+import { joinList, normalize } from './text';
+import { fixTypos } from './typos';
 
 export const MAX_QUERY_LENGTH = 200;
-const MAX_COMPARED = 4;
 
 /** Motes que no están en el nombre del modelo. */
 const withoutNicknames = (text: string) =>
   text
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
-    .replace(/\bhusky\b/g, 'husqvarna');
+    .replace(/\bhusky\b/g, 'husqvarna')
+    .replace(/\bdl ?(?=\d)/g, 'v-strom ');
 
 export type Answer = Recommendation | Comparison;
 
@@ -34,14 +41,26 @@ function tryCompare(
   const distinct = [...new Set(bikes)];
   const compared = distinct.slice(0, MAX_COMPARED);
   const comparison = compare(compared);
-  const { criteria } = interpret(rest.join(' | '), []);
+  const request = interpret(rest.join(' | '), []);
+  const { criteria, unsupported } = request;
+  // Los nombres que no se encuentran ya tienen su propio aviso.
+  const ignored = request.ignored.filter(
+    (words) => !unknown.some((name) => name.includes(words)),
+  );
   if (criteria.length && compared.length > 1)
     comparison.summary.push(chooseFor(criteria, compared));
-  comparison.summary.push(...new Set(notices));
-  if (distinct.length > MAX_COMPARED)
+  comparison.summary.push(
+    ...explainLimits({ unsupported, ignored }),
+    ...new Set(notices),
+  );
+  if (distinct.length > MAX_COMPARED) {
+    const left = distinct
+      .slice(MAX_COMPARED)
+      .map((bike) => `la ${fullName(bike)}`);
     comparison.summary.push(
-      `Solo comparo ${MAX_COMPARED} motos a la vez: he usado las primeras.`,
+      `Solo comparo ${MAX_COMPARED} motos a la vez: dejo fuera ${joinList(left)}.`,
     );
+  }
   const [only] = distinct;
   if (only && distinct.length === 1)
     comparison.summary.push(
@@ -52,16 +71,22 @@ function tryCompare(
   return comparison;
 }
 
-export function answer(query: string, catalog: IndexedBike[]): Answer {
-  const text = joinExactName(
-    withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH))),
-    catalog,
-  );
+function respond(written: string, catalog: IndexedBike[]): Answer {
+  const text = joinExactName(written, catalog);
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
   const request = interpret(text, catalog);
   // "naked vs trail" compara tipos, no modelos: se responde como descripción.
-  return comparison && !request.criteria.length
+  return comparison?.summary.length && !request.criteria.length
     ? comparison
     : recommend(request, catalog);
+}
+
+export function answer(query: string, catalog: IndexedBike[]): Answer {
+  const written = withoutNicknames(normalize(query.slice(0, MAX_QUERY_LENGTH)));
+  const { ignored } = interpret(joinExactName(written, catalog), catalog);
+  const { text, notices } = fixTypos(written, ignored, catalog);
+  const result = respond(text, catalog);
+  result.summary.push(...notices);
+  return result;
 }
