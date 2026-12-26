@@ -1,5 +1,4 @@
 ---
-import Floor from '~/components/Floor';
 import Base from '~/layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL;
@@ -8,7 +7,7 @@ const base = import.meta.env.BASE_URL;
 <Base title="Página no encontrada" description="Esta página no existe.">
   <section class="lost">
     <div class="words">
-      <h1>Esta plaza está vacía</h1>
+      <h1>Aquí no hay ninguna moto</h1>
       <p>
         La página no existe. Puede que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
       </p>
@@ -17,8 +16,8 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}marcas/`} class="link">Ver las marcas</a>
       </p>
     </div>
-    <div class="bays" aria-hidden="true">
-      <div class="bay"><div class="stage"><Floor paint="404" /></div></div>
+    <div class="tile tone-drawing">
+      <span class="shot"><img src={`${base}illustrations/covered.svg`} alt=""></span>
     </div>
   </section>
 </Base>
@@ -27,7 +26,6 @@ const base = import.meta.env.BASE_URL;
   .lost {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     min-height: calc(100svh - 4rem);
     overflow: clip;
   }
@@ -36,7 +34,7 @@ const base = import.meta.env.BASE_URL;
     padding: clamp(1.5rem, 6vh, 4rem) var(--gutter) 1rem;
 
     h1 {
-      font-size: clamp(2.75rem, 8vw, 7rem);
+      font-size: clamp(2.5rem, 6vw, 5rem);
     }
 
     p {
@@ -50,10 +48,10 @@ const base = import.meta.env.BASE_URL;
     }
   }
 
-  .bays {
-    --depth: 42svh;
-    --air: 0px;
-
-    margin-inline: clamp(1rem, 22vw, 26rem);
+  .tile {
+    flex: 1;
+    min-height: 16rem;
+    max-height: 32rem;
+    aspect-ratio: auto;
   }
 </style>

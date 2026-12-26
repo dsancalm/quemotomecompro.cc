@@ -32,10 +32,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, viewport-fit=cover">
     <link rel="icon" type="image/png" href={`${base}favicon.png`}>
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
-    <meta name="theme-color" content="#eef1ef">
-    <Font cssVariable="--font-sofia-sans" preload />
-    <Font cssVariable="--font-sofia-sans-condensed" preload />
-    <Font cssVariable="--font-sofia-sans-extra-condensed" preload />
+    <meta name="theme-color" content="#ffffff">
+    <Font cssVariable="--font-overpass" preload />
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
@@ -56,12 +54,17 @@ const url = new URL(Astro.url.pathname, Astro.site);
     </style>
     {/* Los scripts sin fichero van antes que la política de seguridad, que Astro pone al final de <head>. */}
     <script is:inline>
-      // La foto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
+      // La moto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
       const card = 'li:has(.shot)';
       let pressed = null;
       addEventListener('click', ({ target }) => {
         pressed = target.closest?.('a');
       });
+      // De la moto y del color que tiene detrás.
+      const named = (tile) => [
+        [tile, 'field'],
+        [tile.querySelector('.shot'), 'bike'],
+      ];
       function pair(url, transition) {
         const links = [...document.querySelectorAll('main a')].filter(
           (a) => a.href === url && a.closest(card),
@@ -74,14 +77,17 @@ const url = new URL(Astro.url.pathname, Astro.site);
               return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
             });
         if (!link) return;
-        const own = document.querySelector('.scene .shot');
-        const photo = link.closest(card).querySelector('.shot');
-        const { viewTransitionName } = photo.style;
-        if (own) own.style.viewTransitionName = 'none';
-        photo.style.viewTransitionName = 'bike';
+        const own = document.querySelector('.scene .tile');
+        const before = [
+          ...(own ? named(own).map(([part]) => [part, 'none']) : []),
+          ...named(link.closest(card).querySelector('.tile')),
+        ].map(([part, name]) => {
+          const { viewTransitionName } = part.style;
+          part.style.viewTransitionName = name;
+          return [part, viewTransitionName];
+        });
         transition.finished.finally(() => {
-          photo.style.viewTransitionName = viewTransitionName;
-          if (own) own.style.viewTransitionName = '';
+          for (const [part, name] of before) part.style.viewTransitionName = name;
         });
       }
       addEventListener('pageswap', ({ viewTransition, activation }) => {
@@ -107,8 +113,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     {/* La sombra de todas las motos: cada una la coloca bajo sus ruedas. */}
     <svg width="0" height="0" class="absolute" aria-hidden="true">
       <radialGradient id="shadow">
-        <stop offset="0" stop-opacity="0.8" />
-        <stop offset="0.55" stop-opacity="0.45" />
+        <stop offset="0" stop-opacity="0.7" />
+        <stop offset="0.55" stop-opacity="0.35" />
         <stop offset="1" stop-opacity="0" />
       </radialGradient>
     </svg>

@@ -22,7 +22,7 @@ const barsPath = (bars: number[]) =>
 <dl>
   {
     standings.map(({ key, text, bars, own }) => (
-      <div data-paint={formatSpec(key, specs)?.replace(/ \(.*/, '')}>
+      <div>
         <dt>{specLabel(key)}</dt>
         <dd><b>{formatSpec(key, specs)}</b></dd>
         <dd>
@@ -62,13 +62,13 @@ const barsPath = (bars: number[]) =>
   }
 
   path {
-    stroke: #a8b1ac;
+    stroke: #b4babf;
     stroke-linecap: butt;
     stroke-width: 0.7;
   }
 
   .own {
-    stroke: var(--floor);
+    stroke: var(--deep);
     stroke-width: 1;
   }
 

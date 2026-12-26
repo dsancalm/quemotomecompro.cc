@@ -182,8 +182,8 @@ describe('Finder', () => {
       name: 'Motos recomendadas',
     });
     fireEvent.click(screen.getByRole('radio', { name: 'Consumo' }));
-    const values = [...list.querySelectorAll('.bay')].map((bay) => {
-      const text = bay.textContent?.match(/Consumo([\d,]+)/)?.[1];
+    const values = [...list.querySelectorAll('.card')].map((card) => {
+      const text = card.textContent?.match(/Consumo([\d,]+)/)?.[1];
       return text ? Number(text.replace(',', '.')) : Infinity;
     });
     expect(values).toContain(Infinity);

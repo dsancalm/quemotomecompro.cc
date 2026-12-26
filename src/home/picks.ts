@@ -3,6 +3,9 @@
  * `id`, el test avisa y basta con poner aquí el nuevo.
  */
 
+/** La que recibe en la portada. */
+export const COVER = 'suzuki-sv650-1999';
+
 /** Una por época, para el paseo de 1990 a hoy. */
 export const WALK = [
   'honda-xl600v-transalp-1990',

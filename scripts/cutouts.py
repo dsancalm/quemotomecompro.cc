@@ -1,4 +1,4 @@
-"""Quita el fondo a las fotos de moto y anota dónde apoyan las ruedas.
+"""Quita el fondo a las fotos de moto y anota dónde apoyan las ruedas y de qué color son.
 
     uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp …
 
@@ -15,6 +15,14 @@ from PIL import Image
 from scipy import ndimage
 
 RECORD = Path('src/catalog/cutouts.json')
+# Dónde empieza y acaba cada color en la rueda cromática, en grados.
+HUES = {
+    'red': (325, 16),
+    'orange': (16, 38),
+    'yellow': (38, 60),
+    'green': (60, 170),
+    'blue': (170, 325),
+}
 
 
 def contacts(photo):
@@ -39,6 +47,45 @@ def contacts(photo):
     )
     scale = width / 200
     return [round(value * scale) for value in (x1, y1, x2, y2)]
+
+
+def shares(hue, amount, total):
+    """Cuánto de la moto es de cada color."""
+    return {
+        name: amount[(hue - start) % 360 < (end - start) % 360].sum() / total
+        for name, (start, end) in HUES.items()
+    }
+
+
+def tone(photo):
+    """El color de la carrocería o, si no tiene, el del detalle que más se ve (llantas, horquilla…)."""
+    small = photo.resize((160, max(1, round(photo.height * 160 / photo.width))))
+    pixels = np.asarray(small, float) / 255
+    pixels = pixels[pixels[..., 3] > 0.8][:, :3]
+    high = pixels.max(1)
+    chroma = high - pixels.min(1)
+    vivid = chroma > 0.15
+    red, green, blue = pixels[vivid].T
+    top, depth = high[vivid], chroma[vivid]
+    sextant = np.where(
+        top == red,
+        ((green - blue) / depth) % 6,
+        np.where(top == green, (blue - red) / depth + 2, (red - green) / depth + 4),
+    )
+    hue = sextant * 60
+    # El sol tiñe de naranja las motos grises: ahí se pide más color.
+    warm = (hue > 16) & (hue < 60)
+    painted = np.where(warm & (depth < 0.3), 0, depth)
+    for amount, least in ((painted, 0.03), (depth > np.where(warm, 0.33, 0.25), 0.007)):
+        share = shares(hue, amount, len(pixels))
+        main = max(share, key=share.get)
+        if share[main] > least:
+            return main
+    return 'steel' if (high > 0.62).mean() > 0.27 else 'grey'
+
+
+def describe(shot):
+    return [*shot.size, *contacts(shot), tone(shot)]
 
 
 def cut(photo, mask):
@@ -68,7 +115,7 @@ if __name__ == '__main__':
         photo = Image.open(path).convert('RGB')
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
         # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
-        record[path.name] = [*shot.size, *contacts(shot)]
+        record[path.name] = describe(shot)
         shot.save(path, quality=72, alpha_quality=60, method=6)
         write(record)
         print(path.name)

@@ -114,7 +114,10 @@ export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
 export type Photo = NonNullable<Bike['photo']>;
 
-/** Foto sin fondo: ancho, alto y los dos puntos (x, y) donde apoyan las ruedas. */
+/** Color de la carrocería, y del fondo que se le pone. `steel` son las motos blancas y plateadas; `grey`, las negras y grises. */
+type Tone = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'steel' | 'grey';
+
+/** Foto sin fondo: ancho, alto, los dos puntos (x, y) donde apoyan las ruedas y su color. */
 export type Cutout = [
   width: number,
   height: number,
@@ -122,6 +125,7 @@ export type Cutout = [
   y1: number,
   x2: number,
   y2: number,
+  tone: Tone,
 ];
 
 /** Lo que descarga el navegador para buscar y comparar. */

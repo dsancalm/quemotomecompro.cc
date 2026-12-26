@@ -36,15 +36,12 @@ const base = import.meta.env.BASE_URL;
 
     @media (hover: hover) {
       &:hover {
-        background: var(--floor);
-        box-shadow:
-          -8px 0 var(--floor),
-          8px 0 var(--floor);
-        color: #fff;
+        border-color: var(--color-foreground);
       }
 
-      &:hover > span {
-        color: #fff;
+      &:hover a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
     }
   }

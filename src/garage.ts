@@ -39,13 +39,13 @@ function write(parked: Parked[]) {
   }
 }
 
-/** La que se quita de una comparativa deja también su plaza de la barra. */
+/** La que se quita de una comparativa deja también su hueco de la barra. */
 export function unpark(id: string) {
   write(read().filter((bike) => bike.id !== id));
   dispatchEvent(new Event('storage'));
 }
 
-/** La que se añade a la comparativa de la barra ocupa también su plaza. */
+/** La que se añade a la comparativa de la barra ocupa también el suyo. */
 export function park(bike: Parked, compared: string[]) {
   const parked = read();
   const isSame =
@@ -190,7 +190,7 @@ export function openGarage(tray: HTMLElement) {
     if (!parked.length) slide('up');
     say(`${name}, ${next.length} de ${spaces.length} para comparar`);
     const shot = button
-      .closest('.bay, .pinned')
+      .closest('.card, .pinned')
       ?.querySelector<HTMLImageElement>('.shot img');
     const space = spaces[parked.length];
     if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
@@ -249,7 +249,7 @@ export function openGarage(tray: HTMLElement) {
       leave();
     }
   });
-  // En la portada, el buscador enseña la comparativa sin salir y las motos van de la barra a su plaza.
+  // En la portada, el buscador enseña la comparativa sin salir y las motos van de la barra a su sitio.
   go.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !go.href) return;
     const isTaken = !dispatchEvent(

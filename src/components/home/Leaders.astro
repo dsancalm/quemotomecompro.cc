@@ -1,6 +1,6 @@
 ---
 import { formatNumber } from '~/catalog/specs';
-import Bay from '~/components/Bay';
+import BikeCard from '~/components/BikeCard';
 import type { typeShortcuts } from '~/home/shortcuts';
 
 interface Props {
@@ -8,7 +8,7 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL;
-// Una fila a medias no llena el garaje.
+// Sin filas a medias.
 const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 ---
 
@@ -21,7 +21,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     <legend class="sr-only">Tipo de moto</legend>
     {
       types.map(({ type, title }, index) => (
-        <label class={`pick type-${type}`}>
+        <label class="pick">
           <input type="radio" name="type" value={type} checked={index === 0}>
           <span>{title}</span>
         </label>
@@ -31,9 +31,13 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   <div class="panels">
     {
       types.map(({ type, title, query, total, bikes }) => (
-      <div class={`panel showcase type-${type}`} data-type={type}>
-        <ol class="bays four small" aria-label={title}>
-          {bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={index + 1} />)}
+      <div class="panel" data-type={type}>
+        <ol class="cards four" aria-label={title}>
+          {bikes.map((bike) => (
+            <BikeCard {bike} baseUrl={base}>
+              {bike.registrations && <p class="seen">{formatNumber(bike.registrations)} matriculadas</p>}
+            </BikeCard>
+          ))}
         </ol>
         <p class="more">
           <a href={`${base}?${new URLSearchParams({ q: query })}`} class="solid">Buscar entre las {formatNumber(total)}</a>
@@ -48,7 +52,6 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   // Sin JavaScript se ven todos los tipos, uno debajo de otro.
   const section = document.querySelector<HTMLElement>('.leaders');
   const panels = [...(section?.querySelectorAll<HTMLElement>('.panel') ?? [])];
-  const LEAN = '7rem';
   const MOST_WAIT_MS = 400;
   let asked: HTMLElement | undefined;
   let shown: HTMLElement | undefined;
@@ -80,16 +83,13 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     const timing = { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
     next.querySelectorAll('.shot').forEach((shot, index) => {
       shot.animate(
-        { translate: ['-45% 0', '0 0'] },
+        { translate: ['60% 0', '0 0'] },
         { ...timing, delay: index * 50, fill: 'backwards' },
       );
     });
     await next.animate(
       {
-        clipPath: [
-          `polygon(0 0, 0 0, -${LEAN} 100%, -${LEAN} 100%)`,
-          `polygon(0 0, calc(100% + ${LEAN}) 0, 100% 100%, -${LEAN} 100%)`,
-        ],
+        clipPath: ['inset(0 0 0 100%)', 'inset(0)'],
       },
       timing,
     ).finished;
@@ -120,12 +120,10 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   label span {
     display: grid;
     place-items: center;
-    min-height: 3.25rem;
+    min-height: 3rem;
     padding-inline: 1rem;
-    border-bottom: 8px solid var(--floor);
-    border-radius: 3px;
+    border-radius: 4px;
     background: var(--color-muted);
-    font-size: 1.125rem;
     font-weight: 600;
     transition:
       background-color 0.15s,
@@ -140,14 +138,14 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 
   :checked + span,
   label:hover :checked + span {
-    background: var(--floor);
-    color: #fff;
+    background: var(--color-foreground);
+    color: var(--color-background);
   }
 
   :focus-visible + span {
     outline: 3px solid var(--color-foreground);
     outline-offset: 0;
-    box-shadow: inset 0 0 0 3px var(--color-accent);
+    box-shadow: inset 0 0 0 3px var(--color-background);
   }
 
   @media (forced-colors: active) {
@@ -175,42 +173,16 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   }
 
   .panel {
-    --air: 8.875rem;
+    padding-top: 1rem;
+    background: var(--color-background);
+  }
 
-    /* El fondo de la plancha y sus plazas miden el mismo aire. */
-    .bays {
-      --air: inherit;
-    }
-
-    @media (min-width: 48.01rem) {
-      .bays {
-        --depth: 10.5rem;
-        --tall: 16.25rem;
-      }
-    }
-
-    @media (max-width: 64rem) {
-      --air: 6rem;
-    }
-
-    @media (max-width: 48rem) {
-      --air: 4.375rem;
-    }
+  .seen {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
   }
 
   .more {
-    padding: 0.25rem var(--gutter) 1.75rem;
-
-    .solid {
-      background: #fff;
-      color: var(--color-foreground);
-
-      @media (hover: hover) {
-        &:hover {
-          background: var(--color-accent);
-        }
-      }
-    }
+    padding: 1.75rem var(--gutter) 0;
   }
-
 </style>

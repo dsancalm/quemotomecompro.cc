@@ -6,13 +6,11 @@ import {
   formatSpec,
   specLabel,
 } from '~/catalog/specs';
-import { type FigureSpec, figuresOf } from './figures';
 
-/** Los datos de la ficha, repartidos en apartados. De cada uno se pinta en el suelo la primera cifra que haya. */
+/** Los datos de la ficha, repartidos en apartados. */
 export const GROUPS: {
   title: string;
   keys: (keyof Specs)[];
-  painted: FigureSpec[];
 }[] = [
   {
     title: 'Motor',
@@ -26,33 +24,26 @@ export const GROUPS: {
       'finalDrive',
       'topSpeedKmh',
     ],
-    painted: ['powerKw', 'displacementCc', 'topSpeedKmh'],
   },
   {
     title: 'Peso y medidas',
     keys: ['weightKg', 'dryWeightKg', 'seatHeightMm', 'wheelbaseMm', 'abs'],
-    painted: ['weightKg', 'seatHeightMm'],
   },
   {
     title: 'Consumo y autonomía',
     keys: ['consumptionL100Km', 'tankL', 'rangeKm', 'co2GKm'],
-    painted: ['consumptionL100Km', 'rangeKm'],
   },
 ];
 
 /** Los apartados que tienen algún dato. */
 export const groupsOf = (bike: Bike) =>
-  GROUPS.map(({ title, keys, painted }) => {
-    const [figure] = figuresOf(bike, painted);
-    return {
-      title,
-      paint: figure && `${figure.value} ${figure.unit}`,
-      rows: keys.flatMap((key) => {
-        const value = formatSpec(key, bike.specs);
-        return value ? { label: specLabel(key), value } : [];
-      }),
-    };
-  }).filter(({ rows }) => rows.length > 0);
+  GROUPS.map(({ title, keys }) => ({
+    title,
+    rows: keys.flatMap((key) => {
+      const value = formatSpec(key, bike.specs);
+      return value ? { label: specLabel(key), value } : [];
+    }),
+  })).filter(({ rows }) => rows.length > 0);
 
 /** De qué registros salen sus años, si no son de Wikipedia. */
 const isFrom = (registry: string, { sources }: Bike) =>

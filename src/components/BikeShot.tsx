@@ -17,9 +17,9 @@ function Shadow({ cutout }: { cutout: Cutout }) {
   const length = Math.hypot(x2 - x1, y2 - y1);
   // Una ancha y suave bajo la moto y otra oscura donde pisa cada rueda.
   const pools = [
-    [(x1 + x2) / 2, (y1 + y2) / 2, length * 0.64, height * 0.1, 0.55],
-    [x1, y1, length * 0.18, height * 0.03, 1],
-    [x2, y2, length * 0.18, height * 0.03, 1],
+    [(x1 + x2) / 2, (y1 + y2) / 2, length * 0.66, height * 0.07, 0.4],
+    [x1, y1, length * 0.17, height * 0.025, 0.8],
+    [x2, y2, length * 0.17, height * 0.025, 0.8],
   ];
   return (
     <svg
@@ -42,7 +42,7 @@ function Shadow({ cutout }: { cutout: Cutout }) {
   );
 }
 
-/** La moto sin fondo, con la sombra donde apoyan sus ruedas; o su foto entera, o la silueta de su tipo pintada en el suelo. */
+/** La moto sin fondo sobre el color de su carrocería, con la sombra donde apoyan sus ruedas; o su foto entera, o el dibujo de su tipo. */
 export default function BikeShot({
   bike,
   baseUrl,
@@ -50,21 +50,23 @@ export default function BikeShot({
   isTravelling = false,
 }: Props) {
   const { photo } = bike;
-  const kind = !photo ? 'shot stencil' : photo.cutout ? 'shot' : 'shot framed';
+  const kind = photo ? (photo.cutout?.[6] ?? 'photo') : 'drawing';
   return (
-    <span
-      className={kind}
-      style={
-        isTravelling ? { viewTransitionName: `bike-${bike.id}` } : undefined
-      }
-    >
-      {photo?.cutout && <Shadow cutout={photo.cutout} />}
-      <img
-        src={`${baseUrl}${pictureOf(bike)}`}
-        alt={photo ? fullName(bike) : ''}
-        loading={isEager ? undefined : 'lazy'}
-        decoding="async"
-      />
+    <span className={`tile tone-${kind}`}>
+      <span
+        className="shot"
+        style={
+          isTravelling ? { viewTransitionName: `bike-${bike.id}` } : undefined
+        }
+      >
+        {photo?.cutout && <Shadow cutout={photo.cutout} />}
+        <img
+          src={`${baseUrl}${pictureOf(bike)}`}
+          alt={photo ? fullName(bike) : ''}
+          loading={isEager ? undefined : 'lazy'}
+          decoding="async"
+        />
+      </span>
     </span>
   );
 }

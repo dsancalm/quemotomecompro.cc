@@ -6,7 +6,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { park, unpark } from '~/garage';
 import { fullName } from '~/search/bikes';
 import { type Comparison, MAX_COMPARED } from '~/search/compare';
-import Bay from './Bay';
+import BikeCard from './BikeCard';
 import ComparisonTable from './ComparisonTable';
 
 interface Props {
@@ -118,13 +118,12 @@ export default function Versus({
       style={{ '--bikes': bikes.length } as CSSProperties}
     >
       <h2 className="sr-only">Las motos</h2>
-      <ol aria-label="Motos comparadas" className="bays mixed">
+      <ol aria-label="Motos comparadas" className="cards">
         {bikes.map((bike) => (
-          <Bay
+          <BikeCard
             key={bike.id}
             bike={bike}
             baseUrl={baseUrl}
-            paint={bike.model}
             isEager
             isTravelling
             action={

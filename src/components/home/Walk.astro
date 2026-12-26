@@ -1,6 +1,6 @@
 ---
 import type { IndexedBike } from '~/catalog/schema';
-import Bay from '~/components/Bay';
+import BikeCard from '~/components/BikeCard';
 
 interface Props {
   bikes: IndexedBike[];
@@ -10,21 +10,23 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <div class="walk">
-  <h2 id="walk" class="md:sr-only">Diez motos, de 1990 a 2025</h2>
+  <div class="heading">
+    <h2 id="walk">Diez motos, de 1990 a 2025</h2>
+    <p class="arrows">
+      <button type="button" data-step="-1" aria-label="Motos anteriores">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5" /></svg>
+      </button>
+      <button type="button" data-step="1" aria-label="Motos siguientes">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+      </button>
+    </p>
+  </div>
   {/* biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado. */}
   <section class="track" tabindex="0" aria-labelledby="walk">
-    <ol class="bays mixed showcase">
-      {Astro.props.bikes.map((bike, index) => <Bay {bike} baseUrl={base} paint={`${bike.yearFrom}`} isEager={index === 0} />)}
+    <ol>
+      {Astro.props.bikes.map((bike) => <BikeCard {bike} baseUrl={base} />)}
     </ol>
   </section>
-  <div class="arrows mixed">
-    <button type="button" data-step="-1" aria-label="Motos anteriores">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5" /></svg>
-    </button>
-    <button type="button" data-step="1" aria-label="Motos siguientes">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
-    </button>
-  </div>
 </div>
 
 <script>
@@ -46,8 +48,8 @@ const base = import.meta.env.BASE_URL;
     overflow: hidden;
   }
 
-  h2 {
-    padding: 1.75rem var(--gutter) 0;
+  .heading {
+    justify-content: space-between;
   }
 
   .track {
@@ -63,58 +65,51 @@ const base = import.meta.env.BASE_URL;
   }
 
   ol {
-    --depth: 13rem;
-    --air: 8.875rem;
-    --tall: 17rem;
-
     display: flex;
     width: max-content;
-    min-width: 100%;
-    padding-inline: calc(var(--gutter) - 6px);
-    background: linear-gradient(
-      transparent var(--air),
-      color-mix(in oklab, var(--ground) 80%, #000) 0,
-      var(--ground) calc(var(--air) + var(--depth) * 0.55)
-    );
 
-    /* Un solo suelo, que se desplaza con la fila. */
-    :global(.stage::before) {
-      display: none;
-    }
+    :global(.card) {
+      --shape: 1 / 1;
 
-    :global(.bay) {
       flex: none;
-      width: clamp(17rem, 26.5cqi, 25rem);
+      width: clamp(17rem, 30cqi, 32rem);
       scroll-snap-align: center;
     }
 
-    :global(.paint) {
-      height: calc(var(--depth) * 0.72);
+    :global(.about) {
+      padding-left: 1.25rem;
+    }
+
+    :global(.card:first-child .about) {
+      padding-left: var(--gutter);
+    }
+
+    /* El año en que salió, como en una línea del tiempo. */
+    :global(.years) {
+      order: -1;
     }
 
     :global(.shot) {
-      bottom: calc(var(--depth) * 0.36);
+      inset: 14% 10% 12%;
     }
   }
 
   .arrows {
     display: flex;
-    justify-content: flex-end;
     gap: 4px;
-    padding: 0 var(--gutter) 1rem;
-    background: var(--ground);
 
     button {
       display: grid;
       place-items: center;
-      width: 3rem;
-      height: 3rem;
+      width: 2.75rem;
+      height: 2.75rem;
       border-radius: 4px;
-      background: #fff;
+      background: var(--color-muted);
+      color: var(--color-foreground);
 
       @media (hover: hover) {
         &:hover {
-          background: var(--color-accent);
+          background: var(--color-muted-hover);
         }
       }
     }
@@ -128,77 +123,37 @@ const base = import.meta.env.BASE_URL;
     }
   }
 
-  @media (max-width: 64rem) {
-    ol {
-      --air: 6.5rem;
-    }
-  }
-
   @media (max-width: 48rem) {
-    ol {
-      --depth: 10.75rem;
-      --air: 4.5rem;
-      --tall: 12.25rem;
-
-      :global(.bay) {
-        width: 74cqi;
-      }
+    ol :global(.card) {
+      width: 80cqi;
     }
   }
 
+  /* Al pasar, la moto cruza su color más deprisa que él. */
   @media (prefers-reduced-motion: no-preference) {
-    /* Al llegar, cada moto entra rodando y frena en su plaza. */
-    :global(:root:not([data-toured])) ol :global(.shot) {
-      animation: drive-in 0.8s var(--ease-park) backwards;
-    }
-
-    :global(:root:not([data-toured])) ol :global(.bay:nth-child(2) .shot) {
-      animation-delay: 0.06s;
-    }
-    :global(:root:not([data-toured])) ol :global(.bay:nth-child(3) .shot) {
-      animation-delay: 0.12s;
-    }
-    :global(:root:not([data-toured])) ol :global(.bay:nth-child(n + 4) .shot) {
-      animation-delay: 0.18s;
-    }
-
-    /*
-     * El punto de fuga no se mueve del centro de la pantalla: el de cada plaza
-     * se corre justo lo que se desplaza. Se camina por el garaje, no se empuja.
-     */
     @supports (animation-timeline: view()) {
-      ol :global(.bay) {
+      ol :global(.card) {
         view-timeline-name: --passing;
         view-timeline-axis: x;
         view-timeline-inset: 0;
       }
 
-      ol :global(.plane) {
-        animation-name: vanish;
+      ol :global(.shot) {
+        animation-name: cross;
         animation-timing-function: linear;
         animation-fill-mode: both;
         animation-timeline: --passing;
-        animation-range: cover -100% cover 200%;
+        animation-range: cover 0% cover 100%;
       }
     }
   }
 
-  @keyframes drive-in {
+  @keyframes cross {
     from {
-      transform: translateX(70vw);
-    }
-  }
-
-  @keyframes vanish {
-    from {
-      transform: translateX(calc(-150cqi - 150%))
-        perspective(calc(var(--depth) * 3.2)) rotateX(57deg)
-        translateX(calc(150cqi + 150%));
+      transform: translateX(34%);
     }
     to {
-      transform: translateX(calc(150cqi + 150%))
-        perspective(calc(var(--depth) * 3.2)) rotateX(57deg)
-        translateX(calc(-150cqi - 150%));
+      transform: translateX(-34%);
     }
   }
 </style>

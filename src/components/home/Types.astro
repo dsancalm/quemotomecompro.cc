@@ -1,5 +1,7 @@
 ---
+import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
 import type { typeShortcuts } from '~/home/shortcuts';
 
 interface Props {
@@ -7,72 +9,101 @@ interface Props {
 }
 
 const base = import.meta.env.BASE_URL;
+/** La más vista que tenga foto sin fondo. */
+const faceOf = (bikes: IndexedBike[]) =>
+  bikes.find(({ photo }) => photo?.cutout) ?? bikes[0];
 ---
 
 <nav class="types" id="tipos" aria-label="Motos por tipo">
   <ul>
     {
-      Astro.props.types.map(({ type, title, query, total }) => (
-        <li class={`type-${type}`}>
-          <a href={`${base}?${new URLSearchParams({ q: query })}`}>
-            <span>{title}</span> <b>{formatNumber(total)}</b>
-          </a>
-        </li>
-      ))
+      Astro.props.types.map(({ title, query, total, bikes }) => {
+        const face = faceOf(bikes);
+        return (
+          <li>
+            <a href={`${base}?${new URLSearchParams({ q: query })}`}>
+              {face && <span class="face" aria-hidden="true"><BikeShot bike={face} baseUrl={base} /></span>}
+              <span class="name">{title} <small>{formatNumber(total)}</small></span>
+            </a>
+          </li>
+        );
+      })
     }
   </ul>
 </nav>
-
 <style>
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(10.5rem, 100%), 1fr));
-    gap: 4px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    height: 100%;
-    min-height: 3.25rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 3px;
-    background: var(--floor);
-    color: #fff;
-    font-size: 1.125rem;
-    line-height: 1.15;
-    transition: background-color 0.15s;
+    position: relative;
+    display: block;
+
+
+    :global(.tile) {
+      aspect-ratio: 1;
+    }
+
+    :global(.shot) {
+      inset: 32% 9% 9%;
+      transition: transform 0.5s var(--ease-glide);
+    }
 
     @media (hover: hover) {
-      &:hover {
-        background: color-mix(in oklab, var(--floor) 78%, #000);
+      &:hover .name {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
       }
+
+      &:hover :global(.shot) {
+        transform: translateX(-4%);
+      }
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline-offset: -4px;
     }
   }
 
-  b {
-    font: 700 2.25rem / 1 var(--font-paint);
+  .name {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.2;
+
+    small {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 48rem) {
     ul {
-      display: flex;
-      margin-inline: calc(var(--gutter) * -1);
-      overflow-x: auto;
-      padding-inline: var(--gutter);
-      scrollbar-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    a {
-      min-height: 3rem;
-      font-size: 1.0625rem;
-      white-space: nowrap;
+    .name {
+      left: 0.625rem;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
     }
+  }
 
-    b {
-      font-size: 1.75rem;
+  @media (max-width: 22rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

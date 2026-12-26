@@ -29,10 +29,10 @@ describe('ficha', () => {
     expect([...placed, 'priceEur'].sort()).toEqual([...SPEC_KEYS].sort());
   });
 
-  it('pinta la primera cifra que haya y calla los apartados vacíos', () => {
-    expect(groupsOf(bike).map(({ title, paint }) => [title, paint])).toEqual([
-      ['Motor', '689 cc'],
-      ['Peso y medidas', '805 mm'],
+  it('calla los apartados vacíos', () => {
+    expect(groupsOf(bike).map(({ title }) => title)).toEqual([
+      'Motor',
+      'Peso y medidas',
     ]);
   });
 

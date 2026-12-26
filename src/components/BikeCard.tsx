@@ -6,12 +6,10 @@ import type { IndexedBike } from '~/catalog/schema';
 import { fullName, yearRange } from '~/search/bikes';
 import BikeShot from './BikeShot';
 import CompareButton from './CompareButton';
-import Floor from './Floor';
 
 interface Props {
   bike: IndexedBike;
   baseUrl: string;
-  paint?: string | number | undefined;
   isEager?: boolean;
   isTravelling?: boolean;
   /** En lugar del botón de comparar. */
@@ -34,28 +32,24 @@ export function Credit({ bike: { photo } }: { bike: IndexedBike }) {
   );
 }
 
-/** Una moto aparcada en su plaza. El color del suelo dice de qué tipo es. */
-export default function Bay({
+/** Una moto sobre el color de su carrocería, con sus cifras debajo. */
+export default function BikeCard({
   bike,
   baseUrl,
-  paint,
   isEager = false,
   isTravelling = false,
   action,
   children,
 }: Props) {
   return (
-    <li className={`bay type-${bike.category ?? 'unknown'}`}>
-      <div className="stage">
-        <Floor paint={paint} />
-        <BikeShot
-          bike={bike}
-          baseUrl={baseUrl}
-          isEager={isEager}
-          isTravelling={isTravelling}
-        />
-      </div>
-      <div className="sign">
+    <li className="card">
+      <BikeShot
+        bike={bike}
+        baseUrl={baseUrl}
+        isEager={isEager}
+        isTravelling={isTravelling}
+      />
+      <div className="about">
         <h3 className="wrap-break-word">
           <a href={`${baseUrl}motos/${bike.id}/`}>
             <span>{bike.brand}</span> {bike.model}

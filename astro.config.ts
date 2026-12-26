@@ -6,17 +6,6 @@ const siteUrl = new URL(
   process.env.SITE_URL ?? 'https://dsancalm.github.io/quemotomecompro.cc/',
 );
 
-const local = (name: string, weight: number | string, src: string) => ({
-  provider: fontProviders.local(),
-  name,
-  cssVariable: `--font-${name.toLowerCase().replaceAll(' ', '-')}` as const,
-  options: {
-    variants: [{ weight, src: [src] }] as [
-      { weight: typeof weight; src: [string] },
-    ],
-  },
-});
-
 export default defineConfig({
   site: siteUrl.origin,
   base: siteUrl.pathname,
@@ -36,21 +25,21 @@ export default defineConfig({
   },
   integrations: [react()],
   fonts: [
-    local(
-      'Sofia Sans',
-      '1 1000',
-      './node_modules/@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2',
-    ),
-    local(
-      'Sofia Sans Condensed',
-      700,
-      './node_modules/@fontsource/sofia-sans-condensed/files/sofia-sans-condensed-latin-700-normal.woff2',
-    ),
-    local(
-      'Sofia Sans Extra Condensed',
-      700,
-      './node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-700-normal.woff2',
-    ),
+    {
+      provider: fontProviders.local(),
+      name: 'Overpass',
+      cssVariable: '--font-overpass',
+      options: {
+        variants: [
+          {
+            weight: '100 900',
+            src: [
+              './node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2',
+            ],
+          },
+        ],
+      },
+    },
   ],
   vite: { plugins: [tailwindcss()] },
 });

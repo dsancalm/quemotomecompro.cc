@@ -2,7 +2,6 @@ import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import { compare, MAX_COMPARED } from '~/search/compare';
-import Floor from './Floor';
 import Recommendations from './Recommendations';
 import { transition } from './transition';
 import Versus from './Versus';
@@ -20,8 +19,8 @@ const EXAMPLES = [
   '500 cc para ciudad con consumo muy bajo',
 ];
 
-/** Las primeras ya se ven, con su puesto pintado en el suelo: estas frases son para quien escucha. */
-const PODIUM = /^(La que mejor encaja|Después,)/;
+/** Las primeras ya se ven, por orden: estas frases son para quien escucha. */
+const ORDER = /^(La que mejor encaja|Después,)/;
 
 const motosOf = (answer: Answer) =>
   answer.kind === 'comparison' ? answer.bikes : answer.candidates;
@@ -45,7 +44,7 @@ const render = (update: () => void, isSearching: boolean) =>
     update();
     const page = document.documentElement;
     page.toggleAttribute('data-searching', isSearching);
-    // Al volver a la portada, sus motos ya están aparcadas.
+    // Al volver a la portada, sus motos ya han llegado.
     page.toggleAttribute('data-toured', true);
   }, 'page');
 
@@ -147,7 +146,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
         setStatus('idle');
       }, false);
     }
-    /** La barra de comparar cede su enlace, y sus fotos viajan a las plazas. */
+    /** La barra de comparar cede su enlace, y sus fotos viajan a la comparativa. */
     function handleVersus(event: Event) {
       event.preventDefault();
       document.documentElement.dataset.flown = '';
@@ -289,7 +288,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
                 {shown.summary.slice(1).map((sentence) => (
                   <span
                     key={sentence}
-                    className={PODIUM.test(sentence) ? 'sr-only' : undefined}
+                    className={ORDER.test(sentence) ? 'sr-only' : undefined}
                   >
                     {sentence}{' '}
                   </span>
@@ -313,10 +312,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           />
         )}
         {shown && !motosOf(shown).length && (
-          <div className="bays vacant" aria-hidden="true">
-            <div className="bay stage">
-              <Floor paint="?" />
-            </div>
+          <div className="tile tone-drawing nothing">
+            <span className="shot">
+              <img src={`${baseUrl}illustrations/covered.svg`} alt="" />
+            </span>
           </div>
         )}
       </div>

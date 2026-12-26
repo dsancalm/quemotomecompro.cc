@@ -4,7 +4,7 @@ import { CATEGORY_NAMES } from '~/catalog/specs';
 import { markButtons } from '~/garage';
 import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
-import Bay from './Bay';
+import BikeCard from './BikeCard';
 import CompareButton from './CompareButton';
 import { transition } from './transition';
 
@@ -32,7 +32,7 @@ const COLUMNS: FigureSpec[] = [
 
 type Candidates = Recommendation['candidates'];
 
-/** Por qué encaja, sin repetir las cifras de la plaza ni lo que cumplen todas. */
+/** Por qué encaja, sin repetir las cifras que ya se ven ni lo que cumplen todas. */
 function Reasons({
   bike,
   facts,
@@ -125,7 +125,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
             </fieldset>
             <fieldset>
               <legend className="sr-only">Vista</legend>
-              {['Plazas', 'Tabla'].map((label, index) => (
+              {['Fotos', 'Tabla'].map((label, index) => (
                 <label key={label} className="pick">
                   <input
                     type="radio"
@@ -193,19 +193,18 @@ export default function Recommendations({ result, baseUrl }: Props) {
           ) : (
             <ol
               aria-label="Motos recomendadas"
-              className="bays mixed ranked arriving"
+              className="cards ranked arriving"
             >
               {sorted.map((candidate, index) => (
-                <Bay
+                <BikeCard
                   key={candidate.bike.id}
                   bike={candidate.bike}
                   baseUrl={baseUrl}
-                  paint={index + 1}
                   isEager={index < 2}
                   isTravelling
                 >
                   <Reasons {...candidate} criteria={criteria} />
-                </Bay>
+                </BikeCard>
               ))}
             </ol>
           )}

@@ -1,10 +1,9 @@
 ---
 import { catalog, indexed } from '~/catalog';
 import { brandSlug } from '~/catalog/names';
-import { Credit } from '~/components/Bay';
+import { Credit } from '~/components/BikeCard';
 import BikeShot from '~/components/BikeShot';
 import Brands from '~/components/Brands.astro';
-import Floor from '~/components/Floor';
 import { BRAND_FACES } from '~/home/picks';
 import Base from '~/layouts/Base.astro';
 
@@ -34,15 +33,12 @@ const faces = indexed
         <input id="filter" type="search" autocomplete="off" placeholder="Yamaha">
       </div>
     </header>
-    <ul class="bays mixed four arriving" aria-label="Las marcas con más fichas">
+    <ul class="cards four arriving" aria-label="Las marcas con más fichas">
       {
         faces.map(({ bike, count }, index) => (
-          <li class={`bay type-${bike.category ?? 'unknown'}`}>
-            <div class="stage">
-              <Floor paint={bike.brand} />
-              <BikeShot {bike} baseUrl={base} isEager={index < 2} />
-            </div>
-            <div class="sign">
+          <li class="card">
+            <BikeShot {bike} baseUrl={base} isEager={index < 2} />
+            <div class="about">
               <h2><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a></h2>
               <p>{count} fichas</p>
               <Credit {bike} />
@@ -86,10 +82,6 @@ const faces = indexed
     padding-block: 1rem 4rem;
   }
 
-  .sign h2 {
-    font-size: 1.5rem;
-  }
-
   .heading {
     margin-top: 3.5rem;
   }
@@ -115,9 +107,8 @@ const faces = indexed
       width: 100%;
       height: 3rem;
       padding-inline: 0.75rem;
-      border: 2px solid var(--color-input);
+      border: 2px solid var(--color-foreground);
       border-radius: 4px;
-      background: var(--color-card);
     }
 
     @media (max-width: 48rem) {
@@ -125,20 +116,9 @@ const faces = indexed
     }
   }
 
-  /* Al escribir, la lista filtrada ocupa el sitio de las plazas. */
-  .page:has(#filter:not(:placeholder-shown)) :is(.bays, .heading) {
+  /* Al escribir, la lista filtrada ocupa el sitio de las fotos. */
+  .page:has(#filter:not(:placeholder-shown)) :is(.cards, .heading) {
     display: none;
-  }
-
-  .bays :global(.shot) {
-    /* El nombre se lee por delante de las ruedas. */
-    bottom: calc(var(--depth) * 0.42);
-  }
-
-  @media (min-width: 48.01rem) {
-    .bays {
-      margin-top: 1.75rem;
-    }
   }
 
   .none {

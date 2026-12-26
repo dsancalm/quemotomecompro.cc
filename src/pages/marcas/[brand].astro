@@ -3,7 +3,7 @@ import { catalog, indexBike } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import { CATEGORY_PLURALS } from '~/catalog/specs';
-import Bay from '~/components/Bay';
+import BikeCard from '~/components/BikeCard';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
@@ -38,7 +38,6 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
     const models = modelsOf(group);
     return {
       id: category ?? 'otras',
-      type: category ?? 'unknown',
       name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
       count: models.length,
       // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
@@ -72,8 +71,8 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     types.length > 1 && (
       <nav aria-label="Tipos de moto" class="tabs">
         <ul>
-          {types.map(({ id, type, name, count }) => (
-            <li class={`type-${type}`}>
+          {types.map(({ id, name, count }) => (
+            <li>
               <a href={`#${id}`}><span class="first-letter:uppercase">{name}</span> <b>{count}<span class="sr-only"> {count === 1 ? 'modelo' : 'modelos'}</span></b></a>
             </li>
           ))}
@@ -82,15 +81,15 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     )
   }
   {
-    types.map(({ id, type, name, pictured, listed }) => (
-      <section id={id} class:list={['type', `type-${type}`, modelCount < 4 && `few of-${pictured.length}`]}>
+    types.map(({ id, name, pictured, listed }) => (
+      <section id={id} class:list={['type', modelCount < 4 && 'few']}>
         <div class="heading"><h2>{name}</h2></div>
         {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
-          const bays = (
-            <ul class="bays four small arriving">
+          const cards = (
+            <ul class="cards four arriving">
               {models.map(({ model, versions, shown }) => (
                 shown && (
-                  <Bay bike={indexBike(shown)} baseUrl={base}>
+                  <BikeCard bike={indexBike(shown)} baseUrl={base}>
                     {versions.length > 1 && (
                       <details>
                         <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>
@@ -101,7 +100,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
                         </ul>
                       </details>
                     )}
-                  </Bay>
+                  </BikeCard>
                 )
               ))}
             </ul>
@@ -109,9 +108,9 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
           return index ? (
             <details class="more">
               <summary>{models.length} {models.length === 1 ? 'modelo' : 'modelos'} más<span class="sr-only"> de {name}</span></summary>
-              {bays}
+              {cards}
             </details>
-          ) : bays;
+          ) : cards;
         })}
         {listed.length > 0 && (
           <details class="more" open={!pictured.length}>
@@ -146,11 +145,6 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Hasta 170 plazas: solo se mueven las motos. */
-  .arriving :global(.plane) {
-    animation: none;
-  }
-
   .tabs {
     position: sticky;
     top: 0;
@@ -176,25 +170,24 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       gap: 0.75rem;
       min-height: 3rem;
       padding-inline: 0.875rem;
-      border-radius: 3px;
-      background: var(--floor);
-      color: #fff;
+      border-radius: 4px;
+      background: var(--color-muted);
       font-weight: 600;
 
       @media (hover: hover) {
         &:hover {
-          background: color-mix(in oklab, var(--floor) 78%, #000);
+          background: var(--color-muted-hover);
         }
       }
 
       &:focus-visible {
-        outline-offset: -5px;
-        outline-color: #fff;
+        outline-offset: -3px;
+        box-shadow: none;
       }
     }
 
     b {
-      font: 700 1.5rem / 1 var(--font-paint);
+      font-weight: 400;
     }
   }
 
@@ -208,19 +201,18 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Hay marcas con trescientos modelos: plazas pequeñas y solo cilindrada y potencia. */
-  .type :global(.bays) {
-    --depth: 6.5rem;
-    --air: 5rem;
-    --tall: 9.5rem;
+  /* Hay marcas con trescientos modelos: fotos pequeñas y solo cilindrada y potencia. */
+  .type :global(.cards) {
     --label: none;
-
-    row-gap: 1.75rem;
 
     :global(h3 span),
     :global(.figures dt),
     :global(.figures > :nth-child(n + 3)) {
       display: none;
+    }
+
+    :global(.figures) {
+      margin-top: 0.25rem;
     }
 
     :global(.figures dd) {
@@ -229,59 +221,16 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Con dos o tres motos, plazas grandes y solo las que hacen falta. */
-  @media (min-width: 48.01rem) {
-    .few > :global(.bays) {
-      --ground: #38423e;
-      --depth: 9.5rem;
-      --air: 7rem;
-      --tall: 14rem;
-
-      grid-template-columns: repeat(var(--count), minmax(0, 25rem));
-    }
-
-    .few > :global(.bays > .bay) {
-      --vanish: calc((var(--count) / 2 - var(--column)) * 100%);
-      --lean: 0.15;
-    }
-
-    .of-1 {
-      --count: 1;
-    }
-    .of-2 {
-      --count: 2;
-    }
-    .of-3 {
-      --count: 3;
+  @media (min-width: 64rem) {
+    .type:not(.few) :global(.cards) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 
-  @media (min-width: 64rem) {
-    .type:not(.few) :global(.bays) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-
-      :global(.bay) {
-        --vanish: calc((3 - var(--column)) * 100%);
-        --lean: 0.08;
-      }
-      :global(.bay:nth-child(6n + 1)) {
-        --column: 0;
-      }
-      :global(.bay:nth-child(6n + 2)) {
-        --column: 1;
-      }
-      :global(.bay:nth-child(6n + 3)) {
-        --column: 2;
-      }
-      :global(.bay:nth-child(6n + 4)) {
-        --column: 3;
-      }
-      :global(.bay:nth-child(6n + 5)) {
-        --column: 4;
-      }
-      :global(.bay:nth-child(6n)) {
-        --column: 5;
-      }
+  /* Con dos o tres motos, fotos grandes. */
+  @media (min-width: 48.01rem) {
+    .few :global(.cards) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -309,8 +258,12 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       font-weight: 600;
     }
 
-    > :global(.bays) {
-      margin-inline: calc(var(--gutter) * -1);
+    > :global(.cards) {
+      margin-inline: 0;
+
+      @media (max-width: 48rem) {
+        margin-inline: calc(var(--gutter) * -1);
+      }
     }
 
     + .more {
