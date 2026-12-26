@@ -1957,9 +1957,9 @@
  },
  "DUCATI/851": {
   "file": "ducati-851.webp",
-  "author": "Glachlan",
-  "license": "PDM-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_851.jpg"
+  "author": "Steffen Wolf at German Wikipedia",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_851_(DSCF0128)_(cropped).JPG"
  },
  "DUCATI/888": {
   "file": "ducati-888.webp",
@@ -2941,9 +2941,9 @@
  "HARLEYDAVIDSON/SOFTAILCUSTOM": null,
  "HARLEYDAVIDSON/SOFTAILDELUXE": {
   "file": "harleydavidson-softaildeluxe.webp",
-  "author": "InformationMasterTR",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Model_Harley-Davidson_Softail_Deluxe.jpg"
+  "author": "order_242 from Chile",
+  "license": "CC-BY-SA-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_FLSTN_Softail_Deluxe_1700_2013_(14313407291).jpg"
  },
  "HARLEYDAVIDSON/SOFTAILDEUCE": {
   "file": "harleydavidson-softaildeuce.webp",
@@ -3217,12 +3217,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CA_125_Rebel.jpg"
  },
- "HONDA/CB1": {
-  "file": "honda-cb1.webp",
-  "author": "JuliusRoch",
-  "license": "PDM-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB-1.JPG"
- },
+ "HONDA/CB1": null,
  "HONDA/CB1000BIGONE": {
   "file": "honda-cb1000bigone.webp",
   "author": "Piero at Dutch Wikipedia",
@@ -4814,12 +4809,7 @@
  "KAWASAKI/J125": null,
  "KAWASAKI/J300": null,
  "KAWASAKI/KDX125": null,
- "KAWASAKI/KDX200": {
-  "file": "kawasaki-kdx200.webp",
-  "author": "Prognation",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_1992_KDX200.jpg"
- },
+ "KAWASAKI/KDX200": null,
  "KAWASAKI/KDX250": null,
  "KAWASAKI/KE100": null,
  "KAWASAKI/KLE500": {
@@ -4848,12 +4838,7 @@
  },
  "KAWASAKI/KLR650TENGAI": null,
  "KAWASAKI/KLV1000": null,
- "KAWASAKI/KLX125": {
-  "file": "kawasaki-klx125.webp",
-  "author": "M.rJirapat",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLX_125.jpg"
- },
+ "KAWASAKI/KLX125": null,
  "KAWASAKI/KLX250": {
   "file": "kawasaki-klx250.webp",
   "author": "Los688",
@@ -6641,9 +6626,9 @@
  },
  "MOTOGUZZI/STRADA750": {
   "file": "motoguzzi-strada750.webp",
-  "author": "Luca Boldrini",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_750_Strada.jpg"
+  "author": "Arrivisto",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_750_Strada_(red).jpg"
  },
  "MOTOGUZZI/V100MANDELLO": {
   "file": "motoguzzi-v100mandello.webp",
@@ -6703,12 +6688,7 @@
  },
  "MOTOGUZZI/V7IIIRACER": null,
  "MOTOGUZZI/V7IIISPECIAL": null,
- "MOTOGUZZI/V7IIISTONE": {
-  "file": "motoguzzi-v7iiistone.webp",
-  "author": "Luca Boldrini",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V7_III_Stone.jpg"
- },
+ "MOTOGUZZI/V7IIISTONE": null,
  "MOTOGUZZI/V7IIRACER": null,
  "MOTOGUZZI/V7IISTORNELLO": null,
  "MOTOGUZZI/V7RACER": {
@@ -7529,12 +7509,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRK_921_RR_2026.jpg"
  },
  "QJMOTOR/SRT125DX": null,
- "QJMOTOR/SRT300DX": {
-  "file": "qjmotor-srt300dx.webp",
-  "author": "XDVRACE",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_300_DX.jpg"
- },
+ "QJMOTOR/SRT300DX": null,
  "QJMOTOR/SRT450RX": {
   "file": "qjmotor-srt450rx.webp",
   "author": "802xr",
@@ -8980,9 +8955,9 @@
  },
  "TRIUMPH/SPRINTGT": {
   "file": "triumph-sprintgt.webp",
-  "author": "Thesupermat",
+  "author": "Johannes Stanek",
   "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Sprint_GT_-_003.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_GT_1050_Baujahr_2010.jpg"
  },
  "TRIUMPH/SPRINTRS": {
   "file": "triumph-sprintrs.webp",
@@ -9076,12 +9051,7 @@
   "license": "CC-BY-SA-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Thunderbird_Sport.jpg"
  },
- "TRIUMPH/THUNDERBIRDSTORM": {
-  "file": "triumph-thunderbirdstorm.webp",
-  "author": "Thesupermat",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Thunderbird_Storm_-_001.jpg"
- },
+ "TRIUMPH/THUNDERBIRDSTORM": null,
  "TRIUMPH/TIGER1050": {
   "file": "triumph-tiger1050.webp",
   "author": "Thesupermat",
@@ -9317,9 +9287,9 @@
  },
  "VESPA/ET4125": {
   "file": "vespa-et4125.webp",
-  "author": "季 佐司",
-  "license": "PDM-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_ET4_125.jpg"
+  "author": "giant mice kill rabbits",
+  "license": "CC-BY-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_ET4_125_blue.jpg"
  },
  "VESPA/ET4150": null,
  "VESPA/GT": null,
@@ -9503,12 +9473,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_300_Rally.jpg"
  },
- "VOGE/300RR": {
-  "file": "voge-300rr.webp",
-  "author": "Retired electrician",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Voge_300RR_motorcycle,_Sept_2025_01.jpg"
- },
+ "VOGE/300RR": null,
  "VOGE/500AC": {
   "file": "voge-500ac.webp",
   "author": "2022mmbcu",

@@ -851,12 +851,6 @@
    "consumptionL100Km": 3
   },
   "registrations": 63,
-  "photo": {
-   "file": "qjmotor-srt300dx.webp",
-   "author": "XDVRACE",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:QJMotor_SRT_300_DX.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

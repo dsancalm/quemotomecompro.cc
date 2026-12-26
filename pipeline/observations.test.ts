@@ -46,6 +46,8 @@ describe('aggregate', () => {
       { ...vehicle, model: 'VTMZZ000000001234' },
       { ...vehicle, model: 'VTMZZ00000000123' },
       { ...vehicle, model: 'ZZM600S000123' },
+      { ...vehicle, model: 'FLA00000' },
+      { ...vehicle, model: 'LZZ00N00J000' },
       { ...vehicle, brand: '' },
       { ...vehicle, model: 'R 1200 GS ADVENTURE' },
     ]);

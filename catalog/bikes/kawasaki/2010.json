@@ -240,12 +240,6 @@
    "priceEur": 2823
   },
   "registrations": 146,
-  "photo": {
-   "file": "kawasaki-klx125.webp",
-   "author": "M.rJirapat",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLX_125.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

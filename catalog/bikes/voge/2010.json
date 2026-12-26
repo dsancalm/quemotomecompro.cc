@@ -88,12 +88,6 @@
    "consumptionL100Km": 2.6
   },
   "registrations": 29,
-  "photo": {
-   "file": "voge-300rr.webp",
-   "author": "Retired electrician",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Voge_300RR_motorcycle,_Sept_2025_01.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

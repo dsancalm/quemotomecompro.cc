@@ -59,11 +59,14 @@ describe('choosePhoto', () => {
     expect(named('Yamaha', 'XV1900', 'Yamaha XV1900')).toBeDefined();
   });
 
-  it('no publica una matrícula escrita en el título', () => {
-    expect(chosen('BMW R 1250 GS (AB12 CDE) - May 2026', 'BMW R1250GS')).toBe(
-      'BMW R1250GS',
-    );
-  });
+  it.each(['AB12 CDE', 'A123_BCD', '0000 BBB'])(
+    'no publica una matrícula escrita en el título: %s',
+    (plate) => {
+      expect(chosen(`BMW R 1250 GS (${plate}) - May 2026`, 'BMW R1250GS')).toBe(
+        'BMW R1250GS',
+      );
+    },
+  );
 
   it('prefiere la moto entera a un detalle', () => {
     expect(chosen('BMW R 1250 GS engine', 'BMW R1250GS')).toBe('BMW R1250GS');

@@ -1119,9 +1119,9 @@
   "registrations": 66,
   "photo": {
    "file": "triumph-sprintgt.webp",
-   "author": "Thesupermat",
+   "author": "Johannes Stanek",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Sprint_GT_-_003.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_GT_1050_Baujahr_2010.jpg"
   },
   "sources": [
    {
@@ -1869,12 +1869,6 @@
    "priceEur": 18182
   },
   "registrations": 65,
-  "photo": {
-   "file": "triumph-thunderbirdstorm.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Thunderbird_Storm_-_001.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

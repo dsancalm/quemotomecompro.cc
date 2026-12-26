@@ -21,7 +21,8 @@ const PARTIAL =
   /engine|motor(?!cycle|rad|bike|show)|detail|cockpit|dash|instrument|tacho|speedo|logo|badge|emblem|tank|exhaust|wheel|brake|headl|\brear\b|\bback\b|seat|\brac(e|ing)\b|rider|crash|police|paper craft|model kit|\bmini\b/i;
 
 /** «(VA22 PWL)»: algunos títulos llevan la matrícula, y el enlace a la foto la publicaría. */
-const PLATE = /\([A-Z]{1,2}\d{1,2}[ _]?[A-Z]{3}\)/;
+const PLATE =
+  /\(([A-Z]{1,2}\d{1,3}[ _]?[A-Z]{3}|\d{4}[ _]?[BCDFGHJ-NP-TV-Z]{3})\)/;
 
 interface Model {
   brand: string;

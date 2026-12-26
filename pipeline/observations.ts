@@ -30,9 +30,9 @@ export interface Observation extends Vehicle {
   units: number;
 }
 
-/** Algunas altas llevan el bastidor en la casilla del modelo: identifica a una moto concreta. */
+/** Algunas altas llevan el bastidor en la casilla del modelo: identifica a una moto concreta. También los de homologación individual, como «FLA12345». */
 const FRAME_NUMBER =
-  /\b[A-HJ-NPR-Z0-9]{11,13}\d{4}\b|\b[A-Z]{2}[A-Z0-9]*\d{6}\b|[- ]\d{6,}\b/i;
+  /\b[A-HJ-NPR-Z0-9]{11,13}\d{4}\b|\b[A-Z]{2}[A-Z0-9]*\d{6}\b|[- ]\d{6,}\b|\bFLA\d{5}\b|\b[A-Z]{3} ?\d\d[A-Z]\d\d[A-Z]\d{3}\b/i;
 
 export function aggregate(vehicles: Vehicle[]): Observation[] {
   const anonymous = vehicles
