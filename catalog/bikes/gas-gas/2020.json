@@ -1,24 +1,24 @@
 [
  {
-  "id": "gas-gas-ec-250-2020",
+  "id": "gas-gas-ec-250f-2020",
   "brand": "Gas Gas",
-  "model": "EC 250",
+  "model": "EC 250F",
   "yearFrom": 2020,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 249,
+   "displacementCc": 250,
    "cylinders": 1,
    "weightKg": 115,
    "seatHeightMm": 956,
    "wheelbaseMm": 1487,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7,
-   "topSpeedKmh": 100,
-   "priceEur": 10990
+   "co2GKm": 74,
+   "consumptionL100Km": 3.2,
+   "topSpeedKmh": 105,
+   "priceEur": 10535
   },
-  "registrations": 752,
+  "registrations": 342,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -32,72 +32,8 @@
    },
    {
     "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/gasgas/ec-250",
+    "url": "https://www.motofichas.com/marcas/gasgas/ec-250f",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "gas-gas-ec-250f-2020",
-  "brand": "Gas Gas",
-  "model": "EC 250F",
-  "yearFrom": 2020,
-  "yearTo": 2023,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1487,
-   "co2GKm": 74,
-   "consumptionL100Km": 3.2,
-   "topSpeedKmh": 105,
-   "priceEur": 10535
-  },
-  "registrations": 231,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "gas-gas-ec-250f-2024",
-  "brand": "Gas Gas",
-  "model": "EC 250F",
-  "yearFrom": 2024,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "cylinders": 1,
-   "weightKg": 115,
-   "wheelbaseMm": 1489,
-   "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "topSpeedKmh": 105,
-   "priceEur": 11059
-  },
-  "registrations": 111,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },
@@ -106,7 +42,7 @@
   "brand": "Gas Gas",
   "model": "EC 300",
   "yearFrom": 2020,
-  "yearTo": 2025,
+  "yearTo": 2026,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
@@ -118,9 +54,9 @@
    "co2GKm": 66,
    "consumptionL100Km": 2.9,
    "topSpeedKmh": 100,
-   "priceEur": 11250
+   "priceEur": 11495
   },
-  "registrations": 1468,
+  "registrations": 1617,
   "photo": {
    "file": "gasgas-ec300.webp",
    "author": "Peprovira",
@@ -142,44 +78,6 @@
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/gasgas/ec-300-2025",
     "license": "Cita con enlace"
-   }
-  ]
- },
- {
-  "id": "gas-gas-ec-300-2026",
-  "brand": "Gas Gas",
-  "model": "EC 300",
-  "yearFrom": 2026,
-  "yearTo": 2026,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 293,
-   "cylinders": 1,
-   "weightKg": 112,
-   "wheelbaseMm": 1489,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7,
-   "topSpeedKmh": 88,
-   "priceEur": 11999
-  },
-  "registrations": 149,
-  "photo": {
-   "file": "gasgas-ec300.webp",
-   "author": "Peprovira",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gas_Gas_EC_300_2017_a.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
    }
   ]
  },
@@ -330,6 +228,7 @@
   "model": "RX 450F Replica",
   "yearFrom": 2022,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,

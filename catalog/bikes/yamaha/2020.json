@@ -34,6 +34,7 @@
   "model": "FZ S Hybrid",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149,
@@ -181,10 +182,10 @@
   },
   "registrations": 52,
   "photo": {
-   "file": "yamaha-nikengt.webp",
+   "file": "yamaha-nikengt-2023.webp",
    "author": "Llann Wé²",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:W9749_Yamaha_Niken_GT_Landreau_Briace_ACAL2026_20260607_144458822PXL.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:W9751_Yamaha_Niken_GT_Landreau_Briace_ACAL2026_20260607_144525158PXL.jpg"
   },
   "sources": [
    {
@@ -773,10 +774,10 @@
   },
   "registrations": 835,
   "photo": {
-   "file": "yamaha-xsr900.webp",
-   "author": "O1dm0n",
+   "file": "yamaha-xsr900-2022.webp",
+   "author": "Chanokchon",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2016_Yamaha_XSR900.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_XSR900.png"
   },
   "sources": [
    {

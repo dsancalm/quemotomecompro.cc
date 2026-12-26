@@ -5,6 +5,7 @@
   "model": "Cafe 125",
   "yearFrom": 2020,
   "yearTo": 2023,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -209,6 +210,7 @@
   "model": "Wynwood 125",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

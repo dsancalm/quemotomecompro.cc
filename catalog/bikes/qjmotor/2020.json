@@ -50,6 +50,7 @@
   "model": "COV 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "supermoto",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -74,6 +75,7 @@
   "model": "COV 125 X",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -1504,6 +1506,7 @@
   "model": "TRX 125",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

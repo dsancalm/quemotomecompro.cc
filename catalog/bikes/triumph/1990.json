@@ -154,10 +154,10 @@
   },
   "registrations": 40,
   "photo": {
-   "file": "triumph-daytona955i.webp",
-   "author": "Muddytires",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2002_Triumph_Daytona_955i_Caspian_Blue.jpg"
+   "file": "triumph-daytona955i-1997.webp",
+   "author": "User:Daytonaman955",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Daytona_955i_model_year_1999.jpg"
   },
   "sources": [
    {
@@ -564,10 +564,10 @@
   },
   "registrations": 77,
   "photo": {
-   "file": "triumph-sprint900.webp",
-   "author": "Fotograf Gerhard Kerkojus",
+   "file": "triumph-sprint900-1998.webp",
+   "author": "Fotograf Gerhard Krey",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_900S_Baujahr_1995.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_900_Baujahr_1998.jpg"
   },
   "sources": [
    {
@@ -614,10 +614,10 @@
   },
   "registrations": 116,
   "photo": {
-   "file": "triumph-sprintst.webp",
-   "author": "Fotograf Jörg Hausladen",
+   "file": "triumph-sprintst-1999.webp",
+   "author": "Fotograf Axel Hesse",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_ST_1050_Baujahr_2006.JPG"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Sprint_ST_955i_Baujahr_1999.JPG"
   },
   "sources": [
    {
@@ -744,6 +744,7 @@
   "model": "Thunderbird 900 / Adventurer / Legend TT",
   "yearFrom": 1995,
   "yearTo": 1998,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 885,
@@ -768,6 +769,7 @@
   "model": "Thunderbird 900 / Adventurer / Legend TT",
   "yearFrom": 1999,
   "yearTo": 2001,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 885,

@@ -1332,10 +1332,10 @@
   },
   "registrations": 189,
   "photo": {
-   "file": "ducati-streetfighterv2.webp",
-   "author": "Mdv042",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Ducati_Streetfighter_V2.jpg"
+   "file": "ducati-streetfighterv2-2025.webp",
+   "author": "Saggittarius A",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Streetfighter_V2_-_EICMA_2024.jpg"
   },
   "sources": [
    {
@@ -1362,7 +1362,6 @@
    "displacementCc": 890,
    "cylinders": 2,
    "powerKw": 88.5,
-   "weightKg": 265,
    "wheelbaseMm": 1490,
    "co2GKm": 120,
    "consumptionL100Km": 5.2,

@@ -229,10 +229,10 @@
   },
   "registrations": 33,
   "photo": {
-   "file": "mash-dirttrack.webp",
+   "file": "mash-dirttrack-2018.webp",
    "author": "Thesupermat",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_001.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mash_Dirt_Track_125_-_Mondial_de_l%27Automobile_de_Paris_2018_-_002.jpg"
   },
   "sources": [
    {
@@ -397,6 +397,7 @@
   "model": "Force 400",
   "yearFrom": 2019,
   "yearTo": 2020,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 397,

@@ -8,9 +8,8 @@ import { readCatalog } from '../src/catalog/store.ts';
 import { toBikes } from './bikes.ts';
 import { keepData, keepPublished, writeCatalog } from './catalog.ts';
 import { withoutErrata } from './errata.ts';
-import { modelKey } from './names/models.ts';
 import { readArticles, readObservations } from './observations.ts';
-import { readPhotos } from './photos.ts';
+import { photoOf, readPhotos } from './photos.ts';
 import { readSeats, withSeat } from './seats.ts';
 
 const allowRemovals = process.argv.includes('--allow-removals');
@@ -28,7 +27,7 @@ const bikes = keepPublished(found, published, { allowRemovals });
 
 writeCatalog(
   bikes.map((bike) => {
-    const photo = photos[modelKey(bike.brand, bike.model)];
+    const photo = photoOf(bike, photos);
     const complete = withSeat(withoutErrata(bike), seats);
     return keepData(
       photo ? { ...complete, photo } : complete,

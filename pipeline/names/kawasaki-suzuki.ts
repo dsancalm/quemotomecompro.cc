@@ -157,6 +157,8 @@ export const kawasakiSuzuki: ModelRules = {
   ],
 
   Suzuki: [
+    // La versión de asfalto, sin apellido, llegó un año después.
+    [/^(?:DL|V\W?STROM) ?800/, 'V-Strom 800DE', 'adventure', [2022, 2023]],
     [/^(?:DL|V\W?STROM) ?(250|650|800|1000|1050)/, 'V-Strom $1', 'adventure'],
     [/^WVB ?1$/, 'V-Strom 650', 'adventure'],
     [/^WVBS/, 'V-Strom 1000', 'adventure'],

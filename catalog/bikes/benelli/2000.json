@@ -5,6 +5,7 @@
   "model": "D1",
   "yearFrom": 2001,
   "yearTo": 2007,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 150,
@@ -23,11 +24,36 @@
   ]
  },
  {
+  "id": "benelli-d1-2005",
+  "brand": "Benelli",
+  "model": "D1",
+  "yearFrom": 2005,
+  "yearTo": 2010,
+  "category": "scooter",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 124,
+   "cylinders": 1,
+   "powerKw": 8,
+   "weightKg": 152,
+   "wheelbaseMm": 1440
+  },
+  "registrations": 10,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
   "id": "benelli-m7-2000",
   "brand": "Benelli",
   "model": "M7",
   "yearFrom": 2000,
   "yearTo": 2007,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 250,

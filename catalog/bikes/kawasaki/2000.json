@@ -20,10 +20,10 @@
   },
   "registrations": 261,
   "photo": {
-   "file": "kawasaki-1400gtr.webp",
+   "file": "kawasaki-1400gtr-2007.webp",
    "author": "PekePON",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_1400GTR_Kawasaki_Plaza_Akashi_Left_Side.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki-1400GTR_2007TMCS.jpg"
   },
   "sources": [
    {
@@ -76,10 +76,10 @@
   },
   "registrations": 696,
   "photo": {
-   "file": "kawasaki-1400gtr.webp",
+   "file": "kawasaki-1400gtr-2009.webp",
    "author": "PekePON",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_1400GTR_Kawasaki_Plaza_Akashi_Left_Side.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_1400GTR_Kawasaki_Plaza_Akashi_Right_Side.jpg"
   },
   "sources": [
    {
@@ -617,43 +617,27 @@
   "brand": "Kawasaki",
   "model": "KLX450R",
   "yearFrom": 2006,
-  "yearTo": 2007,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 450,
-   "cylinders": 1,
-   "powerKw": 41,
-   "weightKg": 127,
-   "wheelbaseMm": 1480
-  },
-  "registrations": 3,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "kawasaki-klx450r-2008",
-  "brand": "Kawasaki",
-  "model": "KLX450R",
-  "yearFrom": 2008,
-  "yearTo": 2010,
+  "yearTo": 2018,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
-   "weightKg": 126,
-   "wheelbaseMm": 1470,
+   "powerKw": 30,
+   "weightKg": 127,
+   "wheelbaseMm": 1480,
+   "co2GKm": 73,
+   "consumptionL100Km": 3.2,
    "topSpeedKmh": 130,
    "priceEur": 7998
   },
-  "registrations": 20,
+  "registrations": 53,
   "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
@@ -896,10 +880,10 @@
   },
   "registrations": 231,
   "photo": {
-   "file": "kawasaki-ninjazx10r.webp",
-   "author": "オーバードライブ83",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Kawasaki_Ninja_ZX-10R_ABS_KRT_Edition_1000_(20251019).jpg"
+   "file": "kawasaki-ninjazx10r-2008.webp",
+   "author": "StealthFX",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-10R_2008.jpg"
   },
   "sources": [
    {
@@ -1152,10 +1136,10 @@
   },
   "registrations": 487,
   "photo": {
-   "file": "kawasaki-ninjazx6r.webp",
-   "author": "Kawasaki ninja 400",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
+   "file": "kawasaki-ninjazx6r-2007.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_ZX-6R_2007_green.jpg"
   },
   "sources": [
    {
@@ -2051,10 +2035,10 @@
   },
   "registrations": 1137,
   "photo": {
-   "file": "kawasaki-z1000.webp",
-   "author": "PekePON",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007TMS_kawasaki_Z1000.jpg"
+   "file": "kawasaki-z1000-2007.webp",
+   "author": "Daniel Search",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Kawasaki_Z1000.JPG"
   },
   "sources": [
    {
@@ -2449,10 +2433,10 @@
   },
   "registrations": 324,
   "photo": {
-   "file": "kawasaki-zzr1400.webp",
-   "author": "Stefanobiondo",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_Kawasaki_ZZR_1400.JPG"
+   "file": "kawasaki-zzr1400-2006.webp",
+   "author": "PekePON",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_ZZR1400_Kawasaki_Plaza_Akashi_Front.jpg"
   },
   "sources": [
    {

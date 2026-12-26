@@ -883,6 +883,7 @@
   "model": "Dual 250",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 249,

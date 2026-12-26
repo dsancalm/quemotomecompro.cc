@@ -26,6 +26,7 @@
   "model": "Ziclyk",
   "yearFrom": 2023,
   "yearTo": 2023,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1330,

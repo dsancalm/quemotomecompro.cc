@@ -145,6 +145,7 @@
   "model": "RY125T-19",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -192,6 +193,7 @@
   "model": "X-Tron 125",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

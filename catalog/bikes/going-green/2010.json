@@ -5,6 +5,7 @@
   "model": "The Core",
   "yearFrom": 2015,
   "yearTo": 2017,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1320

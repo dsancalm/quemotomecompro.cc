@@ -150,9 +150,9 @@
    "wheelbaseMm": 1325,
    "rangeKm": 88,
    "topSpeedKmh": 70,
-   "priceEur": 4324
+   "priceEur": 2324
   },
-  "registrations": 542,
+  "registrations": 574,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -36,6 +36,7 @@
   "model": "Freedom 125 NG04",
   "yearFrom": 2024,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125

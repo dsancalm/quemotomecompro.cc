@@ -5,6 +5,7 @@
   "model": "454 LTD",
   "yearFrom": 1985,
   "yearTo": 1990,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 454.1,
@@ -167,10 +168,10 @@
    "tankL": 15.9
   },
   "photo": {
-   "file": "kawasaki-ninja500.webp",
-   "author": "Nathan Bittinger from Rochester, NY, USA",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kawasaki_Ninja_500R_front-right.jpg"
+   "file": "kawasaki-ninja500-1987.webp",
+   "author": "Kunszabo",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009_Kawasaki_Ninja_EX-500_Black.jpg"
   },
   "sources": [
    {

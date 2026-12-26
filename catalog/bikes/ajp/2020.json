@@ -1,29 +1,5 @@
 [
  {
-  "id": "ajp-pr4-125-2021",
-  "brand": "AJP",
-  "model": "PR4 125",
-  "yearFrom": 2021,
-  "yearTo": 2021,
-  "category": "enduro",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 124,
-   "weightKg": 105,
-   "wheelbaseMm": 1360,
-   "co2GKm": 45,
-   "consumptionL100Km": 2
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "ajp-pr7-2021",
   "brand": "AJP",
   "model": "PR7",

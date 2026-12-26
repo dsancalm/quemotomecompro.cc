@@ -5,6 +5,7 @@
   "model": "MOJITO",
   "yearFrom": 2022,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "seatHeightMm": 820,
@@ -38,6 +39,7 @@
   "model": "NX CROSS 125I",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -62,6 +64,7 @@
   "model": "NX PLUS",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1330,
@@ -82,6 +85,7 @@
   "model": "NX2 125I",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -106,6 +110,7 @@
   "model": "OVEGA",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1480,
@@ -126,6 +131,7 @@
   "model": "V5",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1480,

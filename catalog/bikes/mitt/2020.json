@@ -67,7 +67,6 @@
    "displacementCc": 125,
    "powerKw": 6.5,
    "weightKg": 146,
-   "seatHeightMm": 730,
    "wheelbaseMm": 1560,
    "co2GKm": 60,
    "consumptionL100Km": 2.6
@@ -78,11 +77,6 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
-   },
-   {
-    "name": "Motofichas, altura del asiento",
-    "url": "https://www.motofichas.com/marcas/mitt/gts-125",
-    "license": "Cita con enlace"
    }
   ]
  },
@@ -611,6 +605,7 @@
   "model": "Funrider",
   "yearFrom": 2020,
   "yearTo": 2021,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 389,
@@ -635,6 +630,7 @@
   "model": "Funrider",
   "yearFrom": 2021,
   "yearTo": 2021,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -659,6 +655,7 @@
   "model": "Funrider",
   "yearFrom": 2022,
   "yearTo": 2025,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -683,6 +680,7 @@
   "model": "Funrider",
   "yearFrom": 2022,
   "yearTo": 2025,
+  "category": "custom",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 389,
@@ -762,6 +760,7 @@
   "model": "Kylin 750",
   "yearFrom": 2024,
   "yearTo": 2024,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 730,
@@ -786,6 +785,7 @@
   "model": "Kylin 750",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "touring",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 730,
@@ -860,6 +860,7 @@
   "model": "Ogar Legend 125",
   "yearFrom": 2021,
   "yearTo": 2025,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -884,6 +885,7 @@
   "model": "Ogar Legend 125",
   "yearFrom": 2026,
   "yearTo": 2026,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

@@ -5,6 +5,7 @@
   "model": "EM 5.7",
   "yearFrom": 2016,
   "yearTo": 2021,
+  "category": "trial",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1338
@@ -24,6 +25,7 @@
   "model": "TEM",
   "yearFrom": 2019,
   "yearTo": 2026,
+  "category": "trial",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1320,

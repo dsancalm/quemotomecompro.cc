@@ -5,6 +5,7 @@
   "model": "CLASSIC 125",
   "yearFrom": 2014,
   "yearTo": 2018,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -27,6 +28,7 @@
   "model": "RACE 125",
   "yearFrom": 2014,
   "yearTo": 2018,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

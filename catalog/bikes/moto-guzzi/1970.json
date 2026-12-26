@@ -5,6 +5,7 @@
   "model": "Le Mans",
   "yearFrom": 1976,
   "yearTo": 1992,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 844,

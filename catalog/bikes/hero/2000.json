@@ -5,6 +5,7 @@
   "model": "Honda Achiever",
   "yearFrom": 2006,
   "yearTo": 2026,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 149.2,
@@ -33,6 +34,7 @@
   "model": "Honda Ambition",
   "yearFrom": 2002,
   "yearTo": 2005,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 133.3,
@@ -219,6 +221,7 @@
   "model": "Honda Pleasure",
   "yearFrom": 2005,
   "yearTo": 2020,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 102,

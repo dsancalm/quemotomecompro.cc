@@ -5,6 +5,7 @@
   "model": "FALCON 125",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -29,6 +30,7 @@
   "model": "NVH",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -53,6 +55,7 @@
   "model": "P45",
   "yearFrom": 2025,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

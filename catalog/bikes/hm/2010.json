@@ -101,10 +101,10 @@
    "displacementCc": 249,
    "weightKg": 119,
    "wheelbaseMm": 1480,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7
   },
-  "registrations": 70,
+  "registrations": 121,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -118,17 +118,17 @@
   "brand": "HM",
   "model": "WR450F",
   "yearFrom": 2016,
-  "yearTo": 2017,
+  "yearTo": 2018,
   "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
    "weightKg": 123,
    "wheelbaseMm": 1480,
-   "co2GKm": 78,
-   "consumptionL100Km": 3.4
+   "co2GKm": 114,
+   "consumptionL100Km": 4.9
   },
-  "registrations": 31,
+  "registrations": 84,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

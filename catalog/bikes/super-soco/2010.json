@@ -1,5 +1,45 @@
 [
  {
+  "id": "super-soco-tc-max-2019",
+  "brand": "Super Soco",
+  "model": "TC Max",
+  "yearFrom": 2019,
+  "yearTo": 2026,
+  "category": "classic",
+  "fuel": "electric",
+  "specs": {
+   "seatHeightMm": 770,
+   "wheelbaseMm": 1347,
+   "rangeKm": 92,
+   "topSpeedKmh": 90,
+   "priceEur": 6592
+  },
+  "registrations": 1326,
+  "photo": {
+   "file": "supersoco-tcmax.webp",
+   "author": "Sebleouf",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_-_Super_Soco_TC_Max_(sept_2023).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/super-soco/tc-max",
+    "license": "Cita con enlace"
+   }
+  ]
+ },
+ {
   "id": "super-soco-vx-2-2019",
   "brand": "Super Soco",
   "model": "VX-2",

@@ -32,72 +32,6 @@
   ]
  },
  {
-  "id": "montesa-cota-247-2017",
-  "brand": "Montesa",
-  "model": "Cota 247",
-  "yearFrom": 2017,
-  "yearTo": 2018,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 238,
-   "weightKg": 91,
-   "wheelbaseMm": 1330
-  },
-  "registrations": 4,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "montesa-cota-315-2015",
-  "brand": "Montesa",
-  "model": "Cota 315",
-  "yearFrom": 2015,
-  "yearTo": 2016,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 250,
-   "weightKg": 80,
-   "wheelbaseMm": 1320
-  },
-  "registrations": 5,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
-  "id": "montesa-cota-349-2017",
-  "brand": "Montesa",
-  "model": "Cota 349",
-  "yearFrom": 2017,
-  "yearTo": 2025,
-  "category": "trial",
-  "fuel": "gasoline",
-  "specs": {
-   "powerKw": 12.8,
-   "weightKg": 94,
-   "wheelbaseMm": 1315
-  },
-  "registrations": 6,
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "montesa-cota-4rt-2015",
   "brand": "Montesa",
   "model": "Cota 4RT",
@@ -112,7 +46,35 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7
   },
-  "registrations": 57,
+  "registrations": 60,
+  "photo": {
+   "file": "montesa-cota4rt.webp",
+   "author": "m.caimary",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesa_COTA_4RT_TONI_BOU_2008.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   }
+  ]
+ },
+ {
+  "id": "montesa-cota-4rt-2015-249cc",
+  "brand": "Montesa",
+  "model": "Cota 4RT",
+  "yearFrom": 2015,
+  "yearTo": 2020,
+  "category": "trial",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 249,
+   "weightKg": 80,
+   "wheelbaseMm": 1320
+  },
+  "registrations": 18,
   "photo": {
    "file": "montesa-cota4rt.webp",
    "author": "m.caimary",
@@ -146,7 +108,7 @@
    "topSpeedKmh": 80,
    "priceEur": 7213
   },
-  "registrations": 841,
+  "registrations": 865,
   "photo": {
    "file": "montesa-cota4rt260.webp",
    "author": "Peprovira",

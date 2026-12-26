@@ -5,6 +5,7 @@
   "model": "Classic 125",
   "yearFrom": 2015,
   "yearTo": 2018,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -27,6 +28,7 @@
   "model": "Code 125",
   "yearFrom": 2014,
   "yearTo": 2020,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -49,6 +51,7 @@
   "model": "GRS 125",
   "yearFrom": 2015,
   "yearTo": 2017,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -71,6 +74,7 @@
   "model": "Race 125",
   "yearFrom": 2015,
   "yearTo": 2017,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

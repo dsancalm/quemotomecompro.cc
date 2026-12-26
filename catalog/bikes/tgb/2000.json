@@ -5,6 +5,7 @@
   "model": "BK8",
   "yearFrom": 2008,
   "yearTo": 2009,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,

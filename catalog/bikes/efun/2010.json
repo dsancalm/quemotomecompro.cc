@@ -26,6 +26,7 @@
   "model": "M6 70",
   "yearFrom": 2019,
   "yearTo": 2022,
+  "category": "naked",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1530,
@@ -66,6 +67,7 @@
   "model": "Puma",
   "yearFrom": 2019,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1530,

@@ -67,6 +67,7 @@
   "model": "ENDURO",
   "yearFrom": 2003,
   "yearTo": 2005,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 444,
@@ -89,15 +90,17 @@
   "brand": "Gas Gas",
   "model": "ENDURO",
   "yearFrom": 2007,
-  "yearTo": 2007,
+  "yearTo": 2009,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 449,
    "cylinders": 1,
+   "powerKw": 28,
    "weightKg": 126,
    "wheelbaseMm": 1460
   },
-  "registrations": 10,
+  "registrations": 17,
   "sources": [
    {
     "name": "RDW Open Data",

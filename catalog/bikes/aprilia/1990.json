@@ -91,6 +91,7 @@
   "model": "ETX 6.35",
   "yearFrom": 1990,
   "yearTo": 1992,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 349,

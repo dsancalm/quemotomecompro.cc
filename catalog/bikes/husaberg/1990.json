@@ -5,6 +5,7 @@
   "model": "ENDURO 600",
   "yearFrom": 1990,
   "yearTo": 1996,
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 502,

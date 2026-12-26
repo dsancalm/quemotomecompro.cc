@@ -33,6 +33,7 @@
   "model": "Wego",
   "yearFrom": 2010,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 110,

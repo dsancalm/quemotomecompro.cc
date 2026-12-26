@@ -135,6 +135,7 @@
   "model": "Side Force",
   "yearFrom": 2021,
   "yearTo": 2024,
+  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 445,
@@ -231,6 +232,7 @@
   "model": "X-Ride",
   "yearFrom": 2021,
   "yearTo": 2025,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 125,
@@ -263,6 +265,7 @@
   "model": "X-Ride 650",
   "yearFrom": 2020,
   "yearTo": 2022,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 644,
@@ -295,6 +298,7 @@
   "model": "X-Ride 650",
   "yearFrom": 2023,
   "yearTo": 2026,
+  "category": "adventure",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 644,

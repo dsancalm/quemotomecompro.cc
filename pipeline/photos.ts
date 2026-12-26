@@ -8,7 +8,7 @@ import { LAST_YEAR } from './observations.ts';
 import { type CommonsImage, searchImages } from './sources/commons.ts';
 
 type Photo = NonNullable<Bike['photo']>;
-/** Por la clave de `modelKey`: su foto, o `null` si se buscó y no hay. */
+/** Por la clave de `modelKey` o el `id` de una generación: su foto, o `null` si se buscó y no hay. */
 type Photos = Record<string, Photo | null>;
 
 const PHOTOS_FILE = 'catalog/photos.json';
@@ -16,9 +16,13 @@ const PHOTOS_FILE = 'catalog/photos.json';
 export const readPhotos = (): Photos => readRecord(PHOTOS_FILE);
 export const writePhotos = (photos: Photos) => writeRecord(PHOTOS_FILE, photos);
 
+/** La de su generación o, si no hay, la del modelo, que puede ser de otra. */
+export const photoOf = (bike: Bike, photos: Photos) =>
+  photos[bike.id] ?? photos[modelKey(bike.brand, bike.model)];
+
 /** Detalles, carreras y maquetas: no enseñan la moto de serie. */
 const PARTIAL =
-  /engine|motor(?!cycle|rad|bike|show)|detail|cockpit|dash|instrument|tacho|speedo|logo|badge|emblem|tank|exhaust|wheel|brake|headl|\brear\b|\bback\b|seat|\brac(e|ing)\b|rider|crash|police|paper craft|model kit|\bmini\b/i;
+  /engine|cutaway|motor(?!cycle|rad|bike|show)|detail|cockpit|dash|instrument|tacho|speedo|logo|badge|emblem|tank|exhaust|wheel|brake|headl|\brear\b|\bback\b|seat|\brac(e|ing)\b|rider|crash|police|paper craft|model kit|\bmini\b/i;
 
 /** «(VA22 PWL)»: algunos títulos llevan la matrícula, y el enlace a la foto la publicaría. */
 const PLATE =
@@ -31,6 +35,8 @@ interface Model {
   yearTo: number;
   /** Los demás modelos de la marca. */
   siblings: string[];
+  /** Solo si el título la fecha en esos años. */
+  datedOnly?: boolean;
 }
 
 const wordsOf = (text: string) => text.split(/[^\p{L}\p{N}-]+/u);
@@ -38,10 +44,17 @@ const wordsOf = (text: string) => text.split(/[^\p{L}\p{N}-]+/u);
 const yearsIn = (text: string) =>
   (text.match(/(?<!\d)(19|20)\d\d(?!\d)/g) ?? []).map(Number);
 
+/** «25 May 2026», «2026-05-25» y «05-25-2026» son del día de la foto, y no del modelo. */
+const CAPTURE_DATE =
+  /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*[ ,.]+(19|20)\d\d\b|\b(19|20)\d\d[-.]\d\d[-.]\d\d\b|\b\d\d?[-.]\d\d?[-.](19|20)\d\d\b/giu;
+
+/** Un salón enseña las motos del año siguiente. */
+const SHOW = /\b(EICMA|Salon|Mondial|Intermot|TMS|Motor ?Show)\b/i;
+
 /** La mejor foto de ese modelo, y no la de un hermano o un antepasado con parte del nombre. */
 export function choosePhoto(
   images: CommonsImage[],
-  { brand, name, yearFrom, yearTo, siblings }: Model,
+  { brand, name, yearFrom, yearTo, siblings, datedOnly }: Model,
 ): CommonsImage | undefined {
   const own = squash(name);
   const longer = siblings
@@ -53,15 +66,18 @@ export function choosePhoto(
     wordsOf(title)
       .filter((word) => !ownWords.has(squash(word)))
       .join(' ');
-  const rank = ({ title }: CommonsImage) => {
-    const years = yearsIn(context(title));
-    const dated = years.some((year) => year >= yearFrom && year <= yearTo);
-    return (dated ? 0 : 2) + (squash(title).includes(own) ? 0 : 1);
-  };
+  const isDated = ({ title }: CommonsImage) =>
+    yearsIn(context(title.replace(CAPTURE_DATE, ' ')))
+      .map((year) => (SHOW.test(title) ? Math.min(year + 1, LAST_YEAR) : year))
+      .some((year) => year >= yearFrom && year <= yearTo);
+  const rank = (image: CommonsImage) =>
+    (isDated(image) ? 0 : 2) + (squash(image.title).includes(own) ? 0 : 1);
   return images
-    .filter(({ title }) => {
+    .filter((image) => {
+      const { title } = image;
       const rest = context(title);
       return (
+        (!datedOnly || isDated(image)) &&
         !PARTIAL.test(rest) &&
         !PLATE.test(title) &&
         !longer.some((sibling) => squash(title).includes(sibling)) &&
@@ -80,7 +96,7 @@ async function download(
   dir: string,
 ): Promise<Photo> {
   const original = await (await get(image.thumbUrl)).arrayBuffer();
-  const file = `${key.toLowerCase().replace('/', '-')}.webp`;
+  const file = `${key.toLowerCase().replaceAll('/', '-')}.webp`;
   await sharp(original)
     .resize({ width: WIDTH, withoutEnlargement: true })
     .webp({ quality: QUALITY })
@@ -92,7 +108,10 @@ async function download(
 /** Un lanzamiento aún puede no tener foto: se vuelve a buscar en la próxima actualización. */
 const isLaunch = (yearFrom: number) => yearFrom >= LAST_YEAR - 1;
 
-/** Busca y guarda en `dir` una foto libre de cada modelo que aún no se ha buscado. */
+/**
+ * Busca y guarda en `dir` una foto libre de cada modelo que aún no se ha buscado
+ * y, si ha tenido varias generaciones, una fechada en los años de cada una.
+ */
 export async function findPhotos(
   bikes: Bike[],
   photos: Photos,
@@ -106,20 +125,35 @@ export async function findPhotos(
   );
   for (const [key, generations] of models) {
     const [bike] = generations;
-    if (!bike || key in photos) continue;
+    if (!bike) continue;
     const { brand, model: name } = bike;
-    const yearFrom = Math.min(...generations.map(({ yearFrom }) => yearFrom));
-    try {
-      const image = choosePhoto(await searchImages(`${brand} ${name}`), {
+    const siblings = (byBrand.get(brand) ?? []).map(({ model }) => model);
+    let images: CommonsImage[] | undefined;
+    const find = async (key: string, bikes: Bike[], datedOnly: boolean) => {
+      if (key in photos) return;
+      const yearFrom = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
+      const yearTo = Math.max(...bikes.map(({ yearTo }) => yearTo));
+      images ??= await searchImages(`${brand} ${name}`);
+      const image = choosePhoto(images, {
         brand,
         name,
         yearFrom,
-        yearTo: Math.max(...generations.map(({ yearTo }) => yearTo)),
-        siblings: (byBrand.get(brand) ?? []).map(({ model }) => model),
+        yearTo,
+        siblings,
+        datedOnly,
       });
-      if (!image && isLaunch(yearFrom)) continue;
-      photos[key] = image ? await download(key, image, dir) : null;
+      if (!image && isLaunch(yearFrom)) return;
+      const saved = Object.values(photos).find(
+        (photo) => image && photo?.sourceUrl === image.sourceUrl,
+      );
+      photos[key] = saved ?? (image ? await download(key, image, dir) : null);
       save(photos);
+    };
+    try {
+      await find(key, generations, false);
+      if (generations.length === 1 || !photos[key]) continue;
+      for (const generation of generations)
+        await find(generation.id, [generation], true);
     } catch (error) {
       // Queda sin anotar, para intentarlo en la próxima actualización.
       console.warn(`Sin foto de ${key}: ${(error as Error).message}`);

@@ -1,24 +1,31 @@
 [
  {
-  "id": "tgb-bellavita-125-2015",
+  "id": "tgb-bellavita-125-2013",
   "brand": "TGB",
   "model": "Bellavita 125",
-  "yearFrom": 2015,
+  "yearFrom": 2013,
   "yearTo": 2018,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 124,
+   "displacementCc": 125,
+   "cylinders": 1,
    "powerKw": 10.99,
    "weightKg": 149,
-   "wheelbaseMm": 1375
+   "wheelbaseMm": 1375,
+   "priceEur": 2000
   },
-  "registrations": 8,
+  "registrations": 14,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },
@@ -69,27 +76,33 @@
   ]
  },
  {
-  "id": "tgb-x-motion-300-2015",
+  "id": "tgb-x-motion-300-2012",
   "brand": "TGB",
   "model": "X-Motion 300",
-  "yearFrom": 2015,
+  "yearFrom": 2012,
   "yearTo": 2017,
   "category": "scooter",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 263,
+   "cylinders": 1,
    "powerKw": 17.2,
    "weightKg": 194,
    "wheelbaseMm": 1500,
    "co2GKm": 79,
    "consumptionL100Km": 3.4
   },
-  "registrations": 27,
+  "registrations": 28,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  }

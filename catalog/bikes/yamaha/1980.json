@@ -58,6 +58,7 @@
   "model": "PW50",
   "yearFrom": 1980,
   "yearTo": 2026,
+  "category": "cross",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49,
@@ -167,6 +168,7 @@
   "model": "YSR50",
   "yearFrom": 1986,
   "yearTo": 1992,
+  "category": "sport",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 49.3,

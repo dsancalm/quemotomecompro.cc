@@ -5,6 +5,7 @@
   "model": "E4",
   "yearFrom": 2021,
   "yearTo": 2026,
+  "category": "scooter",
   "fuel": "electric",
   "specs": {
    "wheelbaseMm": 1308,

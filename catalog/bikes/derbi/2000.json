@@ -117,6 +117,7 @@
   "model": "Mulhacén 125",
   "yearFrom": 2008,
   "yearTo": 2018,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
@@ -145,6 +146,7 @@
   "model": "Mulhacén 659",
   "yearFrom": 2006,
   "yearTo": 2018,
+  "category": "naked",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 660,

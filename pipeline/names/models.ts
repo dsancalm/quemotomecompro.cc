@@ -1,5 +1,6 @@
 import type { Bike } from '../../src/catalog/schema.ts';
 import { squash } from './brands.ts';
+import { categoryOf } from './categories.ts';
 import { european } from './european.ts';
 import { honda } from './honda.ts';
 import { kawasakiSuzuki } from './kawasaki-suzuki.ts';
@@ -60,23 +61,24 @@ export function resolveModel(
   year: number,
 ): ModelName {
   const model = withoutBrand(brand, raw).toUpperCase();
+  const named = (name: string, known: boolean, own?: Category): ModelName => {
+    const category = own ?? categoryOf(brand, name);
+    return { name, known, ...(category && { category }) };
+  };
   for (const [pattern, name, category, years] of RULES[brand] ?? []) {
     const match = model.match(pattern);
     if (!match || (years && (year < years[0] || year > years[1]))) continue;
-    return {
-      name: name
-        .replace(/\$(\d)/g, (_, group) => match[group] ?? '')
-        .replace(/\s+/g, ' ')
-        .trim(),
-      ...(category && { category }),
-      known: true,
-    };
+    const full = name
+      .replace(/\$(\d)/g, (_, group) => match[group] ?? '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return named(full, true, category);
   }
   const name = model
     .replace(VARIANTS, ' ')
     .replace(/[\s,;.-]+/g, (s) => s.trim()[0] ?? ' ')
     .trim();
-  return { name: name || model, known: false };
+  return named(name || model, false);
 }
 
 export const modelKey = (brand: string, name: string) =>
