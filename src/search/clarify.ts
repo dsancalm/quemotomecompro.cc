@@ -327,6 +327,19 @@ const PLAIN: [RegExp, string][] = [
     /\bno (?:llego|alcanzo)(?: bien)?(?: con los pies)? (?:al|el) suelo\b/g,
     'llegar al suelo',
   ],
+  // "Que no pese 200 kilos".
+  [
+    /\bno (?:quiero )?(?:que )?(pese|gaste|consuma|mida)n? (?=(?:los )?\d)/g,
+    '$1 hasta ',
+  ],
+  [
+    /\b(?:no (?:quiero )?(?:que )?(?:sea )?)?ni (?:muy |tan )?(?:grande ni (?:muy |tan )?pequena|pequena ni (?:muy |tan )?grande)\b/g,
+    'media cilindrada',
+  ],
+  [
+    /\b(?:no|ni) (?:quiero |busco )?(?:que )?(?:sea )?(?:una moto )?(?:muy |tan |demasiado )?grande\b/g,
+    'ligera',
+  ],
   // "Que no pese ni gaste mucho", "ni muy cara ni pesada".
   [
     new RegExp(

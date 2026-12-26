@@ -485,6 +485,12 @@ describe('lo que se entiende de una descripción', () => {
       'no puedo gastar 4000 euros',
       ['Precio de tarifa en Países Bajos: hasta 4000 €'],
     ],
+    ['que no pese 200 kg', ['Peso en orden de marcha: hasta 200 kg']],
+    ['naked que no sea muy grande', ['Tipo: naked', 'Ligera']],
+    [
+      'que no sea ni muy grande ni muy pequeña',
+      ['Cilindrada media: de 400 a 800 cc'],
+    ],
     ['menos de 500 naked', ['Tipo: naked', 'Cilindrada: hasta 500 cc']],
     ['con al menos 4 cilindros', ['Cuatro cilindros']],
     ['al menos que sea una honda', ['Marca: Honda']],

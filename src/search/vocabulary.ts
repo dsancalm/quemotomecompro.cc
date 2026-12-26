@@ -87,7 +87,7 @@ export const RULES: Rule[] = [
   ],
   [`\\bmas par${NOT_THAN}`, [most('torqueNm', 'max', 'La de más par')]],
   [
-    `${THE_MOST}(?:rapid|veloz|veloc)[a-z]*${NOT_THAN}`,
+    `${THE_MOST}(?:rapid|veloz)[a-z]*${NOT_THAN}|\\bmas velocidad(?: (?:punta|maxima))?${NOT_THAN}`,
     [most('topSpeedKmh', 'max', 'La más rápida')],
   ],
   [
@@ -155,7 +155,7 @@ export const RULES: Rule[] = [
     [prefer('powerKw', 15, 90, 'Potencia tranquila')],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) potencia\\b|\\bcorra mucho\\b|\\bque corra\\b',
+    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b|\\bcorra mucho\\b|\\bque corra\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   ['\\b(?:mucho|buen) par\\b', [prefer('torqueNm', 120, 40, 'Mucho par')]],
