@@ -2593,7 +2593,7 @@
   "brand": "Suzuki",
   "model": "SV1000",
   "yearFrom": 2003,
-  "yearTo": 2009,
+  "yearTo": 2007,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -2610,7 +2610,7 @@
    "tankL": 17,
    "topSpeedKmh": 225
   },
-  "registrations": 142,
+  "registrations": 133,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -2631,6 +2631,29 @@
     "name": "Wikipedia (de): Suzuki SV 1000",
     "url": "https://de.wikipedia.org/wiki/Suzuki_SV_1000",
     "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "suzuki-sv1000-2008",
+  "brand": "Suzuki",
+  "model": "SV1000",
+  "yearFrom": 2008,
+  "yearTo": 2009,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 996,
+   "cylinders": 2,
+   "weightKg": 215,
+   "wheelbaseMm": 1450
+  },
+  "registrations": 9,
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
    }
   ]
  },

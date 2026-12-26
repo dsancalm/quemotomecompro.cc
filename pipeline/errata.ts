@@ -15,6 +15,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'bmw-f-800-gs-2008': ['seatHeightMm'],
   'bmw-hp4-2012': ['cooling'],
   'bmw-k-100-lt-1990': ['cooling'],
+  // Casi todas son la versión francesa, limitada a 106 CV: el nombre dice 160.
+  'benelli-tnt-1130-r-160-2010': ['powerKw'],
   // La Wikipedia francesa da los mismos 24 litros y 192 kg a las cuatro.
   'bmw-r-850-c-1999': ['tankL', 'dryWeightKg'],
   'bmw-r-850-gs-1998': ['tankL', 'dryWeightKg'],
@@ -62,6 +64,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'suzuki-rm-z250-2006': ['powerKw'],
   'suzuki-rm250-1990': ['powerKw'],
   'suzuki-sv650-1999': ['topSpeedKmh'],
+  // Mezcla la de 106 CV con la normal, de 88 a 91 kW.
+  'suzuki-sv1000-2008': ['powerKw'],
   'suzuki-sv650-2016': ['tankL'],
   'suzuki-ts50x-1984': ['displacementCc'],
   'suzuki-v-strom-650-2004': ['wheelbaseMm'],
@@ -70,6 +74,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'triumph-daytona-955i-2003': ['torqueNm'],
   'triumph-scrambler-900-2020': ['cooling'],
   'triumph-speed-four-2001': ['torqueNm'],
+  // Mezcla la de 106 CV con la normal, de 99 kW.
+  'triumph-speed-triple-r-2014': ['powerKw'],
   // Es el de la de 2006 con ABS.
   'yamaha-fjr1300-2001': ['weightKg', 'dryWeightKg'],
   'yamaha-fjr1300-2003': ['weightKg', 'dryWeightKg'],

@@ -1749,6 +1749,61 @@
   ]
  },
  {
+  "id": "ktm-990-adventure-2012",
+  "brand": "KTM",
+  "model": "990 Adventure",
+  "yearFrom": 2012,
+  "yearTo": 2015,
+  "category": "adventure",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1000,
+   "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 85,
+   "weightKg": 220,
+   "wheelbaseMm": 1590,
+   "topSpeedKmh": 220,
+   "priceEur": 15699
+  },
+  "registrations": 70,
+  "photo": {
+   "file": "ktm-990adventure.webp",
+   "author": "F Dekkers",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 990 Adventure",
+    "url": "https://en.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 990 Adventure",
+    "url": "https://de.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): KTM 990 Adventure",
+    "url": "https://es.wikipedia.org/wiki/KTM_990_Adventure",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
   "id": "ktm-freeride-250-2016",
   "brand": "KTM",
   "model": "Freeride 250",

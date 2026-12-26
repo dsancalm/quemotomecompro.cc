@@ -1430,7 +1430,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 78.1,
+   "powerKw": 78,
    "weightKg": 182,
    "seatHeightMm": 805,
    "wheelbaseMm": 1410,

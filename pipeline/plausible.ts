@@ -140,7 +140,9 @@ export function plausible(
     else delete specs.co2GKm;
   }
   // Al final: una potencia que era una errata no desmiente la velocidad.
-  const { topSpeedKmh, powerKw: kw = 0 } = specs;
+  const { topSpeedKmh } = specs;
+  // A un ciclomotor lo para la ley a 45 km/h, con la potencia que tenga.
+  const kw = cc && cc <= 50 ? 0 : (specs.powerKw ?? 0);
   if (topSpeedKmh && !isPlausibleSpeed(topSpeedKmh, kw, category))
     delete specs.topSpeedKmh;
   return specs;

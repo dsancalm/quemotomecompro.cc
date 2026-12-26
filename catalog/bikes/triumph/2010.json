@@ -901,6 +901,74 @@
   "brand": "Triumph",
   "model": "Speed Triple R",
   "yearFrom": 2012,
+  "yearTo": 2013,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1050,
+   "cylinders": 3,
+   "powerKw": 99.3,
+   "weightKg": 212,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 248,
+   "priceEur": 17290
+  },
+  "registrations": 64,
+  "photo": {
+   "file": "triumph-speedtripler.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Speed_Triple_R_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-r-2014",
+  "brand": "Triumph",
+  "model": "Speed Triple R",
+  "yearFrom": 2014,
+  "yearTo": 2015,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 1050,
+   "cylinders": 3,
+   "weightKg": 212,
+   "wheelbaseMm": 1440,
+   "topSpeedKmh": 248,
+   "priceEur": 16190
+  },
+  "registrations": 45,
+  "photo": {
+   "file": "triumph-speedtripler.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Triumph_-_Speed_Triple_R_-_001.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "triumph-speed-triple-r-2016",
+  "brand": "Triumph",
+  "model": "Speed Triple R",
+  "yearFrom": 2016,
   "yearTo": 2019,
   "category": "naked",
   "fuel": "gasoline",
@@ -909,13 +977,13 @@
    "cylinders": 3,
    "powerKw": 103,
    "weightKg": 216,
-   "wheelbaseMm": 1445,
+   "wheelbaseMm": 1450,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 250,
-   "priceEur": 16800
+   "priceEur": 16400
   },
-  "registrations": 285,
+  "registrations": 176,
   "photo": {
    "file": "triumph-speedtripler.webp",
    "author": "Thesupermat",

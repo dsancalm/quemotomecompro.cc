@@ -92,6 +92,9 @@ describe('plausible', () => {
     // Con 49 cc lo que está mal es la potencia, y no los 45 km/h.
     const moped = { displacementCc: 49, powerKw: 12, topSpeedKmh: 45 };
     expect(plausible(moped)).toEqual({ displacementCc: 49, topSpeedKmh: 45 });
+    // Los 45 son la ley, y no la potencia.
+    const legal = { displacementCc: 49, powerKw: 3.3, topSpeedKmh: 45 };
+    expect(plausible(legal)).toEqual(legal);
   });
 
   it('no calcula un consumo de ciclomotor para una moto grande', () => {

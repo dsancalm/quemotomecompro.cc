@@ -2158,7 +2158,7 @@
    "engineLayout": "inline",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 81,
+   "powerKw": 78,
    "torqueNm": 78,
    "weightKg": 226,
    "dryWeightKg": 195,

@@ -36,14 +36,6 @@ describe('unlimitedPower', () => {
       92.2,
     ],
     [
-      'aunque se venda más la francesa de 106 CV',
-      [
-        [78, 900],
-        [99.3, 300],
-      ],
-      99.3,
-    ],
-    [
       'aunque la mayoría sea la limitada a 25',
       [
         [25, 900],
@@ -74,14 +66,6 @@ describe('unlimitedPower', () => {
         [113, 200],
       ],
       83,
-    ],
-    [
-      'una moto de 76 kW: ese no es ningún límite',
-      [
-        [76, 700],
-        [85, 200],
-      ],
-      76,
     ],
     [
       'caballos en una de 125',

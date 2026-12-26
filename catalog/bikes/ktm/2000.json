@@ -1249,7 +1249,7 @@
   "brand": "KTM",
   "model": "990 Adventure",
   "yearFrom": 2009,
-  "yearTo": 2015,
+  "yearTo": 2011,
   "category": "adventure",
   "fuel": "gasoline",
   "specs": {
@@ -1258,16 +1258,13 @@
    "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
-   "powerKw": 85,
-   "torqueNm": 100,
+   "powerKw": 78,
    "weightKg": 220,
-   "seatHeightMm": 860,
    "wheelbaseMm": 1590,
-   "tankL": 19.5,
    "topSpeedKmh": 210,
    "priceEur": 15500
   },
-  "registrations": 246,
+  "registrations": 176,
   "photo": {
    "file": "ktm-990adventure.webp",
    "author": "F Dekkers",
@@ -1275,11 +1272,6 @@
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Adventure_R_2011(3872_x_2592).jpg"
   },
   "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   },
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
