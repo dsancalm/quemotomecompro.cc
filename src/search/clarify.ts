@@ -193,14 +193,20 @@ const WITHOUT: Record<string, string> = {
   altura: 'mas baja',
   potencia: 'mas potente',
 };
-/** "Que no pese más que la mía". */
-const LESS: Record<string, string> = {
-  pese: 'mas ligera',
-  gaste: 'que gaste menos',
-  consuma: 'que gaste menos',
-  cueste: 'mas barata',
-  valga: 'mas barata',
-  corra: 'menos potente',
+/** "Que no pese más que la mía" y "tan ligera como la mía". */
+const SAME_AS: Record<string, string> = {
+  pese: 'el mismo peso',
+  gaste: 'el mismo consumo',
+  consuma: 'el mismo consumo',
+  cueste: 'el mismo precio',
+  valga: 'el mismo precio',
+  corra: 'la misma velocidad',
+  pesad: 'el mismo peso',
+  car: 'el mismo precio',
+  liger: 'el mismo peso',
+  barat: 'el mismo precio',
+  potent: 'la misma potencia',
+  rapid: 'la misma velocidad',
 };
 /** Por debajo y por encima de otra en cada dato. */
 const BESIDE: Record<string, [below: string, above?: string]> = {
@@ -549,7 +555,15 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [
     /\b(?:que )?no (pese|gaste|consuma|cueste|valga|corra) mas que (?=(?:la|una|mi) )/g,
-    (_, verb = '') => `${LESS[verb]} que `,
+    (_, verb = '') => `${SAME_AS[verb]} o menos que `,
+  ],
+  [
+    /\b(?:que )?no (?:sea )?mas (pesad|car)[ao] que (?=(?:la|una|mi) )/g,
+    (_, quality = '') => `${SAME_AS[quality]} o menos que `,
+  ],
+  [
+    /(?<!\bno (?:sea |es )?)\btan (liger|barat|potent|rapid)[aeo] como (?=(?:la|una|mi) )/g,
+    (_, quality = '') => `con ${SAME_AS[quality]} que `,
   ],
   [
     /\bpor (debajo|encima) de ((?:la|una|mi) [^,.;|]*?) (?:en|de) (precio|peso|potencia|cilindrada|consumo)\b/g,
@@ -559,6 +573,15 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
       return wish ? `${wish} que ${name}` : all;
     },
   ],
+  [/\bno quiero (?:irme|pasarme|subir) (?:a|de) mas de (?=\d)/g, 'hasta '],
+  [
+    /\bni (?:pagar|gastar(?:me)?) mas de (\d+)\b(?! ?(?:€|euros|mil))/g,
+    ', hasta $1 euros',
+  ],
+  [/\bantes (una? [a-z]+) que (?=una? [a-z]+)/g, 'prefiero $1 antes que '],
+  [/\bno quiero cambiar de marca\b/g, 'de la misma marca'],
+  [/\bque (?:lleve|tenga|use|compre) (?:mucha|la) gente\b/g, 'mas vendida'],
+  [/(\d) u (?=\d)/g, '$1 o '],
   // "Más barata que la que tengo, una Z900".
   [
     /\b(que|a) (?:la|el) (?:moto )?que tengo(?: ahora)?,? (?:que es )?(?:una?|la) (?=[a-z])/g,

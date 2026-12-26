@@ -335,12 +335,18 @@ describe('no confunde lo que se cuenta con lo que se pide', () => {
 describe('se mide con la moto que se cita', () => {
   it.each(
     same([
+      ['como la mt07 pero mas ligera', 'una por debajo de la mt07 en peso'],
+      // Quien no quiere que pese más admite que pese igual.
       [
-        'como la mt07 pero mas ligera',
+        'con el mismo peso o menos que la mt07',
         'que no pese mas que la mt07',
-        'una por debajo de la mt07 en peso',
+        'que no sea mas pesada que la mt07',
       ],
-      ['como la mt07 pero mas barata', 'que no cueste mas que la mt07'],
+      [
+        'con el mismo precio o menos que la z900',
+        'que no cueste mas que la z900',
+      ],
+      ['con el mismo peso que la mt07', 'tan ligera como la mt07'],
       ['mas potente que la mt07', 'por encima de la mt07 en potencia'],
       ['que pese lo mismo que la mt07', 'que pese como la mt07'],
       [
@@ -355,6 +361,10 @@ describe('se mide con la moto que se cita', () => {
         'alternativa a la mt07, que no sea la z900',
         'alternativas a la mt07 y la z900',
         'parecida a la mt07 pero que no sea la z900',
+      ],
+      [
+        'naked como la cb650r | no quiero la crf1100l africa twin',
+        'naked como la cb650r que no sea la crf1100l africa twin',
       ],
     ]),
   )('«%s»', expectSame);
@@ -371,4 +381,101 @@ describe('se mide con la moto que se cita', () => {
     expect(criteria).toContain('Asiento bajo');
     expect(criteria.join()).toContain('Que no sea «mt07»');
   });
+});
+
+describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
+  it.each(
+    same([
+      [
+        'custom',
+        'tengo en el trastero una mt07 que ya no arranca, busco una custom',
+        'hace años se me rompio una mt07 en plena autovia, quiero una custom',
+        'he llevado custom y quiero otra',
+      ],
+      [
+        'trail hasta 220 kilos',
+        'se me cayo una z900 de 300 kilos en parado, ahora quiero una trail que no pase de 220',
+      ],
+      [
+        'naked con el carnet a, 3 cilindros',
+        'dos años de a2 y una cb500f, ahora paso al a y quiero una naked de 3 cilindros',
+      ],
+      [
+        'naked que no sea custom',
+        'solo encuentro custom, pero no me gustan, quiero una naked',
+      ],
+      [
+        'deportiva que no sea ducati',
+        'he tenido dos ducati y no quiero otra, busco una deportiva',
+      ],
+      [
+        'carretera, tengo una z900',
+        'tengo una z900 para el campo y quiero una para carretera',
+      ],
+      ['con marchas', 'quiere pasarse a marchas'],
+      ['naked para dos', 'vamos casi 200 kilos los dos, una naked'],
+      [
+        'naked',
+        'no paso de 110, quiero una naked',
+        'hago 70 km de ida y 70 de vuelta, quiero una naked',
+        'y bajo cada dia al pueblo, quiero una naked',
+        'algo mio, una naked',
+        'cumplo 50, una naked',
+      ],
+      ['trail para campo', 'trail para alguna pista facil'],
+      ['autovia', 'que pille los 120 por autovia'],
+      ['naked de 70 o 80 cv', 'naked de 70 u 80 caballos'],
+      ['la naked mas vendida', 'una naked que lleve mucha gente'],
+      ['honda o yamaha', 'honda, yamaha'],
+      ['triumph, no ducati', 'antes una triumph que una ducati'],
+      ['de 85 cc, cross', 'moto de cross 85'],
+    ]),
+  )('«%s»', expectSame);
+
+  it('la que gusta o por la que se pregunta sí cuenta', () => {
+    expect(criteriaFor('he visto una mt07 barata, quiero una')).toContain(
+      'Modelo: «mt07»',
+    );
+  });
+
+  it('«una 125 o una eléctrica» admite cualquiera de las dos', () => {
+    for (const query of [
+      'scooter de 125 o una electrica',
+      'una electrica o una 125, scooter',
+    ])
+      expect(recommend(query).criteria.join()).toMatch(/cc o eléctrica/);
+    expect(criteriaFor('scooter electrica')).toEqual([
+      'Eléctrica',
+      'Tipo: scooter',
+    ]);
+  });
+
+  it('como se escribe en el móvil', () => {
+    expectSame('kiero 1 nakd q gaste poko', 'quiero una naked que gaste poco');
+    expectSame('naked asta 35 kw', 'naked hasta 35 kw');
+    expectSame('que no chupe gasolina', 'que gaste poco');
+  });
+});
+
+describe('dice de qué años es la moto que usa de medida', () => {
+  const query = 'mas ligera que la z900';
+  const told = (text: string) => recommend(text).summary.join(' ');
+
+  it('si hay varias generaciones y no se dice el año', () => {
+    expect(told(query)).toContain('Mido con la Kawasaki Z900 de 20');
+  });
+
+  it('pero no si solo hay una', () => {
+    expect(told('mas ligera que la cb650r')).not.toContain('Mido con');
+  });
+});
+
+it('una versión del mismo tipo tampoco es una alternativa', () => {
+  const catalog = [
+    like('Yamaha', 'MT-09'),
+    like('Yamaha', 'MT-09 SP'),
+    ...testBikes,
+  ];
+  const { candidates } = recommend('alternativas a la mt09', catalog);
+  expect(candidates.map(({ bike }) => bike.model)).not.toContain('MT-09 SP');
 });

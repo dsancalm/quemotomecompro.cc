@@ -195,6 +195,74 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     (_, size, names = '') =>
       names.replace(/[a-z]{3,}/g, (name) => `${name} ${size}`),
   ],
+  [/\b(?:mi |la )?ultima moto que (?:tuve|he tenido) (?:fue|era) /g, 'tuve '],
+  [
+    /\b(?:he tenido|tuve|tengo|tenia) (?:dos|tres|\d|varias|una?) ([a-z]+(?: davidson)?),? y (?:ya )?no quiero (?:otra|mas|ninguna mas)\b/g,
+    'no quiero $1',
+  ],
+  [/\b(algo|lo|uno|una|moto) mi[oa]\b/g, '$1'],
+  [
+    /(?<!\bno )\b(?:me da(?: mucho)? (?:miedo|respeto)|no puedo con|temo) el peso\b/g,
+    'ligera',
+  ],
+  [
+    /(?<!\b(?:anos?|meses|luego|despues) )\b(?:paso|pasar|subo|salto|cambio) al a\b(?! ?-?\d)/g,
+    'carnet a',
+  ],
+  [
+    /\b(?:\d+|dos|tres|un)(?: anos?)? (?:de|con) (?:el )?a-?2\b(?=.*\bcarnet a\b)/g,
+    '',
+  ],
+  [/\bsin (?:subir|aumentar) (?:de |la )?cilindrada\b/g, '| cilindrada'],
+  [/\bquier[oe] con marchas\b/g, 'con marchas'],
+  [
+    /\b(tengo una [^,.;|]*?) para (?:el |la |ir por (?:el |la )?)?(?:monte|campo|ciudad|carretera|viajar|diario|circuito)(?=,? (?:y |pero )?(?:quiero|busco|necesito)\b)/g,
+    '$1',
+  ],
+  [
+    /\bse (?:maneja|mueve|apana) con (?=una? )|\bme (?:manejo|apano) con (?=una? )/g,
+    'tengo ',
+  ],
+  [
+    /\bpasar(?:se|me)? a (?:una? )?(?:moto )?(?:de |con |las )?marchas\b/g,
+    'con marchas',
+  ],
+  [
+    new RegExp(
+      `\\b(?:solo )?(?:he encontrado|encuentro|veo|salen) (?:solo )?(${TYPE})(?: [a-z]+){0,4},? pero no me (?:gustan?|convencen?)\\b`,
+      'g',
+    ),
+    'no quiero $1',
+  ],
+  [/\bsin ([a-z]+) no (?:la|lo|las|me la) quiero\b/g, 'con $1'],
+  [/\bsi ?no (?=una? )/g, ''],
+  // Los kilómetros, la velocidad y el peso de quien lo cuenta.
+  [
+    /\b\d+ ?(?:km|kms|kilometros)? de ida(?:,? y (?:otros )?(?:\d+ )?(?:km |kms |kilometros )?(?:de )?vuelta)?\b/g,
+    '',
+  ],
+  [
+    /\b(?:vamos|sumamos|rondamos)(?: (?:casi|unos|los|sobre|en|por))* (?:1[2-9]\d|2[0-4]\d)\b(?: ?(?:kg|kilos))?/g,
+    'para dos',
+  ],
+  [
+    /\bno (?:suelo pasar|paso) de (?:los |las )?(?:90|1[0-4]0)\b(?! ?(?:cc|cv|kg|kilos|€|euros))/g,
+    '',
+  ],
+  [/(?<=(?:^|[,.;|]|\by) ?)bajo (?=cada\b|todos\b|al?\b|hasta\b)/g, ''],
+  [
+    /(?<!\bponga )\b(?:los |a los |a )(?:[89]0|1[0-4]0)\b(?: ?(?:km\/h|kmh))?(?= (?:por|en) (?:autovia|autopista)\b)/g,
+    '',
+  ],
+  [
+    /\b(?:alguna )?pistas? (?:facil(?:es)?|de tierra|rotas?)\b|\b(?:alguna|por) pistas?\b/g,
+    'campo',
+  ],
+  [
+    /(?<!\b(?:corr|lleg|alcan|punta|velocidad|autonomia|mid|consum|asiento)[^,.;|]*)\b((?:no (?:me )?pas(?:e|en|ar)|sin pasar|menos) de (?:los )?(?:1[6-9]0|2[1-4]0))(?= *(?:$|[,.;|]|(?:y|para|que|con|pero)\b))/g,
+    '$1 kilos',
+  ],
+  [/\bcross (?:de )?(65|85)\b(?! ?(?:cc|kg|kilos|cv))/g, 'cross de $1 cc'],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
   [/\b(?:llevaba|conducia|usaba) (?=(?:una?|la) )/g, 'tenia '],

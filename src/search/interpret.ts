@@ -55,6 +55,8 @@ export interface Request {
   name?: string | undefined;
   /** El modelo citado que no es del tipo que se pide. */
   misfit?: string | undefined;
+  /** La moto que se ha usado de medida, si puede ser de otros años. */
+  assumed?: string | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
   /** Preferencias rechazadas: no se sabe qué se quiere en su lugar. */
@@ -359,6 +361,15 @@ function read(
   };
 }
 
+/** "Una scooter de 125 o una eléctrica": vale cualquiera de las dos. */
+const OR_ELECTRIC = (() => {
+  const other = `(?:de )?\\d+(?: ?cc)?|(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+  const electric = 'electric[ao]s?';
+  return new RegExp(
+    `\\b(?:${other}) o (?:una? )?(?:moto )?${electric}\\b|\\b${electric} o (?:una? )?(?:${other})\\b`,
+  );
+})();
+
 function readAll(
   text: string,
   reference: Reference | undefined,
@@ -397,7 +408,18 @@ function readAll(
   );
   // Una eléctrica "de 125" es su equivalente: no tiene cilindrada que comprobar.
   const size = criteria.findIndex(({ spec }) => spec === 'displacementCc');
-  if (size >= 0 && criteria.includes(isElectric)) {
+  const type = criteria.findIndex(({ label }) => label.startsWith('Tipo: '));
+  const other = criteria[size < 0 ? type : size];
+  if (other && criteria.includes(isElectric) && OR_ELECTRIC.test(text)) {
+    criteria.splice(criteria.indexOf(isElectric), 1);
+    const { spec, ...choice } = other;
+    criteria[criteria.indexOf(other)] = {
+      ...choice,
+      label: `${other.label} o eléctrica`,
+      score: (bike) =>
+        Math.max(other.score(bike) ?? 0, isElectric.score(bike) ?? 0),
+    };
+  } else if (size >= 0 && criteria.includes(isElectric)) {
     criteria.splice(size, 1);
     unsupported.push('a qué cilindrada equivale cada eléctrica');
   }
@@ -433,6 +455,7 @@ function readAll(
   const labels = wanted.map(({ label }) => label);
   return {
     ...names,
+    assumed: reference?.assumed,
     name: names.named?.name,
     // "La Z900, pero no la Z900 RS".
     named: names.named?.bikes.filter((bike) =>

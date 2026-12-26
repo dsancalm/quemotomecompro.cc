@@ -222,6 +222,29 @@ function shareYear(found: Mentions, catalog: IndexedBike[]): void {
   });
 }
 
+/** "F 800 GS vs Tiger 800": sin decir el año, se comparan las que se vendieron a la vez. */
+function shareTime(found: Mentions, catalog: IndexedBike[]): void {
+  if (found.years.some(Boolean)) return;
+  for (const [i, bike] of found.bikes.entries()) {
+    const others = found.bikes.filter((_, j) => j !== i);
+    // Que falten uno o dos años no las hace de otra época.
+    const isOfSameTime = (one: IndexedBike, margin: number) =>
+      others.every(
+        (other) =>
+          one.yearFrom <= other.yearTo + margin &&
+          other.yearFrom <= one.yearTo + margin,
+      );
+    if (isOfSameTime(bike, 5)) continue;
+    found.bikes[i] =
+      generationsOf(bike, catalog).find(
+        (one) =>
+          !others.includes(one) &&
+          (one.registrations ?? 0) >= (bike.registrations ?? 0) / 2 &&
+          isOfSameTime(one, 0),
+      ) ?? bike;
+  }
+}
+
 const clean = (text: string) =>
   (text.match(/[a-z\d/.-]+/g) ?? [])
     .filter((word) => !isFiller(word))
@@ -319,6 +342,7 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
     if (isUnknown && !isFiller(side)) found.unknown.push(clean(side));
   }
   shareYear(found, catalog);
+  shareTime(found, catalog);
   const ambiguous = [...new Set(found.ambiguous)];
   if (ambiguous.length)
     found.notices.push(

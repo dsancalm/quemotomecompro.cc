@@ -67,6 +67,20 @@ describe('comparar', () => {
     ]);
   });
 
+  it('sin decir el año compara las que se vendieron a la vez', () => {
+    const catalog = [
+      like('BMW', 'F 800 GS', { yearFrom: 2024, yearTo: 2026 }),
+      like('BMW', 'F 800 GS', { yearFrom: 2008, yearTo: 2018 }),
+      like('Triumph', 'Tiger 800', { yearFrom: 2010, yearTo: 2015 }),
+      ...testBikes,
+    ];
+    const yearsFor = (query: string) =>
+      compare(query, catalog).bikes.map(({ yearFrom }) => yearFrom);
+    expect(yearsFor('f800gs vs tiger 800')).toEqual([2008, 2010]);
+    expect(yearsFor('f800gs 2025 vs tiger 800')[0]).toBe(2024);
+    expect(yearsFor('f800gs vs mt07')).toEqual([2024, 2014]);
+  });
+
   it('una moto que falta se dice y su cifra no filtra', () => {
     const { bikes, summary } = compare('kymco downtown 350 o z900', [
       like('Kymco', 'Agility City 125', { category: 'scooter' }),

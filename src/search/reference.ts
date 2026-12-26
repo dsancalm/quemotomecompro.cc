@@ -6,7 +6,7 @@ import {
   type NumericSpec,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, withEstimates } from './bikes';
+import { fullName, withEstimates, yearRange } from './bikes';
 import {
   type Criterion,
   isNoneOf,
@@ -22,6 +22,7 @@ import {
   brandPattern,
   findBrands,
   findModel,
+  generationsOf,
   isOfBrands,
   type ModelMatch,
   modelKey,
@@ -51,7 +52,7 @@ const CHANGES: Change[] = [
     'powerKw',
     -1,
     'Menos potente',
-    'menos (?:potencia|potente|caballos|cv)|(?:poco|no muy|no tan) potente',
+    'mas (?:tranquil|docil)[ao]?|menos (?:potencia|potente|caballos|cv)|(?:poco|no muy|no tan) potente',
     '(?:muy|demasiado) potente|demasiada potencia',
   ],
   [
@@ -216,6 +217,8 @@ export interface Reference {
   count: number;
   /** Lo que se quiere cambiar de ella y su ficha no dice. */
   unknown: string[];
+  /** De qué años es la moto que se usa de medida, si hay varias y no se ha dicho. */
+  assumed?: string | undefined;
   /** El texto sin la moto de referencia ni lo que se pide respecto a ella. */
   rest: string;
 }
@@ -473,7 +476,14 @@ export function readReference(
       unknown.push(`«${specLabel(spec)}» de ${name}`);
       continue;
     }
-    const figure = formatSpec(spec, specs);
+    // Dos centímetros cúbicos no hacen una moto más grande.
+    const step = spec === 'displacementCc' ? 1.05 : NOTICEABLE;
+    const limit = direction > 0 ? value * step : value / step;
+    const figure = formatSpec(spec, {
+      ...specs,
+      ...(spec === 'displacementCc' &&
+        !wished?.groups?.not && { displacementCc: Math.round(limit) }),
+    });
     // "Que no sea más alta" admite que sea igual.
     if (wished?.groups?.not) {
       criteria.push(
@@ -488,9 +498,7 @@ export function readReference(
     criteria.push(
       within(
         spec,
-        direction > 0
-          ? { min: value * NOTICEABLE, isAbove: true }
-          : { max: value / NOTICEABLE },
+        direction > 0 ? { min: limit, isAbove: true } : { max: limit },
         `${adjective} que ${name}: ${direction > 0 ? 'más' : 'menos'} de ${figure}`,
       ),
     );
@@ -606,7 +614,7 @@ export function readReference(
       // Quien tiene una y dice el tipo que busca no pide que sea del mismo tamaño.
       !(isTyped && own && !isLike) &&
       !changed.has('displacementCc') &&
-      !/\d{3} ?cc|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
+      !/\d{3} ?cc|\bentre \d{3,4} y \d{3,4}\b(?! ?(?:€|euros|kg|kilos))|\bde (?!(?:19[5-9]|20[0-3])\d\b)\d{3,4}\b(?! ?(?:€|(?:euros|k|kg|kilos|cv|caballos|kms?|n?m|mm|litros)\b))|\bcilindrada\b/.test(
         wishes,
       ) &&
       // Con el A2 no se lleva nada del tamaño de la Z900.
@@ -645,7 +653,14 @@ export function readReference(
         model.name,
         // Si nadie se llama justo así, el nombre vale para todas: "Pan European".
         model.isExact
-          ? catalog.filter((other) => modelKey(other) === modelKey(bike))
+          ? catalog.filter(
+              (other) =>
+                modelKey(other) === modelKey(bike) ||
+                // La MT-09 SP también es una MT-09.
+                (other.category === bike.category &&
+                  other.brand === bike.brand &&
+                  other.model.startsWith(`${bike.model} `)),
+            )
           : model.bikes,
       ),
     );
@@ -667,6 +682,10 @@ export function readReference(
     criteria: [...criteria, ...(next?.criteria ?? [])],
     inherited: inherited.length ? inherited : (next?.inherited ?? []),
     unknown: [...unknown, ...(next?.unknown ?? [])],
+    assumed:
+      changed.size && !year && generationsOf(bike, catalog).length > 1
+        ? `${fullName(bike)} de ${yearRange(bike)}`
+        : next?.assumed,
     count: 1 + examples.length + (next?.count ?? 0),
     rest: next?.rest ?? rest,
   };

@@ -5,7 +5,7 @@ import { type Comparison, compare, MAX_COMPARED } from './compare';
 import { anyLicence, type Criterion } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
-import { generationsOf, joinExactName, modelKey } from './names';
+import { findModel, generationsOf, joinExactName, modelKey } from './names';
 import { REJECTION } from './reader';
 import {
   chooseFor,
@@ -30,6 +30,21 @@ const withoutNicknames = (text: string) =>
     .replace(/(?<!\b(?:aprilia|symphony|sym) )\bsr[ -]?125\b/g, 'yamaha sr125')
     .replace(/\b(?:ninja )?zx[ -]?14 ?r?\b/g, 'zzr1400')
     .replace(/\bbiaj/g, 'viaj')
+    // Como se escribe en el móvil.
+    .replace(/\bkier([oe])\b/g, 'quier$1')
+    .replace(/\bm[ux]xo?([oa])\b/g, 'much$1')
+    .replace(/\bmxo\b/g, 'mucho')
+    .replace(
+      /\bno (?:me )?(?:ch|x)up[ea](?: (?:much[oa]|tant[oa]))?(?: (?:gasolina|gasofa))?\b/g,
+      'gaste poco',
+    )
+    .replace(/\b(?:ch|x)up(e|a|en)\b/g, 'gast$1')
+    .replace(/\bpok([oa])\b/g, 'poc$1')
+    .replace(/\bnakd\b/g, 'naked')
+    .replace(/\bbara ta\b/g, 'barata')
+    .replace(/\bdl\b(?! ?\d)/g, 'del')
+    .replace(/\basta(?= \d)/g, 'hasta')
+    .replace(/\b([1-9])oo\b/g, '$100')
     .replace(/(?<=\d[a-z]*) x (?=[a-z]+[ -]?\d)/g, ' vs ')
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')
     .replace(/\bvusc/g, 'busc')
@@ -69,7 +84,11 @@ const withoutNicknames = (text: string) =>
       /(?<!\b(?:bmw|suzuki)\b.*|\d ?)\bgs\b(?! ?(?!(?:19|20)\d\d\b)\d)/g,
       'bmw gs',
     )
-    .replace(/\bkawa\b/g, 'kawasaki')
+    .replace(/\bkawa\b|\bcawasaki\b/g, 'kawasaki')
+    .replace(/\bbmv\b/g, 'bmw')
+    .replace(/\bonda(?= [a-z]+)/g, 'honda')
+    .replace(/\barley\b/g, 'harley')
+    .replace(/\bcb ?500 ?r\b/g, 'cbr500r')
     // La versión SE, no el pronombre: "Z900 SE o MT-09".
     .replace(
       /(?<=[a-z] ?\d{3}) se\b(?= *(?:$|[,;?]|(?:o|y|vs|contra)\b))/g,
@@ -260,6 +279,33 @@ const placeBetween = (text: string, catalog: IndexedBike[]) =>
     return `${/\b(?:naked|trail|deportiva|custom|scooter)\b/.exec(all)?.[0] ?? 'algo'} mas potente que la ${normalize(fullName(low))} y menos potente que la ${normalize(fullName(high))}`;
   });
 
+const WISH =
+  /(?<!\bno )\b(?:quiero|busco|necesito|queremos|buscamos|necesitamos|quisiera)\b(?! (?:esa|una igual|otra igual))/;
+/** Con estas palabras, la moto que se cita dice algo de la que se busca. */
+const IS_ABOUT_WISH =
+  /\b(?:quier[oe]|busco|necesito|queremos|buscamos|gust[a-z]*|encant[a-z]*|mola[n]?|interes[a-z]*|mir(?:o|ando)|vist[oa]s?|pens[a-z]*|pienso|entre|dud[a-z]*|prob[a-z]*|compr[a-z]*|pill[a-z]*|tengo|teni[a-z]*|tuve|tiene|vend[a-z]*|llev[a-z]* (?:una?|la|mi)|mi|mi[ao]|como|parecid[a-z]*|similar[a-z]*|alternativ[a-z]*|tipo|estilo|mas|menos|que la|no|ni|sin|vengo|paso de|dej[a-z]*|cambi[a-z]*|cual|que tal|mejor|ideal|recomi[a-z]*)\b/;
+
+/** "Se me cayó una Pan European de 300 kilos, ahora quiero...": la moto de lo que se cuenta no es la que se busca. */
+function withoutStory(text: string, catalog: IndexedBike[]): string {
+  const clauses = text.split(/([,.;|])(?!\d)/);
+  const wish = clauses.findIndex((clause) => WISH.test(clause));
+  return clauses
+    .map((clause, i) => {
+      if (
+        i >= wish ||
+        IS_ABOUT_WISH.test(clause.replace(/ que (?:ya )?no [a-z]+/g, ''))
+      )
+        return clause;
+      const model = findModel(clause, catalog);
+      const [lead = ''] =
+        /^(?:.*\S )?(?=(?:una?|la|las|el|dos)(?: |$))/.exec(
+          model?.before ?? '',
+        ) ?? [];
+      return /^ *y /.test(lead) || lead.split(' ').length > 2 ? lead : clause;
+    })
+    .join('');
+}
+
 function respond(
   written: string,
   query: string,
@@ -268,10 +314,14 @@ function respond(
   const text = joinExactName(placeBetween(written, catalog), catalog);
   const comparison = tryCompare(text, catalog);
   if (comparison?.bikes.length) return comparison;
-  const request = interpret(text, catalog);
+  const request = interpret(withoutStory(text, catalog), catalog);
   // "naked vs trail" compara tipos, no modelos: se responde como descripción.
   if (comparison?.summary.length && !request.criteria.length) return comparison;
   const recommendation = recommend(request, catalog);
+  if (request.assumed)
+    recommendation.summary.push(
+      `Mido con la ${request.assumed}: si es de otros años, escribe el año.`,
+    );
   if (recommendation.candidates.length)
     recommendation.summary.unshift(
       ...findUnused(query, request, recommendation.criteria, catalog),
