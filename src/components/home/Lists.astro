@@ -142,7 +142,7 @@ const SHOWN = 3;
     }
 
     :global(.shot) {
-      inset: 0 var(--gutter) 2% 4%;
+      --inset: 0 var(--gutter) 2% 4%;
     }
 
     @media (hover: hover) {
@@ -209,7 +209,7 @@ const SHOWN = 3;
       }
 
       :global(.shot) {
-        inset-inline: 2% 0.5rem;
+        --inset: 0 0.5rem 2%;
       }
     }
 

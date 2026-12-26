@@ -52,6 +52,13 @@ describe('ficha', () => {
     expect(
       explainYears({ ...bike, sources: [source('DGT, microdatos')] }),
     ).toContain('en diciembre de 2014');
+    expect(
+      explainYears({
+        ...bike,
+        yearFrom: 2020,
+        sources: [source('DGT, microdatos')],
+      }),
+    ).not.toContain('Los datos empiezan');
     expect(explainYears({ ...bike, sources: [source('Wikipedia (en)')] })).toBe(
       'Años según Wikipedia, no según las matriculaciones.',
     );

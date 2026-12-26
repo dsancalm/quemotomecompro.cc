@@ -21,14 +21,16 @@ const ORDERS: { key: FigureSpec; label: string; isDescending?: true }[] = [
   { key: 'seatHeightMm', label: 'Asiento' },
   { key: 'priceEur', label: 'Precio' },
 ];
-const COLUMNS: FigureSpec[] = [
-  'displacementCc',
-  'powerKw',
-  'weightKg',
-  'consumptionL100Km',
-  'seatHeightMm',
-  'priceEur',
-];
+/** Las columnas de la tabla, con su unidad por título. */
+const HEADS: Partial<Record<FigureSpec, string>> = {
+  displacementCc: 'cc',
+  powerKw: 'CV',
+  weightKg: 'kg',
+  consumptionL100Km: 'l/100 km',
+  seatHeightMm: 'Asiento, mm',
+  priceEur: 'Nueva, €',
+};
+const COLUMNS = Object.keys(HEADS) as FigureSpec[];
 
 type Candidates = Recommendation['candidates'];
 
@@ -38,8 +40,12 @@ function Reasons({
   facts,
   misses,
   criteria,
-}: Candidates[number] & { criteria: string[] }) {
-  const figures = cardFigures(bike).map(
+  first,
+}: Candidates[number] & {
+  criteria: string[];
+  first: FigureSpec | undefined;
+}) {
+  const figures = cardFigures(bike, first).map(
     ({ value, unit }) => `${value} ${unit}`,
   );
   const shared = criteria.map((one) => one.replace(':', '').toLowerCase());
@@ -204,7 +210,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                   isTravelling
                   first={order}
                 >
-                  <Reasons {...candidate} criteria={criteria} />
+                  <Reasons {...candidate} criteria={criteria} first={order} />
                 </BikeCard>
               ))}
             </ol>
@@ -214,12 +220,3 @@ export default function Recommendations({ result, baseUrl }: Props) {
     </>
   );
 }
-
-const HEADS: Partial<Record<FigureSpec, string>> = {
-  displacementCc: 'cc',
-  powerKw: 'CV',
-  weightKg: 'kg',
-  consumptionL100Km: 'l/100 km',
-  seatHeightMm: 'Asiento, mm',
-  priceEur: 'Nueva, €',
-};

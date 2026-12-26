@@ -24,12 +24,7 @@ export default function ComparisonTable({
           </label>
         )}
       </div>
-      <section
-        className="sheet"
-        aria-label="Tabla comparativa"
-        // biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado.
-        tabIndex={0}
-      >
+      <section className="sheet" aria-label="Tabla comparativa">
         <table {...as('table')} data-bikes={bikes.length}>
           <thead>
             <tr {...as('row')}>

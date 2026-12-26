@@ -14,7 +14,10 @@ const FIGURES = {
 } satisfies Partial<Record<NumericSpec, [label: string, unit: string]>>;
 
 export type FigureSpec = keyof typeof FIGURES;
-const FIGURE_SPECS = Object.keys(FIGURES) as FigureSpec[];
+/** En orden de importancia. El precio, que pocas tienen, solo si se pide. */
+const CARD_SPECS = (Object.keys(FIGURES) as FigureSpec[]).filter(
+  (key) => key !== 'priceEur',
+);
 
 interface Figure {
   label: string;
@@ -33,18 +36,13 @@ export function figureOf(
   return { label, value: formatNumber(shown), unit };
 }
 
-/** Las que tiene la moto, en orden de importancia. */
-export const figuresOf = (
-  bike: Pick<Bike, 'specs'>,
-  keys: FigureSpec[] = FIGURE_SPECS.filter((key) => key !== 'priceEur'),
-) => keys.flatMap((key) => figureOf(key, bike) ?? []);
+/** Las que tiene la moto. */
+export const figuresOf = (bike: Pick<Bike, 'specs'>, keys: FigureSpec[]) =>
+  keys.flatMap((key) => figureOf(key, bike) ?? []);
 
 /** Las cuatro que caben en una tarjeta. */
 export const cardFigures = (bike: Pick<Bike, 'specs'>, first?: FigureSpec) =>
   figuresOf(
     bike,
-    first && [
-      first,
-      ...FIGURE_SPECS.filter((key) => key !== first && key !== 'priceEur'),
-    ],
+    first ? [first, ...CARD_SPECS.filter((key) => key !== first)] : CARD_SPECS,
   ).slice(0, 4);

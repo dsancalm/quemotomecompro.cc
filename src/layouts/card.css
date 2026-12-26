@@ -52,7 +52,7 @@
 
   .shot {
     position: absolute;
-    inset: 12% 8% 9%;
+    inset: var(--inset, 12% 8% 9%);
     pointer-events: none;
 
     .shadow-cast {
@@ -80,8 +80,7 @@
     }
 
     .tone-photo > & {
-      /* En todas partes, tenga el hueco que tenga. */
-      inset: 0 !important;
+      inset: 0;
 
       img {
         object-fit: cover;
@@ -272,7 +271,7 @@
   /* Al subir por la pantalla, cada moto termina de entrar en su foto. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .arriving .card {
+      .arriving > li {
         view-timeline-name: --near;
         view-timeline-inset: 0;
       }

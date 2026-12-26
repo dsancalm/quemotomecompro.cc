@@ -48,6 +48,8 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(button('Z650').ariaPressed).toBe('false');
   (document.querySelector('[data-remove="MT-07"]') as HTMLElement).click();
   expect(button('MT-07').ariaPressed).toBe('false');
+  // El botón pulsado ya no existe: sin esto, el teclado volvería al principio.
+  expect((document.activeElement as HTMLElement).dataset.remove).toBe('SV650');
   expect(document.documentElement.hasAttribute('data-parked')).toBe(true);
   (document.querySelector('[data-empty]') as HTMLElement).click();
   expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
@@ -88,6 +90,43 @@ it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
   expect(go().textContent).toBe('Comparar 4');
 });
 
+it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const empty = document.querySelector('[data-empty]') as HTMLElement;
+  const undo = () => document.querySelector<HTMLElement>('.notice button');
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  empty.click();
+  undo()?.click();
+  expect(go().textContent).toBe('Comparar 2');
+  empty.click();
+  vi.runAllTimers();
+  // Oculto con el aviso, el tabulador se pararía en un botón que no se ve.
+  expect(undo()).toBeNull();
+  vi.useRealTimers();
+});
+
+it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const animate = () => ({ finished: Promise.resolve() });
+  Object.assign(Element.prototype, { animate });
+  const twice = (selector: string) => {
+    const pressed = document.querySelector<HTMLElement>(selector);
+    pressed?.click();
+    pressed?.click();
+  };
+  button('MT-07').click();
+  twice('[data-remove]');
+  expect(voice()).toBe('MT-07, fuera');
+  await vi.waitFor(() =>
+    expect(document.documentElement.hasAttribute('data-parked')).toBe(false),
+  );
+  button('MT-07').click();
+  twice('[data-empty]');
+  document.querySelector<HTMLElement>('.notice button')?.click();
+  expect(button('MT-07').ariaPressed).toBe('true');
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+});
+
 it('si el navegador no deja guardar, junta motos igualmente', () => {
   const setItem = vi
     .spyOn(Storage.prototype, 'setItem')
@@ -107,8 +146,8 @@ it('si el navegador no deja guardar, junta motos igualmente', () => {
 it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
   button('MT-07').click();
   button('Z650').click();
-  const click = () => {
-    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+  const click = (ctrlKey = false) => {
+    const event = new MouseEvent('click', { cancelable: true, ctrlKey });
     go().dispatchEvent(event);
     return event.defaultPrevented;
   };
@@ -120,8 +159,27 @@ it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
     detail = (event as CustomEvent).detail;
   };
   addEventListener('versus', attend, { once: true });
+  // Con Ctrl se abre en otra pestaña.
+  expect(click(true)).toBe(false);
   expect(click()).toBe(true);
   expect(detail).toBe(go().href);
+});
+
+// Con dos partes del mismo nombre, el navegador no hace viajar ninguna.
+it('al abrir la comparativa solo viaja la foto de la barra', () => {
+  document.body.insertAdjacentHTML(
+    'beforeend',
+    '<span class="shot" style="view-transition-name: bike-R7"><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button></span>',
+  );
+  button('R7').click();
+  button('Z650').click();
+  addEventListener('versus', (event) => event.preventDefault(), { once: true });
+  go().click();
+  const nameOf = (selector: string) =>
+    document.querySelector<HTMLElement>(selector)?.style.viewTransitionName;
+  expect(nameOf('.tray img')).toBe('bike-R7');
+  expect(nameOf('.shot')).toBe('none');
+  document.querySelector('.shot')?.remove();
 });
 
 it('la moto que vuela a la barra no se queda encima de la página', async () => {

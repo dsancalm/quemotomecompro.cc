@@ -168,11 +168,8 @@ export function openGarage(tray: HTMLElement) {
     voice.textContent = text;
     voice.toggleAttribute('data-shown', isShown);
     clearTimeout(hiding);
-    if (isShown)
-      hiding = window.setTimeout(
-        () => voice.removeAttribute('data-shown'),
-        NOTICE_MS,
-      );
+    // Vacío: oculto pero con «Deshacer» dentro, el tabulador se pararía en él.
+    if (isShown) hiding = window.setTimeout(() => say(''), NOTICE_MS);
   }
 
   function toggle(button: HTMLButtonElement) {
@@ -224,12 +221,15 @@ export function openGarage(tray: HTMLElement) {
 
   function remove(id: string) {
     const parked = read();
-    const next = parked.filter((bike) => bike.id !== id);
+    const gone = parked.find((bike) => bike.id === id);
+    // Mientras la barra baja, la última sigue a la vista y se puede volver a pulsar.
+    if (!gone) return;
+    const next = parked.filter((bike) => bike !== gone);
     if (next.length) {
       write(next);
       draw(next);
     } else empty();
-    say(`${parked.find((bike) => bike.id === id)?.name}, fuera`);
+    say(`${gone.name}, fuera`);
   }
 
   /** El botón pulsado ya no está: el foco sigue en la barra o vuelve a la página. */
@@ -249,6 +249,8 @@ export function openGarage(tray: HTMLElement) {
       leave();
     } else if (button?.dataset.empty !== undefined) {
       const before = read();
+      // Con dos clics seguidos, «Deshacer» no tendría nada que devolver.
+      if (!before.length) return;
       empty();
       say('No queda ninguna moto apartada.', true);
       const undo = document.createElement('button');
@@ -259,7 +261,7 @@ export function openGarage(tray: HTMLElement) {
         write(before);
         draw(before);
         slide('up');
-        say(`Vuelven ${before.length} motos`);
+        say(`${before.length} de ${spaces.length} para comparar`);
         leave();
       };
       voice?.append(' ', undo);

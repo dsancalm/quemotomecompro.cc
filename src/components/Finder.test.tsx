@@ -24,6 +24,7 @@ function start(
 afterEach(() => {
   cleanup();
   history.replaceState(null, '', '/');
+  localStorage.clear();
   vi.unstubAllGlobals();
 });
 
@@ -61,6 +62,17 @@ describe('Finder', () => {
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
+  });
+
+  it('al volver a la portada quita los resultados y su título', async () => {
+    start();
+    search('z900 vs cb650r');
+    await screen.findByRole('table');
+    expect(document.title).toBe('Z900 o CB650R');
+    history.replaceState(null, '', '/');
+    fireEvent.popState(window);
+    await vi.waitFor(() => expect(screen.queryByRole('table')).toBeNull());
+    expect(document.title).toBe('¿Qué moto me compro?');
   });
 
   it('no muestra los resultados de una búsqueda ya abandonada', async () => {
@@ -136,9 +148,32 @@ describe('Finder', () => {
     expect(
       [...table.querySelectorAll('thead th')].map((name) => name.textContent),
     ).toEqual(['Honda CB650R 2019-2026', 'Kawasaki Z900 2025-2026']);
+    // Volver a pulsar Buscar no las cambia por las que digan sus nombres.
+    search('una vs otra');
+    expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
     search('z900');
     await screen.findByRole('list', { name: 'Motos recomendadas' });
     expect(new URLSearchParams(location.search).getAll('id')).toEqual([]);
+  });
+
+  it('una dirección con más de cuatro motos compara cuatro', async () => {
+    const ids = testBikes.slice(0, 5).map(({ id }) => ['id', id]);
+    const asked = new URLSearchParams([['q', 'muchas'], ...ids]);
+    history.replaceState(null, '', `/?${asked}`);
+    start(async () => Response.json(testBikes));
+    await screen.findByRole('table');
+    expect(screen.getAllByRole('columnheader')).toHaveLength(4);
+  });
+
+  it('en los resultados se ve cuáles están ya apartadas', async () => {
+    const parked = [{ id: 'kawasaki-z900-2025', name: 'Kawasaki Z900' }];
+    localStorage.setItem('garage', JSON.stringify(parked));
+    start();
+    search('kawasaki');
+    const button = await screen.findByRole('button', {
+      name: 'Comparar Kawasaki Z900',
+    });
+    expect(button.ariaPressed).toBe('true');
   });
 
   it('dice qué requisito no cumple cada moto', async () => {
@@ -147,7 +182,14 @@ describe('Finder', () => {
     expect(await screen.findByText(/No cumple: Cilindrada/)).toBeTruthy();
   });
 
-  it('añade y quita motos de la comparativa sin recargar', async () => {
+  it('añade y quita motos de la comparativa, y de la barra, sin recargar', async () => {
+    const parked = ['kawasaki-z900-2025', 'honda-cb650r-2019'];
+    localStorage.setItem(
+      'garage',
+      JSON.stringify(parked.map((id) => ({ id, name: id }))),
+    );
+    const inTray = () =>
+      JSON.parse(localStorage.garage).map(({ id }: { id: string }) => id);
     start(async () => Response.json(testBikes));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
@@ -160,8 +202,10 @@ describe('Finder', () => {
     expect(ids()).toHaveLength(3);
     const [z900, ...others] = ids();
     expect(z900).toMatch(/z900/);
+    expect(inTray()).toEqual(ids());
     fireEvent.click(remove);
     await vi.waitFor(() => expect(ids()).toEqual(others));
+    expect(inTray()).toEqual(others);
     // Con dos, quitar una dejaría de ser una comparativa.
     await vi.waitFor(() =>
       expect(screen.queryByRole('link', { name: /^Quitar/ })).toBeNull(),
@@ -195,6 +239,18 @@ describe('Finder', () => {
     });
     expect(values).toContain(Infinity);
     expect(values).toEqual(values.toSorted((a, b) => (a < b ? -1 : 1)));
+  });
+
+  it('ordenar por otra cifra no esconde aquella por la que encaja', async () => {
+    start(async () => Response.json(testBikes));
+    search('naked que gaste poco');
+    fireEvent.click(await screen.findByRole('radio', { name: 'Precio' }));
+    const known = testBikes.filter(({ specs }) => specs.consumptionL100Km);
+    const cards = [...document.querySelectorAll('.card')].filter((card) =>
+      known.some(({ id }) => card.querySelector(`[href*="${id}"]`)),
+    );
+    expect(cards.length).toBeGreaterThan(0);
+    for (const { textContent } of cards) expect(textContent).toContain('l/100');
   });
 
   it('al volver a la búsqueda, la tabla sigue con la más potente delante', async () => {
@@ -244,6 +300,6 @@ describe('Finder', () => {
   it('no busca si solo hay espacios', () => {
     start();
     search('   ');
-    expect(screen.queryByText('Buscando…')).toBeNull();
+    expect(location.search).toBe('');
   });
 });

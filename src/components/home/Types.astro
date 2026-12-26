@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <nav class="types" id="tipos" aria-label="Motos por tipo">
-  <ul>
+  <ul class="arriving">
     {
       Astro.props.types.map(({ type, title, query, total, bikes }) => {
         const face = [...Astro.props.faces, ...bikes].find(({ category, photo }) => category === type && photo?.cutout) ?? bikes[0];
@@ -46,7 +46,8 @@ const base = import.meta.env.BASE_URL;
     }
 
     :global(.shot) {
-      inset: 32% 9% 9%;
+      --inset: 32% 9% 9%;
+
       transition: translate 0.5s var(--ease-glide);
     }
 
@@ -86,23 +87,6 @@ const base = import.meta.env.BASE_URL;
       display: block;
       font-size: 0.9375rem;
       font-weight: 400;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      li {
-        view-timeline-name: --near;
-        view-timeline-inset: 0;
-      }
-
-      li :global(.tile:not(.tone-photo) > .shot) {
-        animation-name: arrive;
-        animation-timing-function: ease-out;
-        animation-fill-mode: both;
-        animation-timeline: --near;
-        animation-range: entry 0% entry 100%;
-      }
     }
   }
 

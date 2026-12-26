@@ -290,9 +290,7 @@
 
   .sheet {
     position: relative;
-    overflow-x: auto;
     margin-inline: var(--gutter);
-    overscroll-behavior-x: contain;
 
     table {
       width: 100%;
@@ -303,6 +301,8 @@
     --label: none;
 
     margin-top: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
 
     th,
     td {
@@ -471,11 +471,6 @@
       table-layout: fixed;
     }
 
-    /* Los nombres de las motos no se pierden al bajar. */
-    .sheet {
-      overflow: visible;
-    }
-
     /* La foto solo hace falta en el móvil, donde el dato no tiene columna y todo va más junto. */
     .tile {
       display: none;
@@ -503,6 +498,7 @@
       font-weight: 400;
     }
 
+    /* Los nombres de las motos no se pierden al bajar. */
     thead :is(th, td) {
       position: sticky;
       top: 0;

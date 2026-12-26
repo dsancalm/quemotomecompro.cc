@@ -10,7 +10,7 @@ const WORDS = {
   topSpeedKmh: ['Más lenta', 'Más rápida'],
 } satisfies Partial<Record<NumericSpec, [string, string]>>;
 
-export type RankedSpec = keyof typeof WORDS;
+type RankedSpec = keyof typeof WORDS;
 const RANKED = Object.keys(WORDS) as RankedSpec[];
 /** Con menos motos, un porcentaje no dice nada. */
 const MIN_PEERS = 20;

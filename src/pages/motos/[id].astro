@@ -260,7 +260,8 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     :global(.shot) {
-      inset: 16% 9% 15%;
+      --inset: 16% 9% 15%;
+
       view-transition-name: bike;
     }
   }
@@ -479,7 +480,7 @@ const price = formatSpec('priceEur', bike.specs);
       }
 
       :global(.shot) {
-        inset: 8% 6% 14%;
+        --inset: 8% 6% 14%;
       }
 
       &:has(:global(.tone-drawing)) {
@@ -493,7 +494,7 @@ const price = formatSpec('priceEur', bike.specs);
         margin-top: -4rem;
 
         :global(.shot) {
-          inset: 4.5rem 6% 13%;
+          --inset: 4.5rem 6% 13%;
         }
       }
     }

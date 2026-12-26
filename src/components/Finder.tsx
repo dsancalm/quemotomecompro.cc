@@ -22,8 +22,8 @@ const EXAMPLES = [
 /** Las primeras ya se ven, por orden: estas frases son para quien escucha. */
 const ORDER = /^(La que mejor encaja|Después,)/;
 
-const motosOf = (answer: Answer) =>
-  answer.kind === 'comparison' ? answer.bikes : answer.candidates;
+const isEmpty = (found: Answer) =>
+  !(found.kind === 'comparison' ? found.bikes : found.candidates).length;
 
 const joinNames = (bikes: IndexedBike[]) =>
   bikes
@@ -186,6 +186,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
 
   // Los resultados anteriores se quedan hasta que llegan los nuevos: así las fotos viajan.
   const shown = status === 'failed' ? undefined : result;
+  const isVersus = shown?.kind === 'comparison' && shown.bikes.length > 1;
 
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
@@ -276,27 +277,28 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
               recarga la página.
             </p>
           )}
-          {shown?.kind === 'comparison' && shown.bikes.length > 1 ? (
+          {isVersus ? (
             <>
               <h1>{joinNames(shown.bikes)}</h1>
               <p className="sr-only">{shown.summary[0]}</p>
             </>
           ) : (
-            shown && <h1>{shown.summary[0]}</h1>
+            shown && (
+              <>
+                <h1>{shown.summary[0]}</h1>
+                <p>
+                  {shown.summary.slice(1).map((sentence) => (
+                    <span
+                      key={sentence}
+                      className={ORDER.test(sentence) ? 'sr-only' : undefined}
+                    >
+                      {sentence}{' '}
+                    </span>
+                  ))}
+                </p>
+              </>
+            )
           )}
-          {shown &&
-            !(shown.kind === 'comparison' && shown.bikes.length > 1) && (
-              <p>
-                {shown.summary.slice(1).map((sentence) => (
-                  <span
-                    key={sentence}
-                    className={ORDER.test(sentence) ? 'sr-only' : undefined}
-                  >
-                    {sentence}{' '}
-                  </span>
-                ))}
-              </p>
-            )}
         </div>
         {shown?.kind === 'recommendation' && (
           <Recommendations
@@ -313,7 +315,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             onNavigate={visit}
           />
         )}
-        {shown && !motosOf(shown).length && (
+        {shown && isEmpty(shown) && (
           <div className="tile tone-drawing nothing">
             <span className="shot">
               <img src={`${baseUrl}illustrations/covered.svg`} alt="" />

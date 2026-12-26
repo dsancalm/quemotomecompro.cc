@@ -53,6 +53,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   const section = document.querySelector<HTMLElement>('.leaders');
   const panels = [...(section?.querySelectorAll<HTMLElement>('.panel') ?? [])];
   const MOST_WAIT_MS = 400;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let asked: HTMLElement | undefined;
   let shown: HTMLElement | undefined;
 
@@ -61,7 +62,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     const next = panels.find((panel) => panel.dataset.type === type);
     asked = next;
     if (!next || next === shown) return;
-    const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCalm = calm.matches;
     if (shown && !isCalm) {
       // El tipo anterior se queda debajo hasta que el nuevo lo tapa, ya con sus motos.
       const photos = [...next.querySelectorAll('img')];
@@ -97,7 +98,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   }
   section?.addEventListener('change', ({ target }) => {
     (target as Element).parentElement?.scrollIntoView({
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: calm.matches ? 'instant' : 'smooth',
       block: 'nearest',
       inline: 'center',
     });
