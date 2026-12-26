@@ -74,22 +74,31 @@ function open(title: string, query: string, catalog: IndexedBike[]): Shortcut {
 const capitalize = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
-/** Las más matriculadas de cada tipo, una por modelo. */
+/**
+ * Los modelos más matriculados de cada tipo. De cada uno sale su generación más
+ * vendida, con las matriculaciones de todas.
+ */
 export function typeShortcuts(catalog: IndexedBike[]) {
-  const bySales = catalog.toSorted(
-    (a, b) => (b.registrations ?? 0) - (a.registrations ?? 0),
-  );
   return TYPES.map((type) => {
     const name = capitalize(CATEGORY_NAMES[type]);
     const models = Map.groupBy(
-      bySales.filter(({ category }) => category === type),
+      catalog.filter(({ category }) => category === type),
       ({ brand, model }) => `${brand} ${model}`,
     );
-    const bikes = [...models.values()].flatMap(([first]) => first ?? []);
+    const bikes = [...models.values()].map((generations) => {
+      const counts = generations.map(({ registrations = 0 }) => registrations);
+      const most = counts.indexOf(Math.max(...counts));
+      return {
+        ...(generations[most] as IndexedBike),
+        registrations: counts.reduce((sum, count) => sum + count, 0),
+      };
+    });
     return {
       type,
       ...open(name, name, catalog),
-      bikes: bikes.slice(0, SHOWN),
+      bikes: bikes
+        .sort((a, b) => b.registrations - a.registrations)
+        .slice(0, SHOWN),
     };
   });
 }

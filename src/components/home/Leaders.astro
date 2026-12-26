@@ -15,7 +15,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
 <section class="leaders" aria-labelledby="leaders">
   <div class="heading">
     <h2 id="leaders">Las más matriculadas de cada tipo</h2>
-    <p>Por matriculaciones en España y Países Bajos</p>
+    <p>Sumando todas las generaciones de cada modelo, en España y Países Bajos</p>
   </div>
   <fieldset>
     <legend class="sr-only">Tipo de moto</legend>
@@ -35,7 +35,7 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
         <ol class="cards four arriving" aria-label={title}>
           {bikes.map((bike) => (
             <BikeCard {bike} baseUrl={base}>
-              {bike.registrations && <p class="seen">{formatNumber(bike.registrations)} matriculadas</p>}
+              <p class="seen">{formatNumber(bike.registrations)} matriculadas</p>
             </BikeCard>
           ))}
         </ol>
@@ -75,6 +75,8 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     }
     const before = shown;
     shown = next;
+    // Para abrirse por él al recargar o volver de una ficha.
+    history.replaceState({ ...history.state, type: next.dataset.type }, '');
     for (const panel of panels) {
       panel.hidden = panel !== next && (isCalm || panel !== before);
       panel.inert = panel !== next;
@@ -109,9 +111,6 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
   if (chosen) chosen.checked = true;
   show();
   addEventListener('pageshow', show);
-  addEventListener('pagehide', () =>
-    history.replaceState({ ...history.state, type: shown?.dataset.type }, ''),
-  );
 </script>
 
 <style>

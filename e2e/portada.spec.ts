@@ -96,6 +96,14 @@ test('cambiar de tipo enseña las suyas', async ({ page }) => {
   await expect(page.getByRole('list', { name: 'Naked' })).toBeHidden();
 });
 
+test('al recargar sigue abierto el último tipo elegido', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('.leaders .pick', { hasText: 'Scooter' }).click();
+  await expect(page.getByRole('list', { name: 'Scooter' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('list', { name: 'Scooter' })).toBeVisible();
+});
+
 test('ir y volver de tipo deprisa no deja el hueco vacío', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('radio', { name: 'Naked' }).focus();
