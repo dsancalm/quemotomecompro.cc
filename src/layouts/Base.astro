@@ -122,7 +122,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
         const shot = target.closest?.('.shot');
         const show = () => shot.setAttribute('data-loaded', '');
         // Cargada no es pintada: se descodifica ya, antes de que asome, y la sombra espera a que lo esté.
-        if (shot) target.decode().then(show, show);
+        // La sombra, que es un SVG, también avisa.
+        if (shot && target.decode) target.decode().then(show, show);
       }, true);
       // Sin ella, el navegador dibuja su icono de imagen rota. Como ya no va a llegar, las demás no la esperan.
       document.addEventListener('error', ({ target }) => {

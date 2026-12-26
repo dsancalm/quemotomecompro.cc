@@ -104,9 +104,14 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     });
     show();
   });
+  // Al volver de una ficha se abre por su tipo: el navegador lo recupera más tarde, y barría desde el primero.
+  const chosen = section?.querySelector<HTMLInputElement>(`input[value="${history.state?.type}"]`);
+  if (chosen) chosen.checked = true;
   show();
-  // Al volver atrás, el navegador recupera el tipo elegido.
   addEventListener('pageshow', show);
+  addEventListener('pagehide', () =>
+    history.replaceState({ ...history.state, type: shown?.dataset.type }, ''),
+  );
 </script>
 
 <style>

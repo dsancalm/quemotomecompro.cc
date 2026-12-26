@@ -191,7 +191,8 @@ export default function Recommendations({ result, baseUrl }: Props) {
                             href={`${baseUrl}motos/${bike.id}/`}
                             className="link"
                           >
-                            {fullName(bike)} <small>{yearRange(bike)}</small>
+                            {fullName(bike)}
+                            <small> {yearRange(bike)}</small>
                           </a>
                         </div>
                       </th>

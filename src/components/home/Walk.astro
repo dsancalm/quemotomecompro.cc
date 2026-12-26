@@ -31,6 +31,16 @@ const base = import.meta.env.BASE_URL;
 
 <script>
   const track = document.querySelector('.track');
+  // Donde ya no queda nada, la flecha se apaga.
+  function mark() {
+    if (!track) return;
+    const { scrollLeft, scrollWidth, clientWidth } = track;
+    const [back, on] = document.querySelectorAll('.arrows button');
+    if (back) back.ariaDisabled = String(scrollLeft < 1);
+    if (on) on.ariaDisabled = String(scrollLeft + clientWidth > scrollWidth - 1);
+  }
+  track?.addEventListener('scroll', mark, { passive: true });
+  mark();
   document.querySelector('.arrows')?.addEventListener('click', ({ target }) => {
     const step = (target as Element).closest<HTMLElement>('[data-step]')?.dataset.step;
     const width = track?.querySelector('li')?.offsetWidth ?? 0;
@@ -111,6 +121,12 @@ const base = import.meta.env.BASE_URL;
       border-radius: 4px;
       background: var(--color-muted);
       color: var(--color-foreground);
+      transition: opacity 0.15s;
+
+      &[aria-disabled="true"] {
+        opacity: 0.35;
+        pointer-events: none;
+      }
 
       @media (hover: hover) {
         &:hover {

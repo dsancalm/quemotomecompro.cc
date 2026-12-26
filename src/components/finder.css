@@ -17,6 +17,7 @@
 
   .ask-box {
     display: grid;
+    max-width: 48rem;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     border: 2px solid var(--color-foreground);
@@ -73,7 +74,9 @@
       color: var(--color-background);
       font-size: 1.125rem;
       font-weight: 650;
-      transition: background-color 0.15s;
+      transition:
+        background-color 0.15s,
+        scale 0.15s;
 
       svg {
         width: 1.25rem;
@@ -97,6 +100,11 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.25rem;
+
+    /* Al lado de la moto, así caben en una línea. */
+    @media (min-width: 64.01rem) {
+      font-size: 0.9375rem;
+    }
 
     :root[data-searching] & {
       display: none;
@@ -283,7 +291,7 @@
         font-size: 1.4375rem;
       }
 
-      @media (min-width: 64rem) {
+      @media (min-width: 75rem) {
         .figures {
           grid-template-columns: repeat(4, auto);
           justify-content: start;
@@ -354,6 +362,7 @@
 
       small {
         display: inline-block;
+        margin-left: 0.3em;
       }
     }
 
@@ -403,9 +412,23 @@
       padding-left: var(--gutter);
     }
 
+    /* Las cuatro en fila o de dos en dos, y en todas las motos igual: la primera tiene menos sitio. */
     .figures {
-      grid-template-columns: repeat(auto-fit, minmax(5.5rem, max-content));
+      grid-template-columns: repeat(4, minmax(max-content, 5.5rem));
+      justify-content: start;
       column-gap: 1rem;
+    }
+
+    @media (max-width: 96rem) {
+      &[data-bikes="4"] .figures {
+        grid-template-columns: repeat(2, minmax(max-content, 5.5rem));
+      }
+    }
+
+    @media (max-width: 68rem) {
+      &[data-bikes="3"] .figures {
+        grid-template-columns: repeat(2, minmax(max-content, 5.5rem));
+      }
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -591,7 +614,14 @@
         transition: translate 0.2s var(--ease-glide);
       }
 
-      &:checked {
+      @media (hover: hover) {
+        .switch:hover & {
+          background: var(--color-muted-foreground);
+        }
+      }
+
+      &:checked,
+      .switch:hover &:checked {
         background: var(--color-foreground);
 
         &::before {
@@ -666,6 +696,7 @@
 
       small {
         width: 100%;
+        margin-left: 0;
       }
     }
 

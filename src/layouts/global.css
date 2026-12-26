@@ -137,6 +137,19 @@
       margin-top: 0.25rem;
       rotate: 225deg;
     }
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
   }
 
   ::selection {
@@ -188,13 +201,20 @@
     background: var(--color-foreground);
     color: var(--color-background);
     font-weight: 600;
-    transition: background-color 0.15s;
+    transition:
+      background-color 0.15s,
+      scale 0.15s;
 
     @media (hover: hover) {
       &:hover {
         background: var(--color-foreground-hover);
       }
     }
+  }
+
+  :is(button, .solid, .compare, .tabs a, .tray > a[href]):active,
+  .pick:active > span {
+    scale: 0.97;
   }
 
   /* Overpass deja más aire abajo que arriba: sin esto, el texto de los botones queda alto. */
@@ -229,7 +249,7 @@
       border-radius: 4px;
       background: var(--color-muted);
       font-weight: 600;
-      transition: background-color 0.15s;
+      transition: scale 0.15s;
     }
 
     @media (hover: hover) {
@@ -442,9 +462,8 @@
     color: var(--color-foreground);
     font-size: 0.9375rem;
     font-weight: 600;
-    transition:
-      background-color 0.15s,
-      scale 0.15s;
+    /* Sin fundir el fondo: a medio camino, el texto tendría su mismo color. */
+    transition: scale 0.15s;
 
     svg {
       flex: none;
@@ -471,10 +490,6 @@
       &:hover {
         background: var(--color-muted-hover);
       }
-    }
-
-    &:active {
-      scale: 0.97;
     }
 
     &[aria-pressed="true"] {
@@ -579,13 +594,25 @@
         font-size: 1rem;
         font-weight: 400;
       }
+
+      @media (hover: hover) {
+        &[href]:hover {
+          background: var(--color-muted-hover);
+        }
+      }
     }
 
     > button {
       min-height: 2.75rem;
       padding-inline: 0.5rem;
-      text-decoration: underline;
+      text-decoration-line: underline;
       text-underline-offset: 0.2em;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: 3px;
+        }
+      }
     }
 
     :focus-visible {
@@ -725,7 +752,7 @@
   object-position: 50% 100%;
 }
 
-/* Es la misma moto: fundir una foto con otra enseñaría dos, y su color y la cabecera se verían desvaídos. */
+/* Es la misma moto: fundir una foto con otra enseñaría dos, y su color, la cabecera y la barra se verían desvaídos. */
 ::view-transition-old(.bike),
 ::view-transition-old(field),
 ::view-transition-old(masthead) {
@@ -735,13 +762,21 @@
 
 ::view-transition-new(.bike),
 ::view-transition-new(field),
+::view-transition-new(tray),
 ::view-transition-new(masthead) {
   animation: none;
+}
+
+/* La barra nueva llega sin fotos: la de antes la tapa mientras las pone. */
+::view-transition-old(tray) {
+  z-index: 1;
+  animation: hold 0.3s step-end both;
 }
 
 /* La que solo está en una de las dos páginas sí se funde. «:not(:only-child)» no casa nunca en Chromium 159. */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(.bike):only-child,
+  ::view-transition-old(tray):only-child,
   ::view-transition-old(field):only-child {
     animation: revert;
     animation-duration: 0.15s;
@@ -765,6 +800,12 @@
       animation: unroll 0.5s var(--ease-glide);
       mix-blend-mode: normal;
     }
+  }
+}
+
+@keyframes hold {
+  to {
+    opacity: 0;
   }
 }
 

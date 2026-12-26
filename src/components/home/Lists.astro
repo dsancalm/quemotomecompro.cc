@@ -104,8 +104,14 @@ const SHOWN = 3;
       font-size: 1rem;
       font-weight: 400;
       letter-spacing: 0;
-      text-decoration: underline;
+      text-decoration-line: underline;
       text-underline-offset: 0.2em;
+    }
+
+    @media (hover: hover) {
+      &:hover span {
+        text-decoration-thickness: 3px;
+      }
     }
   }
 

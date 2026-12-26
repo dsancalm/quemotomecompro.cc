@@ -250,7 +250,6 @@ const price = formatSpec('priceEur', bike.specs);
     align-self: start;
     height: 100svh;
     min-height: 32rem;
-    max-height: 72rem;
     margin-top: -4rem;
 
     :global(.tile) {
@@ -260,7 +259,8 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     :global(.shot) {
-      --inset: 16% 9% 15%;
+      /* En pantallas muy altas la moto no crece más: la foto no da para tanto. */
+      --inset: max(16%, 50% - 25rem) 9% max(15%, 50% - 25rem);
 
       view-transition-name: bike;
     }
@@ -275,7 +275,7 @@ const price = formatSpec('priceEur', bike.specs);
 
     :global(a) {
       padding-block: 0.75rem;
-      text-decoration: underline;
+      text-decoration-line: underline;
       text-underline-offset: 0.2em;
     }
 

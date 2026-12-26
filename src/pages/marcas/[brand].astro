@@ -246,6 +246,8 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   /* Con dos o tres motos, fotos grandes. */
   @media (min-width: 48.01rem) {
     .few :global(.cards) {
+      --label: inline;
+
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
