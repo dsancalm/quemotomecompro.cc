@@ -577,6 +577,8 @@ export function readReference(
   // "Una R6 pero en naked".
   const isChanged =
     criteria.length > 0 ||
+    // "Tengo una K1600 y quiero otra marca".
+    inherited.length > 0 ||
     unknown.length > 0 ||
     CATEGORY_WORDS.some(
       ([category, words]) =>

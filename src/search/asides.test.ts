@@ -389,16 +389,7 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       [
         'custom',
         'tengo en el trastero una mt07 que ya no arranca, busco una custom',
-        'hace años se me rompio una mt07 en plena autovia, quiero una custom',
         'he llevado custom y quiero otra',
-      ],
-      [
-        'trail hasta 220 kilos',
-        'se me cayo una z900 de 300 kilos en parado, ahora quiero una trail que no pase de 220',
-      ],
-      [
-        'naked con el carnet a, 3 cilindros',
-        'dos años de a2 y una cb500f, ahora paso al a y quiero una naked de 3 cilindros',
       ],
       [
         'naked que no sea custom',
@@ -446,6 +437,10 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       ['touring para viajes', 'touring para viajes de 600 km'],
       ['naked de mas de 80 cv', 'dar el salto a mas de 80 cv, naked'],
       ['naked tranquila', 'naked sin locuras'],
+      ['naked, hasta 4000 euros', 'naked, no llego a mas de 4000 euros'],
+      ['trail para dos', 'trail, que mi chica vaya comoda detras'],
+      ['trail, soy principiante', 'trail, nunca he conducido una'],
+      ['naked, tengo el carnet a', 'naked, tengo a, y quiero disfrutar'],
     ]),
   )('«%s»', expectSame);
 
@@ -485,6 +480,25 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'naked a2',
       'la z900 y la mt07 ya las he probado y no me dicen nada. que naked a2 hay?',
     ],
+    [
+      'custom',
+      'hace años se me rompio una mt07 en plena autovia, quiero una custom',
+    ],
+    [
+      'trail hasta 220 kilos',
+      'se me cayo una z900 de 300 kilos en parado, ahora quiero una trail que no pase de 220',
+    ],
+    [
+      'naked con el carnet a, 3 cilindros',
+      'dos años de a2 y una cb500f, ahora paso al a y quiero una naked de 3 cilindros',
+    ],
+    ['custom a2', 'siempre scooter, una sh125, ahora quiero una custom a2'],
+    ['trail a2', 'quiero una trail a2, la mt07 me aburre'],
+    [
+      'otra naked',
+      'dudaba entre la z900 y la mt07 pero las dos me parecen sosas, dame otra naked',
+    ],
+    ['naked 90 cv', 'descarté la z900 por precio, qué naked de 90 cv hay'],
   ])('«%s»: la moto que se descarta contándolo no se busca', (wanted, told) => {
     const names = (query: string) =>
       recommend(query)
@@ -498,6 +512,21 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'me prestaron la z900 pero pesa mucho, quiero una naked mas ligera',
     ).criteria;
     expect(labels.join()).toMatch(/Más ligera que la Kawasaki Z900/);
+  });
+
+  it('quien pierde una y quiere otra igual busca esa', () => {
+    expect(
+      recommend('se me ha quemado la mt07, quiero otra igual').criteria,
+    ).toEqual(['Modelo: «mt07»']);
+  });
+
+  it('quien tiene una y quiere otra marca no busca la misma', () => {
+    expect(
+      recommend('tengo una z900 y quiero cambiar de marca, naked').criteria,
+    ).toContain('Que no sea Kawasaki');
+    expect(
+      recommend('tengo una z900 y no quiero cambiar de marca, naked').criteria,
+    ).toContain('Marca: Kawasaki');
   });
 
   it('la que gusta, pero más barata, sigue siendo la clase de moto que se busca', () => {

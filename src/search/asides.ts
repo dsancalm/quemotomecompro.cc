@@ -197,7 +197,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/\b(?:mi |la )?ultima moto que (?:tuve|he tenido) (?:fue|era) /g, 'tuve '],
   [
-    /\b(?:he tenido|tuve|tengo|tenia) (?:dos|tres|\d|varias|una?) ([a-z]+(?: davidson)?),? y (?:ya )?no quiero (?:otra|mas|ninguna mas)\b/g,
+    /\b(?:he tenido|tuve|tengo|tenia) (?:dos|tres|\d|varias|una?) ([a-z]+(?: davidson)?),? y (?:ya )?no quiero (?:otra|mas|ninguna mas|ni una mas)\b/g,
     'no quiero $1',
   ],
   [/\b(algo|lo|uno|una|moto) mi[oa]\b/g, '$1'],
@@ -358,6 +358,68 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   [/\bmi (?:vieja|antigua|querida) (?=(?!moto\b)[a-z])/g, 'mi '],
   [/\brutas (?:de|con|por) (?=(?:muchas )?curvas\b)/g, ''],
+  [
+    /\b(?:quiere|le gusta|le mola) una? ([a-z]+) pero (?:a mi )?me parecen? [^,.;|]*/g,
+    'que no sea $1',
+  ],
+  [/\bvolver a (?:cambiar|las) marchas\b/g, 'con marchas'],
+  [/\bviene de (?=una? )/g, 'viene, tengo '],
+  [/\btengo una? (?:furgo[a-z]*|coche|remolque) y (?=una? )/g, 'tengo '],
+  [
+    /\biba a por (la [^,.;|]*?),? (?:pero|y) (?:ahora )?dudo\b/g,
+    'algo como $1',
+  ],
+  [
+    /\b(?:(?:y|pero|casi|sus|unos) )*\d{3} (?:kilos|kg) (?:son|es) (?:muchos?|demasiados?)\b/g,
+    ' pesa mucho',
+  ],
+  [/\b\d+ ?(?:km|kms|kilometros) (?:de|del) (?:un )?tiron\b/g, ''],
+  [
+    /\bme cuesta (?:mucho )?(?:mover|manejar|llevar) (?:las )?motos (?:grandes|pesadas)\b/g,
+    'ligera',
+  ],
+  [
+    /\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja) (?:vaya|va|ira) [^,.;|]*?(?:detras|atras|de paquete)\b|\bpara mi y (?:para )?mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)\b/g,
+    'para dos',
+  ],
+  [
+    /\b(?:volver|pasar(?:me)?) a la gasolina(?: con)?\b/g,
+    'que no sea electrica,',
+  ],
+  [
+    /\bme adelantan (?:hasta )?(?:los |las |todos )*[a-z]+/g,
+    'se me queda corta',
+  ],
+  [
+    /\b(?:ir|voy) de [a-z]+ a [a-z]+ (?=(?:todos los dias|a diario|cada dia)\b)/g,
+    'carretera ',
+  ],
+  [
+    /\bnunca he (?:conducido|llevado|tenido)(?: (?:una?|nada|moto))?(?= *(?:$|[,.;|]))/g,
+    'soy principiante',
+  ],
+  [
+    /\btengo ([ab])(?= *(?:$|[,.;|])| (?:y|desde|sin)\b)/g,
+    'tengo el carnet $1',
+  ],
+  [
+    /\bno (?:llego|alcanzo|me llega|me da) (?:a|para) mas de (?=\d)/g,
+    'como mucho ',
+  ],
+  [
+    /\b(?:ya )?no puedo con (?:asientos|motos) de mas de (?=\d)/g,
+    'asiento de menos de ',
+  ],
+  [/\bcosa parecida\b/g, 'algo parecido'],
+  [/\bconsumo (?:ridiculo|irrisorio|minimo|infimo)\b/g, 'consumo muy bajo'],
+  [
+    /\b(?:siempre he (?:tenido|llevado)|he tenido siempre) (?:una? )?([a-z]+?)s? y no quiero cambiar de marca\b/g,
+    'quiero $1',
+  ],
+  [
+    /(?<=\b(?:tengo|he tenido|tuve|tenia) una? .*)(?<!\bno (?:quiero )?)\b(?:quiero |busco |me apetece )(?:probar |cambiar de |ir a )(?:otra )?marca\b/g,
+    'quiero algo de otra marca',
+  ],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
   [/\b(?:llevaba|conducia|usaba) (?=(?:una?|la) )/g, 'tenia '],

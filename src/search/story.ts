@@ -1,0 +1,214 @@
+import type { IndexedBike } from '~/catalog/schema';
+import {
+  brandPattern,
+  findBrands,
+  findModel,
+  type ModelMatch,
+  splitBrand,
+} from './names';
+import { ANNOYS } from './reference';
+import { normalize } from './text';
+import { TYPE } from './vocabulary';
+
+/** Donde se deja de contar y se pide: "..., quiero algo", "... pero busco una trail". */
+const ASKS = new RegExp(
+  `(?:(?:^|[,.;:|?]) ?|\\b(?:pero|y|asi que) )(?:(?:yo|ahora|ya|hoy|me|hay|que|una?|algun[ao]?|otr[ao]s?|existe|tambien|dame) )*(?:quiero|quiere|busco|necesito|queremos|buscamos|necesitamos|gustaria|apetece|toca|falta|opciones|(?<=\\bque )motos?|pillarme|algo|alternativas?|cojo|pillo|compro|${TYPE})\\b`,
+);
+/** Lo que se dice de una moto para no comprarla, o de quién es. */
+const DISMISSED =
+  /\b(?:aburr[a-z]*|unica|miedo|sos[ao]s?|pero|fe[ao]|pareci[oa]|probe|probado|prestaron|alquile|queja|quejo|duele|accidente|burrada|arrepiento|no|ni|nada|locura|armario|jubilar|regal[a-z]*|ofrec[a-z]*|vende|deja|se (?:ha )?(?:quedo|pillado|comprado)|he (?:ido|hecho|llegado)|fue|sentir|muy|demasiado|mucho)\b/;
+/** "Más ligera", "50 kilos menos": se mide con la que se ha citado. */
+const RELATIVE_WISH =
+  /(?<!\b(?:la|el|lo|las|los|que) )\b(?:mas|menos)\b(?! (?:de|que|no|como)\b| ?\d)/;
+/** "Se me ha quemado la Hornet, quiero otra igual". */
+const SAME_WISH = /\b(?:otra|una) igual\b(?! (?:de|que|pero)\b)/;
+const ALIKE_WISH =
+  /\b(?:parecid[ao]s?|similar(?:es)?|(?:del )?(?:mismo|ese) (?:estilo|rollo)|asi)\b(?! (?:a|de)\b)/;
+/** Lo que se dice de la moto que sí se busca. */
+const LIKED =
+  /\b(?:me|nos) (?:gust|encant|mol|flip|interes|llam|tira|atra|apetec|enamor|chifl|pon)[a-z]*\b|\b(?:mirando|miro|viendo|pensando|pensaba|pienso|dud[a-z]*|por ejemplo|si puede ser|tipo|estilo|como|parecid[a-z]*|similar[a-z]*|entre|visto|mejor|ideal|perfecta|quiero|busco|comprar(?:me)?)\b/;
+/** "Siempre scooter, un Integra": el nombre que se añade a la moto que se tiene. */
+const TOLD_BEFORE =
+  /\b(?:tengo(?! (?:pasta|dinero|presupuesto))|tenia|tuve|llevo|siempre|hasta ahora|voy|conduzco|moto (?:actual|de ahora))\b/;
+/** "Con el precio de la Z900", "tan rápida como la R6" y "la R7 es una MT-07 carenada" hablan de la que se busca. */
+const IS_MEASURE =
+  /\b(?:mism[oa]s?|precio|dinero|lo que (?:cuesta|vale)|(?:tan [a-z]+|gast[ea]|cuest[ea]|corra?) como|motor|debajo|o|vs|contra)\b[^,.;|]*$|\bes una? *$/;
+/** De estas ya se ocupa la moto de referencia. */
+const IS_OWN =
+  /\b(?:tengo(?! (?:pasta|dinero|presupuesto))|tenia|tuve(?! un (?:accidente|susto|percance))|llevo una?|vengo de|vend[io]|paso de|cambi[a-z]*|dejo|robaron|robado)\b[^,.;|]*$|(?<!\b(?:volver|sentir|echo de menos)\b.*)\bmi $/;
+/** Lo que no deja de contar aunque se diga hablando de otra moto. */
+const OF_THE_RIDER =
+  /\b(?:mido |mi )?1\.\d\d?\b|\ba-?[12]\b|\bcarnet a\b|\bno llego(?: bien)?(?: al suelo)?\b/g;
+
+/** "Me regalan la Vespa pero quiero otra cosa" y "las Harley me parecen caras": tampoco se busca esa marca. */
+function dismissBrand(text: string, brands: string[]): string {
+  const [brand, ...others] = brands.toSorted(
+    (a, b) => text.search(brandPattern(a)) - text.search(brandPattern(b)),
+  );
+  if (!brand) return text;
+  const [cited = '', before = '', article = ''] =
+    new RegExp(`^(.*?)\\b(las?|una) ${brandPattern(brand)}(?: \\d+)?`).exec(
+      text,
+    ) ?? [];
+  const asks = ASKS.exec(text.slice(cited.length));
+  if (!asks)
+    return ASKS.test(before)
+      ? text.replace(
+          new RegExp(
+            `(?<=[,.;|]) ?(?:y |pero )?la ${brandPattern(brand)}(?: \\d+)? (?:no|me (?:aburr|da|cans|parec))[^,.;|]*`,
+          ),
+          ` que no sea ${normalize(brand)}`,
+        )
+      : text;
+  if (!cited || IS_OWN.test(before)) return text;
+  const start = cited.length + asks.index;
+  const told = text.slice(0, start);
+  const isRefused =
+    article === 'las'
+      ? /\b(?:car[ao]s|carisim[ao]s|fe[ao]s|pesad[ao]s|no me)\b/.test(told)
+      : DISMISSED.test(told) && !/\bme (?:gust|encant|mol|flip)/.test(told);
+  if (
+    !isRefused ||
+    ASKS.test(before) ||
+    others.some((one) => new RegExp(brandPattern(one)).test(told))
+  )
+    return text;
+  return `${before.slice(0, before.search(/(?:[^,.;|]|\.(?=\d))*$/))} ${others.length ? '' : `| que no sea ${normalize(brand)} `}| ${text.slice(start)}`;
+}
+
+/** Un nombre corriente, como "custom", solo es un modelo si va junto a la marca. */
+const isNextToBrand = (
+  text: string,
+  { name, start, end }: ModelMatch,
+  brands: string[],
+) =>
+  /\d|^[a-z ]{3,}$/.test(name) && !new RegExp(`^${TYPE}$`).test(name)
+    ? true
+    : brands.some(
+        (brand) =>
+          new RegExp(`${brandPattern(brand)} *$`).test(text.slice(0, start)) ||
+          new RegExp(`^ *${brandPattern(brand)}`).test(text.slice(end)),
+      );
+
+/** "Quiero una con cardán, la NC750 me aburre": la que se critica después de pedir. */
+function dismissLast(
+  text: string,
+  { name, start, end }: ModelMatch,
+  catalog: IndexedBike[],
+): string {
+  const [brand, before] = splitBrand(text.slice(0, start), catalog);
+  const clause = before.search(/[^,.;|?]*$/);
+  const lead = before.slice(clause);
+  const rest = text.slice(end);
+  const after = rest.search(/[,.;|](?!\d)|$/);
+  if (
+    !ASKS.test(before.slice(0, clause)) ||
+    ASKS.test(lead) ||
+    !/^ *(?:y |pero |aunque )?(?:le mola |me gusta )?(?:la|una) *$/.test(
+      lead,
+    ) ||
+    !/^ (?:pero no|me (?:aburr|da|cans|parec|queda|result)|no me|es (?:muy|demasiado)|pesa)/.test(
+      rest,
+    )
+  )
+    return text;
+  return `${before.slice(0, clause)} | no quiero la ${brand ? `${normalize(brand)} ` : ''}${name} | ${rest.slice(after)}`;
+}
+
+/** "La Rocket 3 es una burrada, quiero una custom de 80 CV": la que se descarta no es la que se busca. */
+export function dismissStory(text: string, catalog: IndexedBike[]): string {
+  const brands = findBrands(text, catalog);
+  const nameless = brands.reduce(
+    (rest, brand) =>
+      rest.replace(new RegExp(brandPattern(brand), 'g'), (name) =>
+        ' '.repeat(name.length),
+      ),
+    text,
+  );
+  const model =
+    findModel(nameless, catalog) ??
+    (brands.length
+      ? findModel(nameless, catalog, { brands, isShort: true })
+      : undefined);
+  if (!model || !isNextToBrand(text, model, brands))
+    return dismissBrand(text, brands);
+  const asks = ASKS.exec(text.slice(model.end));
+  if (!asks) return dismissLast(text, model, catalog);
+  const start = model.end + asks.index;
+  const wish = text.slice(start);
+  // "Una custom de 125 cc" no pide la Custom 125 ni la 125 CC.
+  const wished = findModel(nameless.slice(start), catalog);
+  const [
+    brand = findBrands(text.slice(model.end, model.end + 20), catalog)[0],
+    before,
+  ] = splitBrand(text.slice(0, model.start), catalog);
+  const clause = before.search(/(?:[^,.;|]|\.(?=\d))*$/);
+  const told = text.slice(clause, start);
+  const lead = before.slice(clause);
+  const isAdded =
+    /^ *(?:ahora |y )*(?:con )?(?:una? *)?$/.test(lead) &&
+    (TOLD_BEFORE.test(before.slice(0, clause)) || /^y /.test(before));
+  if (
+    (!isAdded &&
+      (IS_OWN.test(`${before.trimEnd()} `) ||
+        (/^ *(?:y |pero |con )?la *$/.test(lead) &&
+          ANNOYS.test(text.slice(model.end)) &&
+          !/^ me parec/.test(text.slice(model.end))) ||
+        !(
+          DISMISSED.test(told) ||
+          (!LIKED.test(told) && /[a-z]{2,} .*[a-z]{2,}/.test(lead))
+        ) ||
+        ASKS.test(lead.replace(/\bme gustaria volver\b/, '')))) ||
+    (/\b(?:no|ni|entre)\b[^,.;|]*$/.test(before) &&
+      !/\bpero (?:las dos|los dos|ambas|ningun)/.test(told)) ||
+    IS_MEASURE.test(lead) ||
+    (wished && !new RegExp(`^(?:${TYPE}|\\d+ cc)\\b`).test(wished.name))
+  )
+    return text;
+  const name = `${brand ? `${normalize(brand)} ` : ''}${model.name}`;
+  const kept = [
+    // Lo que se cuenta de la moto que se tiene tampoco se pide.
+    ...before
+      .slice(0, clause)
+      .replace(isAdded ? /\b(?:siempre|hasta ahora)\b[^,.;|]*(?=,)/ : '', '')
+      .split(/[,.;|](?!\d)/)
+      .filter(
+        (part) =>
+          !(
+            isAdded &&
+            TOLD_BEFORE.test(part) &&
+            !/\b(?:a-?[12]?|anos)\b/.test(part)
+          ),
+      ),
+    ...(told.match(OF_THE_RIDER) ?? []).map((it) =>
+      it
+        .replace(/^(?:mi )?(?=1)/, 'mido ')
+        .replace(/^no llego.*/, /\b1\.\d/.test(told) ? '' : 'asiento bajo'),
+    ),
+    ...findBrands(told, catalog)
+      .map(normalize)
+      .filter((one) =>
+        /\b(?:no|ni|nada)\b[^,.;|]*$/.test(told.slice(0, told.indexOf(one))),
+      )
+      .map((one) => `no quiero ${one}`),
+  ].join(' | ');
+  if (SAME_WISH.test(wish))
+    return `${kept} | ${wish.replace(SAME_WISH, `una ${name}`)}`;
+  if (ALIKE_WISH.test(wish))
+    return `${kept} ${wish.replace(ALIKE_WISH, `parecida a la ${name}`)}`;
+  if (RELATIVE_WISH.test(wish))
+    return /\bme (?:gust|encant|mol|flip)[a-z]*\b/.test(told)
+      ? `${kept} | como la ${name} pero ${wish}`
+      : `${kept} | tengo una ${name} ${wish}`;
+  // "La Z500 y la CB500 ya las he probado y no me dicen nada".
+  const others = [
+    nameless.slice(clause, model.start),
+    nameless.slice(model.end, start),
+  ].flatMap((part) => findModel(part, catalog)?.name ?? []);
+  return [
+    kept,
+    `no quiero la ${name}`,
+    ...others.map((other) => `no quiero la ${other}`),
+    wish,
+  ].join(' | ');
+}
