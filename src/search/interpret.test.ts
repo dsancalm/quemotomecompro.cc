@@ -863,6 +863,20 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['ciento veinte caballos', ['Potencia: de 108 a 132 CV']],
     [
+      'naked de entre setenta y noventa y cinco cv',
+      ['Potencia: de 70 a 95 CV', 'Tipo: naked'],
+    ],
+    [
+      'entre ciento ochenta y doscientos veinte kilos',
+      ['Peso en orden de marcha: de 180 a 220 kg'],
+    ],
+    ['más de mil centímetros cúbicos', ['Cilindrada: más de 1000 cc']],
+    ['scooter de cincuenta', ['Tipo: scooter', 'Cilindrada: de 45 a 55 cc']],
+    [
+      'tres mil quinientos cincuenta euros',
+      ['Precio de tarifa en Países Bajos: hasta 3550 €'],
+    ],
+    [
       'mido uno sesenta y cinco',
       ['Estatura de 1,65 m: asiento hasta 805 mm', 'Peso contenido'],
     ],
@@ -879,6 +893,12 @@ describe('lo que se entiende de una descripción', () => {
     ['una grande para viajar', 'Moto grande: desde 500 cc'],
     ['tengo 18 años y quiero una deportiva', 'Carnet A2, por la edad'],
     ['crossover', 'Tipo: sport-turismo o trail'],
+    ['una gt para viajar', 'Tipo: sport-turismo o touring'],
+    ['una rr de litro', 'Tipo: deportiva'],
+    ['para viajar los dos', 'Llevar pasajero'],
+    ['trail con depósito grande, 20 litros o más', 'Depósito: desde 20 l'],
+    ['asiento bajo que mido 1,65', 'Estatura de 1,65 m: asiento hasta 805 mm'],
+    ['que no gaste casi nada', 'Consumo muy bajo'],
     ['streetfighter de 100 cv', 'Tipo: naked'],
     ['cruiser v2 de 600', 'Tipo: custom'],
     ['¿qué naked hay ahora?', 'Modelo actual: desde 2025'],
@@ -894,6 +914,19 @@ describe('lo que se entiende de una descripción', () => {
     expect(recommend('tengo 18 años y el a2').criteria).toEqual([
       'Carnet A2',
       'Potencia propia del A2',
+    ]);
+  });
+
+  it('ir al trabajo por autovía no pide una moto de ciudad', () => {
+    expect(recommend('ir a trabajar por autovía').criteria).toEqual([
+      'Potencia para autovía',
+    ]);
+  });
+
+  it('si solo mira un modelo, lo dice', () => {
+    expect(recommend('la z900 barata').criteria).toEqual([
+      'Modelo: «z900»',
+      'Precio bajo',
     ]);
   });
 });

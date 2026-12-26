@@ -51,6 +51,30 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   [/\bpal\b/g, 'para el'],
   [/\bpa\b/g, 'para'],
   [/\btacos\b/g, 'anos'],
+  [/\btngo\b/g, 'tengo'],
+  [/\bporq\b/g, 'porque'],
+  [/(?<=\b(?:diarios|dia|ir|pasear|moverme|viajar|rodar) )x\b/g, 'por'],
+  [/\bcualqiera\b/g, 'cualquiera'],
+  [/\bbaratit([ao]s?)\b/g, 'barat$1'],
+  [/\b(asiento|sillin) bajit[ao]\b/g, '$1 bajo'],
+  [/\bneoclasic([ao]s?)\b/g, 'clasic$1'],
+  [/\bme (?:mola|flipa|chifla|pirra)(n?)\b/g, 'me gusta$1'],
+  // "Una GT para viajar" y "una RR de litro" son tipos, no modelos.
+  [
+    /\b(una?|las?|alguna) gt(?= *(?:$|[,.;|]|(?:para|de|con|que|y|o)\b))/g,
+    '$1 touring o sport turismo',
+  ],
+  [/\brr (?=de (?:litro|\d{3,4})\b)/g, 'deportiva '],
+  [
+    /\bhace (?:mucho|muchos anos|anos|\d+ anos|tiempo) que no (?:monto|cojo|conduzco|llevo|toco)(?: (?:en )?(?:una )?moto)?\b/g,
+    '',
+  ],
+  [/\bsin (?:ir )?(?:ahogad[ao]|forzad[ao]|sufrir)\b/g, ''],
+  [
+    /\b(?:(?:casi )?todas|muchas|la mayoria) (?:se )?me (?:quedan|van|parecen|vienen) (?:muy |demasiado )?(alt|grand|pequen)[aeo]s\b/g,
+    (_, size) => (size === 'pequen' ? '' : ', asiento bajo,'),
+  ],
+  [/\bno (gaste|consuma) (?:(?:casi|practicamente) )?nada\b/g, '$1 muy poco'],
   [/\bpresu\b/g, 'presupuesto'],
   [/,? (?:(?:muchas )?gracias|por ?fa(?:vor)?)\b/g, ''],
   [/(?<!\d )\bd(?= [a-z\d])/g, 'de'],
@@ -262,8 +286,11 @@ const PLAIN: [RegExp, string | ((...match: string[]) => string)][] = [
   // "MT07/09".
   [/(?<=\d{2}) ?\/ ?(?=\d{2,4}\b)/g, ' o '],
   // Las carreteras no son cilindradas ni carnets.
-  [/\b(ruta|nacional|carretera|autovia|autopista) (?:n|a|ap)?-?\d+\b/g, '$1'],
-  [/\bpor la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
+  [
+    /\b(ruta|nacional|carretera|autovia|autopista) (?:n|a|ap)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
+    '$1',
+  ],
+  [/\b(?:por|para|en) la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
   [/\b(?:tipo|estilo|rollo) (?:una? )?harley\b/g, 'custom'],
   [/\bes mejor que(?= l[ao]s? )/g, 'o'],
   [

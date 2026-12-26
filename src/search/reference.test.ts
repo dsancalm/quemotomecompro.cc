@@ -99,4 +99,39 @@ describe('con otra moto como medida', () => {
       model,
     );
   });
+
+  it('la que gusta «pero» no es la que se busca', () => {
+    expect(criteriaFor('la z900 me gusta pero la quiero con cardán')).toEqual([
+      'Que no sea «z900»',
+      'Tipo: naked',
+      'Cilindrada parecida a la de la Kawasaki Z900: de 620 a 1280 cc',
+      'Transmisión por cardán',
+    ]);
+    expect(matching('me gusta la z900 pero no la z900 rs')).toContain('Z900');
+  });
+
+  it.each(['la mt07 no, algo parecido', 'no quiero la mt07, algo parecido'])(
+    '«%s» no la propone',
+    (query) => {
+      expect(matching(query)).toContain('CB650R');
+      expect(matching(query)).not.toContain('MT-07');
+    },
+  );
+
+  it('la que se vendió por pesada sirve de medida', () => {
+    const query =
+      'vendí la z900 porque pesaba un montón y ahora quiero una trail más ligera';
+    expect(criteriaFor(query)).toEqual(
+      expect.arrayContaining([
+        'Más ligera que la Kawasaki Z900: menos de 212 kg',
+        'Que no sea «z900»',
+        'Tipo: trail',
+      ]),
+    );
+  });
+
+  it('«tipo X o Y» busca parecidas y las dos valen', () => {
+    const models = matching('naked tipo mt07 o cb650r');
+    expect(models).toEqual(expect.arrayContaining(['MT-07', 'CB650R']));
+  });
 });

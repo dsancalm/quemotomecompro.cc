@@ -814,4 +814,34 @@ describe('comparar', () => {
       /«Potencia propia del A2» encaja mejor la Honda CB500F/,
     );
   });
+
+  it.each([
+    'tenía una mt07 y ahora dudo entre la z900 y la cb650r',
+    'tengo una mt07, dudo entre la z900 o la cb650r',
+  ])('«%s» no compara la que ya se tenía', (query) => {
+    expect(compared(query)).toEqual(['Z900', 'CB650R']);
+  });
+
+  it('la K6 de Suzuki es la de 2006', () => {
+    const catalog = [
+      like('Suzuki', 'GSX-R750', { yearFrom: 2006, yearTo: 2010 }),
+      like('Suzuki', 'GSX-R750', { yearFrom: 2011, yearTo: 2017 }),
+      like('Honda', 'CBR600RR', { yearFrom: 2003, yearTo: 2016 }),
+    ];
+    expect(compare('gsxr 750 k6 vs cbr600rr', catalog).bikes[0]?.yearFrom).toBe(
+      2006,
+    );
+  });
+
+  it('dice que no tiene la versión citada aunque vaya separada', () => {
+    const catalog = [
+      like('Suzuki', 'V-Strom 800', {}),
+      like('Honda', 'XL750 Transalp', {}),
+    ];
+    const { summary } = compare(
+      'transalp 750 frente a v-strom 800 de',
+      catalog,
+    );
+    expect(summary.join(' ')).toContain('No tengo la versión DE');
+  });
 });

@@ -42,7 +42,8 @@ function readHeight(reader: Reader): number | undefined {
 const reachableSeat = (heightCm: number) =>
   Math.round((heightCm * 4.7 + 30) / 5) * 5;
 
-const lightweight = prefer('weightKg', 120, 250, 'Peso contenido', 1);
+const lightweight = (weight: number) =>
+  prefer('weightKg', 120, 250, 'Peso contenido', weight);
 
 const forTallRider = (label: string) =>
   prefer('seatHeightMm', 880, 780, label, 3);
@@ -62,10 +63,13 @@ export function readRider(reader: Reader): Criterion[] {
         { max: seat },
         `${label}: asiento hasta ${seat} mm`,
       ),
-      ...(height < 170 ? [lightweight] : []),
+      ...(height < 170 ? [lightweight(height < 160 ? 3 : 1)] : []),
     ];
   }
   if (isSmall)
-    return [prefer('seatHeightMm', 740, 860, 'Asiento bajo', 3), lightweight];
+    return [
+      prefer('seatHeightMm', 740, 860, 'Asiento bajo', 3),
+      lightweight(1),
+    ];
   return isTall ? [forTallRider('Asiento alto')] : [];
 }

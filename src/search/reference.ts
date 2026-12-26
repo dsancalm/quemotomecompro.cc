@@ -23,6 +23,7 @@ import {
   modelKey,
   splitBrand,
 } from './names';
+import { isRejected, isRejectedAfter } from './reader';
 import { CATEGORY_WORDS } from './vocabulary';
 
 type Change = [
@@ -39,7 +40,7 @@ const CHANGES: Change[] = [
     'powerKw',
     1,
     'Más potente',
-    'mas (?:potente|potencia|caballos|motor|fuerza)|mas (?:garra|empuje)',
+    'mas (?:potente|potencia|caballos|motor|fuerza)|mas (?:garra|empuje|chicha|chispa|punch)',
     'cort[ao]|(?:me )?falta (?:motor|potencia)',
   ],
   [
@@ -61,7 +62,7 @@ const CHANGES: Change[] = [
     -1,
     'Más ligera',
     '(?:mas liger(?:it)?|no (?:muy|tan) pesad)[ao]|menos peso|pese (?:bastante |mucho |algo |un poco )?menos|mas manejable',
-    '(?:muy |demasiado )?pesad[ao]|pesa (?:mucho|demasiado)|un muerto|un mamotreto',
+    '(?:muy |demasiado )?pesad[ao]|pesa(?:ba)? (?:mucho|demasiado|un monton)|un muerto|un (?:mamotreto|monton)',
   ],
   [
     'priceEur',
@@ -118,7 +119,7 @@ const LIKE =
   '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|relevo|sustitut[ao]|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
 /** Lo que precede a una moto que no es la que se busca. */
 const BEFORE_REFERENCE = new RegExp(
-  `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
+  `(?:\\b(?<like>${LIKE})|\\b(?<own>mi|tengo|tenia|llevo|vengo|paso|dej(?:o|ar))|\\b(?<replaced>cambi(?:o|ar)|vend(?:o|er|i)|sustitu(?:yo|ir)|reemplazar|jubilar|renovar)|(?<than>\\bque))${LINK} *$`,
 );
 /** "Más barata que la Super Duke": lo que se pide ya es respecto a otra. */
 const COMPARED = '\\b(?:mas|menos) [a-z]+(?: [a-z]+)? que (?:la|el|una?|mi)\\b';
@@ -217,8 +218,33 @@ export function readReference(
       rest: `${before.replace(IS_NEGATED, ' | ')} | ${after} ${others}`,
     };
   }
+  // "La V-Strom 650 no, algo parecido".
+  const isRefused = isRejected(lead) || isRejectedAfter(after.trimStart());
+  if (isRefused && OR_SIMILAR.test(after)) {
+    before = before.replace(/\b(?:no|ni|nada)\b[^,.;|]*$/, ' | ');
+    after = after.replace(/^ *no\b[^,.;|]*/, ' | ');
+  }
+  // "Tipo R6 o CBR600": las demás también son un ejemplo, y todas valen.
+  let examples = 0;
+  if (like)
+    for (;;) {
+      const next = findModel(after, catalog);
+      if (
+        !next ||
+        !/^ *(?:,|o|u|y) *(?:(?:la|una?) )?$/.test(after.slice(0, next.start))
+      )
+        break;
+      after = after.slice(next.end);
+      examples += 1;
+    }
   const isAlsoValid = !like && OR_SIMILAR.test(after);
-  const isLike = Boolean(like) || isAlsoValid;
+  // "Me gusta la Tracer 9, pero la quiero con cardán".
+  const isLiked =
+    /\bme (?:gusta|encanta) *$/.test(lead.replace(/ (?:la|el)$/, '')) ||
+    /^ *me (?:gusta|encanta)\b/.test(after);
+  const isAlternative =
+    isLiked && /^[^.;|]*\bpero (?!(?:no )?(?:la|el) [a-z]*\d)/.test(after);
+  const isLike = Boolean(like) || isAlsoValid || isAlternative;
   const isContrasted =
     role || isLike || /^ *,?(?:[^,.;|]*,)? *pero\b/.test(after);
 
@@ -231,8 +257,8 @@ export function readReference(
   const { specs } = withEstimates(bike);
   const name = `la ${fullName(bike)}`;
   const changed = new Set<NumericSpec>();
-  /** Con más motor cabe esperar otra cilindrada. */
-  let isBigger = false;
+  /** Con más motor cabe esperar más cilindrada, pero no el triple. */
+  let isStronger = false;
   let isCriticized = false;
   for (const [spec, direction, adjective, comparative, complaint] of CHANGES) {
     if (changed.has(spec)) continue;
@@ -240,7 +266,7 @@ export function readReference(
       `(?<!\\b(?:la|las|lo) )\\b(?:(?<not>no) )?(?:(?:que|sea|pese|con|tenga|algo|un poco|bastante|mucho) )*(?:${comparative})\\b`,
     );
     const problem = new RegExp(
-      `^[ ,|]*(?:me (?:gusta|encanta|mola)(?: mucho)? )?(?:pero |y |que )*(?:${PERCEIVED} )?(?:(?:un poco|algo|ya|muy|demasiado) )*(?:${complaint})\\b`,
+      `^[ ,|]*(?:me (?:gusta|encanta|mola)(?: mucho)? )?(?:pero |y |que |porque )*(?:${PERCEIVED} )?(?:(?:un poco|algo|ya|muy|demasiado) )*(?:${complaint})\\b`,
     );
     const isComplaint = complaint !== '' && !isQuestion && problem.test(after);
     if (isComplaint) after = after.replace(problem, ' | ');
@@ -250,7 +276,7 @@ export function readReference(
     after = after.replace(wish, ' | ');
     before = before.replace(wish, ' | ');
     changed.add(spec);
-    isBigger ||=
+    isStronger ||=
       direction > 0 && (spec === 'powerKw' || spec === 'topSpeedKmh');
     const value = specs[spec];
     if (value === undefined) {
@@ -310,13 +336,13 @@ export function readReference(
     if (
       size &&
       !changed.has('displacementCc') &&
-      !isBigger &&
       !/\d{3} ?cc|\bde \d{3,4}\b(?! ?(?:€|euros))|\bcilindrada\b|\ba-?[12]\b/.test(
         wishes,
       )
     ) {
-      const [min, max] = [1 - SIMILAR_SIZE, 1 + SIMILAR_SIZE].map(
-        (factor) => Math.round((size * factor) / 10) * 10,
+      const biggest = size * (1 + SIMILAR_SIZE) + (isStronger ? 250 : 0);
+      const [min, max] = [size * (1 - SIMILAR_SIZE), biggest].map(
+        (value) => Math.round(value / 10) * 10,
       );
       inherited.push(
         within(
@@ -327,7 +353,7 @@ export function readReference(
       );
     }
   }
-  if (own || !isAlsoValid || isChanged)
+  if (own || !(isAlsoValid || examples) || isRefused || isChanged)
     criteria.push(
       isNotNamed(
         model.name,
@@ -341,7 +367,7 @@ export function readReference(
     criteria: [...criteria, ...(next?.criteria ?? [])],
     inherited: inherited.length ? inherited : (next?.inherited ?? []),
     unknown: [...unknown, ...(next?.unknown ?? [])],
-    count: 1 + (next?.count ?? 0),
+    count: 1 + examples + (next?.count ?? 0),
     rest: next?.rest ?? rest,
   };
 }

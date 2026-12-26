@@ -36,6 +36,16 @@ const withoutNicknames = (text: string) =>
       /(?<!\bducati )\bstreetfighters?\b(?! ?v ?\d)(?<!\b(?:vs|contra|o|y) (?:la )?streetfighters?)(?! (?:vs|contra|o|y)\b)/g,
       'naked',
     )
+    // Suzuki llama al año por letra y cifra: la K6 es de 2006 y la L1, de 2011.
+    .replace(
+      /\b(gsx-?r? ?\d{3,4}r?) ?(k|l)(\d)\b/g,
+      (_, name, letter, year) =>
+        `${name} de 20${letter === 'k' ? 0 : 1}${year}`,
+    )
+    .replace(
+      /(?<=\bstrom \d{3,4}) de(?= *(?:$|[,;.|]|(?:o|y|vs|contra)\b))/g,
+      'de',
+    )
     .replace(/\bhusky\b/g, 'husqvarna')
     .replace(/\bkawa\b/g, 'kawasaki')
     // La ADV350 de Honda sí se llama así.
@@ -58,11 +68,18 @@ const fromPeriod = (
     )) ??
   bike;
 
+/** "Tenía una Hornet y ahora dudo entre...": la de antes no se compara. */
+const FORMER_BIKE =
+  /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo|he tenido) (?:una?|la|mi) (?!duda)[^.;|]*?(?:[,.]| y| pero)(?= (?:ahora|dudo|estoy|quiero|busco|no se)\b)/;
+
 function tryCompare(
   text: string,
   catalog: IndexedBike[],
 ): Comparison | undefined {
-  const { bikes, notices, unknown, rest } = findMentions(text, catalog);
+  const { bikes, notices, unknown, rest } = findMentions(
+    text.replace(FORMER_BIKE, '|'),
+    catalog,
+  );
   const isAsked = /\b(?:contra|frente al?|compar[a-z]*|diferencias?)\b/.test(
     text,
   );

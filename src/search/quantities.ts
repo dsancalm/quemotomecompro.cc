@@ -63,7 +63,7 @@ const SEAT = `(?:asiento|sillin)${GAP}`;
 const OF_SEAT = '(?:de (?:altura|alto) )?(?:de|del|al) (?:asiento|sillin)\\b';
 /** En "asiento bajo y de 650", el número ya no es del asiento. */
 const SEAT_ALONE =
-  '(?:asiento|sillin)(?:(?! (?:baj[ao]|alt[ao]|y|para|de l[ao]s?)\\b)[^|\\d,])*?';
+  '(?:asiento|sillin)(?:(?! (?:baj[ao]|alt[ao]|y|para|mid[oe]|de l[ao]s?)\\b)[^|\\d,])*?';
 
 // El orden importa: el depósito va antes que el consumo porque ambos son litros.
 const QUANTITIES: Quantity[] = [
@@ -104,6 +104,13 @@ const QUANTITIES: Quantity[] = [
   {
     spec: 'tankL',
     unit: `${LITRES} (?:de|en el) deposito\\b`,
+    symbol: 'l',
+    exact: atLeast,
+  },
+  {
+    // Más de 19 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
+    spec: 'tankL',
+    unit: `(?<=(?<![\\d.])(?:2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg)[^|]*)${LITRES}\\b`,
     symbol: 'l',
     exact: atLeast,
   },
@@ -214,7 +221,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'seatHeightMm',
-    unit: `(?<=\\D[6-9]\\d(?:\\.5)?)${NO_UNIT}`,
+    unit: `(?<=[^\\d.][6-9]\\d(?:\\.5)?)${NO_UNIT}`,
     symbol: 'cm',
     exact: atMost,
     before: SEAT_ALONE,

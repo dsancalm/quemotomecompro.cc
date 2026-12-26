@@ -45,6 +45,8 @@ export interface Request {
   excludedBrands: string[];
   /** Motos con el nombre citado, si se cita alguno. */
   named: IndexedBike[] | undefined;
+  /** El nombre tal como se ha escrito. */
+  name?: string | undefined;
   /** Lo que pide el usuario y ninguna ficha trae. */
   unsupported: string[];
   /** Preferencias rechazadas: no se sabe qué se quiere en su lugar. */
@@ -320,6 +322,7 @@ function read(
   const labels = wanted.map(({ label }) => label);
   return {
     ...names,
+    name: names.named?.name,
     // "La Z900, pero no la Z900 RS".
     named: names.named?.bikes.filter((bike) =>
       unwantedModels.every(({ score }) => score(bike)),

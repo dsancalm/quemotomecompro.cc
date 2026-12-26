@@ -161,9 +161,11 @@ export function recommend(
   catalog: IndexedBike[],
 ): Recommendation {
   const request = withoutUnknown(asked, catalog);
-  const { criteria, brands, excludedBrands, named } = request;
+  const { criteria, brands, excludedBrands, named, name } = request;
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
+    // Sin esto no se sabría que solo se ha mirado ese modelo.
+    ...(name ? [`Modelo: «${name}»`] : []),
     ...(excludedBrands.length
       ? [`Que no sea ${excludedBrands.join(' ni ')}`]
       : []),

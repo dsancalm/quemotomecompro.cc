@@ -86,6 +86,9 @@ const THE_MOST =
 const NOT_THAN =
   '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
 
+/** Ir a diario por autovía no es ir por ciudad. */
+const NO_MOTORWAY = '(?!.*\\bauto(?:via|pista))(?<!\\bauto(?:via|pista)\\b.*)';
+
 /** Un tamaño dicho sin cifras. */
 const aboutSize = (range: Range, label: string): Criterion => ({
   ...within('displacementCc', range, label),
@@ -195,7 +198,7 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b',
+    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|moto|muy|sea) facil(?:it[ao])?\\b',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -249,7 +252,7 @@ export const RULES: Rule[] = [
     [aboutSize({ max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    '\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar)\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b',
+    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
     [
       suits('Ciudad', {
         scooter: 1,
@@ -274,7 +277,7 @@ export const RULES: Rule[] = [
     [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
   ],
   [
-    '\\bviaj[a-z]*\\b|\\brutera?s?\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
+    '\\bviaj[a-z]*\\b(?: largos?\\b)?|\\bescapad[a-z]*\\b|\\brutera?s?\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
     [
       suits('Viajes', {
         touring: 1,
@@ -290,7 +293,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bfuera de (?:la )?(?:carretera|asfalto)\\b|\\bcampo\\b|\\bmonte\\b|\\boff ?-?road\\b|\\b(?:pistas? (?:de )?)?tierra\\b|\\bpistas? forestal(?:es)?\\b|\\bcaminos\\b|\\bpistas\\b|\\bbarro\\b',
+    '\\bfuera de (?:la )?(?:carretera|asfalto)\\b|\\bcampo\\b|\\bmonte\\b|\\boff ?-?road\\b|\\b(?:pistas? (?:de )?)?tierra\\b|\\bpistas? forestal(?:es)?\\b|\\bcaminos\\b|\\bpistas\\b(?: faciles\\b)?|\\bbarro\\b',
     [
       {
         ...suits('Campo', {
@@ -346,7 +349,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\bpara (?:los )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -404,7 +407,7 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
   [
-    '\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de (?:crucero|traccion)\\b|\\bquick ?shifter\\b|\\bpunos calefactables\\b',
+    '\\bequipaje\\b|\\balforjas?\\b|\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol de (?:crucero|traccion)\\b|\\bquick ?shifter\\b|\\bpunos calefactables\\b',
     'el equipamiento',
   ],
   [
