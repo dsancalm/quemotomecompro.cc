@@ -23,6 +23,7 @@ export const WALK = [
 /** La cara de cada tipo: de lado, para que se distinga. Los que faltan enseñan la más vista. */
 export const TYPE_FACES = [
   'kawasaki-z750-2004',
+  'honda-sh125i-2013',
   'bmw-f-750-gs-2018',
   'honda-cbr500r-2013',
   'yamaha-xvs1100-drag-star-1999',
