@@ -1,5 +1,5 @@
 ---
-import { catalog } from '~/catalog';
+import { catalog, isSharedPhoto } from '~/catalog';
 import { toIndexed } from '~/catalog/store';
 import Finder from '~/components/Finder';
 import Hero from '~/components/Hero.astro';
@@ -14,7 +14,7 @@ import Base from '~/layouts/Base.astro';
 import { catalogVersion } from './catalogo.json';
 
 const base = import.meta.env.BASE_URL;
-const bikes = catalog.map(toIndexed);
+const bikes = catalog.map((bike) => toIndexed(bike, isSharedPhoto(bike)));
 const indexUrl = `${base}catalogo.json?v=${catalogVersion}`;
 ---
 

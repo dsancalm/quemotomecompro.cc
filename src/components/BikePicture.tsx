@@ -46,6 +46,7 @@ export default function BikePicture({
             <span className="whitespace-nowrap">
               {describeLicense(photo.license).name}
             </span>
+            {photo.isShared && '. Puede ser de otra generación o versión'}
           </>
         ) : (
           'Dibujo orientativo, no es una foto'

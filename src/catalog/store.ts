@@ -27,8 +27,14 @@ export function readCatalog(dir = 'catalog/bikes'): Bike[] {
     );
 }
 
-export function toIndexed({ sources, photo, ...bike }: Bike): IndexedBike {
+export function toIndexed(
+  { sources, photo, ...bike }: Bike,
+  isSharedPhoto = false,
+): IndexedBike {
   if (!photo) return bike;
   const { sourceUrl, ...credited } = photo;
-  return { ...bike, photo: credited };
+  return {
+    ...bike,
+    photo: { ...credited, ...(isSharedPhoto && { isShared: true }) },
+  };
 }

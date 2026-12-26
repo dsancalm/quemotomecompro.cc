@@ -116,5 +116,8 @@ export type Photo = NonNullable<Bike['photo']>;
 
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
-  photo?: Omit<Photo, 'sourceUrl'>;
+  photo?: Omit<Photo, 'sourceUrl'> & {
+    /** Sirve para varias fichas: puede ser de otra generación o versión. */
+    isShared?: true;
+  };
 };

@@ -54,14 +54,15 @@ test('un clic en una moto de los años la abre', async ({ page, isMobile }) => {
   await expect(page).toHaveURL(/\/motos\/triumph-speed-triple/);
 });
 
-test('ir a otra parte de la portada no borra lo escrito', async ({ page }) => {
-  await page.goto('./');
-  const box = page.getByRole('textbox');
-  await box.fill('naked para');
-  await page.getByRole('link', { name: 'Los datos' }).click();
-  await expect(page).toHaveURL(/#datos$/);
-  await expect(box).toHaveValue('naked para');
-});
+for (const path of ['./', './?utm_source=foro'])
+  test(`ir a otra parte de ${path} no borra lo escrito`, async ({ page }) => {
+    await page.goto(path);
+    const box = page.getByRole('textbox');
+    await box.fill('naked para');
+    await page.getByRole('link', { name: 'Los datos' }).click();
+    await expect(page).toHaveURL(/#datos$/);
+    await expect(box).toHaveValue('naked para');
+  });
 
 test('con menos movimiento no se anima nada y no falta nada', async ({
   page,
@@ -105,3 +106,31 @@ for (const path of [
     await page.goto(`./${path}`);
     expect(await overflow(page)).toBeLessThanOrEqual(0);
   });
+
+test('recorriendo la portada con el teclado, nada tapa el enlace enfocado', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await page.locator('footer a').last().focus();
+  const hidden: string[] = [];
+  for (let step = 0; step < 90; step += 1) {
+    await page.keyboard.press('Shift+Tab');
+    const name = await page.evaluate(async () => {
+      const link = document.activeElement;
+      if (!link || link === document.body) return undefined;
+      // Dos cuadros: lo que tarda en asentarse el desplazamiento.
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const isSeen = [...link.getClientRects()].some(
+        ({ x, y, width, height }) =>
+          link.contains(
+            document.elementFromPoint(x + width / 2, y + height / 2),
+          ),
+      );
+      return isSeen ? '' : link.textContent;
+    });
+    if (name === undefined) break;
+    if (name) hidden.push(name.trim());
+  }
+  expect(hidden).toEqual([]);
+});

@@ -142,4 +142,8 @@ describe('toIndexed', () => {
     });
     expect(toIndexed(bike)).not.toHaveProperty('photo');
   });
+
+  it('marca la foto que sirve a varias fichas, para avisar junto a ella', () => {
+    expect(toIndexed({ ...bike, photo }, true).photo?.isShared).toBe(true);
+  });
 });

@@ -49,7 +49,9 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
     .click();
   expect(await violations(page)).toEqual([]);
   await page.locator(`a[href$="/motos/${older?.id}/"]`).click();
-  await expect(page.getByText('puede ser de otra generación')).toBeVisible();
+  await expect(
+    page.getByText(/La misma foto .*puede ser de otra generación/),
+  ).toBeVisible();
   await page.locator(`a[href$="/motos/${newer?.id}/"]`).click();
   await page.getByRole('link', { name: `Todas las ${older?.brand}` }).click();
   await expect(

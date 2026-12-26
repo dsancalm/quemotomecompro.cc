@@ -124,6 +124,9 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const restored = searchFromUrl();
     if (!restored) setQuery(box.current?.value ?? '');
     else if (scrolled) restored.then(() => scrollTo(0, scrolled));
+    // Con restos en la URL (?fbclid=…), ir a otra parte de la portada borraría lo escrito.
+    if (!restored && location.search)
+      history.replaceState(null, '', location.pathname + location.hash);
     // Preparar el catálogo bloquea el móvil un instante: mejor antes de que se escriba.
     const warmUp = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
     addEventListener('pagehide', saveScroll);

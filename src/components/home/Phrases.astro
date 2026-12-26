@@ -96,6 +96,11 @@ const answers = PHRASES.flatMap((phrase) => {
       .card {
         position: sticky;
         top: 5.5rem;
+
+        /* Al volver atrás con el teclado, la que tiene el foco pasa delante. */
+        &:has(:focus-visible) {
+          z-index: 1;
+        }
       }
     }
   }
@@ -160,6 +165,10 @@ const answers = PHRASES.flatMap((phrase) => {
             &::after {
               content: none;
             }
+          }
+
+          &:has(:focus-visible)::after {
+            content: none;
           }
         }
       }

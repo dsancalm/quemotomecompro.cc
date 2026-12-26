@@ -28,6 +28,8 @@ export const photoTitle = (sourceUrl: string) =>
     .replace(/\.\w+$/, '')
     .replaceAll('_', ' ');
 
-/** Commons guarda la firma del autor con los enlaces a su discusión y sus subidas. */
+/** Commons guarda a veces la página del autor, o su firma con enlaces, en vez de su nombre. */
 export const photoAuthor = (author: string) =>
-  author.replace(/\s*\(\s*(?:talk|uploads)\s*\)/gi, '');
+  author
+    .replace(/^(?:https:\/\/commons\.wikimedia\.org\/wiki\/)?User:/, '')
+    .replace(/\s*\(\s*(?:talk|uploads)\s*\)/gi, '');

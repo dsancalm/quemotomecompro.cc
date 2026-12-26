@@ -6,7 +6,7 @@ import {
   distributionsOf,
   standingsOf,
 } from '~/bike/standing';
-import { catalog } from '~/catalog';
+import { catalog, isSharedPhoto } from '~/catalog';
 import { brandSlug, photoAuthor, photoTitle, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
@@ -31,7 +31,6 @@ export const getStaticPaths = () => {
   const models = Map.groupBy(catalog, ({ brand, model }) =>
     JSON.stringify([brand, model]),
   );
-  const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.sourceUrl);
   // Una eléctrica no se mide con las de gasolina.
   const typeOf = ({ category, fuel }: Bike) => category && `${category} ${fuel}`;
   const types = new Map(
@@ -50,8 +49,6 @@ export const getStaticPaths = () => {
           versions,
           rivals: rivalsOf(bike, type?.peers ?? []),
           distributions: type?.distributions,
-          isSharedPhoto:
-            (photoUses.get(bike.photo?.sourceUrl)?.length ?? 0) > 1,
         },
       };
     }),
@@ -65,10 +62,9 @@ interface Props {
   rivals: Bike[];
   /** Las cifras de las motos de su tipo, si se conoce. */
   distributions?: Distributions | undefined;
-  isSharedPhoto: boolean;
 }
 
-const { bike, versions, rivals, distributions, isSharedPhoto } = Astro.props;
+const { bike, versions, rivals, distributions } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const name = fullName(bike);
 const version = versionOf(bike);
@@ -141,7 +137,7 @@ const countries = [from('DGT') && 'España', from('RDW') && 'Países Bajos']
               <figure>
                 <img src={photoUrl} alt={name} width={size?.width} height={size?.height} class="shot photo-edge" fetchpriority="high">
                 <figcaption class="mt-3 text-sm text-muted-foreground">
-                  Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {photoAuthor(bike.photo.author)}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
+                  Foto: <a href={bike.photo.sourceUrl} class="underline">{photoTitle(bike.photo.sourceUrl)}</a>, de {photoAuthor(bike.photo.author)}, <License license={bike.photo.license} />, adaptada (tamaño y matrículas).{isSharedPhoto(bike) && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
                 </figcaption>
               </figure>
             ) : (

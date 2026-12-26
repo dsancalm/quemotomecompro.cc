@@ -25,9 +25,13 @@ describe('photoTitle', () => {
 });
 
 describe('photoAuthor', () => {
-  it('acredita a la persona, sin el enlace a su discusión que arrastra la firma', () => {
+  it('acredita a la persona, sin los enlaces que arrastra su firma', () => {
     expect(photoAuthor('PekePON ( talk )')).toBe('PekePON');
     expect(photoAuthor('Spinnanz ( talk ) ( Uploads )')).toBe('Spinnanz');
+    expect(photoAuthor('User:Lightburst')).toBe('Lightburst');
+    expect(photoAuthor('https://commons.wikimedia.org/wiki/User:Flyz1')).toBe(
+      'Flyz1',
+    );
     expect(photoAuthor('Ana (Madrid)')).toBe('Ana (Madrid)');
   });
 });
