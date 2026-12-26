@@ -24,7 +24,12 @@ const groups = {
 
 for (const row of readObservations()) {
   if (canonicalBrand(row.brand) !== brand) continue;
-  const { name, category, known } = resolveModel(brand, row.model, row.year);
+  const { name, category, known } = resolveModel(
+    brand,
+    row.model,
+    row.year,
+    row.displacementCc,
+  );
   const group = known ? groups.known : groups.unknown;
   const key = known ? `${name} [${category ?? '?'}]` : name;
   const entry: Entry = group.get(key) ?? {

@@ -624,6 +624,7 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 41,
    "weightKg": 302,
    "wheelbaseMm": 1620,
@@ -641,6 +642,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Harley-Davidson Fat Boy",
+    "url": "https://fr.wikipedia.org/wiki/Harley-Davidson_Fat_Boy",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -749,8 +755,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 329,
-   "wheelbaseMm": 1620,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1620
   },
   "registrations": 777,
   "photo": {
@@ -865,8 +870,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 367,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1640
   },
   "registrations": 40,
   "sources": [
@@ -914,8 +918,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 330,
-   "wheelbaseMm": 1600,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1600
   },
   "registrations": 159,
   "photo": {

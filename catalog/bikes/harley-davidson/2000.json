@@ -1638,6 +1638,9 @@
   "specs": {
    "displacementCc": 1131,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 89,
    "weightKg": 307,
    "wheelbaseMm": 1710,
@@ -1649,6 +1652,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Harley-Davidson VRSC",
+    "url": "https://en.wikipedia.org/wiki/Harley-Davidson_VRSC",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

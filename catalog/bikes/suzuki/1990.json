@@ -16,9 +16,7 @@
    "powerKw": 72,
    "weightKg": 234,
    "dryWeightKg": 215,
-   "seatHeightMm": 785,
    "wheelbaseMm": 1440,
-   "tankL": 20,
    "topSpeedKmh": 220,
    "priceEur": 9998
   },
@@ -191,6 +189,9 @@
   "specs": {
    "displacementCc": 600,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 57,
    "weightKg": 221,
    "wheelbaseMm": 1430,
@@ -208,6 +209,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSF 600",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSF_600",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSF600",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSF600",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -282,7 +293,6 @@
    "powerKw": 22,
    "torqueNm": 34.7,
    "weightKg": 130,
-   "seatHeightMm": 920,
    "wheelbaseMm": 1440,
    "tankL": 9,
    "topSpeedKmh": 135
@@ -327,10 +337,8 @@
    "finalDrive": "chain",
    "powerKw": 34,
    "weightKg": 166,
-   "dryWeightKg": 147,
    "seatHeightMm": 885,
    "wheelbaseMm": 1510,
-   "tankL": 13,
    "topSpeedKmh": 155
   },
   "registrations": 14,
@@ -588,7 +596,6 @@
    "cylinders": 1,
    "cooling": "air",
    "finalDrive": "chain",
-   "torqueNm": 9.8,
    "weightKg": 112,
    "dryWeightKg": 105,
    "seatHeightMm": 735,
@@ -754,6 +761,11 @@
     "license": "CC-BY-SA-4.0"
    },
    {
+    "name": "Wikipedia (es): Suzuki GS500",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GS500",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (ja): スズキ・GS500",
     "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%BA%E3%82%AD%E3%83%BBGS500",
     "license": "CC-BY-SA-4.0"
@@ -770,7 +782,6 @@
   "specs": {
    "displacementCc": 600,
    "cylinders": 4,
-   "powerKw": 78,
    "weightKg": 188,
    "wheelbaseMm": 1400,
    "topSpeedKmh": 177
@@ -1130,6 +1141,16 @@
     "name": "Wikipedia (fr): Suzuki GSX-R 750",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1175,6 +1196,16 @@
    {
     "name": "Wikipedia (fr): Suzuki GSX-R 750",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1222,6 +1253,16 @@
     "name": "Wikipedia (fr): Suzuki GSX-R 750",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1264,6 +1305,16 @@
    {
     "name": "Wikipedia (fr): Suzuki GSX-R 750",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
     "license": "CC-BY-SA-4.0"
    }
   ]
@@ -1309,6 +1360,16 @@
     "name": "Wikipedia (fr): Suzuki GSX-R 750",
     "url": "https://fr.wikipedia.org/wiki/Suzuki_GSX-R_750",
     "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Suzuki GSX-R 750",
+    "url": "https://de.wikipedia.org/wiki/Suzuki_GSX-R_750",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Suzuki GSX-R750",
+    "url": "https://es.wikipedia.org/wiki/Suzuki_GSX-R750",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1324,7 +1385,6 @@
    "displacementCc": 1127,
    "cylinders": 4,
    "engineLayout": "inline",
-   "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 99,
    "weightKg": 270,
@@ -1742,7 +1802,6 @@
    "engineLayout": "v",
    "finalDrive": "shaft",
    "powerKw": 47,
-   "torqueNm": 103,
    "weightKg": 257,
    "wheelbaseMm": 1620,
    "tankL": 13,
@@ -1783,7 +1842,6 @@
    "powerKw": 50,
    "torqueNm": 114,
    "weightKg": 321,
-   "seatHeightMm": 678,
    "wheelbaseMm": 1700,
    "topSpeedKmh": 175
   },
@@ -1849,8 +1907,7 @@
    "cylinders": 2,
    "powerKw": 33,
    "weightKg": 215,
-   "wheelbaseMm": 1560,
-   "topSpeedKmh": 180
+   "wheelbaseMm": 1560
   },
   "registrations": 343,
   "sources": [
@@ -2116,7 +2173,6 @@
    "cylinders": 1,
    "finalDrive": "chain",
    "powerKw": 15,
-   "torqueNm": 20.6,
    "weightKg": 139,
    "seatHeightMm": 680,
    "wheelbaseMm": 1450,
@@ -2351,7 +2407,6 @@
   "specs": {
    "displacementCc": 249,
    "cylinders": 1,
-   "powerKw": 26,
    "weightKg": 115,
    "wheelbaseMm": 1490
   },
@@ -2381,7 +2436,6 @@
    "powerKw": 52,
    "weightKg": 187,
    "dryWeightKg": 165,
-   "seatHeightMm": 805,
    "wheelbaseMm": 1420,
    "priceEur": 6935
   },
@@ -2497,7 +2551,6 @@
    "powerKw": 99,
    "weightKg": 232,
    "dryWeightKg": 197,
-   "seatHeightMm": 826,
    "wheelbaseMm": 1400,
    "tankL": 17,
    "topSpeedKmh": 250
@@ -2623,7 +2676,6 @@
    "powerKw": 45,
    "torqueNm": 73.2,
    "weightKg": 238,
-   "seatHeightMm": 800,
    "wheelbaseMm": 1560,
    "tankL": 19.5,
    "topSpeedKmh": 157

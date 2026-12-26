@@ -16,7 +16,6 @@
    "torqueNm": 53.1,
    "weightKg": 191,
    "dryWeightKg": 173,
-   "seatHeightMm": 785,
    "wheelbaseMm": 1470,
    "tankL": 17.5,
    "topSpeedKmh": 163
@@ -188,6 +187,8 @@
   "specs": {
    "displacementCc": 987,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
    "powerKw": 74,
    "weightKg": 242,
    "wheelbaseMm": 1570
@@ -204,6 +205,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K100",
+    "url": "https://en.wikipedia.org/wiki/BMW_K100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 100",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_100",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -218,6 +229,8 @@
   "specs": {
    "displacementCc": 987,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "finalDrive": "shaft",
    "powerKw": 66,
    "wheelbaseMm": 1550
   },
@@ -233,6 +246,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW K100",
+    "url": "https://en.wikipedia.org/wiki/BMW_K100",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW K 100",
+    "url": "https://de.wikipedia.org/wiki/BMW_K_100",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -251,29 +274,6 @@
    "wheelbaseMm": 1570
   },
   "registrations": 25,
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
-  "id": "bmw-k-1100-1992-987cc",
-  "brand": "BMW",
-  "model": "K 1100",
-  "yearFrom": 1992,
-  "yearTo": 1994,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 987,
-   "cylinders": 4,
-   "powerKw": 72,
-   "weightKg": 277,
-   "wheelbaseMm": 1570
-  },
-  "registrations": 3,
   "sources": [
    {
     "name": "RDW Open Data",
@@ -658,41 +658,6 @@
    "topSpeedKmh": 181
   },
   "registrations": 22,
-  "photo": {
-   "file": "bmw-r100.webp",
-   "author": "Lankyrider",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R100_at_Reno_BMW,_1991.jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   },
-   {
-    "name": "Wikipedia (en): BMW R100",
-    "url": "https://en.wikipedia.org/wiki/BMW_R100",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
-  "id": "bmw-r-100-1990-797cc",
-  "brand": "BMW",
-  "model": "R 100",
-  "yearFrom": 1990,
-  "yearTo": 1998,
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 797,
-   "cylinders": 2,
-   "engineLayout": "boxer",
-   "powerKw": 37,
-   "weightKg": 222,
-   "wheelbaseMm": 1510
-  },
-  "registrations": 7,
   "photo": {
    "file": "bmw-r100.webp",
    "author": "Lankyrider",
@@ -1127,7 +1092,6 @@
    "torqueNm": 101.7,
    "weightKg": 249,
    "dryWeightKg": 229,
-   "seatHeightMm": 840,
    "wheelbaseMm": 1500,
    "topSpeedKmh": 195,
    "priceEur": 14036
@@ -1401,37 +1365,6 @@
   ]
  },
  {
-  "id": "bmw-r-80-gs-1990-980cc",
-  "brand": "BMW",
-  "model": "R 80 GS",
-  "yearFrom": 1990,
-  "yearTo": 1992,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 980,
-   "cylinders": 2,
-   "powerKw": 44,
-   "weightKg": 215,
-   "wheelbaseMm": 1520,
-   "topSpeedKmh": 173
-  },
-  "registrations": 3,
-  "photo": {
-   "file": "bmw-r80gs.webp",
-   "author": "David Merrett from Daventry, England",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_BMW_R80_G_S_(32687456117).jpg"
-  },
-  "sources": [
-   {
-    "name": "RDW Open Data",
-    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
-    "license": "PDM-1.0"
-   }
-  ]
- },
- {
   "id": "bmw-r-80-r-1990",
   "brand": "BMW",
   "model": "R 80 R",
@@ -1504,13 +1437,10 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 37,
    "weightKg": 263,
-   "dryWeightKg": 192,
    "wheelbaseMm": 1650,
-   "tankL": 24,
    "topSpeedKmh": 155
   },
   "registrations": 80,
@@ -1538,13 +1468,10 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 240,
-   "dryWeightKg": 192,
    "wheelbaseMm": 1480,
-   "tankL": 24,
    "topSpeedKmh": 187
   },
   "registrations": 86,
@@ -1600,13 +1527,10 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 247,
-   "dryWeightKg": 192,
-   "wheelbaseMm": 1480,
-   "tankL": 24
+   "wheelbaseMm": 1480
   },
   "registrations": 124,
   "sources": [
@@ -1657,7 +1581,6 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 52,
    "weightKg": 246,
@@ -1696,13 +1619,10 @@
   "specs": {
    "displacementCc": 848,
    "cylinders": 2,
-   "cooling": "air",
    "finalDrive": "shaft",
    "powerKw": 54,
    "weightKg": 289,
-   "dryWeightKg": 192,
    "wheelbaseMm": 1480,
-   "tankL": 24,
    "topSpeedKmh": 191,
    "priceEur": 14658
   },

@@ -8,6 +8,7 @@
   "category": "naked",
   "fuel": "electric",
   "specs": {
+   "finalDrive": "chain",
    "wheelbaseMm": 1470,
    "topSpeedKmh": 177,
    "priceEur": 15367
@@ -29,6 +30,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Brammo Empulse",
+    "url": "https://de.wikipedia.org/wiki/Brammo_Empulse",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

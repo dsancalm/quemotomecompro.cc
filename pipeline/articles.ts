@@ -9,18 +9,26 @@ interface Match {
   redirected: boolean;
   /** Por el nombre que las reglas le dan en su último año: vale si no hay otro mejor. */
   later?: boolean;
+  /** Del modelo del que deriva este: vale si no hay ninguno propio. */
+  base?: boolean;
 }
 export type ArticleIndex = Map<string, Match[]>;
 
 /** Un artículo que no dice cuándo acaba describe la moto con la que empezó. */
 const MAX_YEARS_LATER = 4;
 
+/** Nombres que el texto del artículo da a la misma moto y su ficha no recoge. */
+const ALSO_SOLD_AS: Record<string, string[]> = {
+  'Triumph Tiger Explorer': ['Triumph Tiger 1200'],
+};
+
 /** Artículos por modelo, nombrados con las mismas reglas que los registros. */
 export function indexArticles(articles: Article[]): ArticleIndex {
   const index: ArticleIndex = new Map();
   for (const article of articles) {
-    const { brand, names, redirects = [], yearFrom = 0, yearTo } = article;
+    const { brand, redirects = [], yearFrom = 0, yearTo } = article;
     if (!brand) continue;
+    const names = [...article.names, ...(ALSO_SOLD_AS[article.title] ?? [])];
     const keysIn = (names: string[], year: number) =>
       names.map((name) =>
         modelKey(brand, resolveModel(brand, name, year).name),
@@ -47,11 +55,26 @@ export function articlesFor(
 ): Match[] {
   const family = familyName(name);
   const ofFamily = index.get(modelKey(brand, family)) ?? [];
+  const words = name.split(' ');
+  const hasNumber = /\d/.test(name);
+  // «Tiger 1200 GT Pro» deriva de la «Tiger 1200 GT», y esta de la «Tiger 1200».
+  const ofBase = words
+    .slice(1)
+    .map((_, i) => words.slice(0, -1 - i).join(' '))
+    // «Multistrada», sin número, no dice si habla de la 1000 de aire o de la V4.
+    .filter((base) => /\d/.test(base) || !hasNumber)
+    .map((base) =>
+      (index.get(modelKey(brand, base)) ?? []).filter(
+        ({ article, redirected }) => article.displacementCc && !redirected,
+      ),
+    )
+    .find((matches) => matches.length);
   return [
     ...(index.get(modelKey(brand, name)) ?? []),
     ...(family === name
       ? []
       : ofFamily.filter(({ article }) => article.displacementCc)),
+    ...(ofBase ?? []).map((match) => ({ ...match, base: true })),
   ];
 }
 
@@ -64,7 +87,24 @@ const span = ({ yearFrom, yearTo }: Period) => yearTo - yearFrom + 1;
 /** Una ficha que abarca varias generaciones, o parte de una, no dice de cuál son sus cifras. */
 const SAME_PERIOD = 0.4;
 /** Lo que no suele cambiar mientras el motor es el mismo. */
-export const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
+const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
+
+const lastingOf = (specs: Specs): Specs =>
+  Object.fromEntries(
+    Object.entries(specs).filter(([name]) =>
+      (LASTING as readonly string[]).includes(name),
+    ),
+  );
+
+/** «2012», sin más, es el año en que se presentó: la ficha no dice cuándo acabó. */
+const endOf = ({ yearFrom, yearTo }: Article) =>
+  yearTo === yearFrom ? undefined : yearTo;
+
+/** Hasta julio de 2007 los fabricantes japoneses limitaban la potencia, y con ella el par, en su mercado. */
+const figuresOf = ({ language, yearFrom = 0, specs }: Article): Specs => {
+  const { torqueNm: _, ...rest } = specs;
+  return language === 'ja' && yearFrom < 2008 ? rest : specs;
+};
 
 interface Description {
   article: Article;
@@ -76,17 +116,34 @@ export function dataFor(
   bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>,
   matches: Match[],
 ): Description[] {
-  const overlap = ({ yearFrom = 0, yearTo = bike.yearTo }: Article) =>
-    span({
+  const periodOf = (article: Article) => ({
+    yearFrom: article.yearFrom ?? 0,
+    yearTo: endOf(article) ?? bike.yearTo,
+  });
+  /** Qué parte de los años de una y otra coinciden: negativa si ninguno. */
+  const overlap = ({ yearFrom = 0, yearTo = bike.yearTo }: Article) => {
+    const shared = span({
       yearFrom: Math.max(bike.yearFrom, yearFrom),
       yearTo: Math.min(bike.yearTo, yearTo),
     });
-  const fitting = matches
+    return shared / Math.max(span(bike), span({ yearFrom, yearTo }));
+  };
+  const isLater = (article: Article) =>
+    !endOf(article) &&
+    bike.yearFrom - (article.yearFrom ?? 0) > MAX_YEARS_LATER;
+  // De una ficha de 1984 solo hereda años después la moto con idéntico motor.
+  const sameSize = ({ displacementCc: cc = 0 }: Article) =>
+    Math.abs((bike.specs.displacementCc ?? 0) - cc) <= cc * 0.01;
+  const all = matches
     .filter(
       ({ article }) =>
         article.yearFrom &&
-        overlap(article) > 0 &&
-        sameEngine(bike.specs.displacementCc, article.displacementCc),
+        periodOf(article).yearFrom <= bike.yearTo &&
+        periodOf(article).yearTo >= bike.yearFrom &&
+        sameEngine(bike.specs.displacementCc, article.displacementCc) &&
+        (article.yearTo !== article.yearFrom ||
+          !isLater(article) ||
+          sameSize(article)),
     )
     .sort(
       (a, b) =>
@@ -94,24 +151,24 @@ export function dataFor(
         Number(a.later ?? false) - Number(b.later ?? false) ||
         overlap(b.article) - overlap(a.article),
     );
+  const own = all.filter(({ base }) => !base);
+  const fitting = own.length ? own : all;
   return [...Map.groupBy(fitting, ({ article }) => article.language).values()]
     .flatMap(([best]) => best ?? [])
     .sort((a, b) => matches.indexOf(a) - matches.indexOf(b))
-    .map(({ article, redirected }) => {
-      const { yearFrom = 0, yearTo = bike.yearTo, specs } = article;
-      const longest = Math.max(span(bike), span({ yearFrom, yearTo }));
+    .map(({ article, redirected, base }) => {
       if (redirected) return { article, specs: {} };
-      const isLater =
-        !article.yearTo && bike.yearFrom - yearFrom > MAX_YEARS_LATER;
-      if (!isLater && overlap(article) >= longest * SAME_PERIOD)
-        return { article, specs };
-      return {
-        article,
-        specs: Object.fromEntries(
-          Object.entries(specs).filter(([name]) =>
-            (LASTING as readonly string[]).includes(name),
-          ),
-        ),
-      };
+      // La ficha de toda la serie, si el mismo artículo tiene otra para estos años.
+      const series = fitting.findLast(
+        ({ article: other }) =>
+          other.title === article.title &&
+          other.language === article.language &&
+          periodOf(other).yearFrom <= periodOf(article).yearFrom &&
+          (other.yearTo ?? bike.yearTo) >= periodOf(article).yearTo,
+      );
+      const lasting = lastingOf({ ...series?.article.specs, ...article.specs });
+      if (!base && !isLater(article) && overlap(article) >= SAME_PERIOD)
+        return { article, specs: { ...lasting, ...figuresOf(article) } };
+      return { article, specs: lasting };
     });
 }

@@ -14,7 +14,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 135,
-   "torqueNm": 117.1,
    "weightKg": 192,
    "dryWeightKg": 164,
    "seatHeightMm": 825,
@@ -121,6 +120,9 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 135,
    "weightKg": 192,
    "wheelbaseMm": 1440,
@@ -144,6 +146,26 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 1199",
+    "url": "https://en.wikipedia.org/wiki/Ducati_1199",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 1199 Panigale",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_1199_Panigale",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1199 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1199_Panigale",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・1199",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB1199",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -158,6 +180,8 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 144,
    "weightKg": 177,
    "wheelbaseMm": 1440,
@@ -176,6 +200,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・1199",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB1199",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -229,6 +258,8 @@
   "specs": {
    "displacementCc": 1285,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 154,
    "weightKg": 191,
    "wheelbaseMm": 1440,
@@ -248,6 +279,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1299 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1299_Panigale",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -262,6 +298,8 @@
   "specs": {
    "displacementCc": 1285,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 145,
    "weightKg": 192,
    "wheelbaseMm": 1450,
@@ -285,6 +323,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati 1299 Panigale",
+    "url": "https://de.wikipedia.org/wiki/Ducati_1299_Panigale",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -299,6 +342,8 @@
   "specs": {
    "displacementCc": 1285,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 154,
    "weightKg": 180,
    "wheelbaseMm": 1460,
@@ -316,6 +361,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 1299",
+    "url": "https://en.wikipedia.org/wiki/Ducati_1299",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -673,6 +723,7 @@
   "specs": {
    "displacementCc": 1079,
    "cylinders": 2,
+   "finalDrive": "chain",
    "powerKw": 67,
    "weightKg": 193,
    "wheelbaseMm": 1460,
@@ -685,6 +736,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Hypermotard",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Hypermotard",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -699,6 +755,7 @@
   "specs": {
    "displacementCc": 1079,
    "cylinders": 2,
+   "finalDrive": "chain",
    "powerKw": 67,
    "weightKg": 193,
    "wheelbaseMm": 1470,
@@ -711,6 +768,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Hypermotard",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Hypermotard",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1157,6 +1219,8 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 112,
    "weightKg": 212,
    "wheelbaseMm": 1510,
@@ -1176,6 +1240,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Monster 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Monster_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1481,6 +1550,7 @@
    "cylinders": 2,
    "engineLayout": "v",
    "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 112,
    "torqueNm": 118.6,
    "weightKg": 245,
@@ -1514,6 +1584,11 @@
    {
     "name": "Wikipedia (en): Ducati Multistrada 1200",
     "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
     "license": "CC-BY-SA-4.0"
    },
    {
@@ -1575,6 +1650,9 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 109,
    "weightKg": 221,
    "wheelbaseMm": 1530,
@@ -1587,6 +1665,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1601,6 +1689,9 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 112,
    "weightKg": 245,
    "wheelbaseMm": 1530,
@@ -1620,6 +1711,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1634,6 +1735,9 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 109,
    "weightKg": 233,
    "seatHeightMm": 850,
@@ -1660,6 +1764,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ducati/multistrada-1200-s-gran-turismo",
     "license": "Cita con enlace"
@@ -1677,6 +1791,9 @@
   "specs": {
    "displacementCc": 1198,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 112,
    "weightKg": 245,
    "seatHeightMm": 825,
@@ -1703,6 +1820,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Multistrada 1200",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Multistrada 1200",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Multistrada_1200",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -2096,7 +2223,6 @@
    "powerKw": 157.5,
    "torqueNm": 124,
    "weightKg": 200,
-   "seatHeightMm": 830,
    "wheelbaseMm": 1465,
    "tankL": 16,
    "co2GKm": 175,
@@ -2265,6 +2391,9 @@
   "specs": {
    "displacementCc": 1103,
    "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 157.5,
    "weightKg": 200,
    "wheelbaseMm": 1470,
@@ -2284,6 +2413,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2339,6 +2483,8 @@
   "specs": {
    "displacementCc": 803,
    "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 192,
    "seatHeightMm": 798,
@@ -2367,6 +2513,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (de): Ducati Scrambler 800",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Scrambler_800",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/ducati/scrambler-2019",
     "license": "Cita con enlace"
@@ -2384,6 +2535,8 @@
   "specs": {
    "displacementCc": 803,
    "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 192,
    "wheelbaseMm": 1450,
@@ -2409,6 +2562,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Scrambler 800",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Scrambler_800",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -2423,6 +2581,8 @@
   "specs": {
    "displacementCc": 803,
    "cylinders": 2,
+   "cooling": "oil",
+   "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 205,
    "seatHeightMm": 860,
@@ -2449,6 +2609,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Scrambler 800",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Scrambler_800",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",

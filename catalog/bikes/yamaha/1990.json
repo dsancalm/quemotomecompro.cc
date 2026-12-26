@@ -74,9 +74,9 @@
    "finalDrive": "chain",
    "powerKw": 17,
    "weightKg": 119,
+   "dryWeightKg": 116,
    "seatHeightMm": 915,
    "wheelbaseMm": 1410,
-   "tankL": 9.5,
    "topSpeedKmh": 103
   },
   "registrations": 20,
@@ -286,6 +286,9 @@
   "specs": {
    "displacementCc": 399,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 39,
    "weightKg": 206,
    "wheelbaseMm": 1420
@@ -296,6 +299,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・FZ400",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBFZ400",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -850,7 +858,6 @@
    "cylinders": 1,
    "cooling": "liquid",
    "powerKw": 15,
-   "torqueNm": 23.5,
    "weightKg": 158,
    "dryWeightKg": 147,
    "seatHeightMm": 700,
@@ -1169,9 +1176,7 @@
    "torqueNm": 80,
    "weightKg": 232,
    "dryWeightKg": 201,
-   "seatHeightMm": 795,
    "wheelbaseMm": 1480,
-   "tankL": 20,
    "topSpeedKmh": 200,
    "priceEur": 9750
   },
@@ -1273,8 +1278,7 @@
    "weightKg": 144,
    "seatHeightMm": 820,
    "wheelbaseMm": 1390,
-   "tankL": 14,
-   "topSpeedKmh": 187
+   "tankL": 14
   },
   "registrations": 15,
   "photo": {
@@ -1503,7 +1507,6 @@
    "cooling": "air",
    "finalDrive": "chain",
    "powerKw": 12,
-   "torqueNm": 15.7,
    "weightKg": 127,
    "dryWeightKg": 118,
    "seatHeightMm": 790,
@@ -1617,8 +1620,7 @@
    "cylinders": 1,
    "powerKw": 5,
    "weightKg": 109,
-   "wheelbaseMm": 1320,
-   "topSpeedKmh": 45
+   "wheelbaseMm": 1320
   },
   "registrations": 3,
   "sources": [
@@ -1646,7 +1648,6 @@
    "powerKw": 107,
    "weightKg": 286,
    "dryWeightKg": 271,
-   "seatHeightMm": 765,
    "wheelbaseMm": 1590,
    "tankL": 15,
    "topSpeedKmh": 232
@@ -2614,7 +2615,6 @@
    "powerKw": 51,
    "torqueNm": 66.4,
    "weightKg": 233,
-   "dryWeightKg": 203,
    "seatHeightMm": 865,
    "wheelbaseMm": 1540,
    "tankL": 26,
@@ -2916,6 +2916,7 @@
    "finalDrive": "shaft",
    "powerKw": 34,
    "weightKg": 195,
+   "seatHeightMm": 720,
    "wheelbaseMm": 1540,
    "topSpeedKmh": 160
   },
@@ -3397,7 +3398,6 @@
    "displacementCc": 249,
    "cylinders": 1,
    "finalDrive": "chain",
-   "powerKw": 47,
    "weightKg": 112,
    "wheelbaseMm": 1490
   },
@@ -3522,7 +3522,6 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 110,
-   "torqueNm": 113,
    "weightKg": 203,
    "dryWeightKg": 179,
    "seatHeightMm": 856,

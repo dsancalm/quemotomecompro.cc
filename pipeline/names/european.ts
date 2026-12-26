@@ -103,6 +103,14 @@ export const european: ModelRules = {
       'Multistrada V4 Pikes Peak',
       'adventure',
     ],
+    // El motor de 890 cc es el de la V2, aunque el registro la llame V4.
+    [
+      /^MULTISTRADA V4 S/,
+      'Multistrada V2 S',
+      'adventure',
+      undefined,
+      [890, 890],
+    ],
     [
       /^(MU[LS]TI?E?STRADA|MTS) ?V([24]) ?S\b/,
       'Multistrada V$2 S',
@@ -215,9 +223,17 @@ export const european: ModelRules = {
     [/^ST[ -]?4 ?S\b/, 'ST4S', 'sport-touring'],
     [/^(ST[ -]?4|S2)\b/, 'ST4', 'sport-touring'],
 
-    [/^(MONSTER )?S4[ -]?RS/, 'Monster S4RS', 'naked'],
+    [/^(MONSTER )?S4[ -]?RS|^999 MONSTER/, 'Monster S4RS', 'naked'],
     [/^(MONSTER )?S4[ -]?R/, 'Monster S4R', 'naked'],
     [/^(MONSTER )?S4\b/, 'Monster S4', 'naked'],
+    // «M4» son todas las Monster de 2002: el motor de 916 cc solo lo lleva la S4.
+    [
+      /^(M ?4|MONSTER)\b(?! ?(SP|S\d))/,
+      'Monster S4',
+      'naked',
+      undefined,
+      [916, 916],
+    ],
     [/^(MONSTER )?S2R ?1000/, 'Monster S2R 1000', 'naked'],
     [/^(MONSTER )?S2R/, 'Monster S2R 800', 'naked'],
     [/^MONSTER ?1200 R/, 'Monster 1200 R', 'naked'],
@@ -402,6 +418,14 @@ export const european: ModelRules = {
     [/^SPEED TRIPLE (RS|R|S)\b/, 'Speed Triple $1', 'naked'],
     [/^SPEED TRIPLE|^T[ -]?509/, 'Speed Triple', 'naked'],
     [/^STREET ?TRIPLE (765 )?MOTO2/, 'Street Triple 765 Moto2', 'naked'],
+    // La del carnet A2 lleva otro motor, de 660 cc y no de 765.
+    [
+      /^STREET ?TRIPLE S\b/,
+      'Street Triple S A2',
+      'naked',
+      [2017, 2023],
+      [659, 660],
+    ],
     [/^STREET ?TRIPLE (765 )?(RS|RX|R|S)\b/, 'Street Triple $2', 'naked'],
     [/^STREET ?TRIPLE/, 'Street Triple', 'naked'],
     [/^SPEED TWIN 1200 RS/, 'Speed Twin 1200 RS', 'classic'],
@@ -452,7 +476,7 @@ export const european: ModelRules = {
     [/^THUNDERBIRD NIG/, 'Thunderbird Nightstorm', 'custom'],
     [/^THUNDERBIRD/, 'Thunderbird 900', 'classic', [1994, 2006]],
     [/^THUNDERBIRD/, 'Thunderbird', 'custom'],
-    [/^LEGEND/, 'Legend TT', 'classic'],
+    [/^LEGEND/, 'Legend TT', 'classic', [1997, 2002]],
     // Tipo común a las tres.
     [/^T ?309 ?RT$/, 'Thunderbird 900 / Adventurer / Legend TT'],
     [/^ADVENTURER/, 'Adventurer', 'custom'],

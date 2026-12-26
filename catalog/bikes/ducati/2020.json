@@ -68,6 +68,7 @@
   "specs": {
    "displacementCc": 890,
    "cylinders": 2,
+   "engineLayout": "v",
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 77.2,
@@ -97,6 +98,11 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Ducati DesertX",
+    "url": "https://en.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Wikipedia (fr): Ducati DesertX",
     "url": "https://fr.wikipedia.org/wiki/Ducati_DesertX",
     "license": "CC-BY-SA-4.0"
@@ -119,6 +125,9 @@
   "specs": {
    "displacementCc": 937,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 80.8,
    "weightKg": 225,
    "wheelbaseMm": 1615,
@@ -144,6 +153,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati DesertX",
+    "url": "https://en.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati DesertX",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati DesertX",
+    "url": "https://de.wikipedia.org/wiki/Ducati_DesertX",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -158,6 +182,8 @@
   "specs": {
    "displacementCc": 450,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "weightKg": 123,
    "wheelbaseMm": 1490,
    "co2GKm": 97,
@@ -182,6 +208,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Desmo450",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Desmo450",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -661,7 +692,7 @@
    "topSpeedKmh": 220,
    "priceEur": 21460
   },
-  "registrations": 633,
+  "registrations": 636,
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -894,37 +925,6 @@
   ]
  },
  {
-  "id": "ducati-multistrada-v4-s-2025",
-  "brand": "Ducati",
-  "model": "Multistrada V4 S",
-  "yearFrom": 2025,
-  "yearTo": 2025,
-  "category": "adventure",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 890,
-   "powerKw": 85,
-   "weightKg": 216,
-   "wheelbaseMm": 1570,
-   "co2GKm": 127,
-   "consumptionL100Km": 5.5
-  },
-  "registrations": 5,
-  "photo": {
-   "file": "ducati-multistradav4s.webp",
-   "author": "802xr",
-   "license": "CC-BY-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_V4S_2027.jpg"
-  },
-  "sources": [
-   {
-    "name": "DGT, microdatos de matriculaciones",
-    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
-    "license": "CC-BY-4.0"
-   }
-  ]
- },
- {
   "id": "ducati-panigale-v2-2025",
   "brand": "Ducati",
   "model": "Panigale V2",
@@ -940,6 +940,7 @@
    "finalDrive": "chain",
    "powerKw": 88.5,
    "weightKg": 191,
+   "seatHeightMm": 837,
    "wheelbaseMm": 1460,
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
@@ -992,6 +993,9 @@
   "specs": {
    "displacementCc": 890,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 88.5,
    "weightKg": 191,
    "wheelbaseMm": 1460,
@@ -1011,6 +1015,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V2",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V2",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (es): Ducati Panigale V2",
+    "url": "https://es.wikipedia.org/wiki/Ducati_Panigale_V2",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1160,6 +1179,9 @@
   "specs": {
    "displacementCc": 1103,
    "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 157.5,
    "weightKg": 200,
    "wheelbaseMm": 1465,
@@ -1185,6 +1207,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1199,6 +1236,9 @@
   "specs": {
    "displacementCc": 1103,
    "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 84,
    "weightKg": 200,
    "wheelbaseMm": 1470,
@@ -1224,6 +1264,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1238,6 +1293,9 @@
   "specs": {
    "displacementCc": 1103,
    "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 158.5,
    "weightKg": 200,
    "wheelbaseMm": 1465,
@@ -1263,6 +1321,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Panigale V4",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Ducati Panigale V4",
+    "url": "https://de.wikipedia.org/wiki/Ducati_Panigale_V4",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ドゥカティ・パニガーレV4",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%89%E3%82%A5%E3%82%AB%E3%83%86%E3%82%A3%E3%83%BB%E3%83%91%E3%83%8B%E3%82%AC%E3%83%BC%E3%83%ACV4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1639,6 +1712,8 @@
   "specs": {
    "displacementCc": 937,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
    "powerKw": 81,
    "weightKg": 218,
    "wheelbaseMm": 1480,
@@ -1658,6 +1733,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati Supersport",
+    "url": "https://en.wikipedia.org/wiki/Ducati_Supersport",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

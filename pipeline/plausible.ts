@@ -1,6 +1,13 @@
 import { type Bike, bikeSchema, type Specs } from '../src/catalog/schema.ts';
 import type { Observation } from './observations.ts';
 
+/**
+ * De 2010 a 2016, Kawasaki declaró en Países Bajos unas motos con impuestos y
+ * otras sin ellos: la Z800, a 9.148 y a 7.057 €. No se sabe cuál es cada precio.
+ */
+const isMaybeNetPrice = ({ brand, year }: Observation) =>
+  /^KAWASAKI/i.test(brand) && year >= 2010 && year <= 2016;
+
 /** Una errata en miles de altas partiría la generación en dos: se quita antes de agrupar. */
 export function dropRowTypos(row: Observation): Observation {
   const clean = { ...row };
@@ -11,10 +18,12 @@ export function dropRowTypos(row: Observation): Observation {
   // Con el conductor de 75 kg incluido, o con la cilindrada en la casilla del peso.
   if ((is125 && weightKg > 195) || (cc >= 300 && Math.abs(weightKg - cc) <= 1))
     delete clean.weightKg;
-  if (wheelbaseMm > 2000 || (cc >= 600 && wheelbaseMm < 1300))
+  // La Monkey, la más corta que se matricula, ronda los 900.
+  if (wheelbaseMm > 2000 || wheelbaseMm < (cc >= 600 ? 1300 : 800))
     delete clean.wheelbaseMm;
   // El carnet A1 limita las de 125 a 11 kW: 15 son los caballos.
   if (is125 && year >= 2013 && (row.powerKw ?? 0) > 11.5) delete clean.powerKw;
+  if (isMaybeNetPrice(row)) delete clean.priceEur;
   if (row.electric) {
     // La masa homologada no cuenta las baterías y la potencia es la continua.
     delete clean.weightKg;
@@ -57,6 +66,27 @@ export const isRestricted = (
     ? cc >= 100 && kw < cc * (cc < 350 ? 0.06 : cc < 600 ? 0.05 : 0.04)
     : cc >= 100 && cc <= 700 && kw < cc * 0.03;
 
+/**
+ * El aire que habría que frenar (superficie por coeficiente, en m²) para que esa
+ * potencia no diera más velocidad, con un 10 % de pérdidas en la transmisión.
+ */
+const dragArea = (kw: number, kmh: number) =>
+  (kw * 0.9 * 1000) / (0.5 * 1.2 * (kmh / 3.6) ** 3);
+/** Con más, la velocidad es la limitada para otro carnet. */
+const MAX_DRAG = 2;
+/** Una custom o una trail no bajan de aquí: solo una deportiva carenada lo hace. */
+const MIN_UPRIGHT_DRAG = 0.43;
+const UPRIGHT = new Set(['custom', 'adventure']);
+const isPlausibleSpeed = (
+  kmh: number,
+  kw: number,
+  category: Bike['category'],
+) =>
+  kmh <= MAX_SPEED &&
+  (!kw ||
+    (dragArea(kw, kmh) <= MAX_DRAG &&
+      (!UPRIGHT.has(category ?? '') || dragArea(kw, kmh) >= MIN_UPRIGHT_DRAG)));
+
 /** Con más peso, una enduro lleva anotado al conductor. */
 const isRidden = (category: Bike['category'], kg: number, cc: number) =>
   OFF_ROAD.has(category ?? '') &&
@@ -89,7 +119,6 @@ export function plausible(
   const {
     displacementCc: cc = 0,
     powerKw = 0,
-    topSpeedKmh = 0,
     priceEur = 0,
     co2GKm,
     dryWeightKg = 0,
@@ -98,7 +127,6 @@ export function plausible(
     torqueNm,
   } = specs;
   if (specs.cylinders === 1) delete specs.engineLayout;
-  if (topSpeedKmh > MAX_SPEED) delete specs.topSpeedKmh;
   if (weightKg - dryWeightKg <= tankL * FUEL_KG_PER_L) delete specs.dryWeightKg;
   if (cc) {
     if (powerKw > cc * MAX_KW_PER_CC || isRestricted(category, powerKw, cc))
@@ -111,5 +139,11 @@ export function plausible(
       specs.consumptionL100Km = Math.round(co2GKm * LITRES_PER_CO2 * 10) / 10;
     else delete specs.co2GKm;
   }
+  // Al final: una potencia que era una errata no desmiente la velocidad.
+  const { topSpeedKmh } = specs;
+  // A un ciclomotor lo para la ley a 45 km/h, con la potencia que tenga.
+  const kw = cc && cc <= 50 ? 0 : (specs.powerKw ?? 0);
+  if (topSpeedKmh && !isPlausibleSpeed(topSpeedKmh, kw, category))
+    delete specs.topSpeedKmh;
   return specs;
 }

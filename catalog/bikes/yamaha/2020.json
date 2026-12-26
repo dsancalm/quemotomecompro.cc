@@ -66,9 +66,9 @@
    "cooling": "liquid",
    "finalDrive": "chain",
    "powerKw": 87.5,
-   "torqueNm": 87,
+   "torqueNm": 93,
    "weightKg": 189,
-   "seatHeightMm": 820,
+   "seatHeightMm": 825,
    "wheelbaseMm": 1430,
    "tankL": 14,
    "co2GKm": 112,
@@ -127,6 +127,9 @@
   "specs": {
    "displacementCc": 890,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 87.5,
    "weightKg": 194,
    "seatHeightMm": 825,
@@ -155,6 +158,21 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): Yamaha MT-09",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Yamaha MT-09",
+    "url": "https://fr.wikipedia.org/wiki/Yamaha_MT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・MT-09",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBMT-09",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/yamaha/mt-09-sp",
     "license": "Cita con enlace"
@@ -172,6 +190,8 @@
   "specs": {
    "displacementCc": 890,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 84.5,
    "weightKg": 270,
    "wheelbaseMm": 1510,
@@ -197,6 +217,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・NIKEN",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBNIKEN",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -288,6 +313,9 @@
   "specs": {
    "displacementCc": 689,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 54,
    "weightKg": 220,
    "seatHeightMm": 890,
@@ -308,6 +336,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha Ténéré 700",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_T%C3%A9n%C3%A9r%C3%A9_700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Ténéré 700",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_T%C3%A9n%C3%A9r%C3%A9_700",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・テネレ700",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%86%E3%83%8D%E3%83%AC700",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -414,6 +457,8 @@
   "specs": {
    "displacementCc": 689,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
    "powerKw": 54,
    "weightKg": 212,
    "seatHeightMm": 845,
@@ -434,6 +479,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tracer 7",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tracer_7",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -609,6 +659,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 292,
+   "cooling": "liquid",
    "powerKw": 20.6,
    "weightKg": 239,
    "seatHeightMm": 795,
@@ -622,6 +673,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Yamaha Tricity",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_Tricity",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -813,6 +869,9 @@
   "specs": {
    "displacementCc": 890,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 87.5,
    "weightKg": 200,
    "seatHeightMm": 835,
@@ -839,6 +898,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Yamaha XSR900",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XSR900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・XSR900",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BBXSR900",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
