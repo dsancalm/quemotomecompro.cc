@@ -1,8 +1,9 @@
 import { type CSSProperties, useId, useState } from 'react';
 import { versusUrl } from '~/bike/versus';
+import { pictureOf } from '~/catalog/drawings';
 import { versionOf } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { unpark } from '~/garage';
+import { park, unpark } from '~/garage';
 import { fullName } from '~/search/bikes';
 import { type Comparison, MAX_COMPARED } from '~/search/compare';
 import Bay from './Bay';
@@ -96,6 +97,20 @@ export default function Versus({
   const notices = said.filter((one) => /^(Sin datos|La autonomía)/.test(one));
   const prose = said.filter((one) => one !== verdict && !notices.includes(one));
 
+  const adder = bikes.length < MAX_COMPARED && (
+    <Adder
+      key={bikes.length}
+      catalog={catalog.filter((bike) => !bikes.includes(bike))}
+      onAdd={(bike) => {
+        park(
+          { id: bike.id, name: fullName(bike), photo: pictureOf(bike) },
+          bikes.map(({ id }) => id),
+        );
+        onNavigate(urlOf([...bikes, bike]));
+      }}
+    />
+  );
+
   return (
     <section
       className="versus"
@@ -135,7 +150,10 @@ export default function Versus({
       </ol>
       {bikes.length > 1 && (
         <div className="judgement">
-          {verdict && <p className="verdict">{verdict}</p>}
+          {/* El carácter invisible evita que «MT-07» se parta por el guion. */}
+          {verdict && (
+            <p className="verdict">{verdict.replaceAll('-', '-\u2060')}</p>
+          )}
           <div>
             {notices.map((notice) => (
               <p key={notice}>{notice}</p>
@@ -151,14 +169,10 @@ export default function Versus({
           </div>
         </div>
       )}
+      {/* Con una sola, lo primero es poner la otra. */}
+      {bikes.length === 1 && adder}
       <ComparisonTable bikes={bikes} rows={rows} />
-      {bikes.length < MAX_COMPARED && (
-        <Adder
-          key={bikes.length}
-          catalog={catalog.filter((bike) => !bikes.includes(bike))}
-          onAdd={(bike) => onNavigate(urlOf([...bikes, bike]))}
-        />
-      )}
+      {bikes.length > 1 && adder}
     </section>
   );
 }

@@ -45,6 +45,17 @@ export function unpark(id: string) {
   dispatchEvent(new Event('storage'));
 }
 
+/** La que se añade a la comparativa de la barra ocupa también su plaza. */
+export function park(bike: Parked, compared: string[]) {
+  const parked = read();
+  const isSame =
+    parked.length === compared.length &&
+    parked.every(({ id }) => compared.includes(id));
+  if (!isSame) return;
+  write([...parked, bike]);
+  dispatchEvent(new Event('storage'));
+}
+
 /** Marca los botones de las motos ya apartadas. Hay que llamarlo cuando aparecen botones nuevos. */
 export function markButtons(parked = read()) {
   for (const button of buttons())

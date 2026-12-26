@@ -53,12 +53,9 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
     };
   });
 const modelCount = new Set(bikes.map(({ model }) => model)).size;
-const total = [
-  modelCount > 1 && `${modelCount} modelos en`,
-  bikes.length > 1 ? `${bikes.length} fichas` : 'Una ficha',
-]
-  .filter(Boolean)
-  .join(' ');
+const models = modelCount > 1 ? `${modelCount} modelos` : 'Un modelo';
+const total =
+  modelCount === bikes.length ? models : `${models} en ${bikes.length} fichas`;
 const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
 const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 ---
@@ -86,7 +83,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   }
   {
     types.map(({ id, type, name, pictured, listed }) => (
-      <section id={id} class={`type type-${type}`}>
+      <section id={id} class:list={['type', `type-${type}`, modelCount < 4 && `few of-${pictured.length}`]}>
         <div class="heading"><h2>{name}</h2></div>
         {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
           const bays = (
@@ -236,8 +233,35 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
+  /* Con dos o tres motos, plazas grandes y solo las que hacen falta. */
+  @media (min-width: 48.01rem) {
+    .few > :global(.bays) {
+      --ground: #38423e;
+      --depth: 9.5rem;
+      --air: 7rem;
+      --tall: 14rem;
+
+      grid-template-columns: repeat(var(--count), minmax(0, 25rem));
+    }
+
+    .few > :global(.bays > .bay) {
+      --vanish: calc((var(--count) / 2 - var(--column)) * 100%);
+      --lean: 0.15;
+    }
+
+    .of-1 {
+      --count: 1;
+    }
+    .of-2 {
+      --count: 2;
+    }
+    .of-3 {
+      --count: 3;
+    }
+  }
+
   @media (min-width: 64rem) {
-    .type :global(.bays) {
+    .type:not(.few) :global(.bays) {
       grid-template-columns: repeat(6, minmax(0, 1fr));
 
       :global(.bay) {
@@ -266,9 +290,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   }
 
   summary {
-    padding-block: 0.625rem;
     font-size: 0.9375rem;
-    cursor: pointer;
   }
 
   .versions {
@@ -276,6 +298,10 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     flex-wrap: wrap;
     gap: 0 1rem;
     font-size: 0.9375rem;
+
+    .link {
+      padding-block: 0.75rem;
+    }
   }
 
   .more {
@@ -285,7 +311,6 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     > summary {
       font-size: 1.125rem;
       font-weight: 600;
-      list-style-position: inside;
     }
 
     > :global(.bays) {

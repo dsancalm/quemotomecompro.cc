@@ -1,4 +1,4 @@
-import type { Bike } from './schema';
+import type { Bike, IndexedBike } from './schema';
 
 const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
   naked: 'naked',
@@ -14,6 +14,14 @@ const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
   trial: 'offroad',
   supermoto: 'offroad',
 };
+
+/** Ruta de su foto o, si no tiene, de la silueta de su tipo. */
+export const pictureOf = (
+  bike: Pick<IndexedBike, 'category' | 'fuel' | 'photo'>,
+) =>
+  bike.photo
+    ? `photos/${bike.photo.file}`
+    : `illustrations/${drawingFor(bike)}`;
 
 /** Fichero de `public/illustrations/` que sustituye a la foto que falta. */
 export function drawingFor({

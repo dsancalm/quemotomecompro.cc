@@ -31,7 +31,7 @@ const faces = indexed
       <h1>{brands.length} marcas</h1>
       <div class="filter" hidden>
         <label for="filter">Buscar una marca</label>
-        <input id="filter" type="search" autocomplete="off">
+        <input id="filter" type="search" autocomplete="off" placeholder="Yamaha">
       </div>
     </header>
     <ul class="bays mixed four arriving" aria-label="Las marcas con más fichas">
@@ -104,18 +104,45 @@ const faces = indexed
   }
 
   .filter {
+    flex: 0 1 22rem;
+
     label {
       display: block;
       color: var(--color-muted-foreground);
     }
 
     input {
-      width: min(22rem, 100%);
+      width: 100%;
       height: 3rem;
       padding-inline: 0.75rem;
       border: 2px solid var(--color-input);
       border-radius: 4px;
       background: var(--color-card);
+
+      &::placeholder {
+        color: #5d6863;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 48rem) {
+      flex-basis: 100%;
+    }
+  }
+
+  /* Al escribir, la lista filtrada ocupa el sitio de las plazas. */
+  .page:has(#filter:not(:placeholder-shown)) :is(.bays, .heading) {
+    display: none;
+  }
+
+  .bays :global(.shot) {
+    /* El nombre se lee por delante de las ruedas. */
+    bottom: calc(var(--depth) * 0.42);
+  }
+
+  @media (min-width: 48.01rem) {
+    .bays {
+      margin-top: 1.75rem;
     }
   }
 

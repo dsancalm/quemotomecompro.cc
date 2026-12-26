@@ -12,10 +12,12 @@ export default function ComparisonTable({
     <div className="facts">
       <div className="heading">
         <h2>Dato a dato</h2>
-        <label className="switch">
-          <input type="checkbox" />
-          Solo lo que cambia
-        </label>
+        {bikes.length > 1 && (
+          <label className="switch">
+            <input type="checkbox" />
+            Solo lo que cambia
+          </label>
+        )}
       </div>
       <section
         className="sheet"

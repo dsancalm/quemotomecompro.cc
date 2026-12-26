@@ -194,6 +194,14 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
       --tall: 16.25rem;
     }
 
+    @media (max-width: 64rem) {
+      --air: 6rem;
+
+      .bays {
+        --air: 6rem;
+      }
+    }
+
     @media (max-width: 48rem) {
       --air: 4.375rem;
 

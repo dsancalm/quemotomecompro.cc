@@ -1,4 +1,4 @@
-import { drawingFor } from '~/catalog/drawings';
+import { pictureOf } from '~/catalog/drawings';
 import type { Cutout, IndexedBike } from '~/catalog/schema';
 import { fullName } from '~/search/bikes';
 
@@ -60,11 +60,7 @@ export default function BikeShot({
     >
       {photo?.cutout && <Shadow cutout={photo.cutout} />}
       <img
-        src={
-          photo
-            ? `${baseUrl}photos/${photo.file}`
-            : `${baseUrl}illustrations/${drawingFor(bike)}`
-        }
+        src={`${baseUrl}${pictureOf(bike)}`}
         alt={photo ? fullName(bike) : ''}
         loading={isEager ? undefined : 'lazy'}
         decoding="async"

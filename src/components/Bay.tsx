@@ -25,7 +25,10 @@ export function Credit({ bike: { photo } }: { bike: IndexedBike }) {
     return <p className="credit">Dibujo orientativo, no es una foto</p>;
   return (
     <p className="credit">
-      Foto: {photoAuthor(photo.author)}, {describeLicense(photo.license).name}
+      Foto: {photoAuthor(photo.author)},{' '}
+      <span className="whitespace-nowrap">
+        {describeLicense(photo.license).name}
+      </span>
       {photo.isShared && '. Puede ser de otra generación o versión'}
     </p>
   );

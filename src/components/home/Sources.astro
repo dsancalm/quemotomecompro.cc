@@ -85,6 +85,14 @@ const SOURCES = [
 
   dt {
     font-weight: 700;
+
+    a {
+      min-width: 2.75rem;
+    }
+  }
+
+  dd {
+    padding-block: 0.625rem;
   }
 
   @media (max-width: 64rem) {
@@ -96,11 +104,11 @@ const SOURCES = [
   @media (max-width: 48rem) {
     dl div {
       grid-template-columns: 1fr;
-      padding-bottom: 0.625rem;
+      padding-top: 0.625rem;
     }
 
-    dt a {
-      padding-bottom: 0;
+    dd {
+      padding-top: 0;
     }
   }
 </style>

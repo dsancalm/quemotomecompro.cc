@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { openGarage, unpark } from './garage';
+import { openGarage, park, unpark } from './garage';
 
 const NAMES = ['MT-07', 'Z650', 'SV650', 'CB650R', 'Trident 660'];
 const button = (name: string) =>
@@ -51,6 +51,17 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(document.documentElement.hasAttribute('data-parked')).toBe(true);
   (document.querySelector('[data-empty]') as HTMLElement).click();
   expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
+});
+
+it('la que se añade a la comparativa de la barra no se pierde al salir', () => {
+  const added = { id: 'SV650', name: 'SV650', photo: 'photos/sv650.webp' };
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  // Una comparativa escrita a mano no toca lo que hay apartado.
+  park(added, ['CB650R', 'Trident 660']);
+  expect(go().textContent).toBe('Comparar 2');
+  park(added, NAMES.slice(0, 2));
+  expect(go().textContent).toBe('Comparar 3');
+  expect(button('SV650').ariaPressed).toBe('true');
 });
 
 it('la que se quita de una comparativa sale también de la barra', () => {

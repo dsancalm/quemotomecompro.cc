@@ -49,6 +49,10 @@
       @media (max-width: 40rem) {
         --tray: 4.25rem;
       }
+
+      @media (max-width: 23.99rem) {
+        --tray: 8rem;
+      }
     }
 
     /* Con la comparativa delante sobra la barra. */
@@ -114,9 +118,33 @@
     stroke-linecap: square;
   }
 
-  dd,
-  td {
-    font-variant-numeric: tabular-nums;
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: -0.25rem 0.125rem 0;
+      border: solid;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      content: "";
+    }
+
+    [open] > &::before {
+      margin-top: 0.25rem;
+      rotate: 225deg;
+    }
   }
 
   ::selection {
@@ -166,7 +194,7 @@
 
   .link {
     display: inline-block;
-    padding-block: 0.625rem;
+    padding-block: 0.6875rem;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -236,6 +264,11 @@
     gap: 0 2rem;
     min-height: 4rem;
     padding: 0.5rem var(--gutter);
+
+    @media (max-width: 59.99rem) {
+      flex-wrap: nowrap;
+      column-gap: 0.5rem;
+    }
 
     nav {
       margin: 0;
@@ -527,13 +560,31 @@
         height: 2.75rem;
       }
 
+      ol {
+        margin-left: 0.25rem;
+      }
+
       > a {
-        padding-inline: 0.875rem;
+        padding-inline: 0.625rem;
         font-size: 1rem;
       }
 
       > button {
-        display: none;
+        padding-inline: 0.25rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Donde no caben las cuatro plazas y los botones en una fila, van en dos. */
+    @media (max-width: 23.99rem) {
+      flex-wrap: wrap;
+
+      ol {
+        flex-basis: 100%;
+      }
+
+      > a {
+        flex: 1;
       }
     }
   }
@@ -599,15 +650,17 @@
 }
 
 /* La página nueva se pinta de lado a lado sobre la que había, inclinada como las líneas. */
-:root:active-view-transition-type(page) {
-  &::view-transition-old(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(page) {
+    &::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
 
-  &::view-transition-new(root) {
-    animation: wipe 0.5s var(--ease-park);
-    mix-blend-mode: normal;
+    &::view-transition-new(root) {
+      animation: wipe 0.5s var(--ease-park);
+      mix-blend-mode: normal;
+    }
   }
 }
 

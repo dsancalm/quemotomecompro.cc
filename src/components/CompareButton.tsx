@@ -1,4 +1,4 @@
-import { drawingFor } from '~/catalog/drawings';
+import { pictureOf } from '~/catalog/drawings';
 import type { IndexedBike } from '~/catalog/schema';
 
 interface Props {
@@ -16,11 +16,7 @@ export default function CompareButton({ bike, name }: Props) {
       aria-label={`Comparar ${name}`}
       data-compare={bike.id}
       data-name={name}
-      data-photo={
-        bike.photo
-          ? `photos/${bike.photo.file}`
-          : `illustrations/${drawingFor(bike)}`
-      }
+      data-photo={pictureOf(bike)}
     >
       <svg viewBox="0 0 20 20" aria-hidden="true">
         <path className="add" d="M10 4v12M4 10h12" />

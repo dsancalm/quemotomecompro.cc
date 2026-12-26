@@ -2,6 +2,7 @@ import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
 import { compare, MAX_COMPARED } from '~/search/compare';
+import Floor from './Floor';
 import Recommendations from './Recommendations';
 import { transition } from './transition';
 import Versus from './Versus';
@@ -15,12 +16,15 @@ interface Props {
 
 const EXAMPLES = [
   'Z900 vs CB650R',
-  'Moto para persona pequeña de 1,60 m',
-  'Moto de 500cc con consumo muy bajo para ciudad',
+  'Mido 1,60 m',
+  '500 cc para ciudad con consumo muy bajo',
 ];
 
 /** Las primeras ya se ven, con su puesto pintado en el suelo: estas frases son para quien escucha. */
 const PODIUM = /^(La que mejor encaja|Después,)/;
+
+const motosOf = (answer: Answer) =>
+  answer.kind === 'comparison' ? answer.bikes : answer.candidates;
 
 const joinNames = (bikes: IndexedBike[]) =>
   bikes
@@ -116,8 +120,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     // Cierra el teclado del móvil y deja el tabulador ante los resultados.
     output.current?.focus({ preventScroll: true });
     await search(new URLSearchParams(asked).get('q') ?? '');
-    if (location.search === asked)
-      output.current?.scrollIntoView({ block: 'start' });
+    if (location.search === asked) scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function submit(text: string) {
@@ -308,6 +311,13 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             catalog={bikes}
             onNavigate={visit}
           />
+        )}
+        {shown && !motosOf(shown).length && (
+          <div className="bays vacant" aria-hidden="true">
+            <div className="bay stage">
+              <Floor paint="?" />
+            </div>
+          </div>
         )}
       </div>
     </>

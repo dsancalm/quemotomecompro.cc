@@ -311,10 +311,9 @@ const price = formatSpec('priceEur', bike.specs);
     display: flex;
     flex-direction: column;
     align-self: start;
-    /* Lo que ocupa la barra de comparar, aunque aún no esté: al salir no encoge la escena. */
-    height: calc(100svh - 5rem);
+    height: 100svh;
     min-height: 35rem;
-    max-height: 62rem;
+    max-height: 72rem;
     /* La foto pasa por detrás de la cabecera. */
     margin-top: -4rem;
     overflow: clip;
@@ -374,6 +373,13 @@ const price = formatSpec('priceEur', bike.specs);
     }
   }
 
+  /* La barra de comparar cae sobre el suelo: al salir no se mueve nada. */
+  @media (min-width: 64.01rem) {
+    .credit {
+      padding-bottom: 5.625rem;
+    }
+  }
+
   .papers {
     padding: 0.75rem var(--gutter) 4.5rem clamp(1.5rem, 3vw, 3rem);
 
@@ -382,8 +388,8 @@ const price = formatSpec('priceEur', bike.specs);
 
       span {
         display: block;
-        font-size: 0.72em;
-        font-weight: 400;
+        font: 400 0.5em / 1.2 var(--font-sans);
+        letter-spacing: 0;
       }
     }
 
@@ -452,7 +458,7 @@ const price = formatSpec('priceEur', bike.specs);
 
   .keys {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(6.25rem, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
     margin-bottom: 1.25rem;
 
@@ -467,6 +473,10 @@ const price = formatSpec('priceEur', bike.specs);
 
     small {
       font: 400 1rem var(--font-sans);
+    }
+
+    @media (min-width: 40rem) and (max-width: 64rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
 

@@ -30,11 +30,10 @@
     }
 
     textarea {
-      grid-column: 1 / -1;
       width: 100%;
       min-height: 2.75rem;
       max-height: 10rem;
-      padding: 0.75rem 0.875rem 0.25rem;
+      padding: 0.75rem 0.875rem;
       field-sizing: content;
       font-size: 1.25rem;
       line-height: 1.3;
@@ -49,17 +48,30 @@
     }
 
     > span {
-      padding-inline: 0.875rem;
+      grid-column: 1 / -1;
+      padding: 0 0.875rem 0.375rem;
       color: var(--color-muted-foreground);
       font-size: 0.875rem;
     }
 
+    /* El contador solo se enseña cuando queda poco. */
+    > span:not([data-near="true"]),
+    :root[data-searching] .ask:has(&) label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
     button {
       display: flex;
+      grid-area: 1 / 2;
       align-items: center;
+      align-self: end;
       gap: 0.625rem;
       min-height: 3rem;
-      margin: 0 0.25rem 0.25rem;
+      margin: 0.25rem;
       padding-inline: 1.125rem;
       border-radius: 3px;
       background: var(--color-primary);
@@ -114,6 +126,30 @@
       align-content: start;
       min-height: 100svh;
     }
+
+    /* Sin resultados, una plaza vacía y los ejemplos para volver a probar. */
+    :root[data-searching] &:has(.vacant) {
+      grid-template-rows: auto 1fr;
+      min-height: calc(100svh - 15rem);
+    }
+  }
+
+  .vacant {
+    --depth: 34svh;
+    --air: 0px;
+
+    align-self: end;
+    overflow-x: clip;
+    padding-inline: clamp(1rem, 22vw - 4rem, 26rem);
+
+    .paint {
+      height: calc(var(--depth) * 1.3);
+    }
+  }
+
+  :root[data-searching]:has(.vacant) .examples {
+    display: flex;
+    padding-top: 0.25rem;
   }
 
   .reply {
@@ -143,6 +179,12 @@
       font: 700 2rem / 1.1 var(--font-display);
     }
 
+    :has(> .vacant) > & h1 {
+      max-width: 22em;
+      font-size: clamp(1.5rem, 2.6vw, 2.375rem);
+      line-height: 1.1;
+    }
+
     [data-kind="comparison"] & {
       padding-right: var(--gutter);
 
@@ -169,7 +211,7 @@
   }
 
   .understood {
-    align-self: end;
+    align-self: start;
     padding: 1.5rem var(--gutter) 2rem 0;
 
     h2 {
@@ -198,7 +240,7 @@
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-inline: var(--gutter);
+    padding-inline: calc(var(--gutter) - 0.25rem);
 
     fieldset {
       display: flex;
@@ -243,7 +285,7 @@
     }
 
     @media (hover: hover) {
-      label:hover span {
+      label:hover :not(:checked) + span {
         background: #c3cbc7;
       }
     }
@@ -264,7 +306,7 @@
   .ranked {
     grid-template-columns: repeat(60, minmax(0, 1fr));
     margin-top: 0.5rem;
-    padding-inline: var(--gutter);
+    padding-inline: calc(var(--gutter) - 0.375rem);
 
     .bay {
       --depth: 8rem;
@@ -411,6 +453,15 @@
       text-decoration: underline;
       text-decoration-thickness: 1px;
       text-underline-offset: 0.2em;
+
+      small {
+        display: inline-block;
+        text-decoration: none;
+      }
+    }
+
+    td {
+      font-variant-numeric: tabular-nums;
     }
 
     small {
@@ -428,11 +479,11 @@
 
     .bays {
       --depth: 14.75rem;
-      --air: 13.75rem;
+      --air: clamp(5rem, calc(60vw / var(--bikes) - 8rem), 13.75rem);
       --tall: 21.5rem;
 
       grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
-      padding-inline: var(--gutter);
+      padding-inline: calc(var(--gutter) - 0.375rem);
     }
 
     .bay {
@@ -522,11 +573,6 @@
       align-content: start;
       gap: 0.75rem;
     }
-
-    summary {
-      padding-block: 0.625rem;
-      cursor: pointer;
-    }
   }
 
   .facts {
@@ -542,6 +588,17 @@
 
     table {
       table-layout: fixed;
+    }
+
+    /* Los nombres de las motos no se pierden al bajar; donde se desplaza de lado, no se puede. */
+    .sheet:has([data-bikes="2"]) {
+      overflow: visible;
+    }
+
+    @media (min-width: 48.01rem) {
+      .sheet {
+        overflow: visible;
+      }
     }
 
     th,
@@ -565,7 +622,12 @@
     }
 
     thead :is(th, td) {
-      border-bottom: 2px solid var(--color-foreground);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      border-bottom: 0;
+      background: var(--color-background);
+      box-shadow: inset 0 -2px var(--color-foreground);
       font-size: 1.25rem;
       line-height: 1.15;
       vertical-align: bottom;
@@ -600,17 +662,6 @@
     [data-missing="true"] {
       color: var(--color-muted-foreground);
       font-size: 1rem;
-    }
-  }
-
-  @media (forced-colors: active) {
-    .controls :checked + span {
-      outline: 3px solid Highlight;
-      outline-offset: -3px;
-    }
-
-    .switch input {
-      appearance: auto;
     }
   }
 
@@ -651,6 +702,21 @@
     }
   }
 
+  @media (forced-colors: active) {
+    .controls :checked + span {
+      outline: 3px solid Highlight;
+      outline-offset: -3px;
+    }
+
+    .switch input {
+      appearance: auto;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
   @media (max-width: 64rem) {
     .answer,
     .judgement {
@@ -661,18 +727,59 @@
       padding-right: var(--gutter);
     }
 
+    /* En una frase: «Lo que he entendido: naked, carnet A2». */
     .understood {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 0.5rem;
       padding: 0 var(--gutter) 1.25rem;
+
+      h2 {
+        margin: 0;
+        color: var(--color-muted-foreground);
+        font: 400 1.0625rem / 1.45 var(--font-sans);
+        letter-spacing: 0;
+
+        &::after {
+          content: ":";
+        }
+      }
 
       ul {
         display: flex;
         flex-wrap: wrap;
-        gap: 0 1.5rem;
+        gap: 0 0.375rem;
       }
 
       li,
       li:first-child {
-        border-top: 2px solid var(--color-foreground);
+        padding: 0;
+        border: 0;
+      }
+
+      li:not(:last-child)::after {
+        content: ",";
+      }
+    }
+
+    .controls fieldset:first-child legend {
+      display: none;
+    }
+
+    /* Las plazas ya son estrechas: con el alto de escritorio sobra aire. */
+    .versus .bays {
+      --depth: 11rem;
+      --air: 7rem;
+    }
+
+    .ranked {
+      .bay:nth-child(-n + 3) {
+        --air: 6.5rem;
+      }
+
+      .bay:nth-child(n + 4) {
+        --air: 3.5rem;
       }
     }
   }
@@ -685,39 +792,27 @@
       white-space: normal;
 
       small {
-        display: block;
+        width: 100%;
       }
+    }
+
+    .results .sheet :is(th, td):not(:first-child) {
+      padding-left: 0.75rem;
     }
 
     .ask-box textarea {
       font-size: 1.125rem;
     }
 
-    /* Con los resultados delante, la caja se encoge a una línea. */
-    :root[data-searching] {
-      .ask label,
-      .ask-box button span,
-      .ask-box > span:not([data-near="true"]) {
+    .ask-box button {
+      padding-inline: 0.875rem;
+
+      span {
         position: absolute;
         width: 1px;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
-      }
-
-      .ask-box {
-        textarea {
-          grid-column: 1;
-          padding-block: 0.625rem;
-        }
-
-        button {
-          grid-area: 1 / 2;
-          align-self: end;
-          min-height: 2.75rem;
-          margin: 0.125rem;
-          padding-inline: 0.875rem;
-        }
       }
     }
 
@@ -734,23 +829,13 @@
       padding-block: 1rem;
     }
 
-    .understood h2 {
-      font-size: 1.125rem;
-    }
-
     .controls {
       flex-wrap: nowrap;
-      padding-right: 0;
 
       fieldset:first-child {
         flex: 1;
-        order: 2;
-        padding-left: 0.5rem;
-        border-left: 2px solid var(--color-muted);
-      }
-
-      fieldset:first-child legend {
-        display: none;
+        padding-right: 0.5rem;
+        border-right: 2px solid var(--color-muted);
       }
 
       fieldset:last-child {
@@ -827,8 +912,6 @@
       }
 
       .sign {
-        grid-template-columns: 1fr;
-
         h3 {
           font-size: 1.1875rem;
         }
@@ -851,6 +934,13 @@
         .bay:nth-child(even) {
           --vanish: 0%;
         }
+      }
+
+      /* La tercera no se queda a medias junto a una plaza vacía. */
+      &[data-bikes="3"] .bay:nth-child(3) {
+        --vanish: 50%;
+
+        grid-column: 1 / -1;
       }
     }
 
@@ -887,6 +977,19 @@
           width: 6.5rem;
           background: var(--color-background);
         }
+      }
+    }
+  }
+
+  /* Con la letra muy ampliada, una plaza por fila. */
+  @media (max-width: 19.99rem) {
+    :is(.ranked, .versus[data-bikes] .bays) {
+      grid-template-columns: minmax(0, 1fr);
+
+      .bay:nth-child(n) {
+        --vanish: 50%;
+
+        grid-column: auto;
       }
     }
   }

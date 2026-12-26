@@ -110,6 +110,8 @@ const duels = Astro.props.duels.map((bikes) => {
     }
 
     :global(.shot) {
+      /* El nombre se lee por delante de las ruedas. */
+      bottom: calc(var(--depth) * 0.42);
       transition: transform 0.5s var(--ease-park);
     }
   }
