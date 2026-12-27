@@ -231,7 +231,8 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
       (others.length > 0 &&
         /\b(?:entre|mirando|gustan|en mente|ofrecido|comparame) (?:una?|la)\b/.test(
           before,
-        ))) &&
+        ) &&
+        !/\bpero (?!no se\b)/.test(told + wish.slice(0, 5)))) &&
     !/\bpero (?:las dos|los dos|ambas|ningun)/.test(told);
   const isWished =
     wished && !new RegExp(`^(?:${TYPE}|\\d+ cc)\\b`).test(wished.name);

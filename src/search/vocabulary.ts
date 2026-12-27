@@ -418,7 +418,7 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
   [
-    '\\binfantil(?:es)?\\b|\\bpara (?:una? |l[ao]s )?(?:nin|cri)[oa]s?\\b(?= *(?:$|[,.;|]))',
+    '\\binfantil(?:es)?\\b|(?<!\\b(?:sitio|asientos?|espacio|hueco|plazas?|sidecar|sillin|silla)\\b[^,.;|]*|\\by )\\bpara (?:una? |l[ao]s )?(?:nin|cri)[oa]s?\\b(?= *(?:$|[,.;|]))',
     CHILD_AGE,
   ],
   // Lo pone `rephrase` en lugar de "como la mt07".

@@ -734,6 +734,9 @@ describe('comparar', () => {
     for (const query of [
       'estoy mirando la mt-07 pero me duele la espalda, busco una trail',
       'me han ofrecido la mt-07 y la z900 pero ninguna me convence, busco una trail',
+      'me han ofrecido la mt-07 y la z900 pero son viejas, quiero una trail',
+      'me gustan la mt-07 y la z900 pero son muy potentes, busco una trail',
+      'me han ofrecido la mt-07 y la z900, pero quiero una trail',
     ])
       expect(recommend(query).criteria).toEqual(
         expect.arrayContaining([

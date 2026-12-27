@@ -123,7 +123,7 @@ const PASSENGER = new RegExp(
 
 /** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
 const IS_FOR_SOMEONE = new RegExp(
-  `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi que|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
+  `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi (?:que|mujer|marido|novi[oa]|pareja|padre|madre)|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
 );
 
 /** Con menos de 15 años: ni el niño que va de paquete ni los años de la moto son de quien la conduce. */

@@ -270,7 +270,7 @@ const grade = (noun: string, isLow: boolean, degree: string) =>
 const PLAIN: Rewrite[] = [
   // Primero: así "no quiero una de 5 años o más" se lee como "no quiero una de más de 5 años".
   [
-    /\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o (mas|menos))\b/g,
+    /(?<!\b(?:garantia|carnets?|permiso|licencia|experiencia|(?:tengo|con) el [ab]-?[12]?)\b(?: (?:de|b|a-?[12]?|coche|moto|oficial))* )\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o (mas|menos))\b(?! de (?:garantia|carnet|permiso|experiencia)\b)/g,
     (_, link, age, limit = 'mas') => `${link} ${limit} de ${age} anos`,
   ],
   [PAST, (_, verb = '') => PRESENT[verb] ?? ''],

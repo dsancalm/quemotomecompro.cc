@@ -278,7 +278,10 @@ function tryCompare(
       0,
       chooseFor(
         criteria,
-        criteria.includes(popular) && !period
+        // Entre dos generaciones del mismo modelo, cada una con las suyas.
+        criteria.includes(popular) &&
+          !period &&
+          new Set(compared.map(modelKey)).size === compared.length
           ? withAllSales(compared, catalog)
           : compared,
       ),

@@ -673,6 +673,25 @@ describe('recomendar', () => {
     expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
   });
 
+  it('entre dos generaciones, la más vendida es la suya y no la del modelo', () => {
+    const catalog = [
+      like('Yamaha', 'YZF-R1', {
+        yearFrom: 1998,
+        yearTo: 2003,
+        registrations: 300,
+      }),
+      like('Yamaha', 'YZF-R1', {
+        yearFrom: 2015,
+        yearTo: 2025,
+        registrations: 9000,
+      }),
+    ];
+    expect(
+      compare('yamaha r1 1998 vs yamaha r1 2015 cual es mas vendida', catalog)
+        .summary[1],
+    ).toMatch(/encaja mejor la Yamaha YZF-R1 de 2015/);
+  });
+
   it('no da por automática una que no es scooter', () => {
     for (const query of ['automática que no sea scooter', 'naked automática']) {
       const { criteria, summary } = recommend(query);
@@ -696,5 +715,31 @@ describe('recomendar', () => {
     expect(recommend('una moto que no se rompa nunca').summary[0]).toContain(
       'la fiabilidad',
     );
+  });
+
+  it.each([
+    ['naked con garantía de 3 años mínimo', 'naked'],
+    ['naked con garantía oficial de 3 años o más', 'naked'],
+    ['tengo el a2 con 2 años o más, busco trail', 'trail a2'],
+  ])('«%s»: esos años no son los de la moto', (query, same) => {
+    expect(recommend(query).criteria.toSorted()).toEqual(
+      recommend(same).criteria.toSorted(),
+    );
+  });
+
+  it.each([
+    'scooter 125 con sitio para un niño',
+    '125 con asiento trasero para un crío',
+    'una scooter para mí y para los niños',
+    'maxiscooter con espacio para dos y para los niños',
+    'naked con sidecar para el niño',
+  ])('«%s»: el niño va de paquete', (query) => {
+    expect(recommend(query).candidates).not.toEqual([]);
+  });
+
+  it('los años de la moto para un adulto no son los de quien la conduce', () => {
+    expect(
+      recommend('una honda para mi mujer que tenga 10 años').criteria,
+    ).toEqual(['Marca: Honda', 'Año 2016']);
   });
 });
