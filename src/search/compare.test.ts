@@ -756,7 +756,7 @@ describe('comparar', () => {
   it('dice lo que se pide en la comparativa y no puede responder', () => {
     const { summary } = compare('z900 vs cb650r molona, cual es mas fiable');
     expect(summary).toContain(
-      'No se ha tenido en cuenta la fiabilidad porque el catálogo no recoge esa información.',
+      'El catálogo no incluye datos sobre la fiabilidad, por lo que la respuesta no lo tiene en cuenta.',
     );
     expect(summary).toContain('No se ha entendido «molona».');
     // El nombre que no se encuentra se indica en un solo aviso.
@@ -961,6 +961,9 @@ describe('comparar', () => {
     expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
       'Has escrito que no sea Yamaha, pero la comparativa incluye la Yamaha MT-07 porque aparece en tu búsqueda.',
     );
+    expect(
+      compare('z900 vs mt-07 vs yzf-r1 que no sea yamaha').summary[1],
+    ).toMatch(/Yamaha MT-07 y la Yamaha YZF-R1 porque aparecen en tu búsqueda/);
   });
 
   it('cada una es de su año: el escrito, el de su edad o el actual', () => {

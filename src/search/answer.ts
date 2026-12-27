@@ -353,7 +353,7 @@ function tryCompare(
     comparison.summary.splice(
       1,
       0,
-      `Has escrito que no sea ${joinList(rejected)}, pero la comparativa incluye ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque aparece en tu búsqueda.`,
+      `Has escrito que no sea ${joinList(rejected)}, pero la comparativa incluye ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque ${unwanted.length > 1 ? 'aparecen' : 'aparece'} en tu búsqueda.`,
     );
   comparison.summary.push(
     ...explainLimits({ ...request, ignored }),

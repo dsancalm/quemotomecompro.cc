@@ -542,10 +542,14 @@ describe('recomendar', () => {
 
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
-      'No se ha tenido en cuenta la fiabilidad',
+      'El catálogo no incluye datos sobre la fiabilidad',
     );
     expect(recommend('naked con abs').summary.join(' ')).toContain(
-      'No se ha tenido en cuenta el ABS porque el catálogo no recoge esa información.',
+      'El catálogo no incluye datos sobre el ABS, por lo que la respuesta no lo tiene en cuenta.',
+    );
+    // La frase debe concordar también con un dato en plural.
+    expect(recommend('custom que no vibre').summary.join(' ')).toContain(
+      'El catálogo no incluye datos sobre las vibraciones, por lo que la respuesta no lo tiene en cuenta.',
     );
     expect(recommend('una moto cómoda')).toMatchObject({
       candidates: [],
@@ -710,7 +714,7 @@ describe('recomendar', () => {
     for (const query of ['automática que no sea scooter', 'naked automática']) {
       const { criteria, summary } = recommend(query);
       expect(criteria.join()).not.toContain('Automática');
-      expect(summary.join(' ')).toContain('en cuenta el cambio automático');
+      expect(summary.join(' ')).toContain('datos sobre el cambio automático');
     }
     expect(recommend('scooter automático').criteria.join()).toContain(
       'Automática',

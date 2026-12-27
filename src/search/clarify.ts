@@ -6,8 +6,7 @@ import { TYPE } from './vocabulary';
 
 /**
  * Texto que se admite entre un "no" y el límite que niega. En "que no sea BMW de menos de 9000" se
- * niega
- * la marca, mientras que en "no quiero una BMW de más de 9000" se busca una BMW.
+ * niega la marca, mientras que en "no quiero una BMW de más de 9000" se busca una BMW.
  */
 const BETWEEN = `((?: (?:${[
   '(?:que|de|a|me|se|la|las|los?|el|una?|gustan?|convencen?|interesan?|algo|nada|otr[ao]|motos?|ni|sean?|ser|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
