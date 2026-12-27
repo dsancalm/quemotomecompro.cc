@@ -4,7 +4,7 @@ Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa ma
 
 ## Actualización mensual
 
-El día 20 de cada mes, `.github/workflows/catalogo.yml` actualiza los datos con `npm run catalog:data` y abre un PR con ellos. También se puede lanzar a mano desde Actions. Si el PR de un mes anterior sigue abierto, los datos nuevos se añaden a él.
+El día 20 de cada mes, `.github/workflows/catalogo.yml` actualiza los datos con `npm run catalog:data` y abre un PR con ellos. También se puede lanzar a mano desde Actions. Si el PR de un mes anterior sigue abierto, los datos nuevos se añaden a él. Si ese PR choca con `main` en algo que se edita a mano, como `catalog/photos.json`, el workflow falla y lo indica: resuelva el conflicto en el PR y vuelva a lanzarlo.
 
 Para incorporar los datos a la web:
 

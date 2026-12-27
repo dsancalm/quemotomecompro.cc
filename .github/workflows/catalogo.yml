@@ -17,8 +17,6 @@ jobs:
   actualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -29,6 +27,8 @@ jobs:
       # datos ni las fotos que se le hayan añadido a mano.
       - name: Preparar la rama
         id: rama
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -36,7 +36,15 @@ jobs:
             --jq 'map(select((.headRefName | startswith("catalogo/")) and (.isCrossRepository | not)))[0].headRefName // empty')
           if [ -n "$open" ]; then
             git switch "$open"
-            git merge --no-edit origin/main
+            # Si choca con main, las fichas se generan otra vez y lo demás se vuelve a
+            # pedir. Lo que se edita a mano, como photos.json, lo resuelve una persona.
+            git merge --no-edit origin/main || {
+              git restore --source origin/main --staged --worktree catalog/bikes
+              git diff --name-only -z --diff-filter=U -- catalog/observations catalog/seats.json > "$RUNNER_TEMP/choques"
+              xargs -0r git checkout --theirs -- < "$RUNNER_TEMP/choques"
+              xargs -0r git add -- < "$RUNNER_TEMP/choques"
+              git commit --no-edit || { echo "::error::El PR de $open choca con main: hay que resolverlo a mano."; exit 1; }
+            }
           else
             git switch -c "catalogo/$(date +%Y-%m-%d-%H%M)"
           fi
@@ -63,16 +71,20 @@ jobs:
       # El título decide la versión: un «fix» publica un parche al fusionarlo.
       - name: Abrir el PR o actualizar el que haya
         env:
+          GH_TOKEN: ${{ github.token }}
           TITULO: "fix: actualizar el catálogo"
           ABIERTA: ${{ steps.rama.outputs.abierta }}
           INCOMPLETO: >-
-            ${{ steps.catalogo.outcome == 'failure' && 'Alguna fuente ha fallado y faltan datos suyos: el motivo está en la ejecución. Se volverán a pedir el mes que viene.' || '' }}
+            ${{ steps.catalogo.outcome == 'failure' && 'Alguna fuente ha fallado y faltan datos suyos: el motivo está en la última ejecución del workflow. Se volverán a pedir el mes que viene.' || '' }}
         run: |
           git add catalog
           git diff --cached --quiet || git commit -m "$TITULO"
           if git diff --quiet origin/main HEAD; then echo 'Sin datos nuevos'; exit 0; fi
           git push origin HEAD
-          if [ -n "$ABIERTA" ]; then exit 0; fi
+          if [ -n "$ABIERTA" ]; then
+            if [ -n "$INCOMPLETO" ]; then gh pr comment "$ABIERTA" --body "$INCOMPLETO"; fi
+            exit 0
+          fi
           gh pr create --base main --head "$(git branch --show-current)" --title "$TITULO" --body "Datos nuevos de las fuentes del catálogo, reunidos en [esta ejecución]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). $INCOMPLETO
 
           1. Pulse **Approve workflows to run** para lanzar la CI: GitHub no la inicia sola en los PR que abre Actions.
