@@ -1,3 +1,4 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -6,7 +7,7 @@ import {
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, withEstimates, yearRange } from './bikes';
+import { withEstimates } from './bikes';
 import type { Criterion } from './criteria';
 import { licenceFor } from './licence';
 import { joinList } from './text';
@@ -113,7 +114,11 @@ const textOf = ({ spec }: Figure, bike: IndexedBike | undefined) =>
 const tieFor = ({ spec }: Figure) => (spec === 'seatHeightMm' ? 0.015 : 0.03);
 
 /** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
-function leaders(metric: Figure, bikes: IndexedBike[]): number[] {
+function leaders(
+  metric: Figure,
+  bikes: IndexedBike[],
+  tie = tieFor(metric),
+): number[] {
   const values = bikes.map(({ specs }) => specs[metric.spec]);
   const known = values.filter((value) => value !== undefined);
   const top = metric.higherIsBetter ? Math.max(...known) : Math.min(...known);
@@ -122,17 +127,16 @@ function leaders(metric: Figure, bikes: IndexedBike[]): number[] {
     const value = values[index];
     const isTied =
       value !== undefined &&
-      (Math.abs(value - top) <= top * tieFor(metric) ||
-        textOf(metric, bike) === topText);
+      (Math.abs(value - top) <= top * tie || textOf(metric, bike) === topText);
     return isTied ? [index] : [];
   });
   return best.length < known.length ? best : [];
 }
 
 /** Sin el dato de todas no se puede decir cuál es la mejor. */
-export const winners = (metric: Figure, bikes: IndexedBike[]) =>
+export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
   bikes.every(({ specs }) => specs[metric.spec] !== undefined)
-    ? leaders(metric, bikes)
+    ? leaders(metric, bikes, tie)
     : [];
 
 const NOT_APPLICABLE = 'No aplica';

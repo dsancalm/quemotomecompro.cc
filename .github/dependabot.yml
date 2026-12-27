@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Se exigen la misma versión: por separado, un cambio mayor no se instala.
+      vitest:
+        patterns: [vitest, "@vitest/*"]
+      react:
+        patterns: [react, react-dom, "@types/react*"]
       menores:
         update-types: [minor, patch]
     ignore:
@@ -13,6 +18,9 @@ updates:
         update-types: ["version-update:semver-major"]
       # Los tipos siguen a la versión mínima de Node de package.json.
       - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # Astro trae la suya: con otra mayor habría dos.
+      - dependency-name: vite
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /

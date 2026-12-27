@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     include: ['{src,pipeline,scripts}/**/*.test.{ts,tsx}'],
     setupFiles: './vitest.setup.ts',
+    // Hay búsquedas por todo el catálogo: en una máquina cargada pasan de los 5 s por defecto.
+    testTimeout: 20_000,
     coverage: {
       include: ['{src,pipeline}/**/*.{ts,tsx}', 'scripts/next-version.ts'],
       // Los puntos de entrada solo encadenan módulos que sí tienen tests.

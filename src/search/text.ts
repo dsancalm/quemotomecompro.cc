@@ -146,6 +146,20 @@ export function normalize(text: string): string {
   );
 }
 
+/** Un giro y aquello por lo que se cambia. */
+export type Rewrite = [RegExp, string | ((...match: string[]) => string)];
+
+/** Aplica los cambios uno tras otro: cada uno lee lo que han dejado los anteriores. */
+export const rewrite = (text: string, rules: Rewrite[]) =>
+  rules.reduce(
+    (rest, [pattern, replacement]) =>
+      // `replace` tiene una firma para cada tipo.
+      typeof replacement === 'string'
+        ? rest.replace(pattern, replacement)
+        : rest.replace(pattern, replacement),
+    text,
+  );
+
 /** Trozos de letras o de cifras: "MT-07" y "mt7" dan ["mt", "7"]. */
 export function atoms(text: string): string[] {
   const parts = normalize(text).match(/[a-z]+|\d+/g) ?? [];

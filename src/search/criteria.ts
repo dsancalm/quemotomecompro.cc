@@ -245,7 +245,13 @@ export const ridableWith = (
   weight: 2,
   score: (bike) => {
     const needed = licenceFor(bike);
-    if (!needed) return exceeds(bike.specs, licence) ? 0 : undefined;
+    if (!needed) {
+      if (exceeds(bike.specs, licence)) return 0;
+      // Aunque falte la potencia, ninguna scooter de 50 pasa de los 11 kW del A1.
+      const isSmall =
+        bike.category === 'scooter' && (bike.specs.displacementCc ?? 125) <= 50;
+      return licence === 'A1' && isSmall ? 1 : undefined;
+    }
     if (LICENCES.indexOf(needed) <= LICENCES.indexOf(licence)) return 1;
     return licence === 'A2' && canBeRestricted(bike) ? 0.5 : 0;
   },

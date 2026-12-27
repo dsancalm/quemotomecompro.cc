@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import photos from '../../catalog/photos.json';
 import { catalog, isSharedPhoto } from '.';
 import cutouts from './cutouts.json';
 
@@ -8,6 +9,22 @@ it('avisa de toda foto repetida, aunque esté guardada con dos nombres', () => {
     .filter(([source, bikes]) => source && bikes.length > 1)
     .flatMap(([, bikes]) => bikes)
     .filter((bike) => !isSharedPhoto(bike));
+  expect(silent.map(({ id }) => id)).toEqual([]);
+});
+
+// La S 1000 RR de 2019 salía con una foto de 2014 sin decirlo.
+it('avisa de la foto del modelo que puede ser de otra generación', () => {
+  const silent = [
+    ...Map.groupBy(catalog, ({ brand, model }) => `${brand} ${model}`).values(),
+  ]
+    .filter((versions) => versions.length > 1)
+    .flat()
+    .filter(
+      (bike) =>
+        bike.photo &&
+        !(photos as Record<string, unknown>)[bike.id] &&
+        !isSharedPhoto(bike),
+    );
   expect(silent.map(({ id }) => id)).toEqual([]);
 });
 

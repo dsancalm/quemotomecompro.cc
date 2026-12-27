@@ -1,5 +1,5 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { fullName, yearRange } from './bikes';
 import { MAX_COMPARED } from './compare';
 import { isFiller } from './filler';
 import {
@@ -295,6 +295,8 @@ const MISSING_MODEL =
 export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const found = noMentions();
   const names = text
+    // En "Z900, de 2019" el año es de la que ya se ha citado; en "R1 de 1998, de 2004", de otra.
+    .replace(/(?<![12]\d{3}) ?, ?(?=de (?:19|20)\d\d\b)/g, ' ')
     .replace(/\b(?:compar[a-z]*|diferencias?)\b/g, '|')
     .replace(MEASURES, (words) => {
       found.rest.push(words);

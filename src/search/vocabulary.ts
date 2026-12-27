@@ -47,6 +47,11 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
+/** La única pista del catálogo: las scooters no llevan marchas. */
+export const automatic = suits('Automática (solo sé que lo son los scooters)', {
+  scooter: 1,
+});
+
 export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
 
 type Rule = [pattern: string, criteria: Criterion[]];
@@ -168,7 +173,6 @@ export const RULES: Rule[] = [
     '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|(?<=\\b\\d{3} )marchas\\b|\\bcambio manual\\b',
     [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
   ],
-  ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
     '\\b(?:monocilindric[ao]s?|(?:un|1|solo) cilindro)\\b',
     [equals('cylinders', 1, 'Un cilindro')],
@@ -263,7 +267,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bmas nuevecit[ao]\\b|\\b(?:menos|no tan) (?:viej|antigu)[ao]s?\\b|\\bactual(?:es)?\\b',
+    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bmas nuevecit[ao]\\b|\\b(?:menos|no tan) (?:viej|antigu)[ao]s?\\b|(?<!\\bmi (?:[a-z]+ )?)\\bactual(?:es)?\\b',
     [
       {
         ...madeBetween(
@@ -316,7 +320,7 @@ export const RULES: Rule[] = [
   ],
   [
     '\\b(?:cambio |embrague )?automatic[ao]s?\\b(?: dct)?|\\bdct\\b|\\bsin marchas\\b',
-    [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
+    [automatic],
   ],
   [
     '\\bviaj[a-z]*\\b(?: largos?\\b)?|\\bescapad[a-z]*\\b|\\brutera?s?\\b|\\brutear\\b|\\btrayectos largos\\b|\\bhacer (?:muchos )?(?:kilometros|kms?)\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',
@@ -411,7 +415,10 @@ export const UNSUPPORTED: [string, string][] = [
   // Lo pone `clarify` en lugar de "salvo que sea eléctrica".
   ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
-  ['\\binfantil(?:es)?\\b', 'la edad (con menos de 15 años no hay carnet)'],
+  [
+    '\\binfantil(?:es)?\\b|\\bpara una? (?:nin|cri)[oa]\\b(?= *(?:$|[,.;|]))',
+    'la edad (con menos de 15 años no hay carnet)',
+  ],
   // Lo pone `rephrase` en lugar de "como la mt07".
   ['\\bparecido\\b', 'el parecido con otra moto'],
   // Lo pone `rephrase` en lugar de "peso 80 kg".
@@ -456,6 +463,7 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bequipaje\\b|\\balforjas?\\b|\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol (?:de )?(?:crucero|traccion)\\b|\\bquick ?shifter\\b|\\bpunos calefactables\\b',
     'el equipamiento',
   ],
+  ['\\babs\\b', 'el ABS'],
   [
     '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
     'el precio de segunda mano',

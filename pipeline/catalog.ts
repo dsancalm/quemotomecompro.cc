@@ -24,6 +24,8 @@ const engineGap = (a: Bike, b: Bike) => {
 interface Options {
   /** Retira las motos que ya no salen en ninguna fuente. */
   allowRemovals?: boolean;
+  /** Direcciones que la web cita a mano: al unir dos generaciones, queda la suya. */
+  pinned?: string[];
 }
 
 /**
@@ -35,7 +37,7 @@ interface Options {
 export function keepPublished(
   bikes: Bike[],
   published: Bike[],
-  { allowRemovals = false }: Options = {},
+  { allowRemovals = false, pinned = [] }: Options = {},
 ): Bike[] {
   const current = Map.groupBy(bikes, ({ brand, model }) =>
     modelKey(brand, model),
@@ -48,30 +50,35 @@ export function keepPublished(
   };
   const ids = new Map<Bike, string>();
   const missing: Bike[] = [];
-  const merged: Bike[] = [];
+  const merged: string[] = [];
   const sameId = (old: Bike) => (bike: Bike) => bike.id === old.id;
+  const isPinned = ({ id }: Bike) => pinned.includes(id);
   // Primero las que no cambian: ninguna otra debe quedarse con su dirección.
-  const isUnchanged = (old: Bike) =>
-    current.get(keyOf(old))?.some(sameId(old)) ? 0 : 1;
-  for (const old of published.toSorted(
-    (a, b) => isUnchanged(a) - isUnchanged(b),
-  )) {
+  const turnOf = (old: Bike) => {
+    if (current.get(keyOf(old))?.some(sameId(old))) return 0;
+    return isPinned(old) ? 1 : 2;
+  };
+  for (const old of published.toSorted((a, b) => turnOf(a) - turnOf(b))) {
     const same = (current.get(keyOf(old)) ?? []).filter((bike) =>
       isSameBike(old, bike),
     );
-    const [heir] = same
-      .filter((bike) => !ids.has(bike))
-      .sort(
-        (a, b) =>
-          engineGap(old, a) - engineGap(old, b) ||
-          Number(sameId(old)(b)) - Number(sameId(old)(a)),
-      );
-    if (heir) ids.set(heir, old.id);
-    else (same.length ? merged : missing).push(old);
+    const free = same.filter((bike) => !ids.has(bike));
+    // Si su generación se ha unido a otra que ya tiene dirección, gana la citada.
+    const [heir] = (!free.length && isPinned(old) ? same : free).sort(
+      (a, b) =>
+        engineGap(old, a) - engineGap(old, b) ||
+        Number(sameId(old)(b)) - Number(sameId(old)(a)),
+    );
+    if (heir) {
+      const displaced = ids.get(heir);
+      if (displaced) merged.push(displaced);
+      ids.set(heir, old.id);
+    } else if (same.length) merged.push(old.id);
+    else missing.push(old);
   }
   if (merged.length)
     console.warn(
-      `Unidas a otra generación, su dirección desaparece: ${merged.map(({ id }) => id).join(', ')}`,
+      `Unidas a otra generación, su dirección desaparece: ${merged.join(', ')}`,
     );
   if (missing.length)
     console.warn(

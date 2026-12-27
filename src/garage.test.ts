@@ -89,7 +89,12 @@ it('la que se quita de una comparativa sale también de la barra', () => {
 it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => {
   button('MT-07').click();
   button('MT-07').ariaPressed = 'false';
-  dispatchEvent(new Event('pageshow'));
+  const show = (persisted: boolean) =>
+    dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
+  // Al cargar ya está dibujada: repetirlo pediría el catálogo dos veces.
+  show(false);
+  expect(button('MT-07').ariaPressed).toBe('false');
+  show(true);
   expect(button('MT-07').ariaPressed).toBe('true');
   localStorage.setItem('garage', '{no es JSON');
   dispatchEvent(new Event('storage'));

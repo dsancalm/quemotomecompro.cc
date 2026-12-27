@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { testBikes } from './testBikes';
-import { like, matching, modelsFor, recommend } from './testSearch';
+import { compare, like, matching, modelsFor, recommend } from './testSearch';
 
 describe('recomendar', () => {
   it('ejemplo del encargo: 500cc, consumo muy bajo y ciudad', () => {
@@ -44,7 +44,6 @@ describe('recomendar', () => {
     ['permiso b', 'YZF-R125', 'YZF-R1'],
     ['carnet a1', 'SH125AD', 'CB500F'],
     ['ciclomotor', 'Primavera 50', 'SH125AD'],
-    ['con abs', 'CB650R', 'V-Strom 650'],
     ['monocilindrica', '690 SMC R', 'MT-07'],
     ['bicilindrica', 'MT-07', '690 SMC R'],
     ['cuatro cilindros', 'YZF-R1', 'MT-07'],
@@ -220,6 +219,18 @@ describe('recomendar', () => {
         bike: { model: 'SR 50' },
         misses: ['Sin dato: Carnet AM, por la edad'],
       },
+    ]);
+  });
+
+  it('con el carnet de coche se lleva cualquier scooter de 50, aunque falte su potencia', () => {
+    const specs = { displacementCc: 49 };
+    const { candidates } = recommend('moto de 50 con carnet de coche', [
+      like('Aprilia', 'SR 50', { category: 'scooter', specs }),
+      like('Derbi', 'Senda', { category: 'enduro', specs }),
+    ]);
+    expect(candidates).toMatchObject([
+      { bike: { model: 'SR 50' }, misses: [] },
+      { bike: { model: 'Senda' }, misses: [expect.stringMatching('Carnet')] },
     ]);
   });
 
@@ -519,19 +530,6 @@ describe('recomendar', () => {
     },
   );
 
-  it('si ninguna ficha trae el dato, lo dice una vez y no en cada moto', () => {
-    const catalog = testBikes.map(({ specs: { abs, ...specs }, ...bike }) => ({
-      ...bike,
-      specs,
-    }));
-    const { candidates, summary } = recommend('naked con abs', catalog);
-    expect(candidates.length).toBeGreaterThan(1);
-    expect(candidates.flatMap(({ misses }) => misses)).toEqual([]);
-    expect(summary.join(' ')).toContain(
-      'No puedo tener en cuenta «Con ABS»: el catálogo no lo recoge.',
-    );
-  });
-
   it('sin saber a qué moto se parece, lo dice', () => {
     expect(
       recommend('una naked como la de mi hermano').summary.join(' '),
@@ -541,6 +539,9 @@ describe('recomendar', () => {
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
       'No puedo tener en cuenta la fiabilidad',
+    );
+    expect(recommend('naked con abs').summary.join(' ')).toContain(
+      'No puedo tener en cuenta el ABS: el catálogo no lo recoge.',
     );
     expect(recommend('una moto cómoda')).toMatchObject({
       candidates: [],
@@ -657,5 +658,109 @@ describe('recomendar', () => {
     expect(summary.join(' ')).toContain(
       '«La de más par» es entre las que tienen el dato: falta en 1 de 2.',
     );
+  });
+  it('la más vendida cuenta todas las generaciones, como en la portada', () => {
+    const catalog = [
+      like('Yamaha', 'NMAX 125', { yearTo: 2026, registrations: 30_000 }),
+      like('Honda', 'PCX125', { yearTo: 2020, registrations: 16_000 }),
+      like('Honda', 'PCX125', { yearTo: 2026, registrations: 24_000 }),
+    ];
+    expect(modelsFor('la moto mas vendida', catalog)[0]).toBe('PCX125');
+    const { summary } = compare(
+      'cual es mas vendida la nmax o la pcx',
+      catalog,
+    );
+    expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
+  });
+
+  it('de un modelo, la generación más vendida', () => {
+    const catalog = [
+      like('Yamaha', 'MT-09', { yearFrom: 2013, registrations: 839 }),
+      like('Yamaha', 'MT-09', { yearFrom: 2021, registrations: 5971 }),
+    ];
+    expect(
+      recommend('la mt-09 más vendida', catalog).candidates[0]?.bike,
+    ).toMatchObject({ yearFrom: 2021, registrations: 5971 });
+  });
+
+  it('entre dos generaciones, la más vendida es la suya y no la del modelo', () => {
+    const catalog = [
+      like('Yamaha', 'YZF-R1', {
+        yearFrom: 1998,
+        yearTo: 2003,
+        registrations: 300,
+      }),
+      like('Yamaha', 'YZF-R1', {
+        yearFrom: 2015,
+        yearTo: 2025,
+        registrations: 9000,
+      }),
+    ];
+    expect(
+      compare('yamaha r1 1998 vs yamaha r1 2015 cual es mas vendida', catalog)
+        .summary[1],
+    ).toMatch(/encaja mejor la Yamaha YZF-R1 de 2015/);
+  });
+
+  it('no da por automática una que no es scooter', () => {
+    for (const query of ['automática que no sea scooter', 'naked automática']) {
+      const { criteria, summary } = recommend(query);
+      expect(criteria.join()).not.toContain('Automática');
+      expect(summary.join(' ')).toContain('en cuenta el cambio automático');
+    }
+    expect(recommend('scooter automático').criteria.join()).toContain(
+      'Automática',
+    );
+  });
+
+  it('la marca que solo sirve de ejemplo no es la que se busca', () => {
+    for (const query of [
+      'clásica tipo Kawasaki pero más barata',
+      'clásica estilo Kawasaki pero de otra marca',
+    ])
+      expect(recommend(query).criteria).toContain('Que no sea Kawasaki');
+  });
+
+  it('dice que no sabe cuál se rompe menos', () => {
+    expect(recommend('una moto que no se rompa nunca').summary[0]).toContain(
+      'la fiabilidad',
+    );
+  });
+
+  it.each([
+    ['naked con garantía de 3 años mínimo', 'naked'],
+    ['naked con garantía oficial de 3 años o más', 'naked'],
+    ['tengo el a2 con 2 años o más, busco trail', 'trail a2'],
+  ])('«%s»: esos años no son los de la moto', (query, same) => {
+    expect(recommend(query).criteria.toSorted()).toEqual(
+      recommend(same).criteria.toSorted(),
+    );
+  });
+
+  it('los años de la moto para un adulto no son los de quien la conduce', () => {
+    expect(
+      recommend('una honda para mi mujer que tenga 10 años').criteria,
+    ).toEqual(['Marca: Honda', 'Año 2016']);
+  });
+
+  it('un «no» sobre otra cosa no rechaza la moto, aunque falte la coma', () => {
+    expect(
+      recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
+    ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
+  });
+
+  it.each([
+    ['naked, tengo 10 años montando en moto', 'naked'],
+    ['tengo 12 años conduciendo coche y quiero una naked', 'naked'],
+  ])('«%s»: son años de experiencia, no la edad', (query, same) => {
+    expect(recommend(query).criteria).toEqual(recommend(same).criteria);
+  });
+
+  it('quien solo descarta las scooters de 125 puede querer una automática', () => {
+    expect(
+      recommend(
+        'moto automática, no quiero una scooter de 125',
+      ).criteria.join(),
+    ).toContain('Automática');
   });
 });

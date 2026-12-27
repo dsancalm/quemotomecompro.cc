@@ -395,6 +395,9 @@ function describeYears({ min, max }: Range): string {
   return min === max ? `Año ${min}` : `Años: ${min}-${max}`;
 }
 
+/** Lo que lee `readYears` pegado a lo que se rechaza: "de 2010 a 2015", "hasta 2021", "de los 90". */
+export const PERIOD = `(?:de )?(?:los |anos )+(?:19)?[789]0|(?:(?:del?|desde|hasta|antes de|anterior(?:es)? a|despues de|posterior(?:es)? a|entre) )?(?:el |ano )?${YEAR}(?: ?(?:al?|-|hasta|[oy]) ?(?:del? |el )?${YEAR}| o (?:mas|menos|anterior(?:es)?|posterior(?:es)?))?`;
+
 export function readYears(reader: Reader): Criterion[] {
   const years = reader.years();
   return years ? [madeBetween(years, describeYears(years))] : [];

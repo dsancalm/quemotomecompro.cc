@@ -26,6 +26,7 @@ import {
 } from './names';
 import {
   havingPower,
+  PERIOD,
   readBareNumbers,
   readQuantities,
   readRejectedNumbers,
@@ -38,10 +39,12 @@ import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import { normalize } from './text';
 import {
+  automatic,
   CATEGORY_WORDS,
   calm,
   LICENCE_RULES,
   RULES,
+  TYPE,
   UNSUPPORTED,
 } from './vocabulary';
 
@@ -68,7 +71,7 @@ export interface Request {
 }
 
 /** Lo que acota el tipo o la marca que se rechaza, si no sigue nada que lo cambie. */
-const QUALIFIER = `(?: (electric[ao]s?)| (?:(?:del?|con) )?(?:ano )?(\\d{2,4})(?: ?(?:cc|(cv|caballos)))?| (?:muy |tan |demasiado )?(?:potente|pesad[ao]|grande|pequen[ao]|car[ao]|barat[ao]|rapid[ao]|antigu[ao]|viej[ao]|nuev[ao]|modern[ao])s?)(?= *(?:$|[^a-z\\d ]|(?:y|o|ni|no|pero|para|que|quiero|busco)\\b))`;
+const QUALIFIER = `(?: (electric[ao]s?)| (${PERIOD})| (?:(?:del?|con) )?(?:ano )?(\\d{2,4})(?: ?(?:cc|(cv|caballos)))?| (?:muy |tan |demasiado )?(?:potente|pesad[ao]|grande|pequen[ao]|car[ao]|barat[ao]|rapid[ao]|antigu[ao]|viej[ao]|nuev[ao]|modern[ao])s?)(?= *(?:$|[^a-z\\d ]|(?:y|o|ni|no|pero|para|que|quiero|busco)\\b))`;
 
 /** "No quiero una Honda de 125" rechaza solo esas, y no pide una de 125. */
 function readRejectedKinds(
@@ -91,8 +94,14 @@ function readRejectedKinds(
       `((?<!\\bque no sean? )${words}${QUALIFIER})`,
     );
     if (!match) return [];
-    const [name = '', electric, number, power] = match.slice(match[1] ? 1 : 5);
+    const [name = '', electric, period, number, power] = match.slice(
+      match[1] ? 1 : 6,
+    );
     if (electric) return [isNotBoth(name, kind, isElectric)];
+    if (period)
+      return readYears(new Reader(period)).map((years) =>
+        isNotBoth(name, kind, years),
+      );
     return [
       number
         ? isNotBoth(
@@ -143,6 +152,9 @@ function readRules(reader: Reader) {
 /** Un número corto tras el nombre es parte de él, salvo que cuente algo. */
 const OTHER_NUMBER = /^\d\d?\b(?! ?(?:plazas|cilindros|velocidades|marchas)\b)/;
 
+/** Los años del modelo que se rechaza: "no quiero una Z900 de 2021". */
+const ITS_YEARS = new RegExp(`^ (?:${PERIOD})\\b(?! ?(?:€|eur|cc))`);
+
 /** El nombre va justo detrás de otro que se rechaza: "no me gustan la MT-07 y la Z900". */
 const SAME_LIST = /\|(?: (?:y|o|ni))?(?: (?:las?|una?))?$/;
 
@@ -169,18 +181,21 @@ function readRejectedModels(
       !OTHER_NUMBER.test(after) &&
       (isRejected(lead) || isRejectedHere || (isList && SAME_LIST.test(lead)));
     if (isUnwanted) {
-      const bikes = brand
-        ? model.bikes.filter(isOfBrands([brand]))
-        : model.bikes;
-      criteria.push(isNotNamed(name, bikes));
+      const [dated = ''] = ITS_YEARS.exec(pending.slice(end)) ?? [];
+      const [years] = readYears(new Reader(dated));
+      const bikes = model.bikes.filter(
+        (bike) =>
+          (!brand || isOfBrands([brand])(bike)) && years?.score(bike) !== 0,
+      );
+      criteria.push(isNotNamed(`${name}${dated}`, bikes));
       // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
       const no = isRejectedHere
         ? /^[^a-z]*no\b(?:(?! (?:y|pero|asi que)\b)[^,.;|])*/.exec(
             pending.slice(end),
           )
         : undefined;
-      const to = end + (no?.[0].length ?? 0);
-      unwanted.push([brand ? lead.length : start, to]);
+      const until = end + (no?.[0] ?? dated).length;
+      unwanted.push([brand ? lead.length : start, until]);
     }
     pending =
       pending.slice(0, start) + '|'.repeat(end - start) + pending.slice(end);
@@ -375,7 +390,7 @@ function read(
 
 /** "Una scooter de 125 o una eléctrica": vale cualquiera de las dos. */
 const OR_ELECTRIC = (() => {
-  const other = `(?:de )?\\d+(?: ?cc)?|(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+  const other = `(?:de )?\\d+(?: ?cc)?|${TYPE}`;
   const electric = 'electric[ao]s?';
   return new RegExp(
     `\\b(?:${other}) o (?:una? )?(?:moto )?${electric}\\b|\\b${electric} o (?:una? )?(?:${other})\\b`,
@@ -462,6 +477,16 @@ function readAll(
         !(it === usesA2 && criteria.includes(calm)),
     ),
   );
+  // Sin scooters entre las que elegir, no se sabe cuál es automática.
+  if (
+    wanted.includes(automatic) &&
+    wanted.some(({ label }) =>
+      /^(?:Tipo: (?!.*scooter)|Que no sea [^«]*scooter)/.test(label),
+    )
+  ) {
+    wanted.splice(wanted.indexOf(automatic), 1);
+    unsupported.push('el cambio automático');
+  }
   const doubts = reader.doubts();
   const version = names.named && missingVersion(names.named);
   const labels = wanted.map(({ label }) => label);

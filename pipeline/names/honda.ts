@@ -6,7 +6,6 @@ export const honda: ModelRules = {
     [/^(ANC|FSH) ?125/, 'SH Mode 125', 'scooter'],
     [/^SH ?(125|150|300|350)(?!\d)/, 'SH$1i', 'scooter'],
     [/^JF ?09\b/, 'SH125i', 'scooter'],
-    [/^KF ?08\b/, 'SH150i', 'scooter'],
     [/^NSS ?(125|250|300|350|750)/, 'Forza $1', 'scooter'],
     [/^MF ?07\b/, 'Jazz 250', 'scooter'],
     [/^(?:X-?)?ADV ?750|^X-?ADV/, 'X-ADV 750', 'scooter'],

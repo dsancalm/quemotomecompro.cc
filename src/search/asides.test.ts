@@ -3,6 +3,8 @@ import { answer } from './answer';
 import { testBikes } from './testBikes';
 import { like, recommend } from './testSearch';
 
+const YEAR = new Date().getFullYear();
+
 const criteriaFor = (query: string) => recommend(query).criteria.toSorted();
 
 /** Cada frase pide lo mismo que la primera de su fila. */
@@ -661,12 +663,69 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
     );
   });
 
-  it('para un niño, primero las que menos pesan', () => {
+  // No se sabe si la conduce él o va detrás: se avisa, pero no se niega.
+  it('con un niño por medio, avisa del carnet y propone lo que se pide', () => {
     for (const query of [
-      'cross para mi hijo de 12 años',
-      'cross, chaval de 12 años',
+      'naked para mi hijo de 12 años',
+      'naked, chaval de 12 años',
+      'tengo un hijo de 8 años y busco una naked para mí',
+      'naked para mí, tengo un hijo que tiene 8 años',
+      'mi hijo de 14 años quiere una naked para ir al colegio',
+      'mi mujer quiere una naked, la suya tiene 10 años',
+      'naked con asiento infantil',
+      'naked, mi hijo tiene 8 años',
+    ]) {
+      const { candidates, criteria, summary } = recommend(query);
+      expect(candidates).not.toEqual([]);
+      expect(criteria).toContain('Tipo: naked');
+      expect(summary.join(' ')).toContain('con menos de 15 años no hay carnet');
+    }
+  });
+
+  it('el niño al que se lleva es un pasajero', () => {
+    expect(
+      recommend('naked para llevar a mi hijo de 8 años al colegio').criteria,
+    ).toContain('Llevar pasajero');
+  });
+
+  it('una moto para un niño no se queda sin propuestas', () => {
+    for (const query of [
+      'moto para mi hijo de 12 años',
+      'moto para bruno, que tiene 9 años',
+      'moto para dos, mi hija tiene 11 años',
+      'moto para llevar a mi hijo de 8 años',
     ])
-      expect(recommend(query).criteria).toContain('La más ligera');
+      expect(recommend(query).candidates).not.toEqual([]);
+  });
+
+  it('un hombre alto no es una Alto 125', () => {
+    const catalog = [like('Generic', 'Alto 125'), ...testBikes];
+    expect(
+      recommend('hombre alto de 50 años, naked', catalog).criteria.join(),
+    ).not.toContain('Año');
+  });
+
+  it('«que tenga 10 años» es la edad de la moto si no se habla de nadie', () => {
+    expect(criteriaFor('busco algo que tenga 10 años, naked')).toEqual(
+      criteriaFor(`naked del ${YEAR - 10}`),
+    );
+    expect(criteriaFor('naked que no tenga 10 años')).toEqual(
+      criteriaFor(`naked desde ${YEAR - 10}`),
+    );
+  });
+
+  it('en las naked va encogido: no se le propone una', () => {
+    const { criteria } = recommend('mido 1,95 y en las naked voy encogido');
+    expect(criteria).toContain('Que no sea naked');
+    expect(criteria).not.toContain('Tipo: naked');
+  });
+
+  it('con el A1 una moto puede parecer grande, pero no serlo', () => {
+    const { criteria, summary } = recommend(
+      'con el A1, que parezca una moto grande',
+    );
+    expect(criteria).toEqual(['Carnet A1']);
+    expect(summary.join(' ')).toContain('No he entendido «grande»');
   });
 
   it('como se escribe en el móvil', () => {
@@ -752,8 +811,6 @@ describe('de quien cuenta su caso', () => {
 });
 
 describe('la misma palabra no siempre dice lo mismo', () => {
-  const YEAR = new Date().getFullYear();
-
   it('la X que cierra el nombre de una moto no la compara con lo que sigue', () => {
     const catalog = [...testBikes, like('Honda', 'NC750X', { yearTo: 2026 })];
     for (const [query, wanted] of [
@@ -782,12 +839,24 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     ])
       expect(criteriaFor(`una trail ${cruise}`)).toEqual(['Tipo: trail']);
     expect(criteriaFor('una crucero')).toEqual(['Tipo: custom']);
+    for (const query of [
+      'moto para ir a crucero de 120',
+      'moto para mantener un crucero de 120 km/h',
+      'moto que mantenga 120 de crucero',
+    ])
+      expect(criteriaFor(query)).toEqual(criteriaFor('moto para autovia'));
   });
 
   it('los años son de la moto si se nombran justo después', () => {
     for (const query of [
       'z900 que tenga 5 años',
       'yamaha pequeña que tenga 5 años',
+      'z900 de 5 años',
+      'z900 con 5 años',
+      'vengo de una z650 de 9 años y quiero una z900 de 5 años',
+      'cambio mi moto por una naked de 5 años',
+      'cambio la z650 a una naked de 5 años',
+      'no quiero gastar mucho en una naked de 5 años',
       'scooter de 300 que tenga 5 años',
     ])
       expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
@@ -804,8 +873,65 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'moto para una niña de 30 kilos que tiene 8 años',
       'tengo una hija, tiene 12 años, busco moto para ella',
       'tengo una hija que tiene 14 años y quiere una moto',
+      'moto de cross para mi hijo pequeño de 8 años',
+      'mi primo de 11 años quiere una moto de cross',
+      'soy un chico de 14 años y quiero una 50',
+      'mi sobrino tiene 9 años y quiero regalarle una moto de cross',
+      'mis hijos tienen 9 años y quieren una moto de cross',
     ])
-      expect(criteriaFor(query)).toEqual(['La más ligera']);
+      expect(recommend(query).summary.join()).toContain('menos de 15 años');
+  });
+
+  it('la edad de quien va detrás o de quien ya es mayor no cambia lo que se pide', () => {
+    for (const query of [
+      'mi hijo tiene 6 años y necesito una scooter para llevarle al cole',
+      'soy una mujer de 45 años, busco una scooter',
+      'una scooter para una chica de 25 años',
+      'una scooter para una pareja de 50 años',
+    ]) {
+      const { criteria } = recommend(query);
+      expect(criteria).toContain('Tipo: scooter');
+      expect(criteria.join()).not.toContain('Año');
+    }
+    expect(criteriaFor('naked para mi mujer que tenga 18 años')).toContain(
+      'Carnet A2, por la edad',
+    );
+  });
+
+  it('«mi moto actual» no pide una moto actual', () => {
+    expect(criteriaFor('mi moto actual gasta mucho, una naked')).toEqual(
+      criteriaFor('mi moto gasta mucho, una naked'),
+    );
+  });
+
+  it('«5 años o más» pide las de antes, y no las de después', () => {
+    for (const query of [
+      'z900 que tenga 5 años mínimo',
+      'z900 de 5 años o más',
+      'naked de 5 años o más',
+      'naked con 5 años como mínimo',
+    ])
+      expect(criteriaFor(query)).toContain(`Hasta ${YEAR - 5}`);
+    // Rechazarlas pide las de después, y no solo las que se rechazan.
+    expect(criteriaFor('no quiero una moto de 5 años o más')).toEqual([
+      `Desde ${YEAR - 5}`,
+    ]);
+  });
+
+  it('rechazar una moto por su edad no pide las de ese año', () => {
+    expect(criteriaFor('no quiero una yamaha que tenga 5 años')).toEqual([
+      `Que no sea «yamaha de ${YEAR - 5}»`,
+    ]);
+    expect(criteriaFor('no quiero una z900 de 5 años')).toEqual([
+      `Que no sea «z900 de ${YEAR - 5}»`,
+    ]);
+    expect(criteriaFor('no me gusta la z900 de 2017 a 2019')).toEqual([
+      'Que no sea «z900 de 2017 a 2019»',
+    ]);
+    expect(criteriaFor('naked que no sea la z900 de 2021')).toEqual([
+      'Que no sea «z900 de 2021»',
+      'Tipo: naked',
+    ]);
   });
 
   it('un límite de años no se toma por el año exacto', () => {
@@ -828,7 +954,12 @@ describe('la misma palabra no siempre dice lo mismo', () => {
         'tengo una z900, tiene 9 años, quiero una trail',
         'tengo una z900, quiero una trail',
       ],
+      ['tengo una moto que tiene 10 años, quiero una naked', 'una naked'],
+      ['tengo una naked de 10 años, quiero una trail', 'quiero una trail'],
       ['vengo de una z900 de 10 años, quiero una trail', 'quiero una trail'],
+      ['tengo z900 de 8 años, busco una trail', 'busco una trail'],
+      ['moto hasta 3000 euros de 40 años', 'moto hasta 3000 euros'],
+      ['moto para mujer de 50 cc de 40 años', 'moto para mujer de 50 cc'],
       ['z900 con 3 años de licencia', 'z900'],
       ['moto para mujer de 160 cm de 35 años', 'moto para mujer de 160 cm'],
     ] as const)
@@ -850,6 +981,10 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(criteriaFor('scooter hasta 1900')).toEqual(
       criteriaFor('scooter hasta 1900 euros'),
     );
+    for (const query of ['scooter que no pase de 1900', 'scooter, tengo 1900'])
+      expect(criteriaFor(query)).toEqual(
+        criteriaFor('scooter hasta 1900 euros'),
+      );
     expect(criteriaFor('scooter hasta 1900 de cilindrada')).toEqual(
       criteriaFor('scooter hasta 1900 cc'),
     );
@@ -862,6 +997,17 @@ it('pide lo mismo dicho de otra forma', () => {
   const same: [string, string][] = [
     ['trail que no sea mas cara de 10000', 'trail de 10000 euros como mucho'],
     ['trail con bastante par', 'trail con mucho par'],
+    ['naked de 125 sin carnet nuevo', 'naked de 125'],
+    ['tengo carnet nuevo y quiero una naked', 'quiero una naked'],
+    ['naked con 5 años de antigüedad máximo', 'naked de 5 años máximo'],
+    ['fiable y que no me deje tirado para viajar', 'fiable para viajar'],
+    ['para hacer 500 km del tiron', 'para viajar'],
+    ['naked, baja y barata', 'naked baja y barata'],
+    ['naked de precio minimo 5000 euros', 'naked de mas de 5000 euros'],
+    [
+      'tengo una z650 y quiero dar un salto, con mas potencia',
+      'tengo una z650 y quiero mas potencia',
+    ],
     ['algo parecido a una vespa', 'un scooter'],
     ['una naked, puede ser scooter o no', 'una naked'],
     ['clasica, aire', 'clasica refrigerada por aire'],
@@ -876,6 +1022,12 @@ it('pide lo mismo dicho de otra forma', () => {
   ];
   for (const [query, plain] of same)
     expect(recommend(query).criteria, query).toEqual(recommend(plain).criteria);
+});
+
+it('no toma «evitar atascos» por un rechazo', () => {
+  expect(
+    recommend('scooter para evitar atascos').summary.join(' '),
+  ).not.toMatch(/«no»|«Ciudad»: compruébalo/);
 });
 
 it('dice que «divertida» no se puede medir', () => {

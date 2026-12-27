@@ -101,6 +101,28 @@ describe('keepPublished', () => {
     expect(keepPublished([recent], [late, early])).toEqual([recent]);
   });
 
+  // Sin esto, unir dos generaciones dejaba la portada sin su moto y paraba la actualización.
+  it('al unir dos generaciones queda la dirección que la web cita a mano', () => {
+    const [early, late] = [
+      { ...recent, yearTo: 2016 },
+      { ...recent, id: 'honda-b-2017', yearFrom: 2017 },
+    ];
+    expect(
+      keepPublished([recent], [early, late], { pinned: [late.id] }),
+    ).toEqual([{ ...recent, id: late.id }]);
+  });
+
+  it('una dirección citada cuyo primer año se mueve no le quita la suya a la generación vecina', () => {
+    const [early, late] = [
+      { ...recent, yearTo: 2017 },
+      { ...recent, id: 'honda-b-2017', yearFrom: 2017 },
+    ];
+    const moved = { ...late, id: 'honda-b-2018', yearFrom: 2018 };
+    expect(
+      keepPublished([early, moved], [early, late], { pinned: [late.id] }),
+    ).toEqual([early, { ...moved, id: late.id }]);
+  });
+
   it('una regla nueva renombra la moto sin cambiar su dirección', () => {
     const before = { ...recent, id: 'honda-ww125a-2015', model: 'WW125A' };
     const after = { ...recent, id: 'honda-pcx125-2015', model: 'PCX125' };

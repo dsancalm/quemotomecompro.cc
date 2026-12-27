@@ -9,17 +9,20 @@ export const brandSlug = (brand: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-/** Años y cilindrada: lo que distingue dos fichas del mismo modelo. */
-export function versionOf({
+export const fullName = ({ brand, model }: Pick<Bike, 'brand' | 'model'>) =>
+  `${brand} ${model}`;
+
+export const yearRange = ({
   yearFrom,
   yearTo,
-  specs,
-}: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>): string {
-  const years = yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
-  return [years, formatSpec('displacementCc', specs)]
+}: Pick<Bike, 'yearFrom' | 'yearTo'>) =>
+  yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
+
+/** Años y cilindrada: lo que distingue dos fichas del mismo modelo. */
+export const versionOf = (bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>) =>
+  [yearRange(bike), formatSpec('displacementCc', bike.specs)]
     .filter(Boolean)
     .join(', ');
-}
 
 /** Título de la obra, que las licencias CC anteriores a la 4.0 piden citar. */
 export const photoTitle = (sourceUrl: string) =>

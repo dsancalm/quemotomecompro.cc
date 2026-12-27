@@ -1,6 +1,7 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatSpec, type NumericSpec, specLabel } from '~/catalog/specs';
-import { fullName, withEstimates, yearRange } from './bikes';
+import { withEstimates } from './bikes';
 import { interpret } from './interpret';
 import { joinExactName } from './names';
 import { type Recommendation, recommend } from './recommend';

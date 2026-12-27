@@ -172,6 +172,25 @@ describe('Finder', () => {
     expect(reasons.textContent).not.toContain('En conjunto');
   });
 
+  // En grande, lo que incumple cada moto ocupaba once líneas y escondía la respuesta.
+  it.each([
+    ['con dos motos', 'z900 vs cb650r'],
+    ['con cuatro', 'z900 vs cb650r vs mt07 vs v-strom 650'],
+  ])(
+    '%s, el titular responde y lo que no cumplen va al lado',
+    async (_, bikes) => {
+      start(async () => Response.json(toColumns(testBikes)));
+      search(`${bikes} con carnet A2`);
+      await screen.findByRole('table');
+      expect(document.querySelector('.verdict')?.textContent).toMatch(
+        /^Para «Carnet A2» [^:]+\.$/,
+      );
+      const misses = screen.getByText(/No cumple: Carnet A2/);
+      expect(misses.className).toBe('');
+      expect(misses.closest('details')).toBeNull();
+    },
+  );
+
   it('el título distingue dos generaciones del mismo modelo', async () => {
     history.replaceState(
       null,

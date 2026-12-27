@@ -8,6 +8,13 @@ describe('comparar', () => {
   const compared = (query: string) =>
     compare(query).bikes.map(({ model }) => model);
 
+  it('el año tras una coma no es otra moto', () => {
+    expect(recommend('z900, de 2019').criteria).toEqual([
+      'Modelo: «z900»',
+      'Año 2019',
+    ]);
+  });
+
   it.each([
     'z900 vs cb650r',
     'Z900 vs. CB650R',
@@ -674,15 +681,76 @@ describe('comparar', () => {
     ).toContain('encaja mejor la Honda BBB300.');
   });
 
-  it('no elige por una diferencia que la tabla da por empate', () => {
+  // La web pone esta frase de titular, sin lo que no cumple al lado.
+  it('en conjunto, la que incumple algo se acerca más, no encaja mejor', () => {
+    const overall = (wish: string) =>
+      compare(`z900 vs cb650r, ${wish}`).summary.join(' ');
+    expect(overall('de menos de 150 kg y mas de 200 cv')).toContain(
+      'En conjunto, se acerca más la Kawasaki Z900.',
+    );
+    expect(overall('que pese poco y con mas de 100 cv')).toContain(
+      'En conjunto, encaja mejor la Kawasaki Z900.',
+    );
+  });
+
+  it('avisa de que gana por poco si la tabla lo da por empate', () => {
     const catalog = [200, 199].map((weightKg, i) =>
       like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
     );
     expect(
       compare('prueba 1 vs prueba 2, la mas ligera', catalog).summary.join(' '),
     ).toContain(
-      'Para «La más ligera» no hay una que destaque: por poco, la Honda Prueba 2.',
+      'Para «La más ligera» encaja mejor, por poco, la Honda Prueba 2.',
     );
+  });
+
+  it('«¿cuál pesa menos?» nombra la de la cifra menor, y a las dos si es la misma', () => {
+    const three = (weights: number[]) =>
+      weights.map((weightKg, i) =>
+        like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
+      );
+    const lightest = (weights: number[]) =>
+      compare(
+        'prueba 1, prueba 2 y prueba 3 ¿cuál pesa menos?',
+        three(weights),
+      ).summary.join(' ');
+    expect(lightest([184, 187, 197])).toContain('por poco, la Honda Prueba 1.');
+    expect(lightest([184, 184, 197])).toContain(
+      'encajan mejor la Honda Prueba 1 y la Honda Prueba 2.',
+    );
+  });
+
+  it('las que se están mirando se comparan aunque sean tres', () => {
+    for (const lead of [
+      'dudo entre',
+      'estoy mirando',
+      'me gustan',
+      'me han ofrecido',
+    ])
+      expect(
+        compare(`${lead} la mt-07, la z900 y la cb650r, quiero viajar`).bikes,
+      ).toHaveLength(3);
+    // Con una pega no se comparan: se busca otra.
+    for (const query of [
+      'estoy mirando la mt-07 pero me duele la espalda, busco una trail',
+      'me han ofrecido la mt-07 y la z900 pero ninguna me convence, busco una trail',
+      'me han ofrecido la mt-07 y la z900 pero son viejas, quiero una trail',
+      'me gustan la mt-07 y la z900 pero son muy potentes, busco una trail',
+      'me han ofrecido la mt-07 y la z900, pero quiero una trail',
+    ])
+      expect(recommend(query).criteria).toEqual(
+        expect.arrayContaining([
+          'Tipo: trail',
+          expect.stringMatching(/^Que no sea «/),
+        ]),
+      );
+  });
+
+  it('dos años de la misma moto no son una comparativa', () => {
+    expect(recommend('mt07, de 2018 o 2019').criteria).toEqual([
+      'Modelo: «mt07»',
+      'Años: 2018-2019',
+    ]);
   });
 
   it('con dos superlativos dice cuál gana en cada uno', () => {
@@ -950,5 +1018,33 @@ describe('comparar', () => {
       catalog,
     );
     expect(summary.join(' ')).toContain('No tengo la versión DE');
+  });
+
+  it.each([
+    'no me gustan la mt-07 y la z650 pero me encantan la z900 y la cb650r',
+    'no me gustan la mt-07 y la z650 y quiero la z900 y la cb650r',
+  ])('«%s»: compara las que gustan', (query) => {
+    expect(compare(query).bikes.map(({ model }) => model)).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('el año tras la coma es de su moto, y de otra si ya tenía uno', () => {
+    const r1 = (yearFrom: number, yearTo: number) =>
+      like('Yamaha', 'YZF-R1', { yearFrom, yearTo });
+    const catalog = [
+      r1(1998, 2003),
+      r1(2004, 2014),
+      r1(2015, 2025),
+      like('Honda', 'CBR600RR', { yearFrom: 2003, yearTo: 2006 }),
+      like('Honda', 'CBR600RR', { yearFrom: 2007, yearTo: 2016 }),
+    ];
+    const years = (query: string) =>
+      compare(query, catalog).bikes.map(({ yearFrom }) => yearFrom);
+    expect(years('compara la r1 de 1998, de 2004 y de 2015')).toEqual([
+      1998, 2004, 2015,
+    ]);
+    expect(years('r1, de 2016 vs cbr600rr, de 2004')).toEqual([2015, 2003]);
   });
 });

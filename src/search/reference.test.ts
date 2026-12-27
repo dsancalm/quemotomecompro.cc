@@ -67,6 +67,28 @@ describe('con otra moto como medida', () => {
     );
   });
 
+  it('«dar el salto desde una X» dice cuál se tiene, y no cuál se busca', () => {
+    for (const query of [
+      'dar el salto desde una mt07',
+      'dar el salto desde una 390 duke',
+    ])
+      expect(criteriaFor(query)).toEqual([
+        expect.stringMatching(
+          /^Más potente que la (?:Yamaha MT-07|KTM 390 Duke)/,
+        ),
+        expect.stringMatching(/^Que no sea «/),
+      ]);
+    expect(answer('dar el salto de la mt07 a la z900', testBikes).kind).toBe(
+      'comparison',
+    );
+  });
+
+  it('la scooter de 125 de la que se viene no fija la cilindrada', () => {
+    expect(
+      criteriaFor('vengo de scooter de 125 y quiero una naked para el a2'),
+    ).toEqual(criteriaFor('naked para el a2'));
+  });
+
   it('con el A2 se mantiene el tamaño de la que se cita', () => {
     expect(criteriaFor('naked con el a2, tipo mt07')).toContainEqual(
       expect.stringContaining('Cilindrada parecida a la de la Yamaha MT-07'),
@@ -429,5 +451,48 @@ describe('con otra moto como medida', () => {
       'Que no sea «z900»',
       'Tipo: trail',
     ]);
+  });
+
+  it('lo rechazado con sus años solo se descarta en esos años', () => {
+    const honda = (yearFrom: number, yearTo: number) =>
+      like('Honda', `De ${yearFrom}`, { yearFrom, yearTo });
+    const catalog = [honda(2005, 2008), honda(2011, 2013), honda(2019, 2026)];
+    const kept = (query: string) =>
+      recommend(query, catalog).candidates.map(({ bike }) => bike.yearFrom);
+    expect(kept('no quiero una honda de 2010 a 2015').toSorted()).toEqual([
+      2005, 2019,
+    ]);
+    expect(kept('no quiero una honda de 2015 en adelante').toSorted()).toEqual([
+      2005, 2011,
+    ]);
+  });
+
+  it('«no quiero nada de 2015 en adelante» pide las de antes', () => {
+    expect(criteriaFor('naked que no sea de 2015 en adelante')).toEqual(
+      criteriaFor('naked hasta 2014'),
+    );
+    expect(criteriaFor('no quiero nada anterior a 2015')).toEqual(
+      criteriaFor('desde 2015'),
+    );
+    for (const limit of ['más', 'menos'])
+      expect(criteriaFor(`no quiero una bmw de 5 años o ${limit}`)).toEqual(
+        criteriaFor(`no quiero una bmw de ${limit} de 5 años`),
+      );
+  });
+
+  it('una lista de motos rechazadas las rechaza todas', () => {
+    for (const query of [
+      'naked que no sea la mt07, la z900 ni la cb650r',
+      'no me gustan la mt07, la z900 y la cb650r, naked',
+    ])
+      expect(criteriaFor(query).toSorted()).toEqual([
+        'Que no sea «cb650r»',
+        'Que no sea «mt07»',
+        'Que no sea «z900»',
+        'Tipo: naked',
+      ]);
+    expect(
+      criteriaFor('no me gustan la mt07 y la z900, la cb650r sí'),
+    ).toContain('Modelo: «cb650r»');
   });
 });

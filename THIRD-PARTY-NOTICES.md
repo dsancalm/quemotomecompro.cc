@@ -3,7 +3,7 @@
 Código y fuentes de terceros que se envían al navegador. Generado con `npm run notices`.
 Las fuentes de datos y los autores de las fotos figuran en cada ficha.
 
-## @astrojs/react@7.1.11
+## @astrojs/react-renderer@0.1.6
 
 - Licencia: MIT
 - Origen: <https://github.com/withastro/astro>

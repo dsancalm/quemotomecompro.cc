@@ -52,7 +52,6 @@ const SPECS: SpecFormat = {
   co2GKm: { label: 'CO₂ homologado', format: withUnit('g/km') },
   rangeKm: { label: 'Autonomía', format: withUnit('km') },
   topSpeedKmh: { label: 'Velocidad máxima', format: withUnit('km/h') },
-  abs: { label: 'ABS', format: (abs) => (abs ? 'Sí' : 'No') },
   priceEur: {
     label: 'Precio de tarifa en Países Bajos',
     format: withUnit('€'),
@@ -103,7 +102,6 @@ export const isInapplicable = (key: keyof Specs, fuel: Bike['fuel']) =>
 export const FUEL_NAMES: Record<Bike['fuel'], string> = {
   gasoline: 'gasolina',
   electric: 'eléctrica',
-  diesel: 'diésel',
 };
 
 export const SPEC_KEYS = Object.keys(SPECS) as (keyof Specs)[];

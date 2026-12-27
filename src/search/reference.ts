@@ -1,3 +1,4 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CV_PER_KW,
@@ -6,7 +7,7 @@ import {
   type NumericSpec,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, withEstimates, yearRange } from './bikes';
+import { withEstimates } from './bikes';
 import {
   type Criterion,
   isNoneOf,
@@ -30,7 +31,7 @@ import {
 } from './names';
 import { isRejected, isRejectedAfter } from './reader';
 import { normalize } from './text';
-import { TYPE as ANY_TYPE, CATEGORY_WORDS } from './vocabulary';
+import { CATEGORY_WORDS, TYPE } from './vocabulary';
 
 type Change = [
   spec: NumericSpec,
@@ -274,10 +275,6 @@ const BETTER_LOW: NumericSpec[] = [
   'priceEur',
 ];
 
-const TYPE = new RegExp(
-  `^(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})$`,
-);
-
 const LINK = '(?: (?:de|la|el|las|los|una?|mi|que))*';
 const LIKE =
   '(?:(?:algo|una?|moto|motos) )*(?:como|parecid[oa]s?|similar(?:es)?|alternativas?(?: (?<detail>(?!a\\b|de\\b)[a-z]+))?|(?:relevo|sustitut[ao])(?: para)?|sucesora?|tipo|(?:del? |en )?(?:estilo|plan|rollo))';
@@ -349,7 +346,7 @@ const OWN_THEN_WISH = /^(.*(?:^|[,.;|] ?|\b(?:y|pero|con) ))(?:con )?(mi|la) $/;
 export const ANNOYS =
   /^ (?:ya )?(?:se )?me (?!l[ao]s?\b|tiene\b|ha\b|han\b|gusta|encanta|mola|flipa|tienta|apasiona|enamora|pierde|chifla|llama|interesa|convence|atrae|tira|pone|vale|sirve|vendria|apetece|recomiend|ha gustado)[a-z]+\b/;
 const WISH = new RegExp(
-  `(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\\b|[,.;|]+ ?(?=(?:una? )?${ANY_TYPE}\\b)`,
+  `(?:[,.;|]| (?:y|pero|asi que|por eso))(?: (?:ahora|ya|me))* (?:quiero|quisiera|busco|necesito|gustaria|dame|algo|alguna|otra)\\b|[,.;|]+ ?(?=(?:una? )?${TYPE}\\b)`,
 );
 
 /** "Mi Z900 es una naked, busco una trail": lo que se cuenta de la que se tiene no se pide. */
@@ -422,7 +419,7 @@ export function readReference(
     named[0];
   if (!bike) return undefined;
   // "Estilo café racer" es un tipo de moto, aunque también haya un modelo.
-  if (!brand && TYPE.test(model.name)) return undefined;
+  if (!brand && new RegExp(`^${TYPE}$`).test(model.name)) return undefined;
 
   const role = BEFORE_REFERENCE.exec(lead);
   // El nombre más largo puede ser el segundo ejemplo: "tipo Zephyr o CB Seven Fifty".
@@ -597,8 +594,10 @@ export function readReference(
     )
       continue;
     if (!isComplaint && !wished) continue;
-    after = after.replace(wish, ' | ');
-    before = before.replace(wish, ' | ');
+    // "Dar un salto, algo con más potencia" lo dice dos veces.
+    const repeated = new RegExp(wish, 'g');
+    after = after.replace(repeated, ' | ');
+    before = before.replace(repeated, ' | ');
     changed.add(spec);
     isStronger ||=
       direction > 0 && (spec === 'powerKw' || spec === 'topSpeedKmh');
@@ -681,12 +680,9 @@ export function readReference(
   const isNewer = newer.test(`${before} | ${after}`);
   // "Más moderna, de 2015 en adelante": manda el año que se dice.
   const isDated = /\b(?:19|20)\d\d\b/.test(`${before} | ${after}`);
-  if (isNewer && isDated) {
-    before = before.replace(newer, ' | ');
-    after = after.replace(newer, ' | ');
-  } else if (isNewer) {
-    before = before.replace(newer, ' | ');
-    after = after.replace(newer, ' | ');
+  before = before.replace(newer, ' | ');
+  after = after.replace(newer, ' | ');
+  if (isNewer && !isDated) {
     // De la que ya no se vende, cuenta el último año.
     const isDiscontinued = catalog.some(({ yearTo }) => yearTo > bike.yearTo);
     const since =

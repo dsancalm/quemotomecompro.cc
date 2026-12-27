@@ -122,4 +122,12 @@ describe('plausible', () => {
     expect(plausible(specs)).toEqual(specs);
     expect(plausible({ ...specs, [name]: value })).not.toHaveProperty(name);
   });
+
+  // La Ducati 748 salía con 203 kg llena y 202 en seco: sus litros de gasolina pesan más.
+  it('descarta el peso en seco igual al lleno aunque no conste el depósito', () => {
+    const specs = { displacementCc: 748, weightKg: 203 };
+    expect(plausible({ ...specs, dryWeightKg: 202 })).toEqual(specs);
+    const light = { ...specs, dryWeightKg: 190 };
+    expect(plausible(light)).toEqual(light);
+  });
 });

@@ -214,6 +214,40 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
   expect(await violations(page)).toEqual([]);
 });
 
+// Las motos entran al desplazarse: impresas sin más, salían cortadas y las gráficas, vacías.
+for (const path of ['./', './motos/kawasaki-z900-2017/'])
+  test(`en papel no queda nada a medio entrar en ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await page.emulateMedia({ media: 'print' });
+    const moving = await page
+      .locator('.shot, .standings path')
+      .evaluateAll(
+        (parts) =>
+          parts.filter(
+            (part) => getComputedStyle(part).animationName !== 'none',
+          ).length,
+      );
+    expect(moving).toBe(0);
+  });
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('el menú no lleva a apartados que no se ven', async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('./');
+    if (isMobile) await page.getByRole('button', { name: 'Menú' }).click();
+    const links = page.locator('#menu a[href*="#"]:visible');
+    expect(await links.count()).toBeGreaterThan(0);
+    for (const link of await links.all()) {
+      const href = await link.getAttribute('href');
+      await expect(page.locator(`${href?.replace(/^.*#/, '#')}`)).toBeVisible();
+    }
+  });
+});
+
 test('una ficha lleva a compararla con otra parecida', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
   await expect(

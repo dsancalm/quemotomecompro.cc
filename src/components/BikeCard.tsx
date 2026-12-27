@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { cardFigures, type FigureSpec } from '~/bike/figures';
 import { describeLicense } from '~/catalog/licenses';
-import { photoAuthor } from '~/catalog/names';
+import { fullName, photoAuthor, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { fullName, yearRange } from '~/search/bikes';
 import BikeShot from './BikeShot';
 import CompareButton from './CompareButton';
 

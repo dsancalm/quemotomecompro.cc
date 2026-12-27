@@ -1,4 +1,4 @@
-import type { Bike } from '../../src/catalog/schema.ts';
+import type { Category } from '../../src/catalog/schema.ts';
 import { squash } from './brands.ts';
 import { categoryOf } from './categories.ts';
 import { european } from './european.ts';
@@ -7,8 +7,6 @@ import { kawasakiSuzuki } from './kawasaki-suzuki.ts';
 import { others } from './others.ts';
 import { scooters } from './scooters.ts';
 import { yamaha } from './yamaha.ts';
-
-type Category = NonNullable<Bike['category']>;
 
 /**
  * Qué nombre comercial y qué tipo de moto hay detrás de una denominación de

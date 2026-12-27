@@ -2,13 +2,15 @@ import {
   existsSync,
   mkdirSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
+  unlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { toTsv } from './observations.ts';
+import { readObservations, toTsv } from './observations.ts';
 import { updateRegistries } from './registries.ts';
 import { dgtLine, mockFetch, zipOf } from './testing.ts';
 
@@ -75,22 +77,13 @@ describe('updateRegistries', () => {
     expect(existsSync(join(dir, 'rdw/1990.tsv'))).toBe(true);
   });
 
-  it('vuelve a pedir un año cerrado si se le indica', async () => {
-    for (const year of [1990, 1991, 1992]) closedYear(year);
-    mockFetch(network);
-    await updateRegistries({ dir, currentYear: 1992, force: [1990] });
-    expect(readFileSync(join(dir, 'rdw/1990.tsv'), 'utf8')).toContain(
-      'CBR 600 F',
-    );
-  });
-
   it('sigue si la DGT enlaza un mes sin publicar y no deja un fichero vacío', async () => {
     mockFetch(network);
     await updateRegistries({ dir, currentYear: 1991 });
     expect(console.warn).toHaveBeenCalledWith(
       expect.stringContaining('199106.zip'),
     );
-    expect(existsSync(join(dir, 'dgt/1991.tsv'))).toBe(false);
+    expect(existsSync(join(dir, 'dgt/1991-06.tsv'))).toBe(false);
   });
 
   it('insiste con un mes de la DGT que a ratos responde 404', async () => {
@@ -121,35 +114,60 @@ describe('updateRegistries', () => {
     await updateRegistries({ dir, currentYear: 1991 });
     const read = () => readFileSync(join(dir, 'rdw/1991.tsv'), 'utf8');
     expect(read()).toBe(saved);
-    // Al pedirlo a propósito sí: puede ser para quitar un dato personal.
-    await updateRegistries({ dir, currentYear: 1991, force: [1991] });
+    // Borrado a propósito, sí: puede ser para quitar un dato personal.
+    unlinkSync(join(dir, 'rdw/1991.tsv'));
+    await updateRegistries({ dir, currentYear: 1991 });
     expect(read()).not.toBe(saved);
   });
 
-  it('al volver a pedir un año no lo cambia por otro al que le falta un mes', async () => {
-    mkdirSync(join(dir, 'dgt'), { recursive: true });
-    const saved = toTsv([
-      { brand: 'YAMAHA', model: 'MT-07', year: 1991, units: 2 },
-    ]);
-    const path = join(dir, 'dgt/1991.tsv');
-    writeFileSync(path, saved);
-    const month = (number: number) =>
-      `"https://x.es/export_mensual_mat_19910${number}.zip"`;
+  // Con el año entero en un fichero, un solo mes caído impedía guardar los demás.
+  it('guarda cada mes de la DGT aunque falle otro, y el siguiente día solo pide ese', async () => {
     const zip = () => new Response(new Uint8Array(zipOf(dgtLine())));
+    const link = (month: string) =>
+      `"https://x.es/export_mensual_mat_${month}.zip"`;
     const half = {
       ...network,
       'matriculaciones-automoviles-mensual': () =>
-        new Response(`${month(1)} ${month(2)}`),
-      '199101.zip': zip,
+        new Response(`${link('202612')} ${link('202701')}`),
+      '202701.zip': zip,
     };
-    const options = { dir, currentYear: 1991, force: [1991] };
     mockFetch(half);
-    await updateRegistries(options);
-    expect(readFileSync(path, 'utf8')).toBe(saved);
+    await updateRegistries({ dir, currentYear: 1991 });
+    expect(readdirSync(join(dir, 'dgt'))).toEqual(['2027-01.tsv']);
 
-    mockFetch({ ...half, '199102.zip': zip });
-    await updateRegistries(options);
-    expect(readFileSync(path, 'utf8')).toContain('MTN690-U');
+    const fetch = mockFetch({ ...half, '202612.zip': zip });
+    await updateRegistries({ dir, currentYear: 1991 });
+    expect(readdirSync(join(dir, 'dgt'))).toEqual([
+      '2026-12.tsv',
+      '2027-01.tsv',
+    ]);
+    const asked = fetch.mock.calls.map(([url]) => String(url));
+    expect(asked.filter((url) => url.includes('202701'))).toEqual([]);
+  });
+
+  // Pedirlo otra vez contaría dos veces sus motos.
+  it('suma los meses que faltaban a un año sin repetir los que ya van en su fichero', async () => {
+    mkdirSync(join(dir, 'dgt'), { recursive: true });
+    const yearly = { brand: 'YAMAHA', model: 'MTN690-U', year: 2022, units: 5 };
+    writeFileSync(join(dir, 'dgt/2022.tsv'), toTsv([yearly]));
+    const zip = () => new Response(new Uint8Array(zipOf(dgtLine())));
+    mockFetch({
+      ...network,
+      'matriculaciones-automoviles-mensual': () =>
+        new Response(
+          '"https://x.es/export_mensual_mat_202206.zip" "https://x.es/export_mensual_mat_202207.zip"',
+        ),
+      '202206.zip': zip,
+      '202207.zip': zip,
+    });
+    await updateRegistries({ dir, currentYear: 1991 });
+    // Julio de 2022 faltaba: la DGT no lo daba.
+    expect(readdirSync(join(dir, 'dgt'))).toEqual(['2022-07.tsv', '2022.tsv']);
+    const rows = readObservations('dgt', dir);
+    expect(rows.map(({ year, units }) => [year, units])).toEqual([
+      [2022, 1],
+      [2022, 5],
+    ]);
   });
 
   it('completa el último año guardado aunque pasen dos sin actualizar', async () => {

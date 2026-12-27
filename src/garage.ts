@@ -295,6 +295,7 @@ export function openGarage(tray: HTMLElement) {
     );
     if (!isTaken) return;
     event.preventDefault();
+    say('');
     for (const photo of tray.querySelectorAll('img')) {
       const name = `bike-${photo.closest('button')?.dataset.remove}`;
       // Un nombre repetido anula el viaje de todas: la de la barra manda.
@@ -306,6 +307,8 @@ export function openGarage(tray: HTMLElement) {
   });
   // Otra pestaña, o la página que el navegador guardó al salir.
   addEventListener('storage', () => draw());
-  addEventListener('pageshow', () => draw());
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) draw();
+  });
   draw();
 }

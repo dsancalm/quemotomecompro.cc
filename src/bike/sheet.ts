@@ -27,7 +27,7 @@ export const GROUPS: {
   },
   {
     title: 'Peso y medidas',
-    keys: ['weightKg', 'dryWeightKg', 'seatHeightMm', 'wheelbaseMm', 'abs'],
+    keys: ['weightKg', 'dryWeightKg', 'seatHeightMm', 'wheelbaseMm'],
   },
   {
     title: 'Consumo y autonomía',
@@ -45,9 +45,9 @@ export const groupsOf = (bike: Bike) =>
     }),
   })).filter(({ rows }) => rows.length > 0);
 
-/** De qué registros salen sus años, si no son de Wikipedia. */
 const isFrom = (registry: string, { sources }: Bike) =>
   sources.some(({ name }) => name.startsWith(registry));
+/** De qué registros salen sus años, si no son de Wikipedia. */
 const countriesOf = (bike: Bike) =>
   [isFrom('DGT', bike) && 'España', isFrom('RDW', bike) && 'Países Bajos']
     .filter(Boolean)

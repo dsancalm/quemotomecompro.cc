@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
+import { yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
 import BikeShot from './BikeShot';
 

@@ -29,6 +29,9 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Overpass',
       cssVariable: '--font-overpass',
+      // La que calcula Astro no tiene negrita: al llegar Overpass, las líneas se partirían en otro sitio.
+      fallbacks: ['Overpass de reserva', 'sans-serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           {

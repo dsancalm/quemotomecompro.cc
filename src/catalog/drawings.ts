@@ -1,6 +1,6 @@
-import type { Bike, IndexedBike } from './schema';
+import type { Bike, Category, IndexedBike } from './schema';
 
-const DRAWINGS: Record<NonNullable<Bike['category']>, string> = {
+const DRAWINGS: Record<Category, string> = {
   naked: 'naked',
   classic: 'naked',
   sport: 'sport',

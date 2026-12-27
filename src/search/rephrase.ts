@@ -1,41 +1,52 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
 import { isFiller } from './filler';
-import { brandPattern, brandsIn, isModelWord } from './names';
+import { brandPattern, brandsIn, findBrands, isModelWord } from './names';
 import { REJECTED_AFTER } from './reader';
-import { CATEGORY_WORDS } from './vocabulary';
+import { TYPE } from './vocabulary';
 
 /** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
 const YOUNG_AGE =
   // Para correr en un circuito de tierra no hace falta carnet.
   '(?<!\\bcross\\b.*)(?!.*\\bcross\\b)' +
-  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
+  '(?<=(?:^|[,.|] ?|\\b(?:teng[oa]|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
+
+const PERSON =
+  'personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?';
+const CHILD = '(?:hij|niet|sobrin|herman|prim|ahijad|nin|cri|nen)[oa]';
 
 /** "Un chico de menos de 25 años" y "carnet de hace 3 años": los años son de la persona o de su carnet. */
 const PERSONAL_AGE = new RegExp(
-  '\\b(personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)' +
+  `\\b(${PERSON}|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)` +
     '((?: (?!motos?\\b|(?:nakeds?|trails?|customs?|scooters?|deportivas?)\\b)[a-z][a-z\\d-]*){0,4}?)' +
     ' (?:(?:con|de|desde)(?: hace)? (?:mas de|menos de|unos|casi|hasta|entre \\d\\d? y)|(?:de|desde) hace(?: (?:mas de|menos de|unos|casi))?|(?:menores|mayores) de) \\d\\d? anos\\b',
   'g',
 );
 
+/** "No quiero una Yamaha de 20 años" rechaza las de ese año; "no quiero gastar mucho en una de 20 años", no. */
+const madeAgo = (before: string, age: string) =>
+  `${/\b(?:no|ni|nada)\b(?: (?:quiero|busco|necesito)\b)?(?:(?! (?:en|con|quiero|busco|necesito)\b)[^,.;|])*$/.test(before) ? '' : '| '}de ${THIS_YEAR - Number(age)}`;
+
+const DESCRIBED = new RegExp(
+  `\\b(?:${PERSON}|padre|madre|abuel[oa]|soy|muy) [a-z]+$`,
+);
+const OWNED =
+  /\b(?:tengo|tenia|tuve|llevo|vengo|vend[io]|cambi(?:o|ar)|dej(?:o|ar)|mi)\b(?:(?! (?:quiero|busco)\b)[^,.;|])*$/;
+
 /** "Z900 que tenga 5 años": solo si justo antes va una moto; si no, puede ser la edad de cualquiera. */
 const datedByBike =
   (catalog: IndexedBike[]) =>
   (text: string): string => {
-    const brands = brandsIn(catalog).map(
-      (name) => new RegExp(brandPattern(name)),
-    );
     const isName = (word: string) =>
-      !/^\d*(?:cm|m|kg|kilos|km|kw|\d)$|^(?:a[12]?|am|b)$/.test(word) &&
+      !/^\d*(?:cm|m|kg|kilos|km|kw|cc|cv|\d)$|^(?:a[12]?|am|b)$/.test(word) &&
       !isFiller(word) &&
       (/[a-z]\d|\d[a-z]/.test(word) ||
-        brands.some((brand) => brand.test(word)) ||
+        findBrands(word, catalog).length > 0 ||
         isModelWord(word, catalog));
     return text.replace(
-      /\bque tenga(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
-      (all, age: string, at: number) => {
+      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
+      (all, link, age: string, at: number) => {
         const before = text
           .slice(0, at)
           .trimEnd()
@@ -43,18 +54,28 @@ const datedByBike =
             / para (?:(?:la|el|ir|a) )*(?:ciudad|viaj[a-z]+|carretera|campo|diario|autovia|autopista|trabaj[a-z]+|dos)$/,
             '',
           );
+        const words = before.match(/[a-z\d]+/g) ?? [];
+        // "Z900 de 5 años", pero ni "tengo Z900 de 5 años" ni "hasta 3000 euros de 40 años".
+        if (
+          link !== 'que tenga' &&
+          (OWNED.test(before) ||
+            // Hay una Alto 125 y una Activa, pero "un hombre alto de 50 años" no las pide.
+            DESCRIBED.test(before) ||
+            !isName(words.findLast((word) => /[a-z]/.test(word)) ?? ''))
+        )
+          return all;
         const isBike =
           /(?<![\d.,]|\bpes[ao] )\b(?:50|125|(?:[2-9]\d\d|\d{4})(?: ?(?:kg|kilos|euros|€))?)$|\b\d+ ?(?:cc|cv|caballos)$/.test(
             before,
           ) ||
           /\b(?!(?:de|para)\b)[a-z]{2,}[ -]\d{1,2}$/.test(before) ||
-          (before.match(/[a-z\d]+/g) ?? []).slice(-2).some(isName);
+          words.slice(-2).some(isName);
         const isSomeone =
           /\bpara(?: [a-z]+){1,2},?$|\b(?:hij|nin|niet|sobrin|herman|chic|cri|nen|novi|prim|amig)[oa]s?(?: [a-z]+)?,?$/.test(
             before,
           );
         return isBike && !isSomeone && before.length > 2
-          ? `| de ${THIS_YEAR - Number(age)}`
+          ? madeAgo(before, age)
           : all;
       },
     );
@@ -74,7 +95,7 @@ const datedByAge = (text: string) =>
       'tenga $1 de $2 anos y tenga $3 de $4 anos',
     )
     .replace(
-      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos (?:como mucho|como maximo|maximo|max|o menos)\b(?! (?:de )?\d)/g,
+      /\b(?:(?:tenga|con|de(?: hace)?) )?(\d\d?) anos(?: de antiguedad)? (?:como mucho|como maximo|maximo|max|o menos)\b(?! (?:de )?\d)/g,
       'tenga hasta $1 anos',
     )
     .replace(
@@ -85,22 +106,54 @@ const datedByAge = (text: string) =>
       /\b(?:tenga|con|de(?: hace)?) (?:mas de|desde) (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|moto|conduciendo|montando)\b)/g,
       (_, age) => `| hasta ${THIS_YEAR - age}`,
     )
+    .replace(
+      /(?<!\bpara (?:alguien|un[oa]?|quien|gente|mi (?!que\b))\b[^,.;|]*)\bno tenga (\d\d?) anos\b(?! (?:de|con|sin)\b)/g,
+      (_, age) => `| desde ${THIS_YEAR - age}`,
+    )
     // "Una naked de 10 años".
     .replace(
-      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
+      new RegExp(
+        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\\b)`,
+        'g',
+      ),
       'de hace $1 anos',
     )
-    .replace(
-      /\bde hace (?:unos )?(\d\d?) anos\b/g,
-      (_, age) => `| de ${THIS_YEAR - age}`,
+    .replace(/\bde hace (?:unos )?(\d\d?) anos\b/g, (_, age, at, whole) =>
+      madeAgo(whole.slice(0, at), age),
     );
+
+/** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
+const IS_FOR_SOMEONE = new RegExp(
+  `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi (?:que|mujer|marido|novi[oa]|pareja|padre|madre)|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
+);
+
+const HAS_CHILD = new RegExp(
+  `\\b(?:(?:${CHILD}|chic[oa])s?|chaval[ae]?s?|adolescentes?|el pequeno)\\b`,
+);
+
+/** Con menos de 15 años se avisa de que no hay carnet; "naked que tenga 8 años" habla de la moto. */
+const readChildAge = (words: string, at: number, text: string) => {
+  if (
+    /^t(?:enga|iene)/.test(words) &&
+    !IS_FOR_SOMEONE.test(text) &&
+    !(/^tiene/.test(words) && HAS_CHILD.test(text))
+  )
+    return /^tenga/.test(words) &&
+      !/^ al menos/.test(text.slice(at + words.length))
+      ? madeAgo(text.slice(0, at), words.replace(/\D/g, ''))
+      : '|';
+  return '| infantil, la mas ligera |';
+};
 
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
     .replace(
-      /(?<!\bahora que )\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin|cri|nen|nan)[oa]s? (?:de|con)|(?:chaval[ae]?s?|peques?) (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
-      '| infantil, la mas ligera |',
+      new RegExp(
+        `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin|conduciendo|montando|llevando)\\b)`,
+        'g',
+      ),
+      readChildAge,
     )
     // "Mi hijo de 16".
     .replace(
@@ -195,7 +248,10 @@ const withoutOtherBikes = (text: string) =>
       /\bme (?:gusta|encanta) (?:la|el) [^,.;|]*?,?(?= pero (?:busco|quiero|necesito|prefiero) (?:algo|una) (?:mas|menos|poco)\b)/g,
       '| parecido',
     )
-    .replace(/\bvengo de (?:scooter|naked|custom|deportiva|trail)s?\b/g, '| ')
+    .replace(
+      /\bvengo de (?:scooter|naked|custom|deportiva|trail)s?\b(?: de \d+(?: ?cc)?\b)?/g,
+      '| ',
+    )
     .replace(
       /\b(?:pas|salt|sub|cambi)(?:o|ar|ir) (?:de )?(?:una |mi |la )?(?:\d+(?: ?cc)?|scooter|naked|custom|deportiva|trail) (?=a |por )/g,
       '| ',
@@ -244,7 +300,7 @@ const FEATURE =
 
 /** Lo que sí puede seguir a lo que se niega. */
 const GOES_ON =
-  '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
+  '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|(?:de )?(?:los |anos )+\\d|(?:desde|hasta|entre|antes de|anterior(?:es)? a|despues de|posterior(?:es)? a) (?:19|20)\\d\\d|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
 
 /** Un "no" acaba en lo que niega: en "sin cadena refrigerada por agua" se pide el agua. */
 function endNegation(
@@ -272,7 +328,7 @@ function endNegation(
     )
     .replace(
       new RegExp(
-        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|en|para|por|con|muy|tan|demasiado|ni|marca|motos?|motor|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]{2,}) ${next}`,
+        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|desde|hasta|en|para|por|con|muy|tan|demasiado|ni|marca|motos?|motor|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]{2,}) ${next}`,
         'g',
       ),
       '$1 | ',
@@ -321,9 +377,8 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
     withoutOtherBikes,
     spreadToNumbers,
   ];
-  const types = CATEGORY_WORDS.map(([, words]) => words).join('|');
   const brands = brandsIn(catalog).map(brandPattern).join('|');
-  const names = [types, brands].filter(Boolean).join('|');
+  const names = [TYPE, brands].filter(Boolean).join('|');
   const readable = rejectWorse(
     endNegation(
       rejectBoth(
@@ -333,7 +388,7 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
         ),
         names,
       ),
-      types,
+      TYPE,
       brands,
       catalog,
     ),
@@ -342,7 +397,7 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
   // "No quiero custom y una Yamaha" pide la Yamaha: con "y", la lista es de una sola cosa.
   return (
     [
-      [types, 'ni|y|o'],
+      [TYPE, 'ni|y|o'],
       [brands, 'ni|y|o'],
       [names, 'ni'],
     ]

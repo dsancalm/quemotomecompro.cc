@@ -1,3 +1,4 @@
+import { brandSlug } from '../src/catalog/names.ts';
 import type { Bike, Specs } from '../src/catalog/schema.ts';
 import { SPEC_KEYS } from '../src/catalog/specs.ts';
 import {
@@ -41,14 +42,7 @@ const wikipedia = ({ language, title }: Article) => ({
   license: 'CC-BY-SA-4.0',
 });
 
-const slugify = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/\p{M}/gu, '')
-    .toLowerCase()
-    .replace(/\+/g, ' plus ')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
+const slugify = (text: string) => brandSlug(text.replaceAll('+', ' plus '));
 
 /** El registro neerlandés anota en las antiguas unas veces el peso en seco y otras el lleno. */
 const RELIABLE_WEIGHT = 2005;

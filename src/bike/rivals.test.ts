@@ -11,7 +11,7 @@ const bike = (brand: string, data: Partial<Bike> = {}): Bike => ({
   fuel: 'gasoline',
   specs: { displacementCc: 650, powerKw: 50, weightKg: 190 },
   photo: {
-    file: 'x.avif',
+    file: 'x.webp',
     author: 'A',
     license: 'CC0-1.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:X.jpg',
@@ -81,5 +81,12 @@ describe('rivalsOf', () => {
       specs: { displacementCc: 50, powerKw: 50, weightKg: 190 },
     });
     expect(brandsFor([small, bike('Benelli', { specs: {} })])).toEqual([]);
+    // Una de 1100 tampoco compite con una de 650; una de 900, sí.
+    const larger = [1100, 900].map((displacementCc) =>
+      bike(`De ${displacementCc}`, {
+        specs: { displacementCc, powerKw: 50, weightKg: 190 },
+      }),
+    );
+    expect(brandsFor(larger)).toEqual(['De 900']);
   });
 });

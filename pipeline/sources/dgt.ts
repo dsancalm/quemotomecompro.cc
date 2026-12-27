@@ -27,6 +27,8 @@ const NEW = 'N';
 const ELECTRIC = '2';
 
 export interface Month {
+  /** «2026-12». */
+  name: string;
   year: number;
   url: string;
 }
@@ -36,6 +38,7 @@ export async function listMonths(): Promise<Month[]> {
   const urls = html.match(/https:[^"<\s]*export_mensual_mat_\d{6}\.zip/g);
   if (!urls) throw new Error('La página de la DGT ya no enlaza sus ficheros');
   return [...new Set(urls)].map((url) => ({
+    name: `${url.slice(-10, -6)}-${url.slice(-6, -4)}`,
     year: Number(url.slice(-10, -6)),
     url,
   }));

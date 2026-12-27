@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { cardFigures, type FigureSpec, figureOf } from '~/bike/figures';
+import { fullName, yearRange } from '~/catalog/names';
 import { CATEGORY_NAMES, isInapplicable } from '~/catalog/specs';
 import { markButtons } from '~/garage';
-import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
 import BikeCard from './BikeCard';
 import CompareButton from './CompareButton';

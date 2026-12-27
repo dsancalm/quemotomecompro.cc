@@ -40,7 +40,6 @@ const specsSchema = z.strictObject({
   /** Autonomía de las eléctricas. */
   rangeKm: between(10, 1000).optional(),
   topSpeedKmh: between(20, 450).optional(),
-  abs: z.boolean().optional(),
   /** Precio de tarifa en Países Bajos cuando era nueva. */
   priceEur: between(100, 500_000).optional(),
 });
@@ -52,7 +51,7 @@ const reusableLicense = z
 
 const photoSchema = z.strictObject({
   /** Nombre del fichero dentro de `public/photos/`. */
-  file: z.string().regex(/^[a-z0-9-]+\.(avif|webp|jpg)$/),
+  file: z.string().regex(/^[a-z0-9-]+\.webp$/),
   author: z.string().min(1),
   license: reusableLicense,
   sourceUrl: z.url({ protocol: /^https$/ }),
@@ -77,7 +76,7 @@ export const bikeSchema = z
     yearFrom: z.int().min(1900).max(2100),
     yearTo: z.int().min(1990).max(2100),
     category: z.enum(CATEGORIES).optional(),
-    fuel: z.enum(['gasoline', 'electric', 'diesel']),
+    fuel: z.enum(['gasoline', 'electric']),
     specs: specsSchema,
     /** Unidades matriculadas en la fuente; desempata y ordena resultados. */
     registrations: z.int().positive().optional(),
@@ -131,7 +130,7 @@ export type Cutout = [
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
   photo?: Omit<Photo, 'sourceUrl'> & {
-    /** Sirve para varias fichas: puede ser de otra generación o versión. */
+    /** Puede ser de otra generación o versión. */
     isShared?: true;
     cutout?: Cutout;
   };

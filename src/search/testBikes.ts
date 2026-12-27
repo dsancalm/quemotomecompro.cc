@@ -32,7 +32,6 @@ export const testBikes: IndexedBike[] = [
     tankL: 17,
     consumptionL100Km: 5.7,
     topSpeedKmh: 240,
-    abs: true,
     priceEur: 9950,
   }),
   bike('Kawasaki', 'Z900', [2025, 2026], 'naked', 300, {
@@ -59,7 +58,6 @@ export const testBikes: IndexedBike[] = [
     tankL: 15.4,
     consumptionL100Km: 4.9,
     topSpeedKmh: 192,
-    abs: true,
     priceEur: 8350,
   }),
   bike('Honda', 'CB500F', [2013, 2023], 'naked', 1900, {
@@ -71,7 +69,6 @@ export const testBikes: IndexedBike[] = [
     tankL: 17.1,
     consumptionL100Km: 3.5,
     topSpeedKmh: 180,
-    abs: true,
   }),
   bike('Honda', 'CMX500 Rebel', [2017, 2026], 'custom', 1500, {
     displacementCc: 471,

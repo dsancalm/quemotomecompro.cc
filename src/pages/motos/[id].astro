@@ -8,8 +8,8 @@ import {
   standingsOf,
 } from '~/bike/standing';
 import { versusUrl } from '~/bike/versus';
-import { catalog, indexBike } from '~/catalog';
-import { brandSlug, photoAuthor, photoTitle, versionOf } from '~/catalog/names';
+import { catalog, indexBike, models } from '~/catalog';
+import { brandSlug, fullName, photoAuthor, photoTitle, versionOf, yearRange } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -25,13 +25,9 @@ import CompareButton from '~/components/CompareButton';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
-import { fullName, yearRange } from '~/search/bikes';
 import { licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
-  const models = Map.groupBy(catalog, ({ brand, model }) =>
-    JSON.stringify([brand, model]),
-  );
   // Una eléctrica no se mide con las de gasolina.
   const typeOf = ({ category, fuel }: Bike) => category && `${category} ${fuel}`;
   const types = new Map(
@@ -186,7 +182,7 @@ const price = formatSpec('priceEur', bike.specs);
         <p class="note">
           {
             licence
-              ? 'Calculado con la potencia, el peso y la cilindrada de esta ficha. Confírmalo en los papeles de la moto que vayas a comprar.'
+              ? 'Calculado con los datos de esta ficha. Confírmalo en los papeles de la moto que vayas a comprar.'
               : 'Faltan datos para calcularlo. Míralo en los papeles de la moto que vayas a comprar.'
           }
           {licence === 'A' && ' No cuenta si está limitada.'}
@@ -206,7 +202,7 @@ const price = formatSpec('priceEur', bike.specs);
         {
           photo && (
             <p class="note">
-              Foto: <a href={photo.sourceUrl} class="underline">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
+              Foto: <a href={photo.sourceUrl} class="underline">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' Puede ser de otra generación o versión.'}
             </p>
           )
         }

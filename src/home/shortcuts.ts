@@ -1,4 +1,5 @@
 import type { FigureSpec } from '~/bike/figures';
+import { fullName } from '~/catalog/names';
 import type { Category, IndexedBike } from '~/catalog/schema';
 import { CATEGORY_NAMES } from '~/catalog/specs';
 import { type Answer, answer } from '~/search/answer';
@@ -83,7 +84,7 @@ export function typeShortcuts(catalog: IndexedBike[]) {
     const name = capitalize(CATEGORY_NAMES[type]);
     const models = Map.groupBy(
       catalog.filter(({ category }) => category === type),
-      ({ brand, model }) => `${brand} ${model}`,
+      fullName,
     );
     const bikes = [...models.values()].map((generations) => {
       const counts = generations.map(({ registrations = 0 }) => registrations);

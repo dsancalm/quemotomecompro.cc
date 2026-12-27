@@ -16,12 +16,6 @@ describe('formatSpec', () => {
     expect(formatSpec('finalDrive', { finalDrive: 'shaft' })).toBe('Cardán');
   });
 
-  it('distingue no tener ABS de no saberlo', () => {
-    expect(formatSpec('abs', { abs: false })).toBe('No');
-    expect(formatSpec('abs', { abs: true })).toBe('Sí');
-    expect(formatSpec('abs', {})).toBeUndefined();
-  });
-
   it('todos los datos tienen un nombre propio', () => {
     expect(new Set(SPEC_KEYS.map(specLabel)).size).toBe(SPEC_KEYS.length);
   });
