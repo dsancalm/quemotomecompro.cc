@@ -91,7 +91,7 @@ const datedByAge = (text: string) =>
       (_, a, b) => `entre ${THIS_YEAR - b} y ${THIS_YEAR - a}`,
     )
     .replace(
-      /\b(mas|menos) de (\d\d?)(?: anos)? y (mas|menos) de (\d\d?)(?: anos)?\b(?<=anos.*)/g,
+      /\b(mas|menos) de (\d\d?)(?: anos)? y (mas|menos) de (\d\d?)(?: anos)?\b(?<=anos.*)(?! ?(?:cv|cc|kw|kg|nm|l\b|litros|mil\b|caballos|kilos|€|euros))/g,
       'tenga $1 de $2 anos y tenga $3 de $4 anos',
     )
     .replace(
@@ -236,7 +236,7 @@ const spellOutDisplacement = (text: string) =>
       (_, litres) => `${litres * 1000} cc`,
     )
     .replace(
-      /(?<!\b(?:no|sin|ni|nada|ningun[oa]?|odio)\b[^|,.;]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
+      /(?<!\b(?:no|sin|ni|nada|ningun[oa]?|odio)\b[^|,.;]*)\b(?:maxi ?(?:trail|scooter)|big ?trail|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
       (words) =>
         words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )

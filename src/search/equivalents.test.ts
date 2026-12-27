@@ -500,6 +500,39 @@ const GROUPS = [
     'scooter 125, tengo 20 años y el b',
     'scooter 125, tengo 19 años y el b',
   ],
+  // Lo que se rechaza por viejo, pesado o caro es un máximo, se diga como se diga.
+  [
+    'naked de menos de 10 años',
+    'naked, no quiero nada con más de 10 años',
+    'naked, no quiero nada de más de 10 años',
+  ],
+  [
+    'naked de hasta 200 kg',
+    'naked, no quiero ninguna que pese más de 200 kg',
+    'naked y todo lo que pese más de 200 kg me asusta',
+  ],
+  // Nadie rechaza una moto por barata: es el precio que se busca.
+  [
+    'que no sea scooter ni custom, de menos de 5000 euros',
+    'que no sea scooter ni custom de menos de 5000 euros',
+  ],
+  [
+    'tengo el a2, no quiero custom, hasta 200 kg',
+    'tengo el a2, no quiero custom ni ninguna de más de 200 kg',
+  ],
+  // El carnet que cuenta es el último.
+  [
+    'naked, tengo el carnet a',
+    'llevo dos años con el a2 y me acabo de sacar el a, naked',
+    'me saqué el a2 en 2020 y ahora tengo el a, naked',
+  ],
+  // Lo que se cuenta entre la moto de ahora y la que se busca también vale.
+  [
+    'naked, tengo el a2',
+    'mi moto es de 2012 y tengo el a2, quiero una naked',
+    'tengo una moto de 125 cc y me he sacado el a2 y quiero una naked',
+  ],
+  ['maxitrail para viajar', 'big trail para viajar'],
   // La moto de ahora no es la que se busca.
   ['naked', 'mi moto es de 2012, quiero una naked'],
   ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],

@@ -361,8 +361,25 @@ const ASIDES: Rewrite[] = [
   ],
   // La de ahora no es la que se busca.
   [
-    /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )[^,.;|]*?(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
-    '',
+    /\bmi moto(?: actual)? es de (?=\d{3,4} (?:y|pero) )(?!(?:19|20)\d\d)/g,
+    'tengo una ',
+  ],
+  [
+    /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )([^,.;|]*?)(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
+    // Lo de en medio solo se deja si dice algo más: "y tengo el A2", "y 4000 euros".
+    (_, rest) => {
+      const more = rest.replace(
+        /^\d*(?: ?(?:cc|cv|kg|kilos|anos))?|\bdesde hace \d+ anos\b/g,
+        '',
+      );
+      const isMore = /\d|\bno\b|\bni\b|\bel (?:a|b|am)\b|\bcarnet/.test(
+        more.replace(
+          /\d+ ?(?:cc|cv|kg|kilos|anos)\b|\bde (?:19|20)\d\d\b/g,
+          '',
+        ),
+      );
+      return isMore ? `${more}, ` : '';
+    },
   ],
   [/\b(vibr)[ae]n? (?:nada )?a (?:los )?\d{2,3}\b/g, '$1e'],
   [/\bme (?:siento|veo) [^,.;|]*? en (?:todas )?las \d[^,.;|]*/g, ''],
