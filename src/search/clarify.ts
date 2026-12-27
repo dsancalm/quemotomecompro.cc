@@ -291,6 +291,7 @@ const PLAIN: Rewrite[] = [
     /\blo que (?:pas[ea]|sub[ae]|super[ea]|exced[ae])(?: (?:de|l[ao]s))* (?=\d)/g,
     'lo que sea mas de ',
   ],
+  [/(?<=\blo que [a-z]+ mas de \d+(?: ?(?:[a-z]+|€))?) tampoco\b/g, ''],
   // "No quiero una moto pesada o de más de 8000 euros".
   [
     /(?<=\bno (?:quiero|busco) (?:una? )?(?:motos? )?(?:muy )?(?:pesad|grand|car|viej|antigu)[aeo]s?) o (?=(?:de|que [a-z]+) mas de )/g,
@@ -309,7 +310,7 @@ const PLAIN: Rewrite[] = [
   // "Descarto scooters y todo lo que pese más de 180".
   [
     new RegExp(
-      `(?:(?<=\\b(?:no|ni|nada|sin|fuera)\\b[^.;|]*) y (?:todo |(?=lo que [a-z]+ mas ))|(?<=\\bdescart[a-z]*\\b[^.;|]*) y (?:todo )?)lo que ([a-z]+) (mas|menos) de${NUMBER_NEXT}(?![^,.;|]*\\b(?:no|ni|tampoco|asusta|asustan)\\b)`,
+      `(?:(?<=\\b(?:no|ni|nada|sin|fuera)\\b[^.;|]*) y (?:todo |(?=lo que [a-z]+ mas ))|(?<=\\bdescart[a-z]*\\b[^.;|]*) y (?:todo )?)lo que ([a-z]+) (mas|menos) de${NUMBER_NEXT}(?![^,.;|]*\\b(?:no|ni|asusta|asustan)\\b)`,
       'g',
     ),
     (_, verb, limit) => ` | que ${verb} ${limit === 'mas' ? 'hasta' : 'desde'}`,
