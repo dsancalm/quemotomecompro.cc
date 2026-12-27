@@ -500,6 +500,21 @@ const GROUPS = [
     'naked o trail de más de 70 cv',
     'no soy experto, naked o trail de más de 70 cv',
   ],
+  // Nadie rechaza una moto por gastar o pesar poco.
+  [
+    'que gaste menos de 5 litros, que no sea scooter ni custom',
+    'que no sea scooter ni custom que gaste menos de 5 litros',
+    'no quiero scooter ni custom de menos de 5 litros',
+  ],
+  [
+    'menos de 200 kg, que no sea scooter ni custom',
+    'no quiero scooter ni custom que pese menos de 200',
+  ],
+  [
+    'más de 100 cv, que no sea scooter ni custom',
+    'que no sea scooter ni custom de más de 100 cv',
+    'no me gustan las scooter ni las custom más de 100 cv',
+  ],
   [
     'que no sea honda, naked o trail de más de 70 cv',
     'no quiero honda, naked o trail de más de 70 cv',
@@ -605,6 +620,9 @@ const GROUPS = [
     'trail',
     'tengo una moto de 125 cc tipo scooter y quiero una trail',
     'tengo una moto de 500 cc de 2010 con 50 cv y quiero una trail',
+    'tengo una moto de 125 cc honda y quiero una trail',
+    'tengo una moto de 125 cc que compré en 2015 y quiero una trail',
+    'tengo una moto de 125 cc desde 2020, quiero una trail',
   ],
   [
     'naked, tengo el a2',

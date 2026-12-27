@@ -29,7 +29,7 @@ const REFUSED = `(?:${AMOUNT}|\\d{3,5}(?= no(?: (?:quiero|me interesan?|me valen
 const NO_AFTER =
   'no\\b(?! me (?:import|molest|asust|duel|preocup))(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
 const SURELY_BIKES = new RegExp(`\\b(?:${TYPE}|motos?|cosas)$`);
-const REJECTS_BIKE = `\\b(?:no (?:quiero|busco|miro|me (?:gustan?|valen?|van?|molan?|interesan?))|no sean?|no(?=(?: una?)? ${TYPE}\\b)|nada de|descart[a-z]*|sin|salvo|ni)(?: ni)?`;
+const REJECTS_BIKE = `\\b(?:no (?:quiero|busco|miro|me (?:gustan?|valen?|van?|molan?|interesan?))|no sean?|no(?=(?: una?)? ${TYPE}\\b)|nada de|descart[a-z]*|sin(?: contar)?|salvo|ni)(?: ni)?`;
 const ARTICLE = '(?: (?:una?|l[ao]s))?';
 /** Una marca, o lo que se rechace por su nombre. */
 const NAME =
@@ -304,7 +304,7 @@ const PLAIN: Rewrite[] = [
   ],
   // "Lo que pase de 9000 euros, descartado".
   [
-    /(?:,? y|,)? ?(?:todo )?\blo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae]|([a-z]+) mas)(?: (?:de|l[ao]s))* (\d+(?: ?(?:[a-z]+|€))?),? (?:descartad[oa]|fuera|tampoco(?! (?:me )?(?:importa|asusta|molesta))|ni (?:loco|de broma|mirarlo|hablar)|no (?:lo|la) (?:miro|quiero)|no(?= *(?:$|[,.;|]))|se me va)\b/g,
+    /(?:,? y|,)? ?(?:todo )?\blo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae]|([a-z]+) mas)(?: (?:de|l[ao]s))* (\d+(?: ?(?:[a-z]+|€))?),? (?:descartad[oa]|fuera(?! de (?!(?:mi )?presupuesto\b))|tampoco(?! (?:me )?(?:importa|asusta|molesta))|ni (?:loco|de broma|mirarlo|hablar)|no (?:lo|la) (?:miro|quiero)|no(?= *(?:$|[,.;|]))|se me va)\b/g,
     (_, verb = 'sea', limit) => ` | que ${verb} hasta ${limit} | `,
   ],
   [
@@ -2161,18 +2161,23 @@ const PLAIN: Rewrite[] = [
   // "Ni custom ni una scooter de más de 200 kg": fuera las dos, y el límite es para todas.
   [
     new RegExp(
-      `(${REJECTS_BIKE}${ARTICLE} (?:(?:${TYPE}|${NAME})(?:, ?(?:una? )?${TYPE})*(?: ni${ARTICLE} (?:${TYPE}|${NAME}))+|${TYPE} [oy]${ARTICLE} (?:${TYPE}|motos?))) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?! de (?:[\\d.]+ ?(?:€|euros?|eur|kg|kilos)(?![a-z])|\\d\\d? anos\\b|(?!20[0-3]\\d\\b)(?:[2-9]\\d{3}|\\d{5})(?!\\d| ?cc)))) de${NUMBER_NEXT}`,
+      `(${REJECTS_BIKE}${ARTICLE} (?:(?:${TYPE}|${NAME})(?:, ?(?:una? )?${TYPE})*(?: ni${ARTICLE} (?:${TYPE}|${NAME}))+|${TYPE} [oy]${ARTICLE} (?:${TYPE}|motos?))) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?= de (?:\\d+ ?(?:cc|cv|caballos|kw|nm)\\b|(?:19|20)\\d\\d\\b(?! ?(?:€|euros?|eur|km))|\\d{3}\\b(?! ?(?:€|euros?|eur|kg|kilos|km|mm|cm|l|litros))))) de${NUMBER_NEXT}(?= (?:unos )?[\\d.]+ ?(cc|cv|caballos|kw|nm)?)`,
       'g',
     ),
-    (all, refused, link, verb = '', limit) =>
+    (all, refused, link, verb = '', limit, power) => {
+      const isNotSo = /\bno sean?\b/.test(refused);
       // "Que no sea Honda ni Yamaha, con más de 100 CV" y "sin electrónica ni maletas, de menos de 200 kg".
-      (
-        link === 'con'
-          ? /\bno sean?\b/.test(refused) || !BOTH_BIKES.test(refused)
-          : !SURELY_BIKES.test(refused) && NOT_BIKES.test(refused)
-      )
+      const isWanted =
+        (verb && limit === 'menos') ||
+        (power && !link && !refused.endsWith(' con')) ||
+        (isNotSo && (power || link === 'con')) ||
+        (link === 'con'
+          ? !BOTH_BIKES.test(refused)
+          : !SURELY_BIKES.test(refused) && NOT_BIKES.test(refused));
+      return isWanted
         ? all
-        : `${refused} | que ${verb} ${limit === 'mas' ? 'hasta' : 'desde'}`,
+        : `${refused} | que ${verb} ${limit === 'mas' ? 'hasta' : 'desde'}`;
+    },
   ],
   [
     new RegExp(

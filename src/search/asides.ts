@@ -9,17 +9,12 @@ const UNIT =
 const BEHIND = '(?:detras|atras|de (?:paquete|pasajer[oa]|acompanante))';
 const NAMED = '(?:una?|la|las|los|el|mi)';
 const CLAUSE_END = '(?= *(?:$|[,.;|]))';
-/** Lo que se añade sobre la moto que ya se tiene, tras su cilindrada: "con 15 CV", "que pesa 200 kg", "tipo scooter". */
-const OWN_BIKE = new RegExp(
-  `^\\d*(?:[ ,]*(?:y )?(?:${[
-    '(?:cc|cv|kg|kilos|anos)\\b',
-    '(?:(?:con|de|unos|casi) )*\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|litros(?: de deposito)?)\\b',
-    'del?(?: ano)? (?:19|20)\\d\\d\\b',
-    'desde hace \\d+ anos\\b',
-    '(?:automatic|electric|nuev|viej|antigu|usad)[ao]\\b',
-    `(?:(?:es )?una )?(?:de )?(?:(?:tipo|estilo) )?${TYPE}\\b`,
-    '(?:que )?(?:yo |(?:me |le )?(?:pesa|tiene|da|gasta|consume|corre|coge|alcanza|llega|hace|cuesta|costo|vale|sigue|esta|va|anda|funciona|es)\\b|de (?!\\d)|con (?!\\d|mis?\\b|el\\b|carnet|permiso|licencia|a-?[12]?\\b|b\\b))(?:(?! y\\b)[^,])*',
-  ].join('|')}))*`,
+/**
+ * Lo que se cuenta de quien conduce tras hablar de la moto que ya tiene: "y tengo el A2", "y 4000 euros".
+ * El resto es de esa moto: "con 15 CV", "Honda", "que compré en 2015".
+ */
+const RIDER = new RegExp(
+  `\\b(?:y|pero) (?!(?:yo|pesa|tiene|es|era|esta|va|da|gasta|consume|corre|cuesta|vale|costo|funciona|sigue|anda|con|del?|se|otra|muy|la compre|unos|casi|motor|${TYPE}|\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|km|litros))\\b)|(?<!\\bque )\\b(?:(?:tengo|tenemos|mido|peso|soy|somos|vivo|voy|vamos|hago|llevo(?! con)|estoy|busco|quiero|pienso|pensaba|llego)|no (?:llego|alcanzo|me|tengo|quiero|soy|puedo)|me (?:gust|encant|mol|hace falta|muevo|saque|saco|da (?:igual|lo mismo|miedo)|voy))|\\b(?:carnet?|permiso|licencia|presupuesto|el a-?[12]?\\b|(?:el|con) b\\b|a-?[12]\\b)|(?<!\\bde )\\bmis? (?!motos?\\b)[a-z]|(?<!\\b(?:costo|costaron|vale|valio|cuesta|por|pague)(?: (?:unos|casi))? )(?<![\\d.])\\b\\d+ ?(?:€|euros?\\b)`,
 );
 
 /**
@@ -380,8 +375,8 @@ const ASIDES: Rewrite[] = [
     /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )([^,.;|]*?)(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
     // Lo de en medio solo se deja si dice algo más: "y tengo el A2", "y 4000 euros".
     (_, rest) => {
-      const more = rest.replace(OWN_BIKE, '');
-      return /[a-z]/.test(more.replace(/\by\b/g, '')) ? `${more}, ` : '';
+      const at = rest.search(RIDER);
+      return at < 0 ? '' : `${rest.slice(at)}, `;
     },
   ],
   [/\b(vibr)[ae]n? (?:nada )?a (?:los )?\d{2,3}\b/g, '$1e'],
