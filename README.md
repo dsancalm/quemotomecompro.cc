@@ -8,7 +8,7 @@
 
 # quemotomecompro.cc
 
-Encuentra la moto que te encaja entre los modelos de 1990 a 2026, o compara hasta cuatro.
+Encuentra la moto que te encaja entre los modelos vendidos desde 1990, o compara hasta cuatro.
 
 [![CI](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml)
 

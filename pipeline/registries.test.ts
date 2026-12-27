@@ -145,6 +145,23 @@ describe('updateRegistries', () => {
     expect(asked.filter((url) => url.includes('202701'))).toEqual([]);
   });
 
+  it('un mes de la DGT con el ZIP cortado no impide guardar los siguientes, y se nota', async () => {
+    const zip = zipOf(dgtLine());
+    mockFetch({
+      ...network,
+      'matriculaciones-automoviles-mensual': () =>
+        new Response(
+          '"https://x.es/export_mensual_mat_202612.zip" "https://x.es/export_mensual_mat_202701.zip"',
+        ),
+      '202612.zip': () => new Response(new Uint8Array(zip.subarray(0, -20))),
+      '202701.zip': () => new Response(new Uint8Array(zip)),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1991 })).rejects.toThrow(
+      '2026-12',
+    );
+    expect(readdirSync(join(dir, 'dgt'))).toEqual(['2027-01.tsv']);
+  });
+
   // Pedirlo otra vez contaría dos veces sus motos.
   it('suma los meses que faltaban a un año sin repetir los que ya van en su fichero', async () => {
     mkdirSync(join(dir, 'dgt'), { recursive: true });

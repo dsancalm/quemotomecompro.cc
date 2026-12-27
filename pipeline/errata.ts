@@ -70,8 +70,12 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'suzuki-intruder-1500-lc-1997': ['finalDrive'],
   // Es de aire y aceite.
   'suzuki-gsx1100f-1990': ['cooling'],
+  // La de 1990, con 14 CV menos, da 267.
+  'suzuki-gsx-r1100-1993': ['topSpeedKmh'],
   'suzuki-gsx600f-2003': ['topSpeedKmh'],
   'suzuki-intruder-m1800r-2006': ['co2GKm', 'consumptionL100Km'],
+  // La misma cifra que la GSX-R1100, y moto-data.net da 256.
+  'suzuki-rf900r-1994': ['topSpeedKmh'],
   'suzuki-rm-z250-2006': ['powerKw'],
   'suzuki-rm250-1990': ['powerKw'],
   'suzuki-sv650-1999': ['topSpeedKmh'],

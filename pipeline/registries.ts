@@ -60,10 +60,11 @@ export async function updateRegistries({
     console.log(`${path}: ${observations.length} filas`);
   };
 
-  // Mes a mes: casi siempre hay alguno que responde 404, y no debe parar los demás.
+  // Mes a mes: si uno responde 404 o llega roto, no debe parar los demás.
   const updateDgt = async () => {
     const pathOf = (period: number | string) => `${dir}/dgt/${period}.tsv`;
     mkdirSync(`${dir}/dgt`, { recursive: true });
+    const failures: string[] = [];
     for (const month of await dgt.listMonths()) {
       const { name, year } = month;
       const isInYearly =
@@ -71,9 +72,14 @@ export async function updateRegistries({
         !NOT_IN_YEARLY.includes(name) &&
         existsSync(pathOf(year));
       if (isInYearly || existsSync(pathOf(name))) continue;
-      const vehicles = await fetchDgtMonth(month);
-      if (vehicles) save(pathOf(name), vehicles);
+      try {
+        const vehicles = await fetchDgtMonth(month);
+        if (vehicles) save(pathOf(name), vehicles);
+      } catch (error) {
+        failures.push(`${name}: ${(error as Error).message}`);
+      }
     }
+    if (failures.length) throw new Error(failures.join('; '));
   };
   // Un año está cerrado si se pidió al terminar, junto con el siguiente.
   const updateRdw = async () => {

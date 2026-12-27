@@ -479,12 +479,6 @@
    "wheelbaseMm": 1280
   },
   "registrations": 16,
-  "photo": {
-   "file": "vespa-s125.webp",
-   "author": "MotorideSA",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -513,12 +507,6 @@
    "wheelbaseMm": 1280
   },
   "registrations": 7,
-  "photo": {
-   "file": "vespa-s125.webp",
-   "author": "MotorideSA",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -9390,12 +9390,7 @@
   "license": "CC-BY-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX80E.jpg"
  },
- "VESPA/S125": {
-  "file": "vespa-s125.webp",
-  "author": "MotorideSA",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
- },
+ "VESPA/S125": null,
  "VESPA/SEIGIORNI": {
   "file": "vespa-seigiorni.webp",
   "author": "Corvettec6r",
