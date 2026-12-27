@@ -203,6 +203,11 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
         }, false));
       if (location.search === asked) scrollPage(top);
     }
+    /** Safari recupera la página tal como se dejó, pero arriba del todo. */
+    function handlePageShow({ persisted }: PageTransitionEvent) {
+      if (persisted && history.scrollRestoration === 'manual')
+        scrollPage(history.state?.scrollY ?? 0);
+    }
     /** La barra de comparar cede su enlace, y sus fotos viajan a la comparativa. */
     function handleVersus(event: Event) {
       event.preventDefault();
@@ -222,6 +227,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       history.replaceState(null, '', location.pathname + location.hash);
     // Mejor antes de que se escriba.
     const warming = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
+    addEventListener('pageshow', handlePageShow);
     addEventListener('pagehide', saveScroll);
     // Al recargar, lo guardado en `pagehide` se pierde.
     addEventListener('beforeunload', saveScroll);
@@ -231,6 +237,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     addEventListener('versus', handleVersus);
     return () => {
       clearTimeout(warming);
+      removeEventListener('pageshow', handlePageShow);
       removeEventListener('pagehide', saveScroll);
       removeEventListener('beforeunload', saveScroll);
       removeEventListener('scrollend', saveOwnScroll);
@@ -266,6 +273,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             name="q"
             ref={box}
             required
+            // Sin escribir nada todavía, no se anuncia como erróneo.
+            aria-invalid={false}
             // Donde no crece sola.
             rows={1 + Math.floor(query.length / LINE_LENGTH)}
             maxLength={MAX_QUERY_LENGTH}

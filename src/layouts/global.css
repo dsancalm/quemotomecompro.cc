@@ -871,6 +871,11 @@
     display: none;
   }
 
+  .card,
+  tr {
+    break-inside: avoid;
+  }
+
   .shot,
   .standings path {
     /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */

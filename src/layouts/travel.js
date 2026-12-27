@@ -125,13 +125,14 @@ if (window.navigation?.activation?.navigationType === 'traverse')
   );
 addEventListener('pageswap', ({ viewTransition, activation }) => {
   if (!viewTransition) return;
+  // Saltarse el viaje no es un error que deba salir en la consola.
+  viewTransition.ready.catch(() => {});
   hug(document.querySelector('.scene .shot'), viewTransition);
   if (activation?.entry) pair(activation.entry.url, viewTransition);
 });
 addEventListener('pagereveal', ({ viewTransition }) => {
   const { from, navigationType } = window.navigation?.activation ?? {};
   if (!viewTransition) return;
-  // Saltarse el viaje no es un error que deba salir en la consola.
   viewTransition.ready.catch(() => {});
   // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
   document.documentElement.dataset.toured = '';

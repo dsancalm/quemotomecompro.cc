@@ -253,9 +253,8 @@
       min-width: 0;
     }
 
-    legend {
-      float: left;
-      padding-right: 0.75rem;
+    [aria-hidden] {
+      padding: 0.3em 0.75rem 0 0;
       color: var(--color-muted-foreground);
       white-space: nowrap;
     }
@@ -674,8 +673,8 @@
       }
     }
 
-    .controls fieldset:last-child legend {
-      @apply sr-only;
+    .controls [aria-hidden] {
+      display: none;
     }
   }
 
