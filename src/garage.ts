@@ -1,18 +1,18 @@
 import { versusUrl } from './bike/versus';
 import { MAX_COMPARED } from './search/compare';
 
-/** Una moto apartada para comparar. Se guarda en el navegador y sigue de página en página. */
+/** Una moto elegida para comparar. Se guarda en el navegador y se conserva al cambiar de página. */
 interface Parked {
   id: string;
   name: string;
-  /** Ruta de su foto, o de la silueta de su tipo. */
+  /** Ruta de su foto o de la silueta de su tipo. */
   photo?: string | undefined;
 }
 
 const KEY = 'garage';
 const NOTICE_MS = 5000;
 const FLIGHT_MS = 620;
-/** Sin permiso para guardar, la comparativa dura lo que la página. */
+/** Sin permiso para guardar, la selección se conserva solo mientras la página está abierta. */
 let unsaved: Parked[] | undefined;
 
 const isCalm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +20,7 @@ const buttons = () =>
   document.querySelectorAll<HTMLButtonElement>('[data-compare]');
 
 function read(): Parked[] {
-  // Con el almacén lleno se puede leer, pero lo guardado ya no es lo último.
+  // Con el almacén lleno se puede leer, pero el contenido guardado ya no es el último.
   if (unsaved) return unsaved;
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
@@ -42,12 +42,12 @@ function write(parked: Parked[]) {
   }
 }
 
-/** Una comparativa que llega por un enlace no toca lo apartado. */
+/** Una comparativa que se abre desde un enlace no modifica las motos de la barra. */
 const isParked = (compared: string[], parked: Parked[]) =>
   parked.length === compared.length &&
   parked.every(({ id }) => compared.includes(id));
 
-/** La que se quita de la comparativa de la barra deja también su hueco. */
+/** Si se quita una moto de la comparativa abierta desde la barra, también se quita de la barra. */
 export function unpark(gone: string, compared: string[]) {
   const parked = read();
   if (!isParked(compared, parked)) return;
@@ -55,7 +55,7 @@ export function unpark(gone: string, compared: string[]) {
   dispatchEvent(new Event('storage'));
 }
 
-/** La que se añade a la comparativa de la barra ocupa también el suyo. */
+/** Si se añade una moto a la comparativa abierta desde la barra, también se añade a la barra. */
 export function park(bike: Parked, compared: string[]) {
   const parked = read();
   if (!isParked(compared, parked)) return;
@@ -63,7 +63,10 @@ export function park(bike: Parked, compared: string[]) {
   dispatchEvent(new Event('storage'));
 }
 
-/** Marca los botones de las motos ya apartadas. Hay que llamarlo cuando aparecen botones nuevos. */
+/**
+ * Marca los botones de las motos que ya están en la barra. Se debe llamar cuando aparecen botones
+ * nuevos.
+ */
 export function markButtons(parked = read()) {
   for (const button of buttons())
     button.ariaPressed = String(
@@ -71,23 +74,24 @@ export function markButtons(parked = read()) {
     );
 }
 
-/** La moto vuela de donde está a su hueco de la barra. */
+/** Anima la moto desde su posición hasta su hueco en la barra. */
 function fly(from: HTMLImageElement, to: Element) {
   const photo = to.querySelector('img');
   const start = from.getBoundingClientRect();
   const end = (photo ?? to).getBoundingClientRect();
-  // Con la primera moto, la barra todavía está subiendo.
+  // Al añadir la primera moto, la barra todavía está subiendo.
   const tray = to.closest('.tray')?.getBoundingClientRect().bottom ?? 0;
   const rising = Math.max(0, tray - innerHeight);
-  // Hasta que llega, su hueco sigue vacío.
+  // El hueco permanece vacío hasta que llega la moto.
   const parked = photo?.animate({ opacity: [0, 0] }, { duration: FLIGHT_MS });
-  // La moto no llena su caja: se compara lo que se ve de ella en cada sitio.
+  // La moto no ocupa toda su caja, por lo que se compara la parte visible en cada sitio.
   const visible = ({ width, height }: DOMRect) =>
     Math.min(width / from.naturalWidth, height / from.naturalHeight);
   const scale = visible(end) / visible(start);
   const ghost = from.cloneNode() as HTMLImageElement;
   ghost.alt = '';
-  // No puede estar en dos sitios: vuelve cuando la otra ha llegado.
+  // La moto no puede verse en dos sitios a la vez. La original reaparece cuando la copia ha
+  // llegado.
   from
     .closest('.shot')
     ?.animate({ opacity: [0, 0, 1], offset: [0, 0.72, 1] }, FLIGHT_MS + 240);
@@ -123,7 +127,7 @@ function fly(from: HTMLImageElement, to: Element) {
     });
 }
 
-/** Pone en marcha la barra de `Base.astro` y los botones «Comparar» de la página. */
+/** Inicia la barra de `Base.astro` y los botones «Comparar» de la página. */
 export function openGarage(tray: HTMLElement) {
   const base = tray.dataset.base ?? '/';
   const spaces = [...tray.querySelectorAll('li')];
@@ -157,7 +161,7 @@ export function openGarage(tray: HTMLElement) {
       space.replaceChildren(button);
     });
     const isReady = parked.length > 1;
-    // La comparativa lo va a necesitar: que ya esté al llegar.
+    // El catálogo se solicita ya, porque la comparativa lo va a necesitar.
     if (isReady && tray.dataset.catalog)
       fetch(tray.dataset.catalog, { priority: 'low' }).catch(() => {});
     go?.toggleAttribute('data-waiting', !isReady);
@@ -170,17 +174,21 @@ export function openGarage(tray: HTMLElement) {
     markButtons(parked);
   }
 
-  /** Lo que no se nota mirando la barra se enseña además unos segundos. */
+  /**
+   * Anuncia el mensaje. Si la barra no permite deducirlo, se muestra además durante unos segundos.
+   */
   function say(text: string, isShown = false) {
     if (!voice) return;
     voice.textContent = text;
     voice.toggleAttribute('data-shown', isShown);
     clearTimeout(hiding);
-    // Vacío: oculto pero con «Deshacer» dentro, el tabulador se pararía en él.
+    // El aviso se vacía. Si quedara oculto con «Deshacer» dentro, el tabulador se detendría en él.
     if (isShown) hiding = window.setTimeout(hush, NOTICE_MS);
   }
 
-  /** Con el teclado en «Deshacer», espera: se iría justo antes de pulsarlo. */
+  /**
+   * Mientras el foco del teclado está en «Deshacer», el aviso se mantiene para que se pueda pulsar.
+   */
   function hush() {
     if (voice?.querySelector(':focus-visible')) {
       hiding = window.setTimeout(hush, NOTICE_MS);
@@ -221,7 +229,7 @@ export function openGarage(tray: HTMLElement) {
     if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
   }
 
-  /** La barra sube con la primera moto y baja con la última. */
+  /** La barra sube al añadir la primera moto y baja al quitar la última. */
   function slide(way: 'up' | 'down') {
     if (isCalm()) return;
     return tray.animate(
@@ -237,7 +245,8 @@ export function openGarage(tray: HTMLElement) {
   function empty() {
     write([]);
     markButtons([]);
-    // Mientras baja se puede apartar otra: se dibuja lo que haya al llegar.
+    // Mientras la barra baja se puede añadir otra moto, por lo que al terminar se dibuja el
+    // contenido actual.
     const isDown = slide('down');
     if (isDown) isDown.then(() => draw());
     else draw();
@@ -246,7 +255,7 @@ export function openGarage(tray: HTMLElement) {
   function remove(id: string) {
     const parked = read();
     const gone = parked.find((bike) => bike.id === id);
-    // Mientras la barra baja, la última sigue a la vista y se puede volver a pulsar.
+    // Mientras la barra baja, la última moto sigue visible y se puede volver a pulsar.
     if (!gone) return;
     const next = parked.filter((bike) => bike !== gone);
     if (next.length) {
@@ -256,7 +265,7 @@ export function openGarage(tray: HTMLElement) {
     say(`Se ha quitado la ${gone.name}`);
   }
 
-  /** El botón pulsado ya no está: el foco sigue en la barra o vuelve a la página. */
+  /** El botón pulsado ya no existe. El foco se mantiene en la barra o vuelve a la página. */
   function leave() {
     const next =
       (read().length && tray.querySelector<HTMLElement>('[data-remove]')) ||
@@ -273,7 +282,7 @@ export function openGarage(tray: HTMLElement) {
       leave();
     } else if (button?.dataset.empty !== undefined) {
       const before = read();
-      // Con dos clics seguidos, «Deshacer» no tendría nada que devolver.
+      // Con dos clics seguidos, «Deshacer» no tendría nada que recuperar.
       if (!before.length) return;
       empty();
       say('Se ha vaciado la comparativa.', true);
@@ -292,7 +301,8 @@ export function openGarage(tray: HTMLElement) {
       undo.focus();
     }
   });
-  // En la portada, el buscador enseña la comparativa sin salir y las motos van de la barra a su sitio.
+  // En la portada, el buscador muestra la comparativa sin cambiar de página y las motos se
+  // desplazan desde la barra a su sitio.
   go.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !go.href) return;
     const isTaken = !dispatchEvent(
@@ -303,14 +313,15 @@ export function openGarage(tray: HTMLElement) {
     say('');
     for (const photo of tray.querySelectorAll('img')) {
       const name = `bike-${photo.closest('button')?.dataset.remove}`;
-      // Un nombre repetido anula el viaje de todas: la de la barra manda.
+      // Un nombre repetido anula la transición de todas las motos, por lo que se conserva solo el
+      // de la barra.
       for (const shot of document.querySelectorAll<HTMLElement>('.shot'))
         if (shot.style.viewTransitionName === name)
           shot.style.viewTransitionName = 'none';
       photo.style.viewTransitionName = name;
     }
   });
-  // Otra pestaña, o la página que el navegador guardó al salir.
+  // La selección puede cambiar en otra pestaña o mientras el navegador tenía guardada la página.
   addEventListener('storage', () => draw());
   addEventListener('pageshow', ({ persisted }) => {
     if (persisted) draw();

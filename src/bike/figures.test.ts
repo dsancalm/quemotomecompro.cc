@@ -12,7 +12,8 @@ const specs = {
 const shown = (first?: FigureSpec) =>
   cardFigures({ specs }, first).map(({ value, unit }) => `${value} ${unit}`);
 
-// El catálogo guarda kW: enseñarlos como CV quitaría un cuarto de la potencia.
+// El catálogo guarda la potencia en kW. Si se mostrara como CV sin convertir, se perdería una
+// cuarta parte.
 it('la potencia va en CV', () => {
   expect(shown()).toEqual(['689 cc', '73 CV', '184 kg', '4,2 l/100']);
 });

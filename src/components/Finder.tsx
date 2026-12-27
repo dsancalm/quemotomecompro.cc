@@ -13,7 +13,7 @@ import './finder.css';
 
 interface Props {
   indexUrl: string;
-  /** Raíz del sitio, acabada en barra. */
+  /** Raíz del sitio, terminada en barra. */
   baseUrl: string;
 }
 
@@ -23,13 +23,19 @@ const EXAMPLES = [
   '500 cc para ciudad con consumo muy bajo',
 ];
 
-/** Las primeras ya se ven, por orden: estas frases son para quien escucha. */
+/**
+ * Estas frases se dirigen a quien utiliza un lector de pantalla, porque las primeras motos ya se
+ * ven por orden.
+ */
 const ORDER = /^(La que mejor encaja|Después,)/;
 
 const isEmpty = (found: Answer) =>
   !(found.kind === 'comparison' ? found.bikes : found.candidates).length;
 
-/** Con la marca y los años si no, se leería dos veces lo mismo: «CBR600RR o CBR600RR». */
+/**
+ * Incluye la marca y los años cuando dos motos comparten el modelo. Sin ellos se leería «CBR600RR o
+ * CBR600RR».
+ */
 const joinNames = (bikes: IndexedBike[]) =>
   bikes
     .map((bike) =>
@@ -40,11 +46,14 @@ const joinNames = (bikes: IndexedBike[]) =>
     .join(', ')
     .replace(/, (?=[^,]*$)/, ' o ');
 
-/** Lo que cabe en un móvil estrecho: de menos, la segunda línea saldría cortada. */
+/**
+ * Caracteres que caben por línea en un móvil estrecho. Con un valor mayor, la segunda línea
+ * quedaría cortada.
+ */
 const LINE_LENGTH = 22;
 const TITLE = '¿Qué moto me compro?';
 
-/** Deja terminar primero lo que se ve al llegar. */
+/** Espera para que termine primero lo que se ve al abrir la página. */
 const WARM_UP_MS = 2500;
 const NOTICEABLE_MS = 150;
 
@@ -58,16 +67,17 @@ function scrollPage(top: number) {
   saveScroll();
 }
 
-/** La portada deja sitio a la respuesta. */
+/** Sustituye la portada por la respuesta. */
 function render(update: () => void, isSearching: boolean) {
   const page = document.documentElement;
   const paint = () => {
     update();
     page.toggleAttribute('data-searching', isSearching);
-    // Al volver a la portada, sus motos ya han llegado.
+    // Al volver a la portada, sus motos ya no repiten la entrada.
     page.toggleAttribute('data-toured', true);
   };
-  // Al abrir un enlace no hay nada que tapar: subir la página solo retrasaría la respuesta.
+  // Al abrir un enlace no hay contenido anterior que tapar, y la animación solo retrasaría la
+  // respuesta.
   if (
     isSearching &&
     document.querySelector('[data-searching] .answer:not([data-kind])')
@@ -83,7 +93,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const box = useRef<HTMLTextAreaElement>(null);
   const output = useRef<HTMLDivElement>(null);
-  /** La búsqueda de la URL que se está viendo. */
+  /** Búsqueda de la URL que se muestra en este momento. */
   const searched = useRef('');
   const catalog = useRef<Promise<IndexedBike[]>>(undefined);
 
@@ -109,13 +119,15 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const asked = location.search;
     searched.current = asked;
     setQuery(text);
-    // Con el catálogo ya cargado no llega a verse «Buscando…».
+    // Si el catálogo ya está cargado, no llega a verse «Buscando…».
     const waiting = setTimeout(() => {
       if (location.search === asked) setStatus('loading');
     }, NOTICEABLE_MS);
-    // Las fichas enlazan comparativas con las motos exactas, no solo con su nombre.
+    // Las fichas enlazan comparativas con los identificadores de las motos, además de con sus
+    // nombres.
     const ids = new Set(new URLSearchParams(asked).getAll('id'));
-    // Interpretar por primera vez es lo que más tarda: se adelanta mientras se descarga el catálogo.
+    // La primera interpretación es el paso más lento, por lo que se adelanta mientras se descarga
+    // el catálogo.
     if (!catalog.current && !ids.size) setTimeout(() => answer(text, []));
     let bikes: IndexedBike[];
     try {
@@ -126,12 +138,12 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     } finally {
       clearTimeout(waiting);
     }
-    // Con Atrás se puede haber cambiado de búsqueda mientras cargaba el catálogo.
+    // Mientras se cargaba el catálogo se puede haber cambiado de búsqueda con el botón Atrás.
     if (location.search !== asked) return;
     const exact = [...ids]
       .flatMap((id) => bikes.find((bike) => bike.id === id) ?? [])
       .slice(0, MAX_COMPARED);
-    // Si alguna ya no tiene esa dirección, el texto la encuentra por su nombre.
+    // Si alguna moto ya no tiene esa dirección, se localiza por su nombre mediante el texto.
     const isWhole = exact.length === Math.min(ids.size, MAX_COMPARED);
     const found =
       isWhole && exact.length > 1 ? compare(exact) : answer(text, bikes);
@@ -139,7 +151,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       found.kind === 'comparison' && found.bikes.length > 1
         ? joinNames(found.bikes)
         : text;
-    // Quien llama desplaza la página: los resultados ya tienen que estar pintados.
+    // Después de esta llamada se desplaza la página, por lo que los resultados deben estar ya
+    // pintados.
     await render(() => {
       setBikes(bikes);
       setResult({ ...found, asked });
@@ -147,16 +160,17 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     }, true);
   }
 
-  /** La búsqueda va en la URL para compartirla y recuperarla con Atrás. */
+  /** La búsqueda se incluye en la URL para poder compartirla y recuperarla con el botón Atrás. */
   async function visit(url: string) {
     const { search: asked } = new URL(url, location.href);
     if (location.search !== asked) {
       saveScroll();
-      // Al volver, el navegador movería primero los resultados y luego llegaría la portada.
+      // Si lo hiciera el navegador, al volver se desplazarían primero los resultados y después
+      // aparecería la portada.
       history.scrollRestoration = 'manual';
       history.pushState(null, '', url);
     }
-    // Cierra el teclado del móvil y deja el tabulador ante los resultados.
+    // Cierra el teclado del móvil y sitúa el foco delante de los resultados.
     output.current?.focus({ preventScroll: true });
     await painted();
     if (location.search !== asked) return;
@@ -165,7 +179,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
   }
 
   function submit(text: string) {
-    // Repetir el mismo texto conserva las motos exactas que pedía el enlace.
+    // Si se repite el mismo texto, se conservan las motos exactas que indicaba el enlace.
     const isSame = new URLSearchParams(location.search).get('q') === text;
     visit(isSame ? location.search : `?${new URLSearchParams({ q: text })}`);
   }
@@ -177,12 +191,12 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       return shared && search(shared.slice(0, MAX_QUERY_LENGTH));
     }
     function saveOwnScroll() {
-      // Entre que cambia la dirección y llega su página, lo que se ve es de otra.
+      // Entre el cambio de dirección y la carga de su página se sigue mostrando la anterior.
       if (location.search === searched.current) saveScroll();
     }
     async function handlePopState() {
       const saved = history.state?.scrollY;
-      // Un enlace a otra parte de la página (#datos) también pasa por aquí.
+      // Un enlace a otra parte de la página, como #datos, también genera este evento.
       if (location.search === searched.current) {
         if (saved !== undefined && history.scrollRestoration === 'manual')
           scrollPage(saved);
@@ -203,35 +217,38 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
         }, false));
       if (location.search === asked) scrollPage(top);
     }
-    /** Safari recupera la página tal como se dejó, pero arriba del todo. */
+    /** Safari recupera la página tal como estaba, pero desplazada al principio. */
     function handlePageShow({ persisted }: PageTransitionEvent) {
       if (persisted && history.scrollRestoration === 'manual')
         scrollPage(history.state?.scrollY ?? 0);
     }
-    /** La barra de comparar cede su enlace, y sus fotos viajan a la comparativa. */
+    /**
+     * Gestiona el enlace de la barra de comparar, cuyas fotos se desplazan hasta la comparativa.
+     */
     function handleVersus(event: Event) {
       event.preventDefault();
       document.documentElement.dataset.flown = '';
       visit((event as CustomEvent<string>).detail)
-        // Redibuja la barra: sus fotos ya no viajan.
+        // Vuelve a dibujar la barra, porque sus fotos ya no forman parte de la transición.
         .finally(() => dispatchEvent(new Event('storage')));
     }
-    // Sin búsqueda en la URL, conserva lo escrito antes de que cargara React.
+    // Si la URL no incluye una búsqueda, se conserva el texto escrito antes de que cargara React.
     const scrolled = history.state?.scrollY;
     const restored = searchFromUrl();
     if (!restored) setQuery(box.current?.value ?? '');
     if (scrolled && (restored || history.scrollRestoration === 'manual'))
       Promise.resolve(restored).then(() => scrollTo(0, scrolled));
-    // Con restos en la URL (?fbclid=…), ir a otra parte de la portada borraría lo escrito.
+    // Si la URL incluye otros parámetros (?fbclid=…), ir a otra parte de la portada borraría el
+    // texto escrito.
     if (!restored && location.search)
       history.replaceState(null, '', location.pathname + location.hash);
-    // Mejor antes de que se escriba.
+    // El catálogo se carga antes de que se empiece a escribir.
     const warming = setTimeout(() => loadCatalog().catch(() => {}), WARM_UP_MS);
     addEventListener('pageshow', handlePageShow);
     addEventListener('pagehide', saveScroll);
-    // Al recargar, lo guardado en `pagehide` se pierde.
+    // Al recargar se pierde el valor guardado en `pagehide`.
     addEventListener('beforeunload', saveScroll);
-    // Al salir con Atrás o Adelante, la dirección ya es otra cuando se avisa.
+    // Al salir con Atrás o Adelante, la dirección ya ha cambiado cuando se recibe el evento.
     addEventListener('scrollend', saveOwnScroll);
     addEventListener('popstate', handlePopState);
     addEventListener('versus', handleVersus);
@@ -246,13 +263,14 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     };
   }, []);
 
-  // Fuera de la comparativa que abrió la barra, las motos vuelven a entrar rodando.
+  // Al salir de la comparativa que abrió la barra, las motos recuperan la animación de entrada.
   useEffect(() => {
     if (result?.kind !== 'comparison')
       delete document.documentElement.dataset.flown;
   }, [result]);
 
-  // Los resultados anteriores se quedan hasta que llegan los nuevos: así las fotos viajan.
+  // Los resultados anteriores se mantienen hasta que llegan los nuevos, lo que permite desplazar
+  // las fotos.
   const shown = status === 'failed' ? undefined : result;
   const isVersus = shown?.kind === 'comparison' && shown.bikes.length > 1;
 
@@ -273,9 +291,9 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             id="query"
             name="q"
             ref={box}
-            // `required` haría que Firefox lo anunciara como erróneo estando vacío.
+            // Con `required`, Firefox anunciaría el campo vacío como erróneo.
             aria-required
-            // Donde no crece sola.
+            // Para los navegadores en los que la caja no crece por sí sola.
             rows={1 + Math.floor(query.length / LINE_LENGTH)}
             maxLength={MAX_QUERY_LENGTH}
             value={query}
@@ -332,7 +350,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           {status === 'loading' && !result && (
             <p
               ref={(line) => {
-                // Solo si se acaba de pulsar Buscar: al abrir un enlace la página empieza arriba.
+                // El foco solo se mueve si se acaba de pulsar Buscar. Al abrir un enlace, la página
+                // empieza desde el principio.
                 if (document.activeElement === output.current)
                   line?.scrollIntoView({ block: 'nearest' });
               }}
@@ -349,7 +368,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
           )}
           {isVersus ? (
             <>
-              {/* El carácter invisible evita que «MT-07» se parta por el guion. */}
+              {/* El carácter invisible evita que «MT-07» se divida por el guion. */}
               <h1>{joinNames(shown.bikes).replaceAll('-', '-\u2060')}</h1>
               <p className="sr-only">{shown.summary[0]}</p>
             </>

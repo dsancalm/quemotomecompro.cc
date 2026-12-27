@@ -22,10 +22,10 @@ const bike: Bike = {
 };
 
 describe('ficha', () => {
-  // Un dato nuevo del esquema que nadie coloque se quedaría sin enseñar.
+  // Un dato nuevo del esquema que no se asigne a ningún apartado no se mostraría.
   it('coloca todos los datos del esquema', () => {
     const placed = GROUPS.flatMap(({ keys }) => keys);
-    // El precio va con los años.
+    // El precio se muestra junto a los años.
     expect([...placed, 'priceEur'].sort()).toEqual([...SPEC_KEYS].sort());
   });
 
@@ -52,7 +52,7 @@ describe('ficha', () => {
     expect(
       explainYears({ ...bike, sources: [source('DGT, microdatos')] }),
     ).toContain('en diciembre de 2014');
-    // La de 2015 pudo matricularse antes de que empezaran los datos.
+    // La moto de 2015 pudo matricularse antes de que empezaran los datos.
     expect(
       explainYears({
         ...bike,

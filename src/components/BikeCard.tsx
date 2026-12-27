@@ -11,13 +11,13 @@ interface Props {
   baseUrl: string;
   isEager?: boolean;
   isTravelling?: boolean;
-  /** En lugar del botón de comparar. */
+  /** Contenido que sustituye al botón de comparar. */
   action?: ReactNode;
-  /** La cifra que va delante: por la que se ordena. */
+  /** Cifra que se muestra en primer lugar, porque es la que ordena la lista. */
   first?: FigureSpec | undefined;
-  /** Su puesto en la lista: al reordenar, la moto nueva tapa ahí a la que había. */
+  /** Posición en la lista. Al reordenar, la moto nueva tapa en ese sitio a la anterior. */
   place?: number;
-  /** Lo que se dice de esta moto y no de las demás. */
+  /** Texto específico de esta moto. */
   children?: ReactNode;
 }
 
@@ -35,7 +35,7 @@ export function Credit({ bike: { photo } }: { bike: IndexedBike }) {
   );
 }
 
-/** Una moto sobre el color de su carrocería, con sus cifras debajo. */
+/** Tarjeta con la moto sobre el color de su carrocería y sus cifras debajo. */
 export default function BikeCard({
   bike,
   baseUrl,

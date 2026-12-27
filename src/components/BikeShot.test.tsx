@@ -38,7 +38,7 @@ it('la sombra cae donde apoya cada rueda, con la misma inclinación', () => {
   ]);
 });
 
-// Sobre una foto entera, la sombra y el brillo taparían el fondo.
+// Sobre una foto sin recortar, la sombra y el brillo taparían el fondo.
 it('una foto con su fondo se enseña tal cual', () => {
   const shot = show();
   expect(shot.querySelector('.tone-photo')).toBeTruthy();

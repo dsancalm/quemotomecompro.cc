@@ -1,7 +1,7 @@
 import type { Bike } from '~/catalog/schema';
 import { CV_PER_KW, formatNumber, type NumericSpec } from '~/catalog/specs';
 
-/** Para las tarjetas: nombre corto y unidad aparte, que va en pequeño. */
+/** Cifras de las tarjetas, con un nombre corto y la unidad aparte, que se muestra en pequeño. */
 const FIGURES = {
   displacementCc: ['Cilindrada', 'cc'],
   powerKw: ['Potencia', 'CV'],
@@ -14,7 +14,10 @@ const FIGURES = {
 } satisfies Partial<Record<NumericSpec, [label: string, unit: string]>>;
 
 export type FigureSpec = keyof typeof FIGURES;
-/** En orden de importancia. El precio, que pocas tienen, solo si se pide. */
+/**
+ * Cifras por orden de importancia. El precio solo se muestra si se pide, porque pocas motos lo
+ * tienen.
+ */
 const CARD_SPECS = (Object.keys(FIGURES) as FigureSpec[]).filter(
   (key) => key !== 'priceEur',
 );
@@ -36,11 +39,11 @@ export function figureOf(
   return { label, value: formatNumber(shown), unit };
 }
 
-/** Las que tiene la moto. */
+/** Cifras que tiene la moto. */
 export const figuresOf = (bike: Pick<Bike, 'specs'>, keys: FigureSpec[]) =>
   keys.flatMap((key) => figureOf(key, bike) ?? []);
 
-/** Las cuatro que caben en una tarjeta. */
+/** Las cuatro cifras que caben en una tarjeta. */
 export const cardFigures = (bike: Pick<Bike, 'specs'>, first?: FigureSpec) =>
   figuresOf(
     bike,

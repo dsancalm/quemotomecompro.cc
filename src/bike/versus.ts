@@ -1,6 +1,6 @@
 /**
- * Dirección de una comparativa. Hay nombres que el texto no distingue: los
- * identificadores sí.
+ * Dirección de una comparativa. Se incluyen los identificadores porque hay motos que
+ * no se pueden distinguir solo por el nombre.
  */
 export const versusUrl = (
   baseUrl: string,

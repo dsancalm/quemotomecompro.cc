@@ -6,7 +6,10 @@ export interface Columns {
 const isRow = (value: unknown) =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-/** El catálogo, con una lista por dato: sin repetir sus nombres en cada moto ocupa un cuarto menos. */
+/**
+ * Convierte el catálogo en una lista por dato. Como los nombres no se repiten en cada moto, ocupa
+ * una cuarta parte menos.
+ */
 export function toColumns(rows: object[]): Columns {
   const keys = new Set(rows.flatMap((row) => Object.keys(row)));
   return Object.fromEntries(
@@ -22,7 +25,7 @@ export function toColumns(rows: object[]): Columns {
   );
 }
 
-/** Deshace `toColumns`: lo que no tiene dato, o llega como `null`, no está. */
+/** Invierte `toColumns`. Los valores que faltan o que llegan como `null` se omiten. */
 export function toRows<T>(columns: Columns): T[] {
   const rows: Row[] = [];
   for (const [key, column] of Object.entries(columns)) {

@@ -4,7 +4,8 @@ import { transition } from './transition';
 
 afterEach(() => Reflect.deleteProperty(document, 'startViewTransition'));
 
-// Buscar otra vez a mitad del viaje lo cancela: sin atenderlo, saldría un error en la consola.
+// Volver a buscar a mitad de la transición la cancela. Si no se gestionara, aparecería un error en
+// la consola.
 it('si otro cambio se adelanta, se pierde el viaje pero no el cambio', async () => {
   const types = new Set<string>();
   Object.assign(document, {
@@ -17,6 +18,6 @@ it('si otro cambio se adelanta, se pierde el viaje pero no el cambio', async () 
   const update = vi.fn();
   await transition(update, 'order');
   expect(update).toHaveBeenCalledOnce();
-  // De este nombre depende que las fotos barran en su sitio en vez de viajar.
+  // De este nombre depende que las fotos se sustituyan en su sitio en lugar de desplazarse.
   expect([...types]).toEqual(['order']);
 });

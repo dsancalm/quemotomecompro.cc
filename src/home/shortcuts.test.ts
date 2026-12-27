@@ -10,7 +10,7 @@ describe('atajos de la portada', () => {
     }
   });
 
-  // La portada dice que son las más matriculadas: no puede ser mentira.
+  // La portada indica que son las más matriculadas, por lo que debe ser cierto.
   it('en cada tipo van los modelos más matriculados, sumando sus generaciones', () => {
     for (const { type, bikes } of typeShortcuts(indexed)) {
       const totals = new Map<string, number>();
@@ -38,7 +38,7 @@ describe('atajos de la portada', () => {
     }
   });
 
-  // El buscador puede dejar de entender una de las frases, que van escritas a mano.
+  // Las frases están escritas a mano y el buscador podría dejar de entender alguna.
   it('todas las de una lista tienen la cifra que se enseña', () => {
     for (const { title, figure, bikes } of listShortcuts(indexed)) {
       expect(bikes.length, title).toBeGreaterThan(0);

@@ -4,12 +4,12 @@ import type { Category, IndexedBike } from '~/catalog/schema';
 import { CATEGORY_NAMES } from '~/catalog/specs';
 import { type Answer, answer } from '~/search/answer';
 
-/** Un enlace a una búsqueda hecha, con lo que se encuentra al abrirla. */
+/** Enlace a una búsqueda preparada, con los resultados que muestra al abrirse. */
 interface Shortcut {
   title: string;
   query: string;
   total: number;
-  /** Las primeras del resultado. */
+  /** Primeras motos del resultado. */
   bikes: IndexedBike[];
 }
 
@@ -28,7 +28,7 @@ const TYPES: Category[] = [
   'cross',
 ];
 
-/** Consultas que el buscador entiende. La cifra que se enseña es la que decide. */
+/** Consultas que el buscador entiende. La cifra que se muestra es la que determina el orden. */
 const LISTS: { title: string; query: string; figure: FigureSpec }[] = [
   {
     title: 'Asiento a menos de 780 mm y más de 45 CV',
@@ -76,7 +76,7 @@ const capitalize = (text: string) =>
   text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
- * Los modelos más matriculados de cada tipo. De cada uno sale su generación más
+ * Modelos más matriculados de cada tipo. De cada uno se muestra su generación más
  * vendida, con las matriculaciones de todas.
  */
 export function typeShortcuts(catalog: IndexedBike[]) {
@@ -107,7 +107,7 @@ export function typeShortcuts(catalog: IndexedBike[]) {
 export const listShortcuts = (catalog: IndexedBike[]) =>
   LISTS.map(({ title, query, figure }) => {
     const { bikes, ...list } = open(title, query, catalog);
-    // En potencia manda la más alta; en lo demás, la más baja.
+    // En potencia va primero la cifra más alta y en los demás datos, la más baja.
     const sign = figure === 'powerKw' ? -1 : 1;
     return {
       figure,

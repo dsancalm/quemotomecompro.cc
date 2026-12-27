@@ -4,10 +4,11 @@ import type { IndexedBike } from '~/catalog/schema';
 import type { Comparison } from '~/search/compare';
 import BikeShot from './BikeShot';
 
-// En el móvil la tabla se coloca como una rejilla, y Safari deja entonces de leerla como tabla.
+// En el móvil, la tabla se presenta como una rejilla y Safari deja de anunciarla como tabla. Los
+// roles lo evitan.
 const as = (role: string) => ({ role });
 
-/** Todos los datos, uno por fila, con lo mejor de cada una señalado. */
+/** Tabla con todos los datos, uno por fila, en la que se señala el mejor valor de cada uno. */
 export default function ComparisonTable({
   bikes,
   rows,
@@ -73,7 +74,10 @@ export default function ComparisonTable({
   );
 }
 
-/** La señal va pegada a la cifra; lo que hay entre paréntesis, «(92,2 kW)», puede bajar a otra línea. */
+/**
+ * La señal se mantiene junto a la cifra. El texto entre paréntesis, como «(92,2 kW)», puede pasar a
+ * otra línea.
+ */
 function Value({ text, children }: { text: string; children: ReactNode }) {
   const [, figure, unit, aside] =
     /^([\d.,]+) ([^(]+?)( \(.+\))?$/.exec(text) ?? [];
@@ -98,7 +102,7 @@ function Value({ text, children }: { text: string; children: ReactNode }) {
   );
 }
 
-/** Con los años: es lo que distingue dos generaciones del mismo modelo. */
+/** Incluye los años, que permiten distinguir dos generaciones del mismo modelo. */
 function Name({ bike }: { bike: IndexedBike }) {
   return (
     <>

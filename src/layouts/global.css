@@ -1,7 +1,10 @@
 @import "tailwindcss" source("..");
 @import "./card.css";
 
-/* La letra que se ve mientras llega Overpass, con sus medidas: así las líneas se parten donde luego. */
+/*
+ * Fuente que se ve mientras llega Overpass. Se ajusta a sus medidas para que las líneas se partan
+ * en el mismo sitio.
+ */
 @font-face {
   font-family: "Overpass de reserva";
   src: local("Arial"), local("Liberation Sans");
@@ -22,7 +25,7 @@
   line-gap-override: 0%;
 }
 
-/* Nombres de shadcn/ui. La interfaz va en blanco y negro: el color lo ponen las motos. */
+/* Nombres de shadcn/ui. La interfaz es en blanco y negro, y el color lo aportan las motos. */
 @theme {
   --font-sans: var(--font-overpass);
 
@@ -49,7 +52,10 @@
     color-scheme: light;
     scroll-padding-block: 1rem calc(var(--tray) + 1rem);
 
-    /* Solo al pulsar un enlace del menú: con el tabulador, la página iría siempre por detrás del foco. */
+    /*
+     * El desplazamiento suave se aplica solo al pulsar un enlace del menú. Con el tabulador, la
+     * página iría siempre por detrás del foco.
+     */
     @media (prefers-reduced-motion: no-preference) {
       &:has(:is(.masthead, .tabs) :focus) {
         scroll-behavior: smooth;
@@ -72,12 +78,12 @@
       }
     }
 
-    /* Con la comparativa delante sobra la barra. */
+    /* Mientras se muestra la comparativa, la barra no es necesaria. */
     &[data-searching]:has(.versus) {
       --tray: 0px;
     }
 
-    /* Lo que tapa lo que se queda pegado arriba. */
+    /* Altura que ocupan los elementos fijados en la parte superior. */
     &:has(.tabs) {
       scroll-padding-top: 4.5rem;
 
@@ -189,7 +195,10 @@
     box-shadow: 0 0 0 2px var(--color-background);
   }
 
-  /* «Saltar al contenido» y «Tipos» enfocan la zona entera: el marco no señalaría nada. */
+  /*
+   * «Saltar al contenido» y «Tipos» enfocan la zona completa, por lo que un marco no aportaría
+   * información.
+   */
   :is(main, #tipos):focus-visible {
     outline: none;
     box-shadow: none;
@@ -204,7 +213,10 @@
   .link {
     display: inline-block;
     padding-block: 0.6875rem;
-    /* Safari anterior a 26.2 descarta el atajo con grosor o color, y el minificador lo junta si se le da pie. */
+    /*
+     * Safari anterior a 26.2 descarta la propiedad abreviada con grosor o color, y el minificador
+     * la genera si las propiedades van juntas.
+     */
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.2em;
@@ -243,7 +255,10 @@
     scale: 0.97;
   }
 
-  /* Overpass deja más aire abajo que arriba: sin esto, el texto de los botones queda alto. */
+  /*
+   * Overpass deja más espacio debajo que encima. Sin esta corrección, el texto de los botones queda
+   * alto.
+   */
   .solid,
   .menu-button,
   .tray > a,
@@ -254,7 +269,7 @@
     padding-top: 0.3em;
   }
 
-  /* El botón de radio sigue ahí, transparente, encima de su etiqueta. */
+  /* El botón de radio se mantiene, transparente, encima de su etiqueta. */
   .pick {
     position: relative;
 
@@ -333,7 +348,10 @@
   .masthead {
     position: relative;
     z-index: 1;
-    /* Como la barra: la moto que viaja pasa por debajo, y el logo no desaparece para volver al final. */
+    /*
+     * Igual que en la barra, la moto pasa por debajo durante la transición y el logo no desaparece
+     * para volver al final.
+     */
     view-transition-name: masthead;
     display: flex;
     flex-wrap: wrap;
@@ -448,7 +466,10 @@
       width: 3rem;
     }
 
-    /* Donde se partiría letra a letra, queda el logo y el nombre se sigue leyendo en voz alta. */
+    /*
+     * Cuando el nombre se dividiría letra a letra, se muestra solo el logo y el lector de pantalla
+     * sigue leyendo el nombre.
+     */
     @media (max-width: 20.49rem) {
       span {
         @apply sr-only;
@@ -488,7 +509,7 @@
     color: var(--color-foreground);
     font-size: 0.9375rem;
     font-weight: 600;
-    /* Sin fundir el fondo: a medio camino, el texto tendría su mismo color. */
+    /* El fondo cambia sin transición. A mitad de camino, el texto tendría su mismo color. */
     transition: scale 0.15s;
 
     svg {
@@ -497,7 +518,7 @@
       height: 1.25rem;
     }
 
-    /* Donde no cabe, --label es none y queda el signo. */
+    /* Cuando no cabe, --label es none y se muestra solo el signo. */
     > span {
       display: var(--label, inline);
       margin-right: 0.125rem;
@@ -534,7 +555,7 @@
     padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom));
     background: var(--color-foreground);
     color: var(--color-background);
-    /* Al cambiar de página se queda quieta, por encima de lo que viaja. */
+    /* Al cambiar de página, la barra permanece fija por encima de los elementos en movimiento. */
     view-transition-name: tray;
 
     [data-parked] & {
@@ -669,7 +690,7 @@
       }
     }
 
-    /* Donde no caben los cuatro huecos y los botones en una fila, van en dos. */
+    /* Cuando los cuatro huecos y los botones no caben en una fila, se colocan en dos. */
     @media (max-width: 23.99rem) {
       flex-wrap: wrap;
 
@@ -682,7 +703,9 @@
       }
     }
 
-    /* Con la página muy ampliada taparía más de la mitad: espera al final. */
+    /*
+     * Con la página muy ampliada, la barra taparía más de la mitad, por lo que se coloca al final.
+     */
     @media (max-width: 23.99rem) and (max-height: 20rem) {
       position: static;
     }
@@ -702,7 +725,7 @@
     font-weight: 600;
   }
 
-  /* Sin JavaScript, ni se busca ni se aparta. */
+  /* Sin JavaScript no se puede buscar ni añadir motos para comparar. */
   @media (scripting: none) {
     .compare,
     .ask,
@@ -725,7 +748,7 @@
   }
 }
 
-/* La moto viaja de la lista a su ficha, y su color crece hasta llenar la página. */
+/* La moto se desplaza de la lista a su ficha y su color crece hasta llenar la página. */
 ::view-transition-group(*) {
   animation-duration: 0.5s;
   animation-timing-function: var(--ease-glide);
@@ -746,7 +769,10 @@
   height: 100%;
 }
 
-/* Al reordenar, cada hueco sigue en su sitio y la moto nueva barre a la que había: si viajaran, dejarían su color vacío y cruzarían por encima de los textos. */
+/*
+ * Al reordenar, cada hueco se mantiene en su sitio y la moto nueva tapa a la anterior. Si se
+ * desplazaran, dejarían su color vacío y cruzarían por encima de los textos.
+ */
 :root:active-view-transition-type(order) .ranked {
   .shot {
     /* biome-ignore lint/complexity/noImportantStyles: el nombre va escrito en cada foto, y una regla normal no lo quita. */
@@ -772,7 +798,10 @@
   animation: sweep-over 0.5s var(--ease-glide);
 }
 
-/* Las fotos tienen distinta forma: la moto no se deforma, y se apoya siempre abajo. */
+/*
+ * Las fotos tienen formas distintas. La moto conserva sus proporciones y se apoya siempre en la
+ * parte inferior.
+ */
 ::view-transition-old(.bike),
 ::view-transition-new(.bike) {
   height: 100%;
@@ -780,7 +809,10 @@
   object-position: 50% 100%;
 }
 
-/* Es la misma moto: fundir una foto con otra enseñaría dos, y su color, la cabecera y la barra se verían desvaídos. */
+/*
+ * Se trata de la misma moto. Un fundido entre las dos fotos mostraría dos motos, y su color, la
+ * cabecera y la barra se verían desvaídos.
+ */
 ::view-transition-old(.bike),
 ::view-transition-old(field),
 ::view-transition-old(masthead) {
@@ -795,13 +827,16 @@
   animation: none;
 }
 
-/* La barra nueva llega sin fotos: la de antes la tapa mientras las pone. */
+/* La barra nueva llega sin fotos. La anterior la tapa mientras se cargan. */
 ::view-transition-old(tray) {
   z-index: 1;
   animation: hold 0.3s step-end both;
 }
 
-/* La que solo está en una de las dos páginas sí se funde. «:not(:only-child)» no casa nunca en Chromium 159. */
+/*
+ * El elemento que solo está en una de las dos páginas sí se funde. «:not(:only-child)» no se cumple
+ * nunca en Chromium 159.
+ */
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(.bike):only-child,
   ::view-transition-old(tray):only-child,
@@ -816,7 +851,7 @@
   }
 }
 
-/* La página nueva sube y tapa la que había. */
+/* La página nueva sube y tapa la anterior. */
 @media (prefers-reduced-motion: no-preference) {
   :root:active-view-transition-type(page) {
     &::view-transition-old(root) {
@@ -837,7 +872,10 @@
   }
 }
 
-/* El final también hay que decirlo: de un recorte a ninguno no hay pasos intermedios, y sería un corte. */
+/*
+ * El estado final también se debe declarar. Entre un recorte y ninguno no hay pasos intermedios, y
+ * el cambio sería brusco.
+ */
 @keyframes unroll {
   from {
     clip-path: inset(100% 0 0);
@@ -865,7 +903,10 @@
   }
 }
 
-/* En papel, la barra taparía el final de cada hoja, y lo que entra al desplazarse saldría a medio camino. */
+/*
+ * En papel, la barra taparía el final de cada hoja y los elementos que aparecen al desplazarse
+ * saldrían a medio camino.
+ */
 @media print {
   .tray,
   .controls,

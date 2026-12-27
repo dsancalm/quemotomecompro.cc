@@ -12,8 +12,9 @@ const SAMPLE = 'z900';
 const HALF = 2500;
 
 /**
- * La primera búsqueda prepara reglas y nombres, y congela un móvil lento casi un
- * segundo. Se adelanta por partes, y entre una y otra se atiende lo que se pulse.
+ * La primera búsqueda prepara las reglas y los nombres, lo que bloquea un móvil lento
+ * durante casi un segundo. La preparación se adelanta por partes y, entre una y otra,
+ * se atienden las pulsaciones.
  */
 export async function warmUp(bikes: IndexedBike[], isNeeded: () => boolean) {
   const steps = [

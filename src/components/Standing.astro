@@ -10,7 +10,7 @@ interface Props {
 
 const { standings, specs } = Astro.props;
 const HEIGHT = 40;
-/** Una barra de 1 de ancho en cada unidad, con hueco entre ellas. */
+/** Cada barra ocupa 1 de ancho, con un hueco entre ellas. */
 const barsPath = (bars: number[]) =>
   bars
     .map((share, index) =>
@@ -72,7 +72,7 @@ const barsPath = (bars: number[]) =>
     stroke-width: 1;
   }
 
-  /* Crecen las barras de las demás y luego sube la suya. */
+  /* Primero crecen las barras de las demás motos y después, la de esta. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       div {

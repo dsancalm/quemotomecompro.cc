@@ -13,7 +13,7 @@ interface Props {
   baseUrl: string;
 }
 
-/** Por qué se puede ordenar y si primero va el mayor. */
+/** Criterios de ordenación, con la indicación de si el valor mayor va primero. */
 const ORDERS: { key: FigureSpec; label: string; isDescending?: true }[] = [
   { key: 'consumptionL100Km', label: 'Consumo' },
   { key: 'weightKg', label: 'Peso' },
@@ -21,7 +21,7 @@ const ORDERS: { key: FigureSpec; label: string; isDescending?: true }[] = [
   { key: 'seatHeightMm', label: 'Asiento' },
   { key: 'priceEur', label: 'Precio' },
 ];
-/** Las columnas de la tabla, con su unidad por título. */
+/** Columnas de la tabla, cuyo título incluye la unidad. */
 const HEADS: Partial<Record<FigureSpec, string>> = {
   displacementCc: 'cc',
   powerKw: 'CV',
@@ -34,7 +34,10 @@ const COLUMNS = Object.keys(HEADS) as FigureSpec[];
 
 type Candidates = Recommendation['candidates'];
 
-/** Por qué encaja, sin repetir las cifras que ya se ven ni lo que cumplen todas. */
+/**
+ * Motivos por los que encaja la moto, sin repetir las cifras visibles ni los requisitos que cumplen
+ * todas.
+ */
 function Reasons({
   bike,
   facts,
@@ -64,11 +67,11 @@ function Reasons({
   );
 }
 
-/** Al volver de una ficha, la lista sigue como se dejó. */
+/** Al volver de una ficha se conserva el estado de la lista. */
 const save = (view: { order?: FigureSpec | undefined; isTable?: boolean }) =>
   history.replaceState({ ...history.state, ...view }, '');
 
-/** Las que no tienen el dato van al final. */
+/** Las motos sin el dato se colocan al final. */
 function sortBy(candidates: Candidates, key: FigureSpec | undefined) {
   const order = ORDERS.find((one) => one.key === key);
   if (!order) return candidates;
@@ -85,13 +88,13 @@ export default function Recommendations({ result, baseUrl }: Props) {
     history.state?.order,
   );
   const [isTable, setIsTable] = useState(Boolean(history.state?.isTable));
-  // Los botones de comparar no saben por sí solos si su moto ya está apartada.
+  // Los botones de comparar no detectan por sí solos si su moto ya se ha añadido.
   useEffect(() => markButtons());
   const { candidates, criteria } = result;
   const sorted = sortBy(candidates, order);
   const isMixed = new Set(candidates.map(({ bike }) => bike.category)).size > 1;
   const isPartial = candidates.some(({ misses }) => misses.length > 0);
-  // Lo que se ha pedido ordenar, junto al nombre.
+  // El criterio solicitado se muestra junto al nombre.
   const columns = order
     ? [order, ...COLUMNS.filter((key) => key !== order)]
     : COLUMNS;
@@ -134,7 +137,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
             <div className="orders">
               <fieldset>
                 <legend className="sr-only">Ordenar por</legend>
-                {/* Safari no deja poner el título del grupo en línea con sus botones. */}
+                {/* Safari no permite colocar el título del grupo en línea con sus botones. */}
                 <span aria-hidden="true">Ordenar por</span>
                 {[{ key: undefined, label: 'Relevancia' }, ...ORDERS].map(
                   ({ key, label }) => (
@@ -142,10 +145,11 @@ export default function Recommendations({ result, baseUrl }: Props) {
                       <input
                         type="radio"
                         name="order"
-                        // Se marca solo al pulsarlo: la lista tarda más en cambiar.
+                        // El botón se marca en cuanto se pulsa, porque la lista tarda más en
+                        // cambiar.
                         defaultChecked={order === key}
                         onChange={async () => {
-                          // Ya: si espera, lo apuntaría en la búsqueda siguiente.
+                          // Se guarda ahora, porque más tarde se anotaría en la búsqueda siguiente.
                           save({ order: key });
                           await painted();
                           transition(() => setOrder(key), 'order');

@@ -18,7 +18,7 @@ interface Props {
 
 const OFFERED = 12;
 
-/** Con «mt07» y «vstrom» se encuentran la MT-07 y la V-Strom. */
+/** Permite encontrar la MT-07 y la V-Strom al escribir «mt07» y «vstrom». */
 const squash = (text: string) =>
   text
     .normalize('NFD')
@@ -36,7 +36,7 @@ function Adder({
   const [text, setText] = useState('');
   const id = useId();
   const words = text.split(/\s+/).map(squash).filter(Boolean);
-  // Se prepara con la primera letra: hacerlo con cada una atasca un móvil lento.
+  // La lista se prepara con la primera letra. Prepararla con cada una bloquearía un móvil lento.
   const names =
     useRef<{ bike: IndexedBike; name: string; parts: string[] }[]>(null);
   if (words.length)
@@ -51,7 +51,8 @@ function Adder({
         .filter(({ name }) => words.every((word) => name.includes(word)))
         .map(({ bike, parts }) => ({
           bike,
-          // Palabras que están tal cual: con «r1», la YZF-R1 va antes que la SR125.
+          // Las palabras completas tienen prioridad: con «r1», la YZF-R1 aparece antes que la
+          // SR125.
           exact: words.filter((word) => parts.includes(word)).length,
         }))
         .sort(
@@ -79,7 +80,7 @@ function Adder({
         value={text}
         onChange={({ target: { value } }) => {
           setText(value);
-          // Elegir una de la lista escribe su descripción entera.
+          // Al elegir una moto de la lista se escribe su descripción completa.
           const chosen = offered.find((bike) => describe(bike) === value);
           if (chosen) onAdd(chosen);
         }}
@@ -92,7 +93,7 @@ function Adder({
       <button type="submit" className="solid">
         Añadir
       </button>
-      {/* Siempre en la página: si apareciera ya con texto, no se leería en voz alta. */}
+      {/* El aviso está siempre en la página. Si apareciera ya con texto, el lector de pantalla no lo anunciaría. */}
       <p role="status">
         {words.length > 0 &&
           !offered.length &&
@@ -115,19 +116,19 @@ export default function Versus({
       chosen.map((bike) => ({ id: bike.id, name: fullName(bike) })),
     );
   const [, ...said] = summary;
-  // Si se ha preguntado algo («¿cuál pesa menos?»), eso se contesta primero.
+  // Si la búsqueda incluye una pregunta, como «¿cuál pesa menos?», se contesta en primer lugar.
   const asked = said.find((one) =>
     /^(Para «|(Las dos|Todas) cumplen )/.test(one),
   );
-  // Se destaca con cuál quedarse o, si no la hay, qué moto va mejor para cada
-  // condición; las que incumple cada una van al lado.
+  // Se destaca qué moto elegir o, si no hay una clara, cuál encaja mejor en cada condición. Las
+  // condiciones que incumple cada moto se muestran a su lado.
   const [answered] =
     asked?.match(/En conjunto, .+?\.(?= |$)/) ??
     asked?.match(/^(?:(?:Para «|Las dos |Todas ).+?\.(?: |$))+/) ??
     [];
   const verdict =
     answered?.trim() ?? said.find((one) => one.startsWith('Elige '));
-  // Las cifras ya están en la tabla; lo que falta o se estima, no.
+  // Las cifras ya figuran en la tabla, pero los datos que faltan o se estiman no.
   const prose = compare(bikes).summary.find(
     (one) => !/^(Comparativa|Elige|Sin datos|La autonomía) /.test(one),
   );
@@ -167,7 +168,7 @@ export default function Versus({
             isEager
             isTravelling
             action={
-              // Con dos, quitar una dejaría de ser una comparativa.
+              // Si hay dos motos, quitar una dejaría la comparativa incompleta.
               bikes.length > 2 && (
                 <a
                   className="compare"
@@ -192,7 +193,7 @@ export default function Versus({
       </ol>
       {bikes.length > 1 && (
         <div className="judgement">
-          {/* El carácter invisible evita que «MT-07» se parta por el guion. */}
+          {/* El carácter invisible evita que «MT-07» se divida por el guion. */}
           {verdict && (
             <p className="verdict">{verdict.replaceAll('-', '-\u2060')}</p>
           )}
@@ -209,7 +210,7 @@ export default function Versus({
           </div>
         </div>
       )}
-      {/* Con una sola, lo primero es poner la otra. */}
+      {/* Cuando solo hay una moto, el primer paso es añadir la segunda. */}
       {bikes.length === 1 && adder}
       <ComparisonTable bikes={bikes} rows={rows} baseUrl={baseUrl} />
       {bikes.length > 1 && adder}

@@ -7,7 +7,7 @@ import {
   specLabel,
 } from '~/catalog/specs';
 
-/** Los datos de la ficha, repartidos en apartados. */
+/** Datos de la ficha, repartidos en apartados. */
 export const GROUPS: {
   title: string;
   keys: (keyof Specs)[];
@@ -35,7 +35,7 @@ export const GROUPS: {
   },
 ];
 
-/** Los apartados que tienen algún dato. */
+/** Apartados que tienen algún dato. */
 export const groupsOf = (bike: Bike) =>
   GROUPS.map(({ title, keys }) => ({
     title,
@@ -47,13 +47,13 @@ export const groupsOf = (bike: Bike) =>
 
 const isFrom = (registry: string, { sources }: Bike) =>
   sources.some(({ name }) => name.startsWith(registry));
-/** De qué registros salen sus años, si no son de Wikipedia. */
+/** Registros de los que proceden los años, si no son de Wikipedia. */
 const countriesOf = (bike: Bike) =>
   [isFrom('DGT', bike) && 'España', isFrom('RDW', bike) && 'Países Bajos']
     .filter(Boolean)
     .join(' y ');
 
-/** Qué moto es, en una frase. */
+/** Describe la moto en una frase. */
 export function describeBike(bike: Bike) {
   const { category, fuel, specs, registrations } = bike;
   const kind = [
@@ -69,12 +69,15 @@ export function describeBike(bike: Bike) {
   return `${kind.charAt(0).toUpperCase()}${kind.slice(1)}${count || ''}.`;
 }
 
-/** Los años son de matriculación, no de fabricación, y cada registro empieza cuando empieza. */
+/**
+ * Explica que los años son de matriculación y no de fabricación, y en qué año empieza cada
+ * registro.
+ */
 export function explainYears(bike: Bike) {
   const countries = countriesOf(bike);
   if (!countries)
     return 'Los años proceden de Wikipedia y no de los registros de matriculación.';
-  // La moto más vieja de un registro puede ser anterior a él.
+  // La moto más antigua de un registro puede ser anterior a él.
   const start =
     (isFrom('RDW', bike) && bike.yearFrom === 1990 && '1990') ||
     (!isFrom('RDW', bike) && bike.yearFrom < 2016 && 'diciembre de 2014');

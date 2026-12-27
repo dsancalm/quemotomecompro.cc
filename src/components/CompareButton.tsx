@@ -6,7 +6,10 @@ interface Props {
   name: string;
 }
 
-/** Guarda la moto entre las que se van a comparar. Lo atiende `src/garage.ts` en toda la web. */
+/**
+ * Añade la moto a las que se van a comparar. El clic se gestiona en `src/garage.ts` para toda la
+ * web.
+ */
 export default function CompareButton({ bike, name }: Props) {
   return (
     <button

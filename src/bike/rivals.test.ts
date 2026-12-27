@@ -81,7 +81,7 @@ describe('rivalsOf', () => {
       specs: { displacementCc: 50, powerKw: 50, weightKg: 190 },
     });
     expect(brandsFor([small, bike('Benelli', { specs: {} })])).toEqual([]);
-    // Una de 1100 tampoco compite con una de 650; una de 900, sí.
+    // Una moto de 1100 tampoco compite con una de 650, pero una de 900 sí.
     const larger = [1100, 900].map((displacementCc) =>
       bike(`De ${displacementCc}`, {
         specs: { displacementCc, powerKw: 50, weightKg: 190 },

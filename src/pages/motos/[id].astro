@@ -28,7 +28,7 @@ import Base from '~/layouts/Base.astro';
 import { licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
-  // Una eléctrica no se mide con las de gasolina.
+  // Una moto eléctrica no se compara con las de gasolina.
   const typeOf = ({ category, fuel }: Bike) => category && `${category} ${fuel}`;
   const types = new Map(
     [...Map.groupBy(catalog, typeOf)].map(([type, peers]) => [
@@ -54,10 +54,10 @@ export const getStaticPaths = () => {
 
 interface Props {
   bike: Bike;
-  /** Todas las generaciones del modelo, esta incluida. */
+  /** Todas las generaciones del modelo, incluida esta. */
   versions: Bike[];
   rivals: Bike[];
-  /** Las cifras de las motos de su tipo, si se conoce. */
+  /** Cifras de las motos de su tipo, si se conoce. */
   distributions?: Distributions | undefined;
 }
 
@@ -95,7 +95,7 @@ const price = formatSpec('priceEur', bike.specs);
 
 <Base
   title={title.length < 50 ? `${title}: ficha técnica` : title}
-  {/* Sin fondo no se distinguiría donde la ponen sobre negro: ahí va la imagen de la web. */}
+  {/* Sin fondo, la moto no se distinguiría en los sitios que la muestran sobre negro. En ese caso se usa la imagen de la web. */}
   image={photo && !indexedBike.photo?.cutout ? `${base}photos/${photo.file}` : undefined}
   description={`Ficha técnica de la ${name} (${version}): ${summary.join(', ')}.`}
 >
@@ -237,16 +237,16 @@ const price = formatSpec('priceEur', bike.specs);
 <style>
   .pinned {
     display: grid;
-    /* El menú cabe entero sobre el blanco. */
+    /* El menú cabe completo sobre el blanco. */
     grid-template-columns: minmax(0, 1.5fr) minmax(34rem, 1fr);
 
-    /* Firefox no reparte bien una rejilla entre hojas. */
+    /* Firefox no divide correctamente una rejilla entre varias hojas. */
     @media print {
       display: block;
     }
   }
 
-  /* La foto pasa por detrás de la cabecera. */
+  /* La foto se extiende por detrás de la cabecera. */
   .scene {
     position: sticky;
     top: 0;
@@ -262,7 +262,10 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     :global(.shot) {
-      /* En pantallas muy altas la moto no crece más: la foto no da para tanto. */
+      /*
+       * En pantallas muy altas, la moto deja de crecer porque la foto no tiene suficiente
+       * resolución.
+       */
       --inset: max(16%, 50% - 25rem) 9% max(15%, 50% - 25rem);
 
       view-transition-name: bike;
@@ -282,19 +285,19 @@ const price = formatSpec('priceEur', bike.specs);
       text-underline-offset: 0.2em;
     }
 
-    /* Encima de una foto con su fondo no se leería. */
+    /* El texto no se leería encima de una foto con su propio fondo. */
     :global(.tone-photo) + & {
       background: rgb(255 255 255 / 0.88);
     }
   }
 
-  /* Al salir la barra de comparar no se mueve nada. */
+  /* Al aparecer la barra de comparar, el contenido no se mueve. */
   @media (min-width: 64.01rem) {
     .credit {
       bottom: var(--tray);
     }
 
-    /* Sobre una foto con su fondo, el logo no se leería. */
+    /* Sobre una foto con su propio fondo, el logo no se leería. */
     .scene:has(:global(.tone-photo)) {
       height: calc(100svh - 4rem);
       margin-top: 0;
@@ -421,7 +424,9 @@ const price = formatSpec('priceEur', bike.specs);
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    /* De tres en tres mientras quepan: con la letra ampliada se pisarían. */
+    /*
+     * Las cifras se colocan de tres en tres mientras quepan. Con la letra ampliada se solaparían.
+     */
     @media (max-width: 39.99rem) {
       display: flex;
       flex-wrap: wrap;
@@ -450,7 +455,7 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     dd {
-      /* La unidad no se separa de su cifra. */
+      /* La unidad se mantiene junto a su cifra. */
       flex-shrink: 0;
       max-width: 60%;
       font-weight: 600;
@@ -491,13 +496,13 @@ const price = formatSpec('priceEur', bike.specs);
       grid-template-columns: minmax(0, 1fr);
     }
 
-    /* La foto se queda quieta y los datos la tapan al subir. */
+    /* La foto permanece fija y los datos la tapan al subir. */
     .scene {
       height: 54svh;
       min-height: 19rem;
       margin-top: 0;
 
-      /* Tapada por los datos, el foco no se vería. */
+      /* Si los datos taparan la foto, el foco no se vería. */
       &:has(:focus-visible) {
         z-index: 1;
       }
@@ -511,12 +516,12 @@ const price = formatSpec('priceEur', bike.specs);
         min-height: 15rem;
       }
 
-      /* Con su color por detrás de la cabecera. */
+      /* El color de la moto se extiende por detrás de la cabecera. */
       &:not(:has(:global(.tone-photo), :global(.tone-drawing))) {
         height: calc(50svh + 4rem);
         margin-top: -4rem;
 
-        /* Abajo caben tres líneas de créditos sin pisar las ruedas. */
+        /* Debajo caben tres líneas de créditos sin tapar las ruedas. */
         :global(.shot) {
           --inset: 4.5rem 6% max(13%, 4rem);
         }
@@ -529,7 +534,7 @@ const price = formatSpec('priceEur', bike.specs);
       background: var(--color-background);
     }
 
-    /* Al subir los datos, la moto se aleja entera en vez de perder las ruedas. */
+    /* Al subir los datos, la moto se aleja completa en lugar de perder las ruedas. */
     @media (prefers-reduced-motion: no-preference) {
       @supports (animation-timeline: scroll()) {
         .scene :global(.tile:not(.tone-photo) > .shot) {
