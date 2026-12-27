@@ -471,7 +471,7 @@ export const explainLimits = ({
     : []),
   ...(unsupported.length
     ? [
-        `El catálogo no incluye datos sobre ${joinList(unsupported)}, por lo que la respuesta no lo tiene en cuenta.`,
+        `El catálogo no permite valorar ${joinList(unsupported)}, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.`,
       ]
     : []),
   ...(ignored.length

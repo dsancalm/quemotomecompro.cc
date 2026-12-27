@@ -756,7 +756,7 @@ describe('comparar', () => {
   it('dice lo que se pide en la comparativa y no puede responder', () => {
     const { summary } = compare('z900 vs cb650r molona, cual es mas fiable');
     expect(summary).toContain(
-      'El catálogo no incluye datos sobre la fiabilidad, por lo que la respuesta no lo tiene en cuenta.',
+      'El catálogo no permite valorar la fiabilidad, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
     );
     expect(summary).toContain('No se ha entendido «molona».');
     // El nombre que no se encuentra se indica en un solo aviso.
