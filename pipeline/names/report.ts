@@ -10,7 +10,7 @@ import { resolveModel, withoutBrand } from './models.ts';
 
 const [name = '', minimum = '5'] = process.argv.slice(2);
 const brand = canonicalBrand(name);
-if (!brand) throw new Error(`No conozco la marca «${name}»`);
+if (!brand) throw new Error(`No se reconoce la marca «${name}»`);
 
 interface Entry {
   units: number;

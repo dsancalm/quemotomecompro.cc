@@ -90,11 +90,11 @@ describe('recomendar', () => {
     expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
       'Primavera 50',
     );
-    // La GSX-R 1000 tiene 1 kW más, pero la R1 está más matriculada.
+    // La GSX-R 1000 tiene 1 kW más, pero la R1 tiene más matriculaciones.
     expect(recommend('la mas potente de todas').candidates[0]?.bike.model).toBe(
       'GSX-R 1000',
     );
-    // La marca va entre "la" y "más": no puede perderse sin decirlo.
+    // La marca aparece entre "la" y "más". Si no se usa, se debe indicar.
     expect(recommend('la honda mas potente').candidates[0]?.bike.model).toBe(
       'CRF1100L Africa Twin',
     );
@@ -214,7 +214,7 @@ describe('recomendar', () => {
       }),
     ];
     const { candidates } = recommend('moto para mi hija de 15 años', catalog);
-    // De la SR 50 no consta la velocidad: se ofrece, pero diciéndolo.
+    // No se conoce la velocidad de la SR 50. Se ofrece, pero con un aviso.
     expect(candidates).toMatchObject([
       { bike: { model: 'CUX' }, misses: [] },
       {
@@ -270,7 +270,7 @@ describe('recomendar', () => {
       recommend(query, catalog).candidates[0]?.bike.model;
     expect(first('moto para alguien muy alto')).toBe('Ténéré 700');
     expect(first('moto para el monte')).toBe('300 EXC');
-    // Decir lo que no se quiere no es pedir una de monte.
+    // Indicar lo que no se quiere no equivale a pedir una moto de monte.
     for (const rejected of ['que no sea scooter', 'con marchas', 'no custom'])
       expect(first(`moto para alguien muy alto, ${rejected}`), rejected).toBe(
         'Ténéré 700',
@@ -418,9 +418,9 @@ describe('recomendar', () => {
     const notHonda = matching('la honda 650 no me gusta, busco naked');
     expect(notHonda).toContain('CB500F');
     expect(notHonda).not.toContain('CB650R');
-    // Aquí los 900 son de la naked que se busca.
+    // En este caso, los 900 corresponden a la naked que se busca.
     expect(matching('naked que no sea honda de 900')).toContain('Z900');
-    // Sin cifra que lo acote, no se pide lo que se rechaza.
+    // Si no hay una cifra que lo acote, no se pide lo que se rechaza.
     expect(recommend('no quiero una naked potente').criteria).toEqual([
       'No: Tipo: naked',
     ]);
@@ -607,7 +607,7 @@ describe('recomendar', () => {
     ];
     const models = modelsFor('la moto mas potente y mas ligera', catalog);
     expect(models[0]).toBe('BBB2');
-    // La que no trae un dato no gana por el otro.
+    // Una moto a la que le falta un dato no debe ganar por el otro.
     expect(models.at(-1)).toBe('EEE5');
   });
 
@@ -635,7 +635,7 @@ describe('recomendar', () => {
       }),
     ];
     expect(modelsFor('honda', catalog)[0]).toBe('CBR500R');
-    // Quien pide una época no quiere que se penalice por antigua.
+    // Quien pide una época no espera que la moto se penalice por antigua.
     expect(modelsFor('honda de los 90', catalog)[0]).toBe('CBR600F');
   });
 

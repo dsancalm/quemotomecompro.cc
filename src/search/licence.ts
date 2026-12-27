@@ -4,7 +4,7 @@ export const LICENCES = ['AM', 'A1', 'A2', 'A'] as const;
 export type Licence = (typeof LICENCES)[number];
 
 /**
- * Carnet mínimo en España. Devuelve `undefined` si falta el dato que lo decide.
+ * Carnet mínimo en España. Devuelve `undefined` si falta el dato que lo determina.
  */
 export function licenceFor({ specs, fuel }: IndexedBike): Licence | undefined {
   const { displacementCc, powerKw, topSpeedKmh, weightKg, dryWeightKg } = specs;
@@ -18,7 +18,8 @@ export function licenceFor({ specs, fuel }: IndexedBike): Licence | undefined {
   }
   if (powerKw === undefined) return undefined;
 
-  // El peso en seco exagera la relación: sirve para cumplir un límite, no para superarlo.
+  // El peso en seco aumenta la relación entre potencia y peso. Permite confirmar que se cumple un
+  // límite, pero no que se supera.
   const ratio = powerKw / (weightKg ?? dryWeightKg ?? 0);
   if (weightKg === undefined && ratio > 0.1 && (ratio > 0.2 || powerKw <= 11))
     return undefined;

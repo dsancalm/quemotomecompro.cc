@@ -1,10 +1,10 @@
 export interface Range {
   min?: number;
   max?: number;
-  /** "Más de 100" y "menos de 100" dejan fuera el propio 100. */
+  /** "Más de 100" y "menos de 100" excluyen el propio 100. */
   isAbove?: true;
   isBelow?: true;
-  /** Los extremos salen de una cifra aproximada. */
+  /** Los extremos proceden de una cifra aproximada. */
   isRough?: true;
 }
 
@@ -12,7 +12,7 @@ export const MAX =
   'menos de|como mucho|(?<!velocidad )maxim[oa](?: de)?|max\\.?|hasta';
 export const MIN =
   'mas de|minim[oa](?: de)?|min\\.?|al menos|por lo menos|como minimo|desde|a partir de';
-/** En "mínimo 100 cv máximo 200 kg", el "máximo" es de lo que sigue. */
+/** En "mínimo 100 cv máximo 200 kg", el "máximo" corresponde a la cifra siguiente. */
 const NOT_NEXT_LIMIT = '\\b(?! ?(?:de )?\\d)';
 const AFTER_MAX = `(?:como mucho|como maximo|de maximo|maximo|max)${NOT_NEXT_LIMIT}|(?:o menos|o inferior)\\b`;
 const AFTER_MIN = `(?:como minimo|de minimo|minimo|min|al menos|por lo menos)${NOT_NEXT_LIMIT}|(?:o mas|o superior|en adelante)\\b`;
@@ -24,16 +24,16 @@ export const limited = (quantity: string) =>
 const NUMBER = '(?<![a-z\\d.])(?<value>\\d+(?:\\.\\d+)?)';
 
 /**
- * Lo que puede haber entre la palabra que da sentido a un número y el número. Se
- * devuelve al texto: en "presupuesto para una Honda de 3000" también se pide Honda.
+ * Texto que se admite entre un número y la palabra que le da sentido. Se devuelve al
+ * texto, porque en "presupuesto para una Honda de 3000" también se pide una Honda.
  */
 export const GAP =
   '(?<gap>(?:(?!gast|consum|mid[oei]|estatura|presupuesto|asiento|sillin|deposito|autonomia|velocidad|potencia|cilindrada)[^|\\d,])*?)';
 
-/** En "de 2018 hasta 5000 euros", el primero es un año y no un precio. */
+/** En "de 2018 hasta 5000 euros", el primer número es un año y no un precio. */
 export const YEAR = '(?:19[5-9]\\d|20(?:0[1-9]|[12]\\d))';
 
-/** "de 600 a 900" es un rango; "125 a 3000 euros" son dos datos distintos. */
+/** "de 600 a 900" es un rango, mientras que "125 a 3000 euros" contiene dos datos distintos. */
 const MAX_RANGE_RATIO = 4;
 
 /** Con "de" también son dos datos si van de una cilindrada a un precio. */
@@ -46,10 +46,10 @@ const NOT =
 const UNLIKED =
   'me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)';
 
-/** "La Z800 no" y "Kawasaki no me gusta". */
+/** Reconoce "La Z800 no" y "Kawasaki no me gusta". */
 export const REJECTED_AFTER = `(?:mejor )?no(?:(?: ${UNLIKED}| (?:l[ao]s? )?(?:quiero|busco))? ?(?=[,.;|]|$|(?:y|pero|asi que|porque|que (?:me|son|es|salen?|se))\\b)| ${UNLIKED} (?=(?:quiero|busco|prefiero)\\b))`;
 
-/** Si lo que precede al nombre de una moto dice que no se quiere. */
+/** Indica si el texto anterior al nombre de una moto expresa que no se quiere. */
 export const isRejected = (before: string) =>
   /\b(?:no(?: (?:quiero(?: ver)?|busco|sea|es|puede ser|me (?:gustan?|convencen?|interesan?|van?|molan?|valen?|sirven?)))?|ni|ningun[oa]?|(?<!\b(?:(?:gast|consum|pes|corr|cuest|val)[a-z]*|al|lo|cuanto|como) )menos|salvo)(?: (?:que|sea|nada|ni|una?|las?))*$/.test(
     before,
@@ -58,17 +58,17 @@ export const isRejected = (before: string) =>
 export const isRejectedAfter = (after: string) =>
   new RegExp(`^${REJECTED_AFTER}`).test(after);
 
-/** Señala en el texto que ahí se ha leído un rechazo. */
+/** Marca en el texto el lugar en el que se ha leído un rechazo. */
 export const REJECTION = '¬';
 
-/** Lo que puede haber entre un "no" y lo que niega sin decir nada por sí mismo. */
+/** Texto sin significado propio que se admite entre un "no" y lo que niega. */
 const EMPTY =
   /^(?:que|quier[oa]|busco|necesito|es|sean?|ser|la|las|los|el|una?|de|del|me|se|gustan?|convencen?|interesan?|teng[ao]|nada|ni|motos?|marcas?|algo|a|y|o|muy)$/;
 
 const NEGATION =
   /\b(?:no|ni|sin|nunca|nada|tampoco|ningun[oa]?|salvo)\b(?: (?:quiero|busco)\b)?((?: (?!(?:y|pero|busco|quiero|aunque|porque|solo|sino|para|con)\b)[a-z\d]+)*) *([|]?)(¬?)/g;
 
-/** Va sacando del texto lo que reconoce cada regla, para que ninguna otra lo reinterprete. */
+/** Extrae del texto lo que reconoce cada regla, para que ninguna otra lo interprete de nuevo. */
 export class Reader {
   private readonly written: string;
 
@@ -87,8 +87,8 @@ export class Reader {
   }
 
   /**
-   * Los "no" que ninguna regla ha entendido, con lo que les sigue. Si lo que
-   * niegan se ha leído, se ha leído al revés.
+   * Negaciones que no ha entendido ninguna regla, junto con el texto que las sigue. Si ese
+   * texto se ha leído, se ha interpretado al revés.
    */
   doubts(): string[] {
     return [...this.rest.matchAll(NEGATION)].flatMap(
@@ -100,7 +100,7 @@ export class Reader {
         if (isRejected || (isEmpty && !isRead)) return [];
         const refused = text.replace(/ *[|]$/, '');
         const written = this.written.slice(this.written.lastIndexOf(refused));
-        // "No quiero un tanque de 250 kilos" ya es "hasta 250 kilos".
+        // "No quiero un tanque de 250 kilos" ya se ha convertido en "hasta 250 kilos".
         if (
           isRead &&
           /^ *(?:hasta|desde)\b/.test(written.slice(refused.length))
@@ -113,9 +113,10 @@ export class Reader {
     );
   }
 
-  /** Saca lo que se rechaza: "no quiero scooter" y "scooter no". */
+  /** Extrae lo que se rechaza: "no quiero scooter" y "scooter no". */
   takeRejected(pattern: string): RegExpExecArray | undefined {
-    // La regla con la negación es mucho más lenta: solo si aparece lo que podría negar.
+    // La regla con la negación es mucho más lenta, por lo que solo se ejecuta si aparece el texto
+    // que podría negar.
     if (!new RegExp(pattern).test(this.rest)) return undefined;
     return this.take(
       `${NOT}(?:${pattern})|(?:${pattern}) ${REJECTED_AFTER}`,
@@ -123,20 +124,23 @@ export class Reader {
     );
   }
 
-  /** Como `take`, pero distingue lo que se pide de lo que se rechaza. */
+  /** Funciona como `take`, pero distingue lo que se pide de lo que se rechaza. */
   takeWish(pattern: string): 'wanted' | 'rejected' | undefined {
     if (this.takeRejected(pattern)) return 'rejected';
     return this.takeAll(pattern) ? 'wanted' : undefined;
   }
 
-  /** Saca todas las veces que aparece y dice si había alguna. */
+  /** Extrae todas las apariciones e indica si había alguna. */
   takeAll(pattern: string, mark = ''): boolean {
     const isFound = this.take(pattern, mark) !== undefined;
     while (this.take(pattern, mark));
     return isFound;
   }
 
-  /** Una cantidad con su unidad, aunque sus límites vayan sueltos: "más de 600 cc y menos de 900 cc". */
+  /**
+   * Una cantidad con su unidad, aunque los límites aparezcan separados: "más de 600 cc y menos de
+   * 900 cc".
+   */
   quantity(
     unit: string,
     exact: (value: number) => Range,
@@ -150,7 +154,7 @@ export class Reader {
     return this.merge(() => this.nextYears());
   }
 
-  /** Junta los límites que van sueltos. */
+  /** Une los límites que aparecen separados. */
   private merge(read: () => Range | undefined): Range | undefined {
     let range = read();
     while (range && (range.min === undefined || range.max === undefined)) {
@@ -179,7 +183,7 @@ export class Reader {
       if (isRange || max <= min * MAX_RANGE_RATIO) {
         this.cut(between);
         if (!or) return { min, max };
-        // "300 o 400" son dos cifras aproximadas, no los extremos de un rango.
+        // "300 o 400" son dos cifras aproximadas y no los extremos de un rango.
         const { max: highest } = exact(max);
         return { ...exact(min), ...(highest && { max: highest }) };
       }

@@ -6,7 +6,7 @@ import { interpret } from './interpret';
 import { joinExactName } from './names';
 import { type Recommendation, recommend } from './recommend';
 
-/** Los datos por los que se pregunta de una moto concreta. */
+/** Datos que se pueden consultar de una moto concreta. */
 const ASKED_SPECS: [NumericSpec, string][] = [
   ['consumptionL100Km', 'consumo|gasta|consume'],
   ['weightKg', 'peso|pesa'],
@@ -21,7 +21,10 @@ const ASKED_SPECS: [NumericSpec, string][] = [
 ];
 const ABOUT = '(?:(?:de|del|tiene|da|hace|la|el|una?) )*';
 
-/** "Consumo NC750X" y "¿cuánto pesa la Z900?": se pregunta un dato, no se busca una moto que lo cumpla. */
+/**
+ * "Consumo NC750X" y "¿cuánto pesa la Z900?" preguntan por un dato y no buscan una moto que lo
+ * cumpla.
+ */
 export function tellSpec(
   text: string,
   catalog: IndexedBike[],

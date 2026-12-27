@@ -4,7 +4,7 @@ import type { Comparison } from './compare';
 import type { Recommendation } from './recommend';
 import { testBikes } from './testBikes';
 
-/** Las consultas de los tests: fallan si no se responden con lo que se espera. */
+/** Consultas de los tests. Fallan si la respuesta no es del tipo esperado. */
 export function recommend(query: string, catalog = testBikes): Recommendation {
   const result = answer(query, catalog);
   if (result.kind !== 'recommendation')
@@ -19,13 +19,13 @@ export function compare(query: string, catalog = testBikes): Comparison {
   return result;
 }
 
-/** Los modelos que cumplen todo lo que se pide. */
+/** Modelos que cumplen todos los requisitos. */
 export const matching = (query: string) =>
   recommend(query)
     .candidates.filter(({ misses }) => !misses.length)
     .map(({ bike }) => bike.model);
 
-/** Los modelos de la respuesta, sea una recomendación o una comparativa. */
+/** Modelos de la respuesta, tanto si es una recomendación como una comparativa. */
 export function modelsFor(query: string, catalog: IndexedBike[]): string[] {
   const result = answer(query, catalog);
   const bikes =
@@ -35,7 +35,7 @@ export function modelsFor(query: string, catalog: IndexedBike[]): string[] {
   return bikes.map(({ model }) => model);
 }
 
-/** Una moto de prueba de la que solo importan los datos que se indican. */
+/** Moto de prueba en la que solo son relevantes los datos indicados. */
 export const like = (
   brand: string,
   model: string,

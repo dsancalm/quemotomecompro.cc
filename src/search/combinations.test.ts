@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { recommend } from './testSearch';
 
-/** Cada trozo pide una cosa distinta; juntos tienen que pedir lo mismo que por separado. */
+/** Cada fragmento pide algo distinto. Juntos deben pedir lo mismo que por separado. */
 const PIECES = [
   'naked',
   'de 500 cc',
@@ -13,7 +13,8 @@ const PIECES = [
   'mido 1,60',
   'de 2015 a 2020',
   'sin cadena',
-  // Rechazar un tipo y seguir con una cilindrada rechaza solo las de esa cilindrada.
+  // Si se rechaza un tipo y a continuación se indica una cilindrada, solo se rechazan las motos de
+  // esa cilindrada.
   'que no sea honda',
   'de dos cilindros',
   'con el a2',

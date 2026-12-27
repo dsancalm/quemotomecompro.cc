@@ -591,7 +591,7 @@ describe('comparar', () => {
       'VT600C Shadow',
       'MT-09',
     ]);
-    // Un apellido que no existe no trae la moto de otra marca.
+    // Un apellido que no existe no debe seleccionar la moto de otra marca.
     expect(models('mt-09 factory vs hornet cb1000')).toEqual([
       'MT-09',
       'CB1000 Hornet',
@@ -712,7 +712,7 @@ describe('comparar', () => {
     expect(
       compare('z900 vs cb650r, no tengo el a2').summary.join(' '),
     ).not.toContain('A2');
-    // Una limitable no es de A2 tal cual: pedir las dos cosas la descartaría.
+    // Una moto limitable no es de A2 de serie. Pedir las dos cosas la descartaría.
     expect(
       compare('z900 vs cb650r limitable a a2').summary.join(' '),
     ).not.toContain('Carnet A2');
@@ -759,7 +759,7 @@ describe('comparar', () => {
       'No se ha tenido en cuenta la fiabilidad porque el catálogo no recoge esa información.',
     );
     expect(summary).toContain('No se ha entendido «molona».');
-    // El nombre que no se encuentra se avisa una sola vez.
+    // El nombre que no se encuentra se indica en un solo aviso.
     expect(compare('z900 vs xk999').summary.join(' ')).not.toContain(
       'No se ha entendido',
     );
@@ -842,7 +842,7 @@ describe('comparar', () => {
     ).toContain('encaja mejor la Honda BBB300.');
   });
 
-  // La web pone esta frase de titular, sin lo que no cumple al lado.
+  // La web usa esta frase como titular, sin los requisitos incumplidos al lado.
   it('en conjunto, la que incumple algo se acerca más, no encaja mejor', () => {
     const overall = (wish: string) =>
       compare(`z900 vs cb650r, ${wish}`).summary.join(' ');
@@ -891,7 +891,7 @@ describe('comparar', () => {
       expect(
         compare(`${lead} la mt-07, la z900 y la cb650r, quiero viajar`).bikes,
       ).toHaveLength(3);
-    // Con una pega no se comparan: se busca otra.
+    // Si se menciona un inconveniente, no se comparan: se busca otra moto.
     for (const query of [
       'estoy mirando la mt-07 pero me duele la espalda, busco una trail',
       'me han ofrecido la mt-07 y la z900 pero ninguna me convence, busco una trail',

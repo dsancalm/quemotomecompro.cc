@@ -3,7 +3,10 @@ import { answer } from './answer';
 import { testBikes } from './testBikes';
 import { like, modelsFor, recommend } from './testSearch';
 
-/** Da igual pedir "hasta" que "menos de": lo que importa es hacia qué lado queda el límite. */
+/**
+ * No se distingue entre "hasta" y "menos de", porque lo relevante es el lado en el que queda el
+ * límite.
+ */
 const criteriaFor = (query: string) =>
   recommend(query)
     .criteria.map((criterion) =>
@@ -166,7 +169,7 @@ describe('cada forma de pedir más o menos que la moto que se tiene', () => {
       criteriaFor(`tengo una mt07 y quiero una ${what}`);
     expect(from(wish)).toEqual(from(simplest));
     expect(from(wish)).toContain('Que no sea «mt07»');
-    // Sin moto de referencia tampoco se calla.
+    // Aunque no haya una moto de referencia, se muestra un aviso.
     expect(criteriaFor(`naked ${wish}`)).toHaveLength(2);
   });
 });

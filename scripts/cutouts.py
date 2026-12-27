@@ -3,8 +3,8 @@
     uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp …
 
 Las fotos nuevas se añaden antes con `git add`, porque el recorte se guarda encima. Hay
-que mirarlo a ojo: si sale mal, se recupera la foto con `git checkout` y se deja su
-nombre con `null` en el JSON, y la web la enseña con su fondo.
+que revisar el resultado. Si no es correcto, se recupera la foto con `git checkout`, se deja
+su nombre con `null` en el JSON y la web la muestra con su fondo.
 """
 
 import json
@@ -27,7 +27,7 @@ HUES = {
 
 
 def contacts(photo):
-    """Los dos puntos donde apoyan las ruedas: el tramo más llano de la base de la silueta."""
+    """Localiza los puntos donde apoyan las ruedas en el tramo más llano de la base de la silueta."""
     width, height = photo.size
     alpha = photo.getchannel('A').resize((200, max(1, round(height * 200 / width))))
     # Se descartan los elementos finos que llegan al suelo, porque la pata de cabra no es una rueda.
@@ -52,7 +52,7 @@ def contacts(photo):
 
 
 def shares(hue, amount, total):
-    """Cuánto de la moto es de cada color."""
+    """Calcula qué proporción de la moto es de cada color."""
     return {
         name: amount[(hue - start) % 360 < (end - start) % 360].sum() / total
         for name, (start, end) in HUES.items()
@@ -60,7 +60,7 @@ def shares(hue, amount, total):
 
 
 def tone(photo):
-    """El color de la carrocería o, si no tiene, el del detalle que más se ve (llantas, horquilla…)."""
+    """Devuelve el color de la carrocería o, en su defecto, el del detalle más visible (llantas…)."""
     small = photo.resize((160, max(1, round(photo.height * 160 / photo.width))))
     pixels = np.asarray(small, float) / 255
     pixels = pixels[pixels[..., 3] > 0.8][:, :3]
@@ -92,7 +92,7 @@ def describe(shot):
 
 
 def cut(photo, mask):
-    """La moto sin fondo ni restos sueltos, ajustada a su silueta."""
+    """Devuelve la moto sin fondo ni restos sueltos, ajustada a su silueta."""
     photo = photo.convert('RGB')
     solid = np.array(mask)
     islands, count = ndimage.label(solid > 40)

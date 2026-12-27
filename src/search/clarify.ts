@@ -5,8 +5,9 @@ import { type Rewrite, rewrite } from './text';
 import { TYPE } from './vocabulary';
 
 /**
- * Lo único que cabe entre un "no" y el límite que niega: en "que no sea BMW de menos de 9000" se niega otra cosa.
- * En "no quiero una BMW de más de 9000", en cambio, se quiere la BMW.
+ * Texto que se admite entre un "no" y el límite que niega. En "que no sea BMW de menos de 9000" se
+ * niega
+ * la marca, mientras que en "no quiero una BMW de más de 9000" se busca una BMW.
  */
 const BETWEEN = `((?: (?:${[
   '(?:que|de|a|me|se|la|las|los?|el|una?|gustan?|convencen?|interesan?|algo|nada|otr[ao]|motos?|ni|sean?|ser|es|fuera|teng[ao]|haga|puedo|voy|ir|llevar|hace falta)',
@@ -31,7 +32,7 @@ const NO_AFTER =
 const SURELY_BIKES = new RegExp(`\\b(?:${TYPE}|motos?|cosas)$`);
 const REJECTS_BIKE = `\\b(?:no (?:quiero|busco|miro|me (?:gustan?|valen?|van?|molan?|interesan?))|no sean?|no(?=(?: una?)? ${TYPE}\\b)|nada de|descart[a-z]*|sin(?: contar)?|salvo|ni)(?: ni)?`;
 const ARTICLE = '(?: (?:una?|l[ao]s))?';
-/** Una marca, o lo que se rechace por su nombre. */
+/** Una marca o cualquier otro nombre que se pueda rechazar. */
 const NAME =
   '(?!(?:nada|otr|ningun|cualquier|lo|todo|motos?|una?|l[ao]s|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+';
 const BOTH_BIKES = new RegExp(`\\b${TYPE}\\b.*${SURELY_BIKES.source}`);
@@ -39,29 +40,35 @@ const BOTH_BIKES = new RegExp(`\\b${TYPE}\\b.*${SURELY_BIKES.source}`);
 const NOT_BIKES =
   /^sin\b|\bno sean?\b|\b(?:maletas?|baul|carenados?|cupula|parabrisas|cadena|marchas|embrague|electronica|abs|pasajer[oa]s?|ruidos?|vibraciones|averias|problemas|lujos?|viajes|autopistas?|ciudad)$/;
 
-/** Lo que una moto hace mucho o poco. */
+/** Acciones que una moto realiza en mayor o menor medida. */
 const VERBS = '(pese|gaste|consuma|cueste|valga|corra)';
 
-/** "El carnet de coche", "el B" o "el del coche", pero no el coche. */
+/** "El carnet de coche", "el B" o "el del coche", sin incluir el propio coche. */
 const CAR_LICENCE =
   '(?:(?:el |mi |su )?(?:carnet?|permiso|licencia) (?:del? )?(?:coche|b)|(?:el )?b(?![- ]?(?:king|\\d))|el del? coche)\\b';
-/** Hace menos de tres años. */
+/** Carnet obtenido hace menos de tres años. */
 const LATELY =
   '(?:(?:el |la )?(?:ano|mes|semana) pasad[oa]|est[ea] (?:ano|mes|semana)|hace (?:poco|nada|(?:unos |un |\\d+ )?(?:mes|meses|semanas|dias)|(?:un|1|dos|2) anos?(?: y medio)?|menos de 3 anos))';
 
 const WILL_GET_A2 =
   '(?:(?:me )?(?:voy a|quiero|pienso|estoy) (?:sacar(?:me)?|sacando(?:me)?)|me (?:saco|sacare)|voy a por|quiero|me apunto|(?<=\\bhasta que )me saque|estoy sacandome) (?:el |al |ya )*(?:carnet )?(?:de )?a-?2\\b(?: (?:(?:este|el proximo) (?:ano|mes|verano)|el (?:ano|mes) que viene|en (?:un ano|\\d+ (?:anos|meses)|[a-z]+)|pronto)\\b)?';
-/** Ni "para cuando lo tenga", ni una de 500, ni quien acaba de sacarse el B: con lo que ya tiene no puede. */
+/**
+ * Se excluyen "para cuando lo tenga", las motos de 500 y a quien acaba de obtener el B, porque con
+ * el carnet actual no puede llevarla.
+ */
 const NOT_FOR_LATER =
   '(?!.*(?:\\b(?:tenia|tuve|cochenovel|acab[ao] de)\\b|\\b(?:18|19|20) anos\\b.*\\b(?:b|coche)\\b|\\b(?:b|coche),? (?:desde )?(?:este|hace (?:poco|un|1|dos|2|menos|\\d+ mes(?:es)?))\\b|\\bno tengo (?:ni )?(?:el|carnet)\\b|\\bmoto con el\\b|\\bpara (?:cuando|entonces|despues|el a-?2)\\b|(?<![\\d.])[2-9]\\d\\d\\b(?! ?(?:km|kg|kilos|€|euros|mm))))';
 
-/** Lo que se dice de una moto al describirla. */
+/** Características que se mencionan al describir una moto. */
 const LIKED =
   '(?:potent|grand|nuev|modern|rapid|veloc|barat|car|pequen|liger|pesad|alt|baj|viej|antigu|bonit|comod|automatic)[aeo]s?';
 const DO_NOT_MIND =
   '\\b(?:no (?:(?:me )?(?:hace falta|importa(?:ria)?)|necesito)|(?:me )?da (?:igual|lo mismo))';
 
-/** Dudar no es rechazar, y lo que da igual no se pide: "no sé qué scooter comprar", "no hace falta que sea nueva". */
+/**
+ * Expresar una duda no es rechazar, y una característica indiferente no se pide: "no sé qué scooter
+ * comprar", "no hace falta que sea nueva".
+ */
 const withoutDoubts = (text: string) =>
   text
     .replace(
@@ -81,7 +88,8 @@ const withoutDoubts = (text: string) =>
       /\bno (?:necesito|hacen? falta) (?:los |unos )?\d+ ?(cv|caballos|kw)\b,? (?:con|a partir de) (?:unos |los )?(\d+)(?! ?(?:cv|caballos|kw|cc|cil|\d|kg|kilos|€|euros|anos|km))(?=,| (?:me|sobra|basta|tengo|es|ya|voy)| *$)/g,
       'con unos $2 $1',
     )
-    // "No hace falta que tenga más de 100 CV" es un tope; "no me importa que pese 250 kilos" no es nada.
+    // "No hace falta que tenga más de 100 CV" es un máximo, mientras que "no me importa que pese
+    // 250 kilos" no pide nada.
     .replace(
       /\b(no (?:necesito|hace falta)) que (?:tenga|corra|pese|llegue a|haga) (?=mas de \d)/g,
       '$1 ',
@@ -105,7 +113,7 @@ const withoutDoubts = (text: string) =>
       ),
       '|',
     )
-    // "No necesito una moto potente": se olvida la moto con todo lo que se dice de ella, menos su tipo.
+    // En "No necesito una moto potente" se descartan la moto y sus características, salvo el tipo.
     .replace(
       new RegExp(
         `${DO_NOT_MIND}(?: (?:que|no|sea|es|tenga|lleve|vaya|el|la|los|las|una?|muy|tan|demasiado|con|de)\\b)*(?: (${TYPE}))?(?:(?: (?:motos?|motor|deposito|asiento|autonomia|precio|peso|consumo|potencia|cilindrada))? (?:(?:poc|much)[ao] |gran )?(?:${LIKED})| (?:poc[ao]|gran) (?:deposito|autonomia|potencia|cilindrada|peso|consumo))\\b(?! (?:o|que(?! sea))\\b)(?: ni (?:(?! (?:pero|quiero|busco|solo)\\b)[^,.;|])*)?`,
@@ -154,7 +162,7 @@ const OPPOSITE: Record<string, string> = {
 const CYLINDERS = ['un', 'dos', 'tres', 'cuatro', '', 'seis'];
 const COUNT = '(\\d|un|dos|tres|cuatro|seis) cilindros?\\b';
 
-/** "Más de 2 cilindros" son 3, 4 o 6. */
+/** "Más de 2 cilindros" equivale a 3, 4 o 6. */
 const listCylinders = (isAllowed: (count: number) => boolean) =>
   [1, 2, 3, 4, 6]
     .filter(isAllowed)
@@ -164,7 +172,7 @@ const listCylinders = (isAllowed: (count: number) => boolean) =>
 const cylindersIn = (count: string) =>
   Number(count) || CYLINDERS.indexOf(count) + 1;
 
-/** "Que pesara", "que costase": lo que se desea también se dice en pasado. */
+/** Los deseos también se expresan en pasado: "que pesara", "que costase". */
 const PRESENT: Record<string, string> = {
   fu: 'sea',
   tuvi: 'tenga',
@@ -206,7 +214,7 @@ const MEASURED: Record<string, string> = {
 };
 const QUALITY =
   '(?:liger|potent|barat|rapid|comod|pequen|grand|nuev|modern|baj|alt|fiabl|agil|tranquil|manejabl)[aeo]?';
-/** Cómo sería sin lo que no gusta de ella. */
+/** Convierte una queja sobre la moto en la característica contraria. */
 const WITHOUT: Record<string, string> = {
   peso: 'mas ligera',
   'pesa mucho': 'mas ligera',
@@ -216,7 +224,7 @@ const WITHOUT: Record<string, string> = {
   altura: 'mas baja',
   potencia: 'mas potente',
 };
-/** "Que no pese más que la mía" y "tan ligera como la mía". */
+/** Reconoce "Que no pese más que la mía" y "tan ligera como la mía". */
 const SAME_AS: Record<string, string> = {
   pese: 'el mismo peso',
   gaste: 'el mismo consumo',
@@ -231,7 +239,7 @@ const SAME_AS: Record<string, string> = {
   potent: 'la misma potencia',
   rapid: 'la misma velocidad',
 };
-/** Por debajo y por encima de otra en cada dato. */
+/** Expresiones para pedir un valor inferior o superior al de otra moto en cada dato. */
 const BESIDE: Record<string, [below: string, above?: string]> = {
   precio: ['mas barata'],
   peso: ['mas ligera'],
@@ -248,14 +256,14 @@ const UNIT_OF: Record<string, string> = {
   potencia: 'cv',
   velocidad: 'km/h',
 };
-/** Lo que cambia al subir o bajar. */
+/** Dato que cambia al subir o bajar. */
 const STEPS: Record<string, [up: string, down: string]> = {
   peso: ['mas pesada', 'mas ligera'],
   potencia: ['mas potente', 'menos potente'],
   cilindrada: ['mas grande', 'mas pequena'],
 };
 
-/** Cómo se pide cada dato bajo y alto, y lo más bajo y lo más alto. */
+/** Expresiones para pedir un valor bajo, alto, mínimo o máximo de cada dato. */
 const GRADES: Record<
   string,
   [low: string, lowest: string, high?: string, highest?: string]
@@ -292,7 +300,10 @@ const grade = (noun: string, isLow: boolean, degree: string) =>
     (isLow ? 0 : 2) + (/mas/.test(degree) ? 1 : 0)
   ] || undefined;
 
-/** Cada forma de decir algo pasa a la única que leen las demás reglas. */
+/**
+ * Convierte cada forma de expresar una idea en la única que leen las demás reglas. Las frases entre
+ * comillas son ejemplos del texto que reconoce cada una.
+ */
 const PLAIN: Rewrite[] = [
   // "Ni custom, scooter ni nada de más de 200 kg".
   [
@@ -350,7 +361,7 @@ const PLAIN: Rewrite[] = [
     ),
     '$1 de entre $2 y $3 anos',
   ],
-  // "Scooter de 2000 a 3000" no son años.
+  // "Scooter de 2000 a 3000" no indica años.
   [
     /\bde (20\d\d) (?:a|y) (\d{4,5})\b(?<!\b20[0-3]\d)(?! ?(?:cc|kms?|kilometros?|rpm))/g,
     'entre $1 y $2 euros',
@@ -361,7 +372,8 @@ const PLAIN: Rewrite[] = [
   ],
   [/(?<=\b\d{2,3}) de (?:velocidad )?punta\b/g, ' km/h'],
   [/\bel a dos\b/g, 'el a2'],
-  // Primero: así "no quiero una de 5 años o más" se lee como "no quiero una de más de 5 años".
+  // Se aplica en primer lugar para que "no quiero una de 5 años o más" se lea como "no quiero una
+  // de más de 5 años".
   [
     /(?<!\b(?:garantia|carnets?|permiso|licencia|experiencia|(?:tengo|con) el [ab]-?[12]?)\b(?: (?:de|b|a-?[12]?|coche|moto|oficial))* )\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o (mas|menos))\b(?! de (?:garantia|carnet|permiso|experiencia)\b)/g,
     (_, link, age, limit = 'mas') => `${link} ${limit} de ${age} anos`,
@@ -548,7 +560,7 @@ const PLAIN: Rewrite[] = [
     /\bpeso (?:de )?(?:unos )?(1[4-9]\d|[23]\d\d)\b(?! ?(?:kg|kilos|cm))/g,
     'de $1 kg',
   ],
-  // Una eléctrica que "haga 150" los hace con una carga.
+  // Cuando una eléctrica "hace 150", se trata de los kilómetros por carga.
   [
     /(?<=\belectric[ao]s?\b.*)\b(haga|haya|tenga) ((?:mas de |minimo |al menos |unos )?\d{2,3})\b(?! ?(?:km|kms|kilometros|cv|kw|kg|kilos|anos|euros|€|\d))/g,
     '$1 $2 km de autonomia',
@@ -571,7 +583,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:(?:me da|tengo|con|y|un poco de|mucho) )*(?:miedo|panico|terror|respeto) (?:a|de|a que|de que|que) (?:se )?(?:me )?(?:cai|caer)[a-z]*(?: (?:la moto|encima|con ella))?\b/g,
     ', ligera',
   ],
-  // Que el seguro sea barato no dice nada del precio de la moto.
+  // Que el seguro sea barato no aporta información sobre el precio de la moto.
   [
     /\b(seguro|mantenimiento|taller|revisiones|recambios|repuestos|piezas) (?:que )?(?:(?:no )?(?:sean?|salgan?|cuesten?) )?(?:muy |mas |bastante |tan )?(?:barat|economic|car|asequible)[aoe]?s?\b/g,
     '$1',
@@ -629,7 +641,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:he tenido|tuve|tengo) (?:muchos |varios |muchas |varias |muy |una )?(?:problemas|averias|disgustos|mala (?:suerte|experiencia)|malas experiencias) con (?!el |mi |las? (?:espalda|rodillas?|cadera|policia|manos?|itv)\b)(?:l[ao]s? |una )?/g,
     'no quiero ',
   ],
-  // "He tenido Honda y Yamaha, ahora quiero..." no pide ninguna de las dos.
+  // "He tenido Honda y Yamaha, ahora quiero..." no pide ninguna de las dos marcas.
   [
     /\b(?<!\b(?:no|nunca|jamas) )he (?:tenido|llevado) (?!una? (?:(?! y una? )[^,.;|])*(?:,|$| (?:y|pero) (?:ahora|quiero|busco|necesito|me gustaria)\b)|una? [^.;|]*\d)[^.;|]*?(?=,? (?:(?:y|pero) )?(?:ahora|quiero|busco|necesito|me gustaria)\b)/g,
     '',
@@ -693,7 +705,7 @@ const PLAIN: Rewrite[] = [
     /\baparte de (?:las? )?([a-z-]+),? tambien (?:me gustan?|quiero|busco|miro)(?: las?)?\b/g,
     '$1 o',
   ],
-  // "Aparte de potente, que sea ligera" pide las dos cosas.
+  // "Aparte de potente, que sea ligera" pide las dos características.
   [
     new RegExp(
       `\\baparte de (?:ser |que sea )?((?:muy |una? |la )?(?:${QUALITY}|bonit[ao]|segur[ao]|economic[ao]|practic[ao]|${TYPE}|ciudad|carretera|autopista|campo|viajar)),?(?!.*\\b(?:hay|otr[ao]s?|que mas|que me|recomiend[a-z]*|alternativ[a-z]*)\\b)`,
@@ -742,17 +754,17 @@ const PLAIN: Rewrite[] = [
     /\b(?:con|en|encima de) (?:las |una )?(?:motos? )?pequenas? (?:parezco|voy|estoy|me siento|no (?:quepo|entro))\b(?: (?!(?:y|pero|quiero|busco)\b)[a-z]+)*/g,
     'moto grande',
   ],
-  // "Que no sea la MT-07, la Z650 ni la SV650" las descarta todas.
+  // "Que no sea la MT-07, la Z650 ni la SV650" descarta todas.
   [
     /(?<=\bno [^.;|]*\b(?:la|el) [^,.;|]+), (?=(?:(?:la|el) [^,.;|]+, )*(?:la|el) [^,.;|]+ ni (?:la|el) )/g,
     ' ni ',
   ],
-  // "No me gustan la MT-07, la Z650 y la V-Strom" también.
+  // "No me gustan la MT-07, la Z650 y la V-Strom" también las descarta todas.
   [
     /\bno me [a-z]+n (?:la|el) (?:(?! (?:pero|aunque|sino|y (?!(?:la|el)\b))\b)[^,.;|])+(?:, (?:la|el) (?:(?! (?:pero|aunque|sino|y (?!(?:la|el)\b))\b)[^,.;|])+)* y (?:la|el) (?=[^,.;|])(?![^,.;|]* si\b)/g,
     (list) => list.replace(/(?:,| y) (?=(?:la|el) )/g, ' ni '),
   ],
-  // "En las naked voy encogido" pide otra cosa.
+  // "En las naked voy encogido" pide otro tipo de moto.
   [
     new RegExp(
       `\\ben (?:las|los) (?=(?:${TYPE}) (?:voy|me siento) (?:muy |un poco )?(?:encogid|apretad|incomod)[ao]\\b)`,
@@ -760,7 +772,7 @@ const PLAIN: Rewrite[] = [
     ),
     'no quiero ',
   ],
-  // Con el A1 puede parecerlo, pero no serlo.
+  // Con el A1, la moto puede parecer grande, pero no serlo.
   [/\bque parezca una moto (?:mas )?grande\b/g, 'que parezca grande'],
   [
     /\band[ea]n? (?=(?:a )?(?:mas de |unos )?(?:[89]\d|1\d\d|2\d\d)\b(?! ?(?:cv|caballos|cc|kg|kilos)))/g,
@@ -820,7 +832,7 @@ const PLAIN: Rewrite[] = [
   [/\bcroser[ao]\b/g, 'cross'],
   [/\bfacilit[ao]s?\b/g, 'facil'],
   [/(?<!\bme )\btir[ae] mas\b(?! (?:a|hacia)\b)/g, 'es mas potente'],
-  // El del coche no vale para una 125 hasta los tres años.
+  // El carnet de coche no permite llevar una 125 hasta los tres años de antigüedad.
   [
     new RegExp(
       `\\b(?:(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos)|menos de 3) anos?(?: y (?:medio|pico))? (?:con |que (?:tengo|me saque) )${CAR_LICENCE}`,
@@ -835,7 +847,7 @@ const PLAIN: Rewrite[] = [
     ),
     'carnet de cochenovel',
   ],
-  // La moto que se tiene: "llevo años con una 883", "de la Vespa 300 quiero pasar a...".
+  // La moto actual: "llevo años con una 883", "de la Vespa 300 quiero pasar a...".
   [
     /\bllevo (?:ya )?(?:(?:casi|unos|varios|muchos|bastantes|un|una|dos|tres|cuatro|cinco|media|toda la|\d+) )*(?:anos?|mes(?:es)?|semanas?|vida|temporadas?|(?:mucho |bastante )?tiempo)(?: ya)? con (?:(?:el|la|mi) )?(?=(?:carnet|a-?[12]?|una?)\b)/g,
     (words) => (/(?:el|la|mi) $/.test(words) ? 'tengo el ' : 'tengo '),
@@ -848,7 +860,8 @@ const PLAIN: Rewrite[] = [
     /\bde (?:la|una|mi) ([^,.;|]*?\d[^,.;|]*?|[a-z-]+) (?:me )?(quiero|quisiera|gustaria|toca) (?:pasar|saltar|cambiar|subir|ir)(?:me)? a\b/g,
     'tengo una $1, $2',
   ],
-  // "Dar el salto desde una CB125R", "pasar de la MT-07 a algo más ligero"; a otro modelo, se comparan.
+  // "Dar el salto desde una CB125R", "pasar de la MT-07 a algo más ligero". Si se cita otro modelo,
+  // se comparan.
   [
     /\b(?:quiero |busco |para )?(dar (?:el|un) salto) (?:de|desde) (?=(?:una?|la|mi) )(?!.* a (?:la|una?) [a-z-]* ?\d)([^,.;|]*?\d[a-z\d-]*(?: (?!(?:a|y|de|con|que|para|pero|quiero|busco)\b)[a-z\d]+)*)/g,
     'tengo $2 y quiero $1',
@@ -868,7 +881,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:algo|una?|la) igual(?=,? (?:pero|y|con)\b)|(?<=\b(?:quiero|busco|gustaria) )lo mismo(?=,? (?:pero|y|con)\b)/g,
     'algo parecido',
   ],
-  // Lo que se admite además no se pide.
+  // Lo que también se admite no se pide.
   [
     /,? ?\b(?:aunque|pero) (?:una?|la|el|las|los)?(?: ?[a-z\d-]+){1,3} tambien (?:me )?(?:vale|valen|sirve|sirven|gusta|gustan|podria valer)\b/g,
     '',
@@ -891,7 +904,7 @@ const PLAIN: Rewrite[] = [
     ),
     '$1',
   ],
-  // "El peso no me asusta": lo que no da miedo no se rechaza ni se pide.
+  // "El peso no me asusta" no rechaza ni pide nada.
   [
     /(?:\b(?:el (?:peso|consumo|precio|tamano)|la (?:altura|potencia|velocidad|cilindrada)) )?(?<!\bque )\bno me (?:dan? miedo|asustan?|imponen?|acojonan?|preocupan?)\b(?: (?:el (?:peso|consumo|precio|tamano)|la (?:altura|potencia|velocidad|cilindrada))\b)?/g,
     '',
@@ -937,7 +950,7 @@ const PLAIN: Rewrite[] = [
     /(?<=\b(?:ir|vaya|rodar|mantener(?:se)?|circular|crucero|viajar|autopista|autovia|carretera)\b(?:(?! que )[^,.;|\d])*) a (?:unos )?(?:[89]0|1[0-5]0)\b(?! ?(?:cc|cv|kg|kilos|euros|€|\d|km\b(?! ?\/)))(?: ?(?:km ?\/ ?h|kmh))?/g,
     '',
   ],
-  // Repostar poco es tener autonomía; no repostar nunca, ser eléctrica.
+  // Repostar poco equivale a tener autonomía, y no repostar nunca, a ser eléctrica.
   [
     /\b(\d+ ?(?:km|kms|kilometros)) (?:que )?(?:no|sin) (?:(?:tenga|tener|haya|haber) que )?(?:echar(?:le)? gasolina|repostar)\b/g,
     '$1 de autonomia',
@@ -982,7 +995,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:una )?(?:motos? )?que no (?:se )?pued[ae] (?=(?:limitar|llevar)\b)(?<=\bno (?:quiero|busco) .*)/g,
     '| que se pueda ',
   ],
-  // Quien ya se saca el A no busca una de A2.
+  // Quien se está sacando el A no busca una moto de A2.
   [/\b(?:me )?pas(?:o|ar|arme) del? a-?2 al? a\b/g, 'tengo el carnet a, '],
   [
     /\ba-?2\b(?=.*\bya (?:me saco|me he sacado|tengo|saque) (?:el )?(?:carnet )?a\b)/g,
@@ -992,7 +1005,7 @@ const PLAIN: Rewrite[] = [
     /(?<=\ba-?2\b.*)\b(?:me )?(?:sirva|valga) para (?:los dos|ambos)(?: carnets?)?\b/g,
     'limitable',
   ],
-  // Mientras no llega el A2 manda el que ya se tiene, salvo que la moto sea para después.
+  // Hasta que se obtiene el A2 se aplica el carnet actual, salvo que la moto sea para más adelante.
   [
     new RegExp(
       `^${NOT_FOR_LATER}(.*\\b(?:el|carnet|permiso|tengo|con)(?: (?:carnet|permiso|del?))* (?:a-?1|b|coche)\\b[^;|]*?)(?:[,.]? (?:y|pero|aunque|que|hasta|luego|ahora|me|el ano que viene|en (?:breve|nada|[a-z]+)))*,? ${WILL_GET_A2}`,
@@ -1011,7 +1024,7 @@ const PLAIN: Rewrite[] = [
     /(?<=\b(?:tengo|con) (?:el )?(?:a-?1|b)\b[^;|]*?),? y el a-?2 (?:en|dentro de) (?:un|uno|\d+) (?:anos?|mes(?:es)?)\b/g,
     '',
   ],
-  // Mientras no llega el A2 manda el A1.
+  // Hasta que se obtiene el A2 se aplica el A1.
   [
     /(?<=(?<!\b(?:no (?:tengo|quiero|me interesa)|tuve|tenia) (?:el )?)\ba-?1\b[^.;|]*?),? (?:(?:y|pero|para) )?(?:(?:en|dentro de) (?:un|uno|\d+) (?:anos?|mes(?:es)?)|cuando|hasta que|luego|mas adelante)\b(?:(?! (?:saque|cumpli|aprobe|obtuve)\b)[^,.;|])*?\ba-?2\b/g,
     '',
@@ -1023,7 +1036,7 @@ const PLAIN: Rewrite[] = [
     ),
     'carnet de cochenovel',
   ],
-  // Con esa edad no puede llevar tres años sacado.
+  // Con esa edad no puede tener el carnet desde hace tres años.
   [
     new RegExp(
       `(?<=\\b(?:(?:tengo|tiene|(?<=^|[,.;|] ?|\\bllevar )con|cumpli(?:r|do)|\\b(?:(?:hij|niet|sobrin|herman|prim|chic|novi|amig|alumn|vecin|cunad|novat)[oa]|companer[oa]|chaval[a]?|persona|joven|mujer|hombre|alguien|soy)(?: [a-z]+)? de) (?:18|19|20)(?: anos)?|(?:^|[,.;|] ?)(?:18|19|20) anos(?! con\\b)),? (?:(?:y|con|tengo|tiene) )*)${CAR_LICENCE}(?! del? \\d{4}\\b)(?: ${LATELY}\\b)?`,
@@ -1095,7 +1108,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:a|que) (?:las?|una) (?:motos? )?(?:de ahora|de hoy(?: en dia)?|actual(?:es)?|modernas?)(?= *(?:$|[,.;|]))/g,
     '',
   ],
-  // Lo que aún se vende y lo que no es viejo.
+  // Motos que todavía se venden y motos que no son antiguas.
   [
     /\b(?:(?:que )?(?:este )?a la venta|(?:que )?se (?:siga|sigue) vendiendo|(?:que )?se vend[ae]|a estrenar|del? concesionario|recien salid[ao]|de ultima generacion|recientes?|del ultimo ano|de ahora)\b/g,
     'actual',
@@ -1104,7 +1117,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:que )?no (?:tenga (?:muchos|tantos) anos|este (?:muy )?(?:anticuad|desfasad|obsolet)[ao])\b|\b(?:de )?los ultimos anos\b|\b(?:relativamente|mas o menos) (?:nuev[ao]|modern[ao]|actual)\b/g,
     'no muy antigua',
   ],
-  // La vieja que se va no es la que se busca.
+  // La moto antigua que se va a sustituir no es la que se busca.
   [
     new RegExp(
       `\\b(?:jubil(?:ar|o)|retir(?:ar|o)|vend(?:er|o|i)|(?<!que )me compre|(?<!que (?:me )?)compre|herede|deshacerme de|tir(?:ar|o)|dar de baja) (?:(?:la|una|mi) )?(?:${TYPE}|moto) (?:muy )?(?:antigu|viej)[ao]\\b`,
@@ -1167,7 +1180,7 @@ const PLAIN: Rewrite[] = [
     /\b((?:gran|buen|mucho|mas) )tanque\b|\btanque (?=(?:muy |mas )?(?:grande|enorme|de \d))/g,
     '$1deposito ',
   ],
-  // "Scooter 125 máx": sin esto parece el modelo «125 Max».
+  // Sin esta regla, "Scooter 125 máx" se confunde con el modelo «125 Max».
   [
     new RegExp(`\\b(${TYPE}|motos?) (?:de )?(\\d+) max(?= *(?:$|[,.;|]))`, 'g'),
     '$1 hasta $2',
@@ -1228,7 +1241,7 @@ const PLAIN: Rewrite[] = [
   ],
   [/\b(?:que )?no (?:se )?me (?:quede|venga) grande\b/g, 'ligera'],
   [/\brelajad([ao])\b/g, 'tranquil$1'],
-  // "No quiero una naked que gaste mucho" quiere una que no gaste mucho.
+  // "No quiero una naked que gaste mucho" pide una naked con bajo consumo.
   [
     /\bno (?:quiero|busco) (?:(?:una?|ninguna) )?((?:(?!motos?\b|nada\b|algo\b|que\b)[a-z]+ )?)(?:motos? |algo |nada )?que (?=(?:gaste|consuma|cueste|valga|corra|pese|beba|chupe)n? (?:mucho|demasiado|tanto)\b)/g,
     '$1que no ',
@@ -1293,7 +1306,7 @@ const PLAIN: Rewrite[] = [
     /\bcamper[ao]s?\b|\bpara todo ?terreno\b|\b(?:salir(?:me)?|fuera) del asfalto\b/g,
     'campo',
   ],
-  // "Que ande mucho" es que corra.
+  // "Que ande mucho" significa que corra.
   [/\b(?:ande|tire)n?(?= +(?:mucho|poco|bastante|demasiado|bien)\b)/g, 'corra'],
   [/\bcorra (?:mas bien )?poco\b/g, 'no corra mucho'],
   [/\bcorra bastante\b/g, 'corra mucho'],
@@ -1373,7 +1386,7 @@ const PLAIN: Rewrite[] = [
     /(?:\b(?:estoy |por)?hart[oa] )de (?:engrasar|limpiar|tensar)(?:la)?\b/g,
     '',
   ],
-  // Las excepciones no se saben aplicar: se dice.
+  // Las excepciones no se pueden aplicar, por lo que se muestra un aviso.
   [
     /(?<=\b(?:no|sin|nada|ni|nunca)\b.*?),? (?:salvo|excepto|a menos|a no ser|menos)(?: que (?:sea|pese|tenga|gaste|cueste|lleve)| si (?:es|pes[ae]|tiene|gasta|cuesta|lleva))\b[^,.;|]*/g,
     ' | excepcionante',
@@ -1386,7 +1399,7 @@ const PLAIN: Rewrite[] = [
     ' | excepcionante',
   ],
   [/\bcon par\b(?! (?:de|como|igual|superior))/g, 'con mucho par'],
-  // "Máximo 75 CV y 200 kg" son dos máximos.
+  // "Máximo 75 CV y 200 kg" incluye dos máximos.
   [
     /\b(max\.?|maximo|como mucho|hasta) (\d+ ?(?:cv|caballos|kw|cc)) y (?=\d+ ?(?:kg|kilos|€|euros)(?![a-z]| *min))/g,
     '$1 $2 y $1 ',
@@ -1423,7 +1436,7 @@ const PLAIN: Rewrite[] = [
     /\b(deportiva|naked|trail|custom|moto) (?:de )?mil\b(?! ?(?:€|euros|\d|cc|y pico))/g,
     '$1 de 1000 cc',
   ],
-  // Una pregunta que se contesta que no: "¿me caben 300 kilos? No".
+  // Una pregunta que se responde con una negación: "¿me caben 300 kilos? No".
   [/(?:^|(?<=[,.;|]))[^,.;|?]*\?+ ?no,/g, ''],
   [
     /\b(la|las) ([a-z]+) de precio minimo\b(?! (?:de )?\d+ ?(?:€|euros))/g,
@@ -1458,7 +1471,7 @@ const PLAIN: Rewrite[] = [
   [/\bsin que sea\b/g, ', que no sea'],
   [/\bsin prisas?\b/g, ', '],
   [/\b(?:(?:por|para) (?:su|mi|el) )?\d+ cumpleanos\b/g, ', '],
-  // "Después de años con una 125" habla de la de antes.
+  // "Después de años con una 125" se refiere a la moto anterior.
   [
     /\b(?:despues de|tras) (?:[a-z\d]+ ){0,3}con (?:(?:una?|la|mi) )?(?=[a-z\d])/g,
     ', vengo de una ',
@@ -1521,7 +1534,7 @@ const PLAIN: Rewrite[] = [
     /\b(no (?:pese|gaste|consuma|cueste|valga|corra|chupe|beba) (?:mucho|demasiado|tanto)) (?=[a-z\d])(?!(?:y|e|o|ni|no|pero|de|en|al|a|por|para)\b)/g,
     '$1, ',
   ],
-  // "Menos de 100 CV no quiero deportivas" son dos frases.
+  // "Menos de 100 CV no quiero deportivas" contiene dos frases.
   [
     /(?<=[a-z\d€]) (?<!\b(?:y|e|o|que|si|pero|pues|yo|porque|aunque|como|cuando) )(?=(?:no (?:(?:quiero|busco) (?!(?:y|pero|nada|ni|mucho|gastar|pagar)\b)|me (?:gustan?|van?|convencen?|molan?) (?:las?|los|el) |puedo (?:gastar|pagar) )|odio |detesto |paso de )[a-z\d])/g,
     ', ',
@@ -1571,7 +1584,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:buena|mucha) autonomia,? (?=(?:de )?(?:mas de|minimo|al menos|unos) \d)/g,
     'autonomia ',
   ],
-  // "Una V4" es un motor; "Panigale V4", un nombre.
+  // "Una V4" es un motor, mientras que "Panigale V4" es un nombre.
   [
     /(?:^|\b(una|motor|motos?|nakeds?|deportivas?|trails?|customs?|algo|en)) ?\bv([24])\b(?=(?: (?:de|que|con|para)\b[^|]*| (?:naked|deportiva|trail|custom)\b[^|]*)?$)/g,
     (_, noun, cylinders) =>
@@ -1582,7 +1595,7 @@ const PLAIN: Rewrite[] = [
     (_, before, cylinders) =>
       `${before}${cylinders === '2' ? 'bicilindrica' : 'cuatro cilindros'} en v`,
   ],
-  // Sin carenado, una deportiva es una naked; de una naked no hay que decirlo.
+  // Una deportiva sin carenado es una naked. En una naked, este dato es redundante.
   [
     /(?<=\b(?:como|tipo) [^|]*\bpero (?:la quiero |que sea )?)sin carenado\b/g,
     'naked',
@@ -1630,7 +1643,7 @@ const PLAIN: Rewrite[] = [
   [/\b(asiento|sillin) bajit[ao]\b/g, '$1 bajo'],
   [/\bneoclasic([ao]s?)\b/g, 'clasic$1'],
   [/\bme (?:mola|flipa|chifla|pirra)(n?)\b/g, 'me gusta$1'],
-  // "Una GT para viajar" y "una RR de litro" son tipos, no modelos.
+  // "Una GT para viajar" y "una RR de litro" indican tipos y no modelos.
   [
     /\b(una?|las?|alguna) gt(?= *(?:$|[,.;|]|(?:para|de|con|que|y|o)\b))/g,
     '$1 touring o sport turismo',
@@ -1689,19 +1702,19 @@ const PLAIN: Rewrite[] = [
     / sin (?:limit(?:es?|acion(?:es)?)|problemas?|prisas?|pasar[ms]e)\b(?! de)/g,
     '',
   ],
-  // La que ahora se limita y luego no.
+  // Moto que se limita ahora y se deslimita más adelante.
   [
     /\b(?:luego|despues|mas adelante|en (?:(?:un|1|dos|2) anos?|el futuro))\b[^,.;|]*\bsin limitar(?:la)?\b/g,
     'limitable',
   ],
   [/(?<=\btengo (?:ya )?el (?:carnet )?a\b.*?),? no (?:el )?a-?2\b/g, ''],
-  // La que ya sale de fábrica con la potencia del A2.
+  // Moto que sale de fábrica con la potencia del A2.
   [
     /\bsin (?:tener que )?limitar(?:la)?\b(?=.*\ba-?2\b)|(?<=\ba-?2\b.*)\bsin (?:tener que )?limitar(?:la)?\b/g,
     'hasta 35 kw',
   ],
   [/,? ?\beso si\b,?/g, ''],
-  // Lo que se tolera no se pide: "aunque no sea muy potente".
+  // Una característica que se tolera no se pide: "aunque no sea muy potente".
   [
     /,? ?\baunque (?:no )?(?:(?:sea|tenga)(?! (?:solo )?(?:con |para )?(?:el )?(?:carnet )?(?:de )?a-?[12]?\b)|gaste|pese|cueste|corra|haya|me)\b(?:(?! pero\b)[^,.;|])*/g,
     ' | ',
@@ -1728,7 +1741,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:me da miedo|no quiero) quedar(?:me)? cort[oa](?: de (?:potencia|motor))?\b/g,
     'potente',
   ],
-  // Los miedos y lo que cansa también son rechazos.
+  // Los miedos y las molestias también son rechazos.
   [
     /(?<!\bno )\b(?:me (?:da|dan) (?:mucho |algo de |un poco de )?(?:miedo|respeto|pereza|panico|terror|pavor|yuyu|mal rollo)|me (?:asusta|agobia|cansa|horroriza)n?|temo|tengo miedo (?:a|de)|(?:(?:estoy|ya|me he|he) )*(?:hart|cansad|aburrid|hartad)[oa] de)\b/g,
     'no quiero',
@@ -1903,7 +1916,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:los |anos )+2000 (?=(?:en|para|hacia) (?:adelante|delante|arriba|aca)\b|o mas\b|(?:a|al|hasta) (?:el )?20\d\d)/g,
     '2000 ',
   ],
-  // Una trail "50/50" es para asfalto y campo.
+  // En una trail, "50/50" significa asfalto y campo.
   [/\b(?:50 ?\/ ?50|[6-9]0 ?\/ ?[1-4]0)\b/g, ''],
   // "MT07/09".
   [/(?<=\d{2}) ?\/ ?(?=\d{2,4}\b)/g, ' o '],
@@ -1915,7 +1928,7 @@ const PLAIN: Rewrite[] = [
     /\b(?:luego|despues|mas adelante|en el futuro)? ?(?:la |se )?(?:pueda |poder )?(?:deslimitar(?:la|se)?|quitar(?:le)? (?:la limitacion|el limitador))\b/g,
     ' limitable',
   ],
-  // Las carreteras no son cilindradas ni carnets.
+  // Los nombres de las carreteras no son cilindradas ni carnets.
   [
     /\b(nacional|(?:carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
@@ -1938,7 +1951,7 @@ const PLAIN: Rewrite[] = [
     (_, few = '', many) =>
       `${few} cilindro${few === '1' ? '' : 's'} o ${many} cilindros`,
   ],
-  // Una de 95 CV solo se puede llevar con el A2 si se limita.
+  // Una moto de 95 CV solo se puede llevar con el A2 si se limita.
   [
     /\blimitad[ao]s?\b(?=.*\b(?:[5-9]\d|1\d\d) ?(?:cv|caballos))|(?<=\b(?:[5-9]\d|1\d\d) ?(?:cv|caballos)\b.*)\blimitad[ao]s?\b/g,
     'limitable',
@@ -1947,7 +1960,7 @@ const PLAIN: Rewrite[] = [
     /\blimitar(?:la)? (?:al?|para)(?: el)?(?: carnet)? (?=a-?2\b)/g,
     'limitable ',
   ],
-  // Con el A2 se puede llevar una limitada a 35 kW, que son 48 CV.
+  // Con el A2 se puede llevar una moto limitada a 35 kW, que son 48 CV.
   [
     /\blimit(?:ables?|ad[ao]s?|ar(?:la)?)(?: (?:a|al|para|hasta|en|el|carnet))+ (?:35 ?kw|4[78](?: ?(?:cv|caballos))?)\b/g,
     'limitable a2',
@@ -1965,14 +1978,14 @@ const PLAIN: Rewrite[] = [
     /\bdel (?:ano )?'?([012]\d)(?![\d.%]| ?(?:de|cc|cv|kw|kg|kilos|euros|€|litros|por ciento)(?![a-z]))/g,
     'del 20$1',
   ],
-  // "60 CV mínimo 7000 euros máximo": cada límite es del número que lleva delante.
+  // En "60 CV mínimo 7000 euros máximo", cada límite corresponde al número anterior.
   [
     /(\d+ ?[a-z€]*?) (max|min)[a-z.]*(?:,? (?:y )?)(\d+ ?[a-z€]*?) (max|min)[a-z.]*(?= *(?:$|[,.;|]|y\b))/g,
     '$2 $1, $4 $3',
   ],
 
   [/\b(teng[oa]|tiene) (\d\d anos) y (?=una? )/g, '$1 $2, $1 '],
-  // Lo que se ha tenido no es lo que se busca.
+  // Las motos que se han tenido no son las que se buscan.
   [
     /\b(?:nunca |no |ya )?he (?:tenido|llevado|probado|montado|conducido|cogido|pillado|manejado|usado)\b(?:(?!\b(?:y|pero) (?!(?:una?|la|en)\b))[^,.;|])*/g,
     '| ',
@@ -1992,7 +2005,7 @@ const PLAIN: Rewrite[] = [
     /\b(desde|a partir de|posterior(?:es)? a|despues de) (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) (?:del? )?(?=(?:19|20)\d\d\b)/g,
     '$1 ',
   ],
-  // Ni la del viaje: "en agosto de 2027".
+  // La fecha del viaje tampoco: "en agosto de 2027".
   [
     new RegExp(
       `\\b(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|otono|(?<!\\b(?:vespa|et4|la|una) )primavera)(?: del?)? ${YEAR}\\b`,
@@ -2000,7 +2013,7 @@ const PLAIN: Rewrite[] = [
     ),
     '',
   ],
-  // "Llevo 3 años con una 125", pero no "con el A2".
+  // Reconoce "llevo 3 años con una 125", pero no "con el A2".
   [
     /\bllevo (?:\d+|muchos?|varios|un|toda|anos)\b[a-z ]*? (?:con|en) (?!(?:el|a)\b)(?:(?!\b(?:y|pero|ahora|quiero|busco)\b)[^,.;|])*/g,
     '| ',
@@ -2018,10 +2031,10 @@ const PLAIN: Rewrite[] = [
   ],
 
   [/\bno la quiero automatica\b|\bque tenga marchas\b/g, 'con marchas'],
-  // El A2 también vale para las de A1.
+  // El A2 también permite llevar las motos de A1.
   [/\ba-?1 (?:o|y|u) (?:el )?a-?2\b|\ba-?2 (?:o|y|u) (?:el )?a-?1\b/g, 'a2'],
 
-  // Sin carenado no es ninguna de las que lo llevan siempre.
+  // Sin carenado se descartan los tipos que lo llevan siempre.
   [
     /(?<!(?:deportiv|turismo|touring).*)\bno (?:quiero )?(?:que )?(?:(?:sea|tenga|lleve) )?caren(?:ada|ado|aje)\b(?!.*(?:deportiv|turismo|touring))/g,
     'que no sea deportiva ni sport-turismo ni touring ni scooter',
@@ -2062,7 +2075,7 @@ const PLAIN: Rewrite[] = [
   [/\b(?:distint[oa]|diferente)s? (?:a|de)\b/g, 'que no sea'],
   [/\bsino(?: que)?\b/g, ', quiero'],
   [/\b(?:en (?:vez|lugar) de|antes que)\b/g, '| no'],
-  // "No la MT-07, la MT-09": sin conjunción no es una lista de rechazos.
+  // En "No la MT-07, la MT-09" no hay conjunción, por lo que no es una lista de rechazos.
   [
     /\bno ((?:las?|una?|el) [^,.|]{1,25}), ?(?=(?:las?|una?|el) )(?![^,.]* (?:ni|y|o) )/g,
     'no $1, quiero ',
@@ -2120,7 +2133,7 @@ const PLAIN: Rewrite[] = [
     new RegExp(`\\b(?:menos de|hasta) (${REFUSED}) ${NO_AFTER}`, 'g'),
     'desde $1 | ',
   ],
-  // "De 125 sin pasar de 200 kg" no es "de 125 hasta 200 kg".
+  // "De 125 sin pasar de 200 kg" no significa "de 125 hasta 200 kg".
   [/\b(?:sin|nunca) (?=(?:pas|super|sub|exced|lleg)ar|mas de)/g, 'que no '],
   [
     new RegExp(
@@ -2158,7 +2171,8 @@ const PLAIN: Rewrite[] = [
     (_, words, limit, year) =>
       `${words} ${limit === 'desde' ? `hasta ${Number(year) - 1}` : `desde ${Number(year) + 1}`}`,
   ],
-  // "Ni custom ni una scooter de más de 200 kg": fuera las dos, y el límite es para todas.
+  // "Ni custom ni una scooter de más de 200 kg" descarta los dos tipos, y el límite se aplica a
+  // todas las motos.
   [
     new RegExp(
       `(${REJECTS_BIKE}${ARTICLE} (?:(?:${TYPE}|${NAME})(?:, ?(?:una? )?${TYPE})*(?: ni${ARTICLE} (?:${TYPE}|${NAME}))+|${TYPE} [oy]${ARTICLE} (?:${TYPE}|motos?))) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?= de (?:\\d+ ?(?:cc|cv|caballos|kw|nm)\\b|(?:19|20)\\d\\d\\b(?! ?(?:€|euros?|eur|km))|\\d{3}\\b(?! ?(?:€|euros?|eur|kg|kilos|km|mm|cm|l|litros))))) de${NUMBER_NEXT}(?= (?:unos )?[\\d.]+ ?(cc|cv|caballos|kw|nm)?)`,
@@ -2198,7 +2212,7 @@ const PLAIN: Rewrite[] = [
     /\b((?:no|nada|sin|ni|nunca)\b[^,.;|\d]*(?<!\b(?:mas|menos)) )de (?=\d+ ?(?:kg|kilos|€|euros?)(?![a-z]))/g,
     '$1hasta ',
   ],
-  // "Que no supere los 6000 euros ni los 200 kilos": el límite vale para los dos.
+  // En "Que no supere los 6000 euros ni los 200 kilos", el límite se aplica a los dos datos.
   [
     /\b(hasta|desde) (\d+(?:\.\d+)? ?[a-z€]+) (?:ni(?: (?:de|a))?(?: l[ao]s)?|y l[ao]s) (?=\d)/g,
     '$1 $2 y $1 ',
@@ -2234,7 +2248,7 @@ const PLAIN: Rewrite[] = [
     'no muy ',
   ],
 
-  // "Menos de 2000" no es ni un año ni una cilindrada.
+  // "Menos de 2000" no indica ni un año ni una cilindrada.
   [
     /\bscooters? (?:[a-z\d]+ +)?(?:de )?(?:hasta|maximo|como mucho|menos de) 1900\b(?! ?(?:cc|c\. ?c|cm|cub|de c|€|euros|centi))/g,
     '$& euros',
@@ -2256,7 +2270,7 @@ const PLAIN: Rewrite[] = [
   // "Me saco el A el mes que viene".
   [/\bel a\b(?! ?(?:-|\d|[12]\b))/g, 'el carnet a,'],
   [/\b(deposito|asiento|consumo)(?: de)?, +(?=(?:hasta|desde) \d)/g, '$1 '],
-  // "Que corra como mucho 160 km/h" es solo un límite: no pide que corra.
+  // "Que corra como mucho 160 km/h" es solo un límite y no pide que corra.
   [
     /\b(?<!\bno (?:que )?)(?:(?:que )?corra,?|(?:con )?(?:una? )?(?:potencia|velocidad(?: maxima| punta)?),?)(?= +(?:(?:que|de|al?|por|no|nunca|sin|lo|mas|menos|sea|como|sumo|maximo|minimo|max|min|mucho|tope|hasta|desde|encima|debajo|superior|inferior|mayor|menor|partir|unos|[.<>=]+) *)*\d+ ?(?:km ?\/ ?h|kmh|k(?:m|ilometros) por hora|cv|caballos|kw)(?![a-z]))/g,
     '',
@@ -2273,15 +2287,18 @@ const FIRST_LIMIT = new RegExp(
   'g',
 );
 
-/** Tan distintos no son dos límites de lo mismo. */
+/** Dos valores tan distintos no son límites del mismo dato. */
 const isFarFrom = (a: string, b: string) =>
   Number(a) > Number(b) * 4 || Number(a) * 4 < Number(b);
 
-/** "Al menos 70 cv pero no más de 100": el segundo límite va en la misma unidad, salvo que parezca un precio o un año. */
+/**
+ * En "Al menos 70 cv pero no más de 100", el segundo límite se expresa en la misma unidad, salvo
+ * que parezca un precio o un año.
+ */
 const repeatUnits = (text: string) =>
   text
     .replace(FIRST_LIMIT, (all, first, value, rest, limit, unit) =>
-      // "Velocidad de más de 280 y menos de 200 kilos" no habla de lo mismo.
+      // "Velocidad de más de 280 y menos de 200 kilos" se refiere a dos datos distintos.
       isFarFrom(limit, value) || Number(value) >= Number(limit)
         ? all
         : `${first} ${unit}${rest}`,
@@ -2289,7 +2306,7 @@ const repeatUnits = (text: string) =>
     .replace(LAST_LIMIT, (all, value, unit, link, limit, offset, whole) => {
       const isPrice = Number(limit) > 1500 && !/€|euros/.test(unit);
       const isYear = new RegExp(`^${YEAR}$`).test(limit);
-      // "De 100 CV y menos de 200": lo primero no es un límite.
+      // En "De 100 CV y menos de 200", la primera cifra no es un límite.
       const isLimit =
         / (?:como minimo|o mas)/.test(link) ||
         new RegExp(`(?:${MAX}|${MIN}) ?(?:los )?$`).test(
@@ -2300,7 +2317,7 @@ const repeatUnits = (text: string) =>
         : `${value} ${unit}${link}${limit} ${unit}`;
     });
 
-/** "1000 y pico": algo más, pero no mucho. */
+/** "1000 y pico" indica un valor algo superior. */
 const withoutAndSome = (text: string) =>
   text.replace(
     /(?<![\d.])\b(?:de |unos )?(\d+) ?([a-z€]+)? y pico(?: de)?(?: (cc|cv|caballos|kilos|kg|euros|€)(?![a-z]))?/g,
@@ -2312,7 +2329,10 @@ const withoutAndSome = (text: string) =>
     },
   );
 
-/** Deja una sola forma de pedir, rechazar y limitar, para que las demás reglas no tengan que saberlas todas. */
+/**
+ * Unifica las formas de pedir, rechazar y limitar, para que las demás reglas no tengan que
+ * reconocerlas todas.
+ */
 export const clarify = (text: string) =>
   repeatUnits(
     rewrite(
@@ -2322,7 +2342,7 @@ export const clarify = (text: string) =>
             text.replace(/\b(?:q|ke)\b/g, 'que').replace(/\be (?=h?i)/g, 'y '),
           )
             .replace(/\bmil y pico\b/g, '1000 y pico')
-            // Medir "1,70 y pico" es medir 1,70.
+            // Medir "1,70 y pico" equivale a medir 1,70.
             .replace(
               /(?<=\.\d+ ?(?:m|metros)?|\b(?:mid[oe]|altura|estatura)(?: [a-z]+)? \d+ ?(?:cm)?) y (?:pico|algo)\b/g,
               '',

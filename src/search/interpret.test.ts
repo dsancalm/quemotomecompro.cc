@@ -519,7 +519,7 @@ describe('lo que se entiende de una descripción', () => {
       'moto que no sea carenada',
       ['Que no sea sport-turismo ni deportiva ni touring ni scooter'],
     ],
-    // Una naked nunca lo es.
+    // Una naked nunca lleva carenado, por lo que esta petición no añade ningún criterio.
     ['naked que no sea carenada', ['Tipo: naked']],
     ['deportiva pero sin carenado', ['Tipo: deportiva']],
     [
@@ -650,7 +650,7 @@ describe('lo que se entiende de una descripción', () => {
   });
 
   it.each([
-    // Un "no" con un límite pide lo contrario del límite, y vale para cada verbo.
+    // Un "no" con un límite pide lo contrario del límite, y se aplica con cualquier verbo.
     ['no quiero que pase de 500 cc', ['Cilindrada: hasta 500 cc']],
     ['que no baje de 70 cv ni suba de 95', ['Potencia: de 70 a 95 CV']],
     ['no quiero nada por debajo de 600 cc', ['Cilindrada: desde 600 cc']],
@@ -668,7 +668,7 @@ describe('lo que se entiende de una descripción', () => {
       'que no pese mas de 200 ni cueste mas de 7000',
       ['Peso en orden de marcha: hasta 200 kg', `${PRICE}: hasta 7000 €`],
     ],
-    // El "no" es de la marca o del tipo: el límite se queda como está.
+    // El "no" se refiere a la marca o al tipo, por lo que el límite se mantiene.
     [
       'que no sea naked de menos de 5000 euros',
       [`${PRICE}: menos de 5000 €`, 'Que no sea naked'],
@@ -702,7 +702,7 @@ describe('lo que se entiende de una descripción', () => {
     ['naked de entre 5 y 10 años', ['Tipo: naked', 'Años: 2016-2021']],
     ['mas de 5 años y menos de 10', ['Años: 2016-2021']],
     ['tengo 16 y quiero una moto', ['Carnet A1, por la edad']],
-    // Ni la fecha del carnet ni lo que se paga al mes son de la moto.
+    // Ni la fecha del carnet ni la cuota mensual describen la moto.
     ['saque el carnet en 2010 y quiero una naked', ['Tipo: naked']],
     ['puedo pagar 200 al mes, naked', ['Tipo: naked']],
     ['naked y el seguro que no pase de 300 euros', ['Tipo: naked']],
@@ -727,12 +727,12 @@ describe('lo que se entiende de una descripción', () => {
     ['naked pero no una 125', ['No: Cilindrada: 125 cc', 'Tipo: naked']],
     ['una 125 no', ['No: Cilindrada: 125 cc']],
     ['que no sea de los 90', ['No: Años: 1990-1999']],
-    // Negar que se rechaza, dudar o admitir no es rechazar.
+    // Negar un rechazo, dudar o admitir algo no equivale a rechazarlo.
     ['nada que no sea una naked', ['Tipo: naked']],
     ['no descarto una scooter', ['Tipo: scooter']],
     ['me da igual deportiva o naked', ['Tipo: naked o deportiva']],
     ['no se si naked o trail', ['Tipo: naked o trail']],
-    // Lo que se tiene o se ha tenido no es lo que se busca.
+    // Las motos que se tienen o se han tenido no son las que se buscan.
     ['he tenido una custom y ahora quiero una naked', ['Tipo: naked']],
     [
       'llevo 3 años con una 125 y quiero una de 600',

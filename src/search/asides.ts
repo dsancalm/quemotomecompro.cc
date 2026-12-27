@@ -10,16 +10,17 @@ const BEHIND = '(?:detras|atras|de (?:paquete|pasajer[oa]|acompanante))';
 const NAMED = '(?:una?|la|las|los|el|mi)';
 const CLAUSE_END = '(?= *(?:$|[,.;|]))';
 /**
- * Lo que se cuenta de quien conduce tras hablar de la moto que ya tiene: "y tengo el A2", "y 4000 euros".
- * El resto es de esa moto: "con 15 CV", "Honda", "que compré en 2015".
+ * Datos de quien conduce que siguen a la moto que ya tiene: "y tengo el A2", "y 4000 euros".
+ * El resto describe esa moto: "con 15 CV", "Honda", "que compré en 2015".
  */
 const RIDER = new RegExp(
   `\\b(?:y|pero) (?!(?:yo|pesa|tiene|es|era|esta|va|da|gasta|consume|corre|cuesta|vale|costo|funciona|sigue|anda|con|del?|se|otra|muy|la compre|unos|casi|motor|${TYPE}|\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|km|litros))\\b)|(?<!\\bque )\\b(?:(?:tengo|tenemos|mido|peso|soy|somos|vivo|voy|vamos|hago|llevo(?! con)|estoy|busco|quiero|pienso|pensaba|llego)|no (?:llego|alcanzo|me|tengo|quiero|soy|puedo)|me (?:gust|encant|mol|hace falta|muevo|saque|saco|da (?:igual|lo mismo|miedo)|voy))|\\b(?:carnet?|permiso|licencia|presupuesto|el a-?[12]?\\b|(?:el|con) b\\b|a-?[12]\\b)|(?<!\\bde )\\bmis? (?!motos?\\b)[a-z]|(?<!\\b(?:costo|costaron|vale|valio|cuesta|por|pague)(?: (?:unos|casi))? )(?<![\\d.])\\b\\d+ ?(?:€|euros?\\b)`,
 );
 
 /**
- * Lo que se cuenta de uno mismo, de otros o del día a día, y los giros que dicen
- * lo contrario de lo que parecen: nada de eso describe la moto que se busca.
+ * Comentarios sobre uno mismo, sobre otras personas o sobre el día a día, y giros que
+ * significan lo contrario de lo que parecen. Ninguno describe la moto que se busca. Las
+ * frases entre comillas de este fichero son ejemplos de lo que reconoce cada regla.
  */
 const ASIDES: Rewrite[] = [
   [/\bmi [a-z]+ (?:prefiere|quiere) (la [^,.;|]*?),? y yo (?=la )/g, '$1 o '],
@@ -53,7 +54,7 @@ const ASIDES: Rewrite[] = [
     '',
   ],
   [/\b(?:despues de|tras) (?:mas de |casi |unos )?\d+ anos\b(?! con\b)/g, ''],
-  // Cuánto pesan quienes van a ir en ella.
+  // El peso de las personas que van a ir en la moto.
   [
     new RegExp(
       `(?<!\\bmid[eo]\\b.*)\\b(?:y yo|y ella|(?:y )?mi ${RELATIVE})(?: pes[oa])?(?: unos)? (?:[4-9]\\d(?![\\d.])(?: ?(?:kg|kilos)\\b)?|1[0-2]\\d ?(?:kg|kilos)\\b)(?! ?(?:cc|cv|anos)\\b)`,
@@ -61,7 +62,7 @@ const ASIDES: Rewrite[] = [
     ),
     '',
   ],
-  // Lo que mide quien va detrás no elige el asiento de quien conduce.
+  // La estatura de quien va de pasajero no determina la altura del asiento.
   [
     new RegExp(
       `(?<=\\bmido\\b.*)\\b(mi ${RELATIVE})([^.;|\\d]*) 1\\.\\d\\d?(?=,? (?:que )?(?:va|ira|ir|viaja|viajara) ${BEHIND})`,
@@ -85,13 +86,13 @@ const ASIDES: Rewrite[] = [
     /\b(?:no (?:me )?)?paso de (?:los )?(?:[4-9]\d|1[0-2]\d) ?(?:kg|kilos)\b(?: con (?:el )?equipo)?/g,
     '',
   ],
-  // La edad de la moto de ahora.
+  // La edad de la moto actual.
   [
     /\bmi (?:moto|scooter|vespa|harley|naked|trail|custom|deportiva) (?:ya )?tiene (?:ya )?\d+ anos\b/g,
     '',
   ],
 
-  // Lo nuevo que no es la moto.
+  // Cosas nuevas que no son la moto.
   [
     /\b(?:sin (?:[a-z]+ )?)?(?:carnet|permiso|licencia) nuev[oa]\b|\bde nuevo\b|\bnuev[ao] (?:en|por) (?:el|este|la) (?:foro|web|pagina|grupo|sitio)\b|(?<=\balgo) nuevo para mi\b|\b(?:mi|su|un|el) nuevo (?:trabajo|curro|empleo|piso|barrio|puesto|destino)\b/g,
     '',
@@ -105,12 +106,12 @@ const ASIDES: Rewrite[] = [
     '',
   ],
   [/\bdel \d\d? al \d\d? de [a-z]+\b/g, ''],
-  // Preguntar por lo que no se encuentra es buscarlo.
+  // Preguntar por un modelo que no se encuentra equivale a buscarlo.
   [
     /(?<!\bsi )\bno (?:encuentro|teneis|conozco|doy con)\b(?: (?:nada|ningun[oa]?|una?|muchas?|muchos|las|los|bien))*(?! que\b)|(?<=(?:^|[,.;|]) ?)(?:por que no (?:hay|existen?)|no (?:hay|existen?|habra)(?= (?:ningun|una? )|[^,.;|]*[?]))(?: (?:nada de|ningun[oa]?|una?|muchas))?(?![^,.;|]* que (?:me|no)\b)|\bno (?:entiendo|controlo)(?: (?:nada|mucho))? (?:de|sobre)(?: motos)?\b|\bno se (?:nada|mucho) de(?: motos)?\b/g,
     '',
   ],
-  // Giros con un "no" o un "menos" que no rechaza.
+  // Giros con un "no" o un "menos" que no expresan un rechazo.
   [
     /\bno (?:me )?(?:estaria|vendria|iria|quedaria|esta|estan) (?:nada )?mal\b|\bpor que no (?=una? |la [a-z-]*\d)|\bsin (?:dudarlo|pensarlo|pensarmelo|lugar a dudas?|duda alguna|ninguna duda)\b|\becho (?:mucho |tanto )?de menos\b|\b(?:no hay )?nada (?:mejor que|como)(?= (?:una?|la)\b)/g,
     '',
@@ -120,7 +121,7 @@ const ASIDES: Rewrite[] = [
     '$1, ',
   ],
 
-  // La de otro también sirve de medida.
+  // La moto de otra persona también sirve de referencia.
   [
     new RegExp(
       `\\bmis? ${RELATIVE} (?:tienen?|llevan?) (una? [^,.;|]*?)(?:,? (?:y |pero )?)(?=(?:yo |me )?(?:quiero|busco|gusta|encanta)\\b.*\\b(?:algo|una|otra) (?:asi|mas|menos|igual|parecid|similar))`,
@@ -128,7 +129,7 @@ const ASIDES: Rewrite[] = [
     ),
     'tengo $1 y ',
   ],
-  // Lo que tienen o quieren los demás.
+  // Lo que tienen o quieren otras personas.
   [
     new RegExp(
       `\\b(?:todos )?mis? ${RELATIVE} (?:me )?(?:(?:prefieren?|quieren?)(?! que\\b)|tienen?|llevan?|van?|buscan?|conducen?|usan?)\\b[^,.;|]*?,? (?:pero|y|aunque) (?=(?:yo|a mi)\\b)`,
@@ -204,7 +205,7 @@ const ASIDES: Rewrite[] = [
     /(?<=\btengo una .*\b(?:quiero|busco) )una igual\b(?! (?:que|de|a)\b)/g,
     'algo parecido',
   ],
-  // "Scooter 125: NMAX, PCX o XMAX": la cilindrada es de todas.
+  // En "Scooter 125: NMAX, PCX o XMAX", la cilindrada corresponde a todas.
   [
     /\bscooters? (?:de )?(125|300|350|400|500)(?: ?cc)?[,:]? ((?:(?:la )?(?:nmax|pcx|xmax|forza|burgman|medley|vision|tricity|agility)(?:, | (?:o|y|u|vs) |(?= *$))){2,})/g,
     (_, size, names = '') =>
@@ -250,7 +251,7 @@ const ASIDES: Rewrite[] = [
   ],
   [/\bsin ([a-z]+) no (?:la|lo|las|me la) quiero\b/g, 'con $1'],
   [/\bsi ?no (?=una? )/g, ''],
-  // Los kilómetros, la velocidad y el peso de quien lo cuenta.
+  // Los kilómetros, la velocidad y el peso de quien escribe.
   [
     /\b\d+ ?(?:km|kms|kilometros)? de ida(?:,? y (?:otros )?(?:\d+ )?(?:km |kms |kilometros )?(?:de )?vuelta)?\b/g,
     '',
@@ -336,17 +337,17 @@ const ASIDES: Rewrite[] = [
     ),
     '',
   ],
-  // La talla, no la cilindrada.
+  // Se trata de la talla y no de la cilindrada.
   [
     /\bme (?:queda(?:ba)?|hace|viene|esta) (?:muy |un poco )?pequen[ao](?=[^.;|]*\b(?:mido )?1\.[89]\d?\b)/g,
     'me queda baja',
   ],
-  // El carnet se mejora, o tiene fecha.
+  // El carnet se va a ampliar o se indica su fecha.
   [
     /\b(?:con )?el (?:carnet )?a-?2 limitad[ao]\b([^;|]*?\bahora (?:ya )?)puedo (?:con )?(?:todo|todas|cualquiera)\b/g,
     '$1carnet a',
   ],
-  // "Mi carnet de coche es de 2008": el año es el del carnet.
+  // En "Mi carnet de coche es de 2008", el año corresponde al carnet.
   [
     /\b(?:((?:el|carnet?|permiso)(?: del?)? (?:a-?[12]?|b|coche)),? (?:es|(?:que )?(?:me )?l[oa] (?:tengo|saque)|sacado)|(?:me )?saque ((?:el )?(?:carnet?|permiso) (?:del? )?(?:b|coche)|el b)) (?:desde|del?|en) (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) (?:del? )?)?((?:19|20)\d\d)\b/g,
     (_, had, got, year) =>
@@ -356,7 +357,7 @@ const ASIDES: Rewrite[] = [
   ],
   [
     /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) )?(?:del? )?(?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
-    // Con el del coche, menos de tres años cambian lo que se puede llevar.
+    // Con el carnet de coche, tener menos de tres años de antigüedad cambia las motos permitidas.
     (_, licence, year) =>
       /(?:b|coche)$/.test(licence) && Number(year) > THIS_YEAR - 3
         ? 'carnet de cochenovel'
@@ -366,14 +367,14 @@ const ASIDES: Rewrite[] = [
     /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) de hace (?:unos |mas de )?(?:[3-9]|\d\d) anos\b/g,
     '$1',
   ],
-  // La de ahora no es la que se busca.
+  // La moto actual no es la que se busca.
   [
     /\bmi moto(?: actual)? es de (?=\d{3,4} (?:y|pero) )(?!(?:19|20)\d\d)/g,
     'tengo una ',
   ],
   [
     /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )([^,.;|]*?)(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
-    // Lo de en medio solo se deja si dice algo más: "y tengo el A2", "y 4000 euros".
+    // El texto intermedio solo se conserva si aporta otros datos: "y tengo el A2", "y 4000 euros".
     (_, rest) => {
       const at = rest.search(RIDER);
       return at < 0 ? '' : `${rest.slice(at)}, `;
@@ -444,7 +445,7 @@ const ASIDES: Rewrite[] = [
     /\bme cuesta (?:mucho )?(?:mover|manejar|llevar) (?:las )?motos (?:grandes|pesadas)\b/g,
     'ligera',
   ],
-  // Su estatura no cuenta para el asiento.
+  // Su estatura no se tiene en cuenta para el asiento.
   [
     /\byo mido (?=[12]\S* (?:m )?y (?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el) [12])/g,
     'yo ',
@@ -751,14 +752,15 @@ const ASIDES: Rewrite[] = [
     /\b(?:pero )?(?:que )?no sea una (?:bestia|burrada|barbaridad|animalada) de (?=[12]\d\d\b)(\d+)(?: ?(?:cv|caballos))?/g,
     'menos de $1 cv',
   ],
-  // La moto de antes.
+  // La moto anterior.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
   [/\b(?:llevaba|conducia|usaba) (?=(?:una?|la) )/g, 'tenia '],
   [
     /\b(?:la|moto) que he (?:probado|llevado|conducido) es (?=(?:la|una) )/g,
     'tengo ',
   ],
-  // "He probado la MT-07 y no me gusta" la rechaza; "he probado las dos, ¿cuál?" las compara.
+  // "He probado la MT-07 y no me gusta" la rechaza, mientras que "he probado las dos, ¿cuál?" las
+  // compara.
   [
     /\b(?:he )?(?:probado|probe) ((?:la|una) (?:(?! (?:y|o) )[^,.;|])*?),? (?:y|pero) no me (?:ha gustado|gust[ao]|convenc(?:e|io)|ha convencido)(?: (?:nada|mucho))?(?= *(?:$|[,.;|]|(?:que|y|busco|quiero)\b))/g,
     'no quiero $1',
@@ -767,7 +769,7 @@ const ASIDES: Rewrite[] = [
     /\bhe (?:probado|llevado|conducido|montado|cogido)(?: en)? ((?:la|una) [^,.;|]*? (?:y|o) (?:la|una) [^,.;|]*?),? (?=(?:y |pero )?(?:(?:no se )?(?:cual|con cual|dudo)|no me decido|no lo tengo claro)\b)/g,
     '$1, ',
   ],
-  // "Siempre he ido en scooter, quiero una naked": el tipo que se cuenta no es el que se pide.
+  // En "Siempre he ido en scooter, quiero una naked", el primer tipo no es el que se pide.
   [
     new RegExp(
       `(?<=^|[,.;|] ?|\\by )(?:(?:siempre|ahora|hasta ahora) )*(?:(?:he ido|voy|llevo|ando|me muevo) (?:siempre )?(?:en |con )?|comparto |me (?:canse|he cansado) de )(?:(?:una?|la|mi) )?(?:moto )?${TYPE}\\b(?:(?! (?:pero|y|que) )[^,.;|])*(?=[,;|].*(?:${TYPE}|marchas)| (?:y|pero) (?:ahora )?(?:quiero|busco|me gustaria|necesito|queria) .*${TYPE})`,
@@ -814,7 +816,7 @@ const ASIDES: Rewrite[] = [
     'quiero ',
   ],
 
-  // El carnet que se tiene o se tendrá, y cuándo.
+  // El carnet que se tiene o se va a tener, y cuándo.
   [/\btengo la suerte de (?:tener )?/g, 'tengo '],
   [
     /\b(?:tengo|me surge) una? (?:duda|pregunta|consulta|dilema|lista de [a-z]+)\b,?/g,
@@ -839,7 +841,7 @@ const ASIDES: Rewrite[] = [
   ],
   [/\bpaso del? a-?1 al? a-?2\b/g, 'carnet a2'],
 
-  // Lo que se paga poco a poco o ya se tiene no es el precio.
+  // Un importe que se paga a plazos o que ya se tiene no es el precio.
   [
     /\b\d+ ?(?:€|euros)? ?(?:mensuales|\/ ?mes|anuales)\b|\b(?:doy |con )?\d+(?: ?(?:€|euros))? de entrada\b|\bme dan (?:unos )?\d+(?: ?(?:€|euros))? por (?:la|mi)\b(?:(?! (?:y|pero)\b)[^,.;|])*/g,
     '',
@@ -886,7 +888,7 @@ const ASIDES: Rewrite[] = [
   ],
   [/\b100 (?:por|x) 100\b/g, ''],
 
-  // Palabras que aquí significan otra cosa.
+  // Palabras que en este contexto tienen otro significado.
   [
     /(?<=\b(?:que|aunque|cuando|si|no)) monte\b(?<!\bmas (?:[a-z]+ ){1,2}que monte)/g,
     '',
@@ -899,7 +901,8 @@ const ASIDES: Rewrite[] = [
   [/\bcorra lo justo\b/g, 'tranquila'],
   [/\b(?:que )?corra lo suficiente\b/g, ''],
   [/\b(compr[a-z]+) en linea\b/g, '$1'],
-  // La trial solo sirve para saltar piedras: quien viaja con ella quería decir trail.
+  // Una moto de trial solo sirve para superar obstáculos. Quien quiere viajar con ella se refiere a
+  // una trail.
   [
     /\btrial(?=.*\b(?:viaj|autopista|autovia|cardan|pasajero|maletas)|(?: de)? (?:[4-9]\d\d|1\d{3})\b)/g,
     'trail',
@@ -923,5 +926,5 @@ const ASIDES: Rewrite[] = [
   ],
 ];
 
-/** Quita de la frase lo que no dice nada de la moto que se busca. */
+/** Elimina de la frase el texto que no describe la moto que se busca. */
 export const withoutAsides = (text: string) => rewrite(text, ASIDES);

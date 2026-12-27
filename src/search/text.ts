@@ -1,4 +1,4 @@
-/** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
+/** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos distintos. */
 const THOUSANDS_RANGE =
   /(?<![a-z\d.-])(\d+(?:\.\d)?) ?(a|(?<=\bentre \S+ ?)y|o|-) ?(\d+) ?(?:mil|k)\b/g;
 
@@ -54,11 +54,14 @@ const NUMBER_WORDS = {
 const anyOf = (words: Record<string, number>) =>
   `(?:${Object.keys(words).join('|')})\\b`;
 const BELOW_100 = `(?:${anyOf(TENS)}(?: y ${anyOf(UNITS)})?|${anyOf(TEENS)}|veintiun\\b|${anyOf(UNITS)})`;
-/** "Setenta y cinco" es un número; "setenta y noventa", dos. */
+/** "Setenta y cinco" es un número, mientras que "setenta y noventa" son dos. */
 const SPOKEN = `(?:${anyOf(HUNDREDS)}(?: ${BELOW_100})?|${BELOW_100})`;
 const UNIT =
   ' (?:caballos|cv|kw|kilos|kg|cc|centimetros|euros|litros|km|kilometros|anos|mil)\\b';
-/** Los pequeños, solo con su unidad detrás: "dos" también es "para dos". */
+/**
+ * Los números pequeños solo se convierten si les sigue la unidad, porque "dos" también aparece en
+ * "para dos".
+ */
 const SPOKEN_NUMBER = new RegExp(
   `(?<!\\b(?:metro|uno)(?: y| con)? )(?!(?<=\\b${anyOf(TENS)} y )${anyOf(UNITS)})\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
     `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
@@ -81,16 +84,19 @@ const toNumber = (words: string) =>
       0,
     );
 
-/** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
+/**
+ * Convierte el texto a minúsculas, sin tildes y con los números en formato de código: "1,60" es
+ * 1.60 y "5.000" es 5000.
+ */
 export function normalize(text: string): string {
   return (
     text
-      // Los móviles escriben así el apóstrofo de "1'60".
+      // Los móviles escriben de esta forma el apóstrofo de "1'60".
       .replace(/[’‘´`′]/g, "'")
       .normalize('NFKD')
       .replace(/\p{M}/gu, '')
       .toLowerCase()
-      // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
+      // Ni los dos puntos ni el punto final forman parte del número: "presupuesto: 4500."
       .replaceAll(':', ' ')
       .replace(/\b([a-z]+cient|quinient)as\b/g, '$1os')
       .replace(
@@ -107,7 +113,7 @@ export function normalize(text: string): string {
       )
       .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
       .replace(/(\d)\.(?!\d)/g, '$1 .')
-      // "500 centímetros" es una cilindrada; "165 centímetros", una estatura.
+      // "500 centímetros" es una cilindrada y "165 centímetros", una estatura.
       .replace(
         /\bcentimetros cubicos\b|(?<=\d{3} ?)(?<!(?<!\b(?:motos?|scooters?|motor) de )\b(?:1[3-9]\d|20\d) ?)centimetros\b/g,
         'cc',
@@ -151,10 +157,10 @@ export function normalize(text: string): string {
   );
 }
 
-/** Un giro y aquello por lo que se cambia. */
+/** Un giro y el texto por el que se sustituye. */
 export type Rewrite = [RegExp, string | ((...match: string[]) => string)];
 
-/** Aplica los cambios uno tras otro: cada uno lee lo que han dejado los anteriores. */
+/** Aplica los cambios de forma sucesiva. Cada uno lee el resultado de los anteriores. */
 export const rewrite = (text: string, rules: Rewrite[]) =>
   rules.reduce(
     (rest, [pattern, replacement]) =>
@@ -165,7 +171,7 @@ export const rewrite = (text: string, rules: Rewrite[]) =>
     text,
   );
 
-/** Trozos de letras o de cifras: "MT-07" y "mt7" dan ["mt", "7"]. */
+/** Divide el texto en fragmentos de letras o de cifras: "MT-07" y "mt7" dan ["mt", "7"]. */
 export function atoms(text: string): string[] {
   const parts = normalize(text).match(/[a-z]+|\d+/g) ?? [];
   return parts.map((part) => part.replace(/^0+(?=\d)/, ''));

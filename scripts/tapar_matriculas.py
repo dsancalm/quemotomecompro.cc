@@ -1,4 +1,4 @@
-"""Tapa las matrículas de las fotos que recibe: python tapar_matriculas.py foto.webp ..."""
+"""Tapa las matrículas de las fotos indicadas: python tapar_matriculas.py foto.webp ..."""
 
 import sys
 
@@ -20,7 +20,7 @@ for path in sys.argv[1:]:
         margin = round(MARGIN * max(box.x2 - box.x1, box.y2 - box.y1)) + 1
         left, top = max(0, box.x1 - margin), max(0, box.y1 - margin)
         area = photo.crop((left, top, box.x2 + margin, box.y2 + margin))
-        # Con cuatro píxeles de lado no se recupera ninguna letra.
+        # Al reducir la zona a cuatro píxeles de lado no se puede recuperar ninguna letra.
         blurred = area.resize((4, 4), Image.Resampling.BOX).resize(area.size)
         photo.paste(blurred, (left, top))
     if plates:

@@ -6,7 +6,10 @@ import { explainDoubts, explainLimits } from './recommend';
 import { joinList, normalize } from './text';
 import { CATEGORY_WORDS } from './vocabulary';
 
-/** Lo que no habla de la moto que se busca: la de antes, edades, trayectos, el peso de quien conduce. */
+/**
+ * Texto que no describe la moto que se busca: la moto anterior, edades, trayectos o el peso de
+ * quien conduce.
+ */
 const ABOUT_SOMETHING_ELSE = [
   // "Mido 1'60", "1 metro 65" y "soy de 1,70 y 75 kg".
   /\b[12] ?(?:\.|'|m|metros?|con)? ?(?:y )?\d\d\b(?! ?(?:cc|cv|€))(?:[ ,]*(?:y )?(?:peso )?\d+ ?(?:kg|kilos))?/g,
@@ -17,7 +20,7 @@ const ABOUT_SOMETHING_ELSE = [
   /\b(?:tengo|tenia|tuve|vengo de|vend[io]|dejar|abandonar|cambio de|cambiar|llevo|llevaba|he (?:tenido|llevado)|antes|pensaba en|jubilar|mi)\b(?! (?:de )?\d| (?:[a-z]+ )?\d+ ?cc| [a-z]+ \d{3}\b)[^,.;|]*?(?=[,.;|]| (?:y|pero|ahora|por|a) |$)/g,
   /\b(?:paso )?de (?:una? )?(?:scooter|naked|custom|trail|deportiva) a (?=[a-z])/g,
   /\bla (?:[a-z-]+ ){1,2}\d+ (?:ya )?(?:se )?me (?!gusta|encanta)[a-z]+\b/g,
-  // El año de la de referencia elige su generación.
+  // El año de la moto de referencia determina su generación.
   /\b(?:que|como|parecid[oa]s? a) (?:la|una?) [^,.;|]*? del? (?:19|20)\d\d\b/g,
   /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|cumplir|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
   /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|cumpleanos|%)(?![a-z])/g,
@@ -27,17 +30,17 @@ const ABOUT_SOMETHING_ELSE = [
 
 const NEGATION =
   /\b(?:no|ni|sin|nada|nunca|tampoco|ningun[oa]?|salvo|excepto|evitar(?! (?:los |el |tanto )?(?:atasco|trafico))|huyo|paso de)\b/;
-/** Con estas palabras, un "no" puede querer decir lo contrario. */
+/** Con estas palabras, un "no" puede significar lo contrario. */
 const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
-/** Los que no rechazan nada: "no sé", "no me importa", "sin prisa". */
+/** Expresiones con "no" o "sin" que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
   /\b(?:no se nada|no me (?:dan? miedo|asustan?|imponen?|acojonan?|preocupan?|importa que no)|no (?:quiero|busco|me gusta)(?: [a-z]+){0,3} que no sean?|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|no (?:encuentro|hay|teneis|conozco|esta|(?:me )?(?:estaria|vendria|iria))|nunca he|sin (?:dud[a-z]*|pensarlo|lugar|descartar|limitar|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:(?:un )?problema|(?:algo )?(?:imprescindible|obligatorio|necesario|indispensable|fundamental|excluyente))|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
-/** Los criterios en los que acaba un "no": "que no pese mucho" es "ligera". */
+/** Criterios que pueden resultar de un "no": "que no pese mucho" se convierte en "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|cilindros? o|solo|anos)\b/;
 
-/** "1,60", "160" y "1.6" son la misma cifra escrita de otra forma. */
+/** "1,60", "160" y "1.6" son la misma cifra escrita de formas distintas. */
 const digitsOf = (number: string) =>
   number.replace(/\D/g, '').replace(/^0+|0+$/g, '');
 
@@ -45,7 +48,7 @@ function isNumberTold(number: string, told: string): boolean {
   const value = Number(number);
   const numbers = told.match(/\d+(?:\.\d+)?/g) ?? [];
   const ranges = [...told.matchAll(/(\d+(?:\.\d+)?)(?: a |-)(\d+(?:\.\d+)?)/g)];
-  // "Del 98" y "antes de 2000": hasta 1999.
+  // "Del 98" figura en el criterio como 1998, y "antes de 2000", como "hasta 1999".
   return [value, 1900 + value].some(
     (year) =>
       numbers.some((other) => Math.abs(Number(other) - year) <= 1) ||
@@ -55,8 +58,8 @@ function isNumberTold(number: string, told: string): boolean {
 }
 
 /**
- * La última red: lo que se ha escrito y no aparece ni en los criterios ni en los
- * avisos se ha perdido por el camino, y hay que decirlo.
+ * Última comprobación. El texto que se ha escrito y que no aparece en los criterios ni en
+ * los avisos se ha perdido durante la interpretación, y se debe indicar.
  */
 export function findUnused(
   written: string,
@@ -82,7 +85,7 @@ export function findUnused(
     (number) =>
       Number(number) >= 10 &&
       !isNumberTold(number, told) &&
-      // La cifra de "Deauville 700", si el nombre ya se ha contado.
+      // La cifra de "Deauville 700", si ya se ha mostrado el nombre.
       !(told.match(/«[^»]+(?=»)/g) ?? []).some((name) =>
         text.includes(`${name.slice(1)} ${number}`),
       ) &&
@@ -93,7 +96,7 @@ export function findUnused(
   const brands = findBrands(text, catalog).filter(
     (brand) =>
       !told.includes(normalize(brand)) &&
-      // "Que no sea la Yamaha MT-07" se cuenta con el modelo.
+      // "Que no sea la Yamaha MT-07" se muestra con el modelo.
       !text
         .split(new RegExp(brandPattern(brand)))
         .slice(1)
@@ -104,7 +107,7 @@ export function findUnused(
           );
         }),
   );
-  // "Sport touring" no pide además una touring: cada tipo se quita al leerlo.
+  // "Sport touring" no pide además una touring, porque cada tipo se elimina del texto al leerlo.
   let unread = text;
   const types = CATEGORY_WORDS.flatMap(([category, words]) => {
     const name = normalize(CATEGORY_NAMES[category]).replace(/a$/, '');
@@ -118,7 +121,8 @@ export function findUnused(
     return word && !isTold ? [word] : [];
   });
   const lost = [...numbers, ...brands, ...types];
-  // "Vespa Primavera o Lambretta": con un modelo, las demás marcas no cuentan.
+  // En "Vespa Primavera o Lambretta" se cita un modelo, por lo que las demás marcas no se tienen en
+  // cuenta.
   const several = labels.find((label) => /^Marca: .* o /.test(label));
   const model = labels.find((label) => label.startsWith('Modelo:'));
   const excluded = labels.filter((label) => /^(?:Que no sea|No:)/.test(label));
