@@ -199,14 +199,15 @@ function tryCompare(
   const isVersus = /\b(?:vs|versus)\b/.test(text);
   const current = text.replace(SOLD_BIKE, '|');
   // La marca que se rechaza no completa el nombre de ninguna: "custom que no sea Harley".
-  const cited = findBrands(current, catalog).reduce(
-    (rest, brand) =>
-      rest.replace(
-        new RegExp(
-          `\\bque no sean? (?:una? )?${brandPattern(brand)}(?= *(?:$|[,.;|]))`,
-        ),
-        '|',
-      ),
+  const rejection = (brand: string) =>
+    new RegExp(
+      `\\bque no sean? (?:una? )?${brandPattern(brand)}(?= *(?:$|[,.;|]))`,
+    );
+  const rejected = findBrands(current, catalog).filter((brand) =>
+    rejection(brand).test(current),
+  );
+  const cited = rejected.reduce(
+    (rest, brand) => rest.replace(rejection(brand), '|'),
     current.replace(FORMER_BIKE, '|'),
   );
   let mentions = findMentions(
@@ -264,7 +265,12 @@ function tryCompare(
   const criteria = request.criteria.filter((it) => it !== anyLicence);
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [
-    ...new Set(bikes.map((bike) => fromPeriod(bike, period, catalog))),
+    ...new Set(
+      bikes.map((bike, i) =>
+        // "R1 de 2004 vs Z900 nueva": la que lleva su año ya está elegida.
+        mentions.years[i] ? bike : fromPeriod(bike, period, catalog),
+      ),
+    ),
   ];
   const compared = distinct.slice(0, MAX_COMPARED);
   const comparison = compare(compared);
@@ -293,6 +299,13 @@ function tryCompare(
       ),
     );
   comparison.summary.splice(1, 0, ...explainDoubts(request));
+  const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
+  if (unwanted.length)
+    comparison.summary.splice(
+      1,
+      0,
+      `Ojo, has escrito que no sea ${joinList(rejected)}, pero comparo también ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque la citas.`,
+    );
   comparison.summary.push(
     ...explainLimits({ ...request, ignored }),
     ...new Set(notices),

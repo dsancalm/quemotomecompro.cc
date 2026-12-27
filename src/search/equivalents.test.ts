@@ -142,6 +142,42 @@ const GROUPS = [
     '50 50 campo y carretera',
   ],
   ['trail 650', 'trai 650'],
+  // Con el del coche, una 125 pide tres años de carnet.
+  [
+    'carnet de coche de hace 2 años',
+    'carnet de coche con menos de 3 años',
+    'llevo 2 años con el b',
+    'tengo carnet de coche desde 2025',
+    'saque el b el año pasado',
+    'tengo 18 años y el b',
+  ],
+  [
+    'scooter, carnet de coche',
+    'scooter, llevo 20 años con el b',
+    'scooter, carnet de coche desde 2015',
+  ],
+  ['scooter, carnet am', 'scooter para mi hija con el am'],
+  // La edad es de la moto, no de quien conduce.
+  [
+    'z900 de 2011',
+    'z900 de 15 años',
+    'una z900 de 15 años',
+    'busco una z900 de 15 años',
+  ],
+  ['r1 de 2006', 'r1 de 20 años'],
+  [
+    'tengo una z900 y quiero una trail',
+    'tengo una hornet de 16 años y quiero una trail',
+    'tengo una vespa de 12 años y quiero una trail',
+  ],
+  ['una z900', 'una z900 con 3 años de permiso'],
+  [
+    'para mi hijo de 9 años, de cross',
+    'para mi hijo de 9, de cross',
+    'mi hijo tiene 9 y quiere una de cross',
+  ],
+  ['llevar pasajero, naked', 'naked para llevar a mi hijo de 8 años detras'],
+  ['naked', 'tengo una hija de 9 que quiere venir detras, naked'],
   // El carnet.
   [
     'naked, tengo el carnet a2',

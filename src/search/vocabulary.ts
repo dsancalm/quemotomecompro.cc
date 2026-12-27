@@ -81,7 +81,7 @@ export const LICENCE_RULES: Rule[] = [
     ],
   ],
   [
-    '\\b(?:carnet|carne|permiso|licencia) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
+    '\\b(?:carnet|carne|permiso|licencia|el) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
     [ridableWith('AM', 'Carnet AM'), isMoped],
   ],
   // Con esas edades no se puede llevar nada más grande.

@@ -167,11 +167,14 @@ function buildRows(bikes: IndexedBike[]): Row[] {
 
 /** Solo el modelo; con los años si se comparan dos generaciones del mismo. */
 function shortNames(bikes: IndexedBike[]): string[] {
-  return bikes.map((bike) =>
-    bikes.filter(({ model }) => model === bike.model).length > 1
-      ? `la ${fullName(bike)} de ${yearRange(bike)}`
-      : `la ${bike.model}`,
-  );
+  return bikes.map((bike) => {
+    const namesakes = bikes.filter(({ model }) => model === bike.model);
+    if (namesakes.length < 2) return `la ${bike.model}`;
+    const isSamePeriod = namesakes.some(
+      (one) => one !== bike && yearRange(one) === yearRange(bike),
+    );
+    return `la ${fullName(bike)} de ${isSamePeriod ? (formatSpec('displacementCc', bike.specs) ?? yearRange(bike)) : yearRange(bike)}`;
+  });
 }
 
 const capitalize = (text: string) =>

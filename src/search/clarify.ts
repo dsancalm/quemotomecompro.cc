@@ -1,4 +1,5 @@
 import { withoutAsides } from './asides';
+import { THIS_YEAR } from './bikes';
 import { MAX, MIN, YEAR } from './reader';
 import { type Rewrite, rewrite } from './text';
 import { TYPE } from './vocabulary';
@@ -894,6 +895,27 @@ const PLAIN: Rewrite[] = [
   ],
   // El del coche no vale para una 125 hasta los tres años.
   [
+    /\b(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos) anos? (?:con |que (?:tengo|me saque) )(?:el )?(?:(?:carnet?|permiso|licencia) )?(?:del? )?(?:coche|b)\b/g,
+    'carnet de cochenovel',
+  ],
+  [
+    /\b(?:(?:me )?(?:saque|he sacado|aprobe) (?:el )?|(?<=\b(?:de|tengo|con) (?:18|19|20)(?: anos)?,? (?:y )?(?:tengo |con )?)(?:el )?)(?:(?:carnet?|permiso|licencia) )?(?:del? )?(?:coche|b)\b(?: (?:el ano pasado|este ano|hace (?:poco|(?:un|1|dos|2) anos?|menos de 3 anos))\b)?/g,
+    (words) =>
+      /saque|sacado|aprobe/.test(words) &&
+      !/ (?:pasado|este ano|hace .*)$/.test(words)
+        ? words
+        : 'carnet de cochenovel',
+  ],
+  [
+    /\b(?:(?:carnet?|permiso|licencia) (?:del? )?(?:coche|b)|(?:el|con) b),? (?:(?:lo )?(?:tengo|saque|sacado) )?(?:desde|en|del?) (?:el )?(20\d\d)\b(?! ?(?:€|euros|cc))/g,
+    (words, year) =>
+      Number(year) > THIS_YEAR - 3 ? 'carnet de cochenovel' : words,
+  ],
+  [
+    /\b(carnet?|permiso|licencia) (?:del? )?(?:coche|b)\b,? (?:con|de) (?:menos de 3|casi 3|un|1|2|dos) anos?\b/g,
+    '$1 de cochenovel',
+  ],
+  [
     /\b(carnet?|permiso|licencia|tengo el) (?:del? )?(?:coche|b)\b,? (?:(?:desde|de|que me saque|que tengo desde|recien|sacado|aprobado) )?(?:el ano pasado|este ano|hace (?:poco|(?:unos |\d+ )?meses|(?:un|1|dos|2) anos?|menos de 3 anos)|recien (?:sacado|aprobado))\b/g,
     '$1 de cochenovel',
   ],
@@ -977,6 +999,11 @@ const PLAIN: Rewrite[] = [
   [/\b(motos?|una?) (?:racing|rr|tipo r)(?= *(?:$|[,.;|]))/g, '$1 deportiva'],
   [/\bmoto gt\b/g, 'una gt'],
   [/\b(?:de )?(?:dual ?sport|doble proposito)\b/g, 'trail'],
+  // "¿Cuál gasta menos y corre más?"
+  [
+    /\b((?:gasta|consume|pesa|cuesta|corre) (?:mas|menos)) y ((?:gasta|consume|pesa|cuesta|corre) (?:mas|menos))\b(?! (?:de|que)\b| ?\d)/g,
+    '$1 y la que $2',
+  ],
   // "La del precio más bajo", "la que gasta menos".
   [
     /\b(?:con |de |del )?(?:(?:el|la) )?(?:(?:menor|minimo) (?:precio|coste)|(?:precio|coste) (?:mas (?:bajo|barato|economico)|minimo))\b(?! (?:de )?\d)/g,

@@ -1,5 +1,6 @@
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
+import { THIS_YEAR } from './bikes';
 import { MAX_COMPARED } from './compare';
 import { isFiller } from './filler';
 import {
@@ -7,6 +8,7 @@ import {
   findBrands,
   findModel,
   generationsOf,
+  isModelWord,
   missingVersion,
   modelKey,
   withoutBrand,
@@ -44,7 +46,8 @@ const noMentions = (): Mentions => ({
 
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
-const PARTS = /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= pero\b))/;
+const PARTS =
+  /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= (?:pero|tengo|tenia|tuve|vengo|viene|para|no me gustan? (?!(?:nada|del|mucho|tanto|por|porque|y|pero)\b)[a-z]+|(?<!\bno )me gusta[ns]?)\b))/;
 const UNIT =
   '(?:€|(?:cv|kw|kg|cm(?: de asiento)?|mm|km/h|km(?: de autonomia| sin repostar)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)';
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */
@@ -104,15 +107,14 @@ function readMentions(
 ): void {
   // "¿La NMAX gasta menos que la PCX?": con artículo, tres letras ya son un nombre.
   if (/\bque la (?:sh|[a-z]{3})\b *[?]? *$/.test(text)) isLeftover = false;
-  // "RSV4 1100 Factory": la cifra parte el nombre en dos.
-  const [, first, , last] = NUMBER_INSIDE.exec(text) ?? [];
+  // "RSV4 1100 Factory": la cifra parte el nombre en dos, salvo que lo lleve dentro, como la Tiger 850 Sport.
+  const [inside, first, , last] = NUMBER_INSIDE.exec(text) ?? [];
+  const written = findCited(text, catalog, isLeftover);
   const whole =
-    first === undefined
+    inside === undefined || written?.name.includes(inside)
       ? undefined
       : findCited(text.replace(NUMBER_INSIDE, '$1 $3 $2'), catalog, isLeftover);
-  const match = whole?.name.includes(`${first} ${last}`)
-    ? whole
-    : findCited(text, catalog, isLeftover);
+  const match = whole?.name.includes(`${first} ${last}`) ? whole : written;
   if (!match) {
     found.rest.push(text);
     return;
@@ -302,7 +304,15 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
       found.rest.push(words);
       return '|';
     })
-    .replace(/(\d) ?cc\b/g, '$1');
+    .replace(/(\d) ?cc\b/g, '$1')
+    // "R1 de 20 años vs R6 de 20 años".
+    .replace(
+      /(?<!\b(?:hombre|mujer|chic[oa]|persona|soy|muy|ti[oa]|alguien|senora?) )\b([a-z\d-]+) de (?:unos )?(\d\d?) anos\b(?! de\b)/g,
+      (all, word: string, age: string) =>
+        /^(?!a[12]$)[a-z-]*\d+[a-z]*$/.test(word) || isModelWord(word, catalog)
+          ? `${word} de ${THIS_YEAR - Number(age)}`
+          : all,
+    );
   for (const side of names.split(SIDES)) {
     const known = found.bikes.length + found.unknown.length;
     // `split` intercala los separadores: trozo, separador, trozo...

@@ -786,6 +786,85 @@ describe('comparar', () => {
     },
   );
 
+  it.each([
+    'z900 vs mt07 tengo una honda',
+    'z900 vs mt07 vengo de una kawasaki',
+    'z900 vs mt07 para uno que viene de honda',
+    'z900 vs mt07 me gusta mas honda',
+    'z900 vs mt07 no me gusta kawasaki',
+  ])('en «%s», la marca del final no es la de la última moto', (query) => {
+    expect(compared(query)).toEqual(['Z900', 'MT-07']);
+  });
+
+  it('avisa si compara una moto de la marca que no se quiere', () => {
+    expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
+      'Ojo, has escrito que no sea Yamaha, pero comparo también la Yamaha MT-07 porque la citas.',
+    );
+  });
+
+  it('cada una es de su año: el escrito, el de su edad o el actual', () => {
+    const r1 = [
+      like('Yamaha', 'YZF-R1', { yearFrom: 2004, yearTo: 2006 }),
+      like('Yamaha', 'YZF-R1', { yearFrom: 2015, yearTo: 2026 }),
+    ];
+    const catalog = [
+      ...testBikes.filter(({ model }) => model !== 'YZF-R1'),
+      ...r1,
+    ];
+    const [old, current] = r1;
+    expect(compare('r1 de 2004 vs r1 nueva', catalog).bikes).toEqual([
+      old,
+      current,
+    ]);
+    expect(compare('r1 de 21 años vs z900', catalog).bikes[0]).toBe(old);
+    expect(compare('r1 vs z900', catalog).bikes[0]).toBe(current);
+  });
+
+  it.each([
+    ['panigale 899 vs z900', '899 Panigale'],
+    ['tiger 850 sport vs z900', 'Tiger 850 Sport'],
+    ['street glide 2009 vs z900', 'Street Glide'],
+  ])('«%s» encuentra la %s aunque otra se le parezca', (query, model) => {
+    const catalog = [
+      ...testBikes,
+      like('Ducati', '899 Panigale', { specs: { displacementCc: 898 } }),
+      like('Ducati', 'Panigale V2', {
+        specs: { displacementCc: 890 },
+        registrations: 9000,
+      }),
+      like('Triumph', 'Tiger 850 Sport'),
+      like('Triumph', 'Tiger Sport'),
+      like('Harley-Davidson', 'Street Glide', { yearFrom: 2009, yearTo: 2010 }),
+      like('Harley-Davidson', 'CVO Street Glide', {
+        yearFrom: 2023,
+        yearTo: 2026,
+        specs: { displacementCc: 1977 },
+        registrations: 9000,
+      }),
+    ];
+    expect(compare(query, catalog).bikes[0]?.model).toBe(model);
+  });
+
+  it('dos motos con el mismo nombre y los mismos años se distinguen por la cilindrada', () => {
+    const catalog = [125, 278].map((displacementCc) => ({
+      ...like('Wottan', 'GT2', {
+        yearFrom: 2024,
+        yearTo: 2026,
+        specs: { displacementCc, weightKg: displacementCc },
+      }),
+      id: `gt2-${displacementCc}`,
+    }));
+    expect(
+      compare('wottan gt2 125 vs wottan gt2 278', catalog).summary.join(' '),
+    ).toContain('La Wottan GT2 de 125 cc es la más ligera');
+  });
+
+  it('contesta a las dos preguntas', () => {
+    expect(
+      compare('mt07 vs z900 cual gasta menos y corre mas').summary[1],
+    ).toMatch(/La más rápida.*La que menos gasta/);
+  });
+
   it('resume las diferencias con los datos del catálogo', () => {
     const summary = compare('z900 2018 vs cb650r').summary.join(' ');
     expect(summary).toContain(

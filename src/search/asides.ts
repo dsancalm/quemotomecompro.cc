@@ -1,3 +1,4 @@
+import { THIS_YEAR } from './bikes';
 import { type Rewrite, rewrite } from './text';
 import { TYPE } from './vocabulary';
 
@@ -27,7 +28,7 @@ const ASIDES: Rewrite[] = [
   ],
   [/\b(\d+) y pico (?=(?:km|kms|kilometros)\b)/g, '$1 '],
   [
-    /\b(tengo|tiene|cumplo|cumple|cumplire|(?:a |con )?mis) (?:casi |ya |unos )*([2-9]\d)(?= *(?:$|[,.;|]|(?:y|que|pero|quiero|busco|para)\b))/g,
+    /\b(tengo|tiene|cumplo|cumple|cumplire|cumplir|(?:a |con )?mis) (?:casi |ya |unos )*([2-9]\d)(?= *(?:$|[,.;|]|(?:y|que|pero|quiero|busco|para)\b))/g,
     '$1 $2 anos',
   ],
   [
@@ -276,7 +277,7 @@ const ASIDES: Rewrite[] = [
   // Los años de la moto que ya se tiene.
   [
     new RegExp(
-      `(?<=\\b(?:(?:tengo|tenia|tuve|llevo|vengo de|vend[io]|cambi(?:o|ar)) (?:una|la|mi)(?= (?:moto|${TYPE})\\b| (?:[a-z]+ )?[a-z-]*\\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para|por|a)\\b)[a-z\\d-]+){0,3}),?(?:(?: (?:que|y|ya))* tiene(?: ya)?| de| con) (?:1?[0-4]|[5-9]|[2-9]\\d) anos\\b(?! de)`,
+      `(?<=\\b(?:(?:tengo|tenia|tuve|llevo|vengo de|vend[io]|cambi(?:o|ar)) (?:una|la|mi)(?= (?:moto|${TYPE})\\b| (?:[a-z]+ )?[a-z-]*\\d| (?!(?:${RELATIVE}|niet[oa]|nin[oa]|nen[oa]|cri[oa]|chic[oa]|duda|edad|peque[a-z]*|ahijad[oa]|chaval[a-z]*)\\b)[a-z]+ (?:de|que tiene|con) )|la mia|mi moto)(?: (?!(?:y|mi|con|para|por|a)\\b)[a-z\\d-]+){0,3}),?(?:(?: (?:que|y|ya))* tiene(?: ya)?| de| con) (?:1?[0-4]|[5-9]|(?<= de )1[5-9]|[2-9]\\d) anos\\b(?! de)`,
       'g',
     ),
     '',
@@ -339,8 +340,12 @@ const ASIDES: Rewrite[] = [
     '$1carnet a',
   ],
   [
-    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:el )?(?:ano )?(?:19|20)\d\d\b/g,
-    '$1',
+    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
+    // Con el del coche, menos de tres años cambian lo que se puede llevar.
+    (words, licence, year) =>
+      /(?:b|coche)$/.test(licence) && Number(year) > THIS_YEAR - 3
+        ? words
+        : licence,
   ],
   [/\bme (?:siento|veo) [^,.;|]*? en (?:todas )?las \d[^,.;|]*/g, ''],
   [
@@ -368,7 +373,7 @@ const ASIDES: Rewrite[] = [
   [/\bvengo de (?!(?:una?|la|el|mi)\b)(?=[a-z]+[ -]?\d)/g, 'vengo de la '],
   [/\bcon mi chic[oa]\b/g, 'con mi pareja'],
   [
-    /\b(?:voy|ir|llevo|llevar)(?: con)? (?:a )?mis? (?:hij|nin|nen|peque)[a-z]*(?: de \d\d?(?: anos)?)?(?= (?:al?|en|de paquete)\b)/g,
+    /\b(?:voy|ir|llevo|llevar)(?: con)? (?:a )?mis? (?:hij|nin|nen|peque)[a-z]*(?: de \d\d?(?: anos)?)?(?= (?:al?|en|de paquete|detras|atras)\b)/g,
     'para dos',
   ],
   [/\b(?:docil(?:es)?|sin (?:locuras|sustos|sobresaltos))\b/g, 'tranquila'],

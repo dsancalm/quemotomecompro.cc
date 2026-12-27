@@ -45,7 +45,7 @@ const datedByBike =
         findBrands(word, catalog).length > 0 ||
         isModelWord(word, catalog));
     return text.replace(
-      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
+      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|(?<=[a-z] ?(?!125)\d{3,4}[a-z]* )de|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
       (all, link, age: string, at: number) => {
         const before = text
           .slice(0, at)
@@ -74,7 +74,7 @@ const datedByBike =
           /\bpara(?: [a-z]+){1,2},?$|\b(?:hij|nin|niet|sobrin|herman|chic|cri|nen|novi|prim|amig)[oa]s?(?: [a-z]+)?,?$/.test(
             before,
           );
-        return isBike && !isSomeone && before.length > 2
+        return isBike && !isSomeone && before.length > 1
           ? madeAgo(before, age)
           : all;
       },
@@ -118,7 +118,7 @@ const datedByAge = (text: string) =>
     // "Una naked de 10 años".
     .replace(
       new RegExp(
-        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\\b)`,
+        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)(?:[a-z]+(?:[ -]?\\d+[a-z]*)?|\\d{3,4}[a-z]*))? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|permiso|licencia|experiencia|garantia|conduciendo|montando)\\b)`,
         'g',
       ),
       'de hace $1 anos',
@@ -153,6 +153,14 @@ const readChildAge = (words: string, at: number, text: string) => {
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
+    // "Mi hijo de 9" y "mi nieto tiene 9 y quiere una".
+    .replace(
+      new RegExp(
+        `\\b${CHILD}(?: (?:pequen|median|mayor|menor)[oa]?)? (?:de|con|(?:que )?(?:tiene|cumple)) (?:[4-9]|1[0-4])(?= *(?:$|[,.;|]|(?:y|que|en|el|quiere)\\b))(?!.*\\b(?:detras|atras|paquete)\\b)`,
+        'g',
+      ),
+      '$& anos',
+    )
     .replace(
       new RegExp(
         `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin|conduciendo|montando|llevando)\\b)`,

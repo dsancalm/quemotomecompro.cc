@@ -287,6 +287,8 @@ export function findModel(
   const withSize = (span: string[]): IndexedBike[] => {
     const size = span.find((word) => /^\d{3,4}$/.test(word));
     const name = joined(span.filter((word) => word !== size));
+    // "Street Glide 2009" lleva el año.
+    if (/^(?:19[89]|20[0-2])\d$/.test(size ?? '')) return [];
     if (!size || !/^[a-z]{6,}$/.test(name) || isFiller(span[0] ?? ''))
       return [];
     return search(name, false).filter(
@@ -312,8 +314,17 @@ export function findModel(
         continue;
       // "Zontes 125 U" es un nombre; "una 125", no.
       const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
-      for (const wanted of isPadded ? [joined(span)] : spellings(span)) {
-        const found = search(wanted, isPadded || wanted.length === 1);
+      const tries = (isPadded ? [joined(span)] : spellings(span)).map(
+        (wanted) => ({
+          wanted,
+          found: search(wanted, isPadded || wanted.length === 1),
+        }),
+      );
+      // "Panigale 899" es la 899 Panigale antes que otra Panigale de esa cilindrada.
+      const exact = tries.find(({ wanted, found }) =>
+        found.some((bike) => isNamed(bike, wanted)),
+      );
+      for (const { wanted, found } of exact ? [exact] : tries) {
         const bikes = (
           found.some((bike) => isNamed(bike, wanted))
             ? found
