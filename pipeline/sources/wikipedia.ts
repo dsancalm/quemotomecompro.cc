@@ -1,10 +1,8 @@
-import type { Bike, Specs } from '../../src/catalog/schema.ts';
+import type { Category, Specs } from '../../src/catalog/schema.ts';
 import { getJson } from '../http.ts';
 import { brandInName } from '../names/brands.ts';
 import { LAST_YEAR } from '../observations.ts';
 import { infoboxes, measure, plainText, withPoint } from './wikitext.ts';
-
-type Category = NonNullable<Bike['category']>;
 
 /** Plantilla de ficha de moto de cada Wikipedia y nombre de sus parámetros. */
 const EDITIONS = {
@@ -97,7 +95,7 @@ const CATEGORIES: [RegExp, Category][] = [
   [/trials?\b/i, 'trial'],
   [/enduro|dirt|off-?road/i, 'enduro'],
   [/adventure|dual[- ]?(sport|purpose)|on-?off/i, 'adventure'],
-  [/cruiser|custom|chopper|bobber|muscle|power cruiser/i, 'custom'],
+  [/cruiser|custom|chopper|bobber|muscle/i, 'custom'],
   [/tour/i, 'touring'],
   [/naked|streetfighter|roadster|standard/i, 'naked'],
   [/sport|superbike|race|racing/i, 'sport'],

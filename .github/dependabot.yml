@@ -19,6 +19,9 @@ updates:
       # Los tipos siguen a la versión mínima de Node de package.json.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
+      # Astro trae la suya: con otra mayor habría dos.
+      - dependency-name: vite
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:

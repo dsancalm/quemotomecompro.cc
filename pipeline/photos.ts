@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import type { Bike } from '../src/catalog/schema.ts';
+import type { Bike, Photo } from '../src/catalog/schema.ts';
 import { readRecord, writeRecord } from './files.ts';
 import { get } from './http.ts';
 import { squash } from './names/brands.ts';
@@ -7,7 +7,6 @@ import { modelKey } from './names/models.ts';
 import { LAST_YEAR } from './observations.ts';
 import { type CommonsImage, searchImages } from './sources/commons.ts';
 
-type Photo = NonNullable<Bike['photo']>;
 /** Por la clave de `modelKey` o el `id` de una generación: su foto, o `null` si se buscó y no hay. */
 type Photos = Record<string, Photo | null>;
 

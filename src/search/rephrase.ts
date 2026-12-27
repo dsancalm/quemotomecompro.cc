@@ -9,12 +9,16 @@ import { TYPE } from './vocabulary';
 const YOUNG_AGE =
   // Para correr en un circuito de tierra no hace falta carnet.
   '(?<!\\bcross\\b.*)(?!.*\\bcross\\b)' +
-  '(?<=(?:^|[,.|] ?|\\b(?:tengo|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
+  '(?<=(?:^|[,.|] ?|\\b(?:teng[oa]|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
+
+const PERSON =
+  'personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?';
+const CHILD = '(?:hij|niet|sobrin|herman|prim|ahijad|nin|cri|nen)[oa]';
 
 /** "Un chico de menos de 25 años" y "carnet de hace 3 años": los años son de la persona o de su carnet. */
 const PERSONAL_AGE = new RegExp(
-  '\\b(personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)' +
+  `\\b(${PERSON}|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)` +
     '((?: (?!motos?\\b|(?:nakeds?|trails?|customs?|scooters?|deportivas?)\\b)[a-z][a-z\\d-]*){0,4}?)' +
     ' (?:(?:con|de|desde)(?: hace)? (?:mas de|menos de|unos|casi|hasta|entre \\d\\d? y)|(?:de|desde) hace(?: (?:mas de|menos de|unos|casi))?|(?:menores|mayores) de) \\d\\d? anos\\b',
   'g',
@@ -103,22 +107,23 @@ const datedByAge = (text: string) =>
     )
     // "Una naked de 10 años".
     .replace(
-      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|(?:hij|niet|sobrin|herman|nin|cri|nen)[oa])\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
+      new RegExp(
+        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\\b)`,
+        'g',
+      ),
       'de hace $1 anos',
     )
     .replace(/\bde hace (?:unos )?(\d\d?) anos\b/g, (_, age, at, whole) =>
       madeAgo(whole.slice(0, at), age),
     );
 
-const CHILD = '(?:hij|niet|sobrin|herman|nin|cri|nen)[oa]';
-
 const PASSENGER = new RegExp(
-  `\\b(?:con|llev[a-z]*|y|soy|padre|madre|tengo)(?: (?:a|de|mis?|una?|dos|el|la|que|${CHILD}s?))* $`,
+  `\\b(?:con|llev[a-z]*|y|padre|madre|tengo)(?: (?:a|de|mis?|una?|dos|el|la|que|${CHILD}s?))* $`,
 );
 
 /** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
 const IS_FOR_SOMEONE = new RegExp(
-  `\\bquiere\\b|\\b(?:${CHILD}|el pequeno) que t|\\bpara (?!(?:la|ir|mi que|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+)\\b)(?!el [a-z])`,
+  `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi que|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
 );
 
 /** Con menos de 15 años: ni el niño que va de paquete ni los años de la moto son de quien la conduce. */
@@ -131,7 +136,7 @@ const readChildAge = (words: string, at: number, text: string) => {
       ? madeAgo(before, words.replace(/\D/g, ''))
       : '|';
   return PASSENGER.test(before) &&
-    !/\bquiere\b|\bpara (?:ella\b|el *(?:$|[,.;|]))|\bmoto$/.test(
+    !/\bquiere\b|\bque aprenda\b|\bpara (?:ella\b|el *(?:$|[,.;|]))|\bmoto$/.test(
       text.slice(at),
     )
     ? '|'
@@ -142,7 +147,10 @@ const readChildAge = (words: string, at: number, text: string) => {
 const withoutOtherNumbers = (text: string) =>
   text
     .replace(
-      /(?<!\bahora que )\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin|cri|nen|nan)[oa]s? (?:de|con)|(?:chaval[ae]?s?|peques?) (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
+      new RegExp(
+        `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin)\\b)`,
+        'g',
+      ),
       readChildAge,
     )
     // "Mi hijo de 16".

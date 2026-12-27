@@ -852,8 +852,35 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'moto para una niña de 30 kilos que tiene 8 años',
       'tengo una hija, tiene 12 años, busco moto para ella',
       'tengo una hija que tiene 14 años y quiere una moto',
+      'moto de cross para mi hijo pequeño de 8 años',
+      'mi primo de 11 años quiere una moto de cross',
+      'soy un chico de 14 años y quiero una 50',
+      'mi sobrino tiene 9 años y quiero regalarle una moto de cross',
+      'mis hijos tienen 9 años y quieren una moto de cross',
     ])
-      expect(recommend(query).candidates).toEqual([]);
+      expect(recommend(query).summary.join()).toContain('menos de 15 años');
+  });
+
+  it('la edad de quien va detrás o de quien ya es mayor no cambia lo que se pide', () => {
+    for (const query of [
+      'mi hijo tiene 6 años y necesito una scooter para llevarle al cole',
+      'soy una mujer de 45 años, busco una scooter',
+      'una scooter para una chica de 25 años',
+      'una scooter para una pareja de 50 años',
+    ]) {
+      const { criteria } = recommend(query);
+      expect(criteria).toContain('Tipo: scooter');
+      expect(criteria.join()).not.toContain('Año');
+    }
+    expect(criteriaFor('naked para mi mujer que tenga 18 años')).toContain(
+      'Carnet A2, por la edad',
+    );
+  });
+
+  it('«mi moto actual» no pide una moto actual', () => {
+    expect(criteriaFor('mi moto actual gasta mucho, una naked')).toEqual(
+      criteriaFor('mi moto gasta mucho, una naked'),
+    );
   });
 
   it('«5 años o más» pide las de antes, y no las de después', () => {

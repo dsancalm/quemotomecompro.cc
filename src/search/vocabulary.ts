@@ -262,7 +262,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bmas nuevecit[ao]\\b|\\b(?:menos|no tan) (?:viej|antigu)[ao]s?\\b|\\bactual(?:es)?\\b',
+    '(?<!\\bo mas )\\b(?:nuev|modern)[ao]s?\\b|\\bmas nuevecit[ao]\\b|\\b(?:menos|no tan) (?:viej|antigu)[ao]s?\\b|(?<!\\bmi (?:[a-z]+ )?)\\bactual(?:es)?\\b',
     [
       {
         ...madeBetween(

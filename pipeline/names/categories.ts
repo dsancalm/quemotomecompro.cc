@@ -1,7 +1,5 @@
-import type { Bike } from '../../src/catalog/schema.ts';
+import type { Category } from '../../src/catalog/schema.ts';
 import { squash } from './brands.ts';
-
-type Category = NonNullable<Bike['category']>;
 
 /** Tipo de los modelos sin regla propia. Los que no constan en ninguna fuente fiable se quedan sin él. */
 const MODELS: Partial<Record<Category, string[]>> = {

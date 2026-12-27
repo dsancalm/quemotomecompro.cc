@@ -58,7 +58,7 @@ jobs:
             git push origin HEAD:main
           fi
           # Un push con el token de Actions no lanza otros workflows: este publica la web.
-          # También sin cambios, por si la otra vez se guardaron y esto falló.
+          # También sin cambios: puede que se guardaran en un intento anterior sin llegar a publicarse.
           gh workflow run ci.yml --ref main
 
       - name: Publicar la prerelease

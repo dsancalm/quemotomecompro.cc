@@ -760,7 +760,7 @@
         flex: none;
       }
 
-      /* Se paran siempre a principio de botón, y se desvanecen al pasar: asomaba media letra junto a «Tabla». */
+      /* Se paran siempre a principio de botón, y se desvanecen al pasar: así no asoma media letra junto a «Tabla». */
       .orders {
         overflow-x: auto;
         margin-left: 0.5rem;
