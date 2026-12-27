@@ -268,6 +268,11 @@ const grade = (noun: string, isLow: boolean, degree: string) =>
 
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. */
 const PLAIN: Rewrite[] = [
+  // Primero: así "no quiero una de 5 años o más" se lee como "no quiero una de más de 5 años".
+  [
+    /\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o mas)\b/g,
+    '$1 mas de $2 anos',
+  ],
   [PAST, (_, verb = '') => PRESENT[verb] ?? ''],
   [
     new RegExp(`\\b(?:${Object.keys(WOULD).join('|')})\\b`, 'g'),

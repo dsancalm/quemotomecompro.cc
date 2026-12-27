@@ -8,8 +8,8 @@ import {
   standingsOf,
 } from '~/bike/standing';
 import { versusUrl } from '~/bike/versus';
-import { catalog, indexBike } from '~/catalog';
-import { brandSlug, photoAuthor, photoTitle, versionOf } from '~/catalog/names';
+import { catalog, indexBike, models } from '~/catalog';
+import { brandSlug, fullName, photoAuthor, photoTitle, versionOf, yearRange } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -25,13 +25,9 @@ import CompareButton from '~/components/CompareButton';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
-import { fullName, yearRange } from '~/search/bikes';
 import { licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
-  const models = Map.groupBy(catalog, ({ brand, model }) =>
-    JSON.stringify([brand, model]),
-  );
   // Una eléctrica no se mide con las de gasolina.
   const typeOf = ({ category, fuel }: Bike) => category && `${category} ${fuel}`;
   const types = new Map(

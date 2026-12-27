@@ -1,3 +1,4 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -6,7 +7,7 @@ import {
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, withEstimates, yearRange } from './bikes';
+import { withEstimates } from './bikes';
 import type { Criterion } from './criteria';
 import { licenceFor } from './licence';
 import { joinList } from './text';

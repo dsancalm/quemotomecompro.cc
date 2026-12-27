@@ -1,3 +1,4 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CV_PER_KW,
@@ -6,7 +7,7 @@ import {
   type NumericSpec,
   specLabel,
 } from '~/catalog/specs';
-import { fullName, withEstimates, yearRange } from './bikes';
+import { withEstimates } from './bikes';
 import {
   type Criterion,
   isNoneOf,

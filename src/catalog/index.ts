@@ -1,5 +1,6 @@
 import photos from '../../catalog/photos.json';
 import cutouts from './cutouts.json';
+import { fullName } from './names';
 import type { Bike, Cutout, IndexedBike } from './schema';
 import { readCatalog, toIndexed } from './store';
 
@@ -8,14 +9,14 @@ export const catalog = readCatalog();
 // Por su origen: la misma foto puede estar guardada con dos nombres.
 const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.sourceUrl);
 
-const generations = Map.groupBy(catalog, ({ brand, model }) =>
-  JSON.stringify([brand, model]),
-);
+/** Las generaciones de cada modelo. */
+export const models = Map.groupBy(catalog, fullName);
 
 /** Sirve para varias fichas, o es la del modelo y no la de esta generación: puede ser de otra. */
-export const isSharedPhoto = ({ id, brand, model, photo }: Bike) => {
+export const isSharedPhoto = (bike: Bike) => {
+  const { id, photo } = bike;
   if (!photo) return false;
-  const siblings = generations.get(JSON.stringify([brand, model]))?.length ?? 0;
+  const siblings = models.get(fullName(bike))?.length ?? 0;
   const isOwn = Boolean((photos as Record<string, unknown>)[id]);
   return (
     (photoUses.get(photo.sourceUrl)?.length ?? 0) > 1 ||

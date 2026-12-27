@@ -10,7 +10,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { toTsv } from './observations.ts';
+import { readObservations, toTsv } from './observations.ts';
 import { updateRegistries } from './registries.ts';
 import { dgtLine, mockFetch, zipOf } from './testing.ts';
 
@@ -146,9 +146,10 @@ describe('updateRegistries', () => {
   });
 
   // Pedirlo otra vez contaría dos veces sus motos.
-  it('no repite los meses que ya van en el fichero de su año', async () => {
+  it('suma los meses que faltaban a un año sin repetir los que ya van en su fichero', async () => {
     mkdirSync(join(dir, 'dgt'), { recursive: true });
-    writeFileSync(join(dir, 'dgt/2022.tsv'), 'intacto');
+    const yearly = { brand: 'YAMAHA', model: 'MTN690-U', year: 2022, units: 5 };
+    writeFileSync(join(dir, 'dgt/2022.tsv'), toTsv([yearly]));
     const zip = () => new Response(new Uint8Array(zipOf(dgtLine())));
     mockFetch({
       ...network,
@@ -162,6 +163,11 @@ describe('updateRegistries', () => {
     await updateRegistries({ dir, currentYear: 1991 });
     // Julio de 2022 faltaba: la DGT no lo daba.
     expect(readdirSync(join(dir, 'dgt'))).toEqual(['2022-07.tsv', '2022.tsv']);
+    const rows = readObservations('dgt', dir);
+    expect(rows.map(({ year, units }) => [year, units])).toEqual([
+      [2022, 1],
+      [2022, 5],
+    ]);
   });
 
   it('completa el último año guardado aunque pasen dos sin actualizar', async () => {

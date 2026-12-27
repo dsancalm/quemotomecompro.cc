@@ -1,10 +1,9 @@
 import { type CSSProperties, useId, useRef, useState } from 'react';
 import { versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
-import { versionOf } from '~/catalog/names';
+import { fullName, versionOf } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { park, unpark } from '~/garage';
-import { fullName } from '~/search/bikes';
 import { type Comparison, compare, MAX_COMPARED } from '~/search/compare';
 import BikeCard from './BikeCard';
 import ComparisonTable from './ComparisonTable';

@@ -124,8 +124,12 @@ export const LAST_YEAR = new Date().getFullYear();
 export const OBSERVATIONS_DIR = 'catalog/observations';
 const ARTICLES_FILE = `${OBSERVATIONS_DIR}/wikipedia.json`;
 
-export function readObservations(source = '*'): Observation[] {
-  return globSync(`${OBSERVATIONS_DIR}/${source}/*.tsv`)
+/** De la DGT hay ficheros de un año entero y de un mes suelto: se suman. */
+export function readObservations(
+  source = '*',
+  dir = OBSERVATIONS_DIR,
+): Observation[] {
+  return globSync(`${dir}/${source}/*.tsv`)
     .sort()
     .flatMap((path) => fromTsv(readFileSync(path, 'utf8')));
 }

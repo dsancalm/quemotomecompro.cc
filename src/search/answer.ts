@@ -1,5 +1,5 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { fullName, yearRange } from './bikes';
 import { clarify } from './clarify';
 import { type Comparison, compare, MAX_COMPARED } from './compare';
 import { anyLicence, type Criterion } from './criteria';

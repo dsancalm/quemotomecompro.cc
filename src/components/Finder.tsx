@@ -1,9 +1,9 @@
 import { type SubmitEvent, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { type Columns, toRows } from '~/columns';
 import { type Answer, answer, MAX_QUERY_LENGTH } from '~/search/answer';
-import { fullName, yearRange } from '~/search/bikes';
 import { compare, MAX_COMPARED } from '~/search/compare';
 import Recommendations from './Recommendations';
 import { painted, transition } from './transition';

@@ -797,6 +797,9 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'z900 de 5 años',
       'z900 con 5 años',
       'vengo de una z650 de 9 años y quiero una z900 de 5 años',
+      'cambio mi moto por una naked de 5 años',
+      'cambio la z650 a una naked de 5 años',
+      'no quiero gastar mucho en una naked de 5 años',
       'scooter de 300 que tenga 5 años',
     ])
       expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
@@ -825,6 +828,10 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'naked con 5 años como mínimo',
     ])
       expect(criteriaFor(query)).toContain(`Hasta ${YEAR - 5}`);
+    // Rechazarlas pide las de después, y no solo las que se rechazan.
+    expect(criteriaFor('no quiero una moto de 5 años o más')).toEqual([
+      `Desde ${YEAR - 5}`,
+    ]);
   });
 
   it('rechazar una moto por su edad no pide las de ese año', () => {

@@ -247,6 +247,7 @@ export const honda: ModelRules = {
     [/^(CRF ?450 ?X|PE ?06[ABE]?\b)/, 'CRF450X', 'enduro'],
     [/^(CRF ?250 ?X|ME ?11[ABE]?\b)/, 'CRF250X', 'enduro'],
     [/^(CRF)? ?450 ?RX/, 'CRF450RX', 'enduro'],
+    [/^CRF ?250 ?RX/, 'CRF250RX', 'enduro'],
     [/^(CRF ?450 ?R|PE ?05[ABE]?\b)/, 'CRF450R', 'cross'],
     [/^CRF ?450( ?F)?$/, 'CRF450R', 'cross', [2002, 2004]],
     [/^CRF ?250 ?R/, 'CRF250R', 'cross'],

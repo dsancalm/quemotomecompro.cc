@@ -44,7 +44,6 @@ describe('recomendar', () => {
     ['permiso b', 'YZF-R125', 'YZF-R1'],
     ['carnet a1', 'SH125AD', 'CB500F'],
     ['ciclomotor', 'Primavera 50', 'SH125AD'],
-    ['con abs', 'CB650R', 'V-Strom 650'],
     ['monocilindrica', '690 SMC R', 'MT-07'],
     ['bicilindrica', 'MT-07', '690 SMC R'],
     ['cuatro cilindros', 'YZF-R1', 'MT-07'],
@@ -531,19 +530,6 @@ describe('recomendar', () => {
     },
   );
 
-  it('si ninguna ficha trae el dato, lo dice una vez y no en cada moto', () => {
-    const catalog = testBikes.map(({ specs: { abs, ...specs }, ...bike }) => ({
-      ...bike,
-      specs,
-    }));
-    const { candidates, summary } = recommend('naked con abs', catalog);
-    expect(candidates.length).toBeGreaterThan(1);
-    expect(candidates.flatMap(({ misses }) => misses)).toEqual([]);
-    expect(summary.join(' ')).toContain(
-      'No puedo tener en cuenta «Con ABS»: el catálogo no lo recoge.',
-    );
-  });
-
   it('sin saber a qué moto se parece, lo dice', () => {
     expect(
       recommend('una naked como la de mi hermano').summary.join(' '),
@@ -553,6 +539,9 @@ describe('recomendar', () => {
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
       'No puedo tener en cuenta la fiabilidad',
+    );
+    expect(recommend('naked con abs').summary.join(' ')).toContain(
+      'No puedo tener en cuenta el ABS: el catálogo no lo recoge.',
     );
     expect(recommend('una moto cómoda')).toMatchObject({
       candidates: [],

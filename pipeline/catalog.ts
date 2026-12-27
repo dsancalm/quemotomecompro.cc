@@ -50,30 +50,35 @@ export function keepPublished(
   };
   const ids = new Map<Bike, string>();
   const missing: Bike[] = [];
-  const merged: Bike[] = [];
+  const merged: string[] = [];
   const sameId = (old: Bike) => (bike: Bike) => bike.id === old.id;
-  // Después de las citadas, las que no cambian: ninguna otra debe quedarse con su dirección.
+  const isPinned = ({ id }: Bike) => pinned.includes(id);
+  // Primero las que no cambian: ninguna otra debe quedarse con su dirección.
   const turnOf = (old: Bike) => {
-    if (pinned.includes(old.id)) return 0;
-    return current.get(keyOf(old))?.some(sameId(old)) ? 1 : 2;
+    if (current.get(keyOf(old))?.some(sameId(old))) return 0;
+    return isPinned(old) ? 1 : 2;
   };
   for (const old of published.toSorted((a, b) => turnOf(a) - turnOf(b))) {
     const same = (current.get(keyOf(old)) ?? []).filter((bike) =>
       isSameBike(old, bike),
     );
-    const [heir] = same
-      .filter((bike) => !ids.has(bike))
-      .sort(
-        (a, b) =>
-          engineGap(old, a) - engineGap(old, b) ||
-          Number(sameId(old)(b)) - Number(sameId(old)(a)),
-      );
-    if (heir) ids.set(heir, old.id);
-    else (same.length ? merged : missing).push(old);
+    const free = same.filter((bike) => !ids.has(bike));
+    // Si su generación se ha unido a otra que ya tiene dirección, gana la citada.
+    const [heir] = (!free.length && isPinned(old) ? same : free).sort(
+      (a, b) =>
+        engineGap(old, a) - engineGap(old, b) ||
+        Number(sameId(old)(b)) - Number(sameId(old)(a)),
+    );
+    if (heir) {
+      const displaced = ids.get(heir);
+      if (displaced) merged.push(displaced);
+      ids.set(heir, old.id);
+    } else if (same.length) merged.push(old.id);
+    else missing.push(old);
   }
   if (merged.length)
     console.warn(
-      `Unidas a otra generación, su dirección desaparece: ${merged.map(({ id }) => id).join(', ')}`,
+      `Unidas a otra generación, su dirección desaparece: ${merged.join(', ')}`,
     );
   if (missing.length)
     console.warn(

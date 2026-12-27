@@ -276,7 +276,7 @@ const ASIDES: Rewrite[] = [
   // Los años de la moto que ya se tiene.
   [
     new RegExp(
-      `(?<=\\b(?:(?:tengo|tenia|tuve|llevo|vengo de|vend[io]|cambi(?:o|ar)) (?:una|la|mi)(?= (?:moto|${TYPE})\\b| (?:[a-z]+ )?[a-z-]*\\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para)\\b)[a-z\\d-]+){0,3}),?(?:(?: (?:que|y|ya))* tiene(?: ya)?| de| con) (?:1?[0-4]|[5-9]|[2-9]\\d) anos\\b(?! de)`,
+      `(?<=\\b(?:(?:tengo|tenia|tuve|llevo|vengo de|vend[io]|cambi(?:o|ar)) (?:una|la|mi)(?= (?:moto|${TYPE})\\b| (?:[a-z]+ )?[a-z-]*\\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para|por|a)\\b)[a-z\\d-]+){0,3}),?(?:(?: (?:que|y|ya))* tiene(?: ya)?| de| con) (?:1?[0-4]|[5-9]|[2-9]\\d) anos\\b(?! de)`,
       'g',
     ),
     '',

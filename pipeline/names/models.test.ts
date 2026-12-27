@@ -61,6 +61,13 @@ describe('resolveModel', () => {
     },
   );
 
+  it('una regla de cross no se queda con la enduro que lleva una letra más', () => {
+    expect(resolveModel('Honda', 'CRF250RX', 2020)).toMatchObject({
+      name: 'CRF250RX',
+      category: 'enduro',
+    });
+  });
+
   it('sin regla limpia la variante de frenos y carnet, que no es otra moto', () => {
     expect(resolveModel('Lexmoto', 'ASSAULT 125 ABS E5', 2022)).toEqual({
       name: 'ASSAULT 125',

@@ -26,6 +26,11 @@ describe('parseVehicle', () => {
     expect(parseVehicle(dgtLine(fields), 2023)).toBeUndefined();
   });
 
+  it('no se fía del CO₂ hasta 2016, del que saldría un consumo falso', () => {
+    expect(parseVehicle(dgtLine(), 2016)).not.toHaveProperty('co2GKm');
+    expect(parseVehicle(dgtLine(), 2017)).toHaveProperty('co2GKm', 99);
+  });
+
   it('descarta la cabecera del fichero', () => {
     expect(
       parseVehicle('Vehículos matriculados. Letras: MJB', 2023),

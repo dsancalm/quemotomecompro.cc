@@ -168,7 +168,6 @@ export const RULES: Rule[] = [
     '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|(?<=\\b\\d{3} )marchas\\b|\\bcambio manual\\b',
     [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
   ],
-  ['\\babs\\b', [equals('abs', true, 'Con ABS')]],
   [
     '\\b(?:monocilindric[ao]s?|(?:un|1|solo) cilindro)\\b',
     [equals('cylinders', 1, 'Un cilindro')],
@@ -456,6 +455,7 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bequipaje\\b|\\balforjas?\\b|\\bmalet(?:as?|eros?)\\b|\\bbaul\\b|\\bparabrisas\\b|\\bcupula\\b|\\bpantalla\\b|\\bcontrol (?:de )?(?:crucero|traccion)\\b|\\bquick ?shifter\\b|\\bpunos calefactables\\b',
     'el equipamiento',
   ],
+  ['\\babs\\b', 'el ABS'],
   [
     '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
     'el precio de segunda mano',

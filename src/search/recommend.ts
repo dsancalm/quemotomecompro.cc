@@ -1,6 +1,7 @@
+import { fullName, yearRange } from '~/catalog/names';
 import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber, withRange } from '~/catalog/specs';
-import { demandFor, fullName, withEstimates, yearRange } from './bikes';
+import { demandFor, withEstimates } from './bikes';
 import { winners } from './compare';
 import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
@@ -139,24 +140,6 @@ function choosePool(
   );
 }
 
-/** Lo que no trae ninguna ficha se dice una vez, no como un fallo de cada moto. */
-function withoutUnknown(request: Request, catalog: IndexedBike[]): Request {
-  const isKnown = ({ score, guess }: Criterion) =>
-    guess ||
-    !catalog.length ||
-    catalog.some((bike) => score(bike) !== undefined);
-  return {
-    ...request,
-    criteria: request.criteria.filter(isKnown),
-    unsupported: [
-      ...request.unsupported,
-      ...request.criteria
-        .filter((criterion) => !isKnown(criterion))
-        .map(({ label }) => `«${label}»`),
-    ],
-  };
-}
-
 const isInName = (label: string, model: string) =>
   model.toLowerCase().includes(label.replace('Tipo: ', ''));
 
@@ -189,7 +172,7 @@ export function recommend(
   asked: Request,
   catalog: IndexedBike[],
 ): Recommendation {
-  const request = withoutMisfit(withoutUnknown(asked, catalog), catalog);
+  const request = withoutMisfit(asked, catalog);
   const { criteria, brands, excludedBrands, named, name } = request;
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),

@@ -1,6 +1,7 @@
 ---
 import { indexed } from '~/catalog';
 import { pictureOf } from '~/catalog/drawings';
+import { fullName } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { Credit } from '~/components/BikeCard';
 import BikeShot from '~/components/BikeShot';
@@ -15,7 +16,6 @@ import Walk from '~/components/home/Walk.astro';
 import { COVER, DUELS, TYPE_FACES, WALK } from '~/home/picks';
 import { listShortcuts, typeShortcuts } from '~/home/shortcuts';
 import Base from '~/layouts/Base.astro';
-import { fullName } from '~/search/bikes';
 import { catalogVersion } from './indice.json';
 
 const BRANDS_SHOWN = 24;

@@ -27,7 +27,7 @@ export const GROUPS: {
   },
   {
     title: 'Peso y medidas',
-    keys: ['weightKg', 'dryWeightKg', 'seatHeightMm', 'wheelbaseMm', 'abs'],
+    keys: ['weightKg', 'dryWeightKg', 'seatHeightMm', 'wheelbaseMm'],
   },
   {
     title: 'Consumo y autonomía',

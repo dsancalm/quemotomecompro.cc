@@ -20,9 +20,9 @@ const PERSONAL_AGE = new RegExp(
   'g',
 );
 
-/** "No quiero una Yamaha de 20 años" rechaza las de ese año; "de 5 años o más" pide las de antes. */
-const madeAgo = (before: string, age: string, atLeast?: string) =>
-  `${/\b(?:no|ni|nada)\b[^,.;|]*$/.test(before) ? '' : '| '}${atLeast ? 'hasta' : 'de'} ${THIS_YEAR - Number(age)}`;
+/** "No quiero una Yamaha de 20 años" rechaza las de ese año; "no quiero gastar mucho en una de 20 años", no. */
+const madeAgo = (before: string, age: string) =>
+  `${/\b(?:no|ni|nada)\b(?:(?! (?:en|con)\b)[^,.;|])*$/.test(before) ? '' : '| '}de ${THIS_YEAR - Number(age)}`;
 
 const OWNED =
   /\b(?:tengo|tenia|tuve|llevo|vengo|vend[io]|cambi(?:o|ar)|dej(?:o|ar)|mi)\b(?:(?! (?:quiero|busco)\b)[^,.;|])*$/;
@@ -38,8 +38,8 @@ const datedByBike =
         findBrands(word, catalog).length > 0 ||
         isModelWord(word, catalog));
     return text.replace(
-      /\b(que tenga|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?: ((?:como )?minimo|o mas))?(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
-      (all, link, age: string, atLeast: string | undefined, at: number) => {
+      /\b(que tenga|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
+      (all, link, age: string, at: number) => {
         const before = text
           .slice(0, at)
           .trimEnd()
@@ -66,7 +66,7 @@ const datedByBike =
             before,
           );
         return isBike && !isSomeone && before.length > 2
-          ? madeAgo(before, age, atLeast)
+          ? madeAgo(before, age)
           : all;
       },
     );
@@ -102,9 +102,8 @@ const datedByAge = (text: string) =>
       /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
       'de hace $1 anos',
     )
-    .replace(
-      /\bde hace (?:unos )?(\d\d?) anos\b(?: ((?:como )?minimo|o mas)\b)?/g,
-      (_, age, atLeast, at, whole) => madeAgo(whole.slice(0, at), age, atLeast),
+    .replace(/\bde hace (?:unos )?(\d\d?) anos\b/g, (_, age, at, whole) =>
+      madeAgo(whole.slice(0, at), age),
     );
 
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */

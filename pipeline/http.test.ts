@@ -8,21 +8,24 @@ describe('get', () => {
     vi.unstubAllGlobals();
   });
 
-  it('espera lo que pide el servidor antes de reintentar', async () => {
-    const fetch = vi
-      .fn()
-      .mockResolvedValueOnce(
-        new Response('', { status: 429, headers: { 'retry-after': '30' } }),
-      )
-      .mockResolvedValueOnce(new Response('bien'));
-    vi.stubGlobal('fetch', fetch);
+  it.each([429, 503])(
+    'con un %d espera lo que pide el servidor antes de reintentar',
+    async (status) => {
+      const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(
+          new Response('', { status, headers: { 'retry-after': '30' } }),
+        )
+        .mockResolvedValueOnce(new Response('bien'));
+      vi.stubGlobal('fetch', fetch);
 
-    const response = get('https://example.org/');
-    await vi.advanceTimersByTimeAsync(29_000);
-    expect(fetch).toHaveBeenCalledTimes(1);
-    await vi.advanceTimersByTimeAsync(1_000);
-    expect(await (await response).text()).toBe('bien');
-  });
+      const response = get('https://example.org/');
+      await vi.advanceTimersByTimeAsync(29_000);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(await (await response).text()).toBe('bien');
+    },
+  );
 
   it('espera cada vez más aunque el servidor pida siempre un segundo', async () => {
     const fetch = vi.fn(

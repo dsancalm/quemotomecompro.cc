@@ -2,9 +2,8 @@ const ATTEMPTS = 12;
 /** Una conexión que se queda colgada no debe parar la actualización. */
 const TIMEOUT_MS = 120_000;
 
-/** Wikimedia pide un contacto en el User-Agent; sin él responde, pero más despacio. */
-const contact = process.env.CATALOG_CONTACT;
-const USER_AGENT = `moto-catalog/1.0 (${contact ? `${contact}; ` : ''}non-commercial open data catalog)`;
+/** Wikimedia pide además un contacto; sin él responde, pero más despacio. */
+const USER_AGENT = 'moto-catalog/1.0 (non-commercial open data catalog)';
 
 /** La consulta puede llevar matrículas, que no deben acabar en el registro de CI. */
 const withoutQuery = (url: string | URL) => String(url).split('?')[0];
