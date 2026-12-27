@@ -36,18 +36,14 @@ jobs:
             --jq 'map(select((.headRefName | startswith("catalogo/")) and (.isCrossRepository | not)))[0].headRefName // empty')
           if [ -n "$open" ]; then
             git switch "$open"
-            # Si choca con main, las fichas se generan otra vez y lo demás se vuelve a
-            # pedir. Lo que se edita a mano, como photos.json, lo resuelve una persona.
-            git merge --no-edit origin/main || {
-              git restore --source origin/main --staged --worktree catalog/bikes
-              git diff --name-only -z --diff-filter=U -- catalog/observations catalog/seats.json > "$RUNNER_TEMP/choques"
-              xargs -0r git checkout --theirs -- < "$RUNNER_TEMP/choques"
-              xargs -0r git add -- < "$RUNNER_TEMP/choques"
-              git commit --no-edit || { echo "::error::El PR de $open choca con main: hay que resolverlo a mano."; exit 1; }
-            }
-          else
-            git switch -c "catalogo/$(date +%Y-%m-%d-%H%M)"
+            if ! git merge --no-edit origin/main; then
+              # Ese PR no se toca: puede tener cosas hechas a mano que decidir.
+              git merge --abort
+              gh pr comment "$open" --body 'Este PR choca con main, así que los datos nuevos irán en otro. Resuelva el conflicto para conservar lo que se haya añadido a mano, o ciérrelo.'
+              open=
+            fi
           fi
+          if [ -z "$open" ]; then git switch --no-track -c "catalogo/$(date +%Y-%m-%d-%H%M)" origin/main; fi
           echo "abierta=$open" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
