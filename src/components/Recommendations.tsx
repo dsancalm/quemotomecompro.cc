@@ -133,7 +133,9 @@ export default function Recommendations({ result, baseUrl }: Props) {
             </fieldset>
             <div className="orders">
               <fieldset>
-                <legend>Ordenar por</legend>
+                <legend className="sr-only">Ordenar por</legend>
+                {/* Safari no deja poner el título del grupo en línea con sus botones. */}
+                <span aria-hidden="true">Ordenar por</span>
                 {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
                   ({ key, label }) => (
                     <label key={label} className="pick">
@@ -195,7 +197,8 @@ export default function Recommendations({ result, baseUrl }: Props) {
                             className="link"
                           >
                             {fullName(bike)}
-                            <small> {yearRange(bike)}</small>
+                            <span className="sr-only">, </span>
+                            <small>{yearRange(bike)}</small>
                           </a>
                         </div>
                       </th>

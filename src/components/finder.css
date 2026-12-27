@@ -114,6 +114,11 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 0 clamp(2rem, 5vw, 5.5rem);
 
+    /* Firefox no reparte bien una rejilla entre hojas. */
+    @media print {
+      display: block;
+    }
+
     > :not(.reply, .understood) {
       grid-column: 1 / -1;
     }
@@ -253,9 +258,8 @@
       min-width: 0;
     }
 
-    legend {
-      float: left;
-      padding-right: 0.75rem;
+    [aria-hidden] {
+      padding: 0.3em 0.75rem 0 0;
       color: var(--color-muted-foreground);
       white-space: nowrap;
     }
@@ -674,8 +678,8 @@
       }
     }
 
-    .controls fieldset:last-child legend {
-      @apply sr-only;
+    .controls [aria-hidden] {
+      display: none;
     }
   }
 

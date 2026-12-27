@@ -1,7 +1,7 @@
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { clarify } from './clarify';
-import { type Comparison, compare, MAX_COMPARED } from './compare';
+import { answerMost, type Comparison, compare, MAX_COMPARED } from './compare';
 import { anyLicence, type Criterion, popular } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
@@ -49,7 +49,22 @@ const withoutNicknames = (text: string) =>
     .replace(/\b(?:ch|x)up(e|a|en)\b/g, 'gast$1')
     .replace(/\bpok([oa])\b/g, 'poc$1')
     .replace(/\bnakd\b/g, 'naked')
+    .replace(/\btrai\b/g, 'trail')
+    .replace(
+      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|cual)\b)/g,
+      'no se ',
+    )
+    // "80 carretera 20 campo" y "50 50 ciudad y carretera".
+    .replace(
+      /\b[1-9]0 ((?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?,? (?:y )?)[1-9]0 (?=(?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?\b)|\b50 50\b(?! ?(?:cc|cv|kg|€|euros))/g,
+      '$1',
+    )
+    .replace(/\bfuera del asfalto\b/g, 'por campo')
     .replace(/\bbara ta\b/g, 'barata')
+    .replace(
+      /\bcual (?:(?:de (?:las|estas) )?(?:dos|tres|cuatro) )?es (?:la )?(?:moto )?(?:que )?mas pesada\b(?: de (?:las|estas) (?:dos|tres|cuatro)\b)?/g,
+      'cual pesa mas',
+    )
     .replace(/\bdl\b(?! ?\d)/g, 'del')
     .replace(/\basta(?= \d)/g, 'hasta')
     .replace(/\b([1-9])oo\b/g, '$100')
@@ -109,15 +124,41 @@ const withoutNicknames = (text: string) =>
     // Kawasaki llama VN a casi todas las Vulcan.
     .replace(/\bvulcan (?=(?:750|800|900|1[567]00|2000)\b)/g, 'vn')
     .replace(/\bbusa\b/g, 'hayabusa')
+    // La familia no es otra moto; la Softail Standard y la Deluxe sí la llevan en el nombre.
+    .replace(
+      /\b(?:softail|dyna|sportster) (?=(?:fat (?:boy|bob)|breakout|street bob|low rider|wide glide|slim|iron|forty|nightster|night rod|heritage)\b)/g,
+      '',
+    )
+    .replace(/\b(sprint|primavera) s ?(?=\d{3}\b)/g, '$1 ')
+    .replace(
+      /\b(?:bandit )?gsf ?(\d+)(?![\df])(?: ?n\b|( ?s)\b)?(?: bandit\b)?/g,
+      (_, cc, half = '') => `bandit ${cc}${half}`,
+    )
+    .replace(/\btuono factory(?: v4)?\b/g, 'tuono v4 factory')
+    // El nombre y, además, su código: "Fireblade CBR", "Vulcan VN900", "Forza NSS350".
+    .replace(
+      /\b(?:fireblade (?=cbr)|gold ?wing (?=gl ?1800b)|vulcan (?=vn ?\d))/g,
+      '',
+    )
+    .replace(/\b(cub|dax) (?:c|st) ?(?=125\b)/g, '$1 ')
+    .replace(
+      /\b(forza|xmax|tmax|burgman) (?:nss|yp|xp|uh|an) ?(?=\d{3}\b)/g,
+      '$1 ',
+    )
+    .replace(
+      /(?<=\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?|iron))|(?<=^|[,.;|] ?)883\b(?= (?:vs|contra|o|u)\b)/g,
+      'harley 883',
+    )
+    .replace(/\bzx[ -]?4 ?rr\b/g, 'zx-4r')
     .replace(/\btriumf\b/g, 'triumph')
-    .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
+    .replace(/\bmulti(?= ?(?:v ?\d|(?:950|1[012]\d0)\b))/g, 'multistrada')
     .replace(/\bsas\b/g, 'super adventure s')
     .replace(/(?<=\bv-?strom \d+) dl\b/g, '')
     // La ADV350 de Honda sí se llama así.
     .replace(/(?<=\b(?:ktm|gs|\d{3,4}) ?)adv\b/g, 'adventure')
-    .replace(/(?<=\bfazer(?: 600)?) s2\b/g, '')
-    .replace(/\bfazer(?: 600)?(?= fz6\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
-    .replace(/\bdl ?(?=\d)/g, 'v-strom ')
+    .replace(/(?<=\b(?:fazer(?: 600)?|fz6)) s2\b/g, '')
+    .replace(/\bfazer(?: 600)?(?= fz[168]\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
+    .replace(/\b(?:v-?strom )?dl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
 
 export type Answer = Recommendation | Comparison;
@@ -141,6 +182,10 @@ const FORMER_BIKE =
 /** La que ya no se tiene no se compara nunca. */
 const SOLD_BIKE =
   /\b(?:tuve|tenia|vend[io]|he tenido) (?:una?|la|mi) (?:(?! (?:y|pero|para|que|por|vs|contra)\b)[^,.;|])*/;
+
+/** "Cambio mi ER-6N por una MT-09 o una Z900": la que se entrega tampoco. */
+const TRADED_BIKE =
+  /\b(?:cambi(?:o|ar)|entreg(?:o|ar)|vend(?:o|er)) (?:la|mi) (?:(?! (?:vs|contra|o)\b)[^,.;|])*? (?:por|y (?:me )?(?:llevo|compro|pillo)) (?=[^.;|]* (?:o|u|vs) )/;
 
 const ITS_YEARS = /\b(?:19|20)\d\d o (?:del? )?(?:19|20)\d\d\b/;
 
@@ -193,20 +238,25 @@ function tryCompare(
   const isVersus = /\b(?:vs|versus)\b/.test(text);
   const current = text.replace(SOLD_BIKE, '|');
   // La marca que se rechaza no completa el nombre de ninguna: "custom que no sea Harley".
-  const cited = findBrands(current, catalog).reduce(
-    (rest, brand) =>
-      rest.replace(
-        new RegExp(
-          `\\bque no sean? (?:una? )?${brandPattern(brand)}(?= *(?:$|[,.;|]))`,
-        ),
-        '|',
-      ),
+  const rejection = (brand: string) =>
+    new RegExp(
+      `\\bque no sean? (?:una? )?${brandPattern(brand)}(?= *(?:$|[,.;|]|(?:porque|pq|q|que)\\b))`,
+    );
+  const rejected = findBrands(current, catalog).filter((brand) =>
+    rejection(brand).test(current),
+  );
+  const cited = rejected.reduce(
+    (rest, brand) => rest.replace(rejection(brand), '|'),
     current.replace(FORMER_BIKE, '|'),
   );
-  let mentions = findMentions(
-    isAsked || isVersus ? cited : cited.replace(NAMED_LIKE_A_TYPE, '|'),
-    catalog,
-  );
+  const read = (words: string) =>
+    findMentions(
+      isAsked || isVersus ? words : words.replace(NAMED_LIKE_A_TYPE, '|'),
+      catalog,
+    );
+  let mentions = read(cited.replace(TRADED_BIKE, '|'));
+  // "Cambio mi MT-07 por una Z900 o no": con una sola nueva, se compara con la que se tiene.
+  if (mentions.bikes.length < 2) mentions = read(cited);
   // "Tengo una MT-07 y quiero compararla con la Z900" sí cuenta la que se tiene.
   if (
     mentions.bikes.length === 1 &&
@@ -258,7 +308,12 @@ function tryCompare(
   const criteria = request.criteria.filter((it) => it !== anyLicence);
   const period = criteria.find(({ isPeriod }) => isPeriod);
   const distinct = [
-    ...new Set(bikes.map((bike) => fromPeriod(bike, period, catalog))),
+    ...new Set(
+      bikes.map((bike, i) =>
+        // "R1 de 2004 vs Z900 nueva": la que lleva su año ya está elegida.
+        mentions.years[i] ? bike : fromPeriod(bike, period, catalog),
+      ),
+    ),
   ];
   const compared = distinct.slice(0, MAX_COMPARED);
   const comparison = compare(compared);
@@ -286,7 +341,15 @@ function tryCompare(
           : compared,
       ),
     );
+  comparison.summary.splice(1, 0, ...answerMost(text, compared));
   comparison.summary.splice(1, 0, ...explainDoubts(request));
+  const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
+  if (unwanted.length)
+    comparison.summary.splice(
+      1,
+      0,
+      `Ojo, has escrito que no sea ${joinList(rejected)}, pero comparo también ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque la citas.`,
+    );
   comparison.summary.push(
     ...explainLimits({ ...request, ignored }),
     ...new Set(notices),

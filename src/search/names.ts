@@ -34,16 +34,20 @@ const withoutVersion = (name: string) =>
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
-/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r", con la cifra delante. */
+/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r" y "hornet cb1000", con la cifra o el código delante. */
 function spellings(words: string[]): string[] {
   const name = joined(words);
   const [first = '', number = '', ...others] = words;
+  const code = words.at(-1) ?? '';
   return [
     ...new Set([name, withoutAbs(name), withoutVersion(name)]),
     ...(words.length === 1
       ? [name.replace(/^([a-z]{2,})(\d{3,4})$/, '$2$1')]
       : []),
     ...(/^\d{3,}$/.test(number) ? [joined([number, first, ...others])] : []),
+    ...(words.length > 1 && /^[a-z]{1,4}\d{3,4}[a-z]*$/.test(code)
+      ? [joined([code, ...words.slice(0, -1)])]
+      : []),
   ];
 }
 
@@ -117,6 +121,14 @@ interface CatalogNames {
 }
 
 const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
+const modelTexts = new WeakMap<IndexedBike, string>();
+
+/** Limpiar un nombre cuesta, y al comparar se miran todos varias veces. */
+function modelTextOf(bike: IndexedBike): string {
+  const text = modelTexts.get(bike) ?? normalize(bike.model);
+  modelTexts.set(bike, text);
+  return text;
+}
 
 function namesIn(catalog: IndexedBike[]): CatalogNames {
   const cached = catalogNames.get(catalog);
@@ -148,22 +160,22 @@ export function findBrands(text: string, catalog: IndexedBike[]): string[] {
   // "Mash X-Ride" y "Harley-Davidson LiveWire" no citan también las marcas Ride y LiveWire.
   const isModelOfAnother = ([name, pattern]: [string, RegExp]) =>
     catalog.some(
-      ({ brand, model }) =>
-        brand !== name &&
-        brands.includes(brand) &&
-        pattern.test(normalize(model)),
+      (bike) =>
+        bike.brand !== name &&
+        brands.includes(bike.brand) &&
+        pattern.test(modelTextOf(bike)),
     );
   return found.filter((it) => !isModelOfAnother(it)).map(([brand]) => brand);
 }
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure africa alex alto america aventura base bike black cafe california carrera cc centro chopper
-  city classic cm country cross custom cv dark delivery dream edition electric enduro estrella evo
-  express fast final flash florida four free freedom fun futura gold good grand gt habana high hybrid icon
-  ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
+  `abs adventure africa alex alto america aventura base bike black cafe california carbon carrera cc centro chopper
+  city classic cm country cross custom cv dark delivery deluxe dream edition electric enduro estrella evo
+  express factory fast final flash florida four free freedom fun futura gold good grand gt habana high hybrid icon
+  ibiza ice india largo legend light limited line lite long low luna magic mar martin max mini mono montana
   monte motion naked nevada new night one over pan paso passion performance pista plus police pro
-  race racing rally red replica retro rider road royal rr rs scooter silver smart special speed sport sports
+  race racing rally red replica retro rider road royal rr rs scooter silver sixty smart special speed sport sports
   standard star storm strada street style super supermoto te terra tour tourer touring town track
   trail travel trial triple turismo two ultra urban vertical vino vintage white wild`.split(
     /\s+/,
@@ -287,6 +299,8 @@ export function findModel(
   const withSize = (span: string[]): IndexedBike[] => {
     const size = span.find((word) => /^\d{3,4}$/.test(word));
     const name = joined(span.filter((word) => word !== size));
+    // "Street Glide 2009" lleva el año.
+    if (/^(?:19[89]|20[0-2])\d$/.test(size ?? '')) return [];
     if (!size || !/^[a-z]{6,}$/.test(name) || isFiller(span[0] ?? ''))
       return [];
     return search(name, false).filter(
@@ -312,8 +326,17 @@ export function findModel(
         continue;
       // "Zontes 125 U" es un nombre; "una 125", no.
       const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
-      for (const wanted of isPadded ? [joined(span)] : spellings(span)) {
-        const found = search(wanted, isPadded || wanted.length === 1);
+      const tries = (isPadded ? [joined(span)] : spellings(span)).map(
+        (wanted) => ({
+          wanted,
+          found: search(wanted, isPadded || wanted.length === 1),
+        }),
+      );
+      // "Panigale 899" es la 899 Panigale antes que otra Panigale de esa cilindrada.
+      const exact = tries.find(({ wanted, found }) =>
+        found.some((bike) => isNamed(bike, wanted)),
+      );
+      for (const { wanted, found } of exact ? [exact] : tries) {
         const bikes = (
           found.some((bike) => isNamed(bike, wanted))
             ? found

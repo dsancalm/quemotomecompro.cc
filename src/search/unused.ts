@@ -19,9 +19,10 @@ const ABOUT_SOMETHING_ELSE = [
   /\bla (?:[a-z-]+ ){1,2}\d+ (?:ya )?(?:se )?me (?!gusta|encanta)[a-z]+\b/g,
   // El año de la de referencia elige su generación.
   /\b(?:que|como|parecid[oa]s? a) (?:la|una?) [^,.;|]*? del? (?:19|20)\d\d\b/g,
-  /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
+  /\b(?:estilo|tipo|rollo|como|ruta|cumple|cumplo|cumplir|tiene|peso) (?:una? )?(?:\d+|[a-z]+)\b/g,
   /\b\d+(?:\.\d+)? ?(?:anos|km|kms|kilometros|rpm|vueltas|revoluciones|pulgadas|personas|cilindros|tiempos|ruedas|meses|dias|semanas|veces|horas|minutos|marchas|cumpleanos|%)(?![a-z])/g,
   /\b\d+ y pico\b|\b\d+ ?[/x] ?\d+\b|\b0 ?(?:a|-) ?100\b/g,
+  /\b[1-9]0 (?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?\b|\b50 50\b/g,
 ];
 
 const NEGATION =

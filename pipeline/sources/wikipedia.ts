@@ -20,15 +20,6 @@ const EDITIONS = {
     wet: ['wet_weight'],
     dry: ['dry_weight'],
   },
-  de: {
-    template: 'Vorlage:Infobox Motorrad',
-    name: ['modell'],
-    production: ['produktion von', 'produktion bis'],
-    displacement: ['hubraum', 'hubraum1'],
-    engine: ['motor'],
-    drive: ['antrieb'],
-    seat: ['sitzhöhe'],
-  },
   fr: {
     template: 'Modèle:Infobox Motocyclette',
     name: ['nom'],
@@ -39,6 +30,15 @@ const EDITIONS = {
     seat: ['hauteur de selle'],
     tank: ['réservoir'],
     dry: ['poids à sec'],
+  },
+  de: {
+    template: 'Vorlage:Infobox Motorrad',
+    name: ['modell'],
+    production: ['produktion von', 'produktion bis'],
+    displacement: ['hubraum', 'hubraum1'],
+    engine: ['motor'],
+    drive: ['antrieb'],
+    seat: ['sitzhöhe'],
   },
   es: {
     template: 'Plantilla:Ficha de motocicleta',

@@ -49,8 +49,46 @@ describe('comparar', () => {
     ['tengo un dilema: mt07 o z900', ['MT-07', 'Z900']],
     ['mi mujer prefiere la mt07 y yo la z900', ['MT-07', 'Z900']],
     ['he probado la mt07 y la z900 y no me decido', ['MT-07', 'Z900']],
+    ['mt07 vs z900, no me gusta nada honda', ['MT-07', 'Z900']],
+    ['mt07 vs z900 no me gustan nada las honda', ['MT-07', 'Z900']],
+    ['carnet a de 10 años, mt07 vs z900', ['MT-07', 'Z900']],
   ])('«%s» compara las dos', (query, models) => {
     expect(compared(query)).toEqual(models);
+  });
+
+  it.each([
+    ['gsf 600 s vs z900', 'Bandit 600 S'],
+    ['gsf600n vs z900', 'Bandit 600'],
+    ['multi 950 vs z900', 'Multistrada 950'],
+    ['zx-4rr vs z900', 'Ninja ZX-4R'],
+    ['883 vs z900', 'Iron 883'],
+    ['tuono factory v4 vs z900', 'Tuono V4 Factory'],
+    ['sportster iron 883 vs z900', 'Iron 883'],
+    ['fazer fz8 vs z900', 'FZ8'],
+    ['fz6 s2 vs z900', 'FZ6'],
+    ['primavera s 125 vs z900', 'Primavera 125'],
+  ])('«%s» compara la %s', (query, model) => {
+    const catalog = [
+      like('Suzuki', 'Bandit 600'),
+      like('Suzuki', 'Bandit 600 S'),
+      like('Ducati', 'Multistrada 950'),
+      like('Ducati', 'Multistrada V4', { registrations: 9000 }),
+      like('Kawasaki', 'Ninja ZX-4R'),
+      like('Harley-Davidson', 'Iron 883'),
+      like('Harley-Davidson', 'Sportster 1200', { registrations: 9000 }),
+      like('Aprilia', 'Tuono V4 Factory'),
+      like('Aprilia', 'Tuono 125', { registrations: 9000 }),
+      like('Yamaha', 'FZS600 Fazer', { registrations: 9000 }),
+      like('Yamaha', 'FZ8'),
+      like('Yamaha', 'FZ6'),
+      like('Silence', 'S02'),
+      like('Vespa', 'Primavera 125'),
+      ...testBikes,
+    ];
+    expect(compare(query, catalog).bikes.map((bike) => bike.model)).toEqual([
+      model,
+      'Z900',
+    ]);
   });
 
   it('nombres de tres letras, años y cilindrada común distinguen las motos', () => {
@@ -517,10 +555,125 @@ describe('comparar', () => {
     expect(bikes[0]).toBe(old);
   });
 
-  it('avisa si no tiene la generación del año pedido', () => {
-    expect(compare('z900 2010 vs cb650r').summary.join(' ')).toContain(
-      'No tengo la Kawasaki Z900 de 2010: uso la de 2025-2026.',
+  it('sin la generación del año pedido usa la más cercana y lo dice', () => {
+    const summary = compare('z900 2010 vs cb650r').summary.join(' ');
+    expect(summary).toContain('No tengo la Kawasaki Z900 de 2010: uso la de');
+    expect(summary).not.toContain('uso la de 2025-2026');
+  });
+
+  it('el código detrás del nombre es de la misma moto', () => {
+    const catalog = [
+      like('Honda', 'CB750 Hornet', { registrations: 9000 }),
+      like('Honda', 'CB1000 Hornet'),
+      like('Honda', 'CB1000R', { registrations: 5000 }),
+      like('Honda', 'VT750C Shadow', { registrations: 9000 }),
+      like('Honda', 'VT600C Shadow'),
+      like('Yamaha', 'MT-09'),
+      like('Aprilia', 'Tuono V4 Factory'),
+    ];
+    const models = (query: string) => {
+      const result = answer(query, catalog);
+      return result.kind === 'comparison'
+        ? result.bikes.map(({ model }) => model)
+        : [];
+    };
+    expect(models('honda hornet cb1000 vs yamaha mt-09')).toEqual([
+      'CB1000 Hornet',
+      'MT-09',
+    ]);
+    expect(models('honda shadow vt600 vs yamaha mt-09')).toEqual([
+      'VT600C Shadow',
+      'MT-09',
+    ]);
+    // Un apellido que no existe no trae la moto de otra marca.
+    expect(models('mt-09 factory vs hornet cb1000')).toEqual([
+      'MT-09',
+      'CB1000 Hornet',
+    ]);
+  });
+
+  it.each(['cb500f/cb500x', 'compara cb500f cb500x'])(
+    'en «%s» el mismo código con otra letra es otra moto',
+    (query) => {
+      const catalog = [like('Honda', 'CB500F'), like('Honda', 'CB500X')];
+      expect(modelsFor(query, catalog)).toEqual(['CB500F', 'CB500X']);
+    },
+  );
+
+  it('la cifra que empieza el nombre siguiente no es de la anterior', () => {
+    const catalog = [
+      like('Yamaha', 'Tracer 9'),
+      like('KTM', '790 Duke'),
+      like('KTM', '125 Duke', { registrations: 9000 }),
+    ];
+    expect(modelsFor('compara tracer 9 790 duke', catalog)).toEqual([
+      'Tracer 9',
+      '790 Duke',
+    ]);
+  });
+
+  it('el nombre y su código juntos son una sola moto', () => {
+    const catalog = [
+      like('Honda', 'Super Cub 125'),
+      like('Wottan', 'Civis-C 125'),
+      like('Honda', 'Forza 125'),
+      like('Honda', 'Forza 350'),
+      like('Kawasaki', 'Vulcan S'),
+      like('Kawasaki', 'VN900'),
+      ...testBikes,
+    ];
+    expect(modelsFor('super cub c125 vs z900', catalog)).toEqual([
+      'Super Cub 125',
+      'Z900',
+    ]);
+    expect(modelsFor('forza nss350 vs z900', catalog)).toEqual([
+      'Forza 350',
+      'Z900',
+    ]);
+    expect(modelsFor('vulcan vn900 vs z900', catalog)).toEqual([
+      'VN900',
+      'Z900',
+    ]);
+  });
+
+  it('la que se entrega a cambio solo se compara si no hay otras dos', () => {
+    expect(compared('cambio mi mt07 por una z900 o una cb650r')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+    expect(compared('cambio mi mt07 por una z900 o no')).toEqual([
+      'MT-07',
+      'Z900',
+    ]);
+  });
+
+  it('un «no tengo» detrás no rechaza la moto', () => {
+    expect(compare('z900 vs mt07 no tengo carnet').bikes).toHaveLength(2);
+  });
+
+  it('con una sola moto no dice que pesen lo mismo', () => {
+    expect(
+      compare('z900 vs ducati cual pesa mas').summary.join(' '),
+    ).not.toContain('casi lo mismo');
+  });
+
+  it('responde cuál pesa más, aunque las cifras destaquen a la ligera', () => {
+    expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
+      /^La que más pesa es la Z900, con \d+ kg\.$/,
     );
+    expect(
+      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[1],
+    ).toMatch(/^La que más pesa es la Z900/);
+  });
+
+  it('si pesan casi lo mismo, lo dice con las cifras', () => {
+    const catalog = [
+      like('Yamaha', 'AAA', { specs: { weightKg: 183 } }),
+      like('Kawasaki', 'BBB', { specs: { weightKg: 188 } }),
+    ];
+    expect(
+      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[1],
+    ).toBe('Pesan casi lo mismo: 183 kg la AAA y 188 kg la BBB.');
   });
 
   it.each([
@@ -785,6 +938,85 @@ describe('comparar', () => {
       expect(summary.join(' ')).not.toContain('No he entendido');
     },
   );
+
+  it.each([
+    'z900 vs mt07 tengo una honda',
+    'z900 vs mt07 vengo de una kawasaki',
+    'z900 vs mt07 para uno que viene de honda',
+    'z900 vs mt07 me gusta mas honda',
+    'z900 vs mt07 no me gusta kawasaki',
+  ])('en «%s», la marca del final no es la de la última moto', (query) => {
+    expect(compared(query)).toEqual(['Z900', 'MT-07']);
+  });
+
+  it('avisa si compara una moto de la marca que no se quiere', () => {
+    expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
+      'Ojo, has escrito que no sea Yamaha, pero comparo también la Yamaha MT-07 porque la citas.',
+    );
+  });
+
+  it('cada una es de su año: el escrito, el de su edad o el actual', () => {
+    const r1 = [
+      like('Yamaha', 'YZF-R1', { yearFrom: 2004, yearTo: 2006 }),
+      like('Yamaha', 'YZF-R1', { yearFrom: 2015, yearTo: 2026 }),
+    ];
+    const catalog = [
+      ...testBikes.filter(({ model }) => model !== 'YZF-R1'),
+      ...r1,
+    ];
+    const [old, current] = r1;
+    expect(compare('r1 de 2004 vs r1 nueva', catalog).bikes).toEqual([
+      old,
+      current,
+    ]);
+    expect(compare('r1 de 21 años vs z900', catalog).bikes[0]).toBe(old);
+    expect(compare('r1 vs z900', catalog).bikes[0]).toBe(current);
+  });
+
+  it.each([
+    ['panigale 899 vs z900', '899 Panigale'],
+    ['tiger 850 sport vs z900', 'Tiger 850 Sport'],
+    ['street glide 2009 vs z900', 'Street Glide'],
+  ])('«%s» encuentra la %s aunque otra se le parezca', (query, model) => {
+    const catalog = [
+      ...testBikes,
+      like('Ducati', '899 Panigale', { specs: { displacementCc: 898 } }),
+      like('Ducati', 'Panigale V2', {
+        specs: { displacementCc: 890 },
+        registrations: 9000,
+      }),
+      like('Triumph', 'Tiger 850 Sport'),
+      like('Triumph', 'Tiger Sport'),
+      like('Harley-Davidson', 'Street Glide', { yearFrom: 2009, yearTo: 2010 }),
+      like('Harley-Davidson', 'CVO Street Glide', {
+        yearFrom: 2023,
+        yearTo: 2026,
+        specs: { displacementCc: 1977 },
+        registrations: 9000,
+      }),
+    ];
+    expect(compare(query, catalog).bikes[0]?.model).toBe(model);
+  });
+
+  it('dos motos con el mismo nombre y los mismos años se distinguen por la cilindrada', () => {
+    const catalog = [125, 278].map((displacementCc) => ({
+      ...like('Wottan', 'GT2', {
+        yearFrom: 2024,
+        yearTo: 2026,
+        specs: { displacementCc, weightKg: displacementCc },
+      }),
+      id: `gt2-${displacementCc}`,
+    }));
+    expect(
+      compare('wottan gt2 125 vs wottan gt2 278', catalog).summary.join(' '),
+    ).toContain('La Wottan GT2 de 125 cc es la más ligera');
+  });
+
+  it('contesta a las dos preguntas', () => {
+    expect(
+      compare('mt07 vs z900 cual gasta menos y corre mas').summary[1],
+    ).toMatch(/La más rápida.*La que menos gasta/);
+  });
 
   it('resume las diferencias con los datos del catálogo', () => {
     const summary = compare('z900 2018 vs cb650r').summary.join(' ');

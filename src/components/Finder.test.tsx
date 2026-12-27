@@ -60,6 +60,13 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
+  it('al buscar sin escribir nada, lleva al campo', () => {
+    start();
+    search('  ');
+    expect(document.activeElement).toBe(screen.getByRole('textbox'));
+    expect(location.search).toBe('');
+  });
+
   it('al volver a la portada quita el aviso de fallo', async () => {
     start(async () => new Response(null, { status: 503 }));
     search('z900');
@@ -67,6 +74,23 @@ describe('Finder', () => {
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
+  });
+
+  // Safari guarda la página entera al salir y la devuelve a altura 0.
+  it('al volver de una ficha en Safari, la lista sigue por donde iba', async () => {
+    start();
+    search('z900');
+    await screen.findByRole('link', { name: 'Kawasaki Z900' });
+    await vi.waitFor(() => expect(history.state?.scrollY).toBe(0));
+    history.replaceState({ ...history.state, scrollY: 900 }, '');
+    const scrollTo = vi.fn();
+    vi.stubGlobal('scrollTo', scrollTo);
+    const back = (persisted: boolean) =>
+      dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
+    back(false);
+    expect(scrollTo).not.toHaveBeenCalled();
+    back(true);
+    expect(scrollTo).toHaveBeenCalledWith({ top: 900, behavior: 'instant' });
   });
 
   it('al volver a la portada quita los resultados y su título', async () => {
@@ -314,8 +338,10 @@ describe('Finder', () => {
     start(async () => Response.json(toColumns(testBikes)));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
+    // Un lector de pantalla solo lee los cambios de un aviso que ya estaba.
+    const status = screen.getByRole('status');
     fireEvent.change(box, { target: { value: 'xyz' } });
-    expect(screen.getByText(/^No encuentro otra así/)).toBeTruthy();
+    expect(status.textContent).toMatch(/^No encuentro otra así/);
     fireEvent.change(box, { target: { value: 'honda' } });
     const offered = [...document.querySelectorAll('datalist option')].map(
       (option) => option.getAttribute('value'),

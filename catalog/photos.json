@@ -150,7 +150,7 @@
  "APRILIA/RST1000FUTURA": null,
  "APRILIA/RSV1000R": {
   "file": "aprilia-rsv1000r.webp",
-  "author": "Original uploader was Flone at it.wikipedia",
+  "author": "Flone",
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aprilia_RSV1000R_2007.jpg"
  },
@@ -594,7 +594,7 @@
  "BENELLI/TRK251": null,
  "BENELLI/TRK502": {
   "file": "benelli-trk502.webp",
-  "author": "Quelle: AVMOTO / Freisteller, Bildbearbeitung & Retusche von Auge=mit",
+  "author": "AVMOTO, retocada por Auge=mit",
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benelli_TRK_502_EICMA_2024_noBG.jpg"
  },
@@ -3453,7 +3453,7 @@
  },
  "HONDA/CBR600": {
   "file": "honda-cbr600.webp",
-  "author": "Szczepan1990 16:31, 29 September 2006 (UTC)",
+  "author": "Szczepan1990",
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CBR_600.JPG"
  },
@@ -3567,7 +3567,7 @@
  "HONDA/CMX250REBEL": null,
  "HONDA/CMX450REBEL": {
   "file": "honda-cmx450rebel.webp",
-  "author": "The original uploader was Cdamian at English Wikipedia .",
+  "author": "Cdamian",
   "license": "PDM-1.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda-cmx450rebel.jpg"
  },
@@ -3607,7 +3607,7 @@
  "HONDA/CRF250": null,
  "HONDA/CRF250L": {
   "file": "honda-crf250l.webp",
-  "author": "www.mgaylard.co.uk and thanks for looking",
+  "author": "www.mgaylard.co.uk",
   "license": "CC-BY-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:CRF250L_%E2%80%98Rhonda_the_Honda%E2%80%99.jpg"
  },
@@ -5467,7 +5467,7 @@
  },
  "KTM/125DUKE": {
   "file": "ktm-125duke.webp",
-  "author": "base of this picture is the file named above by Benutzer:Priwo",
+  "author": "Priwo",
   "license": "CC0-1.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM-Duke-125-01_amended_2022-12-01_(bearb_Sp).jpg"
  },
@@ -5706,7 +5706,7 @@
  },
  "KTM/990SUPERDUKE": {
   "file": "ktm-990superduke.webp",
-  "author": "This illustration was made by DaiFh . Please credit : DaiFh / Wikimedia Commons Feedback welcome on my french Wp account",
+  "author": "DaiFh / Wikimedia Commons",
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_990_Super_Duke.JPG"
  },
@@ -6620,7 +6620,7 @@
  },
  "MOTOGUZZI/V100MANDELLO": {
   "file": "motoguzzi-v100mandello.webp",
-  "author": "Benutzer HerzoGuzzi auf https://www.guzzisti.de/forum",
+  "author": "HerzoGuzzi, https://www.guzzisti.de/forum",
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V100_Mandello_2023_left.jpg"
  },
@@ -8009,7 +8009,7 @@
  },
  "SUZUKI/BURGMAN200": {
   "file": "suzuki-burgman200.webp",
-  "author": "Photographs by Radosław Drożdżewski (User:Zwiadowca21)",
+  "author": "Radosław Drożdżewski (Zwiadowca21)",
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leipzig_-_V%C3%B6lkerschlachtdenkmal_-_Suzuki_Burgman_UH_200_-_2019-05-15_13-16-34.jpg"
  },
@@ -9390,12 +9390,7 @@
   "license": "CC-BY-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Vespa_PX80E.jpg"
  },
- "VESPA/S125": {
-  "file": "vespa-s125.webp",
-  "author": "MotorideSA",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vespa_Sprint_S_125_i-get_2026.jpg"
- },
+ "VESPA/S125": null,
  "VESPA/SEIGIORNI": {
   "file": "vespa-seigiorni.webp",
   "author": "Corvettec6r",

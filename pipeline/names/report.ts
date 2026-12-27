@@ -8,7 +8,9 @@ import { readObservations } from '../observations.ts';
 import { canonicalBrand } from './brands.ts';
 import { resolveModel, withoutBrand } from './models.ts';
 
-const [brand = '', minimum = '5'] = process.argv.slice(2);
+const [name = '', minimum = '5'] = process.argv.slice(2);
+const brand = canonicalBrand(name);
+if (!brand) throw new Error(`No conozco la marca «${name}»`);
 
 interface Entry {
   units: number;

@@ -139,6 +139,32 @@ export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
     ? leaders(metric, bikes, tie)
     : [];
 
+/** "¿Cuál pesa más?": las cifras solo destacan a la que menos. */
+export function answerMost(text: string, bikes: IndexedBike[]): string[] {
+  const [, verb] =
+    /\b(?:cual|moto).* que mas (pesa|gasta|consume)/.exec(text) ?? [];
+  if (!verb || bikes.length < 2) return [];
+  const isWeight = verb === 'pesa';
+  const metric: Figure = {
+    spec: isWeight ? 'weightKg' : 'consumptionL100Km',
+    higherIsBetter: true,
+  };
+  const does = isWeight ? 'pesa' : 'gasta';
+  const names = shortNames(bikes);
+  if (bikes.some(({ fuel }) => isInapplicable(metric.spec, fuel))) return [];
+  if (bikes.some(({ specs }) => specs[metric.spec] === undefined))
+    return [`No puedo decirte cuál ${does} más: me falta el dato de alguna.`];
+  const [index, ...others] = winners(metric, bikes);
+  if (index === undefined)
+    return [
+      `${isWeight ? 'Pesan' : 'Gastan'} casi lo mismo: ${joinList(bikes.map((bike, position) => `${textOf(metric, bike)} ${names[position]}`))}.`,
+    ];
+  if (others.length) return [];
+  return [
+    `La que más ${does} es ${names[index]}, con ${textOf(metric, bikes[index])}.`,
+  ];
+}
+
 const NOT_APPLICABLE = 'No aplica';
 
 function buildRows(bikes: IndexedBike[]): Row[] {
@@ -167,11 +193,14 @@ function buildRows(bikes: IndexedBike[]): Row[] {
 
 /** Solo el modelo; con los años si se comparan dos generaciones del mismo. */
 function shortNames(bikes: IndexedBike[]): string[] {
-  return bikes.map((bike) =>
-    bikes.filter(({ model }) => model === bike.model).length > 1
-      ? `la ${fullName(bike)} de ${yearRange(bike)}`
-      : `la ${bike.model}`,
-  );
+  return bikes.map((bike) => {
+    const namesakes = bikes.filter(({ model }) => model === bike.model);
+    if (namesakes.length < 2) return `la ${bike.model}`;
+    const isSamePeriod = namesakes.some(
+      (one) => one !== bike && yearRange(one) === yearRange(bike),
+    );
+    return `la ${fullName(bike)} de ${isSamePeriod ? (formatSpec('displacementCc', bike.specs) ?? yearRange(bike)) : yearRange(bike)}`;
+  });
 }
 
 const capitalize = (text: string) =>
@@ -254,7 +283,9 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
     );
   });
   return [...owners].map(
-    ([gap, whose]) => `Sin datos de ${joinList(whose)}: ${gap}.`,
+    ([gap, whose]) =>
+      // La "EM1 e:" ya acaba en dos puntos.
+      `Sin datos de ${joinList(whose).replace(/:$/, '')}: ${gap}.`,
   );
 }
 

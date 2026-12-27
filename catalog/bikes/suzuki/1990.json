@@ -848,8 +848,7 @@
    "finalDrive": "chain",
    "powerKw": 112,
    "weightKg": 252,
-   "wheelbaseMm": 1480,
-   "topSpeedKmh": 228
+   "wheelbaseMm": 1480
   },
   "registrations": 482,
   "photo": {
@@ -1617,8 +1616,7 @@
    "powerKw": 63,
    "weightKg": 208,
    "seatHeightMm": 790,
-   "wheelbaseMm": 1470,
-   "topSpeedKmh": 158
+   "wheelbaseMm": 1470
   },
   "registrations": 166,
   "sources": [
@@ -2294,8 +2292,7 @@
    "dryWeightKg": 203,
    "seatHeightMm": 805,
    "wheelbaseMm": 1440,
-   "tankL": 21,
-   "topSpeedKmh": 228
+   "tankL": 21
   },
   "registrations": 478,
   "photo": {

@@ -237,7 +237,13 @@ const price = formatSpec('priceEur', bike.specs);
 <style>
   .pinned {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    /* El menú cabe entero sobre el blanco. */
+    grid-template-columns: minmax(0, 1.5fr) minmax(34rem, 1fr);
+
+    /* Firefox no reparte bien una rejilla entre hojas. */
+    @media print {
+      display: block;
+    }
   }
 
   /* La foto pasa por detrás de la cabecera. */
@@ -444,6 +450,9 @@ const price = formatSpec('priceEur', bike.specs);
     }
 
     dd {
+      /* La unidad no se separa de su cifra. */
+      flex-shrink: 0;
+      max-width: 60%;
       font-weight: 600;
       text-align: right;
     }
@@ -456,6 +465,7 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .sources li {
+    padding-bottom: 0.375rem;
     border-bottom: 1px solid var(--color-border);
   }
 

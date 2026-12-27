@@ -3,6 +3,7 @@ import {
   anyLicence,
   type Criterion,
   isElectric,
+  isMoped,
   isNoneOf,
   isNotBoth,
   isNotNamed,
@@ -317,6 +318,8 @@ const soften = (criterion: Criterion): Criterion => {
   };
 };
 
+const ABOUT_TYPE = new RegExp(`^${TYPE} que $`);
+
 /** "Naked, Ducati que ni me la enseñen": la duda es sobre Ducati, y tampoco se puede pedir. */
 const withSubject = (doubt: string, text: string) => {
   const [before = ''] = text.split(doubt);
@@ -324,7 +327,10 @@ const withSubject = (doubt: string, text: string) => {
     /(?<=[,;|] ?(?:(?:y|pero) )?)(?!(?:una?|algo|alguna|otra|y|pero|quiero|busco|que|para|con|de)\b)(?:[a-z\d-]+ ){1,3}$/.exec(
       before,
     ) ?? [];
-  return subject + doubt;
+  // "Scooter que no queme las piernas" sí la quiere.
+  const isWanted =
+    ABOUT_TYPE.test(subject) && !/^(?:ni|no (?:me|la|las))\b/.test(doubt);
+  return isWanted ? doubt : subject + doubt;
 };
 
 /**
@@ -397,6 +403,12 @@ const OR_ELECTRIC = (() => {
   );
 })();
 
+/** De menos a más: ciclomotores, 125 y A2. */
+const licenceRank = ({ label }: Criterion) =>
+  [/^Carnet (?:A1|de coche con más)/, /^Carnet A2/].findIndex((it) =>
+    it.test(label),
+  ) + 1;
+
 function readAll(
   text: string,
   reference: Reference | undefined,
@@ -463,16 +475,27 @@ function readAll(
   const licences = criteria.filter(
     ({ required, label }) => required && label.startsWith('Carnet'),
   );
-  const isLimitable = criteria.includes(limitable);
   const isStated = licences.some((it) => !isByAge(it));
+  // "Tengo el B y el A2" suma permisos: cuenta el que más deja llevar.
+  const best = Math.max(
+    isStated && criteria.includes(anyLicence) ? 2 : 0,
+    ...licences.filter((it) => isByAge(it) !== isStated).map(licenceRank),
+  );
+  const isLesser = (it: Criterion) =>
+    licences.includes(it) && licenceRank(it) < best;
+  const isLimitable = criteria.includes(limitable);
   const wanted = joinChoices(
     criteria.filter(
       (it) =>
         !(it.isVague && isExplained(it)) &&
-        !(it === anyLicence && licences.length) &&
+        !(it === anyLicence && licences.some((one) => !isLesser(one))) &&
+        // De las eléctricas no se sabe cuáles son ciclomotores: lo avisa el carnet AM.
+        !(it === isMoped && criteria.includes(isElectric)) &&
         // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
         !((it === usesA2 || it.label.startsWith('Carnet A2')) && isLimitable) &&
         !(isByAge(it) && isStated) &&
+        !isLesser(it) &&
+        !(it === isMoped && best > 0 && !/\bciclomotor/.test(text)) &&
         // "Con el A2, pero que no corra mucho".
         !(it === usesA2 && criteria.includes(calm)),
     ),

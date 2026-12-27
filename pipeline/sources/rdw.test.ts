@@ -83,10 +83,22 @@ describe('fetchYear', () => {
 
   it('conserva una moto sin datos de motor', async () => {
     mockFetch({
+      'm9d7-ebf2': () => Response.json([row, { ...row, kenteken: 'AA02' }]),
+      '8ys7-d773': () =>
+        Response.json([{ kenteken: 'AA02', nettomaximumvermogen: '70' }]),
+    });
+    expect(await fetchYear(2022)).toMatchObject([
+      { powerKw: 0 },
+      { powerKw: 70 },
+    ]);
+  });
+
+  it('falla si la tabla de motores llega vacía, en vez de guardar el año sin potencias', async () => {
+    mockFetch({
       'm9d7-ebf2': () => Response.json([row]),
       '8ys7-d773': () => Response.json([]),
     });
-    expect(await fetchYear(2022)).toMatchObject([{ powerKw: 0 }]);
+    await expect(fetchYear(2022)).rejects.toThrow('no da datos de motor');
   });
 
   it('falla si el año no cabe en una página, en vez de perder motos en silencio', async () => {

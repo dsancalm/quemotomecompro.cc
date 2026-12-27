@@ -461,7 +461,7 @@ describe('recomendar', () => {
   it('si el modelo existe pero no es de ese tipo, lo dice en vez de negar que exista', () => {
     const { candidates } = recommend('honda cb650r enduro');
     expect(candidates).toMatchObject([
-      { bike: { model: 'CB650R' }, misses: ['No cumple: Tipo: enduro'] },
+      { bike: { model: 'CB650R' }, misses: ['No cumple: Tipo (enduro)'] },
     ]);
   });
 
@@ -492,7 +492,7 @@ describe('recomendar', () => {
     const { candidates } = recommend('naked de menos de 5000 euros');
     const mt07 = candidates.find(({ bike }) => bike.model === 'MT-07');
     expect(mt07?.misses).toEqual([
-      'Sin dato: Precio de tarifa en Países Bajos: menos de 5000 €',
+      'Sin dato: Precio de tarifa en Países Bajos (menos de 5000 €)',
     ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
       'Me faltan datos para valorar «Precio bajo»',

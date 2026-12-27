@@ -36,7 +36,7 @@ const biggest = brands
 
 <Base
   title="¿Qué moto me compro?"
-  description="Encuentra tu moto entre las que se han vendido de 1990 a 2026 o compara hasta cuatro."
+  description="Encuentra tu moto entre las que se han vendido desde 1990 o compara hasta cuatro."
 >
   <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
   <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
@@ -101,7 +101,7 @@ const biggest = brands
       var(--tone)
     );
 
-    h1 {
+    > h1 {
       align-self: end;
       padding: 1rem 0 1.25rem var(--gutter);
       font-size: clamp(2.75rem, 5.6vw, 5.5rem);
@@ -123,7 +123,7 @@ const biggest = brands
       grid-template-rows: none;
       min-height: 0;
 
-      h1 {
+      > h1 {
         padding: 1.25rem var(--gutter) 0.875rem;
       }
 

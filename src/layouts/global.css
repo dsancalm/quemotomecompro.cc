@@ -189,8 +189,8 @@
     box-shadow: 0 0 0 2px var(--color-background);
   }
 
-  /* «Saltar al contenido» enfoca la página entera: el marco no señalaría nada. */
-  main:focus-visible {
+  /* «Saltar al contenido» y «Tipos» enfocan la zona entera: el marco no señalaría nada. */
+  :is(main, #tipos):focus-visible {
     outline: none;
     box-shadow: none;
   }
@@ -867,8 +867,24 @@
 
 /* En papel, la barra taparía el final de cada hoja, y lo que entra al desplazarse saldría a medio camino. */
 @media print {
-  .tray {
-    display: none;
+  .tray,
+  .controls,
+  .adder,
+  .switch,
+  .compare,
+  button {
+    /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */
+    display: none !important;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .card,
+  tr {
+    break-inside: avoid;
   }
 
   .shot,

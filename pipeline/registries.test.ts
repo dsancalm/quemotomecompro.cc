@@ -36,7 +36,7 @@ const network = {
   'matriculaciones-automoviles-mensual': () =>
     new Response('"https://x.es/export_mensual_mat_199106.zip"'),
   'm9d7-ebf2': () => Response.json([row]),
-  '8ys7-d773': () => Response.json([]),
+  '8ys7-d773': () => Response.json([{ kenteken: row.kenteken }]),
 };
 
 function closedYear(year: number) {
@@ -69,6 +69,19 @@ describe('updateRegistries', () => {
       '403',
     );
     expect(existsSync(join(dir, 'rdw/1991.tsv'))).toBe(true);
+  });
+
+  it('un año roto de la RDW no deja sin guardar los siguientes', async () => {
+    const answers = [Response.json([row]), new Response('', { status: 400 })];
+    mockFetch({
+      ...network,
+      'm9d7-ebf2': () => answers.shift() ?? Response.json([row]),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1992 })).rejects.toThrow(
+      '1991: ',
+    );
+    expect(existsSync(join(dir, 'rdw/1991.tsv'))).toBe(false);
+    expect(existsSync(join(dir, 'rdw/1992.tsv'))).toBe(true);
   });
 
   it('completa un año cerrado que falta', async () => {
@@ -143,6 +156,23 @@ describe('updateRegistries', () => {
     ]);
     const asked = fetch.mock.calls.map(([url]) => String(url));
     expect(asked.filter((url) => url.includes('202701'))).toEqual([]);
+  });
+
+  it('un mes de la DGT con el ZIP cortado no impide guardar los siguientes, y se nota', async () => {
+    const zip = zipOf(dgtLine());
+    mockFetch({
+      ...network,
+      'matriculaciones-automoviles-mensual': () =>
+        new Response(
+          '"https://x.es/export_mensual_mat_202612.zip" "https://x.es/export_mensual_mat_202701.zip"',
+        ),
+      '202612.zip': () => new Response(new Uint8Array(zip.subarray(0, -20))),
+      '202701.zip': () => new Response(new Uint8Array(zip)),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1991 })).rejects.toThrow(
+      '2026-12',
+    );
+    expect(readdirSync(join(dir, 'dgt'))).toEqual(['2027-01.tsv']);
   });
 
   // Pedirlo otra vez contaría dos veces sus motos.

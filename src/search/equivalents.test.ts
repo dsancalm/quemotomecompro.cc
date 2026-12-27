@@ -108,6 +108,76 @@ const GROUPS = [
     'naked, prefiero que sea ligera a que sea potente',
     'naked, me importa mas que sea ligera que que sea potente',
   ],
+  // El límite que se rechaza vale para todo lo que se rechaza con él.
+  [
+    'ni custom ni scooter, hasta 200 kg',
+    'no quiero scooter ni custom de mas de 200 kg',
+    'no quiero una custom ni una scooter de mas de 200 kg',
+    'no quiero custom, scooter ni nada de mas de 200 kg',
+    'todo menos scooter y custom de mas de 200 kg',
+  ],
+  [
+    'que no sea honda ni yamaha, hasta 10000 euros',
+    'no quiero una honda ni una yamaha de mas de 10000 euros',
+  ],
+  ['ni trail ni naked, desde 70 cv', 'ni trail ni naked de menos de 70 cv'],
+  [
+    'no quiero trail de mas de 200 kg',
+    'no me interesan las trail de mas de 200 kg',
+    'no me convence una trail de mas de 200 kg',
+  ],
+  ['que no tenga mas de 10 años', 'que no sea mas vieja de 10 años'],
+  // Quien va detrás no necesita llegar al suelo.
+  [
+    'llevar pasajero',
+    'mi mujer mide 1,60 y va detras',
+    'mi pareja mide 1.58 y viene detras',
+    'mi novia se monta detras',
+  ],
+  ['viajar con mi mujer detras', 'viajar y mi mujer detras'],
+  [
+    'campo y carretera',
+    '80 carretera 20 campo',
+    '90 asfalto 10 campo',
+    '50 50 campo y carretera',
+  ],
+  ['trail 650', 'trai 650'],
+  // Con el del coche, una 125 pide tres años de carnet.
+  [
+    'carnet de coche de hace 2 años',
+    'carnet de coche con menos de 3 años',
+    'llevo 2 años con el b',
+    'tengo carnet de coche desde 2025',
+    'saque el b el año pasado',
+    'tengo 18 años y el b',
+  ],
+  [
+    'scooter, carnet de coche',
+    'scooter, llevo 20 años con el b',
+    'scooter, carnet de coche desde 2015',
+  ],
+  ['scooter, carnet am', 'scooter para mi hija con el am'],
+  // La edad es de la moto, no de quien conduce.
+  [
+    'z900 de 2011',
+    'z900 de 15 años',
+    'una z900 de 15 años',
+    'busco una z900 de 15 años',
+  ],
+  ['r1 de 2006', 'r1 de 20 años'],
+  [
+    'tengo una z900 y quiero una trail',
+    'tengo una hornet de 16 años y quiero una trail',
+    'tengo una vespa de 12 años y quiero una trail',
+  ],
+  ['una z900', 'una z900 con 3 años de permiso'],
+  [
+    'para mi hijo de 9 años, de cross',
+    'para mi hijo de 9, de cross',
+    'mi hijo tiene 9 y quiere una de cross',
+  ],
+  ['llevar pasajero, naked', 'naked para llevar a mi hijo de 8 años detras'],
+  ['naked', 'tengo una hija de 9 que quiere venir detras, naked'],
   // El carnet.
   [
     'naked, tengo el carnet a2',
@@ -351,6 +421,284 @@ const GROUPS = [
   ['carnet a2, naked', 'a2 desde 2024, naked'],
   ['moto de cross', 'moto de cross para mi hijo de 15 años'],
   ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
+  // Quien va detrás no conduce.
+  ['viajar con mi hijo, trail', 'viajar con mi hijo de 9, trail'],
+  // Con varios carnets manda el que más deja llevar.
+  [
+    'naked, carnet a2',
+    'tengo 19 años y el b y el a2, naked',
+    'llevo 2 años con el b y tengo el a2, naked',
+    'tengo el a2 y en un año me saco el a, naked',
+    'carnet a2 desde mayo de 2022, naked',
+  ],
+  ['naked, carnet a', 'tengo el b y el a, naked'],
+  ['naked, carnet a1', 'tengo el a1 y en dos años el a2, naked'],
+  ['naked', 'hace 2 años que tengo coche y me aburre, quiero una naked'],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'acabo de sacarme el b, scooter 125',
+    'me he sacado el carnet de coche este mes, scooter 125',
+    'mi hija de 19 años tiene el b, scooter 125',
+  ],
+  ['scooter 125, carnet de coche', 'el b de hace 4 años, scooter 125'],
+  [
+    'scooter 125, carnet de coche',
+    'llevo más de 20 años con el carnet de coche, scooter 125',
+    'mi mujer lleva 19 años con el b, scooter 125',
+    'mi carnet de coche es de 2008, scooter 125',
+  ],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'aun no tengo 3 años de carnet b, scooter 125',
+  ],
+  [
+    'naked, carnet a2',
+    'tuve el a1 y luego me saque el a2, naked',
+    'no tengo el a1 pero en un año tendre el a2, naked',
+  ],
+  // Límites escritos como rechazo.
+  [
+    'que no sea scooter, hasta 200 kg',
+    'no quiero ninguna scooter de mas de 200 kg',
+    'fuera scooters y todo lo que pese mas de 200 kg',
+  ],
+  [
+    'que no sea scooter, hasta 200 kg',
+    'no quiero ni las scooter ni las de mas de 200 kg',
+    'no quiero scooter o moto de mas de 200 kg',
+  ],
+  [
+    'que no sea custom ni scooter, hasta 200 kg',
+    'no quiero custom ni scooter que pesen mas de 200',
+  ],
+  // El «no» es de otra cosa.
+  [
+    'naked de menos de 250 kg, no soy alto',
+    'no soy alto y una naked de menos de 250 kg la manejo',
+  ],
+  [
+    'que no sea custom, menos de 9000 euros',
+    'nada de custom y lo que cueste menos de 9000 me vale',
+  ],
+  ['naked, hasta 100 cv', 'nada con mas de 100cv, naked'],
+  ['naked, desde 60 cv', 'nada con menos de 60cv, naked'],
+  [
+    'naked de menos de 10 años',
+    'nada de mas de 10 años, naked',
+    'nada con mas de 10 años, naked',
+  ],
+  ['hasta 5000 euros, naked', 'mi mujer no me deja gastar mas de 5000, naked'],
+  // El límite no es del «no» de antes.
+  [
+    'naked de más de 100 cv, que no sea honda ni yamaha',
+    'naked que no sea honda ni yamaha con más de 100 cv',
+    'naked que no sea honda ni yamaha de más de 100 cv',
+    'naked, no quiero honda ni yamaha con más de 100 cv',
+  ],
+  ['más de 70 cv', 'no llevo pasajero ni maletas con más de 70 cv'],
+  [
+    'naked o trail de más de 70 cv',
+    'no soy experto, naked o trail de más de 70 cv',
+  ],
+  // Nadie rechaza una moto por gastar o pesar poco.
+  [
+    'que gaste menos de 5 litros, que no sea scooter ni custom',
+    'que no sea scooter ni custom que gaste menos de 5 litros',
+    'no quiero scooter ni custom de menos de 5 litros',
+  ],
+  [
+    'menos de 200 kg, que no sea scooter ni custom',
+    'no quiero scooter ni custom que pese menos de 200',
+  ],
+  [
+    'más de 100 cv, que no sea scooter ni custom',
+    'que no sea scooter ni custom de más de 100 cv',
+    'no me gustan las scooter ni las custom más de 100 cv',
+  ],
+  [
+    'que no sea honda, naked o trail de más de 70 cv',
+    'no quiero honda, naked o trail de más de 70 cv',
+  ],
+  ['más de 500 cc', 'no hago autopista ni viajes de más de 500 cc'],
+  ['trail por campo', 'trail para fuera del asfalto'],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'scooter 125, tengo desde hace 2 años el carnet b',
+    'scooter 125, tengo 20 años y el b',
+    'scooter 125, tengo 19 años y el b',
+  ],
+  // Lo que se rechaza por viejo, pesado o caro es un máximo, se diga como se diga.
+  [
+    'naked de menos de 10 años',
+    'naked, no quiero nada con más de 10 años',
+    'naked, no quiero nada de más de 10 años',
+  ],
+  [
+    'naked de hasta 200 kg',
+    'naked, no quiero ninguna que pese más de 200 kg',
+    'naked y todo lo que pese más de 200 kg me asusta',
+  ],
+  // Nadie rechaza una moto por barata: es el precio que se busca.
+  [
+    'que no sea scooter ni custom, de menos de 5000 euros',
+    'que no sea scooter ni custom de menos de 5000 euros',
+  ],
+  [
+    'tengo el a2, no quiero custom, hasta 200 kg',
+    'tengo el a2, no quiero custom ni ninguna de más de 200 kg',
+  ],
+  // El carnet que cuenta es el último.
+  [
+    'naked, tengo el carnet a',
+    'llevo dos años con el a2 y me acabo de sacar el a, naked',
+    'me saqué el a2 en 2020 y ahora tengo el a, naked',
+  ],
+  // Lo que se cuenta entre la moto de ahora y la que se busca también vale.
+  [
+    'naked, tengo el a2',
+    'mi moto es de 2012 y tengo el a2, quiero una naked',
+    'tengo una moto de 125 cc y me he sacado el a2 y quiero una naked',
+  ],
+  [
+    'naked, soy bajita',
+    'tengo una moto de 125 cc y soy bajita, quiero una naked',
+  ],
+  ['maxitrail para viajar', 'big trail para viajar'],
+  [
+    'naked de hasta 6000 euros',
+    'naked, lo que pase de 6000 euros descartado',
+    'naked y lo que cueste más de 6000 euros ni mirarlo',
+  ],
+  [
+    'no quiero ninguna que pese más de 200 kg ni que cueste más de 6000 euros',
+    'no quiero ninguna que pese más de 200 kg o cueste más de 6000 euros',
+  ],
+  // La edad de una moto usada no es la de quien la lleva.
+  [
+    `vespa 125 de ${new Date().getFullYear() - 19}, tengo el b`,
+    'vespa 125 de 19 años, tengo el b',
+  ],
+  ['moto de más de 600 cc', 'mi moto es de 600 y quiero algo más grande'],
+  ['naked que vibre poco', 'naked que no me vibre a 120'],
+  [
+    'yo mido 1,80 y mi novia 1,60, naked',
+    'yo 180 y mi novia 160, naked',
+    'yo mido 1,80 y ella 1,60, naked',
+  ],
+  [
+    'que no sea scooter, de hasta 9000 euros',
+    'no quiero scooter y lo que pase de 9000 euros tampoco',
+  ],
+  [
+    'no quiero una moto pesada ni de más de 8000 euros',
+    'no quiero una moto pesada o de más de 8000 euros',
+  ],
+  ['tengo el a1', 'el am no me sirve, tengo el a1'],
+  ['naked de hasta 3000 euros', '3000 max, naked'],
+  ['naked de más de 200 km/h', 'naked de más de 200 de punta'],
+  ['naked, tengo el a2', 'naked, tengo el a dos'],
+  ['naked de hasta 6500 euros', 'naked, hasta 6 mil 500'],
+  // Con el B de hace menos de tres años no se puede llevar una 125.
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'scooter 125, llevo el b 2 años',
+    `scooter 125, el b desde mayo de ${new Date().getFullYear() - 1}`,
+    'tengo una moto de 50 cc y tengo el b desde hace 2 años, quiero una scooter 125',
+  ],
+  // La moto de ahora no es la que se busca.
+  ['naked', 'mi moto es de 2012, quiero una naked'],
+  ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
+  [
+    'más de 40 cv',
+    'tengo una moto de 125 cc con 15 cv y quiero una con más de 40 cv',
+  ],
+  [
+    'menos de 170 kg',
+    'tengo una moto de 300 cc que pesa 200 kg y quiero una de menos de 170 kg',
+  ],
+  [
+    'trail',
+    'tengo una moto de 125 cc tipo scooter y quiero una trail',
+    'tengo una moto de 500 cc de 2010 con 50 cv y quiero una trail',
+    'tengo una moto de 125 cc honda y quiero una trail',
+    'tengo una moto de 125 cc que compré en 2015 y quiero una trail',
+    'tengo una moto de 125 cc desde 2020, quiero una trail',
+  ],
+  [
+    'naked, tengo el a2',
+    'tengo una moto de 125 cc con 15 cv y tengo el a2 y quiero una naked',
+  ],
+  // Lo de otra persona no es de la moto de ahora.
+  [
+    'scooter, para mi hija de 16 años',
+    'tengo una moto de 125 cc y mi hija tiene 16 años y necesito una scooter',
+  ],
+  // El año no siempre es el del carnet, ni la edad la de quien conduce.
+  [
+    'scooter 125, tengo el b',
+    'scooter 125 con el carnet b en 2026',
+    'scooter 125, 20 años con el carnet de coche',
+  ],
+  ['z900, tengo el b', 'z900 con 20 años y tengo el b'],
+  [
+    'scooter, llevo 1 año con el carnet de coche',
+    `carnet b de ${new Date().getFullYear() - 1}, scooter`,
+  ],
+  // El carnet que aún no se tiene no cuenta, salvo que la moto sea para entonces.
+  [
+    'naked, tengo el a1',
+    'tengo el a1 pero me voy a sacar el a2, naked',
+    'tengo el a1, el año que viene me saco el a2, naked',
+    'tengo el a1 hasta que me saque el a2, naked',
+    'con el a1 ahora y el a2 en un año, naked',
+  ],
+  [
+    'scooter, tengo el b',
+    'tengo el b y me saco el a2 en verano, scooter',
+    'me voy a sacar el a2, ahora tengo el b, scooter',
+  ],
+  [
+    'naked, tengo el a2',
+    'tengo el a1 y ya me saqué el a2, naked',
+    'tengo el b y me voy a sacar el a2, una naked para cuando lo tenga',
+    'acabo de sacarme el b y me voy a sacar el a2, naked',
+  ],
+  [
+    'naked de 500, tengo el a2',
+    'tengo el b y me voy a sacar el a2, naked de 500',
+  ],
+  [
+    'trail',
+    'hago 7 mil 500 kms al año, trail',
+    'corta a 11 mil 500 vueltas, trail',
+    'corta a 11 mil revoluciones, trail',
+  ],
+  ['naked de 2020 y 15000 km', 'naked de 2020 y 15000 kilometros'],
+  ['custom de 1800 cc', 'custom de 1 mil 800'],
+  ['trail', 'trail para salir de asfalto'],
+  [
+    'trail con asiento bajo, de menos de 10 años',
+    'trail de asiento bajo, que no tenga más de 10 años',
+  ],
+  [
+    'hasta 6 litros a los 100, que gaste poco',
+    'mi moto gasta 6 litros y quiero una que gaste menos',
+  ],
+  ['ligera', 'mi moto pesa 250 kg y quiero una mas ligera'],
+  ['trail hasta 7500 euros', "7'5k trail"],
+  ['naked, mido 1,70', "1'70 de altura, naked"],
+  ['naked hasta 6500 euros', 'naked de 6mil quinientos'],
+  ['scooter hasta 3500 euros', '3 mil 500 como mucho, scooter'],
+  ['scooter entre 2000 y 3000 euros', 'scooter de 2000 a 3000'],
+  ['naked de los años 2000 a 2010', 'naked de 2000 a 2010'],
+  ['trail de entre 2 y 3 años', 'trail de 2 o 3 años'],
+  // La estatura de quien va detrás no cuenta para el asiento.
+  [
+    'trail con mi mujer detras',
+    'mi mujer, que mide 1,60, va detras, trail',
+    'llevo detras a mi mujer que mide 1,60, trail',
+  ],
+  ['que no sea harley, custom', 'custom que no sea harley porque son caras'],
 ];
 
 describe('lo mismo dicho de otra forma', () => {
@@ -469,6 +817,27 @@ describe('lo que se pide no se lee al revés', () => {
     expect(
       recommend('kawasaki vulcan 900', bikes).candidates[0]?.bike.model,
     ).toBe('VN900');
+  });
+
+  it.each([
+    ['tengo el a2, naked que no canse', 'Tipo: naked'],
+    ['paso calor, scooter que no caliente las piernas', 'Tipo: scooter'],
+  ])('en «%s» solo duda de lo que no entiende', (query, type) => {
+    const { criteria, summary } = recommend(query);
+    expect(criteria).toContain(type);
+    expect(summary.join()).toContain('no he entendido «no ca');
+  });
+
+  it('no dice que falten ciclomotores eléctricos: le falta su velocidad', () => {
+    const catalog = [
+      like('Honda', 'EM1', {
+        fuel: 'electric',
+        category: 'scooter',
+        specs: { weightKg: 95 },
+      }),
+    ];
+    const { candidates } = recommend('ciclomotor electrico', catalog);
+    expect(candidates).toHaveLength(1);
   });
 
   it('una GS a cambio de otra no es la GS Adventure', () => {

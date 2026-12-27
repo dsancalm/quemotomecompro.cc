@@ -99,6 +99,7 @@ export function normalize(text: string): string {
       )
       .replace(/\bc\. ?v\b\.?/g, 'cv')
       .replace(/(\d)'(?=\d{3}\b)/g, '$1')
+      .replace(/(?<=\d)'(?=\d\d?(?!\d))/g, ',')
       .replace(YEAR_IN_WORDS, (_, words = '') => `${2000 + toNumber(words)}`)
       .replace(
         /(?<=\b(?:del|el|al|ano|(?:posterior|anterior|antes|despues) (?:a|de)) )(?:dos|2) mil\b(?! ?(?:euros|€|cc|\d|(?:cien|dos|tres|cuatro|quini|seis|sete|ocho|nove)[a-z]*t[eo]s?\b))/g,
@@ -117,7 +118,11 @@ export function normalize(text: string): string {
         (_, metres, rest) => `${metres === 'un' ? 1 : metres}.${rest} m`,
       )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
-      .replace(/\b(\d+) mil (?=[1-9][05]0\b(?! ?c))/g, '$1')
+      .replace(
+        /\b((?<!\b(?:rocket|triumph|custom de) )2|[3-9]|\d\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|vueltas|revoluciones|kms?|kilometros?|€|euros|eur|pavos|\d)\b| ?€)/g,
+        '$1$2 euros',
+      )
+      .replace(/\b(\d+) ?mil (?=[1-9][05]0\b(?! ?c[cv]\b))/g, '$1')
       .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b|9\d\d\b)/g, '1')
       .replace(/(?<!\d ?)\bmil(?= ?(?:€|euros|cc))/g, '1000')
       .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
@@ -134,7 +139,7 @@ export function normalize(text: string): string {
         Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
       )
       .replace(
-        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|\d))/g,
+        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|vueltas|revoluciones|\d))/g,
         (_, thousands) => `${thousands * 1000} euros`,
       )
       .replace(

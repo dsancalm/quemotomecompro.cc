@@ -45,7 +45,7 @@ const datedByBike =
         findBrands(word, catalog).length > 0 ||
         isModelWord(word, catalog));
     return text.replace(
-      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
+      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|(?<=[a-z] ?(?!125)\d{3,4}[a-z]* )de|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
       (all, link, age: string, at: number) => {
         const before = text
           .slice(0, at)
@@ -74,7 +74,7 @@ const datedByBike =
           /\bpara(?: [a-z]+){1,2},?$|\b(?:hij|nin|niet|sobrin|herman|chic|cri|nen|novi|prim|amig)[oa]s?(?: [a-z]+)?,?$/.test(
             before,
           );
-        return isBike && !isSomeone && before.length > 2
+        return isBike && !isSomeone && before.length > 1
           ? madeAgo(before, age)
           : all;
       },
@@ -91,7 +91,7 @@ const datedByAge = (text: string) =>
       (_, a, b) => `entre ${THIS_YEAR - b} y ${THIS_YEAR - a}`,
     )
     .replace(
-      /\b(mas|menos) de (\d\d?)(?: anos)? y (mas|menos) de (\d\d?)(?: anos)?\b(?<=anos.*)/g,
+      /\b(mas|menos) de (\d\d?)(?: anos)? y (mas|menos) de (\d\d?)(?: anos)?\b(?<=anos.*)(?! ?(?:cv|cc|kw|kg|nm|l\b|litros|mil\b|caballos|kilos|€|euros))/g,
       'tenga $1 de $2 anos y tenga $3 de $4 anos',
     )
     .replace(
@@ -110,10 +110,15 @@ const datedByAge = (text: string) =>
       /(?<!\bpara (?:alguien|un[oa]?|quien|gente|mi (?!que\b))\b[^,.;|]*)\bno tenga (\d\d?) anos\b(?! (?:de|con|sin)\b)/g,
       (_, age) => `| desde ${THIS_YEAR - age}`,
     )
+    // "Que no sea más vieja de 10 años".
+    .replace(
+      /\b(?:no|ni) (?:sea )?mas (?:viej|antigu)[ao]s? (?:de|que) (\d\d?) anos\b/g,
+      (_, age) => `| desde ${THIS_YEAR - age}`,
+    )
     // "Una naked de 10 años".
     .replace(
       new RegExp(
-        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\\b)`,
+        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|(?:amig|vecin|alumn|companer|cunad)[oa])\\b)(?:[a-z]+(?:[ -]?\\d+[a-z]*)?|\\d{3,4}[a-z]*))? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|permiso|licencia|experiencia|garantia|conduciendo|montando)\\b)`,
         'g',
       ),
       'de hace $1 anos',
@@ -148,6 +153,14 @@ const readChildAge = (words: string, at: number, text: string) => {
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
+    // "Para mi hijo de 9" y "mi nieto tiene 9 y quiere una": en "ir con mi hijo de 9" va detrás.
+    .replace(
+      new RegExp(
+        `\\b(?:para (?:mi|un|una|el|la) ${CHILD}(?: (?:pequen[oa]|median[oa]|mayor|menor))? de (?:[4-9]|1[0-4])(?= *(?:$|[,.;|]|(?:y|que)\\b))|${CHILD} (?:tiene|cumple) (?:[4-9]|1[0-4])(?=,? (?:y )?quiere una?\\b))(?!.*\\b(?:detras|atras|paquete)\\b)`,
+        'g',
+      ),
+      '$& anos',
+    )
     .replace(
       new RegExp(
         `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin|conduciendo|montando|llevando)\\b)`,
@@ -223,7 +236,7 @@ const spellOutDisplacement = (text: string) =>
       (_, litres) => `${litres * 1000} cc`,
     )
     .replace(
-      /(?<!\b(?:no|sin|ni|nada|ningun[oa]?|odio)\b[^|,.;]*)\b(?:maxi ?(?:trail|scooter)|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
+      /(?<!\b(?:no|sin|ni|nada|ningun[oa]?|odio)\b[^|,.;]*)\b(?:maxi ?(?:trail|scooter)|big ?trail|(?:trail|scooter) (?:grande|gord[ao]))s?\b/g,
       (words) =>
         words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )

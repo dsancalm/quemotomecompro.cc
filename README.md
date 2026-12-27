@@ -8,7 +8,7 @@
 
 # quemotomecompro.cc
 
-Encuentra la moto que te encaja entre los modelos de 1990 a 2026, o compara hasta cuatro.
+Encuentra la moto que te encaja entre los modelos vendidos desde 1990, o compara hasta cuatro.
 
 [![CI](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml)
 
@@ -47,7 +47,7 @@ Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa ma
 - **Lo publicado se conserva** aunque una fuente deje de darlo. Para retirar lo que ya no sale: `node pipeline/build.ts --allow-removals`.
 - **Cada moto mantiene su dirección**, salvo que los datos nuevos la unan a otra generación. Las que cita la portada, siempre.
 - **Para volver a pedir un mes o un año**, borra su fichero de `catalog/observations/`.
-- **Los nombres comerciales** («WW125A» es la «PCX125») salen de las reglas de `pipeline/names/`. `node pipeline/names/report.ts <marca>` mide cuántas matriculaciones reconocen.
+- **Los nombres comerciales** («WW125A» es la «PCX125») salen de las reglas de `pipeline/names/`. `node pipeline/names/report.ts <marca>` enseña cuáles reconocen y cuáles no.
 
 Cada generación lleva una foto fechada en sus años si Commons la tiene; si no, la del modelo. Antes de publicar una foto nueva:
 
