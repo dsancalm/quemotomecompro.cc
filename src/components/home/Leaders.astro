@@ -1,0 +1,169 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import BikeCard from '~/components/BikeCard';
+import type { typeShortcuts } from '~/home/shortcuts';
+
+interface Props {
+  types: ReturnType<typeof typeShortcuts>;
+}
+
+const base = import.meta.env.BASE_URL;
+// Sin filas a medias.
+const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
+---
+
+<section class="leaders" aria-labelledby="leaders">
+  <div class="heading">
+    <h2 id="leaders">Las más matriculadas de cada tipo</h2>
+    <p>Sumando todas las generaciones de cada modelo, en España y Países Bajos</p>
+  </div>
+  <fieldset>
+    <legend class="sr-only">Tipo de moto</legend>
+    {
+      types.map(({ type, title }, index) => (
+        <label class="pick">
+          <input type="radio" name="type" value={type} checked={index === 0}>
+          <span>{title}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+  <div class="panels">
+    {
+      types.map(({ type, title, query, total, bikes }) => (
+      <div class="panel" data-type={type}>
+        <ol class="cards four arriving" aria-label={title}>
+          {bikes.map((bike) => (
+            <BikeCard {bike} baseUrl={base}>
+              <p class="seen">{formatNumber(bike.registrations)} matriculadas</p>
+            </BikeCard>
+          ))}
+        </ol>
+        <p class="more">
+          <a href={`${base}?${new URLSearchParams({ q: query })}`} class="solid">Buscar entre las {formatNumber(total)}</a>
+        </p>
+      </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  // Sin JavaScript se ven todos los tipos, uno debajo de otro.
+  const section = document.querySelector<HTMLElement>('.leaders');
+  const panels = [...(section?.querySelectorAll<HTMLElement>('.panel') ?? [])];
+  const MOST_WAIT_MS = 400;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let asked: HTMLElement | undefined;
+  let shown: HTMLElement | undefined;
+
+  async function show() {
+    const type = section?.querySelector<HTMLInputElement>('input:checked')?.value;
+    const next = panels.find((panel) => panel.dataset.type === type);
+    asked = next;
+    if (!next || next === shown) return;
+    const isCalm = calm.matches;
+    if (shown && !isCalm) {
+      // El tipo anterior se queda debajo hasta que el nuevo lo tapa, ya con sus motos.
+      const photos = [...next.querySelectorAll('img')];
+      for (const photo of photos) photo.loading = 'eager';
+      await Promise.race([
+        Promise.allSettled(photos.map((photo) => photo.decode())),
+        new Promise((resolve) => setTimeout(resolve, MOST_WAIT_MS)),
+      ]);
+      if (asked !== next) return;
+    }
+    const before = shown;
+    shown = next;
+    // Para abrirse por él al recargar o volver de una ficha.
+    history.replaceState({ ...history.state, type: next.dataset.type }, '');
+    for (const panel of panels) {
+      panel.hidden = panel !== next && (isCalm || panel !== before);
+      panel.inert = panel !== next;
+      panel.classList.toggle('over', panel === next);
+    }
+    if (!before || isCalm) return;
+    const timing = { duration: 600, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' };
+    next.querySelectorAll('.shot').forEach((shot, index) => {
+      shot.animate(
+        { translate: ['60% 0', '0 0'] },
+        { ...timing, delay: index * 50, fill: 'backwards' },
+      );
+    });
+    await next.animate(
+      {
+        clipPath: ['inset(0 0 0 100%)', 'inset(0)'],
+      },
+      timing,
+    ).finished;
+    if (shown === next) before.hidden = true;
+  }
+  section?.addEventListener('change', ({ target }) => {
+    (target as Element).parentElement?.scrollIntoView({
+      behavior: calm.matches ? 'instant' : 'smooth',
+      block: 'nearest',
+      inline: 'center',
+    });
+    show();
+  });
+  // Al volver de una ficha se abre por su tipo: el navegador lo recupera más tarde, y barría desde el primero.
+  const chosen = section?.querySelector<HTMLInputElement>(`input[value="${history.state?.type}"]`);
+  if (chosen) chosen.checked = true;
+  show();
+  addEventListener('pageshow', show);
+</script>
+
+<style>
+  .leaders {
+    overflow-x: clip;
+  }
+
+  fieldset {
+    display: flex;
+    min-width: 0;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px var(--gutter);
+    scrollbar-width: none;
+  }
+
+  label {
+    flex: 1 0 auto;
+  }
+
+  /* Con JavaScript, todos en el mismo sitio. */
+  @media (scripting: enabled) {
+    .panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .panel {
+      grid-area: 1 / 1;
+    }
+
+    .over {
+      z-index: 1;
+    }
+
+    /* Hasta que arranca, para no pedir las fotos de todos los tipos. */
+    .panels:not(:has(.over)) .panel:not(:first-child) {
+      display: none;
+    }
+  }
+
+  .panel {
+    padding-top: 1rem;
+    background: var(--color-background);
+  }
+
+  .seen {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .more {
+    padding: 1.75rem var(--gutter) 0;
+  }
+</style>

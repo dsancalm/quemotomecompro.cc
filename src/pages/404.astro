@@ -1,10 +1,56 @@
 ---
 import Base from '~/layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base title="Página no encontrada" description="Esta página no existe.">
-  <h1 class="text-4xl font-bold">Esta página no existe</h1>
-  <p class="mt-4">
-    <a href={import.meta.env.BASE_URL} class="underline">Volver al buscador</a>
-  </p>
+  <section class="lost">
+    <div class="words">
+      <h1>Aquí no hay ninguna moto</h1>
+      <p>
+        La página no existe. Puede que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
+      </p>
+      <p>
+        <a href={base} class="solid">Volver al buscador</a>
+        <a href={`${base}marcas/`} class="link">Ver las marcas</a>
+      </p>
+    </div>
+    <div class="tile tone-drawing">
+      <span class="shot"><img src={`${base}illustrations/covered.svg`} alt=""></span>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4rem);
+    overflow: clip;
+  }
+
+  .words {
+    padding: clamp(1.5rem, 6vh, 4rem) var(--gutter) 1rem;
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+      max-width: 36em;
+      margin-top: 1.25rem;
+      font-size: 1.1875rem;
+    }
+  }
+
+  .tile {
+    flex: 1;
+    min-height: 16rem;
+    aspect-ratio: auto;
+  }
+</style>

@@ -1,0 +1,56 @@
+/**
+ * Motos escogidas a mano para la portada y el índice de marcas. Si la actualización mensual cambia un
+ * `id`, el test avisa y basta con poner aquí el nuevo.
+ */
+
+/** La que recibe en la portada. */
+export const COVER = 'suzuki-sv650-1999';
+
+/** Una por época, para el paseo de 1990 a hoy. */
+export const WALK = [
+  'honda-xl600v-transalp-1990',
+  'honda-cb-seven-fifty-1992',
+  'kawasaki-ninja-zx-6r-1995',
+  'yamaha-yzf-r1-1998',
+  'triumph-speed-triple-2002',
+  'ducati-desmosedici-rr-2008',
+  'ktm-390-duke-2013',
+  'royal-enfield-interceptor-650-2019',
+  'bmw-r-1300-gs-2023',
+  'yamaha-yzf-r9-2025',
+];
+
+/** La cara de cada tipo: de lado, para que se distinga. Los que faltan enseñan la más vista. */
+export const TYPE_FACES = [
+  'kawasaki-z750-2004',
+  'honda-sh125i-2013',
+  'bmw-f-750-gs-2018',
+  'honda-cbr500r-2013',
+  'yamaha-xvs1100-drag-star-1999',
+  'kawasaki-z1000sx-2011',
+  'honda-st1100-pan-european-1990',
+  'ktm-250-exc-f-2008',
+  'ktm-690-smc-r-2019',
+];
+
+/** La cara de las marcas con más fichas. */
+export const BRAND_FACES = [
+  'honda-crf1100l-africa-twin-2019',
+  'harley-davidson-forty-eight-2010',
+  'yamaha-yzf-r1-1998',
+  'kawasaki-z1000-2010',
+  'ducati-scrambler-2015',
+  'suzuki-gsx-s1000-2015',
+  'triumph-trident-660-2021',
+  'bmw-r-1300-gs-2023',
+];
+
+/** Dudas de siempre: del mismo tipo y de precio parecido. */
+export const DUELS: [string, string][] = [
+  ['yamaha-mt-07-2014', 'kawasaki-z650-2017'],
+  ['yamaha-tenere-700-2019', 'honda-xl750-transalp-2023'],
+  ['honda-forza-350-2021', 'yamaha-xmax-300-2017'],
+  ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1992'],
+  ['piaggio-liberty-125-2016', 'sym-symphony-sr-125-2021'],
+  ['ducati-monster-900-1993', 'suzuki-sv650-1999'],
+];

@@ -78,6 +78,15 @@ export const CATEGORY_NAMES: Record<Category, string> = {
   supermoto: 'supermoto',
 };
 
+/** Para hablar de todas las de un tipo: «las deportivas». */
+export const CATEGORY_PLURALS: Record<Category, string> = {
+  ...CATEGORY_NAMES,
+  sport: 'deportivas',
+  classic: 'clásicas',
+  scooter: 'scooters',
+  supermoto: 'supermotos',
+};
+
 const GASOLINE_ONLY: (keyof Specs)[] = [
   'displacementCc',
   'cylinders',

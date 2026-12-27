@@ -112,6 +112,27 @@ export const bikeSchema = z
 
 export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
+export type Photo = NonNullable<Bike['photo']>;
+
+/** Color de la carrocería, y del fondo que se le pone. `steel` son las motos blancas y plateadas; `grey`, las negras y grises. */
+type Tone = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'steel' | 'grey';
+
+/** Foto sin fondo: ancho, alto, los dos puntos (x, y) donde apoyan las ruedas y su color. */
+export type Cutout = [
+  width: number,
+  height: number,
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  tone: Tone,
+];
 
 /** Lo que descarga el navegador para buscar y comparar. */
-export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & { photo?: string };
+export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
+  photo?: Omit<Photo, 'sourceUrl'> & {
+    /** Sirve para varias fichas: puede ser de otra generación o versión. */
+    isShared?: true;
+    cutout?: Cutout;
+  };
+};

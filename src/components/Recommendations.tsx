@@ -1,50 +1,246 @@
+import { useEffect, useState } from 'react';
+import { cardFigures, type FigureSpec, figureOf } from '~/bike/figures';
+import { CATEGORY_NAMES, isInapplicable } from '~/catalog/specs';
+import { markButtons } from '~/garage';
 import { fullName, yearRange } from '~/search/bikes';
 import type { Recommendation } from '~/search/recommend';
+import BikeCard from './BikeCard';
+import CompareButton from './CompareButton';
+import { painted, transition } from './transition';
 
 interface Props {
   result: Recommendation;
-  bikesUrl: string;
+  baseUrl: string;
 }
 
-export default function Recommendations({ result, bikesUrl }: Props) {
+/** Por qué se puede ordenar y si primero va el mayor. */
+const ORDERS: { key: FigureSpec; label: string; isDescending?: true }[] = [
+  { key: 'consumptionL100Km', label: 'Consumo' },
+  { key: 'weightKg', label: 'Peso' },
+  { key: 'powerKw', label: 'Potencia', isDescending: true },
+  { key: 'seatHeightMm', label: 'Asiento' },
+  { key: 'priceEur', label: 'Precio' },
+];
+/** Las columnas de la tabla, con su unidad por título. */
+const HEADS: Partial<Record<FigureSpec, string>> = {
+  displacementCc: 'cc',
+  powerKw: 'CV',
+  weightKg: 'kg',
+  consumptionL100Km: 'l/100 km',
+  seatHeightMm: 'Asiento, mm',
+  priceEur: 'Nueva, €',
+};
+const COLUMNS = Object.keys(HEADS) as FigureSpec[];
+
+type Candidates = Recommendation['candidates'];
+
+/** Por qué encaja, sin repetir las cifras que ya se ven ni lo que cumplen todas. */
+function Reasons({
+  bike,
+  facts,
+  misses,
+  criteria,
+  first,
+}: Candidates[number] & {
+  criteria: string[];
+  first: FigureSpec | undefined;
+}) {
+  const figures = cardFigures(bike, first).map(
+    ({ value, unit }) => `${value} ${unit}`,
+  );
+  const shared = criteria.map((one) => one.replace(':', '').toLowerCase());
+  const reasons = facts.filter(
+    (fact) =>
+      !shared.includes(fact.toLowerCase()) &&
+      !figures.some((figure) => fact.includes(figure)),
+  );
   return (
     <>
-      {result.criteria.length > 0 && (
-        <ul
-          aria-label="Lo que he entendido"
-          className="mt-4 flex flex-wrap gap-2"
-        >
-          {result.criteria.map((criterion) => (
-            <li
-              key={criterion}
-              className="rounded-full bg-zinc-800 px-3 py-1 text-sm"
-            >
-              {criterion}
-            </li>
-          ))}
-        </ul>
+      {reasons.length > 0 && (
+        <p className="reasons first-letter:uppercase">{reasons.join(', ')}</p>
       )}
-      {result.candidates.length > 0 && (
-        <ol aria-label="Motos recomendadas" className="mt-6 grid gap-3">
-          {result.candidates.map(({ bike, facts, misses }) => (
-            <li key={bike.id} className="rounded-lg border border-zinc-700 p-4">
-              <a
-                data-astro-prefetch="viewport"
-                className="font-semibold underline"
-                href={`${bikesUrl}${bike.id}/`}
-              >
-                {fullName(bike)}
-              </a>{' '}
-              <span className="text-zinc-400">({yearRange(bike)})</span>
-              {facts.length > 0 && (
-                <p className="text-sm">{facts.join(' · ')}</p>
-              )}
-              {misses.length > 0 && (
-                <p className="text-sm text-orange-300">{misses.join('; ')}</p>
-              )}
-            </li>
-          ))}
-        </ol>
+      {misses.length > 0 && <p className="misses">{misses.join('; ')}</p>}
+    </>
+  );
+}
+
+/** Al volver de una ficha, la lista sigue como se dejó. */
+const save = (view: { order?: FigureSpec | undefined; isTable?: boolean }) =>
+  history.replaceState({ ...history.state, ...view }, '');
+
+/** Las que no tienen el dato van al final. */
+function sortBy(candidates: Candidates, key: FigureSpec | undefined) {
+  const order = ORDERS.find((one) => one.key === key);
+  if (!order) return candidates;
+  const value = ({ bike }: Candidates[number]) => {
+    const figure = bike.specs[order.key];
+    if (figure === undefined) return Infinity;
+    return order.isDescending ? -figure : figure;
+  };
+  return candidates.toSorted((a, b) => value(a) - value(b) || 0);
+}
+
+export default function Recommendations({ result, baseUrl }: Props) {
+  const [order, setOrder] = useState<FigureSpec | undefined>(
+    history.state?.order,
+  );
+  const [isTable, setIsTable] = useState(Boolean(history.state?.isTable));
+  // Los botones de comparar no saben por sí solos si su moto ya está apartada.
+  useEffect(() => markButtons());
+  const { candidates, criteria } = result;
+  const sorted = sortBy(candidates, order);
+  const isMixed = new Set(candidates.map(({ bike }) => bike.category)).size > 1;
+  const isPartial = candidates.some(({ misses }) => misses.length > 0);
+  // Lo que se ha pedido ordenar, junto al nombre.
+  const columns = order
+    ? [order, ...COLUMNS.filter((key) => key !== order)]
+    : COLUMNS;
+
+  return (
+    <>
+      {criteria.length > 0 && (
+        <section className="understood">
+          <h2>Lo que he entendido</h2>
+          <ul aria-label="Lo que he entendido">
+            {criteria.map((criterion) => (
+              <li key={criterion}>{criterion}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {candidates.length > 0 && (
+        <section className="results" aria-labelledby="results">
+          <h2 id="results" className="sr-only">
+            Resultados
+          </h2>
+          <div className="controls">
+            <fieldset>
+              <legend className="sr-only">Vista</legend>
+              {['Fotos', 'Tabla'].map((label, index) => (
+                <label key={label} className="pick">
+                  <input
+                    type="radio"
+                    name="view"
+                    checked={isTable === Boolean(index)}
+                    onChange={() => {
+                      save({ isTable: Boolean(index) });
+                      setIsTable(Boolean(index));
+                    }}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="orders">
+              <fieldset>
+                <legend>Ordenar por</legend>
+                {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
+                  ({ key, label }) => (
+                    <label key={label} className="pick">
+                      <input
+                        type="radio"
+                        name="order"
+                        // Se marca solo al pulsarlo: la lista tarda más en cambiar.
+                        defaultChecked={order === key}
+                        onChange={async () => {
+                          // Ya: si espera, lo apuntaría en la búsqueda siguiente.
+                          save({ order: key });
+                          await painted();
+                          transition(() => setOrder(key), 'order');
+                        }}
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ),
+                )}
+              </fieldset>
+            </div>
+          </div>
+          {isTable ? (
+            <section
+              className="sheet"
+              aria-label="Tabla de resultados"
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado.
+              tabIndex={0}
+            >
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Moto</th>
+                    {isMixed && (
+                      <th scope="col" className="text-left max-md:hidden">
+                        Tipo
+                      </th>
+                    )}
+                    {columns.map((key) => (
+                      <th key={key} scope="col" data-order={key === order}>
+                        {HEADS[key]}
+                      </th>
+                    ))}
+                    {isPartial && (
+                      <th scope="col" className="text-left">
+                        Pegas
+                      </th>
+                    )}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sorted.map(({ bike, misses }) => (
+                    <tr key={bike.id}>
+                      <th scope="row">
+                        <div>
+                          <CompareButton bike={bike} name={fullName(bike)} />
+                          <a
+                            href={`${baseUrl}motos/${bike.id}/`}
+                            className="link"
+                          >
+                            {fullName(bike)}
+                            <small> {yearRange(bike)}</small>
+                          </a>
+                        </div>
+                      </th>
+                      {isMixed && (
+                        <td className="text-left first-letter:uppercase max-md:hidden">
+                          {bike.category && CATEGORY_NAMES[bike.category]}
+                        </td>
+                      )}
+                      {columns.map((key) => (
+                        <td key={key} data-order={key === order}>
+                          {figureOf(key, bike)?.value ??
+                            (isInapplicable(key, bike.fuel)
+                              ? 'No aplica'
+                              : 'Sin dato')}
+                        </td>
+                      ))}
+                      {isPartial && (
+                        <td className="text-left">{misses.join('; ')}</td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ) : (
+            <ol
+              aria-label="Motos recomendadas"
+              className="cards ranked arriving"
+            >
+              {sorted.map((candidate, index) => (
+                <BikeCard
+                  key={candidate.bike.id}
+                  bike={candidate.bike}
+                  baseUrl={baseUrl}
+                  isEager={index === 0}
+                  isTravelling
+                  first={order}
+                  place={index}
+                >
+                  <Reasons {...candidate} criteria={criteria} first={order} />
+                </BikeCard>
+              ))}
+            </ol>
+          )}
+        </section>
       )}
     </>
   );
