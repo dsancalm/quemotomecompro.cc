@@ -109,6 +109,8 @@ export const honda: ModelRules = {
     [/^(CBR ?600 ?F|PC ?(19|23|25|31|35)[ABE]?\b)/, 'CBR600F', 'sport'],
     [/^CBR ?600$/, 'CBR600F', 'sport', [1990, 2002]],
     [/^(CBR ?900|SC ?(28|29|33|44|50)[ABE]?\b)/, 'CBR900RR Fireblade', 'sport'],
+    [/^CBR$/, 'CBR900RR Fireblade', 'sport', [1992, 2004], [893, 954]],
+    [/^CBR$/, 'CBR1000RR Fireblade', 'sport', [2004, 2019], [998, 1000]],
     [/^FIREBLADE$/, 'CBR900RR Fireblade', 'sport', [1992, 2003]],
     [/^CBR ?1000 ?SP/, 'CBR1000RR-R Fireblade SP', 'sport'],
     [/^CBR ?1000 ?ST/, 'CBR1000RR-R Fireblade', 'sport'],

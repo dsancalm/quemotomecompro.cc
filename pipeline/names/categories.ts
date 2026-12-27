@@ -134,6 +134,7 @@ const MODELS: Partial<Record<Category, string[]>> = {
     'Honda CB300F',
     'Honda CB450DX-K',
     'Honda CBX 250 SH',
+    'Honda VF1100S Sabre',
     'Honda VT500FT Ascot',
     'Hyosung Exiv 250',
     'Kymco K-Pipe 125',

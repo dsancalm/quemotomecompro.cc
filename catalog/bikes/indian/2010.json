@@ -287,6 +287,9 @@
   "specs": {
    "displacementCc": 1203,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 93,
    "weightKg": 235,
    "wheelbaseMm": 1524,
@@ -306,6 +309,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Indian FTR",
+    "url": "https://en.wikipedia.org/wiki/Indian_FTR",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

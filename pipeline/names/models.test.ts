@@ -47,6 +47,20 @@ describe('resolveModel', () => {
     });
   });
 
+  it.each([
+    ['Ducati', 'M4', 916, 'Monster S4'],
+    ['Ducati', 'MULTISTRADA V4 S RADAR', 890, 'Multistrada V2 S'],
+    ['Ducati', 'MULTISTRADA V4 S RADAR', 1158, 'Multistrada V4 S'],
+    ['Triumph', 'STREET TRIPLE S - A2L', 660, 'Street Triple S A2'],
+    ['Triumph', 'STREET TRIPLE S', 765, 'Street Triple S'],
+    ['Derbi', 'BOULEVARD 151 4T', 151, 'Boulevard 150'],
+  ])(
+    'la cilindrada distingue dos motos con el mismo nombre: %s %s de %d cc',
+    (brand, raw, cc, name) => {
+      expect(resolveModel(brand, raw, 2018, cc).name).toBe(name);
+    },
+  );
+
   it('sin regla limpia la variante de frenos y carnet, que no es otra moto', () => {
     expect(resolveModel('Lexmoto', 'ASSAULT 125 ABS E5', 2022)).toEqual({
       name: 'ASSAULT 125',

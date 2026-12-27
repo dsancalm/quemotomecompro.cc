@@ -57,6 +57,9 @@
   "specs": {
    "displacementCc": 1195,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 125,
    "weightKg": 190,
    "wheelbaseMm": 1410,
@@ -80,6 +83,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 1190 RC8",
+    "url": "https://en.wikipedia.org/wiki/KTM_1190_RC8",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 1190 RC8",
+    "url": "https://de.wikipedia.org/wiki/KTM_1190_RC8",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -784,6 +797,8 @@
   "specs": {
    "displacementCc": 625,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 40,
    "weightKg": 167,
    "wheelbaseMm": 1480
@@ -800,6 +815,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 640 LC4 Enduro",
+    "url": "https://fr.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 640 LC4 Enduro",
+    "url": "https://de.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -814,6 +839,8 @@
   "specs": {
    "displacementCc": 625,
    "cylinders": 1,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 40,
    "weightKg": 157,
    "wheelbaseMm": 1480,
@@ -831,6 +858,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 640 LC4 Enduro",
+    "url": "https://fr.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 640 LC4 Enduro",
+    "url": "https://de.wikipedia.org/wiki/KTM_640_LC4_Enduro",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1110,10 +1147,7 @@
    "finalDrive": "chain",
    "powerKw": 72,
    "weightKg": 200,
-   "dryWeightKg": 190,
-   "seatHeightMm": 965,
    "wheelbaseMm": 1580,
-   "tankL": 14,
    "topSpeedKmh": 200
   },
   "registrations": 45,
@@ -1319,6 +1353,9 @@
   "specs": {
    "displacementCc": 1000,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 88,
    "weightKg": 199,
    "wheelbaseMm": 1450,
@@ -1330,6 +1367,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 990 Super Duke",
+    "url": "https://en.wikipedia.org/wiki/KTM_990_Super_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 990 Super Duke",
+    "url": "https://fr.wikipedia.org/wiki/KTM_990_Super_Duke",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1344,6 +1391,9 @@
   "specs": {
    "displacementCc": 1000,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 98,
    "weightKg": 199,
    "wheelbaseMm": 1450,
@@ -1356,6 +1406,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): KTM 990 Super Duke",
+    "url": "https://en.wikipedia.org/wiki/KTM_990_Super_Duke",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): KTM 990 Super Duke",
+    "url": "https://fr.wikipedia.org/wiki/KTM_990_Super_Duke",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1403,6 +1463,8 @@
   "specs": {
    "displacementCc": 1000,
    "cylinders": 2,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 85,
    "weightKg": 205,
    "seatHeightMm": 855,
@@ -1416,6 +1478,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): KTM 990 Supermoto",
+    "url": "https://de.wikipedia.org/wiki/KTM_990_Supermoto",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",

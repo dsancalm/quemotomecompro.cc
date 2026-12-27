@@ -833,6 +833,9 @@
   "specs": {
    "displacementCc": 643,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "air",
+   "finalDrive": "shaft",
    "powerKw": 35,
    "weightKg": 202,
    "wheelbaseMm": 1510
@@ -843,6 +846,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Moto Guzzi V65",
+    "url": "https://de.wikipedia.org/wiki/Moto_Guzzi_V65",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

@@ -1,11 +1,10 @@
 [
  {
-  "id": "triumph-legend-tt-1983",
+  "id": "triumph-legend-964cc-1983",
   "brand": "Triumph",
-  "model": "Legend TT",
+  "model": "Legend 964cc",
   "yearFrom": 1983,
   "yearTo": 1992,
-  "category": "classic",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 964

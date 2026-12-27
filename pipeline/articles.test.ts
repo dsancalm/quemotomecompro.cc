@@ -84,6 +84,61 @@ describe('dataFor', () => {
     expect(found[0]?.article.yearFrom).toBe(1998);
   });
 
+  it('lo que no cambia lo hereda del modelo del que deriva, y sus cifras no', () => {
+    expect(specsFrom(article({}), 'YZF-R1 SP GT')).toEqual({
+      cooling: 'liquid',
+    });
+  });
+
+  it('no hereda del nombre de una familia que ha tenido varios motores', () => {
+    const family = article({ names: ['Yamaha Tracer'] });
+    expect(specsFrom(family, 'Tracer 9 GT')).toBeUndefined();
+  });
+
+  it('el nombre que solo dice el texto del artículo también vale', () => {
+    const explorer = article({
+      title: 'Triumph Tiger Explorer',
+      brand: 'Triumph',
+      names: ['Triumph Tiger Explorer'],
+      specs: { finalDrive: 'shaft' },
+    });
+    const model = { brand: 'Triumph', name: 'Tiger 1200 XR' };
+    const found = articlesFor(indexArticles([explorer]), model);
+    expect(dataFor(bike, found)[0]?.specs).toEqual({ finalDrive: 'shaft' });
+  });
+
+  it('no toma el par de la Wikipedia japonesa de cuando allí se limitaba la potencia', () => {
+    const specs = { seatHeightMm: 813, torqueNm: 84 };
+    const japanese = article({ language: 'ja', specs });
+    expect(specsFrom(japanese)).toEqual({ seatHeightMm: 813 });
+    const years = { yearFrom: 2014, yearTo: 2016 };
+    const index = indexArticles([{ ...japanese, ...years }]);
+    const model = { brand: 'Yamaha', name: 'YZF-R1' };
+    const [modern] = dataFor({ ...bike, ...years }, articlesFor(index, model));
+    expect(modern?.specs).toEqual(specs);
+  });
+
+  it('de un artículo con un solo año solo hereda lo que no cambia', () => {
+    // La R6 de 1999 no dice qué asiento lleva la que se vendió hasta 2002.
+    const presented = article({ yearFrom: 1998, yearTo: 1998 });
+    expect(specsFrom(presented)).toEqual({ cooling: 'liquid' });
+    const old = { ...presented, yearFrom: 1984, yearTo: 1984 };
+    expect(specsFrom(old)).toEqual({ cooling: 'liquid' });
+    // La KTM 250 de 1984 era de aire y con otro motor.
+    expect(specsFrom({ ...old, displacementCc: 975 })).toBeUndefined();
+  });
+
+  it('completa la ficha de unos años con la de toda la serie del mismo artículo', () => {
+    const series = article({ yearFrom: 1990, yearTo: 2010 });
+    const years = article({ specs: { seatHeightMm: 820 } });
+    const model = { brand: 'Yamaha', name: 'YZF-R1' };
+    const found = articlesFor(indexArticles([years, series]), model);
+    expect(dataFor(bike, found)[0]?.specs).toEqual({
+      seatHeightMm: 820,
+      cooling: 'liquid',
+    });
+  });
+
   it('un artículo sin año final no describe la moto de años después', () => {
     const { yearTo: _, ...open } = article({ yearFrom: 1993 });
     expect(specsFrom(open)).toEqual({ cooling: 'liquid' });

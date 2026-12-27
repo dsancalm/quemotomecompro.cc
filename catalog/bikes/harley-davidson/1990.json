@@ -596,9 +596,9 @@
   "registrations": 518,
   "photo": {
    "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
+   "author": "Nitot",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
   },
   "sources": [
    {
@@ -624,6 +624,7 @@
   "specs": {
    "displacementCc": 1340,
    "cylinders": 2,
+   "finalDrive": "belt",
    "powerKw": 41,
    "weightKg": 302,
    "wheelbaseMm": 1620,
@@ -632,15 +633,20 @@
   "registrations": 793,
   "photo": {
    "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
+   "author": "Nitot",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
   },
   "sources": [
    {
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): Harley-Davidson Fat Boy",
+    "url": "https://fr.wikipedia.org/wiki/Harley-Davidson_Fat_Boy",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -663,9 +669,9 @@
   "registrations": 1795,
   "photo": {
    "file": "harleydavidson-fatboy.webp",
-   "author": "Michael Barera",
+   "author": "Nitot",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
   },
   "sources": [
    {
@@ -749,8 +755,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 329,
-   "wheelbaseMm": 1620,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1620
   },
   "registrations": 777,
   "photo": {
@@ -865,8 +870,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 367,
-   "wheelbaseMm": 1640,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1640
   },
   "registrations": 40,
   "sources": [
@@ -914,8 +918,7 @@
    "cylinders": 2,
    "powerKw": 41,
    "weightKg": 330,
-   "wheelbaseMm": 1600,
-   "topSpeedKmh": 190
+   "wheelbaseMm": 1600
   },
   "registrations": 159,
   "photo": {
@@ -1329,9 +1332,9 @@
   "registrations": 190,
   "photo": {
    "file": "harleydavidson-roadkingclassic.webp",
-   "author": "Michael Barera",
+   "author": "Livioandronico2013",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_%22Road_King_Classic%22.jpg"
   },
   "sources": [
    {
@@ -1360,9 +1363,9 @@
   "registrations": 925,
   "photo": {
    "file": "harleydavidson-roadkingclassic.webp",
-   "author": "Michael Barera",
+   "author": "Livioandronico2013",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_%22Road_King_Classic%22.jpg"
   },
   "sources": [
    {

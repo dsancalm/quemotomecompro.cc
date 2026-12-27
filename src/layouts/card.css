@@ -1,0 +1,337 @@
+/*
+ * Una moto sobre el color de su carrocería y sus datos debajo, sobre blanco.
+ * Las fotos están hechas desde ángulos distintos: detrás no se dibuja suelo ni nada que tenga perspectiva.
+ */
+@layer components {
+  .tone-red {
+    --tone: #e4705f;
+    --deep: #b3231b;
+  }
+  .tone-orange {
+    --tone: #f6a95c;
+    --deep: #a84a00;
+  }
+  .tone-yellow {
+    --tone: #efcf4f;
+    --deep: #7d6200;
+  }
+  .tone-green {
+    --tone: #93cc78;
+    --deep: #2f7418;
+  }
+  .tone-blue {
+    --tone: #86b6e6;
+    --deep: #1b5ba6;
+  }
+  /* Una moto blanca sobre gris claro no se vería. */
+  .tone-steel {
+    --tone: #a3b3bd;
+    --deep: #44545f;
+  }
+  .tone-grey {
+    --tone: #c6cbcf;
+    --deep: #14171a;
+  }
+  .tone-photo,
+  .tone-drawing {
+    --tone: #e3e5e7;
+    --deep: #14171a;
+  }
+
+  .tile {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--shape, 4 / 3);
+    overflow: clip;
+    background: radial-gradient(
+      90% 70% at 50% 82%,
+      color-mix(in oklab, var(--tone) 62%, #fff),
+      var(--tone)
+    );
+  }
+
+  .shot {
+    position: absolute;
+    inset: var(--inset, 12% 8% 9%);
+    pointer-events: none;
+
+    .shadow-cast {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      stroke: none;
+    }
+
+    /* Una sombra sin moto parece una mancha: espera a que llegue la foto. */
+    @media (scripting: enabled) {
+      &:not([data-loaded]) > .shadow-cast {
+        visibility: hidden;
+      }
+    }
+
+    img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 100%;
+    }
+
+    .tone-photo > & {
+      inset: 0;
+
+      img {
+        object-fit: cover;
+        object-position: 50% 60%;
+      }
+    }
+
+    .tone-drawing > & img {
+      opacity: 0.6;
+    }
+  }
+
+  /* La misma foto con más luz, vista por una rendija inclinada que cruza la moto. */
+  .glint {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    transform: translateX(-100%);
+    mask-image: linear-gradient(100deg, #0000 32%, #000 50%, #0000 68%);
+
+    img {
+      transform: translateX(100%);
+      filter: brightness(1.75) saturate(0.9);
+    }
+  }
+
+  /* Por debajo del botón de comparar, para que no tape la moto. */
+  .card:has(.compare) .tile:not(.tone-photo) > .shot {
+    top: max(12%, 3rem);
+  }
+
+  .cards {
+    display: grid;
+    gap: 2.75rem 2px;
+  }
+
+  .card {
+    position: relative;
+    min-width: 0;
+  }
+
+  .about {
+    padding: 0.875rem 1rem 0 0;
+
+    :is(h2, h3) {
+      font-size: 1.25rem;
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h3 span {
+      display: block;
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    /* Toda la foto es el enlace. */
+    :is(h2, h3) a::after {
+      position: absolute;
+      inset: 0 0 auto;
+      aspect-ratio: var(--shape, 4 / 3);
+      content: "";
+    }
+
+    @media (hover: hover) {
+      .card:has(:is(h2, h3) a:hover) & :is(h2, h3) a {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+    }
+
+    /* En la esquina de la foto. */
+    > .compare {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+  }
+
+  /* Con el ratón encima, la moto avanza un poco, como en los tipos y en los duelos. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card .shot {
+      transition: translate 0.5s var(--ease-glide);
+    }
+
+    .card:has(:is(h2, h3) a:hover) .tile:not(.tone-photo) > .shot {
+      translate: -4%;
+    }
+  }
+
+  .years {
+    color: var(--color-muted-foreground);
+    font-size: 0.9375rem;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.75rem;
+
+    dt {
+      color: var(--color-muted-foreground);
+      font-size: 0.875rem;
+      line-height: 1.2;
+    }
+
+    dd {
+      font-size: 1.1875rem;
+      font-weight: 650;
+      line-height: 1.25;
+    }
+
+    small {
+      font-size: 0.74em;
+      font-weight: 400;
+    }
+  }
+
+  .credit {
+    margin-top: 0.625rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-inline: var(--gutter);
+  }
+
+  @media (min-width: 90rem) {
+    .four .figures {
+      grid-template-columns: repeat(4, auto);
+    }
+  }
+
+  /* Con las fotos estrechas, el botón es solo el signo. */
+  @media (max-width: 80rem) {
+    .four {
+      --label: none;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .cards {
+      gap: 1.75rem 2px;
+    }
+
+    .four {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* De lado a lado: el texto empieza donde los títulos. */
+      margin-inline: 0;
+
+      .tile,
+      :is(h2, h3) a::after {
+        aspect-ratio: 1 / 0.92;
+      }
+    }
+
+    .about {
+      padding: 0.625rem 0.5rem 0 var(--gutter);
+
+      :is(h2, h3) {
+        font-size: 1.125rem;
+      }
+
+      h3 span {
+        font-size: 0.9375rem;
+      }
+    }
+
+    .card:nth-child(even) > .about {
+      .four & {
+        padding-left: 0.75rem;
+      }
+    }
+
+    /* De dos en dos mientras quepan: con la letra del sistema ampliada, cada cifra en su línea. */
+    .figures {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem 0.5rem;
+      margin-top: 0.5rem;
+
+      > div {
+        flex: 1 1 calc(50% - 0.25rem);
+      }
+
+      dd {
+        font-size: 1.0625rem;
+      }
+    }
+  }
+
+  /* Con la letra muy ampliada, una por fila. */
+  @media (max-width: 19.99rem) {
+    .four {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Al subir por la pantalla, cada moto termina de entrar en su foto. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .arriving > li {
+        view-timeline-name: --near;
+        view-timeline-inset: 0;
+      }
+
+      .arriving .tile:not(.tone-photo) > .shot {
+        animation-name: arrive;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: --near;
+        animation-range: entry 0% entry 100%;
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .glint,
+      .glint img {
+        animation-name: sweep;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 40svh;
+      }
+
+      /* La rendija se mueve; la foto que hay detrás, no. */
+      .glint img {
+        animation-direction: reverse;
+      }
+    }
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(26%);
+  }
+}

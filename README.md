@@ -40,7 +40,7 @@ npx playwright install chromium
 
 Cada fichero `catalog/bikes/<marca>/<década>.json` contiene las motos de esa marca cuya primera fecha cae en esa década. El formato está en `src/catalog/schema.ts`, y los tests rechazan datos no válidos, sin fuente o con fotos que no se puedan reutilizar.
 
-`npm run catalog` lo actualiza sin repetir lo que ya tiene: solo pide los dos últimos años de cada registro, Wikipedia, y las fotos y alturas que aún no ha buscado. Lo publicado se conserva aunque una fuente deje de darlo, y cada moto mantiene su dirección salvo que los datos nuevos la unan a otra generación. Cada generación lleva una foto fechada en sus años si Commons la tiene; si no, la del modelo. La primera vez tarda unas dos horas; después, unos minutos. `node pipeline/build.ts --allow-removals` retira lo que ya no sale, y `node pipeline/fetch.ts 2022` vuelve a pedir un año. Antes de publicar fotos nuevas hay que mirarlas y tapar sus matrículas con `python scripts/tapar_matriculas.py public/photos/<foto>.webp` (necesita `pip install "open-image-models[onnx]" pillow`; se ejecuta en local). Las reglas que convierten «WW125A» en «PCX125» están en `pipeline/names/`, y `node pipeline/names/report.ts <marca>` mide cuántas matriculaciones reconocen.
+`npm run catalog` lo actualiza sin repetir lo que ya tiene: solo pide los dos últimos años de cada registro, Wikipedia, y las fotos y alturas que aún no ha buscado. Lo publicado se conserva aunque una fuente deje de darlo, y cada moto mantiene su dirección salvo que los datos nuevos la unan a otra generación. Cada generación lleva una foto fechada en sus años si Commons la tiene; si no, la del modelo. La primera vez tarda unas dos horas; después, unos minutos. `node pipeline/build.ts --allow-removals` retira lo que ya no sale, y `node pipeline/fetch.ts 2022` vuelve a pedir un año. Antes de publicar fotos nuevas hay que mirarlas y tapar sus matrículas con `python scripts/tapar_matriculas.py public/photos/<foto>.webp` (necesita `pip install "open-image-models[onnx]" pillow`; se ejecuta en local). Después, `uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp` les quita el fondo y anota el color de la moto, que es el que la web le pone detrás; las que salgan mal se dejan enteras, como explica el propio fichero. Las reglas que convierten «WW125A» en «PCX125» están en `pipeline/names/`, y `node pipeline/names/report.ts <marca>` mide cuántas matriculaciones reconocen.
 
 El día 20 de cada mes, `.github/workflows/release.yml` actualiza los datos con `npm run catalog:data`, los guarda en `main` y publica una pre-release con el catálogo y la web. También se puede lanzar a mano desde Actions. No añade fotos: los modelos nuevos salen sin foto hasta que alguien ejecuta `npm run catalog` en local y revisa las que baja.
 
@@ -54,6 +54,14 @@ El día 20 de cada mes, `.github/workflows/release.yml` actualiza los datos con 
 
 El consumo se calcula a partir del CO₂ homologado. Lo que no publica ninguna fuente queda vacío.
 
+### Buscador
+
+`answer()`, en `src/search/answer.ts`, recibe el texto y el catálogo y decide qué responder:
+
+- **Comparativa:** `mentions.ts` localiza las motos citadas con `names.ts` y `compare.ts` monta la tabla y el resumen.
+- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. Las palabras que se reconocen están en `vocabulary.ts`; las cantidades, en `quantities.ts`; la estatura, en `rider.ts`; las motos de referencia («como la MT-07 pero más ligera»), en `reference.ts`; y las frases que se reescriben antes de leerlas, en `clarify.ts` (rechazos y límites), `asides.ts` (lo que se cuenta de paso), `story.ts` (motos y marcas que se citan sin buscarlas) y `rephrase.ts`. `unused.ts` avisa de lo escrito que no se ha usado para recomendar.
+- **Erratas:** `typos.ts` corrige las marcas, los modelos conocidos y las palabras clave mal escritas, y la respuesta dice cómo los ha leído.
+
 ### Publicación
 
 Cada cambio en `main` que pasa los tests se publica en GitHub Pages. Para Cloudflare Workers:
@@ -65,4 +73,4 @@ npx wrangler deploy
 
 ## Licencia
 
-Código cerrado: todos los derechos reservados. El código de terceros está en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas y con las matrículas tapadas, conservan la licencia de su fuente, anotada en cada ficha.
+Código cerrado: todos los derechos reservados. El código y el tipo de letra de terceros están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas, con las matrículas tapadas y muchas sin fondo, conservan la licencia de su fuente, anotada en cada ficha y junto a cada foto.

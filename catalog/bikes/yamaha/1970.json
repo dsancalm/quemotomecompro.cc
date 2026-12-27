@@ -28,29 +28,6 @@
   ]
  },
  {
-  "id": "yamaha-sr400-1978",
-  "brand": "Yamaha",
-  "model": "SR400",
-  "yearFrom": 1978,
-  "yearTo": 2021,
-  "category": "classic",
-  "fuel": "gasoline",
-  "specs": {
-   "displacementCc": 499,
-   "cooling": "air",
-   "torqueNm": 36.3,
-   "dryWeightKg": 158,
-   "seatHeightMm": 810
-  },
-  "sources": [
-   {
-    "name": "Wikipedia (en): Yamaha SR400 & SR500",
-    "url": "https://en.wikipedia.org/wiki/Yamaha_SR400_%26_SR500",
-    "license": "CC-BY-SA-4.0"
-   }
-  ]
- },
- {
   "id": "yamaha-yz125-1974",
   "brand": "Yamaha",
   "model": "YZ125",

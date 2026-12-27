@@ -1,0 +1,147 @@
+---
+import { describeLicense } from '~/catalog/licenses';
+import { photoAuthor } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import type { typeShortcuts } from '~/home/shortcuts';
+
+interface Props {
+  types: ReturnType<typeof typeShortcuts>;
+  /** La cara de cada tipo; donde falta, la más vista. */
+  faces: IndexedBike[];
+}
+
+const base = import.meta.env.BASE_URL;
+const { types, faces } = Astro.props;
+const shown = types.map(({ bikes, ...type }) => ({
+  ...type,
+  face:
+    [...faces, ...bikes].find(
+      ({ category, photo }) => category === type.type && photo?.cutout,
+    ) ?? bikes[0],
+}));
+const credited = shown.flatMap(({ face }) =>
+  face?.photo ? { ...face, photo: face.photo } : [],
+);
+---
+
+<nav class="types" id="tipos" aria-label="Motos por tipo">
+  <ul class="arriving">
+    {
+      shown.map(({ title, query, total, face }) => (
+        <li>
+          <a href={`${base}?${new URLSearchParams({ q: query })}`}>
+            {face && <span class="face" aria-hidden="true"><BikeShot bike={face} baseUrl={base} /></span>}
+            <span class="name">{title} <small>{formatNumber(total)}<span class="sr-only"> motos</span></small></span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="credits">
+    {
+      credited.map(({ id, model, photo }, index) => (
+        <>{index ? ', ' : 'Fotos: '}<a href={`${base}motos/${id}/`}>{model}</a> ({photoAuthor(photo.author)}, {describeLicense(photo.license).name})</>
+      ))
+    }{credited.some(({ photo }) => photo.isShared) && '. Alguna puede ser de otra generación o versión'}
+  </p>
+</nav>
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    /* Con el móvil tumbado, la cámara taparía los nombres de la orilla. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+
+  .credits {
+    padding: 0.75rem var(--gutter) 0;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  li a {
+    position: relative;
+    display: block;
+
+    :global(.tile) {
+      aspect-ratio: 1;
+    }
+
+    :global(.shot) {
+      --inset: 32% 9% 9%;
+
+      transition: translate 0.5s var(--ease-glide);
+    }
+
+    @media (hover: hover) {
+      &:hover .name {
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
+      &:hover :global(.shot) {
+        translate: -4%;
+      }
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline-offset: -4px;
+
+      /* El contorno queda por debajo de su foto si ella no se aparta. */
+      .face {
+        position: relative;
+        z-index: -1;
+        display: block;
+      }
+    }
+  }
+
+  .name {
+    position: absolute;
+    top: 0.75rem;
+    left: 1rem;
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.2;
+
+    small {
+      display: block;
+      font-size: 0.9375rem;
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    ul {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 48rem) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .name {
+      left: 0.625rem;
+      font-size: 0.9375rem;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  @media (max-width: 22rem) {
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

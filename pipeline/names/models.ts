@@ -12,13 +12,15 @@ type Category = NonNullable<Bike['category']>;
 
 /**
  * Qué nombre comercial y qué tipo de moto hay detrás de una denominación de
- * registro. `$1` copia el primer grupo; los años acotan un nombre que cambió.
+ * registro. `$1` copia el primer grupo; los años acotan un nombre que cambió, y
+ * la cilindrada, uno que el registro da a varias motos.
  */
 export type ModelRule = [
   pattern: RegExp,
   name: string,
   category?: Category | undefined,
-  years?: [from: number, to: number],
+  years?: [from: number, to: number] | undefined,
+  displacementCc?: [from: number, to: number],
 ];
 /** Por marca. Gana la primera regla que coincide: las concretas van antes. */
 export type ModelRules = Record<string, ModelRule[]>;
@@ -59,15 +61,19 @@ export function resolveModel(
   brand: string,
   raw: string,
   year: number,
+  displacementCc = 0,
 ): ModelName {
   const model = withoutBrand(brand, raw).toUpperCase();
   const named = (name: string, known: boolean, own?: Category): ModelName => {
     const category = own ?? categoryOf(brand, name);
     return { name, known, ...(category && { category }) };
   };
-  for (const [pattern, name, category, years] of RULES[brand] ?? []) {
+  const isWithin = (value: number, range?: [from: number, to: number]) =>
+    !range || (value >= range[0] && value <= range[1]);
+  for (const [pattern, name, category, years, cc] of RULES[brand] ?? []) {
     const match = model.match(pattern);
-    if (!match || (years && (year < years[0] || year > years[1]))) continue;
+    if (!match || !isWithin(year, years) || !isWithin(displacementCc, cc))
+      continue;
     const full = name
       .replace(/\$(\d)/g, (_, group) => match[group] ?? '')
       .replace(/\s+/g, ' ')

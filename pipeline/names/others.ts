@@ -533,6 +533,8 @@ export const others: ModelRules = {
     [/FXDL|FXRS|FXLR|LOW ?RIDER/, 'Low Rider', 'custom'],
     [/STURGIS/, 'Dyna Sturgis', 'custom'],
     [/DAYTONA/, 'Dyna Daytona', 'custom'],
+    // Con el motor de 107 pulgadas es la normal.
+    [/FXBBS/, 'Street Bob', 'custom', undefined, [1690, 1760]],
     [/STREET BOB 114|FXBBS/, 'Street Bob 114', 'custom'],
     [/FXDB|FXBB|STREET[- ]?BOB/, 'Street Bob', 'custom'],
     [/FAT BOB 114|FXFBS/, 'Fat Bob 114', 'custom'],
@@ -696,6 +698,7 @@ export const others: ModelRules = {
   Derbi: [
     [/^VARIANT/, 'Variant Sport 125', 'scooter'],
     [/^MULHACEN (125|659)/, 'Mulhacén $1'],
+    [/^BOULEVARD 15[01]/, 'Boulevard 150', 'scooter'],
     [/^BOULEVARD/, 'Boulevard 125', 'scooter'],
     [/^RAMBLA (125|250)/, 'Rambla $1', 'scooter'],
     [/^GP1 (125|250)/, 'GP1 $1', 'scooter'],

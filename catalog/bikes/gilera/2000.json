@@ -60,7 +60,6 @@
    "displacementCc": 493,
    "cylinders": 1,
    "powerKw": 30,
-   "torqueNm": 46.5,
    "weightKg": 262,
    "seatHeightMm": 780,
    "wheelbaseMm": 1550,
@@ -440,8 +439,7 @@
    "cylinders": 1,
    "powerKw": 10,
    "weightKg": 93,
-   "wheelbaseMm": 1260,
-   "topSpeedKmh": 45
+   "wheelbaseMm": 1260
   },
   "registrations": 3,
   "photo": {

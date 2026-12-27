@@ -1,5 +1,8 @@
 ---
-import banner from '../../.github/assets/banner.webp';
+import { Font } from 'astro:assets';
+import { catalogVersion } from '~/pages/indice.json';
+import { MAX_COMPARED } from '~/search/compare';
+import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
 
 interface Props {
@@ -11,6 +14,15 @@ interface Props {
 
 const base = import.meta.env.BASE_URL;
 const { title, description, image = banner.src } = Astro.props;
+const isBrands = Astro.url.pathname.startsWith(`${base}marcas/`);
+const LINKS = [
+  { path: '#contenido', text: 'Buscar' },
+  { path: '#tipos', text: 'Tipos' },
+  { path: '#frente-a-frente', text: 'Comparar' },
+  { path: '#listas', text: 'Listas' },
+  { path: 'marcas/', text: 'Marcas' },
+  { path: '#datos', text: 'Los datos' },
+];
 const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -18,9 +30,11 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <html lang="es">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
+    <meta name="viewport" content="width=device-width, viewport-fit=cover">
     <link rel="icon" type="image/png" href={`${base}favicon.png`}>
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`}>
+    <meta name="theme-color" content="#ffffff">
+    <Font cssVariable="--font-overpass" preload />
     <title>{title}</title>
     <meta name="description" content={description}>
     <link rel="canonical" href={url}>
@@ -30,19 +44,193 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url}>
     <meta property="og:image" content={new URL(image, Astro.site)}>
     <meta name="twitter:card" content="summary_large_image">
+    {/* Desde la hoja de estilos, a veces el navegador lo mira antes de haberla leído. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+          types: page;
+        }
+      }
+    </style>
+    {/* Los scripts sin fichero van antes que la política de seguridad, que Astro pone al final de <head>. */}
+    <script is:inline>
+      // La moto pulsada y la de la ficha comparten nombre: el navegador la lleva de una página a otra.
+      const card = 'li:has(.shot)';
+      let pressed = null;
+      addEventListener('click', ({ target }) => {
+        pressed = target.closest?.('a');
+      });
+      // Mientras las fotos viajan, la animación tapa la página y se queda el toque: se salta, y llega a lo que había debajo.
+      addEventListener('click', async ({ target, clientX, clientY, ctrlKey, metaKey, shiftKey }) => {
+        const travel = document.activeViewTransition;
+        if (!travel || target !== document.documentElement || ctrlKey || metaKey || shiftKey) return;
+        travel.skipTransition();
+        await travel.finished;
+        document.elementFromPoint(clientX, clientY)?.closest('a, button, label, summary, textarea, input')?.click();
+      });
+      // De la moto y del color que tiene detrás.
+      const named = (tile) => [
+        [tile, 'field'],
+        [tile.querySelector('.shot'), 'bike'],
+      ];
+      // La caja de la moto, justo de su tamaño: las de dos páginas tienen huecos distintos y se verían dos motos.
+      function hug(shot, transition) {
+        const drawn = shot?.querySelector('.shadow-cast')?.viewBox.baseVal;
+        if (!drawn) return;
+        const { offsetLeft, offsetTop, offsetWidth, offsetHeight, style } = shot;
+        const scale = Math.min(offsetWidth / drawn.width, offsetHeight / drawn.height);
+        const width = drawn.width * scale;
+        const height = drawn.height * scale;
+        style.inset = 'auto';
+        style.left = `${offsetLeft + (offsetWidth - width) / 2}px`;
+        style.top = `${offsetTop + offsetHeight - height}px`;
+        style.width = `${width}px`;
+        style.height = `${height}px`;
+        transition.finished.finally(() => {
+          for (const part of ['inset', 'width', 'height']) style.removeProperty(part);
+        });
+      }
+      function pair(url, transition) {
+        const links = [...document.querySelectorAll('main a')].filter(
+          (a) => a.href === url && a.closest(card),
+        );
+        // La misma moto puede estar varias veces: la que se pulsó o, al volver, la que se ve.
+        const link = links.includes(pressed)
+          ? pressed
+          : links.find((a) => {
+              const { top, bottom, left, right } = a.closest(card).getBoundingClientRect();
+              return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
+            });
+        // Solo las fichas tienen la moto en grande.
+        if (!link || !url.includes('/motos/')) return;
+        const own = document.querySelector('.scene .tile');
+        const place = link.closest(card);
+        hug(place.querySelector('.shot'), transition);
+        // Si no está pintada en el primer cuadro, viaja el color vacío.
+        Object.assign(place.querySelector('.shot img'), { loading: 'eager', decoding: 'sync' });
+        const before = [
+          // Las demás de la lista se quedan en su página: con nombre propio, flotarían sobre la nueva.
+          ...[...document.querySelectorAll('.shot')]
+            .filter((shot) => shot.style.viewTransitionName && !place.contains(shot))
+            .map((shot) => [shot, 'none']),
+          ...(own ? named(own).map(([part]) => [part, 'none']) : []),
+          ...named(place.querySelector('.tile')),
+        ].map(([part, name]) => {
+          const { viewTransitionName } = part.style;
+          part.style.viewTransitionName = name;
+          return [part, viewTransitionName];
+        });
+        transition.finished.finally(() => {
+          for (const [part, name] of before) part.style.viewTransitionName = name;
+        });
+      }
+      // El aviso de cada foto no sube por la página ni llega a la ventana: solo se oye al bajar por el documento.
+      document.addEventListener('load', ({ target }) => {
+        const shot = target.closest?.('.shot');
+        const show = () => shot.setAttribute('data-loaded', '');
+        // Cargada no es pintada: se descodifica ya, antes de que asome, y la sombra espera a que lo esté.
+        // La sombra, que es un SVG, también avisa.
+        if (shot && target.decode) target.decode().then(show, show);
+      }, true);
+      // Sin ella, el navegador dibuja su icono de imagen rota. Como ya no va a llegar, las demás no la esperan.
+      document.addEventListener('error', ({ target }) => {
+        const shot = target.closest?.('.shot');
+        if (!shot) return;
+        shot.hidden = true;
+        shot.setAttribute('data-loaded', '');
+      }, true);
+      // Al volver, la moto necesita su sitio en la lista: se espera a leer la página entera antes de pintar.
+      if (window.navigation?.activation?.navigationType === 'traverse')
+        document.head.append(
+          Object.assign(document.createElement('link'), { rel: 'expect', href: '#pie', blocking: 'render' }),
+        );
+      addEventListener('pageswap', ({ viewTransition, activation }) => {
+        if (!viewTransition) return;
+        hug(document.querySelector('.scene .shot'), viewTransition);
+        if (activation?.entry) pair(activation.entry.url, viewTransition);
+      });
+      addEventListener('pagereveal', ({ viewTransition }) => {
+        const { from, navigationType } = window.navigation?.activation ?? {};
+        if (!viewTransition) return;
+        // Saltarse el viaje no es un error que deba salir en la consola.
+        viewTransition.ready.catch(() => {});
+        // Con la moto viajando de una página a otra, las de la portada no vuelven a entrar.
+        document.documentElement.dataset.toured = '';
+        // Al volver, los resultados tardan un momento: no hay adónde llevar la moto.
+        if (navigationType === 'traverse' && document.querySelector('[data-searching] .reply:empty'))
+          viewTransition.skipTransition();
+        const own = document.querySelector('.scene .shot');
+        // En una ficha, la foto que llega es la grande, que ya tiene el nombre.
+        if (own) hug(own, viewTransition);
+        else if (from) pair(from.url, viewTransition);
+      });
+      // Antes de pintar: si no, la barra aparecería tarde en cada página.
+      try {
+        document.documentElement.toggleAttribute('data-parked', JSON.parse(localStorage.garage).length > 0);
+      } catch {}
+    </script>
+    <slot name="head" />
   </head>
-  <body class="bg-zinc-950 text-zinc-100">
-    <header class="mx-auto max-w-3xl px-4 pt-6">
-      <a href={base} class="inline-flex items-center gap-3 font-semibold">
-        <img src={`${base}logo.webp`} alt="" width="116" height="96" class="h-12 w-auto">
-        Qué moto me compro
+  <body>
+    <a href="#contenido" class="skip">Saltar al contenido</a>
+    {/* La sombra de todas las motos: cada una la coloca bajo sus ruedas. */}
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <radialGradient id="shadow">
+        <stop offset="0" stop-opacity="0.7" />
+        <stop offset="0.55" stop-opacity="0.35" />
+        <stop offset="1" stop-opacity="0" />
+      </radialGradient>
+    </svg>
+    <header class="masthead">
+      <a href={base} class="home-link">
+        <img src={`${base}logo.webp`} alt="" width="116" height="96">
+        <span>quemotomecompro</span>
       </a>
+      <button type="button" popovertarget="menu" class="menu-button">Menú</button>
+      <nav id="menu" popover aria-label="Principal">
+        {
+          LINKS.map(({ path, text }) => (
+            <a href={`${base}${path}`} aria-current={isBrands && path === 'marcas/' ? 'true' : undefined}>{text}</a>
+          ))
+        }
+        <button type="button" popovertarget="menu" popovertargetaction="hide" class="solid">Cerrar</button>
+      </nav>
     </header>
-    <main class="mx-auto max-w-3xl px-4 py-12">
+    <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <footer class="mx-auto max-w-3xl px-4 pb-8 text-sm text-zinc-400">
-      <a href={`${base}avisos.txt`} class="underline">Licencias de terceros</a>
+    <footer class="foot" id="pie">
+      <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
+      <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>
+    <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
+      <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
+      <a href={base}>Comparar</a>
+      <button type="button" data-empty>Vaciar</button>
+    </aside>
+    {/* Fuera de la barra: escondida con ella, no anunciaría la primera moto ni la última. */}
+    <p role="status" class="notice"></p>
+    <script>
+      import { openGarage } from '~/garage';
+
+      const tray = document.querySelector<HTMLElement>('.tray');
+      if (tray) openGarage(tray);
+      // En una fila que se desplaza de lado, al navegador le basta con que asome el enlace enfocado.
+      document.addEventListener('focusin', ({ target }) => {
+        if (target instanceof Element && target.matches(':is(a, button):focus-visible'))
+          target.scrollIntoView({ block: 'nearest', inline: 'center' });
+      });
+      // Un enlace a otra parte de la misma página no cierra el menú por sí solo.
+      const menu = document.getElementById('menu');
+      menu?.addEventListener('click', () => {
+        if (menu.matches(':popover-open')) menu.hidePopover();
+      });
+      // Ni al salir de él con el tabulador, y taparía lo enfocado.
+      menu?.addEventListener('focusout', ({ relatedTarget }) => {
+        if (relatedTarget instanceof Node && !menu.contains(relatedTarget) && menu.matches(':popover-open'))
+          menu.hidePopover();
+      });
+    </script>
   </body>
 </html>

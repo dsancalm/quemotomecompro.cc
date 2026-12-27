@@ -429,6 +429,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 17,
    "weightKg": 256,
    "wheelbaseMm": 1490
@@ -445,6 +447,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Piaggio MP3",
+    "url": "https://de.wikipedia.org/wiki/Piaggio_MP3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -458,6 +465,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 15.5,
    "weightKg": 245,
    "wheelbaseMm": 1500,
@@ -476,6 +485,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Piaggio MP3",
+    "url": "https://de.wikipedia.org/wiki/Piaggio_MP3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -489,6 +503,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 19,
    "weightKg": 225,
    "seatHeightMm": 780,
@@ -508,6 +524,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Piaggio MP3",
+    "url": "https://de.wikipedia.org/wiki/Piaggio_MP3",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -619,6 +640,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 16.7,
    "weightKg": 226,
    "wheelbaseMm": 1440
@@ -629,6 +652,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Piaggio MP3",
+    "url": "https://de.wikipedia.org/wiki/Piaggio_MP3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -642,6 +670,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 278,
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 15.5,
    "weightKg": 222,
    "wheelbaseMm": 1440,
@@ -654,6 +684,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Piaggio MP3",
+    "url": "https://de.wikipedia.org/wiki/Piaggio_MP3",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

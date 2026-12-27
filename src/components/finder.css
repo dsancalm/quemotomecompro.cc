@@ -1,0 +1,1014 @@
+@reference "../layouts/global.css";
+
+/* Este fichero puede cargarse antes que global.css: el orden de las capas hay que decirlo aquí también. */
+@layer theme, base, components, utilities;
+
+@layer components {
+  .ask {
+    label {
+      display: block;
+      margin-bottom: 0.625rem;
+      font-size: 1.1875rem;
+    }
+
+    :root[data-searching] & {
+      max-width: 48rem;
+      padding: 0.75rem var(--gutter) 0;
+    }
+  }
+
+  .ask-box {
+    display: grid;
+    max-width: 48rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    border: 2px solid var(--color-foreground);
+    border-radius: 10px;
+    background: var(--color-background);
+
+    &:has(textarea:focus-visible) {
+      /* Con los colores del sistema no hay sombras. */
+      outline: 3px solid transparent;
+      box-shadow: 0 0 0 3px var(--color-foreground);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 2.75rem;
+      max-height: 10rem;
+      padding: 0.75rem 0.875rem;
+      field-sizing: content;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      outline: none;
+      box-shadow: none;
+      resize: none;
+    }
+
+    > span {
+      grid-column: 1 / -1;
+      padding: 0 0.875rem 0.375rem;
+      color: var(--color-muted-foreground);
+      font-size: 0.875rem;
+    }
+
+    /* El contador solo se enseña cuando queda poco. */
+    > span:not([data-near="true"]),
+    :root[data-searching] .ask:has(&) label {
+      @apply sr-only;
+    }
+
+    button {
+      display: flex;
+      grid-area: 1 / 2;
+      align-items: center;
+      align-self: end;
+      gap: 0.625rem;
+      min-height: 3rem;
+      margin: 0.25rem;
+      padding-inline: 1.125rem 1rem;
+      border-radius: 4px;
+      background: var(--color-foreground);
+      color: var(--color-background);
+      font-size: 1.125rem;
+      font-weight: 650;
+      transition:
+        background-color 0.15s,
+        scale 0.15s;
+
+      svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        transition: translate 0.2s var(--ease-glide);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-foreground-hover);
+        }
+
+        &:hover svg {
+          translate: 3px;
+        }
+      }
+    }
+  }
+
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+
+    /* Al lado de la moto, así caben en una línea. */
+    @media (min-width: 64.01rem) {
+      font-size: 0.9375rem;
+    }
+
+    :root[data-searching] & {
+      display: none;
+    }
+  }
+
+  .answer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 0 clamp(2rem, 5vw, 5.5rem);
+
+    > :not(.reply, .understood) {
+      grid-column: 1 / -1;
+    }
+
+    &[data-kind="comparison"] .reply {
+      grid-column: 1 / -1;
+    }
+
+    /* El pie espera abajo: sin esto subiría y bajaría al llegar los resultados. */
+    :root[data-searching] & {
+      align-content: start;
+      min-height: 100svh;
+    }
+  }
+
+  /* Sin resultados, los ejemplos para volver a probar. */
+  :root[data-searching]:has(.nothing) .examples {
+    display: flex;
+    padding-top: 0.25rem;
+  }
+
+  .answer .nothing {
+    height: clamp(14rem, 44svh, 28rem);
+    aspect-ratio: auto;
+  }
+
+  .reply {
+    padding-inline: var(--gutter) 0;
+    outline: none;
+    box-shadow: none;
+    overflow-wrap: anywhere;
+
+    &:not(:empty),
+    :root[data-searching] & {
+      padding-block: 1.5rem 2rem;
+    }
+
+    h1 {
+      font-size: clamp(1.625rem, 3.2vw, 3rem);
+    }
+
+    h1 + p {
+      margin-top: 0.75rem;
+    }
+
+    p {
+      max-width: 38em;
+    }
+
+    .searching,
+    .failed,
+    :root[data-searching] &:empty::before {
+      font-size: 1.75rem;
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    [data-kind="comparison"] & {
+      padding-right: var(--gutter);
+
+      h1 {
+        max-width: 34em;
+        font-size: clamp(1.5rem, 2.6vw, 2.375rem);
+        line-height: 1.1;
+      }
+    }
+  }
+
+  /* Al abrir un enlace, desde antes de que cargue el buscador; con todo ya en caché no llega a verse. */
+  :root[data-searching] .reply:empty {
+    animation: appear 0s 0.5s backwards;
+
+    &::before {
+      content: "Buscando…";
+    }
+  }
+
+  /* Una raya que va y viene bajo «Buscando…». */
+  .searching::after,
+  :root[data-searching] .reply:empty::after {
+    display: block;
+    width: 6rem;
+    height: 4px;
+    margin-top: 1rem;
+    background: var(--color-foreground);
+    content: "";
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: look 1s ease-in-out infinite alternate;
+    }
+  }
+
+  .understood {
+    align-self: start;
+    padding: 1.5rem var(--gutter) 2rem 0;
+
+    h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.5rem;
+    }
+
+    li {
+      padding-block: 0.375rem;
+      border-top: 1px solid var(--color-border);
+      font-weight: 600;
+
+      &:first-child {
+        border-top: 2px solid var(--color-foreground);
+      }
+    }
+  }
+
+  .results {
+    overflow-x: clip;
+    padding-bottom: 4.5rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-inline: calc(var(--gutter) - 0.25rem);
+
+    fieldset {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      padding: 0.25rem;
+      scrollbar-width: none;
+    }
+
+    .orders {
+      min-width: 0;
+    }
+
+    legend {
+      float: left;
+      padding-right: 0.75rem;
+      color: var(--color-muted-foreground);
+      white-space: nowrap;
+    }
+  }
+
+  /* Las que mejor encajan, las primeras y más grandes. */
+  .ranked {
+    grid-template-columns: repeat(60, minmax(0, 1fr));
+    margin: 1rem var(--gutter) 0;
+
+    .card {
+      --label: none;
+
+      grid-column: span 12;
+    }
+
+    .card:nth-child(-n + 7) {
+      grid-column: span 15;
+    }
+
+    .card:nth-child(-n + 3) {
+      --label: inline;
+
+      grid-column: span 20;
+
+      h3 {
+        font-size: 1.625rem;
+      }
+
+      .figures dd {
+        font-size: 1.4375rem;
+      }
+
+      @media (min-width: 75rem) {
+        .figures {
+          grid-template-columns: repeat(4, auto);
+          justify-content: start;
+          column-gap: 1.5rem;
+        }
+      }
+    }
+  }
+
+  .reasons {
+    margin-top: 0.5rem;
+    line-height: 1.35;
+  }
+
+  .misses {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .sheet {
+    position: relative;
+    margin-inline: var(--gutter);
+
+    table {
+      width: 100%;
+    }
+  }
+
+  .results .sheet {
+    --label: none;
+
+    margin-top: 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    th,
+    td {
+      height: 3rem;
+      padding-left: 1.25rem;
+      border-bottom: 1px solid var(--color-border);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    th:first-child {
+      position: sticky;
+      left: 0;
+      padding-left: 0;
+      background: var(--color-background) padding-box;
+      text-align: left;
+    }
+
+    th > div {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    thead th {
+      border-bottom: 2px solid var(--color-foreground);
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    a {
+      padding-block: 0.75rem;
+
+      small {
+        display: inline-block;
+        margin-left: 0.3em;
+      }
+    }
+
+    td {
+      font-variant-numeric: tabular-nums;
+    }
+
+    small {
+      font-weight: 400;
+    }
+
+    [data-order="true"] {
+      color: var(--color-foreground);
+      font-weight: 650;
+    }
+  }
+
+  .versus {
+    --tall: clamp(13rem, calc(62vw / var(--bikes)), 31rem);
+
+    overflow-x: clip;
+
+    > :last-child {
+      padding-bottom: 4.5rem;
+    }
+
+    /* De lado a lado, cada una con su color. */
+    .cards {
+      grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+    }
+
+    .cards .tile,
+    h3 a::after {
+      height: var(--tall);
+      aspect-ratio: auto;
+    }
+
+    .about {
+      padding-left: 1.25rem;
+
+      h3 {
+        font-size: 1.625rem;
+      }
+    }
+
+    .card:first-child .about {
+      padding-left: var(--gutter);
+    }
+
+    /* Las cuatro en fila o de dos en dos, y en todas las motos igual: la primera tiene menos sitio. */
+    .figures {
+      grid-template-columns: repeat(4, minmax(max-content, 5.5rem));
+      justify-content: start;
+      column-gap: 1rem;
+    }
+
+    @media (max-width: 96rem) {
+      &[data-bikes="4"] .figures {
+        grid-template-columns: repeat(2, minmax(max-content, 5.5rem));
+      }
+    }
+
+    @media (max-width: 68rem) {
+      &[data-bikes="3"] .figures {
+        grid-template-columns: repeat(2, minmax(max-content, 5.5rem));
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      /* Las que llegan desde la barra de comparar ya vienen de viaje. */
+      :root:not([data-flown]) & .cards .shot {
+        animation: roll-in 0.8s var(--ease-glide) backwards;
+      }
+
+      .card:nth-child(odd) {
+        --from: -40%;
+      }
+      .card:nth-child(even) {
+        --from: 40%;
+      }
+    }
+  }
+
+  .adder {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) auto;
+    justify-content: start;
+    gap: 0.25rem 0.5rem;
+    padding: 2rem var(--gutter) 4.5rem;
+
+    label,
+    p {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--color-muted-foreground);
+    }
+
+    input {
+      min-width: 0;
+      height: 3rem;
+      padding-inline: 0.75rem;
+      border: 2px solid var(--color-foreground);
+      border-radius: 4px;
+    }
+  }
+
+  .judgement {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
+    padding: 3rem var(--gutter) 0;
+
+    .verdict {
+      font-size: clamp(1.5rem, 2.4vw, 2.125rem);
+      font-weight: 650;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    div {
+      display: grid;
+      align-content: start;
+      gap: 0.75rem;
+    }
+  }
+
+  .facts {
+    padding-block: 2.5rem 0;
+
+    .heading {
+      justify-content: space-between;
+    }
+
+    &:has(.switch :checked) [data-same="true"] {
+      display: none;
+    }
+
+    table {
+      table-layout: fixed;
+    }
+
+    /* La foto solo hace falta en el móvil, donde el dato no tiene columna y todo va más junto. */
+    .tile {
+      display: none;
+      height: 3.25rem;
+      margin-bottom: 0.375rem;
+      aspect-ratio: auto;
+    }
+
+    th,
+    td {
+      padding: 0.625rem 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+      overflow-wrap: break-word;
+      text-align: left;
+    }
+
+    td {
+      font-size: 1.1875rem;
+    }
+
+    .value,
+    td small {
+      white-space: nowrap;
+    }
+
+    td small {
+      font-weight: 400;
+    }
+
+    tbody th {
+      padding-left: 0;
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    /* Los nombres de las motos no se pierden al bajar. */
+    thead :is(th, td) {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      border-bottom: 0;
+      background: var(--color-background);
+      box-shadow: inset 0 -2px var(--color-foreground);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      vertical-align: bottom;
+
+      span,
+      small {
+        display: block;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+    }
+
+    [data-best="true"] {
+      background: var(--color-muted);
+      font-weight: 650;
+
+      svg {
+        display: inline;
+        width: 1.125rem;
+        height: 1.125rem;
+        margin-left: 0.5rem;
+        stroke-width: 3;
+        vertical-align: -2px;
+      }
+    }
+
+    [data-missing="true"] {
+      color: var(--color-muted-foreground);
+      font-size: 1rem;
+    }
+  }
+
+  .switch {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.625rem;
+    cursor: pointer;
+
+    input {
+      position: relative;
+      width: 3rem;
+      height: 1.75rem;
+      border-radius: 1rem;
+      appearance: none;
+      background: #7a8187;
+      cursor: pointer;
+      transition: background-color 0.15s;
+
+      &::before {
+        position: absolute;
+        inset: 4px auto 4px 4px;
+        width: 1.25rem;
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+        transition: translate 0.2s var(--ease-glide);
+      }
+
+      @media (hover: hover) {
+        .switch:hover & {
+          background: var(--color-muted-foreground);
+        }
+      }
+
+      &:checked,
+      .switch:hover &:checked {
+        background: var(--color-foreground);
+
+        &::before {
+          translate: 1.25rem;
+        }
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .switch input {
+      appearance: auto;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .answer,
+    .judgement {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .reply {
+      padding-right: var(--gutter);
+    }
+
+    /* En una frase: «Lo que he entendido: naked, carnet A2». */
+    .understood {
+      padding: 0 var(--gutter) 1.25rem;
+
+      h2 {
+        display: inline;
+        margin: 0;
+        color: var(--color-muted-foreground);
+        font: 400 1.0625rem / 1.45 var(--font-sans);
+        letter-spacing: 0;
+
+        &::after {
+          content: ": ";
+        }
+      }
+
+      :is(ul, li) {
+        display: inline;
+      }
+
+      li,
+      li:first-child {
+        padding: 0;
+        border: 0;
+      }
+
+      li:not(:last-child)::after {
+        content: ", ";
+      }
+    }
+
+    .controls fieldset:last-child legend {
+      @apply sr-only;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    /* La columna fija deja sitio a las cifras. */
+    .results .sheet th:first-child {
+      min-width: 10.5rem;
+      max-width: 10.5rem;
+      white-space: normal;
+
+      small {
+        width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    .results .sheet :is(th, td):not(:first-child) {
+      padding-left: 0.75rem;
+    }
+
+    .ask-box textarea {
+      font-size: 1.125rem;
+    }
+
+    .ask-box button {
+      padding-inline: 0.875rem;
+
+      span {
+        @apply sr-only;
+      }
+    }
+
+    .examples {
+      flex-wrap: nowrap;
+      margin-inline: calc(var(--gutter) * -1);
+      overflow-x: auto;
+      padding-inline: var(--gutter);
+      scrollbar-width: none;
+      white-space: nowrap;
+
+      :focus-visible {
+        outline-offset: -3px;
+      }
+    }
+
+    .reply:not(:empty),
+    :root[data-searching] .reply {
+      padding-block: 1rem;
+    }
+
+    /* La respuesta manda, y la letra pequeña deja sitio a la primera moto. */
+    [data-kind="recommendation"] {
+      .reply {
+        h1 {
+          font-size: 1.375rem;
+        }
+
+        h1 + p {
+          margin-top: 0.375rem;
+          color: var(--color-muted-foreground);
+          font-size: 0.9375rem;
+          line-height: 1.4;
+        }
+      }
+
+      .understood {
+        padding-bottom: 0.75rem;
+
+        :is(h2, li) {
+          font-size: 0.9375rem;
+        }
+      }
+    }
+
+    /* Los órdenes se deslizan hasta el borde; cómo verlos se queda a mano. */
+    .controls {
+      flex-wrap: nowrap;
+      gap: 0;
+      padding-right: 0;
+
+      > fieldset {
+        flex: none;
+      }
+
+      /* Se paran siempre a principio de botón, y se desvanecen al pasar: asomaba media letra junto a «Tabla». */
+      .orders {
+        overflow-x: auto;
+        margin-left: 0.5rem;
+        mask-image: linear-gradient(90deg, #0000, #000 0.25rem);
+        scrollbar-width: none;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 0.25rem;
+
+        fieldset {
+          width: max-content;
+          overflow: visible;
+          padding-inline: 0.25rem 6rem;
+        }
+
+        .pick:not(:last-child) {
+          scroll-snap-align: start;
+        }
+      }
+    }
+
+    .ranked {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-inline: 0;
+
+      .card:nth-child(n) {
+        --label: none;
+
+        grid-column: auto;
+
+        h3 {
+          font-size: 1.125rem;
+        }
+
+        .figures dd {
+          font-size: 1.0625rem;
+        }
+      }
+
+      .card:nth-child(-n + 2) {
+        --label: inline;
+        --shape: 3 / 2;
+
+        grid-column: 1 / -1;
+
+        h3 {
+          font-size: 1.5rem;
+        }
+
+        .about {
+          padding-inline: var(--gutter);
+        }
+
+        .figures > div {
+          flex-basis: auto;
+        }
+
+        .figures dd {
+          font-size: 1.1875rem;
+        }
+      }
+
+      /* La tercera empieza la primera fila de dos. */
+      .card:nth-child(n + 3) .about {
+        padding-inline: 0.75rem 0.5rem;
+      }
+
+      .card:nth-child(2n + 3) .about {
+        padding-left: var(--gutter);
+      }
+    }
+
+    /* Las demás fotos no le quitan conexión a la primera, la única que se ve al llegar; como mucho, dos segundos. */
+    .ranked:has(> :first-child .shot:not([data-loaded]))
+      > :not(:first-child)
+      .shot:not([data-loaded])
+      img {
+      animation: wait-turn 2s;
+    }
+
+    .versus {
+      --tall: 12rem;
+
+      .about {
+        padding-left: 0.75rem;
+
+        h3 {
+          font-size: 1.1875rem;
+        }
+
+        .figures {
+          display: none;
+        }
+      }
+
+      /* De dos en dos: cuatro en fila no se verían. */
+      &[data-bikes="4"] {
+        .cards {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .card:nth-child(odd) .about {
+          padding-left: var(--gutter);
+        }
+      }
+
+      /* Tres sí caben, y así ninguna queda suelta ni se ve más que otra. */
+      &[data-bikes="3"] {
+        --tall: clamp(9.5rem, 28vw, 12rem);
+
+        .about h3 {
+          font-size: 1.0625rem;
+        }
+
+        .compare {
+          padding-inline: 0.5rem;
+          font-size: 0.875rem;
+        }
+      }
+    }
+
+    .facts {
+      th,
+      td {
+        padding-inline: 0.375rem;
+      }
+
+      td {
+        font-size: 1.0625rem;
+      }
+
+      tbody th {
+        font-size: 0.9375rem;
+        line-height: 1.25;
+      }
+
+      .aside {
+        display: block;
+      }
+
+      [data-best="true"] svg {
+        width: 1rem;
+        height: 1rem;
+        margin-left: 0.125rem;
+      }
+
+      /* Con tres o cuatro, el nombre del dato va encima: así caben todas. */
+      table:is([data-bikes="3"], [data-bikes="4"]) {
+        &,
+        tbody {
+          display: block;
+        }
+
+        thead {
+          display: contents;
+        }
+
+        tr {
+          display: grid;
+          grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+          border-bottom: 1px solid var(--color-border);
+        }
+
+        thead tr {
+          position: sticky;
+          top: 0;
+          z-index: 1;
+          border: 0;
+        }
+
+        thead td {
+          display: none;
+        }
+
+        .tile {
+          display: block;
+        }
+
+        th,
+        td {
+          padding: 0.125rem 0.5rem 0.625rem 0;
+          border: 0;
+        }
+
+        thead th {
+          position: static;
+          padding-top: 0.5rem;
+          font-size: 1.0625rem;
+          vertical-align: top;
+
+          :is(span:not([class]), small) {
+            font-size: 0.875rem;
+          }
+        }
+
+        tbody th {
+          grid-column: 1 / -1;
+          padding-block: 0.625rem 0;
+        }
+
+        [data-best="true"] {
+          background: none;
+        }
+
+        /* Aquí puede no caber en una línea: baja la unidad con su señal, no la señal sola. */
+        .value {
+          white-space: normal;
+        }
+      }
+
+      table[data-bikes="4"] td {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  /* Con la letra muy ampliada, una por fila. */
+  @media (max-width: 19.99rem) {
+    :is(.ranked, .versus[data-bikes] .cards) {
+      grid-template-columns: minmax(0, 1fr);
+
+      .card:nth-child(n) {
+        grid-column: auto;
+      }
+    }
+  }
+}
+
+@keyframes appear {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes wait-turn {
+  from,
+  to {
+    display: none;
+  }
+}
+
+@keyframes look {
+  to {
+    translate: 6rem 0;
+  }
+}
+
+@keyframes roll-in {
+  from {
+    transform: translateX(var(--from));
+  }
+}

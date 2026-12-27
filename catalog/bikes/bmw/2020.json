@@ -122,7 +122,6 @@
    "dryWeightKg": 165,
    "seatHeightMm": 845,
    "wheelbaseMm": 1465,
-   "tankL": 13,
    "co2GKm": 88,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 165,
@@ -480,6 +479,9 @@
   "specs": {
    "displacementCc": 1170,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 80,
    "weightKg": 229,
    "seatHeightMm": 860,
@@ -508,6 +510,16 @@
     "license": "PDM-1.0"
    },
    {
+    "name": "Wikipedia (en): BMW R12 (2024)",
+    "url": "https://en.wikipedia.org/wiki/BMW_R12_(2024)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 12 (2024)",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_12_(2024)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
     "name": "Motofichas, altura del asiento",
     "url": "https://www.motofichas.com/marcas/bmw/r-12-gs",
     "license": "Cita con enlace"
@@ -525,6 +537,9 @@
   "specs": {
    "displacementCc": 1170,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 80,
    "weightKg": 220,
    "seatHeightMm": 795,
@@ -551,6 +566,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R12 (2024)",
+    "url": "https://en.wikipedia.org/wiki/BMW_R12_(2024)",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 12 (2024)",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_12_(2024)",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -625,6 +650,9 @@
   "specs": {
    "displacementCc": 1300,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "liquid",
+   "finalDrive": "shaft",
    "powerKw": 107,
    "weightKg": 269,
    "seatHeightMm": 870,
@@ -651,6 +679,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R1300GS",
+    "url": "https://en.wikipedia.org/wiki/BMW_R1300GS",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 1300 GS",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_1300_GS",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -869,6 +907,9 @@
   "specs": {
    "displacementCc": 1802,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 67,
    "weightKg": 398,
    "wheelbaseMm": 1695,
@@ -894,6 +935,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R18",
+    "url": "https://en.wikipedia.org/wiki/BMW_R18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 18",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 18",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -908,6 +964,9 @@
   "specs": {
    "displacementCc": 1802,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 67,
    "weightKg": 365,
    "wheelbaseMm": 1731,
@@ -927,6 +986,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R18",
+    "url": "https://en.wikipedia.org/wiki/BMW_R18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 18",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 18",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -941,6 +1015,9 @@
   "specs": {
    "displacementCc": 1802,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 67,
    "weightKg": 374,
    "wheelbaseMm": 1720,
@@ -960,6 +1037,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R18",
+    "url": "https://en.wikipedia.org/wiki/BMW_R18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 18",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 18",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -974,6 +1066,9 @@
   "specs": {
    "displacementCc": 1802,
    "cylinders": 2,
+   "engineLayout": "boxer",
+   "cooling": "oil",
+   "finalDrive": "shaft",
    "powerKw": 67,
    "weightKg": 427,
    "wheelbaseMm": 1695,
@@ -993,6 +1088,21 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): BMW R18",
+    "url": "https://en.wikipedia.org/wiki/BMW_R18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): BMW R 18",
+    "url": "https://fr.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): BMW R 18",
+    "url": "https://de.wikipedia.org/wiki/BMW_R_18",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

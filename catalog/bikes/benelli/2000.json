@@ -192,10 +192,8 @@
    "finalDrive": "chain",
    "powerKw": 106,
    "weightKg": 220,
-   "dryWeightKg": 198,
    "seatHeightMm": 810,
    "wheelbaseMm": 1420,
-   "tankL": 18,
    "topSpeedKmh": 260
   },
   "registrations": 29,
@@ -301,6 +299,8 @@
   "specs": {
    "displacementCc": 1131,
    "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
    "powerKw": 92,
    "weightKg": 222,
    "wheelbaseMm": 1530
@@ -317,6 +317,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Benelli TreK 1130",
+    "url": "https://de.wikipedia.org/wiki/Benelli_TreK_1130",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  }

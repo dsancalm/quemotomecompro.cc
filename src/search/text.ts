@@ -1,0 +1,160 @@
+/** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos. */
+const THOUSANDS_RANGE =
+  /(?<![a-z\d.-])(\d+(?:\.\d)?) ?(a|(?<=\bentre \S+ ?)y|o|-) ?(\d+) ?(?:mil|k)\b/g;
+
+const UNITS: Record<string, number> = {
+  uno: 1,
+  un: 1,
+  dos: 2,
+  tres: 3,
+  cuatro: 4,
+  cinco: 5,
+  seis: 6,
+  siete: 7,
+  ocho: 8,
+  nueve: 9,
+};
+const TEENS = Object.fromEntries(
+  (
+    'diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve ' +
+    'veinte veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve'
+  )
+    .split(' ')
+    .map((word, i) => [word, i + 10]),
+);
+const TENS: Record<string, number> = {
+  treinta: 30,
+  cuarenta: 40,
+  cincuenta: 50,
+  sesenta: 60,
+  setenta: 70,
+  ochenta: 80,
+  noventa: 90,
+};
+const HUNDREDS: Record<string, number> = {
+  cien: 100,
+  ciento: 100,
+  doscientos: 200,
+  trescientos: 300,
+  cuatrocientos: 400,
+  quinientos: 500,
+  seiscientos: 600,
+  setecientos: 700,
+  ochocientos: 800,
+  novecientos: 900,
+};
+const NUMBER_WORDS = {
+  ...UNITS,
+  ...TEENS,
+  veintiun: 21,
+  ...TENS,
+  ...HUNDREDS,
+};
+
+const anyOf = (words: Record<string, number>) =>
+  `(?:${Object.keys(words).join('|')})\\b`;
+const BELOW_100 = `(?:${anyOf(TENS)}(?: y ${anyOf(UNITS)})?|${anyOf(TEENS)}|veintiun\\b|${anyOf(UNITS)})`;
+/** "Setenta y cinco" es un número; "setenta y noventa", dos. */
+const SPOKEN = `(?:${anyOf(HUNDREDS)}(?: ${BELOW_100})?|${BELOW_100})`;
+const UNIT =
+  ' (?:caballos|cv|kw|kilos|kg|cc|centimetros|euros|litros|km|kilometros|anos|mil)\\b';
+/** Los pequeños, solo con su unidad detrás: "dos" también es "para dos". */
+const SPOKEN_NUMBER = new RegExp(
+  `(?<!\\b(?:metro|uno)(?: y| con)? )(?!(?<=\\b${anyOf(TENS)} y )${anyOf(UNITS)})\\b${SPOKEN}(?=(?: (?:y|a|o|u) (?:los )?${SPOKEN})?${UNIT})|` +
+    `\\b(?!cien(?:to)?\\b)${anyOf(HUNDREDS)}(?: ${BELOW_100})?|` +
+    `(?<=\\b(?:los|anos) )(?:setenta|ochenta|noventa)\\b|` +
+    `(?<=\\basiento (?:(?:a|de|hasta|como|mucho|maximo|menos|unos) )+)(?:setenta|ochenta|noventa)\\b(?: y ${anyOf(UNITS)})?|` +
+    `(?<=\\bmil )cien\\b|\\bciento ${BELOW_100}|(?<=\\b(?:scooter|moto|ciclomotor|una) de )cincuenta\\b`,
+  'g',
+);
+/** "Del dos mil diez en adelante". */
+const YEAR_IN_WORDS = new RegExp(
+  `(?<=\\b(?:del?|desde(?: el)?|ano|a partir del?|posterior al?|anterior al?|entre(?: el)?|hasta el) )(?:dos|2) mil (${anyOf(TEENS)}|${anyOf(UNITS)})(?! ?(?:euros|€|cc))`,
+  'g',
+);
+const toNumber = (words: string) =>
+  words
+    .split(' ')
+    .reduce(
+      (sum, word) =>
+        sum + (NUMBER_WORDS[word as keyof typeof NUMBER_WORDS] ?? 0),
+      0,
+    );
+
+/** Minúsculas, sin tildes y con los números en formato de código: "1,60" es 1.60 y "5.000" es 5000. */
+export function normalize(text: string): string {
+  return (
+    text
+      // Los móviles escriben así el apóstrofo de "1'60".
+      .replace(/[’‘´`′]/g, "'")
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      // Ni los dos puntos ni el punto final son parte del número: "presupuesto: 4500."
+      .replaceAll(':', ' ')
+      .replace(/\b([a-z]+cient|quinient)as\b/g, '$1os')
+      .replace(
+        /\b(dos|tres|cuatro|seis|sete|ocho|nove) cientos\b/g,
+        '$1cientos',
+      )
+      .replace(/\bc\. ?v\b\.?/g, 'cv')
+      .replace(/(\d)'(?=\d{3}\b)/g, '$1')
+      .replace(YEAR_IN_WORDS, (_, words = '') => `${2000 + toNumber(words)}`)
+      .replace(
+        /(?<=\b(?:del|el|al|ano|(?:posterior|anterior|antes|despues) (?:a|de)) )(?:dos|2) mil\b(?! ?(?:euros|€|cc|\d|(?:cien|dos|tres|cuatro|quini|seis|sete|ocho|nove)[a-z]*t[eo]s?\b))/g,
+        '2000',
+      )
+      .replace(SPOKEN_NUMBER, (words) => `${toNumber(words)}`)
+      .replace(/(\d)\.(?!\d)/g, '$1 .')
+      // "500 centímetros" es una cilindrada; "165 centímetros", una estatura.
+      .replace(
+        /\bcentimetros cubicos\b|(?<=\d{3} ?)(?<!(?<!\b(?:motos?|scooters?|motor) de )\b(?:1[3-9]\d|20\d) ?)centimetros\b/g,
+        'cc',
+      )
+      // "1 metro 65 cm".
+      .replace(
+        /(?<![\d.])\b(1|2|un) ?(?:m|metros?)(?: (?:y|con))? ?(\d\d)(?: ?(?:cm|centimetros)\b|(?! ?[a-z€\d.])|(?= (?!(?:cc|cv|euros|kg|kilos)\b)[a-z]))/g,
+        (_, metres, rest) => `${metres === 'un' ? 1 : metres}.${rest} m`,
+      )
+      // "Dos mil quinientos", "mil doscientos" y "mil euros".
+      .replace(/\b(\d+) mil (?=[1-9][05]0\b(?! ?c))/g, '$1')
+      .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b|9\d\d\b)/g, '1')
+      .replace(/(?<!\d ?)\bmil(?= ?(?:€|euros|cc))/g, '1000')
+      .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')
+      .replace(/\b(\d{1,2})\s(?=000\b|\d{3} ?(?:€|euros?\b))/g, '$1')
+      .replace(/\b(\d{1,2}),(\d{3})(?!\d)/g, '$1$2')
+      .replace(/(\d),(\d)/g, '$1.$2')
+      // "Entre 3 y 4000 euros".
+      .replace(
+        /\b(entre|de|unos) ([1-9]\d?)( (?:a|(?<=\bentre \d+ )y|o) )(?=([1-9]\d?)000\b)/g,
+        (all, link, from, and, to) =>
+          Number(from) < Number(to) ? `${link} ${from}000${and}` : all,
+      )
+      .replace(THOUSANDS_RANGE, (all, from, link, to) =>
+        Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
+      )
+      .replace(
+        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|\d))/g,
+        (_, thousands) => `${thousands * 1000} euros`,
+      )
+      .replace(
+        /(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b/g,
+        (_, thousands) => `${thousands * 1000}`,
+      )
+      .replace(/\s+/g, ' ')
+      .trim()
+  );
+}
+
+/** Trozos de letras o de cifras: "MT-07" y "mt7" dan ["mt", "7"]. */
+export function atoms(text: string): string[] {
+  const parts = normalize(text).match(/[a-z]+|\d+/g) ?? [];
+  return parts.map((part) => part.replace(/^0+(?=\d)/, ''));
+}
+
+export function joinList(items: string[]): string {
+  const last = items.at(-1) ?? '';
+  if (items.length < 2) return last;
+  const and = /^h?i(?!e)/i.test(last) ? 'e' : 'y';
+  return `${items.slice(0, -1).join(', ')} ${and} ${last}`;
+}

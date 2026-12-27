@@ -76,6 +76,7 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 899,
+   "engineLayout": "inline",
    "powerKw": 61.1,
    "weightKg": 312,
    "wheelbaseMm": 1709,
@@ -88,6 +89,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Can-Am Ryker",
+    "url": "https://fr.wikipedia.org/wiki/Can-Am_Ryker",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

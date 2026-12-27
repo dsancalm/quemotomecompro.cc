@@ -8,4 +8,4 @@ interface Props {
 const { name, url } = describeLicense(Astro.props.license);
 ---
 
-{url ? <a href={url} rel="license" class="underline">{name}</a> : name}
+{url ? <a href={url} rel="license" class="underline whitespace-nowrap">{name}</a> : name}

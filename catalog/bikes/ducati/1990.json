@@ -49,7 +49,6 @@
    "powerKw": 39,
    "weightKg": 191,
    "dryWeightKg": 170,
-   "seatHeightMm": 810,
    "wheelbaseMm": 1410,
    "tankL": 17.5
   },
@@ -158,6 +157,9 @@
   "specs": {
    "displacementCc": 748,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 72,
    "weightKg": 207,
    "wheelbaseMm": 1410
@@ -168,6 +170,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 748",
+    "url": "https://en.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 748",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_748",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -580,6 +592,9 @@
   "specs": {
    "displacementCc": 888,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 80,
    "weightKg": 195,
    "wheelbaseMm": 1430
@@ -596,6 +611,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 888",
+    "url": "https://en.wikipedia.org/wiki/Ducati_888",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -910,6 +930,9 @@
   "specs": {
    "displacementCc": 996,
    "cylinders": 2,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 94,
    "weightKg": 205,
    "wheelbaseMm": 1410
@@ -920,6 +943,16 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Ducati 996",
+    "url": "https://en.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (fr): Ducati 996",
+    "url": "https://fr.wikipedia.org/wiki/Ducati_996",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1002,7 +1035,7 @@
   "brand": "Ducati",
   "model": "Monster 900",
   "yearFrom": 1993,
-  "yearTo": 2001,
+  "yearTo": 2003,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1015,9 +1048,10 @@
    "seatHeightMm": 770,
    "wheelbaseMm": 1430,
    "tankL": 18,
-   "topSpeedKmh": 210
+   "topSpeedKmh": 210,
+   "priceEur": 11651
   },
-  "registrations": 1037,
+  "registrations": 999,
   "photo": {
    "file": "ducati-monster900-1993.webp",
    "author": "Maga dj",

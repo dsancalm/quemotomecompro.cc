@@ -195,6 +195,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 10.5,
    "weightKg": 149,
    "wheelbaseMm": 1380
@@ -211,6 +213,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Daelim Roadwin R F.I",
+    "url": "https://de.wikipedia.org/wiki/Daelim_Roadwin_R_F.I",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -224,6 +231,8 @@
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 124,
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 10.9,
    "weightKg": 162,
    "wheelbaseMm": 1390
@@ -234,6 +243,11 @@
     "name": "DGT, microdatos de matriculaciones",
     "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
     "license": "CC-BY-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Daelim Roadwin R F.I",
+    "url": "https://de.wikipedia.org/wiki/Daelim_Roadwin_R_F.I",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

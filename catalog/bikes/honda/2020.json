@@ -451,9 +451,9 @@
   "registrations": 6033,
   "photo": {
    "file": "honda-cb750hornet.webp",
-   "author": "Chanokchon",
+   "author": "802xr",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Honda_CB750_Hornet.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB750_Hornet_2027.jpg"
   },
   "sources": [
    {
@@ -784,6 +784,9 @@
   "specs": {
    "displacementCc": 1084,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 75,
    "weightKg": 253,
    "wheelbaseMm": 1570,
@@ -803,6 +806,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda CRF 1100 L Africa Twin",
+    "url": "https://de.wikipedia.org/wiki/Honda_CRF_1100_L_Africa_Twin",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -1184,6 +1192,9 @@
   "specs": {
    "displacementCc": 745,
    "cylinders": 2,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 43.1,
    "weightKg": 224,
    "seatHeightMm": 802,
@@ -1196,9 +1207,9 @@
   "registrations": 8870,
   "photo": {
    "file": "honda-nc750x-2021.webp",
-   "author": "Chanokchon",
+   "author": "AndreasMacher",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Honda_NC750X_(DCT).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750XD_RH09.jpg"
   },
   "sources": [
    {
@@ -1210,6 +1221,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): Honda NC 750 X",
+    "url": "https://de.wikipedia.org/wiki/Honda_NC_750_X",
+    "license": "CC-BY-SA-4.0"
    },
    {
     "name": "Motofichas, altura del asiento",
@@ -1400,9 +1416,9 @@
   "registrations": 31211,
   "photo": {
    "file": "honda-sh125i.webp",
-   "author": "Corvettec6r",
+   "author": "Wertywert73",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_in_Fisciano.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125i_JF41_Baujahr_2013_Handelsname_SH125AD.jpg"
   },
   "sources": [
    {

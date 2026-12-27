@@ -285,6 +285,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 128,
    "weightKg": 213,
    "wheelbaseMm": 1430,
@@ -310,6 +313,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta F4 1000 SENNA",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_1000_SENNA",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
@@ -324,6 +332,9 @@
   "specs": {
    "displacementCc": 998,
    "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
    "powerKw": 127,
    "weightKg": 213,
    "wheelbaseMm": 1420,
@@ -341,6 +352,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (de): MV Agusta F4 1000 SENNA",
+    "url": "https://de.wikipedia.org/wiki/MV_Agusta_F4_1000_SENNA",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },

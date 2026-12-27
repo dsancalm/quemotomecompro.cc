@@ -1436,6 +1436,9 @@
   "specs": {
    "displacementCc": 561,
    "cylinders": 4,
+   "engineLayout": "v",
+   "cooling": "liquid",
+   "finalDrive": "belt",
    "powerKw": 51,
    "weightKg": 228,
    "wheelbaseMm": 1580,
@@ -1461,6 +1464,11 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (fr): QJ Motor SRV 600 V4",
+    "url": "https://fr.wikipedia.org/wiki/QJ_Motor_SRV_600_V4",
+    "license": "CC-BY-SA-4.0"
    }
   ]
  },
