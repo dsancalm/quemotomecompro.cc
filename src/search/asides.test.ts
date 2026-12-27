@@ -668,7 +668,9 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'cross para mi hijo de 12 años',
       'cross, chaval de 12 años',
       'moto para un niño',
-      'tengo un crío de 10 años y busco moto',
+      'quiero regalarle una moto a mi hija de 11 años',
+      'qué moto puede llevar mi hijo de 14 años',
+      'trail con asiento bajo para mi hijo de 14 años',
     ]) {
       const { candidates, summary } = recommend(query);
       expect(candidates).toEqual([]);
@@ -682,6 +684,31 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'llevo a mi hijo de 8 años de paquete, naked',
     ])
       expect(recommend(query).candidates).not.toEqual([]);
+  });
+
+  it('el niño que va detrás es un pasajero', () => {
+    for (const query of [
+      'scooter para recoger a mi hijo de 10 años del colegio',
+      'trail con sitio para mi hijo de 10 años',
+      'touring, mi hijo de 13 años viene conmigo',
+      'mi hija de 11 años quiere venir conmigo, trail',
+      'moto para mí y para mi hijo de 10 años',
+    ])
+      expect(recommend(query).criteria).toContain('Llevar pasajero');
+  });
+
+  it('si no se sabe si la conduce el niño, propone y avisa', () => {
+    for (const query of [
+      'tengo un crío de 10 años y busco moto naked',
+      'mi hijo de 12 años, trail',
+    ]) {
+      const { candidates, summary } = recommend(query);
+      expect(candidates).not.toEqual([]);
+      expect(summary.join(' ')).toContain('la edad del niño');
+    }
+    expect(
+      recommend('trail grande con maletas para los niños').candidates,
+    ).not.toEqual([]);
   });
 
   it('«que tenga 10 años» es la edad de la moto si no se habla de nadie', () => {

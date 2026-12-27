@@ -218,7 +218,7 @@ export function recommend(
   // Quien pide una época ya cuenta con que la moto sea antigua.
   const isDated = criteria.some(({ isPeriod }) => isPeriod);
   const pool = choosePool(request, catalog);
-  const isSummed = criteria.includes(popular) && !isDated;
+  const isSummed = criteria.includes(popular) && !isDated && !named;
   const ranked = (isSummed ? withAllSales(pool, catalog) : pool).map((bike) =>
     rank(bike, criteria, isDated ? (bike.registrations ?? 0) : demandFor(bike)),
   );

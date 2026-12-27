@@ -673,6 +673,16 @@ describe('recomendar', () => {
     expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
   });
 
+  it('de un modelo, la generación más vendida', () => {
+    const catalog = [
+      like('Yamaha', 'MT-09', { yearFrom: 2013, registrations: 839 }),
+      like('Yamaha', 'MT-09', { yearFrom: 2021, registrations: 5971 }),
+    ];
+    expect(
+      recommend('la mt-09 más vendida', catalog).candidates[0]?.bike,
+    ).toMatchObject({ yearFrom: 2021, registrations: 5971 });
+  });
+
   it('entre dos generaciones, la más vendida es la suya y no la del modelo', () => {
     const catalog = [
       like('Yamaha', 'YZF-R1', {
@@ -741,5 +751,11 @@ describe('recomendar', () => {
     expect(
       recommend('una honda para mi mujer que tenga 10 años').criteria,
     ).toEqual(['Marca: Honda', 'Año 2016']);
+  });
+
+  it('un «no» sobre otra cosa no rechaza la moto, aunque falte la coma', () => {
+    expect(
+      recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
+    ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
   });
 });

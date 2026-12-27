@@ -418,9 +418,11 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
   [
-    '\\binfantil(?:es)?\\b|(?<!\\b(?:sitio|asientos?|espacio|hueco|plazas?|sidecar|sillin|silla)\\b[^,.;|]*|\\by )\\bpara (?:una? |l[ao]s )?(?:nin|cri)[oa]s?\\b(?= *(?:$|[,.;|]))',
+    '\\binfantil(?:es)?\\b|(?<!\\b(?:con|y|llev[a-z]*|viaj[a-z]*|ir|sitio|asientos?|espacio|hueco|plazas?|sidecar|para)\\b[^|]*)\\bpara (?:una? )?(?:nin|cri)[oa]s?\\b(?= *(?:$|[,.;|]))',
     CHILD_AGE,
   ],
+  // Lo pone `rephrase` si el niño quizá va de paquete.
+  ['\\bquizanino\\b', 'la edad del niño (con menos de 15 años no hay carnet)'],
   // Lo pone `rephrase` en lugar de "como la mt07".
   ['\\bparecido\\b', 'el parecido con otra moto'],
   // Lo pone `rephrase` en lugar de "peso 80 kg".
