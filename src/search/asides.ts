@@ -373,7 +373,7 @@ const ASIDES: Rewrite[] = [
         '',
       );
       const isMore =
-        /\d|\b(?:no|ni|soy|mido|voy|viajo|vivo|hago|uso|tengo|somos|vamos|viajamos|para|el (?:a|b|am)|carnet)\b/.test(
+        !/^[\s,y]*(?:(?:de|yo|sigue|esta|va|anda|funciona|pesa|tiene|es|me (?:va|funciona))\b[^,]*)?$/.test(
           more.replace(
             /\d+ ?(?:cc|cv|kg|kilos|anos)\b|\bde (?:19|20)\d\d\b/g,
             '',

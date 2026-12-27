@@ -289,7 +289,7 @@ const PLAIN: Rewrite[] = [
   ],
   // "Lo que pase de 9000 euros, descartado".
   [
-    /(?:,? y|,)? ?(?:todo )?\blo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae]|([a-z]+) mas)(?: (?:de|l[ao]s))* (\d+(?: ?(?:[a-z]+|€))?),? (?:descartad[oa]|fuera|tampoco|ni (?:loco|de broma|mirarlo|hablar)|no (?:lo|la) (?:miro|quiero)|no(?= *(?:$|[,.;|]))|se me va)\b/g,
+    /(?:,? y|,)? ?(?:todo )?\blo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae]|([a-z]+) mas)(?: (?:de|l[ao]s))* (\d+(?: ?(?:[a-z]+|€))?),? (?:descartad[oa]|fuera|tampoco(?! (?:me )?(?:importa|asusta|molesta))|ni (?:loco|de broma|mirarlo|hablar)|no (?:lo|la) (?:miro|quiero)|no(?= *(?:$|[,.;|]))|se me va)\b/g,
     (_, verb = 'sea', limit) => ` | que ${verb} hasta ${limit} | `,
   ],
   [
@@ -1007,7 +1007,11 @@ const PLAIN: Rewrite[] = [
     '$1 de cochenovel',
   ],
   [
-    /\b(carnet?|permiso|licencia|(?:tengo|tiene|saco|llevo|y) el) (?:del? )?(?:coche|b)\b,? (?:(?:desde|de|que me saque|que tengo desde|recien|sacado|aprobado) )?(?:el ano pasado|este ano|hace (?:poco|(?:unos |\d+ )?meses|(?:un|1|dos|2) anos?|menos de 3 anos)|recien (?:sacado|aprobado)|(?:un|1|2|dos) anos?(?! de\b))\b/g,
+    /\b(?:tengo|tiene|llevo|lleva) el b (?:un|1|2|dos) anos?\b(?! (?:de|sin|con)\b)/g,
+    'carnet de cochenovel',
+  ],
+  [
+    /\b(carnet?|permiso|licencia|(?:tengo|tiene|saco|y) el) (?:del? )?(?:coche|b)\b,? (?:(?:desde|de|que me saque|que tengo desde|recien|sacado|aprobado) )?(?:el ano pasado|este ano|hace (?:poco|(?:unos |\d+ )?meses|(?:un|1|dos|2) anos?|menos de 3 anos)|recien (?:sacado|aprobado))\b/g,
     '$1 de cochenovel',
   ],
   [
