@@ -119,7 +119,7 @@ export function normalize(text: string): string {
       )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(
-        /\b(\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|vueltas|revoluciones|kms?|kilometros?|€|euros|eur|pavos|\d)\b| ?€)/g,
+        /\b((?<!\b(?:rocket|triumph|custom de) )2|[3-9]|\d\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|vueltas|revoluciones|kms?|kilometros?|€|euros|eur|pavos|\d)\b| ?€)/g,
         '$1$2 euros',
       )
       .replace(/\b(\d+) ?mil (?=[1-9][05]0\b(?! ?c[cv]\b))/g, '$1')

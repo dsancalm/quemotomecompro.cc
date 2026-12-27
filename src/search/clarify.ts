@@ -29,10 +29,15 @@ const REFUSED = `(?:${AMOUNT}|\\d{3,5}(?= no(?: (?:quiero|me interesan?|me valen
 const NO_AFTER =
   'no\\b(?! me (?:import|molest|asust|duel|preocup))(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
 const SURELY_BIKES = new RegExp(`\\b(?:${TYPE}|motos?|cosas)$`);
+const REJECTS_BIKE = `\\b(?:no (?:quiero|busco|miro|me (?:gustan?|valen?|van?|molan?|interesan?))|no sean?|no(?=(?: una?)? ${TYPE}\\b)|nada de|descart[a-z]*|sin|salvo|ni)(?: ni)?`;
+const ARTICLE = '(?: (?:una?|l[ao]s))?';
+/** Una marca, o lo que se rechace por su nombre. */
+const NAME =
+  '(?!(?:nada|otr|ningun|cualquier|lo|todo|motos?|una?|l[ao]s|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+';
 const BOTH_BIKES = new RegExp(`\\b${TYPE}\\b.*${SURELY_BIKES.source}`);
 /** "Sin electrónica ni maletas" y "no hago autopista ni viajes" no rechazan motos. */
 const NOT_BIKES =
-  /^sin\b|\bno (?:llevo|hago|uso|tengo|voy|necesito)\b|\b(?:maletas?|baul|carenados?|cupula|parabrisas|cadena|marchas|embrague|electronica|abs|pasajer[oa]s?|ruidos?|vibraciones|averias|problemas|lujos?|viajes|autopistas?|ciudad)$/;
+  /^sin\b|\bno sean?\b|\b(?:maletas?|baul|carenados?|cupula|parabrisas|cadena|marchas|embrague|electronica|abs|pasajer[oa]s?|ruidos?|vibraciones|averias|problemas|lujos?|viajes|autopistas?|ciudad)$/;
 
 /** Lo que una moto hace mucho o poco. */
 const VERBS = '(pese|gaste|consuma|cueste|valga|corra)';
@@ -347,7 +352,7 @@ const PLAIN: Rewrite[] = [
   ],
   // "Scooter de 2000 a 3000" no son años.
   [
-    /\bde (20\d\d) (?:a|y) (\d{4,5})\b(?<!\b20[0-3]\d)(?! ?(?:cc|km|rpm))/g,
+    /\bde (20\d\d) (?:a|y) (\d{4,5})\b(?<!\b20[0-3]\d)(?! ?(?:cc|kms?|kilometros?|rpm))/g,
     'entre $1 y $2 euros',
   ],
   [
@@ -1021,13 +1026,13 @@ const PLAIN: Rewrite[] = [
   // Con esa edad no puede llevar tres años sacado.
   [
     new RegExp(
-      `(?<=\\b(?:(?:tengo|tiene|con|cumpli(?:r|do)|\\b(?:(?:hij|niet|sobrin|herman|prim|chic|novi|amig|alumn|vecin|cunad|novat)[oa]|companer[oa]|chaval[a]?|persona|joven|mujer|hombre|alguien|soy)(?: [a-z]+)? de) (?:18|19|20)(?: anos)?|(?:^|[,.;|] ?)(?:18|19|20) anos),? (?:(?:y|con|tengo|tiene) )*)${CAR_LICENCE}(?: ${LATELY}\\b)?`,
+      `(?<=\\b(?:(?:tengo|tiene|(?<=^|[,.;|] ?|\\bllevar )con|cumpli(?:r|do)|\\b(?:(?:hij|niet|sobrin|herman|prim|chic|novi|amig|alumn|vecin|cunad|novat)[oa]|companer[oa]|chaval[a]?|persona|joven|mujer|hombre|alguien|soy)(?: [a-z]+)? de) (?:18|19|20)(?: anos)?|(?:^|[,.;|] ?)(?:18|19|20) anos(?! con\\b)),? (?:(?:y|con|tengo|tiene) )*)${CAR_LICENCE}(?! del? \\d{4}\\b)(?: ${LATELY}\\b)?`,
       'g',
     ),
     'carnet de cochenovel',
   ],
   [
-    /\b(?:(?:carnet?|permiso|licencia) (?:del? )?(?:coche|b)|(?:el|con) b),? (?:(?:lo )?(?:tengo|saque|sacado) )?(?:desde|en|del?) (?:el )?(20\d\d)\b(?! ?(?:€|euros|cc)| (?:en adelante|para arriba|o (?:mas|posterior)))/g,
+    /\b(?:(?:carnet?|permiso|licencia) (?:del? )?(?:coche|b)|(?:el|con) b)(?:,? (?:(?:me )?lo )?(?:tengo|saque|sacado) (?:desde|en|del?)| desde|(?<=(?:^|[,.;|] ?|\b(?:tengo|tiene|mi) )(?:el )?(?:carnet?|permiso|licencia|b)\b[a-z ]*) del?|(?<=\b(?:dieron|dio) [a-z ]*) en) (?:el )?(20\d\d)\b(?! ?(?:€|euros|cc)| (?:en adelante|para arriba|o (?:mas|posterior)))/g,
     (words, year) =>
       Number(year) > THIS_YEAR - 3 ? 'carnet de cochenovel' : words,
   ],
@@ -1428,7 +1433,7 @@ const PLAIN: Rewrite[] = [
   [/\bno llego al? (?=1\.\d|1\d\d ?cm\b)/g, 'mido '],
   [/\bno llega al? (?=1\.\d|1\d\d ?cm\b)/g, 'mide '],
   [
-    /\basiento bajo,? (?=(?:de )?(?:menos de|hasta|maximo) \d{2,3}\b(?! ?(?:€|euros|cc|kg|kilos|cv|caballos)))/g,
+    /\basiento bajo,? (?=(?:de )?(?:menos de|hasta|maximo) \d{2,3}\b(?! ?(?:€|euros|cc|kg|kilos|cv|caballos|anos)))/g,
     'asiento ',
   ],
   [
@@ -2156,7 +2161,7 @@ const PLAIN: Rewrite[] = [
   // "Ni custom ni una scooter de más de 200 kg": fuera las dos, y el límite es para todas.
   [
     new RegExp(
-      `(\\b(?:no|ni|nada de|sin|salvo|descart[a-z]*)\\b(?:(?! si\\b|(?<!\\bno) (?:quiero|busco|necesito)\\b)[^,.;|\\d])*(?:, ?(?:una? )?${TYPE})?(?: ni|(?<=\\b${TYPE}) [oy])(?: (?:una?|l[ao]s))? (?:${TYPE}|(?<=\\b${TYPE} [oy] )motos?|(?<=\\bni (?:(?:una?|l[ao]s) )?)(?!(?:nada|otra|ningun|cualquier|lo|todo|motos?|una?|l[ao]s|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+)) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?! de (?:[\\d.]+ ?(?:€|euros?|eur|kg|kilos)(?![a-z])|\\d\\d? anos\\b|(?!20[0-3]\\d\\b)(?:[2-9]\\d{3}|\\d{5})(?!\\d| ?cc)))) de${NUMBER_NEXT}`,
+      `(${REJECTS_BIKE}${ARTICLE} (?:(?:${TYPE}|${NAME})(?:, ?(?:una? )?${TYPE})*(?: ni${ARTICLE} (?:${TYPE}|${NAME}))+|${TYPE} [oy]${ARTICLE} (?:${TYPE}|motos?))) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?! de (?:[\\d.]+ ?(?:€|euros?|eur|kg|kilos)(?![a-z])|\\d\\d? anos\\b|(?!20[0-3]\\d\\b)(?:[2-9]\\d{3}|\\d{5})(?!\\d| ?cc)))) de${NUMBER_NEXT}`,
       'g',
     ),
     (all, refused, link, verb = '', limit) =>

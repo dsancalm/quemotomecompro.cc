@@ -47,7 +47,7 @@ const noMentions = (): Mentions => ({
 const SIDES = /\b(?:vs|versus|contra|frente al?)\b\.?/;
 // "Y-AMT" y "E-1" son parte de un nombre, igual que la barra de "SR/F".
 const PARTS =
-  /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= (?:pero|tengo|tenia|tuve|vengo|viene|para|no me gustan? (?:nada )?(?!(?:nada|del|mucho|tanto|por|porque|y|pero)\b)[a-z]+|(?<!\bno )me gusta[ns]?)\b))/;
+  /((?<!-)\b(?:con|y|e|o|u)\b(?!-| *$)|[,;&+]| [-/] |(?= (?:pero|(?<!\bno )(?:tengo|tenia|tuve|vengo|viene)|para|no me gustan? (?:nada )?(?!(?:nada|del|mucho|tanto|por|porque|y|pero)\b)[a-z]+|(?<!\bno )me gusta[ns]?)\b))/;
 const UNIT =
   '(?:€|(?:cv|kw|kg|cm(?: de asiento)?|mm|km/h|km(?: de autonomia| sin repostar)?|caballos|kilos|litros(?: de deposito)?|euros)\\b)';
 /** Lo que se pide además de comparar, que no es parte de ningún nombre. */

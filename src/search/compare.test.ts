@@ -58,6 +58,7 @@ describe('comparar', () => {
 
   it.each([
     ['gsf 600 s vs z900', 'Bandit 600 S'],
+    ['gsf600n vs z900', 'Bandit 600'],
     ['multi 950 vs z900', 'Multistrada 950'],
     ['zx-4rr vs z900', 'Ninja ZX-4R'],
     ['883 vs z900', 'Iron 883'],
@@ -68,6 +69,7 @@ describe('comparar', () => {
     ['primavera s 125 vs z900', 'Primavera 125'],
   ])('«%s» compara la %s', (query, model) => {
     const catalog = [
+      like('Suzuki', 'Bandit 600'),
       like('Suzuki', 'Bandit 600 S'),
       like('Ducati', 'Multistrada 950'),
       like('Ducati', 'Multistrada V4', { registrations: 9000 }),
@@ -643,6 +645,10 @@ describe('comparar', () => {
       'MT-07',
       'Z900',
     ]);
+  });
+
+  it('un «no tengo» detrás no rechaza la moto', () => {
+    expect(compare('z900 vs mt07 no tengo carnet').bikes).toHaveLength(2);
   });
 
   it('con una sola moto no dice que pesen lo mismo', () => {

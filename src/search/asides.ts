@@ -11,14 +11,15 @@ const NAMED = '(?:una?|la|las|los|el|mi)';
 const CLAUSE_END = '(?= *(?:$|[,.;|]))';
 /** Lo que se añade sobre la moto que ya se tiene, tras su cilindrada: "con 15 CV", "que pesa 200 kg", "tipo scooter". */
 const OWN_BIKE = new RegExp(
-  [
-    `(?:^ ?|\\b(?:tipo|estilo) )${TYPE}\\b`,
-    '(?:^ ?|\\b(?:que|y) )(?:yo |(?:me |le )?(?:pesa|tiene|da|gasta|consume|corre|coge|alcanza|llega|hace|cuesta|costo|vale|sigue|esta|va|anda|funciona|es)\\b|(?<=^ ?)de (?!\\d))(?:(?! y\\b)[^,])*',
-    '(?<!\\b(?:peso|tengo|hace)(?: unos)? )\\b(?:(?:con|de|unos|casi) )*\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|litros(?: de deposito)?)\\b',
-    '\\b(?:de|del)(?: ano)? (?:19|20)\\d\\d\\b',
-    '^\\d* ?desde hace \\d+ anos\\b|^\\d+',
-  ].join('|'),
-  'g',
+  `^\\d*(?:[ ,]*(?:y )?(?:${[
+    '(?:cc|cv|kg|kilos|anos)\\b',
+    '(?:(?:con|de|unos|casi) )*\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|litros(?: de deposito)?)\\b',
+    'del?(?: ano)? (?:19|20)\\d\\d\\b',
+    'desde hace \\d+ anos\\b',
+    '(?:automatic|electric|nuev|viej|antigu|usad)[ao]\\b',
+    `(?:(?:es )?una )?(?:de )?(?:(?:tipo|estilo) )?${TYPE}\\b`,
+    '(?:que )?(?:yo |(?:me |le )?(?:pesa|tiene|da|gasta|consume|corre|coge|alcanza|llega|hace|cuesta|costo|vale|sigue|esta|va|anda|funciona|es)\\b|de (?!\\d)|con (?!\\d|mis?\\b|el\\b|carnet|permiso|licencia|a-?[12]?\\b|b\\b))(?:(?! y\\b)[^,])*',
+  ].join('|')}))*`,
 );
 
 /**
@@ -458,7 +459,7 @@ const ASIDES: Rewrite[] = [
     'para dos',
   ],
   [
-    /\b(yo|(?<=\b(?:mido|yo(?: mido)?) \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y )?)(?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el)|mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?= \d{3} y yo \d{3}\b)) 1([4-9]\d)\b(?! ?(?:cc|kg|kilos|cv|anos))/g,
+    /\b(yo|(?<=\b(?:mido|yo(?: mido)?) \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y )?)(?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el)|mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?= \d{3} y yo \d{3}\b)) 1([4-9]\d)\b(?! ?(?:cc|kg|kilos|cv|anos|me))/g,
     '$1 1.$2',
   ],
   [

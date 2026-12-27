@@ -131,8 +131,8 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\b(sprint|primavera) s ?(?=\d{3}\b)/g, '$1 ')
     .replace(
-      /\b(?:bandit )?gsf ?(\d+)(?![\df])( ?s\b)?(?: bandit\b)?/g,
-      'bandit $1$2',
+      /\b(?:bandit )?gsf ?(\d+)(?![\df])(?: ?n\b|( ?s)\b)?(?: bandit\b)?/g,
+      (_, cc, half = '') => `bandit ${cc}${half}`,
     )
     .replace(/\btuono factory(?: v4)?\b/g, 'tuono v4 factory')
     // El nombre y, además, su código: "Fireblade CBR", "Vulcan VN900", "Forza NSS350".
@@ -146,7 +146,7 @@ const withoutNicknames = (text: string) =>
       '$1 ',
     )
     .replace(
-      /(?<=\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?))|(?<=^|[,.;|] ?)883\b(?= (?:vs|contra|o|u)\b)/g,
+      /(?<=\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?|iron))|(?<=^|[,.;|] ?)883\b(?= (?:vs|contra|o|u)\b)/g,
       'harley 883',
     )
     .replace(/\bzx[ -]?4 ?rr\b/g, 'zx-4r')

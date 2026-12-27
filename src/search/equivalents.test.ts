@@ -492,9 +492,18 @@ const GROUPS = [
   [
     'naked de más de 100 cv, que no sea honda ni yamaha',
     'naked que no sea honda ni yamaha con más de 100 cv',
+    'naked que no sea honda ni yamaha de más de 100 cv',
     'naked, no quiero honda ni yamaha con más de 100 cv',
   ],
   ['más de 70 cv', 'no llevo pasajero ni maletas con más de 70 cv'],
+  [
+    'naked o trail de más de 70 cv',
+    'no soy experto, naked o trail de más de 70 cv',
+  ],
+  [
+    'que no sea honda, naked o trail de más de 70 cv',
+    'no quiero honda, naked o trail de más de 70 cv',
+  ],
   ['más de 500 cc', 'no hago autopista ni viajes de más de 500 cc'],
   ['trail por campo', 'trail para fuera del asfalto'],
   [
@@ -601,6 +610,22 @@ const GROUPS = [
     'naked, tengo el a2',
     'tengo una moto de 125 cc con 15 cv y tengo el a2 y quiero una naked',
   ],
+  // Lo de otra persona no es de la moto de ahora.
+  [
+    'scooter, para mi hija de 16 años',
+    'tengo una moto de 125 cc y mi hija tiene 16 años y necesito una scooter',
+  ],
+  // El año no siempre es el del carnet, ni la edad la de quien conduce.
+  [
+    'scooter 125, tengo el b',
+    'scooter 125 con el carnet b en 2026',
+    'scooter 125, 20 años con el carnet de coche',
+  ],
+  ['z900, tengo el b', 'z900 con 20 años y tengo el b'],
+  [
+    'scooter, llevo 1 año con el carnet de coche',
+    `carnet b de ${new Date().getFullYear() - 1}, scooter`,
+  ],
   // El carnet que aún no se tiene no cuenta, salvo que la moto sea para entonces.
   [
     'naked, tengo el a1',
@@ -629,6 +654,13 @@ const GROUPS = [
     'hago 7 mil 500 kms al año, trail',
     'corta a 11 mil 500 vueltas, trail',
     'corta a 11 mil revoluciones, trail',
+  ],
+  ['naked de 2020 y 15000 km', 'naked de 2020 y 15000 kilometros'],
+  ['custom de 1800 cc', 'custom de 1 mil 800'],
+  ['trail', 'trail para salir de asfalto'],
+  [
+    'trail con asiento bajo, de menos de 10 años',
+    'trail de asiento bajo, que no tenga más de 10 años',
   ],
   [
     'hasta 6 litros a los 100, que gaste poco',
