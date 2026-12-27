@@ -72,6 +72,22 @@ describe('toBikes', () => {
     expect(toBikes({ dgt: rows, rdw: [] }, [])).toEqual([]);
   });
 
+  // Dos altas pueden ser una errata; con tres, un modelo raro ya cuenta.
+  it('de un modelo conocido pide al menos tres matriculaciones', () => {
+    const count = (units: number) =>
+      toBikes({ dgt: [row({ units })], rdw: [] }, []).length;
+    expect([count(2), count(3)]).toEqual([0, 1]);
+  });
+
+  // Hasta 2004, el registro neerlandés mezcla el peso en seco con el lleno.
+  it('en las antiguas, el peso de Wikipedia manda sobre el del registro', () => {
+    const weightIn = (year: number) =>
+      toBikes({ dgt: [], rdw: [row({ year, weightKg: 200 })] }, [
+        article({ yearFrom: year, specs: { weightKg: 215 } }),
+      ])[0]?.specs.weightKg;
+    expect([weightIn(2004), weightIn(2005)]).toEqual([215, 200]);
+  });
+
   it('incluye motos que no llegaron a España ni a Países Bajos', () => {
     const indian = article({
       title: 'Bajaj Pulsar',

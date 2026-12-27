@@ -314,8 +314,10 @@ describe('Finder', () => {
     start(async () => Response.json(toColumns(testBikes)));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
+    // Un lector de pantalla solo lee los cambios de un aviso que ya estaba.
+    const status = screen.getByRole('status');
     fireEvent.change(box, { target: { value: 'xyz' } });
-    expect(screen.getByText(/^No encuentro otra así/)).toBeTruthy();
+    expect(status.textContent).toMatch(/^No encuentro otra así/);
     fireEvent.change(box, { target: { value: 'honda' } });
     const offered = [...document.querySelectorAll('datalist option')].map(
       (option) => option.getAttribute('value'),

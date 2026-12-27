@@ -92,11 +92,12 @@ function Adder({
       <button type="submit" className="solid">
         Añadir
       </button>
-      {words.length > 0 && !offered.length && (
-        <p role="status">
-          No encuentro otra así. Prueba con la marca y el modelo.
-        </p>
-      )}
+      {/* Siempre en la página: si apareciera ya con texto, no se leería en voz alta. */}
+      <p role="status">
+        {words.length > 0 &&
+          !offered.length &&
+          'No encuentro otra así. Prueba con la marca y el modelo.'}
+      </p>
     </form>
   );
 }

@@ -28,6 +28,7 @@ export const TYPE_FACES = [
   'honda-st1100-pan-european-1990',
   'ktm-250-exc-f-2008',
   'ktm-690-smc-r-2019',
+  'montesa-cota-4rt-260-2014',
 ];
 
 /** La cara de las marcas con más fichas. */

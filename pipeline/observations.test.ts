@@ -93,5 +93,9 @@ describe('saveArticles', () => {
     saveArticles([...english, spanish], path);
     expect(() => saveArticles(english, path)).toThrow('(es) trae 0');
     expect(readArticles(path)).toHaveLength(51);
+    // Ni por una a la que le falta más de una de cada diez.
+    const most = (length: number) => [...english.slice(0, length), spanish];
+    expect(() => saveArticles(most(44), path)).toThrow('(en) trae 44');
+    expect(() => saveArticles(most(45), path)).not.toThrow();
   });
 });

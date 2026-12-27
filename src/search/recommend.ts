@@ -66,8 +66,10 @@ function rank(
   for (const criterion of criteria) {
     const { label, required, weight, score, guess } = criterion;
     const value = score(bike);
-    if (value === undefined) misses.push(`Sin dato: ${label}`);
-    else if (required && value !== 1) misses.push(`No cumple: ${label}`);
+    // Ya lleva dos puntos delante.
+    const asked = label.replace(/: (.+)/, ' ($1)');
+    if (value === undefined) misses.push(`Sin dato: ${asked}`);
+    else if (required && value !== 1) misses.push(`No cumple: ${asked}`);
     if (required) distance += 1 - (value ?? 0.4);
     const guessed = guess?.score(bike);
     // Una estimación orienta, pero no llega a valer lo que un dato.

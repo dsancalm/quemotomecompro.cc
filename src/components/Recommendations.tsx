@@ -187,7 +187,11 @@ export default function Recommendations({ result, baseUrl }: Props) {
                 <tbody>
                   {sorted.map(({ bike, misses }) => (
                     <tr key={bike.id}>
-                      <th scope="row">
+                      {/* Se lee en cada celda: sin el botón y con los años aparte. */}
+                      <th
+                        scope="row"
+                        aria-label={`${fullName(bike)}, ${yearRange(bike)}`}
+                      >
                         <div>
                           <CompareButton bike={bike} name={fullName(bike)} />
                           <a

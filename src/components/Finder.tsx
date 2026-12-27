@@ -333,10 +333,10 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             </p>
           )}
           {status === 'failed' && (
-            <p className="failed">
+            <h1 className="failed">
               No se ha podido cargar el catálogo. Comprueba la conexión y
               recarga la página.
-            </p>
+            </h1>
           )}
           {isVersus ? (
             <>
