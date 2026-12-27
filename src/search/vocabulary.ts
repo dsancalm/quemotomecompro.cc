@@ -411,20 +411,13 @@ export const RULES: Rule[] = [
   ],
 ];
 
-export const CHILD_AGE = 'la edad (con menos de 15 años no hay carnet)';
-
 export const UNSUPPORTED: [string, string][] = [
   // Lo pone `clarify` en lugar de "salvo que sea eléctrica".
   ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
   // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
   [
-    '\\bninoconduce\\b|(?<!\\b(?:con|y|llev[a-z]*|viaj[a-z]*|ir|sitio|asientos?|espacio|hueco|plazas?|sidecar|para)\\b[^|]*)\\bpara (?:una? )?(?:nin|cri)[oa]s?\\b(?= *(?:$|[,.;|]))',
-    CHILD_AGE,
-  ],
-  // Lo pone `rephrase` si el niño quizá va de paquete.
-  [
-    '\\bquizanino\\b|\\binfantil(?:es)?\\b',
-    'la edad del niño (con menos de 15 años no hay carnet)',
+    '\\binfantil(?:es)?\\b|\\bpara una? (?:nin|cri)[oa]\\b(?= *(?:$|[,.;|]))',
+    'la edad (con menos de 15 años no hay carnet)',
   ],
   // Lo pone `rephrase` en lugar de "como la mt07".
   ['\\bparecido\\b', 'el parecido con otra moto'],

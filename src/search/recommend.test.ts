@@ -737,16 +737,6 @@ describe('recomendar', () => {
     );
   });
 
-  it.each([
-    'scooter 125 con sitio para un niño',
-    '125 con asiento trasero para un crío',
-    'una scooter para mí y para los niños',
-    'maxiscooter con espacio para dos y para los niños',
-    'naked con sidecar para el niño',
-  ])('«%s»: el niño va de paquete', (query) => {
-    expect(recommend(query).candidates).not.toEqual([]);
-  });
-
   it('los años de la moto para un adulto no son los de quien la conduce', () => {
     expect(
       recommend('una honda para mi mujer que tenga 10 años').criteria,
@@ -757,12 +747,6 @@ describe('recomendar', () => {
     expect(
       recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
     ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
-  });
-
-  it('«asiento infantil» no convierte al niño en conductor', () => {
-    expect(recommend('scooter con asiento infantil').candidates).not.toEqual(
-      [],
-    );
   });
 
   it.each([

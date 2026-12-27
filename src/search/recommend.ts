@@ -7,7 +7,6 @@ import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
-import { CHILD_AGE } from './vocabulary';
 
 const MAX_RESULTS = 12;
 /** Con menos resultados exactos que estos, se completa con los que se acercan. */
@@ -187,16 +186,6 @@ export function recommend(
 ): Recommendation {
   const request = withoutMisfit(asked, catalog);
   const { criteria, brands, excludedBrands, named, name } = request;
-  if (request.unsupported.includes(CHILD_AGE))
-    return {
-      kind: 'recommendation',
-      criteria: [],
-      total: 0,
-      candidates: [],
-      summary: [
-        'No te propongo ninguna moto: con menos de 15 años no hay carnet, y el catálogo no dice cuáles son infantiles. Consulta la edad y la altura que indica cada fabricante.',
-      ],
-    };
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
     // Sin esto no se sabría que solo se ha mirado ese modelo.

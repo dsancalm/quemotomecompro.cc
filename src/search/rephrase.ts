@@ -28,6 +28,9 @@ const PERSONAL_AGE = new RegExp(
 const madeAgo = (before: string, age: string) =>
   `${/\b(?:no|ni|nada)\b(?: (?:quiero|busco|necesito)\b)?(?:(?! (?:en|con|quiero|busco|necesito)\b)[^,.;|])*$/.test(before) ? '' : '| '}de ${THIS_YEAR - Number(age)}`;
 
+const DESCRIBED = new RegExp(
+  `\\b(?:${PERSON}|padre|madre|abuel[oa]|soy|muy) [a-z]+$`,
+);
 const OWNED =
   /\b(?:tengo|tenia|tuve|llevo|vengo|vend[io]|cambi(?:o|ar)|dej(?:o|ar)|mi)\b(?:(?! (?:quiero|busco)\b)[^,.;|])*$/;
 
@@ -56,6 +59,8 @@ const datedByBike =
         if (
           link !== 'que tenga' &&
           (OWNED.test(before) ||
+            // Hay una Alto 125 y una Activa, pero "un hombre alto de 50 años" no las pide.
+            DESCRIBED.test(before) ||
             !isName(words.findLast((word) => /[a-z]/.test(word)) ?? ''))
         )
           return all;
@@ -117,42 +122,27 @@ const datedByAge = (text: string) =>
       madeAgo(whole.slice(0, at), age),
     );
 
-/** "Para llevar a mi hija", "con sitio para mi hijo", "para mí y para mi hijo". */
-const RIDES_ALONG = new RegExp(
-  `\\b(?:llev[a-z]*|recog[a-z]*|traer|transport[a-z]*|dejar a|paquete|pasajeros?|detras|conmigo|acompan[a-z]*|sitio|asientos? (?:trasero|para)|espacio|hueco|plazas?|sidecar|cole|colegio|guarderia|para mi y|y para mi|con (?:mi|mis|un|una|dos|el|la|l[ao]s) ${CHILD}s?)\\b`,
-);
-
 /** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
 const IS_FOR_SOMEONE = new RegExp(
   `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi (?:que|mujer|marido|novi[oa]|pareja|padre|madre)|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
 );
 
-/** Con menos de 15 años: `ninoconduce` si es quien la conduce y `quizanino` si no está claro. */
+const HAS_CHILD = new RegExp(
+  `\\b(?:(?:${CHILD}|chic[oa])s?|chaval[ae]?s?|adolescentes?|el pequeno)\\b`,
+);
+
+/** Con menos de 15 años se avisa de que no hay carnet; "naked que tenga 8 años" habla de la moto. */
 const readChildAge = (words: string, at: number, text: string) => {
-  const before = text.slice(0, at);
-  if (/^(?:teng|cumpl)o/.test(words)) return '| ninoconduce |';
-  if (/^t/.test(words) && !IS_FOR_SOMEONE.test(text))
+  if (
+    /^t(?:enga|iene)/.test(words) &&
+    !IS_FOR_SOMEONE.test(text) &&
+    !(/^tiene/.test(words) && HAS_CHILD.test(text))
+  )
     return /^tenga/.test(words) &&
       !/^ al menos/.test(text.slice(at + words.length))
-      ? madeAgo(before, words.replace(/\D/g, ''))
+      ? madeAgo(text.slice(0, at), words.replace(/\D/g, ''))
       : '|';
-  // "Qué moto puede llevar mi hijo de 14 años".
-  if (/\bpued[ae]n? (?:llevar|conducir)\b(?! a )/.test(text))
-    return '| ninoconduce |';
-  if (
-    !/\b(?:conmigo|paquete|detras)\b/.test(text) &&
-    /\bquieren?\b|\bque aprenda\b|\bpara (?:ella\b|el *(?:$|[,.;|]))/.test(
-      text.slice(at),
-    )
-  )
-    return '| ninoconduce |';
-  if (RIDES_ALONG.test(text)) return '| pasajero |';
-  return /^(?:t|chaval|chic)|\bpersonas?\b/.test(words) ||
-    /\bpara(?: (?:mis?|una?|el|la|l[ao]s))* $|\b(?:regal|compr)[a-z]*\b.* a(?: (?:mis?|una?|el|la|l[ao]s))* $/.test(
-      before,
-    )
-    ? '| ninoconduce |'
-    : '| quizanino |';
+  return '| infantil, la mas ligera |';
 };
 
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
