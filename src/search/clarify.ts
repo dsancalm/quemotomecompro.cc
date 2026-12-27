@@ -29,6 +29,10 @@ const REFUSED = `(?:${AMOUNT}|\\d{3,5}(?= no(?: (?:quiero|me interesan?|me valen
 const NO_AFTER =
   'no\\b(?! me (?:import|molest|asust|duel|preocup))(?= *(?:[,.;|]|$)| (?:quiero|quisiera|necesito|puede|puedo|me)\\b)(?: (?:quiero|quisiera|necesito|puede|puedo|ser|gastar(?:me)?|me (?:interesan?|valen?|sirven?|gustan?)|pagar|llevar))*';
 const SURELY_BIKES = new RegExp(`\\b(?:${TYPE}|motos?|cosas)$`);
+const BOTH_BIKES = new RegExp(`\\b${TYPE}\\b.*${SURELY_BIKES.source}`);
+/** "Sin electrónica ni maletas" y "no hago autopista ni viajes" no rechazan motos. */
+const NOT_BIKES =
+  /^sin\b|\bno (?:llevo|hago|uso|tengo|voy|necesito)\b|\b(?:maletas?|baul|carenados?|cupula|parabrisas|cadena|marchas|embrague|electronica|abs|pasajer[oa]s?|ruidos?|vibraciones|averias|problemas|lujos?|viajes|autopistas?|ciudad)$/;
 
 /** Lo que una moto hace mucho o poco. */
 const VERBS = '(pese|gaste|consuma|cueste|valga|corra)';
@@ -39,6 +43,12 @@ const CAR_LICENCE =
 /** Hace menos de tres años. */
 const LATELY =
   '(?:(?:el |la )?(?:ano|mes|semana) pasad[oa]|est[ea] (?:ano|mes|semana)|hace (?:poco|nada|(?:unos |un |\\d+ )?(?:mes|meses|semanas|dias)|(?:un|1|dos|2) anos?(?: y medio)?|menos de 3 anos))';
+
+const WILL_GET_A2 =
+  '(?:(?:me )?(?:voy a|quiero|pienso|estoy) (?:sacar(?:me)?|sacando(?:me)?)|me (?:saco|sacare)|voy a por|quiero|me apunto|(?<=\\bhasta que )me saque|estoy sacandome) (?:el |al |ya )*(?:carnet )?(?:de )?a-?2\\b(?: (?:(?:este|el proximo) (?:ano|mes|verano)|el (?:ano|mes) que viene|en (?:un ano|\\d+ (?:anos|meses)|[a-z]+)|pronto)\\b)?';
+/** Ni "para cuando lo tenga", ni una de 500, ni quien acaba de sacarse el B: con lo que ya tiene no puede. */
+const NOT_FOR_LATER =
+  '(?!.*(?:\\b(?:tenia|tuve|cochenovel|acab[ao] de)\\b|\\b(?:18|19|20) anos\\b.*\\b(?:b|coche)\\b|\\b(?:b|coche),? (?:desde )?(?:este|hace (?:poco|un|1|dos|2|menos|\\d+ mes(?:es)?))\\b|\\bno tengo (?:ni )?(?:el|carnet)\\b|\\bmoto con el\\b|\\bpara (?:cuando|entonces|despues|el a-?2)\\b|(?<![\\d.])[2-9]\\d\\d\\b(?! ?(?:km|kg|kilos|€|euros|mm))))';
 
 /** Lo que se dice de una moto al describirla. */
 const LIKED =
@@ -977,6 +987,25 @@ const PLAIN: Rewrite[] = [
     /(?<=\ba-?2\b.*)\b(?:me )?(?:sirva|valga) para (?:los dos|ambos)(?: carnets?)?\b/g,
     'limitable',
   ],
+  // Mientras no llega el A2 manda el que ya se tiene, salvo que la moto sea para después.
+  [
+    new RegExp(
+      `^${NOT_FOR_LATER}(.*\\b(?:el|carnet|permiso|tengo|con)(?: (?:carnet|permiso|del?))* (?:a-?1|b|coche)\\b[^;|]*?)(?:[,.]? (?:y|pero|aunque|que|hasta|luego|ahora|me|el ano que viene|en (?:breve|nada|[a-z]+)))*,? ${WILL_GET_A2}`,
+      'g',
+    ),
+    '$1',
+  ],
+  [
+    new RegExp(
+      `^${NOT_FOR_LATER}(.*)\\b${WILL_GET_A2},? (?:(?:y|pero|ahora|de momento|por ahora) )*(?=(?:solo )?tengo (?:solo )?(?:el )?(?:carnet )?(?:de )?(?:a-?1|b|coche)\\b)`,
+      'g',
+    ),
+    '$1',
+  ],
+  [
+    /(?<=\b(?:tengo|con) (?:el )?(?:a-?1|b)\b[^;|]*?),? y el a-?2 (?:en|dentro de) (?:un|uno|\d+) (?:anos?|mes(?:es)?)\b/g,
+    '',
+  ],
   // Mientras no llega el A2 manda el A1.
   [
     /(?<=(?<!\b(?:no (?:tengo|quiero|me interesa)|tuve|tenia) (?:el )?)\ba-?1\b[^.;|]*?),? (?:(?:y|pero|para) )?(?:(?:en|dentro de) (?:un|uno|\d+) (?:anos?|mes(?:es)?)|cuando|hasta que|luego|mas adelante)\b(?:(?! (?:saque|cumpli|aprobe|obtuve)\b)[^,.;|])*?\ba-?2\b/g,
@@ -1507,7 +1536,10 @@ const PLAIN: Rewrite[] = [
     /\b((?:no (?:quiero|busco|me gustan?)|paso de|odio|nada de) (?:(?:una|las?|los) )?(?!(?:motos?|nada|algo|cosas?|una?|que)\b)[a-z]+) (?=que (?:no|(?:gaste|consuma|pese|cueste|valga) (?:menos|poco))\b)/g,
     '$1, ',
   ],
-  [/\b(no (?:quiero|busco) [a-z ]+?) con (?=(?:mas|menos) de \d)/g, '$1 de '],
+  [
+    /\b(no (?:quiero|busco) (?:(?! ni )[a-z ])+?) con (?=(?:mas|menos) de \d)/g,
+    '$1 de ',
+  ],
   [
     /\b(no (?:quiero|busco) (?:una )?[a-z]+) con (?=(?:cadena|cardan|correa)\b)/g,
     '$1 ni ',
@@ -2129,8 +2161,11 @@ const PLAIN: Rewrite[] = [
     ),
     (all, refused, link, verb = '', limit) =>
       // "Que no sea Honda ni Yamaha, con más de 100 CV" y "sin electrónica ni maletas, de menos de 200 kg".
-      (link === 'con' && /\bno sean?\b/.test(refused)) ||
-      (/^sin\b/.test(refused) && !SURELY_BIKES.test(refused))
+      (
+        link === 'con'
+          ? /\bno sean?\b/.test(refused) || !BOTH_BIKES.test(refused)
+          : !SURELY_BIKES.test(refused) && NOT_BIKES.test(refused)
+      )
         ? all
         : `${refused} | que ${verb} ${limit === 'mas' ? 'hasta' : 'desde'}`,
   ],

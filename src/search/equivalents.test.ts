@@ -492,7 +492,10 @@ const GROUPS = [
   [
     'naked de más de 100 cv, que no sea honda ni yamaha',
     'naked que no sea honda ni yamaha con más de 100 cv',
+    'naked, no quiero honda ni yamaha con más de 100 cv',
   ],
+  ['más de 70 cv', 'no llevo pasajero ni maletas con más de 70 cv'],
+  ['más de 500 cc', 'no hago autopista ni viajes de más de 500 cc'],
   ['trail por campo', 'trail para fuera del asfalto'],
   [
     'scooter 125, llevo 2 años con el carnet de coche',
@@ -581,6 +584,52 @@ const GROUPS = [
   // La moto de ahora no es la que se busca.
   ['naked', 'mi moto es de 2012, quiero una naked'],
   ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
+  [
+    'más de 40 cv',
+    'tengo una moto de 125 cc con 15 cv y quiero una con más de 40 cv',
+  ],
+  [
+    'menos de 170 kg',
+    'tengo una moto de 300 cc que pesa 200 kg y quiero una de menos de 170 kg',
+  ],
+  [
+    'trail',
+    'tengo una moto de 125 cc tipo scooter y quiero una trail',
+    'tengo una moto de 500 cc de 2010 con 50 cv y quiero una trail',
+  ],
+  [
+    'naked, tengo el a2',
+    'tengo una moto de 125 cc con 15 cv y tengo el a2 y quiero una naked',
+  ],
+  // El carnet que aún no se tiene no cuenta, salvo que la moto sea para entonces.
+  [
+    'naked, tengo el a1',
+    'tengo el a1 pero me voy a sacar el a2, naked',
+    'tengo el a1, el año que viene me saco el a2, naked',
+    'tengo el a1 hasta que me saque el a2, naked',
+    'con el a1 ahora y el a2 en un año, naked',
+  ],
+  [
+    'scooter, tengo el b',
+    'tengo el b y me saco el a2 en verano, scooter',
+    'me voy a sacar el a2, ahora tengo el b, scooter',
+  ],
+  [
+    'naked, tengo el a2',
+    'tengo el a1 y ya me saqué el a2, naked',
+    'tengo el b y me voy a sacar el a2, una naked para cuando lo tenga',
+    'acabo de sacarme el b y me voy a sacar el a2, naked',
+  ],
+  [
+    'naked de 500, tengo el a2',
+    'tengo el b y me voy a sacar el a2, naked de 500',
+  ],
+  [
+    'trail',
+    'hago 7 mil 500 kms al año, trail',
+    'corta a 11 mil 500 vueltas, trail',
+    'corta a 11 mil revoluciones, trail',
+  ],
   [
     'hasta 6 litros a los 100, que gaste poco',
     'mi moto gasta 6 litros y quiero una que gaste menos',

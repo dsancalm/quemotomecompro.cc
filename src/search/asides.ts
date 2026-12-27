@@ -9,6 +9,17 @@ const UNIT =
 const BEHIND = '(?:detras|atras|de (?:paquete|pasajer[oa]|acompanante))';
 const NAMED = '(?:una?|la|las|los|el|mi)';
 const CLAUSE_END = '(?= *(?:$|[,.;|]))';
+/** Lo que se añade sobre la moto que ya se tiene, tras su cilindrada: "con 15 CV", "que pesa 200 kg", "tipo scooter". */
+const OWN_BIKE = new RegExp(
+  [
+    `(?:^ ?|\\b(?:tipo|estilo) )${TYPE}\\b`,
+    '(?:^ ?|\\b(?:que|y) )(?:yo |(?:me |le )?(?:pesa|tiene|da|gasta|consume|corre|coge|alcanza|llega|hace|cuesta|costo|vale|sigue|esta|va|anda|funciona|es)\\b|(?<=^ ?)de (?!\\d))(?:(?! y\\b)[^,])*',
+    '(?<!\\b(?:peso|tengo|hace)(?: unos)? )\\b(?:(?:con|de|unos|casi) )*\\d+ ?(?:cc|cv|caballos|kw|nm|kg|kilos|anos|litros(?: de deposito)?)\\b',
+    '\\b(?:de|del)(?: ano)? (?:19|20)\\d\\d\\b',
+    '^\\d* ?desde hace \\d+ anos\\b|^\\d+',
+  ].join('|'),
+  'g',
+);
 
 /**
  * Lo que se cuenta de uno mismo, de otros o del día a día, y los giros que dicen
@@ -368,18 +379,8 @@ const ASIDES: Rewrite[] = [
     /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )([^,.;|]*?)(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
     // Lo de en medio solo se deja si dice algo más: "y tengo el A2", "y 4000 euros".
     (_, rest) => {
-      const more = rest.replace(
-        /^\d*(?: ?(?:cc|cv|kg|kilos|anos))?(?: ?desde hace \d+ anos\b)?/,
-        '',
-      );
-      const isMore =
-        !/^[\s,y]*(?:(?:de|yo|sigue|esta|va|anda|funciona|pesa|tiene|es|me (?:va|funciona))\b[^,]*)?$/.test(
-          more.replace(
-            /\d+ ?(?:cc|cv|kg|kilos|anos)\b|\bde (?:19|20)\d\d\b/g,
-            '',
-          ),
-        );
-      return isMore ? `${more}, ` : '';
+      const more = rest.replace(OWN_BIKE, '');
+      return /[a-z]/.test(more.replace(/\by\b/g, '')) ? `${more}, ` : '';
     },
   ],
   [/\b(vibr)[ae]n? (?:nada )?a (?:los )?\d{2,3}\b/g, '$1e'],

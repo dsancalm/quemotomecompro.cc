@@ -645,6 +645,12 @@ describe('comparar', () => {
     ]);
   });
 
+  it('con una sola moto no dice que pesen lo mismo', () => {
+    expect(
+      compare('z900 vs ducati cual pesa mas').summary.join(' '),
+    ).not.toContain('casi lo mismo');
+  });
+
   it('responde cuál pesa más, aunque las cifras destaquen a la ligera', () => {
     expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
       /^La que más pesa es la Z900, con \d+ kg\.$/,

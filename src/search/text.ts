@@ -119,7 +119,7 @@ export function normalize(text: string): string {
       )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
       .replace(
-        /\b(\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|km|kilometros|€|euros|eur|pavos|\d)\b| ?€)/g,
+        /\b(\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|vueltas|revoluciones|kms?|kilometros?|€|euros|eur|pavos|\d)\b| ?€)/g,
         '$1$2 euros',
       )
       .replace(/\b(\d+) ?mil (?=[1-9][05]0\b(?! ?c[cv]\b))/g, '$1')
@@ -139,7 +139,7 @@ export function normalize(text: string): string {
         Number(from) < Number(to) ? `${from} mil ${link} ${to} mil` : all,
       )
       .replace(
-        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|\d))/g,
+        /(?<!\bano )(\d+(?:\.\d+)?)(?:\s*mil|(?<!\d{3})k)\b(?! ?(?:€|eur|pavos|k|cc|rpm|vueltas|revoluciones|\d))/g,
         (_, thousands) => `${thousands * 1000} euros`,
       )
       .replace(

@@ -143,7 +143,7 @@ export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
 export function answerMost(text: string, bikes: IndexedBike[]): string[] {
   const [, verb] =
     /\b(?:cual|moto).* que mas (pesa|gasta|consume)/.exec(text) ?? [];
-  if (!verb) return [];
+  if (!verb || bikes.length < 2) return [];
   const isWeight = verb === 'pesa';
   const metric: Figure = {
     spec: isWeight ? 'weightKg' : 'consumptionL100Km',
