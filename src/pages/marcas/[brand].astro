@@ -260,7 +260,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
   }
 
   /* En el móvil, una fila por tipo que se desliza: en dos columnas, una marca grande no se acababa nunca. */
-  @media (max-width: 48rem) {
+  @media screen and (max-width: 48rem) {
     .type:not(.few) > :global(.cards:has(> :nth-child(3))) {
       grid-template-columns: none;
       grid-auto-columns: min(44%, 15rem);

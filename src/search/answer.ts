@@ -146,7 +146,7 @@ const withoutNicknames = (text: string) =>
       '$1 ',
     )
     .replace(
-      /(?<=^|[,.;|] ?|\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?))/g,
+      /(?<=\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?))|(?<=^|[,.;|] ?)883\b(?= (?:vs|contra|o|u)\b)/g,
       'harley 883',
     )
     .replace(/\bzx[ -]?4 ?rr\b/g, 'zx-4r')

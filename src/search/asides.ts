@@ -369,15 +369,16 @@ const ASIDES: Rewrite[] = [
     // Lo de en medio solo se deja si dice algo más: "y tengo el A2", "y 4000 euros".
     (_, rest) => {
       const more = rest.replace(
-        /^\d*(?: ?(?:cc|cv|kg|kilos|anos))?|\bdesde hace \d+ anos\b/g,
+        /^\d*(?: ?(?:cc|cv|kg|kilos|anos))?(?: ?desde hace \d+ anos\b)?/,
         '',
       );
-      const isMore = /\d|\bno\b|\bni\b|\bel (?:a|b|am)\b|\bcarnet/.test(
-        more.replace(
-          /\d+ ?(?:cc|cv|kg|kilos|anos)\b|\bde (?:19|20)\d\d\b/g,
-          '',
-        ),
-      );
+      const isMore =
+        /\d|\b(?:no|ni|soy|mido|voy|viajo|vivo|hago|uso|tengo|somos|vamos|viajamos|para|el (?:a|b|am)|carnet)\b/.test(
+          more.replace(
+            /\d+ ?(?:cc|cv|kg|kilos|anos)\b|\bde (?:19|20)\d\d\b/g,
+            '',
+          ),
+        );
       return isMore ? `${more}, ` : '';
     },
   ],

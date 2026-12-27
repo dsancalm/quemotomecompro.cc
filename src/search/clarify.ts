@@ -287,19 +287,27 @@ const PLAIN: Rewrite[] = [
     ),
     '$1 ni $2 ',
   ],
+  // "Lo que pase de 9000 euros, descartado".
   [
-    /\blo que (?:pas[ea]|sub[ae]|super[ea]|exced[ae])(?: (?:de|l[ao]s))* (?=\d)/g,
+    /(?:,? y|,)? ?(?:todo )?\blo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae]|([a-z]+) mas)(?: (?:de|l[ao]s))* (\d+(?: ?(?:[a-z]+|€))?),? (?:descartad[oa]|fuera|tampoco|ni (?:loco|de broma|mirarlo|hablar)|no (?:lo|la) (?:miro|quiero)|no(?= *(?:$|[,.;|]))|se me va)\b/g,
+    (_, verb = 'sea', limit) => ` | que ${verb} hasta ${limit} | `,
+  ],
+  [
+    /(?<=\b(?:no|descart[a-z]*)\b[^.;|]* y (?:todo )?)lo que (?:(?:pas|sub)[ea]|super[ea]|exced[ae])(?: (?:de|l[ao]s))* (?=\d)/g,
     'lo que sea mas de ',
   ],
-  [/(?<=\blo que [a-z]+ mas de \d+(?: ?(?:[a-z]+|€))?) tampoco\b/g, ''],
   // "No quiero una moto pesada o de más de 8000 euros".
   [
-    /(?<=\bno (?:quiero|busco) (?:una? )?(?:motos? )?(?:muy )?(?:pesad|grand|car|viej|antigu)[aeo]s?) o (?=(?:de|que [a-z]+) mas de )/g,
+    /(?<=\bno (?:quiero|busco) (?:una? |algo )?(?:motos? )?(?:muy )?(?:pesad|grand|car|viej|antigu)[aeo]s?) o (?=(?:de|que [a-z]+) mas de )/g,
     ' ni ',
   ],
   [
     /\bno (?:quiero|busco|miro) ningun(?:a|o) (?=que (?:pes|cuest|cost|gast|consum|val|teng|mid|pas|suba))/g,
     'no quiero motos ',
+  ],
+  [
+    /(?<=\bno (?:quiero|busco|miro)\b[^,.;|]* mas de \d+(?: ?(?:[a-z]+|€))?) o (?=(?:que )?(?:pes|cuest|gast|valg|teng|consum)[a-z]* mas de |de mas de )/g,
+    ' ni ',
   ],
   // "Tenía el A2 y me he sacado el A".
   [
@@ -333,7 +341,7 @@ const PLAIN: Rewrite[] = [
     'entre $1 y $2 euros',
   ],
   [
-    /(?<=^|[,.;|] ?)(?!20\d\d\b)(1500|[2-9]\d{3}|\d{5}) (?:max|maximo)\b(?! ?(?:cc|\d))/g,
+    /(?<=^|[,.;|] ?)(?!20\d\d\b)([2-9]\d{3}|\d{5}) (?:max|maximo)\b(?! ?(?:cc|\d))/g,
     'hasta $1 euros',
   ],
   [/(?<=\b\d{2,3}) de (?:velocidad )?punta\b/g, ' km/h'],
@@ -999,7 +1007,7 @@ const PLAIN: Rewrite[] = [
     '$1 de cochenovel',
   ],
   [
-    /\b(carnet?|permiso|licencia|(?:tengo|tiene|saco) el) (?:del? )?(?:coche|b)\b,? (?:(?:desde|de|que me saque|que tengo desde|recien|sacado|aprobado) )?(?:el ano pasado|este ano|hace (?:poco|(?:unos |\d+ )?meses|(?:un|1|dos|2) anos?|menos de 3 anos)|recien (?:sacado|aprobado))\b/g,
+    /\b(carnet?|permiso|licencia|(?:tengo|tiene|saco|llevo|y) el) (?:del? )?(?:coche|b)\b,? (?:(?:desde|de|que me saque|que tengo desde|recien|sacado|aprobado) )?(?:el ano pasado|este ano|hace (?:poco|(?:unos |\d+ )?meses|(?:un|1|dos|2) anos?|menos de 3 anos)|recien (?:sacado|aprobado)|(?:un|1|2|dos) anos?(?! de\b))\b/g,
     '$1 de cochenovel',
   ],
   [
@@ -2112,7 +2120,7 @@ const PLAIN: Rewrite[] = [
   // "Ni custom ni una scooter de más de 200 kg": fuera las dos, y el límite es para todas.
   [
     new RegExp(
-      `(\\b(?:no|ni|nada de|sin|salvo|descart[a-z]*)\\b(?:(?! si\\b|(?<!\\bno) (?:quiero|busco|necesito)\\b)[^,.;|\\d])*(?:, ?(?:una? )?${TYPE})?(?: ni|(?<=\\b${TYPE}) [oy])(?: (?:una?|l[ao]s))? (?:${TYPE}|(?<=\\b${TYPE} [oy] )motos?|(?<=\\bni (?:(?:una?|l[ao]s) )?)(?!(?:nada|otra|ningun|cualquier|lo|todo|motos?|una?|l[ao]s|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+)) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?! de [\\d.]+ ?(?:€|euros?|eur|kg|kilos)(?![a-z]))) de${NUMBER_NEXT}`,
+      `(\\b(?:no|ni|nada de|sin|salvo|descart[a-z]*)\\b(?:(?! si\\b|(?<!\\bno) (?:quiero|busco|necesito)\\b)[^,.;|\\d])*(?:, ?(?:una? )?${TYPE})?(?: ni|(?<=\\b${TYPE}) [oy])(?: (?:una?|l[ao]s))? (?:${TYPE}|(?<=\\b${TYPE} [oy] )motos?|(?<=\\bni (?:(?:una?|l[ao]s) )?)(?!(?:nada|otra|ningun|cualquier|lo|todo|motos?|una?|l[ao]s|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+)) (?:(de|con|que (?:(pese|cueste|valga|gaste|consuma)|tenga)n?) )?(mas|menos(?! de (?:[\\d.]+ ?(?:€|euros?|eur|kg|kilos)(?![a-z])|\\d\\d? anos\\b|(?!20[0-3]\\d\\b)(?:[2-9]\\d{3}|\\d{5})(?!\\d| ?cc)))) de${NUMBER_NEXT}`,
       'g',
     ),
     (all, refused, link, verb = '', limit) =>

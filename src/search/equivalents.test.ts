@@ -532,7 +532,26 @@ const GROUPS = [
     'mi moto es de 2012 y tengo el a2, quiero una naked',
     'tengo una moto de 125 cc y me he sacado el a2 y quiero una naked',
   ],
+  [
+    'naked, soy bajita',
+    'tengo una moto de 125 cc y soy bajita, quiero una naked',
+  ],
   ['maxitrail para viajar', 'big trail para viajar'],
+  [
+    'naked de hasta 6000 euros',
+    'naked, lo que pase de 6000 euros descartado',
+    'naked y lo que cueste más de 6000 euros ni mirarlo',
+  ],
+  [
+    'no quiero ninguna que pese más de 200 kg ni que cueste más de 6000 euros',
+    'no quiero ninguna que pese más de 200 kg o cueste más de 6000 euros',
+  ],
+  // Con el B de hace menos de tres años no se puede llevar una 125.
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'scooter 125, llevo el b 2 años',
+    'tengo una moto de 50 cc y tengo el b desde hace 2 años, quiero una scooter 125',
+  ],
   // La moto de ahora no es la que se busca.
   ['naked', 'mi moto es de 2012, quiero una naked'],
   ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
