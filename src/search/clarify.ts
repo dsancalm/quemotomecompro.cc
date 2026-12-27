@@ -13,7 +13,7 @@ const BETWEEN = `((?: (?:${[
   '(?!pesad)(?:cuest|cost|gast|pag|pes|consum|corr|val)[a-z]*',
   '(?<=\\b(?:puedo|salga) )(?:por|con)|salga',
   '(?<=\\b(?:no|ni)(?: l[ao]s?| me)? )(?:quiero|busco|necesito|quisiera|gustaria)',
-  '(?<=\\b(?:quiero|busco|nada|gustan?|sea una?|ni una?)(?: una?| las?| los| nada)?(?: de)? )[a-z\\d]+(?= (?:de|que)\\b)',
+  '(?<=\\b(?:quiero|busco|nada|gustan?|interesan?|convencen?|sea una?|ni una?)(?: una?| las?| los| nada)?(?: de)? )[a-z\\d]+(?= (?:de|que)\\b)',
 ].join('|')})\\b){0,6}?)`;
 const NO = '\\b(?:no|nada|sin|ni|nunca|ningun[oa]?)';
 const NUMBER_NEXT = '(?= ?(?:(?:el|las?|los|ano|unos) )*\\d)';
@@ -268,6 +268,14 @@ const grade = (noun: string, isLow: boolean, degree: string) =>
 
 /** Cada forma de decir algo pasa a la única que leen las demás reglas. */
 const PLAIN: Rewrite[] = [
+  // "Ni custom, scooter ni nada de más de 200 kg".
+  [
+    new RegExp(
+      `(\\b(?:no|ni|nada de|sin)\\b[^,.;|\\d]*\\b${TYPE}), ?((?:una? )?${TYPE}) (?=ni (?:nada|ninguna|otra) (?:de|que) )`,
+      'g',
+    ),
+    '$1 ni $2 ',
+  ],
   // Primero: así "no quiero una de 5 años o más" se lee como "no quiero una de más de 5 años".
   [
     /(?<!\b(?:garantia|carnets?|permiso|licencia|experiencia|(?:tengo|con) el [ab]-?[12]?)\b(?: (?:de|b|a-?[12]?|coche|moto|oficial))* )\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o (mas|menos))\b(?! de (?:garantia|carnet|permiso|experiencia)\b)/g,
@@ -1983,6 +1991,15 @@ const PLAIN: Rewrite[] = [
     ),
     (_, words, limit, year) =>
       `${words} ${limit === 'desde' ? `hasta ${Number(year) - 1}` : `desde ${Number(year) + 1}`}`,
+  ],
+  // "Ni custom ni una scooter de más de 200 kg": fuera las dos, y el límite es para todas.
+  [
+    new RegExp(
+      `(\\b(?:no|ni|nada de|sin|salvo|descart[a-z]*)\\b[^,.;|\\d]*(?:, ?(?:una? )?${TYPE})?(?: (?:ni|o|y))(?: (?:una?|l[ao]s))? (?:${TYPE}|(?<=\\bni (?:(?:una?|l[ao]s) )?)(?!(?:nada|otra|motos?|una?|algo|de|que|pes|cuest|cost|gast|consum|corr|val|teng|mid|pas)[a-z]*)[a-z]+)) (?:(?:de|con|que (?:pese|cueste|valga|gaste|consuma|tenga)n?) )?(mas|menos) de${NUMBER_NEXT}`,
+      'g',
+    ),
+    (_, refused, limit) =>
+      `${refused} | ${limit === 'mas' ? 'hasta' : 'desde'}`,
   ],
   [
     new RegExp(

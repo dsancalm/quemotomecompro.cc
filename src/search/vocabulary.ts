@@ -379,7 +379,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcarreteras?\\b|\\bpase(?:ar|os?)\\b',
+    '\\bcarreteras?\\b|\\basfalto\\b|\\bpase(?:ar|os?)\\b',
     [
       suits('Carretera', {
         'sport-touring': 1,

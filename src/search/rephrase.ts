@@ -110,6 +110,11 @@ const datedByAge = (text: string) =>
       /(?<!\bpara (?:alguien|un[oa]?|quien|gente|mi (?!que\b))\b[^,.;|]*)\bno tenga (\d\d?) anos\b(?! (?:de|con|sin)\b)/g,
       (_, age) => `| desde ${THIS_YEAR - age}`,
     )
+    // "Que no sea más vieja de 10 años".
+    .replace(
+      /\b(?:no|ni) (?:sea )?mas (?:viej|antigu)[ao]s? (?:de|que) (\d\d?) anos\b/g,
+      (_, age) => `| desde ${THIS_YEAR - age}`,
+    )
     // "Una naked de 10 años".
     .replace(
       new RegExp(

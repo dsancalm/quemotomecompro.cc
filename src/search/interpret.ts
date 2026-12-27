@@ -3,6 +3,7 @@ import {
   anyLicence,
   type Criterion,
   isElectric,
+  isMoped,
   isNoneOf,
   isNotBoth,
   isNotNamed,
@@ -317,6 +318,8 @@ const soften = (criterion: Criterion): Criterion => {
   };
 };
 
+const ABOUT_TYPE = new RegExp(`^${TYPE} que $`);
+
 /** "Naked, Ducati que ni me la enseñen": la duda es sobre Ducati, y tampoco se puede pedir. */
 const withSubject = (doubt: string, text: string) => {
   const [before = ''] = text.split(doubt);
@@ -324,7 +327,10 @@ const withSubject = (doubt: string, text: string) => {
     /(?<=[,;|] ?(?:(?:y|pero) )?)(?!(?:una?|algo|alguna|otra|y|pero|quiero|busco|que|para|con|de)\b)(?:[a-z\d-]+ ){1,3}$/.exec(
       before,
     ) ?? [];
-  return subject + doubt;
+  // "Scooter que no queme las piernas" sí la quiere.
+  const isWanted =
+    ABOUT_TYPE.test(subject) && !/^(?:ni|no (?:me|la|las))\b/.test(doubt);
+  return isWanted ? doubt : subject + doubt;
 };
 
 /**
@@ -470,6 +476,8 @@ function readAll(
       (it) =>
         !(it.isVague && isExplained(it)) &&
         !(it === anyLicence && licences.length) &&
+        // De las eléctricas no se sabe cuáles son ciclomotores: lo avisa el carnet AM.
+        !(it === isMoped && criteria.includes(isElectric)) &&
         // Las que se pueden limitar pasan, sin limitar, de lo que admite el A2.
         !((it === usesA2 || it.label.startsWith('Carnet A2')) && isLimitable) &&
         !(isByAge(it) && isStated) &&

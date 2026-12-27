@@ -49,6 +49,12 @@ const withoutNicknames = (text: string) =>
     .replace(/\b(?:ch|x)up(e|a|en)\b/g, 'gast$1')
     .replace(/\bpok([oa])\b/g, 'poc$1')
     .replace(/\bnakd\b/g, 'naked')
+    .replace(/\btrai\b/g, 'trail')
+    // "80 carretera 20 campo" y "50 50 ciudad y carretera".
+    .replace(
+      /\b[1-9]0 ((?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?,? (?:y )?)[1-9]0 (?=(?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?\b)|\b50 50\b(?! ?(?:cc|cv|kg|€|euros))/g,
+      '$1',
+    )
     .replace(/\bbara ta\b/g, 'barata')
     .replace(/\bdl\b(?! ?\d)/g, 'del')
     .replace(/\basta(?= \d)/g, 'hasta')

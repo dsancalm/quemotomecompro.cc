@@ -108,6 +108,40 @@ const GROUPS = [
     'naked, prefiero que sea ligera a que sea potente',
     'naked, me importa mas que sea ligera que que sea potente',
   ],
+  // El límite que se rechaza vale para todo lo que se rechaza con él.
+  [
+    'ni custom ni scooter, hasta 200 kg',
+    'no quiero scooter ni custom de mas de 200 kg',
+    'no quiero una custom ni una scooter de mas de 200 kg',
+    'no quiero custom, scooter ni nada de mas de 200 kg',
+    'todo menos scooter y custom de mas de 200 kg',
+  ],
+  [
+    'que no sea honda ni yamaha, hasta 10000 euros',
+    'no quiero una honda ni una yamaha de mas de 10000 euros',
+  ],
+  ['ni trail ni naked, desde 70 cv', 'ni trail ni naked de menos de 70 cv'],
+  [
+    'no quiero trail de mas de 200 kg',
+    'no me interesan las trail de mas de 200 kg',
+    'no me convence una trail de mas de 200 kg',
+  ],
+  ['que no tenga mas de 10 años', 'que no sea mas vieja de 10 años'],
+  // Quien va detrás no necesita llegar al suelo.
+  [
+    'llevar pasajero',
+    'mi mujer mide 1,60 y va detras',
+    'mi pareja mide 1.58 y viene detras',
+    'mi novia se monta detras',
+  ],
+  ['viajar con mi mujer detras', 'viajar y mi mujer detras'],
+  [
+    'campo y carretera',
+    '80 carretera 20 campo',
+    '90 asfalto 10 campo',
+    '50 50 campo y carretera',
+  ],
+  ['trail 650', 'trai 650'],
   // El carnet.
   [
     'naked, tengo el carnet a2',
@@ -469,6 +503,27 @@ describe('lo que se pide no se lee al revés', () => {
     expect(
       recommend('kawasaki vulcan 900', bikes).candidates[0]?.bike.model,
     ).toBe('VN900');
+  });
+
+  it.each([
+    ['tengo el a2, naked que no canse', 'Tipo: naked'],
+    ['paso calor, scooter que no caliente las piernas', 'Tipo: scooter'],
+  ])('en «%s» solo duda de lo que no entiende', (query, type) => {
+    const { criteria, summary } = recommend(query);
+    expect(criteria).toContain(type);
+    expect(summary.join()).toContain('no he entendido «no ca');
+  });
+
+  it('no dice que falten ciclomotores eléctricos: le falta su velocidad', () => {
+    const catalog = [
+      like('Honda', 'EM1', {
+        fuel: 'electric',
+        category: 'scooter',
+        specs: { weightKg: 95 },
+      }),
+    ];
+    const { candidates } = recommend('ciclomotor electrico', catalog);
+    expect(candidates).toHaveLength(1);
   });
 
   it('una GS a cambio de otra no es la GS Adventure', () => {

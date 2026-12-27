@@ -406,6 +406,11 @@ const ASIDES: Rewrite[] = [
     /\bme cuesta (?:mucho )?(?:mover|manejar|llevar) (?:las )?motos (?:grandes|pesadas)\b/g,
     'ligera',
   ],
+  // Su estatura no cuenta para el asiento.
+  [
+    /(?<!\b(?:con|para) )\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?: (?:que )?mide \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y |que )?(?:va|viene|ira|iria|montara)(?: a (?:ir|venir|montar))?| (?:se )?(?:monta|sube|sentada|montada|viene|ira))? (?:detras|atras|de paquete)\b/g,
+    'para dos',
+  ],
   [
     /\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja) (?:vaya|va|ira) [^,.;|]*?(?:detras|atras|de paquete)\b|\bpara mi y (?:para )?mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)\b/g,
     'para dos',
