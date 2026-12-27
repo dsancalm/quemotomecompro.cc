@@ -127,7 +127,9 @@ export function plausible(
     torqueNm,
   } = specs;
   if (specs.cylinders === 1) delete specs.engineLayout;
-  if (weightKg - dryWeightKg <= tankL * FUEL_KG_PER_L) delete specs.dryWeightKg;
+  // Sin depósito conocido, al menos el que lleva la menor de su cilindrada.
+  if (weightKg - dryWeightKg <= (tankL || cc / 100) * FUEL_KG_PER_L)
+    delete specs.dryWeightKg;
   if (cc) {
     if (powerKw > cc * MAX_KW_PER_CC || isRestricted(category, powerKw, cc))
       delete specs.powerKw;

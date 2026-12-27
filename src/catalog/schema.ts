@@ -131,7 +131,7 @@ export type Cutout = [
 /** Lo que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
   photo?: Omit<Photo, 'sourceUrl'> & {
-    /** Sirve para varias fichas: puede ser de otra generación o versión. */
+    /** Puede ser de otra generación o versión. */
     isShared?: true;
     cutout?: Cutout;
   };

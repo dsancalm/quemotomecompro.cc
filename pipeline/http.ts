@@ -39,7 +39,8 @@ export async function get(url: string | URL): Promise<Response> {
       response instanceof Response
         ? Number(response.headers.get('retry-after'))
         : 0;
-    const seconds = retryAfter || Math.min(2 ** attempt, 60);
+    // Wikimedia pide un segundo una y otra vez: solo con eso se agotarían los intentos.
+    const seconds = Math.max(retryAfter || 0, Math.min(2 ** attempt, 60));
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
   }
 }

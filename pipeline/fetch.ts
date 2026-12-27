@@ -1,7 +1,7 @@
 /**
  * Actualiza `catalog/observations/` con lo publicado desde la última vez.
  *
- *   node pipeline/fetch.ts [año que se vuelve a pedir...]
+ *   node pipeline/fetch.ts
  */
 import { OBSERVATIONS_DIR, saveArticles } from './observations.ts';
 import { updateRegistries } from './registries.ts';
@@ -12,7 +12,6 @@ const sources = [
     updateRegistries({
       dir: OBSERVATIONS_DIR,
       currentYear: new Date().getFullYear(),
-      force: process.argv.slice(2).map(Number),
     }),
   async () => saveArticles(await fetchArticles()),
 ];

@@ -63,7 +63,7 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.locator('details', { has: link }).locator('summary').click();
   await link.click();
   await expect(
-    page.getByText(/La misma foto .*puede ser de otra generación/),
+    page.getByText(/adaptada .*Puede ser de otra generación/),
   ).toBeVisible();
   await page.locator(`a[href$="/motos/${newer?.id}/"]`).click();
   await page.getByRole('link', { name: `Todas las ${older?.brand}` }).click();

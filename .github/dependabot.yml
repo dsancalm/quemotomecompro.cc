@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Se exigen la misma versión: por separado, un cambio mayor no se instala.
+      vitest:
+        patterns: [vitest, "@vitest/*"]
+      react:
+        patterns: [react, react-dom, "@types/react*"]
       menores:
         update-types: [minor, patch]
     ignore:

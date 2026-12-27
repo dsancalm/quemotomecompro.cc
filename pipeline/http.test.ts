@@ -24,6 +24,19 @@ describe('get', () => {
     expect(await (await response).text()).toBe('bien');
   });
 
+  it('espera cada vez más aunque el servidor pida siempre un segundo', async () => {
+    const fetch = vi.fn(
+      async () =>
+        new Response('', { status: 429, headers: { 'retry-after': '1' } }),
+    );
+    vi.stubGlobal('fetch', fetch);
+    const failure = expect(get('https://example.org/')).rejects.toThrow('429');
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(fetch.mock.calls.length).toBeLessThan(7);
+    await vi.runAllTimersAsync();
+    await failure;
+  });
+
   it('reintenta una descarga que se corta a mitad', async () => {
     const cut = new Response(
       new ReadableStream({ start: (c) => c.error(new Error('cortado')) }),

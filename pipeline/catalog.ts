@@ -24,6 +24,8 @@ const engineGap = (a: Bike, b: Bike) => {
 interface Options {
   /** Retira las motos que ya no salen en ninguna fuente. */
   allowRemovals?: boolean;
+  /** Direcciones que la web cita a mano: al unir dos generaciones, queda la suya. */
+  pinned?: string[];
 }
 
 /**
@@ -35,7 +37,7 @@ interface Options {
 export function keepPublished(
   bikes: Bike[],
   published: Bike[],
-  { allowRemovals = false }: Options = {},
+  { allowRemovals = false, pinned = [] }: Options = {},
 ): Bike[] {
   const current = Map.groupBy(bikes, ({ brand, model }) =>
     modelKey(brand, model),
@@ -50,12 +52,12 @@ export function keepPublished(
   const missing: Bike[] = [];
   const merged: Bike[] = [];
   const sameId = (old: Bike) => (bike: Bike) => bike.id === old.id;
-  // Primero las que no cambian: ninguna otra debe quedarse con su dirección.
-  const isUnchanged = (old: Bike) =>
-    current.get(keyOf(old))?.some(sameId(old)) ? 0 : 1;
-  for (const old of published.toSorted(
-    (a, b) => isUnchanged(a) - isUnchanged(b),
-  )) {
+  // Después de las citadas, las que no cambian: ninguna otra debe quedarse con su dirección.
+  const turnOf = (old: Bike) => {
+    if (pinned.includes(old.id)) return 0;
+    return current.get(keyOf(old))?.some(sameId(old)) ? 1 : 2;
+  };
+  for (const old of published.toSorted((a, b) => turnOf(a) - turnOf(b))) {
     const same = (current.get(keyOf(old)) ?? []).filter((bike) =>
       isSameBike(old, bike),
     );

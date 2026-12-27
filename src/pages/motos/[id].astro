@@ -206,7 +206,7 @@ const price = formatSpec('priceEur', bike.specs);
         {
           photo && (
             <p class="note">
-              Foto: <a href={photo.sourceUrl} class="underline">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' La misma foto sirve para varias fichas: puede ser de otra generación o versión.'}
+              Foto: <a href={photo.sourceUrl} class="underline">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' Puede ser de otra generación o versión.'}
             </p>
           )
         }

@@ -5,6 +5,7 @@
  *   node pipeline/build.ts [--allow-removals]
  */
 import { readCatalog } from '../src/catalog/store.ts';
+import { PINNED } from '../src/home/picks.ts';
 import { toBikes } from './bikes.ts';
 import { keepData, keepPublished, writeCatalog } from './catalog.ts';
 import { withoutErrata } from './errata.ts';
@@ -23,7 +24,10 @@ const found = toBikes(
   { dgt: readObservations('dgt'), rdw: readObservations('rdw') },
   readArticles(),
 );
-const bikes = keepPublished(found, published, { allowRemovals });
+const bikes = keepPublished(found, published, {
+  allowRemovals,
+  pinned: PINNED,
+});
 
 writeCatalog(
   bikes.map((bike) => {

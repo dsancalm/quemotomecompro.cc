@@ -50,7 +50,7 @@ describe('descarga', () => {
       'matriculaciones-automoviles-mensual': () =>
         new Response(`<a href="${url}">${url}</a>`),
     });
-    expect(await listMonths()).toEqual([{ year: 2023, url }]);
+    expect(await listMonths()).toEqual([{ name: '2023-06', year: 2023, url }]);
   });
 
   it('abre el ZIP y respeta los acentos de la codificación latina', async () => {
@@ -58,7 +58,11 @@ describe('descarga', () => {
     mockFetch({
       '202306.zip': () => new Response(new Uint8Array(zipOf(text))),
     });
-    const month = { year: 2023, url: 'https://x.es/202306.zip' };
+    const month = {
+      name: '2023-06',
+      year: 2023,
+      url: 'https://x.es/202306.zip',
+    };
     expect((await fetchMonth(month)).map(({ model }) => model)).toEqual([
       'ÑANDÚ',
     ]);

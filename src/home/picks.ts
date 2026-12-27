@@ -1,7 +1,4 @@
-/**
- * Motos escogidas a mano para la portada y el índice de marcas. Si la actualización mensual cambia un
- * `id`, el test avisa y basta con poner aquí el nuevo.
- */
+/** Motos escogidas a mano para la portada y el índice de marcas. */
 
 /** La que recibe en la portada. */
 export const COVER = 'suzuki-sv650-1999';
@@ -53,4 +50,14 @@ export const DUELS: [string, string][] = [
   ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1992'],
   ['piaggio-liberty-125-2016', 'sym-symphony-sr-125-2021'],
   ['ducati-monster-900-1993', 'suzuki-sv650-1999'],
+];
+
+/** Direcciones que la actualización mensual no quita. La Z900 la abren los tests de navegador. */
+export const PINNED = [
+  COVER,
+  ...WALK,
+  ...TYPE_FACES,
+  ...BRAND_FACES,
+  ...DUELS.flat(),
+  'kawasaki-z900-2017',
 ];
