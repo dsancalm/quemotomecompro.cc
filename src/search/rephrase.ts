@@ -127,10 +127,10 @@ const IS_FOR_SOMEONE = new RegExp(
   `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi (?:que|mujer|marido|novi[oa]|pareja|padre|madre)|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
 );
 
-/** Con menos de 15 años: `infantil` si es quien la conduce y `quizanino` si no está claro. */
+/** Con menos de 15 años: `ninoconduce` si es quien la conduce y `quizanino` si no está claro. */
 const readChildAge = (words: string, at: number, text: string) => {
   const before = text.slice(0, at);
-  if (/^(?:teng|cumpl)o/.test(words)) return '| infantil |';
+  if (/^(?:teng|cumpl)o/.test(words)) return '| ninoconduce |';
   if (/^t/.test(words) && !IS_FOR_SOMEONE.test(text))
     return /^tenga/.test(words) &&
       !/^ al menos/.test(text.slice(at + words.length))
@@ -138,20 +138,20 @@ const readChildAge = (words: string, at: number, text: string) => {
       : '|';
   // "Qué moto puede llevar mi hijo de 14 años".
   if (/\bpued[ae]n? (?:llevar|conducir)\b(?! a )/.test(text))
-    return '| infantil |';
+    return '| ninoconduce |';
   if (
     !/\b(?:conmigo|paquete|detras)\b/.test(text) &&
     /\bquieren?\b|\bque aprenda\b|\bpara (?:ella\b|el *(?:$|[,.;|]))/.test(
       text.slice(at),
     )
   )
-    return '| infantil |';
+    return '| ninoconduce |';
   if (RIDES_ALONG.test(text)) return '| pasajero |';
   return /^(?:t|chaval|chic)|\bpersonas?\b/.test(words) ||
     /\bpara(?: (?:mis?|una?|el|la|l[ao]s))* $|\b(?:regal|compr)[a-z]*\b.* a(?: (?:mis?|una?|el|la|l[ao]s))* $/.test(
       before,
     )
-    ? '| infantil |'
+    ? '| ninoconduce |'
     : '| quizanino |';
 };
 
@@ -160,7 +160,7 @@ const withoutOtherNumbers = (text: string) =>
   text
     .replace(
       new RegExp(
-        `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin)\\b)`,
+        `(?<!\\bahora que )\\b(?:teng[oa]|tienen?|cumpl[a-z]*|(?:${CHILD}|(?:chic|nan)[oa])s?(?: (?:pequen|median)[oa]s?| menor| mayor)? (?:de|con)|(?:chaval[ae]?s?|peques?|personas?) (?:de|con)) (?:[4-9]|1[0-4]) anos\\b(?! (?:de|con|sin|conduciendo|montando|llevando)\\b)`,
         'g',
       ),
       readChildAge,

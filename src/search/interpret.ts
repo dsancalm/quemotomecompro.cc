@@ -481,7 +481,7 @@ function readAll(
   if (
     wanted.includes(automatic) &&
     wanted.some(({ label }) =>
-      /^(?:Tipo: (?!.*scooter)|Que no sea .*scooter)/.test(label),
+      /^(?:Tipo: (?!.*scooter)|Que no sea [^«]*scooter)/.test(label),
     )
   ) {
     wanted.splice(wanted.indexOf(automatic), 1);

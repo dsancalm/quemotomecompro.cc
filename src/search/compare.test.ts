@@ -1019,4 +1019,32 @@ describe('comparar', () => {
     );
     expect(summary.join(' ')).toContain('No tengo la versión DE');
   });
+
+  it.each([
+    'no me gustan la mt-07 y la z650 pero me encantan la z900 y la cb650r',
+    'no me gustan la mt-07 y la z650 y quiero la z900 y la cb650r',
+  ])('«%s»: compara las que gustan', (query) => {
+    expect(compare(query).bikes.map(({ model }) => model)).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('el año tras la coma es de su moto, y de otra si ya tenía uno', () => {
+    const r1 = (yearFrom: number, yearTo: number) =>
+      like('Yamaha', 'YZF-R1', { yearFrom, yearTo });
+    const catalog = [
+      r1(1998, 2003),
+      r1(2004, 2014),
+      r1(2015, 2025),
+      like('Honda', 'CBR600RR', { yearFrom: 2003, yearTo: 2006 }),
+      like('Honda', 'CBR600RR', { yearFrom: 2007, yearTo: 2016 }),
+    ];
+    const years = (query: string) =>
+      compare(query, catalog).bikes.map(({ yearFrom }) => yearFrom);
+    expect(years('compara la r1 de 1998, de 2004 y de 2015')).toEqual([
+      1998, 2004, 2015,
+    ]);
+    expect(years('r1, de 2016 vs cbr600rr, de 2004')).toEqual([2015, 2003]);
+  });
 });

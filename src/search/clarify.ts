@@ -656,7 +656,7 @@ const PLAIN: Rewrite[] = [
   ],
   // "No me gustan la MT-07, la Z650 y la V-Strom" también.
   [
-    /\bno me [a-z]+n (?:la|el) [^,.;|]+(?:, (?:la|el) [^,.;|]+)* y (?:la|el) (?=[^,.;|])/g,
+    /\bno me [a-z]+n (?:la|el) (?:(?! (?:pero|aunque|sino|y (?!(?:la|el)\b))\b)[^,.;|])+(?:, (?:la|el) (?:(?! (?:pero|aunque|sino|y (?!(?:la|el)\b))\b)[^,.;|])+)* y (?:la|el) (?=[^,.;|])/g,
     (list) => list.replace(/(?:,| y) (?=(?:la|el) )/g, ' ni '),
   ],
   // "En las naked voy encogido" pide otra cosa.

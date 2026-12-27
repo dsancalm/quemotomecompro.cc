@@ -758,4 +758,25 @@ describe('recomendar', () => {
       recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
     ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
   });
+
+  it('«asiento infantil» no convierte al niño en conductor', () => {
+    expect(recommend('scooter con asiento infantil').candidates).not.toEqual(
+      [],
+    );
+  });
+
+  it.each([
+    ['naked, tengo 10 años montando en moto', 'naked'],
+    ['tengo 12 años conduciendo coche y quiero una naked', 'naked'],
+  ])('«%s»: son años de experiencia, no la edad', (query, same) => {
+    expect(recommend(query).criteria).toEqual(recommend(same).criteria);
+  });
+
+  it('quien solo descarta las scooters de 125 puede querer una automática', () => {
+    expect(
+      recommend(
+        'moto automática, no quiero una scooter de 125',
+      ).criteria.join(),
+    ).toContain('Automática');
+  });
 });
