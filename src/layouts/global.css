@@ -1,6 +1,27 @@
 @import "tailwindcss" source("..");
 @import "./card.css";
 
+/* La letra que se ve mientras llega Overpass, con sus medidas: así las líneas se parten donde luego. */
+@font-face {
+  font-family: "Overpass de reserva";
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 100 500;
+  size-adjust: 98.5%;
+  ascent-override: 89.6%;
+  descent-override: 38.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Overpass de reserva";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 501 900;
+  size-adjust: 95%;
+  ascent-override: 93%;
+  descent-override: 40.3%;
+  line-gap-override: 0%;
+}
+
 /* Nombres de shadcn/ui. La interfaz va en blanco y negro: el color lo ponen las motos. */
 @theme {
   --font-sans: var(--font-overpass);

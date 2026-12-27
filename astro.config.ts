@@ -29,6 +29,9 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Overpass',
       cssVariable: '--font-overpass',
+      // La de Astro no tiene negrita, y con ella los tipos de una marca saltaban de línea.
+      fallbacks: ['Overpass de reserva', 'sans-serif'],
+      optimizedFallbacks: false,
       options: {
         variants: [
           {

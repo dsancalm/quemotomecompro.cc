@@ -278,3 +278,28 @@ test('en un ordenador caben todos los tipos de una marca grande', async ({
   const title = await page.locator('.type h2').last().boundingBox();
   expect(title?.y).toBeGreaterThan(tabs?.height ?? 0);
 });
+
+test('al llegar la letra, los tipos de una marca no saltan de línea', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  let deliver = () => {};
+  const delivered = new Promise<void>((resolve) => {
+    deliver = resolve;
+  });
+  await page.route('**/*.woff2', async (route) => {
+    await delivered;
+    await route.continue();
+  });
+  await page.goto('./marcas/honda/', { waitUntil: 'domcontentloaded' });
+  const tabs = page.locator('.tabs li');
+  const lines = () =>
+    tabs.evaluateAll((items) =>
+      items.map((item) => (item as HTMLElement).offsetTop),
+    );
+  await expect(tabs.last()).toBeVisible();
+  const before = await lines();
+  deliver();
+  await page.evaluate(() => document.fonts.ready);
+  expect(await lines()).toEqual(before);
+});
