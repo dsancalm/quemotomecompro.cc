@@ -15,5 +15,5 @@ const sections = Object.entries(packages).map(
 );
 writeFileSync(
   'THIRD-PARTY-NOTICES.md',
-  `# Avisos de terceros\n\nCódigo de terceros que se envía al navegador. Generado con \`npm run notices\`.\nLas fuentes de datos y los autores de las fotos figuran en cada ficha.\n\n${sections.join('\n')}`,
+  `# Avisos de terceros\n\nCódigo y fuentes de terceros que se envían al navegador. Generado con \`npm run notices\`.\nLas fuentes de datos y los autores de las fotos figuran en cada ficha.\n\n${sections.join('\n')}`,
 );

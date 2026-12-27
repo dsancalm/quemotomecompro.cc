@@ -1,0 +1,53 @@
+import type { Bike } from '~/catalog/schema';
+
+const SHOWN = 4;
+const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
+/** Lo que cuenta un dato que falta: como una diferencia del 30 %. */
+const UNKNOWN = 0.3;
+
+/** Con más diferencia en un dato ya no compiten: una de 50 cc y una de 1000. */
+const MAX_RATIO = 1.6;
+
+const areComparable = (a: Bike, b: Bike) => {
+  const ratios = COMPARED.flatMap((key) => {
+    const [one, other] = [a.specs[key], b.specs[key]];
+    return one && other ? Math.max(one / other, other / one) : [];
+  });
+  // Con un solo dato en común, el parecido sería una suposición.
+  return ratios.length > 1 && Math.max(...ratios) <= MAX_RATIO;
+};
+
+const distance = (a: Bike, b: Bike) =>
+  COMPARED.reduce((total, key) => {
+    const [one, other] = [a.specs[key], b.specs[key]];
+    return total + (one && other ? Math.abs(Math.log(one / other)) : UNKNOWN);
+  }, 0);
+
+/**
+ * Las motos de otras marcas que se vendían a la vez y más se parecen, una por
+ * marca. A igual parecido gana la más matriculada, que es más fácil de encontrar.
+ */
+export function rivalsOf(bike: Bike, peers: Bike[]): Bike[] {
+  const brands = new Set([bike.brand]);
+  return peers
+    .filter(
+      (peer) =>
+        peer.photo &&
+        peer.brand !== bike.brand &&
+        peer.yearFrom <= bike.yearTo &&
+        peer.yearTo >= bike.yearFrom &&
+        areComparable(bike, peer),
+    )
+    .map((peer) => ({
+      peer,
+      score:
+        distance(bike, peer) - Math.log10((peer.registrations ?? 0) + 1) / 20,
+    }))
+    .sort((a, b) => a.score - b.score)
+    .flatMap(({ peer }) => {
+      if (brands.has(peer.brand)) return [];
+      brands.add(peer.brand);
+      return [peer];
+    })
+    .slice(0, SHOWN);
+}

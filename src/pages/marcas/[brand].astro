@@ -1,20 +1,15 @@
 ---
-import { catalog } from '~/catalog';
+import { catalog, indexBike } from '~/catalog';
 import { brandSlug, versionOf } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
+import { CATEGORY_PLURALS } from '~/catalog/specs';
+import BikeCard from '~/components/BikeCard';
 import Base from '~/layouts/Base.astro';
 
 export const getStaticPaths = () =>
   [...Map.groupBy(catalog, ({ brand }) => brand)].map(([brand, bikes]) => ({
     params: { brand: brandSlug(brand) },
-    props: {
-      brand,
-      bikes: bikes.toSorted(
-        (a, b) =>
-          a.model.localeCompare(b.model, 'es', { numeric: true }) ||
-          a.yearFrom - b.yearFrom,
-      ),
-    },
+    props: { brand, bikes },
   }));
 
 interface Props {
@@ -24,24 +19,311 @@ interface Props {
 
 const { brand, bikes } = Astro.props;
 const base = import.meta.env.BASE_URL;
+/** Las demás de cada tipo esperan plegadas. */
+const SHOWN = 6;
+
+const demand = (versions: Bike[]) =>
+  versions.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
+/** Cada modelo con sus generaciones, de la más nueva a la más vieja. */
+const modelsOf = (group: Bike[]) =>
+  [...Map.groupBy(group, ({ model }) => model)].map(([model, bikes]) => {
+    const versions = bikes.toSorted((a, b) => b.yearFrom - a.yearFrom);
+    return { model, versions, shown: versions.find(({ photo }) => photo) };
+  });
+const types = [...Map.groupBy(bikes, ({ category }) => category)]
+  .sort(([a, one], [b, other]) =>
+    a && b ? other.length - one.length : Number(!a) - Number(!b),
+  )
+  .map(([category, group]) => {
+    const models = modelsOf(group);
+    return {
+      id: category ?? 'otras',
+      name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
+      count: models.length,
+      // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
+      pictured: models
+        .filter(({ shown }) => shown)
+        .sort((a, b) => demand(b.versions) - demand(a.versions)),
+      listed: models
+        .filter(({ shown }) => !shown)
+        .sort((a, b) =>
+          a.model.localeCompare(b.model, 'es', { numeric: true }),
+        ),
+    };
+  });
+const modelCount = new Set(bikes.map(({ model }) => model)).size;
+const models = modelCount > 1 ? `${modelCount} modelos` : 'Un modelo';
+const total =
+  modelCount === bikes.length ? models : `${models} en ${bikes.length} fichas`;
+const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
+const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 ---
 
 <Base
-  title={`Motos ${brand}: todos los modelos`}
-  description={`Fichas técnicas de las motos ${brand} del catálogo (${bikes.length}), con sus años y su cilindrada.`}
+  title={`Motos ${brand}: modelos y fichas técnicas`}
+  description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
 >
-  <h1 class="mb-8 text-4xl font-bold">Motos {brand}</h1>
-  <ul>
-    {
-      bikes.map((bike) => (
-        <li>
-          <a href={`${base}motos/${bike.id}/`} class="underline">{bike.model}</a>{' '}
-          <span class="text-zinc-400">({versionOf(bike)})</span>
-        </li>
-      ))
-    }
-  </ul>
-  <p class="mt-8">
-    <a href={`${base}marcas/`} class="underline">Todas las marcas</a>
-  </p>
+  {/* Las dos primeras se ven al abrir: se piden sin esperar a que se coloque la página. */}
+  {types[0]?.pictured.slice(0, 2).map(({ shown }) => (
+    <link slot="head" rel="preload" as="image" href={`${base}photos/${shown?.photo?.file}`}>
+  ))}
+  <header class="top">
+    <h1 class="wrap-anywhere">Motos {brand}</h1>
+    <p>{total}, {from === to ? from : `de ${from} a ${to}`}</p>
+  </header>
+  {
+    types.length > 1 && (
+      <nav aria-label="Tipos de moto" class="tabs">
+        <ul>
+          {types.map(({ id, name, count }) => (
+            <li>
+              <a href={`#${id}`}><span class="first-letter:uppercase">{name}</span> <b>{count}<span class="sr-only"> {count === 1 ? 'modelo' : 'modelos'}</span></b></a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  {
+    types.map(({ id, name, pictured, listed }) => (
+      <section id={id} class:list={['type', modelCount < 4 && 'few']}>
+        <div class="heading"><h2>{name}</h2></div>
+        {[pictured.slice(0, SHOWN), pictured.slice(SHOWN)].filter(({ length }) => length > 0).map((models, index) => {
+          const cards = (
+            <ul class="cards four arriving">
+              {models.map(({ model, versions, shown }) => (
+                shown && (
+                  <BikeCard bike={indexBike(shown)} baseUrl={base}>
+                    {versions.length > 1 && (
+                      <details>
+                        <summary>{versions.length} generaciones<span class="sr-only"> de la {model}</span></summary>
+                        <ul class="versions">
+                          {versions.map((bike) => (
+                            <li><a href={`${base}motos/${bike.id}/`} class="link">{versionOf(bike)}</a></li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </BikeCard>
+                )
+              ))}
+            </ul>
+          );
+          return index ? (
+            <details class="more">
+              <summary>{models.length} {models.length === 1 ? 'modelo' : 'modelos'} más<span class="sr-only"> de {name}</span></summary>
+              {cards}
+            </details>
+          ) : cards;
+        })}
+        {listed.length > 0 && (
+          <details class="more" open={!pictured.length}>
+            <summary>{listed.length} sin foto todavía<span class="sr-only">: {name}</span></summary>
+            <ul class="listed">
+              {listed.map(({ model, versions }) => (
+                <li>
+                  <b class="wrap-anywhere">{model}</b>
+                  <ul class="versions">
+                    {versions.map((bike) => (
+                      <li><a href={`${base}motos/${bike.id}/`} class="link"><span class="sr-only">{model}, </span>{versionOf(bike)}</a></li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </section>
+    ))
+  }
+  <p class="all"><a href={`${base}marcas/`} class="link">Todas las marcas</a></p>
 </Base>
+
+<script>
+  // Al volver de una ficha, siguen abiertos los plegados que se habían abierto.
+  const folds = [...document.querySelectorAll('details')];
+  for (const index of history.state?.open ?? [])
+    if (folds[index]) folds[index].open = true;
+  if (history.state?.open) scrollTo(0, history.state.scrollY);
+  addEventListener('pagehide', () => {
+    const open = folds.flatMap((fold, index) => (fold.open ? index : []));
+    history.replaceState({ ...history.state, open, scrollY }, '');
+  });
+</script>
+
+<style>
+  .top {
+    padding: 0.75rem var(--gutter) 1.25rem;
+
+    p {
+      margin-top: 0.5rem;
+      font-size: 1.1875rem;
+    }
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--color-background);
+
+    ul {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px var(--gutter);
+      scrollbar-width: none;
+    }
+
+    li {
+      position: relative;
+      flex: none;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding-inline: 0.875rem;
+      border-radius: 4px;
+      background: var(--color-muted);
+      font-weight: 600;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-muted-hover);
+        }
+      }
+
+      &:focus-visible {
+        outline-offset: -3px;
+        box-shadow: none;
+      }
+    }
+
+    b {
+      font-weight: 400;
+    }
+  }
+
+  .type {
+    overflow-x: clip;
+    padding-top: 2.5rem;
+    scroll-margin-top: -1rem;
+
+    h2::first-letter {
+      text-transform: uppercase;
+    }
+  }
+
+  /* Hay marcas con trescientos modelos: fotos pequeñas y solo cilindrada y potencia. */
+  .type :global(.cards) {
+    --label: none;
+
+    :global(h3 span),
+    :global(.figures dt),
+    :global(.figures > :nth-child(n + 3)) {
+      display: none;
+    }
+
+    :global(.figures) {
+      margin-top: 0.25rem;
+    }
+
+    :global(.figures dd) {
+      font-size: 1.0625rem;
+      font-weight: 400;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .type:not(.few) :global(.cards) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+
+  /* Con dos o tres motos, fotos grandes. */
+  @media (min-width: 48.01rem) {
+    .few :global(.cards) {
+      --label: inline;
+
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* En el móvil, una fila por tipo que se desliza: en dos columnas, una marca grande no se acababa nunca. */
+  @media (max-width: 48rem) {
+    .type:not(.few) > :global(.cards:has(> :nth-child(3))) {
+      grid-template-columns: none;
+      grid-auto-columns: min(44%, 15rem);
+      grid-auto-flow: column;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+
+      :global(.card) {
+        scroll-snap-align: start;
+      }
+
+      :global(.card:not(:first-child) .about) {
+        padding-left: 0.75rem;
+      }
+    }
+  }
+
+  summary {
+    font-size: 0.9375rem;
+  }
+
+  .versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    font-size: 0.9375rem;
+
+    .link {
+      padding-block: 0.75rem;
+    }
+  }
+
+  .more {
+    margin-top: 1rem;
+    padding-inline: var(--gutter);
+
+    > summary {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    > :global(.cards) {
+      margin-inline: 0;
+
+      @media (max-width: 48rem) {
+        margin-inline: calc(var(--gutter) * -1);
+      }
+    }
+
+    + .more {
+      margin-top: 0;
+    }
+  }
+
+  .listed {
+    columns: 4 14rem;
+    column-gap: 2rem;
+
+    > li {
+      padding-top: 0.625rem;
+      border-bottom: 1px solid var(--color-border);
+      break-inside: avoid;
+    }
+  }
+
+  .all {
+    padding: 2.5rem var(--gutter) 4rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const { bikes } = Astro.props;
+const withPhoto = bikes.filter(({ photo }) => photo).length;
+
+const SOURCES = [
+  {
+    name: 'DGT',
+    url: 'https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual',
+    gives: 'Matriculaciones, potencia, peso y CO₂ de España',
+  },
+  {
+    name: 'RDW',
+    url: 'https://opendata.rdw.nl/',
+    gives: 'Matriculaciones, pesos, potencias y tarifas de Países Bajos',
+  },
+  {
+    name: 'Wikipedia',
+    url: 'https://www.wikipedia.org/',
+    gives:
+      'Asiento, depósito, par motor, refrigeración y tipo, de sus artículos en cinco idiomas',
+  },
+  {
+    name: 'Wikimedia Commons',
+    url: 'https://commons.wikimedia.org/',
+    gives: 'Las fotos, con su autor y su licencia',
+  },
+  {
+    name: 'Motofichas',
+    url: 'https://www.motofichas.com/',
+    gives:
+      'Solo la altura del asiento de algunas motos, citada y enlazada en su ficha',
+  },
+];
+---
+
+<section class="sources" id="datos">
+  <div>
+    <h2>De dónde salen los datos</h2>
+    <p>
+      Las {formatNumber(bikes.length)} fichas salen de registros públicos, Wikipedia y Motofichas; {formatNumber(withPhoto)} llevan foto. Si un dato falta, no lo rellenamos, y nadie cobra por recomendarte una moto.
+    </p>
+    <p>
+      El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS.
+    </p>
+  </div>
+  <dl>
+    {
+      SOURCES.map(({ name, url, gives }) => (
+        <div>
+          <dt><a href={url} class="link">{name}</a></dt>
+          <dd>{gives}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .sources {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
+    padding-inline: var(--gutter);
+  }
+
+  p {
+    max-width: 34em;
+    margin-top: 1rem;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 11.5rem 1fr;
+    align-items: baseline;
+    gap: 0 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  dt {
+    font-weight: 700;
+
+    a {
+      min-width: 2.75rem;
+    }
+  }
+
+  dd {
+    padding-block: 0.625rem;
+  }
+
+  @media (max-width: 64rem) {
+    .sources {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 48rem) {
+    dl div {
+      grid-template-columns: 6.5rem 1fr;
+      align-items: start;
+    }
+  }
+
+  /* Con la letra muy ampliada, lo que da cada fuente va debajo de su nombre. */
+  @media (max-width: 19.99rem) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,1 +1,850 @@
-@import "tailwindcss";
+@import "tailwindcss" source("..");
+@import "./card.css";
+
+/* Nombres de shadcn/ui. La interfaz va en blanco y negro: el color lo ponen las motos. */
+@theme {
+  --font-sans: var(--font-overpass);
+
+  --color-background: #ffffff;
+  --color-foreground: #14171a;
+  --color-foreground-hover: #3a4046;
+  --color-muted: #eff0f2;
+  --color-muted-hover: #dfe2e5;
+  --color-muted-foreground: #596066;
+  --color-border: #dcdfe2;
+
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --gutter: max(
+      clamp(1rem, 4vw, 4rem),
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+    --tray: 0px;
+
+    color-scheme: light;
+    scroll-padding-block: 1rem calc(var(--tray) + 1rem);
+
+    /* Solo al pulsar un enlace del menú: con el tabulador, la página iría siempre por detrás del foco. */
+    @media (prefers-reduced-motion: no-preference) {
+      &:has(:is(.masthead, .tabs) :focus) {
+        scroll-behavior: smooth;
+      }
+    }
+
+    &[data-parked] {
+      --tray: 5rem;
+
+      @media (max-width: 40rem) {
+        --tray: 4.25rem;
+      }
+
+      @media (max-width: 23.99rem) {
+        --tray: 8rem;
+      }
+
+      @media (max-width: 23.99rem) and (max-height: 20rem) {
+        --tray: 0px;
+      }
+    }
+
+    /* Con la comparativa delante sobra la barra. */
+    &[data-searching]:has(.versus) {
+      --tray: 0px;
+    }
+
+    /* Lo que tapa lo que se queda pegado arriba. */
+    &:has(.tabs) {
+      scroll-padding-top: 4.5rem;
+    }
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding-bottom: calc(var(--tray) + env(safe-area-inset-bottom));
+    overflow-x: clip;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font: 400 1.0625rem / 1.5 var(--font-sans);
+    text-wrap: pretty;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  h1,
+  h2 {
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.375rem, 4.6vw, 4.25rem);
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  }
+
+  :is(a, button, summary, label) {
+    -webkit-tap-highlight-color: rgb(20 23 26 / 0.2);
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: square;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin: -0.25rem 0.125rem 0;
+      border: solid;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      content: "";
+    }
+
+    [open] > &::before {
+      margin-top: 0.25rem;
+      rotate: 225deg;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  ::selection {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-foreground);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-background);
+  }
+
+  /* «Saltar al contenido» enfoca la página entera: el marco no señalaría nada. */
+  main:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  ::placeholder {
+    color: var(--color-muted-foreground);
+  }
+}
+
+@layer components {
+  .link {
+    display: inline-block;
+    padding-block: 0.6875rem;
+    /* Safari anterior a 26.2 descarta el atajo con grosor o color, y el minificador lo junta si se le da pie. */
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-thickness: 3px;
+      }
+    }
+  }
+
+  .solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: 4px;
+    background: var(--color-foreground);
+    color: var(--color-background);
+    font-weight: 600;
+    transition:
+      background-color 0.15s,
+      scale 0.15s;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-foreground-hover);
+      }
+    }
+  }
+
+  :is(button, .solid, .compare, .tabs a, .tray > a[href]):active,
+  .pick:active > span {
+    scale: 0.97;
+  }
+
+  /* Overpass deja más aire abajo que arriba: sin esto, el texto de los botones queda alto. */
+  .solid,
+  .menu-button,
+  .tray > a,
+  .compare > span,
+  .ask-box button > span,
+  .pick > span,
+  .tabs a {
+    padding-top: 0.3em;
+  }
+
+  /* El botón de radio sigue ahí, transparente, encima de su etiqueta. */
+  .pick {
+    position: relative;
+
+    input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      opacity: 0;
+    }
+
+    span {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+      border-radius: 4px;
+      background: var(--color-muted);
+      font-weight: 600;
+      transition: scale 0.15s;
+    }
+
+    @media (hover: hover) {
+      &:hover span {
+        background: var(--color-muted-hover);
+      }
+    }
+
+    :checked + span {
+      background: var(--color-foreground);
+      color: var(--color-background);
+    }
+
+    :focus-visible + span {
+      outline: 3px solid var(--color-foreground);
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 5px var(--color-background);
+    }
+
+    @media (forced-colors: active) {
+      :checked + span {
+        outline: 3px solid Highlight;
+        outline-offset: -3px;
+      }
+    }
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.25rem;
+    margin-bottom: 1.25rem;
+    padding-inline: var(--gutter);
+
+    p {
+      color: var(--color-muted-foreground);
+    }
+  }
+
+  .skip {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 30;
+    padding: 0.75rem 1rem;
+    background: var(--color-foreground);
+    color: var(--color-background);
+
+    &:focus {
+      top: 0.5rem;
+    }
+  }
+
+  .masthead {
+    position: relative;
+    z-index: 1;
+    /* Como la barra: la moto que viaja pasa por debajo, y el logo no desaparece para volver al final. */
+    view-transition-name: masthead;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    min-height: 4rem;
+    padding: 0.5rem var(--gutter);
+
+    @media (max-width: 59.99rem) {
+      flex-wrap: nowrap;
+      column-gap: 0.5rem;
+    }
+
+    nav {
+      background: none;
+      color: inherit;
+    }
+
+    nav a {
+      display: block;
+      padding: 0.6875rem 0.75rem;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.35em;
+
+      &[aria-current] {
+        text-decoration-line: underline;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-line: underline;
+        }
+      }
+    }
+
+    @media (min-width: 60rem) {
+      nav {
+        margin-right: -0.75rem;
+        position: static;
+        display: flex;
+        overflow: visible;
+      }
+
+      nav button {
+        display: none;
+      }
+    }
+
+    @media (max-width: 59.99rem) {
+      nav {
+        inset: auto 0 0;
+        width: 100%;
+        max-height: 88dvh;
+        padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+        border-radius: 12px 12px 0 0;
+        background: var(--color-background);
+        overscroll-behavior: contain;
+
+        &::backdrop {
+          background: rgb(20 23 26 / 0.6);
+        }
+      }
+
+      nav a {
+        padding: 0.875rem 0;
+        border-bottom: 1px solid var(--color-border);
+        font-size: 1.375rem;
+        font-weight: 600;
+      }
+
+      nav button {
+        width: 100%;
+        margin-top: 1.25rem;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        nav {
+          translate: 0 100%;
+          transition:
+            translate 0.32s var(--ease-glide),
+            overlay 0.32s allow-discrete,
+            display 0.32s allow-discrete;
+
+          &:popover-open {
+            translate: 0;
+
+            @starting-style {
+              translate: 0 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .home-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    min-height: 3rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+
+    span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    img {
+      width: 3rem;
+    }
+
+    /* Donde se partiría letra a letra, queda el logo y el nombre se sigue leyendo en voz alta. */
+    @media (max-width: 20.49rem) {
+      span {
+        @apply sr-only;
+      }
+    }
+  }
+
+  .menu-button {
+    min-height: 2.75rem;
+    padding-left: 0.75rem;
+    font-weight: 600;
+
+    @media (min-width: 60rem) {
+      display: none;
+    }
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding: 2rem var(--gutter);
+    background: var(--color-muted);
+  }
+
+  .compare {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    /* Sin fundir el fondo: a medio camino, el texto tendría su mismo color. */
+    transition: scale 0.15s;
+
+    svg {
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    /* Donde no cabe, --label es none y queda el signo. */
+    > span {
+      display: var(--label, inline);
+      margin-right: 0.125rem;
+    }
+
+    .added,
+    &[aria-pressed="true"] .add {
+      display: none;
+    }
+
+    &[aria-pressed="true"] .added {
+      display: inline;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-muted-hover);
+      }
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-foreground);
+      color: var(--color-background);
+    }
+  }
+
+  .tray {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom));
+    background: var(--color-foreground);
+    color: var(--color-background);
+    /* Al cambiar de página se queda quieta, por encima de lo que viaja. */
+    view-transition-name: tray;
+
+    [data-parked] & {
+      display: flex;
+    }
+
+    :root[data-searching] body:has(.versus) & {
+      display: none;
+    }
+
+    ol {
+      display: grid;
+      flex: 1;
+      grid-template-columns: repeat(4, minmax(0, 8.25rem));
+      gap: 4px;
+    }
+
+    li {
+      position: relative;
+      height: 4rem;
+      background: #2f353a;
+
+      &:has(button) {
+        background: #e3e5e7;
+        color: var(--color-foreground);
+      }
+    }
+
+    li button {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding-inline: 0.375rem;
+      overflow: hidden;
+      font-size: 0.8125rem;
+      line-height: 1.1;
+
+      svg {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 1.25rem;
+        height: 1.25rem;
+        padding: 4px;
+        background: var(--color-foreground);
+        color: var(--color-background);
+        stroke-width: 3.5;
+      }
+
+      @media (hover: hover) {
+        &:hover svg {
+          background: var(--color-foreground-hover);
+        }
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 3.5rem;
+      object-fit: contain;
+      object-position: 50% 100%;
+
+      &[src*="illustrations"] {
+        opacity: 0.4;
+      }
+    }
+
+    > a {
+      display: grid;
+      place-items: center;
+      min-height: 3.25rem;
+      padding-inline: 1.375rem;
+      border-radius: 4px;
+      background: var(--color-background);
+      color: var(--color-foreground);
+      font-size: 1.125rem;
+      font-weight: 650;
+
+      &[data-waiting] {
+        background: none;
+        color: var(--color-background);
+        font-size: 1rem;
+        font-weight: 400;
+      }
+
+      @media (hover: hover) {
+        &[href]:hover {
+          background: var(--color-muted-hover);
+        }
+      }
+    }
+
+    > button {
+      min-height: 2.75rem;
+      padding-inline: 0.5rem;
+      text-decoration-line: underline;
+      text-underline-offset: 0.2em;
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: 3px;
+        }
+      }
+    }
+
+    :focus-visible {
+      outline-color: var(--color-background);
+      box-shadow: 0 0 0 2px var(--color-foreground);
+    }
+
+    @media (max-width: 40rem) {
+      gap: 0.5rem;
+      padding-inline: 0.5rem;
+
+      li {
+        height: 3.25rem;
+      }
+
+      img {
+        height: 2.75rem;
+      }
+
+      > a {
+        padding-inline: 0.625rem;
+        font-size: 1rem;
+      }
+
+      > button {
+        padding-inline: 0.25rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* Donde no caben los cuatro huecos y los botones en una fila, van en dos. */
+    @media (max-width: 23.99rem) {
+      flex-wrap: wrap;
+
+      ol {
+        flex-basis: 100%;
+      }
+
+      > a {
+        flex: 1;
+      }
+    }
+
+    /* Con la página muy ampliada taparía más de la mitad: espera al final. */
+    @media (max-width: 23.99rem) and (max-height: 20rem) {
+      position: static;
+    }
+  }
+
+  .notice:not([data-shown]) {
+    @apply sr-only;
+  }
+
+  .notice[data-shown] {
+    position: fixed;
+    inset: auto 0 calc(var(--tray) + env(safe-area-inset-bottom));
+    z-index: 20;
+    padding: 0.75rem var(--gutter);
+    border-top: 2px solid var(--color-foreground);
+    background: var(--color-background);
+    font-weight: 600;
+  }
+
+  /* Sin JavaScript, ni se busca ni se aparta. */
+  @media (scripting: none) {
+    .compare,
+    .ask,
+    .types,
+    .duels,
+    .leaders .more {
+      display: none;
+    }
+  }
+
+  .ghost {
+    position: fixed;
+    z-index: 25;
+    max-width: none;
+    object-fit: contain;
+    object-position: 50% 100%;
+    pointer-events: none;
+    transform-origin: 0 0;
+  }
+}
+
+/* La moto viaja de la lista a su ficha, y su color crece hasta llenar la página. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease-glide);
+}
+
+::view-transition-group(masthead),
+::view-transition-group(tray) {
+  z-index: 1;
+}
+
+.shot,
+.tray img {
+  view-transition-class: bike;
+}
+
+::view-transition-old(field),
+::view-transition-new(field) {
+  height: 100%;
+}
+
+/* Al reordenar, cada hueco sigue en su sitio y la moto nueva barre a la que había: viajando, dejaban su color vacío y cruzaban por encima de los textos. */
+:root:active-view-transition-type(order) .ranked {
+  .shot {
+    /* biome-ignore lint/complexity/noImportantStyles: el nombre va escrito en cada foto, y una regla normal no lo quita. */
+    view-transition-name: none !important;
+  }
+
+  .card {
+    view-transition-name: var(--place);
+    view-transition-class: place;
+    background: var(--color-background);
+  }
+}
+
+::view-transition-group(.place) {
+  overflow: clip;
+}
+
+::view-transition-old(.place) {
+  animation: none;
+}
+
+::view-transition-new(.place) {
+  animation: sweep-over 0.5s var(--ease-glide);
+}
+
+/* Las fotos tienen distinta forma: la moto no se deforma, y se apoya siempre abajo. */
+::view-transition-old(.bike),
+::view-transition-new(.bike) {
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+/* Es la misma moto: fundir una foto con otra enseñaría dos, y su color, la cabecera y la barra se verían desvaídos. */
+::view-transition-old(.bike),
+::view-transition-old(field),
+::view-transition-old(masthead) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(.bike),
+::view-transition-new(field),
+::view-transition-new(tray),
+::view-transition-new(masthead) {
+  animation: none;
+}
+
+/* La barra nueva llega sin fotos: la de antes la tapa mientras las pone. */
+::view-transition-old(tray) {
+  z-index: 1;
+  animation: hold 0.3s step-end both;
+}
+
+/* La que solo está en una de las dos páginas sí se funde. «:not(:only-child)» no casa nunca en Chromium 159. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.bike):only-child,
+  ::view-transition-old(tray):only-child,
+  ::view-transition-old(field):only-child {
+    animation: revert;
+    animation-duration: 0.15s;
+    opacity: revert;
+  }
+
+  ::view-transition-new(.bike):only-child {
+    animation: revert;
+  }
+}
+
+/* La página nueva sube y tapa la que había. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:active-view-transition-type(page) {
+    &::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+
+    &::view-transition-new(root) {
+      animation: unroll 0.5s var(--ease-glide);
+      mix-blend-mode: normal;
+    }
+  }
+}
+
+@keyframes hold {
+  to {
+    opacity: 0;
+  }
+}
+
+/* El final también hay que decirlo: de un recorte a ninguno no hay pasos intermedios, y sería un corte. */
+@keyframes unroll {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes sweep-over {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-new(.place) {
+    animation: none;
+  }
+}
+
+/* En papel, la barra taparía el final de cada hoja, y lo que entra al desplazarse saldría a medio camino. */
+@media print {
+  .tray {
+    display: none;
+  }
+
+  .arriving .shot {
+    animation: none;
+  }
+}

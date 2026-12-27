@@ -8,3 +8,4 @@ test-results/
 .codebase-memory/
 .wolf/
 .env*
+__pycache__/

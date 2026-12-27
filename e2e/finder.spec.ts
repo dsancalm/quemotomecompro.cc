@@ -8,11 +8,11 @@ test('compara dos motos y abre la ficha de una', async ({ page }) => {
   await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByRole('link', { name: 'Honda CB650R' })).toBeVisible();
   expect(await violations(page)).toEqual([]);
-  await page.getByRole('link', { name: 'Kawasaki Z900' }).click();
+  await page.getByRole('link', { name: 'Kawasaki Z900', exact: true }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Kawasaki Z900' }),
   ).toBeVisible();
-  await expect(page.getByText('948 cc', { exact: true })).toBeVisible();
+  await expect(page.locator('.rows').getByText('948 cc')).toBeVisible();
   expect(await violations(page)).toEqual([]);
 });
 
@@ -43,19 +43,106 @@ test('recomienda motos y conserva la búsqueda al volver de una ficha', async ({
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
 });
 
+test('volver de una ficha a los resultados no deja errores en la consola', async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', ({ message }) => errors.push(message));
+  await page.goto('./?q=naked');
+  await page.locator('.ranked h3 a').first().click();
+  await page.waitForURL('**/motos/**');
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
 test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await page.goto('./?q=naked');
-  await expect(page.getByText('Tipo: naked')).toBeVisible();
-  await page.getByRole('link', { name: 'Z900 vs CB650R' }).click();
+  const understood = page.getByRole('list', { name: 'Lo que he entendido' });
+  await expect(understood).toHaveText('Tipo: naked');
+  await page.getByRole('textbox').fill('z900 vs cb650r');
+  await page.getByRole('button', { name: 'Buscar' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await page.goBack();
-  await expect(page.getByText('Tipo: naked')).toBeVisible();
+  await expect(understood).toHaveText('Tipo: naked');
   await expect(page.getByRole('textbox')).toHaveValue('naked');
 });
+
+test('Atrás y Adelante vuelven a donde se leía en cada página', async ({
+  page,
+}) => {
+  const scrolled = () => page.evaluate(() => scrollY);
+  const read = async (top: number) => {
+    await page.evaluate((top) => {
+      const isStill = new Promise((resolve) =>
+        addEventListener('scrollend', resolve, { once: true }),
+      );
+      scrollTo({ top, behavior: 'instant' });
+      return isStill;
+    }, top);
+  };
+  await page.goto('./');
+  await page.getByRole('textbox').fill('naked');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await expect.poll(scrolled).toBe(0);
+  await read(1100);
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeHidden();
+  await expect.poll(scrolled).toBe(0);
+  await read(700);
+  await page.goForward();
+  await expect(page.locator('.ranked')).toBeVisible();
+  await expect.poll(scrolled).toBe(1100);
+  await page.goBack();
+  await expect(page.locator('.ranked')).toBeHidden();
+  await expect.poll(scrolled).toBe(700);
+});
+
+test('lo que se pulsa mientras las fotos viajan no se pierde', async ({
+  page,
+}) => {
+  await page.goto('./?q=naked');
+  await expect(page.locator('.ranked')).toBeVisible();
+  await page.evaluate(() => document.activeViewTransition?.finished);
+  const order = (name: string) =>
+    page.locator('.orders label').filter({ hasText: name });
+  await order('Potencia').click();
+  await page.waitForFunction(() => document.activeViewTransition);
+  const box = await order('Peso').boundingBox();
+  if (!box) throw new Error('No se ve el orden por peso');
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole('radio', { name: 'Peso' })).toBeChecked();
+});
+
+// La comparativa es más corta: sin guardarlo, se perdería el punto de lectura.
+for (const path of ['./', './?q=naked'])
+  test(`Atrás desde la comparativa de la barra vuelve a donde se leía en ${path}`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    if (path !== './') await expect(page.locator('.ranked')).toBeVisible();
+    const buttons = page.locator('main [data-compare]');
+    await buttons.nth(0).click();
+    await buttons.nth(1).click();
+    await page.evaluate(() => scrollTo(0, 3000));
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
+    const scrolled = await page.evaluate(() => scrollY);
+    await page.getByRole('link', { name: 'Comparar 2' }).click();
+    await expect(page.locator('.versus')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    await page.goBack();
+    await expect(page.locator('.versus')).toBeHidden();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
+    await page.goForward();
+    await expect(page.locator('.versus')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  });
 
 for (const [name, query, content] of [
   ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No encuentro/],
   ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparo/],
+  ['una búsqueda que no se entiende', 'qwertyzz', /No he entendido/],
 ] as const)
   test(`${name} no desborda la página`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
@@ -65,31 +152,32 @@ for (const [name, query, content] of [
       () => document.documentElement.scrollWidth - innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
+    // La comparativa recorta lo que se sale: no se vería en el ancho de la página.
+    const cut = await page
+      .locator('.versus :not(.sheet, .sheet *, .tile *)')
+      .evaluateAll((parts) =>
+        parts
+          .filter((part) => part.getBoundingClientRect().right > innerWidth + 1)
+          .map((part) => part.className),
+      );
+    expect(cut).toEqual([]);
   });
 
-test('la tabla desplazada conserva los nombres de los datos', async ({
+// Con la tabla más ancha que el móvil, la moto que falta no se ve ni se echa de menos.
+test('en el móvil caben las cuatro motos y sus nombres no se pierden al bajar', async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.goto('./?q=z900 vs cb650r vs mt07 vs r1250gs');
-  const region = page.getByRole('region', { name: 'Tabla comparativa' });
-  const scrolled = await region.evaluate((table) => {
-    table.scrollLeft = 999;
-    return table.scrollLeft;
-  });
-  expect(scrolled).toBeGreaterThan(0);
-  const label = region.getByRole('rowheader', { name: 'Potencia' });
-  expect((await label.boundingBox())?.x).toBeGreaterThanOrEqual(0);
-  // La columna fija no puede tapar el enlace enfocado.
-  const first = region.getByRole('link').first();
-  await region.getByRole('link').nth(1).focus();
-  await page.keyboard.press('Shift+Tab');
-  await expect(first).toBeFocused();
-  const [edge, link] = await Promise.all([
-    label.boundingBox(),
-    first.boundingBox(),
-  ]);
-  expect(link?.x).toBeGreaterThanOrEqual((edge?.x ?? 0) + (edge?.width ?? 0));
+  const table = page.getByRole('table');
+  await table
+    .getByRole('rowheader', { name: 'Carnet' })
+    .scrollIntoViewIfNeeded();
+  const names = table.getByRole('columnheader');
+  await expect(names).toHaveCount(4);
+  // Pegado arriba, el navegador puede redondear una fracción de píxel.
+  for (const name of await names.all())
+    await expect(name).toBeInViewport({ ratio: 0.98 });
 });
 
 test('Intro lleva el foco a los resultados', async ({ page }) => {
@@ -132,4 +220,31 @@ test.describe('antes de que cargue el JavaScript', () => {
     await expect(page.getByText('5/200')).toBeVisible();
     await expect(page.getByRole('textbox')).toHaveValue('naked');
   });
+});
+
+test('al recargar se sigue por donde se iba leyendo', async ({ page }) => {
+  await page.goto('./?q=naked');
+  await expect(page.locator('.results .card').first()).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await page.evaluate(() => scrollTo({ top: 1300, behavior: 'instant' }));
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1200);
+});
+
+test('con el catálogo lento se ve que está buscando', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  let respond = () => {};
+  const ready = new Promise<void>((resolve) => {
+    respond = resolve;
+  });
+  await page.route('**/indice.json*', async (route) => {
+    await ready;
+    await route.continue();
+  });
+  await page.goto('./');
+  await page.getByRole('textbox').fill('naked');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page.getByText('Buscando…')).toBeInViewport();
+  respond();
+  await expect(page.locator('.results .card').first()).toBeVisible();
 });

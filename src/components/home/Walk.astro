@@ -1,0 +1,181 @@
+---
+import type { IndexedBike } from '~/catalog/schema';
+import BikeCard from '~/components/BikeCard';
+
+interface Props {
+  bikes: IndexedBike[];
+}
+
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="walk">
+  <div class="heading">
+    <h2 id="walk">Diez motos, de 1990 a 2025</h2>
+    <p class="arrows">
+      <button type="button" data-step="-1" aria-label="Motos anteriores">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5" /></svg>
+      </button>
+      <button type="button" data-step="1" aria-label="Motos siguientes">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg>
+      </button>
+    </p>
+  </div>
+  {/* biome-ignore lint/a11y/noNoninteractiveTabindex: se desplaza de lado con el teclado. */}
+  <section class="track" tabindex="0" aria-labelledby="walk">
+    <ol>
+      {Astro.props.bikes.map((bike) => <BikeCard {bike} baseUrl={base} />)}
+    </ol>
+  </section>
+</div>
+
+<script>
+  const track = document.querySelector('.track');
+  // Donde ya no queda nada, la flecha se apaga.
+  function mark() {
+    if (!track) return;
+    const { scrollLeft, scrollWidth, clientWidth } = track;
+    const [back, on] = document.querySelectorAll('.arrows button');
+    if (back) back.ariaDisabled = String(scrollLeft < 1);
+    if (on) on.ariaDisabled = String(scrollLeft + clientWidth > scrollWidth - 1);
+  }
+  track?.addEventListener('scroll', mark, { passive: true });
+  // Con una búsqueda en la dirección, al cargar está oculta y no mide nada.
+  if (track) new ResizeObserver(mark).observe(track);
+  document.querySelector('.arrows')?.addEventListener('click', ({ target }) => {
+    const step = (target as Element).closest<HTMLElement>('[data-step]')?.dataset.step;
+    const width = track?.querySelector('li')?.offsetWidth ?? 0;
+    const isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (step)
+      track?.scrollBy({
+        left: Number(step) * width * 2,
+        behavior: isCalm ? 'instant' : 'smooth',
+      });
+  });
+</script>
+
+<style>
+  .walk {
+    overflow: hidden;
+  }
+
+  .heading {
+    justify-content: space-between;
+  }
+
+  .track {
+    container: track / inline-size;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  ol {
+    display: flex;
+    gap: 2px;
+    width: max-content;
+
+    :global(.card) {
+      --shape: 5 / 4;
+
+      flex: none;
+      width: clamp(17rem, 30cqi, 32rem);
+      scroll-snap-align: center;
+    }
+
+    :global(.about) {
+      display: flex;
+      flex-direction: column;
+      padding-left: 1.25rem;
+    }
+
+    :global(.card:first-child .about) {
+      padding-left: var(--gutter);
+    }
+
+    /* El año en que salió, como en una línea del tiempo. */
+    :global(.years) {
+      order: -1;
+      margin-bottom: 0.375rem;
+      color: var(--color-foreground);
+      font-size: 1.625rem;
+      font-weight: 650;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .arrows {
+    display: flex;
+    gap: 4px;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 4px;
+      background: var(--color-muted);
+      color: var(--color-foreground);
+      transition: opacity 0.15s;
+
+      &[aria-disabled="true"] {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-muted-hover);
+        }
+      }
+    }
+
+    svg {
+      width: 1.25rem;
+    }
+
+    @media (hover: none), (scripting: none) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    ol :global(.card) {
+      width: 80cqi;
+    }
+  }
+
+  /* Al pasar, la moto cruza su color más deprisa que él. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      ol :global(.card) {
+        view-timeline-name: --passing;
+        view-timeline-axis: x;
+        view-timeline-inset: 0;
+      }
+
+      ol :global(.shot) {
+        animation-name: cross;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --passing;
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+
+  @keyframes cross {
+    from {
+      transform: translateX(12%);
+    }
+    to {
+      transform: translateX(-12%);
+    }
+  }
+</style>

@@ -19,14 +19,14 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
   page,
 }) => {
   await page.goto(`./motos/${scooter?.id}/`);
-  const drawing = page.getByRole('figure').locator('img');
+  const drawing = page.locator('.scene .shot img');
   await expect(drawing).toHaveAttribute('src', /scooter\.svg$/);
   await expect(drawing).toHaveJSProperty('complete', true);
   expect(
     await drawing.evaluate((img: HTMLImageElement) => img.naturalWidth),
   ).toBeGreaterThan(0);
   await expect(
-    page.getByText('Ilustración orientativa, no una foto de este modelo'),
+    page.getByText('Dibujo orientativo, no es una foto de este modelo'),
   ).toBeVisible();
 });
 
@@ -34,7 +34,7 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
   page,
 }) => {
   await page.goto(`./motos/${unknown?.id}/`);
-  await expect(page.getByRole('figure').locator('img')).toHaveAttribute(
+  await expect(page.locator('.scene .shot img')).toHaveAttribute(
     'src',
     /covered\.svg$/,
   );
@@ -42,16 +42,29 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
 
 test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.goto('./');
-  await page
-    .getByRole('link', { name: 'Ver todas las motos por marca' })
-    .click();
+  await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
+  await page.waitForURL('**/marcas/');
   expect(await violations(page)).toEqual([]);
+  // Casi nadie escribe el guion.
+  const box = page.getByLabel('Buscar una marca');
+  await box.fill('harley davidson');
+  await expect(
+    page.locator('.brands').getByRole('link', { name: 'Harley-Davidson' }),
+  ).toBeVisible();
+  await box.fill('');
   await page
+    .locator('.brands')
     .getByRole('link', { name: `${older?.brand}`, exact: true })
     .click();
+  await page.waitForURL('**/marcas/*/');
   expect(await violations(page)).toEqual([]);
-  await page.locator(`a[href$="/motos/${older?.id}/"]`).click();
-  await expect(page.getByText('puede ser de otra generación')).toBeVisible();
+  const link = page.locator(`a[href$="/motos/${older?.id}/"]`);
+  // Las generaciones de un modelo con foto van plegadas.
+  await page.locator('details', { has: link }).locator('summary').click();
+  await link.click();
+  await expect(
+    page.getByText(/La misma foto .*puede ser de otra generación/),
+  ).toBeVisible();
   await page.locator(`a[href$="/motos/${newer?.id}/"]`).click();
   await page.getByRole('link', { name: `Todas las ${older?.brand}` }).click();
   await expect(

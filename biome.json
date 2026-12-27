@@ -1,9 +1,23 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
-  "files": { "includes": ["**", "!catalog", "!.claude"] },
+  "files": {
+    "includes": [
+      "**",
+      "!catalog",
+      "!src/catalog/cutouts.json",
+      "!.claude",
+      "!.github/assets"
+    ]
+  },
   "formatter": { "indentStyle": "space" },
   "javascript": { "formatter": { "quoteStyle": "single" } },
   "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": { "noDescendingSpecificity": "off" }
+    }
+  },
   "html": { "experimentalFullSupportEnabled": true }
 }

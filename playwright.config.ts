@@ -20,6 +20,8 @@ export default defineConfig({
     // Con agentes de IA, Astro deja la vista previa en segundo plano y sale.
     env: { ASTRO_PREVIEW_BACKGROUND: '1' },
     url: baseURL,
+    // Compila miles de fichas: en CI puede pasar del minuto que Playwright espera si no se dice nada.
+    timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },
 });

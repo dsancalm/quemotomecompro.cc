@@ -1,0 +1,100 @@
+// @vitest-environment happy-dom
+import { cleanup, render, screen, within } from '@testing-library/react';
+import { afterEach, expect, it } from 'vitest';
+import type { IndexedBike } from '~/catalog/schema';
+import { compare } from '~/search/compare';
+import ComparisonTable from './ComparisonTable';
+
+afterEach(cleanup);
+
+const bike = (
+  model: string,
+  specs: IndexedBike['specs'],
+  yearFrom = 2015,
+): IndexedBike => ({
+  id: `${model}-${yearFrom}`,
+  brand: 'Yamaha',
+  model,
+  yearFrom,
+  yearTo: yearFrom + 3,
+  fuel: 'gasoline',
+  specs,
+});
+
+const bestOf = (label: string, bikes: IndexedBike[]) => {
+  render(<ComparisonTable {...compare(bikes)} baseUrl="/" />);
+  const row = screen.getByRole('row', { name: new RegExp(`^${label}`) });
+  return within(row)
+    .getAllByRole('cell')
+    .map((cell) => cell.textContent?.includes('(la mejor)'));
+};
+
+// En potencia gana la cifra más alta y en peso, la más baja: confundirlas aconseja al revés.
+it('señala la más potente y la más ligera', () => {
+  const bikes = [
+    bike('A', { powerKw: 70, weightKg: 180 }),
+    bike('B', { powerKw: 90, weightKg: 220 }),
+  ];
+  expect(bestOf('Potencia', bikes)).toEqual([false, true]);
+  cleanup();
+  expect(bestOf('Peso en orden de marcha', bikes)).toEqual([true, false]);
+});
+
+it('con dos casi empatadas señala las dos', () => {
+  const bikes = [147, 141, 149].map((powerKw, index) =>
+    bike(`M${index}`, { powerKw }),
+  );
+  expect(bestOf('Potencia', bikes)).toEqual([true, false, true]);
+});
+
+it('distingue por los años dos generaciones del mismo modelo', () => {
+  render(
+    <ComparisonTable
+      baseUrl="/"
+      {...compare([bike('MT-09', {}, 2013), bike('MT-09', {}, 2021)])}
+    />,
+  );
+  const names = screen
+    .getAllByRole('columnheader')
+    .map(({ textContent }) => textContent);
+  expect(names).toEqual(['Yamaha MT-09 2013-2016', 'Yamaha MT-09 2021-2024']);
+});
+
+it('marca las filas en las que ninguna moto se distingue', () => {
+  render(
+    <ComparisonTable
+      baseUrl="/"
+      {...compare([
+        bike('A', { powerKw: 70, tankL: 17 }),
+        bike('B', { powerKw: 90, tankL: 17 }),
+      ])}
+    />,
+  );
+  const isSame = (label: string) =>
+    screen.getByRole('row', { name: new RegExp(`^${label}`) }).dataset.same;
+  expect(isSame('Depósito')).toBe('true');
+  expect(isSame('Potencia')).toBe('false');
+});
+
+// La cifra y su unidad se separan para que la señal no caiga sola a otra línea: por el camino no puede perderse nada.
+it('escribe entero cada dato, con unidad, con paréntesis o sin cifra', () => {
+  render(
+    <ComparisonTable
+      baseUrl="/"
+      {...compare([
+        bike('A', { powerKw: 92.2, priceEur: 10599, cylinders: 4 }),
+        bike('B', { powerKw: 54, consumptionL100Km: 4.3 }),
+      ])}
+    />,
+  );
+  const cells = screen.getAllByRole('cell').map((cell) => cell.textContent);
+  for (const text of [
+    '125 CV (92,2 kW) (la mejor)',
+    '73 CV (54 kW)',
+    '10.599 €',
+    '4,3 l/100 km',
+    '4',
+    'Sin dato',
+  ])
+    expect(cells).toContain(text);
+});

@@ -1,65 +1,108 @@
-import { fullName, yearRange } from '~/search/bikes';
+import type { ReactNode } from 'react';
+import type { IndexedBike } from '~/catalog/schema';
+import { yearRange } from '~/search/bikes';
 import type { Comparison } from '~/search/compare';
+import BikeShot from './BikeShot';
 
-interface Props {
-  result: Comparison;
-  bikesUrl: string;
-}
+// En el móvil la tabla se coloca como una rejilla, y Safari deja entonces de leerla como tabla.
+const as = (role: string) => ({ role });
 
-export default function ComparisonTable({ result, bikesUrl }: Props) {
-  if (!result.bikes.length) return null;
+/** Todos los datos, uno por fila, con lo mejor de cada una señalado. */
+export default function ComparisonTable({
+  bikes,
+  rows,
+  baseUrl,
+}: Pick<Comparison, 'bikes' | 'rows'> & { baseUrl: string }) {
+  const isSame = (values: (string | undefined)[]) => new Set(values).size === 1;
   return (
-    <section
-      className="relative mt-6 scroll-pl-28 overflow-x-auto"
-      aria-label="Tabla comparativa"
-    >
-      <table className="w-full text-left text-sm">
-        <thead>
-          <tr>
-            <td className="sticky left-0 bg-zinc-950" />
-            {result.bikes.map((bike) => (
-              <th key={bike.id} scope="col" className="p-2 align-bottom">
-                <a
-                  data-astro-prefetch="viewport"
-                  className="underline"
-                  href={`${bikesUrl}${bike.id}/`}
-                >
-                  {fullName(bike)}
-                </a>
-                <span className="block font-normal text-zinc-400">
-                  {yearRange(bike)}
-                </span>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {result.rows.map(({ label, values, best }) => (
-            <tr key={label} className="border-t border-zinc-800">
-              <th
-                scope="row"
-                className="sticky left-0 bg-zinc-950 p-2 font-normal text-zinc-400"
-              >
-                {label}
-              </th>
-              {result.bikes.map((bike, index) => (
-                <td key={bike.id} className="p-2">
-                  {best.includes(index) ? (
-                    <strong className="text-orange-300">
-                      {values[index]}{' '}
-                      <span className="sr-only">(la mejor)</span>
-                    </strong>
-                  ) : (
-                    (values[index] ?? (
-                      <span className="text-zinc-400">Sin dato</span>
-                    ))
-                  )}
-                </td>
+    <div className="facts">
+      <div className="heading">
+        <h2>Dato a dato</h2>
+        {bikes.length > 1 && (
+          <label className="switch">
+            <input type="checkbox" />
+            Solo lo que cambia
+          </label>
+        )}
+      </div>
+      <section className="sheet" aria-label="Tabla comparativa">
+        <table {...as('table')} data-bikes={bikes.length}>
+          <thead>
+            <tr {...as('row')}>
+              <td />
+              {bikes.map((bike) => (
+                <th key={bike.id} scope="col" {...as('columnheader')}>
+                  <BikeShot bike={bike} baseUrl={baseUrl} />
+                  <Name bike={bike} />
+                </th>
               ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </section>
+          </thead>
+          <tbody>
+            {rows.map(({ label, values, best }) => (
+              <tr key={label} {...as('row')} data-same={isSame(values)}>
+                <th scope="row" {...as('rowheader')}>
+                  {label}
+                </th>
+                {bikes.map(({ id }, index) => (
+                  <td
+                    key={id}
+                    {...as('cell')}
+                    data-best={best.includes(index)}
+                    data-missing={values[index] === undefined}
+                    className="first-letter:uppercase"
+                  >
+                    <Value text={values[index] ?? 'Sin dato'}>
+                      {best.includes(index) && (
+                        <svg viewBox="0 0 20 20" aria-hidden="true">
+                          <path d="M4 10.5l4 4 8-9" />
+                        </svg>
+                      )}
+                    </Value>
+                    {best.includes(index) && (
+                      <span className="sr-only"> (la mejor)</span>
+                    )}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    </div>
+  );
+}
+
+/** La señal va pegada a la cifra; lo que hay entre paréntesis, «(92,2 kW)», puede bajar a otra línea. */
+function Value({ text, children }: { text: string; children: ReactNode }) {
+  const [, figure, unit, aside] =
+    /^([\d.,]+) ([^(]+?)( \(.+\))?$/.exec(text) ?? [];
+  if (!figure)
+    return (
+      <>
+        {text}
+        {children}
+      </>
+    );
+  return (
+    <>
+      <span className="value">
+        {figure}{' '}
+        <small>
+          {unit}
+          {children}
+        </small>
+      </span>
+      {aside && <small className="aside">{aside}</small>}
+    </>
+  );
+}
+
+/** Con los años: es lo que distingue dos generaciones del mismo modelo. */
+function Name({ bike }: { bike: IndexedBike }) {
+  return (
+    <>
+      <span>{bike.brand}</span> {bike.model} <small>{yearRange(bike)}</small>
+    </>
   );
 }

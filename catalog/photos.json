@@ -785,7 +785,7 @@
  },
  "BIMOTA/VDUE": {
   "file": "bimota-vdue.webp",
-  "author": "[1]",
+  "author": "Klaus Nahr",
   "license": "CC-BY-SA-2.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bimota_V-Due.jpg"
  },
@@ -919,7 +919,7 @@
   "file": "bmw-f750gs.webp",
   "author": "Stuetze9",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_750_GS,_Baujahr_2018,_drei_Farbvarianten_(16.07.2019).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F_750_GS,_Baujahr_2018,_Farbe_Austin_Yellow_metallic_(2019-04-21).JPG"
  },
  "BMW/F800GS": {
   "file": "bmw-f800gs.webp",
@@ -978,9 +978,9 @@
  "BMW/F900GSADVENTURE": null,
  "BMW/F900R": {
   "file": "bmw-f900r.webp",
-  "author": "BRNO1991",
+  "author": "Wiki LIC",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F900R_Motosalon_Brno_2026.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_F900R_(12)_JDL.jpg"
  },
  "BMW/F900XR": {
   "file": "bmw-f900xr.webp",
@@ -1213,9 +1213,9 @@
  },
  "BMW/R1100S": {
   "file": "bmw-r1100s.webp",
-  "author": "Malber",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2001_BMW_R1100S.JPG"
+  "author": "Mick from Northamptonshire, England",
+  "license": "CC-BY-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1100S_-_Flickr_-_mick_-_Lumix.jpg"
  },
  "BMW/R1150GS": {
   "file": "bmw-r1150gs.webp",
@@ -1225,9 +1225,9 @@
  },
  "BMW/R1150GSADVENTURE": {
   "file": "bmw-r1150gsadventure.webp",
-  "author": "Dédélembrouille",
-  "license": "CC-BY-2.5",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS_Adventure.JPG"
+  "author": "FrenchSelfCatering.com",
+  "license": "CC-BY-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1150GS_Adventure_with_system_panniers.jpg"
  },
  "BMW/R1150R": {
   "file": "bmw-r1150r.webp",
@@ -1282,9 +1282,9 @@
  },
  "BMW/R1200RS": {
   "file": "bmw-r1200rs.webp",
-  "author": "Addvisor",
+  "author": "Cjp24",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R1200RS_front.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_RS_(1).jpg"
  },
  "BMW/R1200RT": {
   "file": "bmw-r1200rt.webp",
@@ -1325,9 +1325,9 @@
  },
  "BMW/R1250RT": {
   "file": "bmw-r1250rt.webp",
-  "author": "Wikisympathisant",
+  "author": "Bayahusa",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:06-2024_BMW_R1250_RT_front.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022-09_R1250_RT_im_B%C3%B6hmerwald_(bearb_Sp).jpg"
  },
  "BMW/R12GS": {
   "file": "bmw-r12gs.webp",
@@ -2283,9 +2283,9 @@
  "DUCATI/MULTISTRADA1200PIKESPEAK": null,
  "DUCATI/MULTISTRADA1200S": {
   "file": "ducati-multistrada1200s.webp",
-  "author": "Jakub \"Flyz1\" Maciejewski",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_Multistrada_1200S_(MSP15).JPG"
+  "author": "Keith",
+  "license": "CC-BY-SA-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ducati_multistrada_1200_ABS.jpg"
  },
  "DUCATI/MULTISTRADA1260": null,
  "DUCATI/MULTISTRADA1260ENDURO": null,
@@ -2774,9 +2774,9 @@
  "HARLEYDAVIDSON/FATBOB114": null,
  "HARLEYDAVIDSON/FATBOY": {
   "file": "harleydavidson-fatboy.webp",
-  "author": "Michael Barera",
+  "author": "Nitot",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
  },
  "HARLEYDAVIDSON/FATBOY114": null,
  "HARLEYDAVIDSON/FATBOYS": null,
@@ -2905,9 +2905,9 @@
  },
  "HARLEYDAVIDSON/ROADKINGCLASSIC": {
   "file": "harleydavidson-roadkingclassic.webp",
-  "author": "Michael Barera",
+  "author": "Livioandronico2013",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_%22Road_King_Classic%22.jpg"
  },
  "HARLEYDAVIDSON/ROADKINGCUSTOM": {
   "file": "harleydavidson-roadkingcustom.webp",
@@ -3333,13 +3333,13 @@
   "file": "honda-cb650r.webp",
   "author": "Chanokchon",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_CB650R_Standard.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_CB650R_E-Clutch.jpg"
  },
  "HONDA/CB750HORNET": {
   "file": "honda-cb750hornet.webp",
-  "author": "Chanokchon",
+  "author": "802xr",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Honda_CB750_Hornet.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB750_Hornet_2027.jpg"
  },
  "HONDA/CB750NIGHTHAWK": {
   "file": "honda-cb750nighthawk.webp",
@@ -3573,9 +3573,9 @@
  },
  "HONDA/CMX500REBEL": {
   "file": "honda-cmx500rebel.webp",
-  "author": "Chris Woodrich",
+  "author": "オーバードライブ83",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CMX500_Rebel_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2017_Honda_CMX500_Rebel_(20170430).jpg"
  },
  "HONDA/CN250HELIX": null,
  "HONDA/CR125R": null,
@@ -3859,9 +3859,9 @@
  "HONDA/NC750DINTEGRA": null,
  "HONDA/NC750S": {
   "file": "honda-nc750s.webp",
-  "author": "Tokumeigakarinoaoshima",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750S_(2BL-RC88)_front.jpg"
+  "author": "ウェルワィ",
+  "license": "CC-BY-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nc750s.jpg"
  },
  "HONDA/NC750X": {
   "file": "honda-nc750x.webp",
@@ -3978,9 +3978,9 @@
  "HONDA/SFX50": null,
  "HONDA/SH125I": {
   "file": "honda-sh125i.webp",
-  "author": "Corvettec6r",
+  "author": "Wertywert73",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125_in_Fisciano.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_125i_JF41_Baujahr_2013_Handelsname_SH125AD.jpg"
  },
  "HONDA/SH150I": {
   "file": "honda-sh150i.webp",
@@ -4015,9 +4015,9 @@
  "HONDA/SONIC": null,
  "HONDA/ST1100PANEUROPEAN": {
   "file": "honda-st1100paneuropean.webp",
-  "author": "www.mgaylard.co.uk and thanks for looking",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_ST1100_Pan-European.jpg"
+  "author": "Tarrakaner",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_ST1100_2001.jpg"
  },
  "HONDA/ST1300PANEUROPEAN": {
   "file": "honda-st1300paneuropean.webp",
@@ -4063,9 +4063,9 @@
  },
  "HONDA/VFR1200F": {
   "file": "honda-vfr1200f.webp",
-  "author": "Majorcaptain",
+  "author": "Rainmaker47",
   "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR_1200F_in_mumbai_2012.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VFR1200F_in_the_Honda_Collection_Hall.JPG"
  },
  "HONDA/VFR1200XCROSSTOURER": null,
  "HONDA/VFR400R": {
@@ -4111,7 +4111,7 @@
   "file": "honda-vt1100shadow.webp",
   "author": "Addvisor",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0743.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_VT_1100_Shadow_DSCF0746.jpg"
  },
  "HONDA/VT125CSHADOW": {
   "file": "honda-vt125cshadow.webp",
@@ -4804,7 +4804,7 @@
   "file": "kawasaki-kle500.webp",
   "author": "MotorideSA",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE_500_2026.jpg"
  },
  "KAWASAKI/KLR250": {
   "file": "kawasaki-klr250.webp",
@@ -4991,9 +4991,9 @@
  },
  "KAWASAKI/VERSYS1000": {
   "file": "kawasaki-versys1000.webp",
-  "author": "Tokumeigakarinoaoshima",
+  "author": "Cjp24",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Kawasaki_VERSYS_1000_SE_mid-year_2019.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_1000_(1).jpg"
  },
  "KAWASAKI/VERSYS1100": {
   "file": "kawasaki-versys1100.webp",
@@ -5143,9 +5143,9 @@
  "KAWASAKI/Z1100": null,
  "KAWASAKI/Z125": {
   "file": "kawasaki-z125.webp",
-  "author": "Rikita",
+  "author": "HeavY913",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z125_pro.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Z125CLG23.jpg"
  },
  "KAWASAKI/Z250SL": null,
  "KAWASAKI/Z300": {
@@ -5168,9 +5168,9 @@
  },
  "KAWASAKI/Z650": {
   "file": "kawasaki-z650.webp",
-  "author": "MotorideSA",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650_S_2026.jpg"
+  "author": "Gamemaster669",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Z650_schwarz_2020.jpg"
  },
  "KAWASAKI/Z650RS": {
   "file": "kawasaki-z650rs.webp",
@@ -5205,9 +5205,9 @@
  },
  "KAWASAKI/Z900": {
   "file": "kawasaki-z900.webp",
-  "author": "Kawasaki ninja 400",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Z900.jpg"
+  "author": "THEJECUTIVO",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Z9002020.jpg"
  },
  "KAWASAKI/Z900RS": {
   "file": "kawasaki-z900rs.webp",
@@ -5656,9 +5656,9 @@
  "KTM/690SUPERMOTO": null,
  "KTM/790ADVENTURE": {
   "file": "ktm-790adventure.webp",
-  "author": "Cjp24",
+  "author": "MDzakovic",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Adventure,_topcase.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_790_Adventure.jpg"
  },
  "KTM/790ADVENTURER": null,
  "KTM/790DUKE": {
@@ -5870,9 +5870,9 @@
  },
  "KYMCO/PEOPLES125": {
   "file": "kymco-peoples125.webp",
-  "author": "AVMOTO",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_125_2025_EICMA_2024.jpg"
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_in_Fisciano_(SA).jpg"
  },
  "KYMCO/PEOPLES200": null,
  "KYMCO/QUANNON": {
@@ -6711,9 +6711,9 @@
  },
  "MOTOGUZZI/V85TT": {
   "file": "motoguzzi-v85tt.webp",
-  "author": "AVMOTO",
+  "author": "Limorias",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_Stelvio_V85TT_2025.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moto_Guzzi_V85_Atacama_Gray.jpg"
  },
  "MOTOGUZZI/V85TTTRAVEL": {
   "file": "motoguzzi-v85tttravel.webp",
@@ -7828,9 +7828,9 @@
  "SCUTUM/S01": null,
  "SCUTUM/S02": {
   "file": "scutum-s02.webp",
-  "author": "Peprovira",
+  "author": "Herodotptlomeu",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scutum_S02_2015.JPG"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02_-_Acciona.jpg"
  },
  "SCUTUM/S03": null,
  "SEGWAY/E250S": null,
@@ -7855,9 +7855,9 @@
  "SHERCO/XRIDE": null,
  "SILENCE/S01": {
   "file": "silence-s01.webp",
-  "author": "Herodotptlomeu",
+  "author": "Zafer",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S01_-_borgonya.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S01_Scooter_20220822_(1).jpg"
  },
  "SILENCE/S02": {
   "file": "silence-s02.webp",
@@ -8207,9 +8207,9 @@
  "SUZUKI/GSXR1000": null,
  "SUZUKI/GSXR1100": {
   "file": "suzuki-gsxr1100.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-R1100.JPG"
+  "author": "Cjp24",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_GSX-R_1100,_right_view.jpg"
  },
  "SUZUKI/GSXR125": {
   "file": "suzuki-gsxr125.webp",
@@ -8226,9 +8226,9 @@
  },
  "SUZUKI/GSXR750": {
   "file": "suzuki-gsxr750.webp",
-  "author": "Stefanobiondo",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2004_Suzuki_GSX-R_750.JPG"
+  "author": "Nofearrr",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gsx-r750y.JPG"
  },
  "SUZUKI/GSXS1000": {
   "file": "suzuki-gsxs1000.webp",
@@ -8429,9 +8429,9 @@
  },
  "SUZUKI/VSTROM1000": {
   "file": "suzuki-vstrom1000.webp",
-  "author": "San Andreas",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1000_(2014).jpeg"
+  "author": "ウェルワィ",
+  "license": "CC-BY-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:V-strom1000abs.JPG"
  },
  "SUZUKI/VSTROM1050": {
   "file": "suzuki-vstrom1050.webp",
@@ -8536,7 +8536,7 @@
   "file": "sym-adx125.webp",
   "author": "Qjracer",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_ADX_125_2024.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_ADX_125.jpg"
  },
  "SYM/ADX300": null,
  "SYM/ADXTG400": {
@@ -8682,9 +8682,9 @@
  "SYM/SYMPHONYS125": null,
  "SYM/SYMPHONYSR125": {
   "file": "sym-symphonysr125.webp",
-  "author": "AVMOTO",
+  "author": "Jeanhousen",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
  },
  "SYM/SYMPHONYST125": {
   "file": "sym-symphonyst125.webp",
@@ -8873,9 +8873,9 @@
  },
  "TRIUMPH/SCRAMBLER400X": {
   "file": "triumph-scrambler400x.webp",
-  "author": "Rouv1505",
+  "author": "Cjp24",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph-Scrambler-400-X.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Scrambler_400_X,_M-M25.jpg"
  },
  "TRIUMPH/SCRAMBLER400XC": {
   "file": "triumph-scrambler400xc.webp",
@@ -9797,9 +9797,9 @@
  },
  "YAMAHA/MAJESTYS": {
   "file": "yamaha-majestys.webp",
-  "author": "Tokumeigakarinoaoshima",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_MAJESTY_S.JPG"
+  "author": "Rainmaker47",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_majesty_s_xc155_YCP.JPG"
  },
  "YAMAHA/MAXSTER125": null,
  "YAMAHA/MAXSTER150": null,
@@ -9829,9 +9829,9 @@
  },
  "YAMAHA/MT09": {
   "file": "yamaha-mt09.webp",
-  "author": "Kuro202",
+  "author": "Chanokchon",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg"
  },
  "YAMAHA/MT09SP": {
   "file": "yamaha-mt09sp.webp",
@@ -9973,9 +9973,9 @@
  },
  "YAMAHA/TENERE700": {
   "file": "yamaha-tenere700.webp",
-  "author": "AVMOTO",
+  "author": "Roland Niedermeier",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_T%C3%A9n%C3%A9r%C3%A9_700_2025.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tenere_700.jpg"
  },
  "YAMAHA/TENERE700WORLDRAID": null,
  "YAMAHA/TMAX500": null,
@@ -10134,9 +10134,9 @@
  },
  "YAMAHA/XJ6": {
   "file": "yamaha-xj6.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2013_Yamaha_XJ6_NA.JPG"
+  "author": "Zbigniew.czernik",
+  "license": "CC-BY-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XJ6_02.jpg"
  },
  "YAMAHA/XJ600": {
   "file": "yamaha-xj600.webp",
@@ -10221,9 +10221,9 @@
  },
  "YAMAHA/XT1200ZSUPERTENERE": {
   "file": "yamaha-xt1200zsupertenere.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010_Yamaha_XT1200Z_Super_T%C3%A9n%C3%A9r%C3%A9.JPG"
+  "author": "Witold Grzesiek",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XT_1200_Z_Super_T%C3%A9n%C3%A9r%C3%A9.jpg"
  },
  "YAMAHA/XT125": null,
  "YAMAHA/XT125R": {
@@ -10487,9 +10487,9 @@
  },
  "YAMAHA/YZFR6": {
   "file": "yamaha-yzfr6.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  "author": "Roger Hartmans",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-YZF-R6-09.jpg"
  },
  "YAMAHA/YZFR7": {
   "file": "yamaha-yzfr7.webp",
@@ -11019,9 +11019,9 @@
  "hanway-raw-125-2017": null,
  "harley-davidson-breakout-2013": {
   "file": "harleydavidson-breakout-2013.webp",
-  "author": "John Robert McPherson",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fxsb_Softtail_Breakout_2013_model_Westower_Tavern,_Ballina_West_Shopping_Centre,_89-93_Kalinga_St,_West_Ballina_NSW_L1020940.jpg"
+  "author": "Lothar Spurzem",
+  "license": "CC-BY-SA-2.0-DE",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Breakout_FXSB103_(2015-08-25_Sp).jpg"
  },
  "harley-davidson-breakout-2018": null,
  "harley-davidson-breakout-2023": {
@@ -11069,9 +11069,9 @@
  },
  "harley-davidson-fat-boy-1990": {
   "file": "harleydavidson-fatboy.webp",
-  "author": "Michael Barera",
+  "author": "Nitot",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_17_(1990_FLSTF_Fat_Boy--OHV_V-Twin).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
  },
  "harley-davidson-fat-boy-1994": null,
  "harley-davidson-fat-boy-1999": null,
@@ -11183,9 +11183,9 @@
  "harley-davidson-road-king-classic-1997": null,
  "harley-davidson-road-king-classic-1998": {
   "file": "harleydavidson-roadkingclassic.webp",
-  "author": "Michael Barera",
+  "author": "Livioandronico2013",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Museum_May_2024_22_(2001_FLHRCI_Road_King_Classic--OHV_V-Twin).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_%22Road_King_Classic%22.jpg"
  },
  "harley-davidson-road-king-classic-2004": null,
  "harley-davidson-road-king-classic-2006": null,
@@ -11333,7 +11333,12 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2010s_Harley-Davidson_Dyna_Wide_Glide.jpg"
  },
  "harley-davidson-wide-glide-2012": null,
- "honda-cb1000r-2008": null,
+ "honda-cb1000r-2008": {
+  "file": "honda-cb1000r-2008.webp",
+  "author": "Robin8630",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CB1000R.png"
+ },
  "honda-cb1000r-2018": {
   "file": "honda-cb1000r.webp",
   "author": "Chanokchon",
@@ -11497,9 +11502,9 @@
  },
  "honda-nc750x-2021": {
   "file": "honda-nc750x-2021.webp",
-  "author": "Chanokchon",
+  "author": "AndreasMacher",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2021_Honda_NC750X_(DCT).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_NC750XD_RH09.jpg"
  },
  "honda-nsr125r-1990": null,
  "honda-nsr125r-1996": null,
@@ -11710,7 +11715,7 @@
   "file": "kawasaki-kle500.webp",
   "author": "MotorideSA",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE500_2026.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_KLE_500_2026.jpg"
  },
  "kawasaki-klr650-1990": null,
  "kawasaki-klr650-1996": null,
@@ -11773,9 +11778,9 @@
  "kawasaki-versys-1000-2012": null,
  "kawasaki-versys-1000-2019": {
   "file": "kawasaki-versys1000.webp",
-  "author": "Tokumeigakarinoaoshima",
+  "author": "Cjp24",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Kawasaki_VERSYS_1000_SE_mid-year_2019.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_1000_(1).jpg"
  },
  "kawasaki-versys-650-2006": null,
  "kawasaki-versys-650-2015": null,
@@ -11990,9 +11995,9 @@
  "kymco-people-s-125-2018": null,
  "kymco-people-s-125-2025": {
   "file": "kymco-peoples125.webp",
-  "author": "AVMOTO",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_125_2025_EICMA_2024.jpg"
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_People_S_in_Fisciano_(SA).jpg"
  },
  "kymco-people-s-2008": {
   "file": "kymco-peoples.webp",
@@ -12811,9 +12816,9 @@
  },
  "yamaha-mt-09-2021": {
   "file": "yamaha-mt09.webp",
-  "author": "Kuro202",
+  "author": "Chanokchon",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_MT-09.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Yamaha_MT-09.jpg"
  },
  "yamaha-mt-09-sp-2018": null,
  "yamaha-mt-09-sp-2021": {
@@ -12876,9 +12881,9 @@
  },
  "yamaha-xj600s-diversion-1991": {
   "file": "yamaha-xj600sdiversion-1991.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1992_Yamaha_Diversion_600_(XJ600S).JPG"
+  "author": "Sven Pauli",
+  "license": "PDM-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1997_Yamaha_XJ600S_Diversion.jpg"
  },
  "yamaha-xj600s-diversion-1996": {
   "file": "yamaha-xj600sdiversion.webp",
@@ -12949,9 +12954,9 @@
  },
  "yamaha-yzf-r6-1999": {
   "file": "yamaha-yzfr6.webp",
-  "author": "Rainmaker47",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:1999_Yamaha_YZF-R6_in_the_Yamaha_Communication_Plaza.JPG"
+  "author": "Roger Hartmans",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-YZF-R6-09.jpg"
  },
  "yamaha-yzf-r6-2003": {
   "file": "yamaha-yzfr6-2003.webp",

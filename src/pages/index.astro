@@ -1,22 +1,260 @@
 ---
+import { indexed } from '~/catalog';
+import type { IndexedBike } from '~/catalog/schema';
+import { Credit } from '~/components/BikeCard';
+import BikeShot from '~/components/BikeShot';
+import Brands from '~/components/Brands.astro';
 import Finder from '~/components/Finder';
+import Duels from '~/components/home/Duels.astro';
+import Leaders from '~/components/home/Leaders.astro';
+import Lists from '~/components/home/Lists.astro';
+import Sources from '~/components/home/Sources.astro';
+import Types from '~/components/home/Types.astro';
+import Walk from '~/components/home/Walk.astro';
+import { COVER, DUELS, TYPE_FACES, WALK } from '~/home/picks';
+import { listShortcuts, typeShortcuts } from '~/home/shortcuts';
 import Base from '~/layouts/Base.astro';
-import { catalogVersion } from './catalogo.json';
+import { fullName } from '~/search/bikes';
+import { catalogVersion } from './indice.json';
+
+const BRANDS_SHOWN = 24;
 
 const base = import.meta.env.BASE_URL;
+const indexUrl = `${base}indice.json?v=${catalogVersion}`;
+const byId = new Map(indexed.map((bike) => [bike.id, bike]));
+const pick = (ids: string[]) => ids.map((id) => byId.get(id) as IndexedBike);
+const cover = byId.get(COVER) as IndexedBike;
+const types = typeShortcuts(indexed);
+const brands = [...Map.groupBy(indexed, ({ brand }) => brand)].map(
+  ([brand, { length }]) => ({ brand, count: length }),
+);
+const biggest = brands
+  .toSorted((a, b) => b.count - a.count)
+  .slice(0, BRANDS_SHOWN);
 ---
 
 <Base
   title="¿Qué moto me compro?"
-  description="Encuentra tu moto entre los modelos de 1990 a 2026 o compara hasta cuatro."
+  description="Encuentra tu moto entre las que se han vendido de 1990 a 2026 o compara hasta cuatro."
 >
-  <h1 class="mb-8 text-4xl font-bold">¿Qué moto me compro?</h1>
-  <Finder
-    client:load
-    indexUrl={`${base}catalogo.json?v=${catalogVersion}`}
-    bikesUrl={`${base}motos/`}
-  />
-  <p class="mt-8">
-    <a href={`${base}marcas/`} class="underline">Ver todas las motos por marca</a>
-  </p>
+  <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
+  <script slot="head" is:inline>
+    // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
+    if (new URLSearchParams(location.search).get('q')?.trim()) {
+      document.documentElement.dataset.searching = '';
+      // Y el catálogo se pide ya, sin esperar a que arranque el buscador.
+      document.getElementById('catalogo').rel = 'preload';
+    }
+  </script>
+  <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
+    <h1 class="tour">¿Qué moto me compro?</h1>
+    <noscript>
+      <p class="off">El buscador y el comparador necesitan JavaScript. Sin él, las fichas se abren desde <a href={`${base}marcas/`} class="underline">las marcas</a>.</p>
+    </noscript>
+    <Finder client:load {indexUrl} baseUrl={base} />
+    <div class="tour cover">
+      <BikeShot bike={cover} baseUrl={base} isEager isLit />
+      <div>
+        <a href={`${base}motos/${cover.id}/`} class="link">{fullName(cover)}, de {cover.yearFrom}</a>
+        <Credit bike={cover} />
+      </div>
+    </div>
+  </div>
+  <div class="tour rest">
+    <Types {types} faces={pick(TYPE_FACES)} />
+    <Walk bikes={pick(WALK)} />
+    <Leaders {types} />
+    <Duels duels={DUELS.map(pick)} />
+    <Lists lists={listShortcuts(indexed)} />
+    <section id="marcas">
+      <div class="heading">
+        <h2>Marcas</h2>
+        <p>Las {BRANDS_SHOWN} con más fichas</p>
+        <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
+      </div>
+      <Brands brands={biggest} />
+    </section>
+    <Sources bikes={indexed} />
+  </div>
 </Base>
+
+<script>
+  const roll = () => document.documentElement.toggleAttribute('data-rolled', true);
+  document.querySelector<HTMLImageElement>('.cover img')?.decode().then(roll, roll);
+</script>
+
+<style>
+  :global([data-searching]) .tour {
+    display: none;
+  }
+
+  /* El color de la moto, por detrás de la cabecera y de lado a lado. */
+  :root:not([data-searching]) .entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: 1.6fr auto 1fr;
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    min-height: min(46rem, 88svh);
+    margin-top: -4rem;
+    padding-top: 4rem;
+    overflow: clip;
+    background: radial-gradient(
+      60% 55% at 72% 78%,
+      color-mix(in oklab, var(--tone) 60%, #fff),
+      var(--tone)
+    );
+
+    h1 {
+      align-self: end;
+      padding: 1rem 0 1.25rem var(--gutter);
+      font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+      line-height: 0.98;
+    }
+
+    noscript,
+    :global(.ask) {
+      grid-column: 1;
+      padding-left: var(--gutter);
+    }
+
+    .cover {
+      grid-area: 1 / 2 / -1;
+    }
+
+    @media (max-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      min-height: 0;
+
+      h1 {
+        padding: 1.25rem var(--gutter) 0.875rem;
+      }
+
+      noscript,
+      :global(.ask) {
+        padding-right: var(--gutter);
+      }
+
+      .cover {
+        grid-area: auto;
+      }
+    }
+  }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+
+    :global(.tile) {
+      flex: 1;
+      min-height: 15.5rem;
+      aspect-ratio: auto;
+      overflow: visible;
+      background: none;
+    }
+
+    :global(.shot) {
+      --inset: 6% 4% 5% 0;
+    }
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0 1rem;
+      padding: 0 var(--gutter) 0.75rem;
+    }
+
+    a {
+      font-weight: 600;
+    }
+
+    :global(.credit) {
+      margin: 0;
+      color: inherit;
+    }
+
+    @media (max-width: 64rem) {
+      :global(.tile) {
+        flex: none;
+        height: clamp(15.5rem, 58vw, 26rem);
+      }
+
+      :global(.shot) {
+        --inset: 4% var(--gutter) 5%;
+      }
+
+      > div {
+        justify-content: space-between;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Entra rodando y frena; al bajar, se queda atrás y la página la tapa. */
+    :global(:root:not([data-toured])) .cover :global(.shot) {
+      transform-origin: 14% 100%;
+      animation: drive-in 1.25s backwards;
+    }
+
+    /* La sombra no sale antes que la moto. */
+    @media (scripting: enabled) {
+      :global(:root:not([data-toured], [data-rolled])) .cover :global(.shot) {
+        animation-play-state: paused;
+      }
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .cover {
+        animation-name: lag;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90svh;
+
+        /* Retrasada, la página taparía el enlace enfocado. */
+        &:has(:focus-visible) {
+          animation: none;
+        }
+      }
+    }
+  }
+
+  /* Al frenar se hunde la horquilla, y vuelve. */
+  @keyframes drive-in {
+    from {
+      transform: translateX(70vw);
+      animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
+    }
+    66% {
+      transform: rotate(-1.6deg);
+      animation-timing-function: ease-in-out;
+    }
+    86% {
+      transform: rotate(0.4deg);
+      animation-timing-function: ease-in-out;
+    }
+  }
+
+  @keyframes lag {
+    to {
+      transform: translateY(22svh);
+    }
+  }
+
+  .off {
+    padding-block: 0.5rem;
+  }
+
+  .rest {
+    position: relative;
+    padding-top: 2px;
+    background: var(--color-background);
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+
+    > :global(:not(:first-child)) {
+      padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    }
+  }
+</style>
