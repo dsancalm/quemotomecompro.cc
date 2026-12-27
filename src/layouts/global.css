@@ -59,6 +59,11 @@
     /* Lo que tapa lo que se queda pegado arriba. */
     &:has(.tabs) {
       scroll-padding-top: 4.5rem;
+
+      /* En pantallas anchas, los tipos ocupan hasta dos filas. */
+      @media (min-width: 64rem) {
+        scroll-padding-top: 7.75rem;
+      }
     }
   }
 

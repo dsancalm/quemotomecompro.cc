@@ -118,7 +118,7 @@
       grid-column: 1 / -1;
     }
 
-    &[data-kind="comparison"] .reply {
+    &:is([data-kind="comparison"], :not([data-kind])) .reply {
       grid-column: 1 / -1;
     }
 

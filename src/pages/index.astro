@@ -1,5 +1,6 @@
 ---
 import { indexed } from '~/catalog';
+import { pictureOf } from '~/catalog/drawings';
 import type { IndexedBike } from '~/catalog/schema';
 import { Credit } from '~/components/BikeCard';
 import BikeShot from '~/components/BikeShot';
@@ -37,6 +38,7 @@ const biggest = brands
   title="¿Qué moto me compro?"
   description="Encuentra tu moto entre las que se han vendido de 1990 a 2026 o compara hasta cuatro."
 >
+  <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
   <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
   <script slot="head" is:inline>
     // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
@@ -44,7 +46,7 @@ const biggest = brands
       document.documentElement.dataset.searching = '';
       // Y el catálogo se pide ya, sin esperar a que arranque el buscador.
       document.getElementById('catalogo').rel = 'preload';
-    }
+    } else document.getElementById('portada').rel = 'preload';
   </script>
   <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
     <h1 class="tour">¿Qué moto me compro?</h1>
@@ -77,11 +79,6 @@ const biggest = brands
     <Sources bikes={indexed} />
   </div>
 </Base>
-
-<script>
-  const roll = () => document.documentElement.toggleAttribute('data-rolled', true);
-  document.querySelector<HTMLImageElement>('.cover img')?.decode().then(roll, roll);
-</script>
 
 <style>
   :global([data-searching]) .tour {
@@ -200,7 +197,7 @@ const biggest = brands
 
     /* La sombra no sale antes que la moto. */
     @media (scripting: enabled) {
-      :global(:root:not([data-toured], [data-rolled])) .cover :global(.shot) {
+      :global(:root:not([data-toured])) .cover :global(.shot:not([data-loaded])) {
         animation-play-state: paused;
       }
     }

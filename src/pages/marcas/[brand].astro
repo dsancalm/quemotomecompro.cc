@@ -173,6 +173,11 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       overflow-x: auto;
       padding: 4px var(--gutter);
       scrollbar-width: none;
+
+      /* Con ratón, los tipos que no caben no se podrían alcanzar. */
+      @media (min-width: 64rem) {
+        flex-wrap: wrap;
+      }
     }
 
     li {

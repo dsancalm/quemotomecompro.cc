@@ -152,6 +152,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const { search: asked } = new URL(url, location.href);
     if (location.search !== asked) {
       saveScroll();
+      // Al volver, el navegador movería primero los resultados y luego llegaría la portada.
+      history.scrollRestoration = 'manual';
       history.pushState(null, '', url);
     }
     // Cierra el teclado del móvil y deja el tabulador ante los resultados.
@@ -179,10 +181,15 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
       if (location.search === searched.current) saveScroll();
     }
     async function handlePopState() {
+      const saved = history.state?.scrollY;
       // Un enlace a otra parte de la página (#datos) también pasa por aquí.
-      if (location.search === searched.current) return;
+      if (location.search === searched.current) {
+        if (saved !== undefined && history.scrollRestoration === 'manual')
+          scrollPage(saved);
+        return;
+      }
       const { search: asked } = location;
-      const top = history.state?.scrollY ?? 0;
+      const top = saved ?? 0;
       const restored = searchFromUrl();
       if (!restored) {
         searched.current = '';
@@ -208,7 +215,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     const scrolled = history.state?.scrollY;
     const restored = searchFromUrl();
     if (!restored) setQuery(box.current?.value ?? '');
-    else if (scrolled) restored.then(() => scrollTo(0, scrolled));
+    if (scrolled && (restored || history.scrollRestoration === 'manual'))
+      Promise.resolve(restored).then(() => scrollTo(0, scrolled));
     // Con restos en la URL (?fbclid=…), ir a otra parte de la portada borraría lo escrito.
     if (!restored && location.search)
       history.replaceState(null, '', location.pathname + location.hash);

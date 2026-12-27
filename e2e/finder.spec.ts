@@ -131,7 +131,17 @@ for (const path of ['./', './?q=naked'])
     await page.getByRole('link', { name: 'Comparar 2' }).click();
     await expect(page.locator('.versus')).toBeVisible();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+    // Mientras se va, la comparativa no salta a la altura de la página que vuelve.
+    const leaving = page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          addEventListener('popstate', () =>
+            requestAnimationFrame(() => resolve(scrollY)),
+          ),
+        ),
+    );
     await page.goBack();
+    expect(await leaving).toBe(0);
     await expect(page.locator('.versus')).toBeHidden();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrolled);
     await page.goForward();
@@ -247,4 +257,24 @@ test('con el catálogo lento se ve que está buscando', async ({ page }) => {
   await expect(page.getByText('Buscando…')).toBeInViewport();
   respond();
   await expect(page.locator('.results .card').first()).toBeVisible();
+});
+
+test('en un ordenador caben todos los tipos de una marca grande', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto('./marcas/honda/');
+  // Sin barra de desplazamiento, con el ratón no se llegaría a los que faltan.
+  expect(
+    await page
+      .locator('.tabs ul')
+      .evaluate((list) => list.scrollWidth - list.clientWidth),
+  ).toBe(0);
+  await page.locator('.tabs a').last().click();
+  const tabs = await page.locator('.tabs').boundingBox();
+  await expect
+    .poll(async () => (await page.locator('.type h2').last().boundingBox())?.y)
+    .toBeLessThan(768);
+  const title = await page.locator('.type h2').last().boundingBox();
+  expect(title?.y).toBeGreaterThan(tabs?.height ?? 0);
 });

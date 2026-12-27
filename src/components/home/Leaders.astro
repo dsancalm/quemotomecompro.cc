@@ -136,6 +136,17 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     flex: 1 0 auto;
   }
 
+  /* Con ratón, los tipos que no caben no se podrían alcanzar. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    fieldset {
+      flex-wrap: wrap;
+    }
+
+    label {
+      flex-basis: calc(100% / 6 - 4px);
+    }
+  }
+
   /* Con JavaScript, todos en el mismo sitio. */
   @media (scripting: enabled) {
     .panels {
