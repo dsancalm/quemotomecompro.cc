@@ -393,7 +393,7 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const ambiguous = [...new Set(found.ambiguous)];
   if (ambiguous.length)
     found.notices.push(
-      `Hay varios modelos con ${ambiguous.length > 1 ? 'esos nombres' : 'ese nombre'}. Se usa ${joinList(ambiguous)}. Escribe el nombre completo para elegir otro.`,
+      `Hay varios modelos con ${ambiguous.length > 1 ? 'esos nombres' : 'ese nombre'}. Se ${ambiguous.length > 1 ? 'usan' : 'usa'} ${joinList(ambiguous)}. Escribe el nombre completo para elegir otro.`,
     );
   if (found.unknown.length)
     found.notices.push(...explainUnknown(found.unknown, catalog));

@@ -359,7 +359,7 @@ function tryCompare(
       .slice(MAX_COMPARED)
       .map((bike) => `la ${fullName(bike)}`);
     comparison.summary.push(
-      `Se pueden comparar hasta ${MAX_COMPARED} motos a la vez, así que queda fuera ${joinList(left)}.`,
+      `Se pueden comparar hasta ${MAX_COMPARED} motos a la vez, así que ${left.length > 1 ? 'quedan' : 'queda'} fuera ${joinList(left)}.`,
     );
   }
   const [only] = distinct;
