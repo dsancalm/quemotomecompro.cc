@@ -2,7 +2,7 @@ import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { clarify } from './clarify';
 import { type Comparison, compare, MAX_COMPARED } from './compare';
-import { anyLicence, type Criterion } from './criteria';
+import { anyLicence, type Criterion, popular } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
 import {
@@ -19,6 +19,7 @@ import {
   explainLimits,
   type Recommendation,
   recommend,
+  withAllSales,
 } from './recommend';
 import { readReference } from './reference';
 import { dismissStory } from './story';
@@ -272,7 +273,16 @@ function tryCompare(
   );
   if (criteria.length && compared.length > 1)
     // Lo que se pregunta se contesta antes que las cifras.
-    comparison.summary.splice(1, 0, chooseFor(criteria, compared));
+    comparison.summary.splice(
+      1,
+      0,
+      chooseFor(
+        criteria,
+        criteria.includes(popular) && !period
+          ? withAllSales(compared, catalog)
+          : compared,
+      ),
+    );
   comparison.summary.splice(1, 0, ...explainDoubts(request));
   comparison.summary.push(
     ...explainLimits({ ...request, ignored }),

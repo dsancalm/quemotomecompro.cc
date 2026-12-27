@@ -47,6 +47,11 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
+/** La única pista del catálogo: las scooters no llevan marchas. */
+export const automatic = suits('Automática (solo sé que lo son los scooters)', {
+  scooter: 1,
+});
+
 export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
 
 type Rule = [pattern: string, criteria: Criterion[]];
@@ -315,7 +320,7 @@ export const RULES: Rule[] = [
   ],
   [
     '\\b(?:cambio |embrague )?automatic[ao]s?\\b(?: dct)?|\\bdct\\b|\\bsin marchas\\b',
-    [suits('Automática (solo sé que lo son los scooters)', { scooter: 1 })],
+    [automatic],
   ],
   [
     '\\bviaj[a-z]*\\b(?: largos?\\b)?|\\bescapad[a-z]*\\b|\\brutera?s?\\b|\\brutear\\b|\\btrayectos largos\\b|\\bhacer (?:muchos )?(?:kilometros|kms?)\\b|\\brutas?(?: largas?)?\\b|\\bturismo\\b|\\blargas? distancias?\\b|\\bvacaciones\\b|\\b(?:alpes|pirineos|dolomitas|europa|marruecos|cabo norte)\\b',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { testBikes } from './testBikes';
-import { like, matching, modelsFor, recommend } from './testSearch';
+import { compare, like, matching, modelsFor, recommend } from './testSearch';
 
 describe('recomendar', () => {
   it('ejemplo del encargo: 500cc, consumo muy bajo y ciudad', () => {
@@ -657,6 +657,44 @@ describe('recomendar', () => {
     ]);
     expect(summary.join(' ')).toContain(
       '«La de más par» es entre las que tienen el dato: falta en 1 de 2.',
+    );
+  });
+  it('la más vendida cuenta todas las generaciones, como en la portada', () => {
+    const catalog = [
+      like('Yamaha', 'NMAX 125', { yearTo: 2026, registrations: 30_000 }),
+      like('Honda', 'PCX125', { yearTo: 2020, registrations: 16_000 }),
+      like('Honda', 'PCX125', { yearTo: 2026, registrations: 24_000 }),
+    ];
+    expect(modelsFor('la moto mas vendida', catalog)[0]).toBe('PCX125');
+    const { summary } = compare(
+      'cual es mas vendida la nmax o la pcx',
+      catalog,
+    );
+    expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
+  });
+
+  it('no da por automática una que no es scooter', () => {
+    for (const query of ['automática que no sea scooter', 'naked automática']) {
+      const { criteria, summary } = recommend(query);
+      expect(criteria.join()).not.toContain('Automática');
+      expect(summary.join(' ')).toContain('en cuenta el cambio automático');
+    }
+    expect(recommend('scooter automático').criteria.join()).toContain(
+      'Automática',
+    );
+  });
+
+  it('la marca que solo sirve de ejemplo no es la que se busca', () => {
+    for (const query of [
+      'clásica tipo Kawasaki pero más barata',
+      'clásica estilo Kawasaki pero de otra marca',
+    ])
+      expect(recommend(query).criteria).toContain('Que no sea Kawasaki');
+  });
+
+  it('dice que no sabe cuál se rompe menos', () => {
+    expect(recommend('una moto que no se rompa nunca').summary[0]).toContain(
+      'la fiabilidad',
     );
   });
 });

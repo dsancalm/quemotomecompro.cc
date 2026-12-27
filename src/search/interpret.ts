@@ -39,6 +39,7 @@ import { rephrase } from './rephrase';
 import { readRider } from './rider';
 import { normalize } from './text';
 import {
+  automatic,
   CATEGORY_WORDS,
   calm,
   LICENCE_RULES,
@@ -476,6 +477,16 @@ function readAll(
         !(it === usesA2 && criteria.includes(calm)),
     ),
   );
+  // Sin scooters entre las que elegir, no se sabe cuál es automática.
+  if (
+    wanted.includes(automatic) &&
+    wanted.some(({ label }) =>
+      /^(?:Tipo: (?!.*scooter)|Que no sea .*scooter)/.test(label),
+    )
+  ) {
+    wanted.splice(wanted.indexOf(automatic), 1);
+    unsupported.push('el cambio automático');
+  }
   const doubts = reader.doubts();
   const version = names.named && missingVersion(names.named);
   const labels = wanted.map(({ label }) => label);

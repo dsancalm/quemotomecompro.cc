@@ -973,6 +973,11 @@
       table[data-bikes="4"] td {
         font-size: 1rem;
       }
+
+      /* Más grande, «Adventure» se partía. */
+      table[data-bikes="4"] thead th {
+        font-size: 0.875rem;
+      }
     }
   }
 

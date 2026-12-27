@@ -1564,6 +1564,10 @@ const PLAIN: Rewrite[] = [
     (_, place = '') => (place.startsWith('sem') ? '' : 'fiable'),
   ],
   [/\b(?:que )?no me dej[ea]n? tirad[oa]\b/g, 'fiable'],
+  [
+    /\bque no (?:se (?:me )?(?:rompa|averie|estropee)|(?:me )?de problemas)\b(?: (?:nunca|jamas))?/g,
+    'fiable',
+  ],
   // "No tener que parar a repostar cada dos por tres".
   [
     /(?<!\d ?(?:km|kms|kilometros) )\b(?:para )?(?:no|sin) (?:(?:haya que|tenga que|tener que|haber que|estar|andar) )*(?:par(?:ar|ando)|repost(?:ar|ando)|echando gasolina)\b(?:(?! (?:pero|y|que)\b)[^,.;|])*/g,
@@ -1746,6 +1750,14 @@ const PLAIN: Rewrite[] = [
   [/\b(?:por|para|en) la m-?30\b/g, 'por ciudad y autovia'],
   [/\b(?:por|para|en) la (?:a|ap|n|m)-?\d+\b/g, 'por autovia'],
   [/\b(?:tipo|estilo|rollo) (?:una? )?harley\b/g, 'custom'],
+  // "Retro tipo Triumph pero más barata" no busca una Triumph.
+  [
+    new RegExp(
+      `\\b(${TYPE}) (?:tipo|estilo) (triumph|ducati|bmw|honda|yamaha|kawasaki|suzuki|ktm)(?= pero (?:mas (?:barat|economic)[ao]|de otra marca)\\b)`,
+      'g',
+    ),
+    '$1 que no sea $2',
+  ],
   [/(?<!\b(?:que|cual|cuales)(?: [a-z]+)? )\bes mejor que(?= l[ao]s? )/g, 'o'],
   [
     /\b([1-4]|dos|tres) (?:o|y|a) ([2-4]|dos|tres|cuatro) cilindros\b/g,

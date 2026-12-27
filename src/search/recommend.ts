@@ -169,6 +169,18 @@ function withoutMisfit(request: Request, catalog: IndexedBike[]): Request {
     : request;
 }
 
+/** Las más vendidas se cuentan como en la portada: con todas las generaciones del modelo. */
+export function withAllSales(bikes: IndexedBike[], catalog: IndexedBike[]) {
+  const models = Map.groupBy(catalog, modelKey);
+  return bikes.map((bike) => ({
+    ...bike,
+    registrations: (models.get(modelKey(bike)) ?? []).reduce(
+      (sum, { registrations = 0 }) => sum + registrations,
+      0,
+    ),
+  }));
+}
+
 export function recommend(
   asked: Request,
   catalog: IndexedBike[],
@@ -205,7 +217,9 @@ export function recommend(
 
   // Quien pide una época ya cuenta con que la moto sea antigua.
   const isDated = criteria.some(({ isPeriod }) => isPeriod);
-  const ranked = choosePool(request, catalog).map((bike) =>
+  const pool = choosePool(request, catalog);
+  const isSummed = criteria.includes(popular) && !isDated;
+  const ranked = (isSummed ? withAllSales(pool, catalog) : pool).map((bike) =>
     rank(bike, criteria, isDated ? (bike.registrations ?? 0) : demandFor(bike)),
   );
   addPlaces(ranked, criteria);
@@ -238,10 +252,15 @@ export function recommend(
         ({ distance, misses }) =>
           distance && !misses.some((miss) => miss.startsWith('No cumple')),
       ).length,
-      explainUnranked(
-        criteria,
-        distinct.filter(({ distance }) => !distance),
-      ),
+      [
+        ...explainUnranked(
+          criteria,
+          distinct.filter(({ distance }) => !distance),
+        ),
+        ...(isSummed
+          ? ['Las matriculaciones suman todas las generaciones de cada modelo.']
+          : []),
+      ],
     ),
   };
 }
