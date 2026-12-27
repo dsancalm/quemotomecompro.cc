@@ -8,6 +8,13 @@ describe('comparar', () => {
   const compared = (query: string) =>
     compare(query).bikes.map(({ model }) => model);
 
+  it('el año tras una coma no es otra moto', () => {
+    expect(recommend('z900, de 2019').criteria).toEqual([
+      'Modelo: «z900»',
+      'Año 2019',
+    ]);
+  });
+
   it.each([
     'z900 vs cb650r',
     'Z900 vs. CB650R',

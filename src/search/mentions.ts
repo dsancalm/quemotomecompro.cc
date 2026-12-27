@@ -310,8 +310,14 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
       const [, article, year] = SAME_IN_OTHER_YEAR.exec(part) ?? [];
       const isSame = year && found.last && (article || part === side);
       const previous = found.rest.length - 1;
+      // En "Z900, de 2019" el año es de la que ya se ha citado.
+      const isItsYear = year && separator === ',' && /^ de/.test(part);
       readMentions(
-        isSame ? `${found.last} ${year}` : spellOut(part, found.last, catalog),
+        isSame
+          ? `${found.last} ${year}`
+          : isItsYear
+            ? part
+            : spellOut(part, found.last, catalog),
         catalog,
         found,
       );

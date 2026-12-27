@@ -25,7 +25,7 @@ const ABOUT_SOMETHING_ELSE = [
 ];
 
 const NEGATION =
-  /\b(?:no|ni|sin|nada|nunca|tampoco|ningun[oa]?|salvo|excepto|evitar|huyo|paso de)\b/;
+  /\b(?:no|ni|sin|nada|nunca|tampoco|ningun[oa]?|salvo|excepto|evitar(?! (?:los |el |tanto )?(?:atasco|trafico))|huyo|paso de)\b/;
 /** Con estas palabras, un "no" puede querer decir lo contrario. */
 const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;

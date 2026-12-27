@@ -42,6 +42,7 @@ import {
   calm,
   LICENCE_RULES,
   RULES,
+  TYPE,
   UNSUPPORTED,
 } from './vocabulary';
 
@@ -143,6 +144,10 @@ function readRules(reader: Reader) {
 /** Un número corto tras el nombre es parte de él, salvo que cuente algo. */
 const OTHER_NUMBER = /^\d\d?\b(?! ?(?:plazas|cilindros|velocidades|marchas)\b)/;
 
+/** Los años del modelo que se rechaza: "no quiero una Z900 de 2021", "de 2017 a 2019". */
+const ITS_YEARS =
+  /^ (?:del? )?((?:19|20)\d\d)(?: ?(?:al?|-|hasta) ?((?:19|20)\d\d))?\b(?! ?(?:€|eur|cc))/;
+
 /** El nombre va justo detrás de otro que se rechaza: "no me gustan la MT-07 y la Z900". */
 const SAME_LIST = /\|(?: (?:y|o|ni))?(?: (?:las?|una?))?$/;
 
@@ -169,18 +174,23 @@ function readRejectedModels(
       !OTHER_NUMBER.test(after) &&
       (isRejected(lead) || isRejectedHere || (isList && SAME_LIST.test(lead)));
     if (isUnwanted) {
-      const bikes = brand
-        ? model.bikes.filter(isOfBrands([brand]))
-        : model.bikes;
-      criteria.push(isNotNamed(name, bikes));
+      const [dated = '', from, to = from] =
+        ITS_YEARS.exec(pending.slice(end)) ?? [];
+      const bikes = model.bikes.filter(
+        (bike) =>
+          (!brand || isOfBrands([brand])(bike)) &&
+          (!from ||
+            (bike.yearFrom <= Number(to) && Number(from) <= bike.yearTo)),
+      );
+      criteria.push(isNotNamed(`${name}${dated}`, bikes));
       // El "no" de "la MT-09 no, la Z900 sí" ya está leído.
       const no = isRejectedHere
         ? /^[^a-z]*no\b(?:(?! (?:y|pero|asi que)\b)[^,.;|])*/.exec(
             pending.slice(end),
           )
         : undefined;
-      const to = end + (no?.[0].length ?? 0);
-      unwanted.push([brand ? lead.length : start, to]);
+      const until = end + (no?.[0] ?? dated).length;
+      unwanted.push([brand ? lead.length : start, until]);
     }
     pending =
       pending.slice(0, start) + '|'.repeat(end - start) + pending.slice(end);
@@ -375,7 +385,7 @@ function read(
 
 /** "Una scooter de 125 o una eléctrica": vale cualquiera de las dos. */
 const OR_ELECTRIC = (() => {
-  const other = `(?:de )?\\d+(?: ?cc)?|(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
+  const other = `(?:de )?\\d+(?: ?cc)?|${TYPE}`;
   const electric = 'electric[ao]s?';
   return new RegExp(
     `\\b(?:${other}) o (?:una? )?(?:moto )?${electric}\\b|\\b${electric} o (?:una? )?(?:${other})\\b`,

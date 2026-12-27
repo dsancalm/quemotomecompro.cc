@@ -1,3 +1,4 @@
+import { type Rewrite, rewrite } from './text';
 import { TYPE } from './vocabulary';
 
 const RELATIVE =
@@ -12,7 +13,7 @@ const CLAUSE_END = '(?= *(?:$|[,.;|]))';
  * Lo que se cuenta de uno mismo, de otros o del día a día, y los giros que dicen
  * lo contrario de lo que parecen: nada de eso describe la moto que se busca.
  */
-const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
+const ASIDES: Rewrite[] = [
   [/\bmi [a-z]+ (?:prefiere|quiere) (la [^,.;|]*?),? y yo (?=la )/g, '$1 o '],
   [/\b(?:estoy|voy) (?:muy |bastante )?content[ao] con (?=mi )/g, ''],
   // La edad, aunque falte la palabra "años".
@@ -84,7 +85,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
 
   // Lo nuevo que no es la moto.
   [
-    /\bde nuevo\b|\bnuev[ao] (?:en|por) (?:el|este|la) (?:foro|web|pagina|grupo|sitio)\b|(?<=\balgo) nuevo para mi\b|\b(?:mi|su|un|el) nuevo (?:trabajo|curro|empleo|piso|barrio|puesto|destino)\b/g,
+    /\b(?:sin (?:[a-z]+ )?)?(?:carnet|permiso|licencia) nuev[oa]\b|\bde nuevo\b|\bnuev[ao] (?:en|por) (?:el|este|la) (?:foro|web|pagina|grupo|sitio)\b|(?<=\balgo) nuevo para mi\b|\b(?:mi|su|un|el) nuevo (?:trabajo|curro|empleo|piso|barrio|puesto|destino)\b/g,
     '',
   ],
   [/\b(?:la|mi) (?:moto|scooter) actual (?:es|era)\b/g, 'tengo '],
@@ -143,7 +144,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     'tengo una $1, ',
   ],
   [
-    /\bme (?:han robado|robaron) (?:la|mi|una) ([^,.;|]*?),? (?:y |pero )?(?:quiero|busco) otra(?: igual| parecida)?(?= *(?:$|[,.;|]))/g,
+    /\bme (?:han robado|robaron) (?:la|mi|una) ([^,.;|]*?),? (?:y |pero )?(?:quiero|busco) otra(?: igual)?(?= *(?:$|[,.;|]))/g,
     'quiero una $1',
   ],
   [
@@ -220,7 +221,6 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '',
   ],
   [/\bsin (?:subir|aumentar) (?:de |la )?cilindrada\b/g, '| cilindrada'],
-  [/\bquier[oe] con marchas\b/g, 'con marchas'],
   [
     /\b(tengo una [^,.;|]*?) para (?:el |la |ir por (?:el |la )?)?(?:monte|campo|ciudad|carretera|viajar|diario|circuito)(?=,? (?:y |pero )?(?:quiero|busco|necesito)\b)/g,
     '$1',
@@ -275,7 +275,10 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   ],
   // Los años de la moto que ya se tiene.
   [
-    /(?<=\b(?:tengo una(?= (?:[a-z]+ )?[a-z-]*\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para)\b)[a-z\d-]+){0,3}),?(?: (?:que|y|ya))* tiene (?:ya )?(?:\d|1[0-4]) anos\b(?! de)/g,
+    new RegExp(
+      `(?<=\\b(?:(?:tengo|tenia|tuve|llevo|vengo de|vend[io]|cambi(?:o|ar)) (?:una|la|mi)(?= (?:moto|${TYPE})\\b| (?:[a-z]+ )?[a-z-]*\\d)|la mia|mi moto)(?: (?!(?:y|mi|con|para)\\b)[a-z\\d-]+){0,3}),?(?:(?: (?:que|y|ya))* tiene(?: ya)?| de| con) (?:1?[0-4]|[5-9]|[2-9]\\d) anos\\b(?! de)`,
+      'g',
+    ),
     '',
   ],
   [
@@ -283,6 +286,11 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     'control de crucero',
   ],
   [/(?<=\b(?:velocidad|ritmo)) crucero\b/g, ' de crucero'],
+  // "Ir a crucero de 120", "mantener un crucero de 120" y "que mantenga 120 de crucero".
+  [
+    /\b(?:a|mantener|mantenga|aguante) (?:(?:un )?crucero (?:de|a) (?:unos )?(?:[89]0|1[0-5]0)\b(?! ?cc)(?: ?(?:km ?\/ ?h|kmh))?|(?:unos )?(?:[89]0|1[0-5]0)(?: ?(?:km ?\/ ?h|kmh))? de crucero\b)/g,
+    'por autovia',
+  ],
   [/(?<!\b(?:de|control) )\bcrucer[oa]s?\b/g, 'custom'],
   [
     /\b(?:del|con el|en el) (?:mismo )?(?:estilo|rollo|corte) de (?=(?:la|una) )/g,
@@ -389,6 +397,10 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(?:(?:y|pero|casi|sus|unos) )*\d{3} (?:kilos|kg) (?:son|es) (?:muchos?|demasiados?)\b/g,
     ' pesa mucho',
   ],
+  [
+    /\bpara (?:hacer )?\d{3} ?(?:km|kms|kilometros) del? tiron\b/g,
+    'para viajes',
+  ],
   [/\b\d+ ?(?:km|kms|kilometros) (?:de|del) (?:un )?tiron\b/g, ''],
   [
     /\bme cuesta (?:mucho )?(?:mover|manejar|llevar) (?:las )?motos (?:grandes|pesadas)\b/g,
@@ -426,7 +438,6 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     /\b(?:ya )?no puedo con (?:asientos|motos) de mas de (?=\d)/g,
     'asiento de menos de ',
   ],
-  [/\bcosa parecida\b/g, 'algo parecido'],
   [/\bconsumo (?:ridiculo|irrisorio|minimo|infimo)\b/g, 'consumo muy bajo'],
   [
     /\b(?:siempre he (?:tenido|llevado)|he tenido siempre) (?:una? )?([a-z]+?)s? y no quiero cambiar de marca\b/g,
@@ -447,7 +458,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     '$1, como mucho ',
   ],
   [
-    /\bsin (?:que sea|ser) (?=(?:una |la )?(?!(?:muy|tan|demasiado|un|de|una?) )[a-z]{4,})(?:una |la )?/g,
+    /\bsin (?:que sea|ser) (?=(?:una |la )?(?!(?:muy|tan|demasiado|de|una?) )[a-z]{4,})(?:una |la )?/g,
     'que no sea ',
   ],
   [
@@ -624,7 +635,7 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
     'odio ',
   ],
   [
-    /\b(l[ao]s [a-z]+(?: davidson| guzzi| enfield)?|l[ao]s de [a-z]+) (?:no son lo(?: mio)?|no van conmigo|me sobran|no me pegan)\b/g,
+    /\b(l[ao]s [a-z]+(?: davidson| guzzi| enfield)?|l[ao]s de [a-z]+) (?:no son lo|no van conmigo|me sobran|no me pegan)\b/g,
     'no quiero $1',
   ],
   [
@@ -684,10 +695,6 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
   [
     /\b(?:pero )?(?:que )?no sea una (?:bestia|burrada|barbaridad|animalada) de (?=[12]\d\d\b)(\d+)(?: ?(?:cv|caballos))?/g,
     'menos de $1 cv',
-  ],
-  [
-    /\bpara (?:hacer )?\d{3} ?(?:km|kms|kilometros) del? tiron\b/g,
-    'para viajes',
   ],
   // La moto de antes.
   [/\bmi (?:anterior|antigua|vieja|ultima) moto (?:es|era|fue)\b/g, 'tenia '],
@@ -862,11 +869,4 @@ const ASIDES: [RegExp, string | ((...match: string[]) => string)][] = [
 ];
 
 /** Quita de la frase lo que no dice nada de la moto que se busca. */
-export const withoutAsides = (text: string) =>
-  ASIDES.reduce(
-    (rest, [pattern, replacement]) =>
-      typeof replacement === 'string'
-        ? rest.replace(pattern, replacement)
-        : rest.replace(pattern, replacement),
-    text,
-  );
+export const withoutAsides = (text: string) => rewrite(text, ASIDES);

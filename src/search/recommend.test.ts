@@ -223,6 +223,18 @@ describe('recomendar', () => {
     ]);
   });
 
+  it('con el carnet de coche se lleva cualquier scooter de 50, aunque falte su potencia', () => {
+    const specs = { displacementCc: 49 };
+    const { candidates } = recommend('moto de 50 con carnet de coche', [
+      like('Aprilia', 'SR 50', { category: 'scooter', specs }),
+      like('Derbi', 'Senda', { category: 'enduro', specs }),
+    ]);
+    expect(candidates).toMatchObject([
+      { bike: { model: 'SR 50' }, misses: [] },
+      { bike: { model: 'Senda' }, misses: [expect.stringMatching('Carnet')] },
+    ]);
+  });
+
   it('entre barata y potente, una ficha sin el dato no gana a una que cumple a medias', () => {
     const catalog = [
       like('NIU', 'Sin par', { specs: { priceEur: 2000 } }),

@@ -782,12 +782,21 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     ])
       expect(criteriaFor(`una trail ${cruise}`)).toEqual(['Tipo: trail']);
     expect(criteriaFor('una crucero')).toEqual(['Tipo: custom']);
+    for (const query of [
+      'moto para ir a crucero de 120',
+      'moto para mantener un crucero de 120 km/h',
+      'moto que mantenga 120 de crucero',
+    ])
+      expect(criteriaFor(query)).toEqual(criteriaFor('moto para autovia'));
   });
 
   it('los años son de la moto si se nombran justo después', () => {
     for (const query of [
       'z900 que tenga 5 años',
       'yamaha pequeña que tenga 5 años',
+      'z900 de 5 años',
+      'z900 con 5 años',
+      'vengo de una z650 de 9 años y quiero una z900 de 5 años',
       'scooter de 300 que tenga 5 años',
     ])
       expect(criteriaFor(query)).toContain(`Año ${YEAR - 5}`);
@@ -806,6 +815,32 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'tengo una hija que tiene 14 años y quiere una moto',
     ])
       expect(criteriaFor(query)).toEqual(['La más ligera']);
+  });
+
+  it('«5 años o más» pide las de antes, y no las de después', () => {
+    for (const query of [
+      'z900 que tenga 5 años mínimo',
+      'z900 de 5 años o más',
+      'naked de 5 años o más',
+      'naked con 5 años como mínimo',
+    ])
+      expect(criteriaFor(query)).toContain(`Hasta ${YEAR - 5}`);
+  });
+
+  it('rechazar una moto por su edad no pide las de ese año', () => {
+    expect(criteriaFor('no quiero una yamaha que tenga 5 años')).toEqual([
+      `Que no sea «yamaha de ${YEAR - 5}»`,
+    ]);
+    expect(criteriaFor('no quiero una z900 de 5 años')).toEqual([
+      `Que no sea «z900 de ${YEAR - 5}»`,
+    ]);
+    expect(criteriaFor('no me gusta la z900 de 2017 a 2019')).toEqual([
+      'Que no sea «z900 de 2017 a 2019»',
+    ]);
+    expect(criteriaFor('naked que no sea la z900 de 2021')).toEqual([
+      'Que no sea «z900 de 2021»',
+      'Tipo: naked',
+    ]);
   });
 
   it('un límite de años no se toma por el año exacto', () => {
@@ -828,7 +863,12 @@ describe('la misma palabra no siempre dice lo mismo', () => {
         'tengo una z900, tiene 9 años, quiero una trail',
         'tengo una z900, quiero una trail',
       ],
+      ['tengo una moto que tiene 10 años, quiero una naked', 'una naked'],
+      ['tengo una naked de 10 años, quiero una trail', 'quiero una trail'],
       ['vengo de una z900 de 10 años, quiero una trail', 'quiero una trail'],
+      ['tengo z900 de 8 años, busco una trail', 'busco una trail'],
+      ['moto hasta 3000 euros de 40 años', 'moto hasta 3000 euros'],
+      ['moto para mujer de 50 cc de 40 años', 'moto para mujer de 50 cc'],
       ['z900 con 3 años de licencia', 'z900'],
       ['moto para mujer de 160 cm de 35 años', 'moto para mujer de 160 cm'],
     ] as const)
@@ -850,6 +890,10 @@ describe('la misma palabra no siempre dice lo mismo', () => {
     expect(criteriaFor('scooter hasta 1900')).toEqual(
       criteriaFor('scooter hasta 1900 euros'),
     );
+    for (const query of ['scooter que no pase de 1900', 'scooter, tengo 1900'])
+      expect(criteriaFor(query)).toEqual(
+        criteriaFor('scooter hasta 1900 euros'),
+      );
     expect(criteriaFor('scooter hasta 1900 de cilindrada')).toEqual(
       criteriaFor('scooter hasta 1900 cc'),
     );
@@ -862,6 +906,17 @@ it('pide lo mismo dicho de otra forma', () => {
   const same: [string, string][] = [
     ['trail que no sea mas cara de 10000', 'trail de 10000 euros como mucho'],
     ['trail con bastante par', 'trail con mucho par'],
+    ['naked de 125 sin carnet nuevo', 'naked de 125'],
+    ['tengo carnet nuevo y quiero una naked', 'quiero una naked'],
+    ['naked con 5 años de antigüedad máximo', 'naked de 5 años máximo'],
+    ['fiable y que no me deje tirado para viajar', 'fiable para viajar'],
+    ['para hacer 500 km del tiron', 'para viajar'],
+    ['naked, baja y barata', 'naked baja y barata'],
+    ['naked de precio minimo 5000 euros', 'naked de mas de 5000 euros'],
+    [
+      'tengo una z650 y quiero dar un salto, con mas potencia',
+      'tengo una z650 y quiero mas potencia',
+    ],
     ['algo parecido a una vespa', 'un scooter'],
     ['una naked, puede ser scooter o no', 'una naked'],
     ['clasica, aire', 'clasica refrigerada por aire'],
@@ -876,6 +931,12 @@ it('pide lo mismo dicho de otra forma', () => {
   ];
   for (const [query, plain] of same)
     expect(recommend(query).criteria, query).toEqual(recommend(plain).criteria);
+});
+
+it('no toma «evitar atascos» por un rechazo', () => {
+  expect(
+    recommend('scooter para evitar atascos').summary.join(' '),
+  ).not.toMatch(/«no»|«Ciudad»: compruébalo/);
 });
 
 it('dice que «divertida» no se puede medir', () => {
