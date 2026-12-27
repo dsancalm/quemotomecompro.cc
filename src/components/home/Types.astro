@@ -26,7 +26,7 @@ const credited = shown.flatMap(({ face }) =>
 );
 ---
 
-<nav class="types" id="tipos" aria-label="Motos por tipo">
+<nav class="types" id="tipos" tabindex="-1" aria-label="Motos por tipo">
   <ul class="arriving">
     {
       shown.map(({ title, query, total, face }) => (

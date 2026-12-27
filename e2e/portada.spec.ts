@@ -154,6 +154,20 @@ test('mientras no llega la foto, no se ve su sombra sola', async ({ page }) => {
   await expect(page.locator('.cover .shadow-cast')).toBeVisible();
 });
 
+// El titular de la portada es enorme: si el aviso toma su tamaño, el buscador se va de la pantalla.
+test('si el catálogo no carga, el buscador y el aviso se ven sin bajar', async ({
+  page,
+}) => {
+  await page.route('**/indice.json*', (route) => route.abort());
+  await page.goto('./');
+  await page.fill('#query', 'naked');
+  await page.keyboard.press('Enter');
+  await expect(
+    page.getByRole('heading', { name: /No se ha podido cargar/ }),
+  ).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('#query')).toBeInViewport({ ratio: 1 });
+});
+
 // En un móvil con mala cobertura, el icono de imagen rota ocuparía la foto entera.
 test('si la primera foto falla, no se ve rota ni retrasa las demás', async ({
   page,

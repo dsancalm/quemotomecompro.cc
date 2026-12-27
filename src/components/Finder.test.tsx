@@ -60,6 +60,13 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
+  it('al buscar sin escribir nada, lleva al campo', () => {
+    start();
+    search('  ');
+    expect(document.activeElement).toBe(screen.getByRole('textbox'));
+    expect(location.search).toBe('');
+  });
+
   it('al volver a la portada quita el aviso de fallo', async () => {
     start(async () => new Response(null, { status: 503 }));
     search('z900');

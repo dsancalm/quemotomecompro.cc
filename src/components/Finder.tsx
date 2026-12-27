@@ -259,6 +259,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
   function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
     if (query.trim()) submit(query.trim());
+    else box.current?.focus();
   }
 
   return (
@@ -272,9 +273,8 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
             id="query"
             name="q"
             ref={box}
-            required
-            // Sin escribir nada todavía, no se anuncia como erróneo.
-            aria-invalid={false}
+            // `required` haría que Firefox lo anunciara como erróneo estando vacío.
+            aria-required
             // Donde no crece sola.
             rows={1 + Math.floor(query.length / LINE_LENGTH)}
             maxLength={MAX_QUERY_LENGTH}

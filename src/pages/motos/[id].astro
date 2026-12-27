@@ -239,6 +239,11 @@ const price = formatSpec('priceEur', bike.specs);
     display: grid;
     /* El menú cabe entero sobre el blanco. */
     grid-template-columns: minmax(0, 1.5fr) minmax(34rem, 1fr);
+
+    /* Firefox no reparte bien una rejilla entre hojas. */
+    @media print {
+      display: block;
+    }
   }
 
   /* La foto pasa por detrás de la cabecera. */

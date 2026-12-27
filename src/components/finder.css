@@ -114,6 +114,11 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 0 clamp(2rem, 5vw, 5.5rem);
 
+    /* Firefox no reparte bien una rejilla entre hojas. */
+    @media print {
+      display: block;
+    }
+
     > :not(.reply, .understood) {
       grid-column: 1 / -1;
     }

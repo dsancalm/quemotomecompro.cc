@@ -867,8 +867,10 @@
 
 /* En papel, la barra taparía el final de cada hoja, y lo que entra al desplazarse saldría a medio camino. */
 @media print {
-  .tray {
-    display: none;
+  .tray,
+  button {
+    /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */
+    display: none !important;
   }
 
   .card,

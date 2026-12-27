@@ -31,9 +31,6 @@ const modelsOf = (group: Bike[]) =>
     return { model, versions, shown: versions.find(({ photo }) => photo) };
   });
 const types = [...Map.groupBy(bikes, ({ category }) => category)]
-  .sort(([a, one], [b, other]) =>
-    a && b ? other.length - one.length : Number(!a) - Number(!b),
-  )
   .map(([category, group]) => {
     const models = modelsOf(group);
     return {
@@ -50,7 +47,12 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
           a.model.localeCompare(b.model, 'es', { numeric: true }),
         ),
     };
-  });
+  })
+  .sort((a, b) =>
+    a.id === 'otras' || b.id === 'otras'
+      ? Number(a.id === 'otras') - Number(b.id === 'otras')
+      : b.count - a.count,
+  );
 const modelCount = new Set(bikes.map(({ model }) => model)).size;
 const models = modelCount > 1 ? `${modelCount} modelos` : 'Un modelo';
 const total =
