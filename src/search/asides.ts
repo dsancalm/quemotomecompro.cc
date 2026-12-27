@@ -350,9 +350,9 @@ const ASIDES: Rewrite[] = [
   [
     /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) )?(?:del? )?(?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
     // Con el del coche, menos de tres años cambian lo que se puede llevar.
-    (words, licence, year) =>
+    (_, licence, year) =>
       /(?:b|coche)$/.test(licence) && Number(year) > THIS_YEAR - 3
-        ? words
+        ? 'carnet de cochenovel'
         : licence,
   ],
   [

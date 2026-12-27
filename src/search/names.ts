@@ -121,6 +121,14 @@ interface CatalogNames {
 }
 
 const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
+const modelTexts = new WeakMap<IndexedBike, string>();
+
+/** Limpiar un nombre cuesta, y al comparar se miran todos varias veces. */
+function modelTextOf(bike: IndexedBike): string {
+  const text = modelTexts.get(bike) ?? normalize(bike.model);
+  modelTexts.set(bike, text);
+  return text;
+}
 
 function namesIn(catalog: IndexedBike[]): CatalogNames {
   const cached = catalogNames.get(catalog);
@@ -152,10 +160,10 @@ export function findBrands(text: string, catalog: IndexedBike[]): string[] {
   // "Mash X-Ride" y "Harley-Davidson LiveWire" no citan también las marcas Ride y LiveWire.
   const isModelOfAnother = ([name, pattern]: [string, RegExp]) =>
     catalog.some(
-      ({ brand, model }) =>
-        brand !== name &&
-        brands.includes(brand) &&
-        pattern.test(normalize(model)),
+      (bike) =>
+        bike.brand !== name &&
+        brands.includes(bike.brand) &&
+        pattern.test(modelTextOf(bike)),
     );
   return found.filter((it) => !isModelOfAnother(it)).map(([brand]) => brand);
 }

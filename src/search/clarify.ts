@@ -992,7 +992,7 @@ const PLAIN: Rewrite[] = [
   // Con esa edad no puede llevar tres años sacado.
   [
     new RegExp(
-      `(?<=\\b(?:(?:tengo|tiene|con|cumpli(?:r|do)|(?<!\\b(?:${TYPE}|motos?|una|mas|menos|cerca) )de) (?:18|19|20)(?: anos)?|(?:^|[,.;|] ?)(?:18|19|20) anos),? (?:(?:y|con|tengo|tiene) )*)${CAR_LICENCE}(?: ${LATELY}\\b)?`,
+      `(?<=\\b(?:(?:tengo|tiene|con|cumpli(?:r|do)|\\b(?:(?:hij|niet|sobrin|herman|prim|chic|novi|amig|alumn|vecin|cunad|novat)[oa]|companer[oa]|chaval[a]?|persona|joven|mujer|hombre|alguien|soy)(?: [a-z]+)? de) (?:18|19|20)(?: anos)?|(?:^|[,.;|] ?)(?:18|19|20) anos),? (?:(?:y|con|tengo|tiene) )*)${CAR_LICENCE}(?: ${LATELY}\\b)?`,
       'g',
     ),
     'carnet de cochenovel',

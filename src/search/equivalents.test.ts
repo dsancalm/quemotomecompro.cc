@@ -546,10 +546,36 @@ const GROUPS = [
     'no quiero ninguna que pese más de 200 kg ni que cueste más de 6000 euros',
     'no quiero ninguna que pese más de 200 kg o cueste más de 6000 euros',
   ],
+  // La edad de una moto usada no es la de quien la lleva.
+  [
+    `vespa 125 de ${new Date().getFullYear() - 19}, tengo el b`,
+    'vespa 125 de 19 años, tengo el b',
+  ],
+  ['moto de más de 600 cc', 'mi moto es de 600 y quiero algo más grande'],
+  ['naked que vibre poco', 'naked que no me vibre a 120'],
+  [
+    'yo mido 1,80 y mi novia 1,60, naked',
+    'yo 180 y mi novia 160, naked',
+    'yo mido 1,80 y ella 1,60, naked',
+  ],
+  [
+    'que no sea scooter, de hasta 9000 euros',
+    'no quiero scooter y lo que pase de 9000 euros tampoco',
+  ],
+  [
+    'no quiero una moto pesada ni de más de 8000 euros',
+    'no quiero una moto pesada o de más de 8000 euros',
+  ],
+  ['tengo el a1', 'el am no me sirve, tengo el a1'],
+  ['naked de hasta 3000 euros', '3000 max, naked'],
+  ['naked de más de 200 km/h', 'naked de más de 200 de punta'],
+  ['naked, tengo el a2', 'naked, tengo el a dos'],
+  ['naked de hasta 6500 euros', 'naked, hasta 6 mil 500'],
   // Con el B de hace menos de tres años no se puede llevar una 125.
   [
     'scooter 125, llevo 2 años con el carnet de coche',
     'scooter 125, llevo el b 2 años',
+    `scooter 125, el b desde mayo de ${new Date().getFullYear() - 1}`,
     'tengo una moto de 50 cc y tengo el b desde hace 2 años, quiero una scooter 125',
   ],
   // La moto de ahora no es la que se busca.

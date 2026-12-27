@@ -56,6 +56,39 @@ describe('comparar', () => {
     expect(compared(query)).toEqual(models);
   });
 
+  it.each([
+    ['gsf 600 s vs z900', 'Bandit 600 S'],
+    ['multi 950 vs z900', 'Multistrada 950'],
+    ['zx-4rr vs z900', 'Ninja ZX-4R'],
+    ['883 vs z900', 'Iron 883'],
+    ['tuono factory v4 vs z900', 'Tuono V4 Factory'],
+    ['sportster iron 883 vs z900', 'Iron 883'],
+    ['fazer fz8 vs z900', 'FZ8'],
+    ['fz6 s2 vs z900', 'FZ6'],
+    ['primavera s 125 vs z900', 'Primavera 125'],
+  ])('«%s» compara la %s', (query, model) => {
+    const catalog = [
+      like('Suzuki', 'Bandit 600 S'),
+      like('Ducati', 'Multistrada 950'),
+      like('Ducati', 'Multistrada V4', { registrations: 9000 }),
+      like('Kawasaki', 'Ninja ZX-4R'),
+      like('Harley-Davidson', 'Iron 883'),
+      like('Harley-Davidson', 'Sportster 1200', { registrations: 9000 }),
+      like('Aprilia', 'Tuono V4 Factory'),
+      like('Aprilia', 'Tuono 125', { registrations: 9000 }),
+      like('Yamaha', 'FZS600 Fazer', { registrations: 9000 }),
+      like('Yamaha', 'FZ8'),
+      like('Yamaha', 'FZ6'),
+      like('Silence', 'S02'),
+      like('Vespa', 'Primavera 125'),
+      ...testBikes,
+    ];
+    expect(compare(query, catalog).bikes.map((bike) => bike.model)).toEqual([
+      model,
+      'Z900',
+    ]);
+  });
+
   it('nombres de tres letras, años y cilindrada común distinguen las motos', () => {
     const catalog = [
       like('Honda', 'PCX125', { category: 'scooter' }),

@@ -76,5 +76,8 @@ export async function fetchYear(year: number): Promise<Vehicle[]> {
       fuels.set(fuel.kenteken, fuel);
     }
   }
+  // Sin ninguna, falla la tabla: guardar el año borraría los datos que ya había.
+  if (vehicles.length && !fuels.size)
+    throw new Error(`RDW no da datos de motor de ${year}`);
   return vehicles.map((row) => toVehicle(row, fuels.get(row.kenteken)));
 }

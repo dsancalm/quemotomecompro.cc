@@ -36,7 +36,7 @@ const network = {
   'matriculaciones-automoviles-mensual': () =>
     new Response('"https://x.es/export_mensual_mat_199106.zip"'),
   'm9d7-ebf2': () => Response.json([row]),
-  '8ys7-d773': () => Response.json([]),
+  '8ys7-d773': () => Response.json([{ kenteken: row.kenteken }]),
 };
 
 function closedYear(year: number) {
