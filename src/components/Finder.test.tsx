@@ -152,6 +152,26 @@ describe('Finder', () => {
     expect(choice.closest('details')).toBeNull();
   });
 
+  // «Elige…» podría proponer una moto que no cumple lo que se ha pedido.
+  it('también si todas cumplen una parte de lo que se pregunta', async () => {
+    start();
+    search('z900 vs cb650r de menos de 300 kg');
+    await screen.findByRole('table');
+    expect(document.querySelector('.verdict')?.textContent).toMatch(
+      /^Las dos cumplen /,
+    );
+  });
+
+  it('con varias condiciones destaca con cuál quedarse y explica el resto', async () => {
+    start();
+    search('z900 vs cb650r, que pese poco y con más de 100 cv');
+    await screen.findByRole('table');
+    const verdict = document.querySelector('.verdict')?.textContent;
+    expect(verdict).toMatch(/^En conjunto, encaja mejor la [^.]+\.$/);
+    const reasons = screen.getByText(/^Para «/);
+    expect(reasons.textContent).not.toContain('En conjunto');
+  });
+
   it('el título distingue dos generaciones del mismo modelo', async () => {
     history.replaceState(
       null,

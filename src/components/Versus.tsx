@@ -116,14 +116,20 @@ export default function Versus({
     );
   const [, ...said] = summary;
   // Si se ha preguntado algo («¿cuál pesa menos?»), eso se contesta primero.
+  const asked = said.find((one) =>
+    /^(Para «|(Las dos|Todas) cumplen )/.test(one),
+  );
+  // Con varias condiciones, de la respuesta se destaca con cuál quedarse.
+  const [overall] = asked?.match(/En conjunto, .+?\.(?= |$)/) ?? [];
   const verdict =
-    said.find((one) => one.startsWith('Para «')) ??
-    said.find((one) => one.startsWith('Elige '));
+    overall ?? asked ?? said.find((one) => one.startsWith('Elige '));
   // Las cifras ya están en la tabla; lo que falta o se estima, no.
   const prose = compare(bikes).summary.find(
     (one) => !/^(Comparo|Elige|Sin datos|La autonomía) /.test(one),
   );
-  const notices = said.filter((one) => one !== verdict && one !== prose);
+  const notices = said
+    .filter((one) => one !== verdict && one !== prose)
+    .map((one) => (overall ? one.replace(overall, '').trim() : one));
 
   const adder = bikes.length < MAX_COMPARED && (
     <Adder
