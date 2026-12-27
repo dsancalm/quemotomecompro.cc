@@ -1,77 +1,72 @@
 name: Release
 
-# La DGT publica cada mes las matriculaciones del anterior a mediados de mes.
+# Al fusionar en main, cuando la CI de ese commit termina bien.
 on:
-  schedule:
-    - cron: "30 4 20 * *"
-  workflow_dispatch:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
-  actions: write
-
-concurrency:
-  group: release
+  pull-requests: read
 
 jobs:
   release:
+    # El «push» descarta los PR de una copia del repositorio cuya rama también se llame main.
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 20
+    concurrency: release
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          ref: main
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
 
-      # No busca fotos: hay que mirar cada una antes de publicarla.
-      # Solo pide lo que falta. Si una fuente falla o tarda, se guarda lo que ya
-      # se ha bajado, la web conserva sus motos y el mes siguiente continúa.
-      - id: catalogo
-        run: npm run catalog:data
-        timeout-minutes: 60
-        continue-on-error: true
-      - if: steps.catalogo.outcome == 'failure'
+      # Cuenta el título de cada PR desde la última etiqueta, y no el asunto del
+      # commit: al fusionar un PR de un solo commit, GitHub propone el de ese commit.
+      - name: Calcular la versión
+        id: version
         run: |
-          echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
-          node pipeline/build.ts
-
-      - run: npm test
-      # También construye la web, que se publica después en dist/.
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-
-      - name: Guardar el catálogo en main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog
-          if ! git diff --cached --quiet; then
-            git commit -m 'chore: actualizar el catálogo'
-            # Si main ha avanzado, el push falla: no se publica nada sin probar.
-            git push origin HEAD:main
-          fi
-          # Un push con el token de Actions no lanza otros workflows: este publica la web.
-          # También sin cambios: puede que se guardaran en un intento anterior sin llegar a publicarse.
-          gh workflow run ci.yml --ref main
-
-      - name: Publicar la prerelease
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
+          if [ -n "$(git tag --contains HEAD 'v*')" ]; then echo 'Este commit ya está publicado'; exit 0; fi
           last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
-          changes=$(git log --format=%s "${last:+$last..}HEAD")
-          if [ -z "$changes" ]; then echo 'Sin cambios desde la última release'; exit 0; fi
-          next=$(node scripts/next-version.ts "$last" <<< "$changes")
+          for sha in $(git rev-list "${last:+$last..}HEAD"); do
+            gh api "repos/$GITHUB_REPOSITORY/commits/$sha/pulls" \
+              --jq '.[] | select(.merged_at) | "\(.title) (#\(.number))"' >> "$RUNNER_TEMP/prs.txt"
+          done
+          # Los commits de un mismo PR lo repiten.
+          awk '!seen[$0]++' "$RUNNER_TEMP/prs.txt" > "$RUNNER_TEMP/cambios.txt"
+          cat "$RUNNER_TEMP/cambios.txt"
+          version=$(node scripts/next-version.ts "$last" < "$RUNNER_TEMP/cambios.txt")
+          echo "Versión: ${version:-ninguna, no hay nada que publicar}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - if: steps.version.outputs.version
+        run: npm ci
+      - if: steps.version.outputs.version
+        run: npm run build
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+
+      - name: Publicar la pre-release
+        if: steps.version.outputs.version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          {
+            echo "Catálogo actualizado el $(git log -1 --format=%cd --date=format:%d-%m-%Y -- catalog)."
+            printf '\n## Cambios\n\n'
+            sed 's/^/- /' "$RUNNER_TEMP/cambios.txt"
+          } > "$RUNNER_TEMP/notas.md"
           # Los asientos citados ya van en cada ficha, con su enlace.
-          tar -czf "catalogo-$next.tar.gz" --exclude=catalog/seats.json README.md catalog
-          tar -czf "web-$next.tar.gz" THIRD-PARTY-NOTICES.md -C dist .
-          gh release create "$next" --target "$(git rev-parse HEAD)" --title "$next" \
-            --notes "Catálogo con los datos disponibles el $(date +%d-%m-%Y)." --generate-notes \
-            --prerelease "catalogo-$next.tar.gz" "web-$next.tar.gz"
+          tar -czf "catalogo-$VERSION.tar.gz" --exclude=catalog/seats.json docs/fuentes.md catalog
+          tar -czf "web-$VERSION.tar.gz" THIRD-PARTY-NOTICES.md -C dist .
+          gh release create "$VERSION" --target "$(git rev-parse HEAD)" --title "$VERSION" \
+            --notes-file "$RUNNER_TEMP/notas.md" --prerelease "catalogo-$VERSION.tar.gz" "web-$VERSION.tar.gz"

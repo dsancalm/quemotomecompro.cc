@@ -38,6 +38,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Font cssVariable="--font-overpass" preload />
     <title>{title}</title>
     <meta name="description" content={description}>
+    {/* Solo la llevan las compilaciones que se publican como release. */}
+    {process.env.VERSION && <meta name="version" content={process.env.VERSION}>}
     <link rel="canonical" href={url}>
     <meta property="og:type" content="website">
     <meta property="og:title" content={title}>

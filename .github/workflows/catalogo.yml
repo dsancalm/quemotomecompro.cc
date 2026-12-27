@@ -1,0 +1,81 @@
+name: Catálogo
+
+# La DGT publica cada mes las matriculaciones del anterior a mediados de mes.
+on:
+  schedule:
+    - cron: "30 4 20 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: catalogo
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Si el PR de otro mes sigue abierto, se añade a él: así no se pierden sus
+      # datos ni las fotos que se le hayan añadido a mano.
+      - name: Preparar la rama
+        id: rama
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          open=$(gh pr list --base main --limit 100 --json headRefName,isCrossRepository \
+            --jq 'map(select((.headRefName | startswith("catalogo/")) and (.isCrossRepository | not)))[0].headRefName // empty')
+          if [ -n "$open" ]; then
+            git switch "$open"
+            git merge --no-edit origin/main
+          else
+            git switch -c "catalogo/$(date +%Y-%m-%d-%H%M)"
+          fi
+          echo "abierta=$open" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # No busca fotos: hay que mirar cada una antes de publicarla.
+      # Solo pide lo que falta. Si una fuente falla o tarda, se guarda lo que ya
+      # se ha bajado, la web conserva sus motos y el mes siguiente continúa.
+      - id: catalogo
+        run: npm run catalog:data
+        timeout-minutes: 60
+        continue-on-error: true
+      - if: steps.catalogo.outcome == 'failure'
+        run: |
+          echo '::warning::El catálogo no se ha actualizado del todo. El motivo está en el paso anterior.'
+          node pipeline/build.ts
+
+      # El título decide la versión: un «fix» publica un parche al fusionarlo.
+      - name: Abrir el PR o actualizar el que haya
+        env:
+          TITULO: "fix: actualizar el catálogo"
+          ABIERTA: ${{ steps.rama.outputs.abierta }}
+          INCOMPLETO: >-
+            ${{ steps.catalogo.outcome == 'failure' && 'Alguna fuente ha fallado y faltan datos suyos: el motivo está en la ejecución. Se volverán a pedir el mes que viene.' || '' }}
+        run: |
+          git add catalog
+          git diff --cached --quiet || git commit -m "$TITULO"
+          if git diff --quiet origin/main HEAD; then echo 'Sin datos nuevos'; exit 0; fi
+          git push origin HEAD
+          if [ -n "$ABIERTA" ]; then exit 0; fi
+          gh pr create --base main --head "$(git branch --show-current)" --title "$TITULO" --body "Datos nuevos de las fuentes del catálogo, reunidos en [esta ejecución]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). $INCOMPLETO
+
+          1. Pulse **Approve workflows to run** para lanzar la CI: GitHub no la inicia sola en los PR que abre Actions.
+          2. Fusione el PR cuando la CI termine en verde. Se publicará una versión con el catálogo nuevo.
+
+          Los modelos nuevos salen sin foto."
