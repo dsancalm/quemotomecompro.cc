@@ -693,15 +693,61 @@ describe('comparar', () => {
     );
   });
 
-  it('no elige por una diferencia que la tabla da por empate', () => {
+  it('avisa de que gana por poco si la tabla lo da por empate', () => {
     const catalog = [200, 199].map((weightKg, i) =>
       like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
     );
     expect(
       compare('prueba 1 vs prueba 2, la mas ligera', catalog).summary.join(' '),
     ).toContain(
-      'Para «La más ligera» no hay una que destaque: por poco, la Honda Prueba 2.',
+      'Para «La más ligera» encaja mejor, por poco, la Honda Prueba 2.',
     );
+  });
+
+  it('«¿cuál pesa menos?» nombra la de la cifra menor, y a las dos si es la misma', () => {
+    const three = (weights: number[]) =>
+      weights.map((weightKg, i) =>
+        like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
+      );
+    const lightest = (weights: number[]) =>
+      compare(
+        'prueba 1, prueba 2 y prueba 3 ¿cuál pesa menos?',
+        three(weights),
+      ).summary.join(' ');
+    expect(lightest([184, 187, 197])).toContain('por poco, la Honda Prueba 1.');
+    expect(lightest([184, 184, 197])).toContain(
+      'encajan mejor la Honda Prueba 1 y la Honda Prueba 2.',
+    );
+  });
+
+  it('las que se están mirando se comparan aunque sean tres', () => {
+    for (const lead of [
+      'dudo entre',
+      'estoy mirando',
+      'me gustan',
+      'me han ofrecido',
+    ])
+      expect(
+        compare(`${lead} la mt-07, la z900 y la cb650r, quiero viajar`).bikes,
+      ).toHaveLength(3);
+    // Con una pega no se comparan: se busca otra.
+    for (const query of [
+      'estoy mirando la mt-07 pero me duele la espalda, busco una trail',
+      'me han ofrecido la mt-07 y la z900 pero ninguna me convence, busco una trail',
+    ])
+      expect(recommend(query).criteria).toEqual(
+        expect.arrayContaining([
+          'Tipo: trail',
+          expect.stringMatching(/^Que no sea «/),
+        ]),
+      );
+  });
+
+  it('dos años de la misma moto no son una comparativa', () => {
+    expect(recommend('mt07, de 2018 o 2019').criteria).toEqual([
+      'Modelo: «mt07»',
+      'Años: 2018-2019',
+    ]);
   });
 
   it('con dos superlativos dice cuál gana en cada uno', () => {

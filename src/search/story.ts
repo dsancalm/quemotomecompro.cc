@@ -220,8 +220,18 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
       !isAnnoying &&
       !IS_OWN.test(`${before.trimEnd()} `) &&
       !ASKS.test(lead.replace(/\bme gustaria volver\b/, '')));
+  // "La Z500 y la CB500 ya las he probado y no me dicen nada".
+  const others = [
+    nameless.slice(clause, model.start),
+    nameless.slice(model.end, start),
+  ].flatMap((part) => findModel(part, catalog)?.name ?? []);
   const isListed =
-    /\b(?:no|ni|entre)\b[^,.;|]*$/.test(before) &&
+    (/\b(?:no|ni|entre)\b[^,.;|]*$/.test(before) ||
+      // "Me han ofrecido la Transalp, la Tuareg y la V-Strom".
+      (others.length > 0 &&
+        /\b(?:entre|mirando|gustan|en mente|ofrecido|comparame) (?:una?|la)\b/.test(
+          before,
+        ))) &&
     !/\bpero (?:las dos|los dos|ambas|ningun)/.test(told);
   const isWished =
     wished && !new RegExp(`^(?:${TYPE}|\\d+ cc)\\b`).test(wished.name);
@@ -259,11 +269,6 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
     return /\bme (?:gust|encant|mol|flip)[a-z]*\b/.test(told)
       ? `${kept} | como la ${name} pero ${wish}`
       : `${kept} | tengo una ${name} ${wish}`;
-  // "La Z500 y la CB500 ya las he probado y no me dicen nada".
-  const others = [
-    nameless.slice(clause, model.start),
-    nameless.slice(model.end, start),
-  ].flatMap((part) => findModel(part, catalog)?.name ?? []);
   return [
     kept,
     `no quiero la ${name}`,

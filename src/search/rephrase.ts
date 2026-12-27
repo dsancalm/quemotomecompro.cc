@@ -38,7 +38,7 @@ const datedByBike =
         findBrands(word, catalog).length > 0 ||
         isModelWord(word, catalog));
     return text.replace(
-      /\b(que tenga|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
+      /\b(que tenga|que tiene|de(?! (?:unos )?1[5-9] )|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:como|max|min|al|o|de|con|conduciendo|montando)\b)/g,
       (all, link, age: string, at: number) => {
         const before = text
           .slice(0, at)
@@ -97,21 +97,53 @@ const datedByAge = (text: string) =>
       /\b(?:tenga|con|de(?: hace)?) (?:mas de|desde) (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|moto|conduciendo|montando)\b)/g,
       (_, age) => `| hasta ${THIS_YEAR - age}`,
     )
+    .replace(
+      /(?<!\bpara (?:alguien|un[oa]?|quien|gente|mi (?!que\b))\b[^,.;|]*)\bno tenga (\d\d?) anos\b(?! (?:de|con|sin)\b)/g,
+      (_, age) => `| desde ${THIS_YEAR - age}`,
+    )
     // "Una naked de 10 años".
     .replace(
-      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y)\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
+      /(?<=\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|(?:hij|niet|sobrin|herman|nin|cri|nen)[oa])\b)[a-z]+)? )(?:de|que tenga|con(?= (?:unos )?(?:\d|1[0-4]) ))(?: unos)? (\d\d?) anos\b(?! (?:de |con )?(?:el |la )?(?:carnet?|experiencia|garantia|conduciendo|montando)\b)/g,
       'de hace $1 anos',
     )
     .replace(/\bde hace (?:unos )?(\d\d?) anos\b/g, (_, age, at, whole) =>
       madeAgo(whole.slice(0, at), age),
     );
 
+const CHILD = '(?:hij|niet|sobrin|herman|nin|cri|nen)[oa]';
+
+const PASSENGER = new RegExp(
+  `\\b(?:con|llev[a-z]*|y|soy|padre|madre|tengo)(?: (?:a|de|mis?|una?|dos|el|la|que|${CHILD}s?))* $`,
+);
+
+/** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
+const IS_FOR_SOMEONE = new RegExp(
+  `\\bquiere\\b|\\b(?:${CHILD}|el pequeno) que t|\\bpara (?!(?:la|ir|mi que|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+)\\b)(?!el [a-z])`,
+);
+
+/** Con menos de 15 años: ni el niño que va de paquete ni los años de la moto son de quien la conduce. */
+const readChildAge = (words: string, at: number, text: string) => {
+  const before = text.slice(0, at);
+  if (/^(?:teng|cumpl)o/.test(words)) return '| infantil |';
+  if (/^t/.test(words) && !IS_FOR_SOMEONE.test(text))
+    return /^tenga/.test(words) &&
+      !/^ al menos/.test(text.slice(at + words.length))
+      ? madeAgo(before, words.replace(/\D/g, ''))
+      : '|';
+  return PASSENGER.test(before) &&
+    !/\bquiere\b|\bpara (?:ella\b|el *(?:$|[,.;|]))|\bmoto$/.test(
+      text.slice(at),
+    )
+    ? '|'
+    : '| infantil |';
+};
+
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
     .replace(
       /(?<!\bahora que )\b(?:teng[oa]|tiene|cumpl[a-z]*|(?:hij|niet|sobrin|herman|chic|nin|cri|nen|nan)[oa]s? (?:de|con)|(?:chaval[ae]?s?|peques?) (?:de|con)) (?:[4-9]|1[0-4]) anos\b(?! (?:de|con|sin)\b)/g,
-      '| infantil, la mas ligera |',
+      readChildAge,
     )
     // "Mi hijo de 16".
     .replace(
@@ -206,7 +238,10 @@ const withoutOtherBikes = (text: string) =>
       /\bme (?:gusta|encanta) (?:la|el) [^,.;|]*?,?(?= pero (?:busco|quiero|necesito|prefiero) (?:algo|una) (?:mas|menos|poco)\b)/g,
       '| parecido',
     )
-    .replace(/\bvengo de (?:scooter|naked|custom|deportiva|trail)s?\b/g, '| ')
+    .replace(
+      /\bvengo de (?:scooter|naked|custom|deportiva|trail)s?\b(?: de \d+(?: ?cc)?\b)?/g,
+      '| ',
+    )
     .replace(
       /\b(?:pas|salt|sub|cambi)(?:o|ar|ir) (?:de )?(?:una |mi |la )?(?:\d+(?: ?cc)?|scooter|naked|custom|deportiva|trail) (?=a |por )/g,
       '| ',
@@ -255,7 +290,7 @@ const FEATURE =
 
 /** Lo que sí puede seguir a lo que se niega. */
 const GOES_ON =
-  '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
+  '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|(?:de )?(?:los |anos )+\\d|(?:desde|hasta|entre|antes de|anterior(?:es)? a|despues de|posterior(?:es)? a) (?:19|20)\\d\\d|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
 
 /** Un "no" acaba en lo que niega: en "sin cadena refrigerada por agua" se pide el agua. */
 function endNegation(
@@ -283,7 +318,7 @@ function endNegation(
     )
     .replace(
       new RegExp(
-        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|en|para|por|con|muy|tan|demasiado|ni|marca|motos?|motor|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]{2,}) ${next}`,
+        `(\\bque no sean? (?:(?:una?|muy|tan|demasiado) )*(?!(?:una?|las?|el|los|de|desde|hasta|en|para|por|con|muy|tan|demasiado|ni|marca|motos?|motor|tipo|modelo|sport|cafe|gran|super|hiper|maxi|${names})\\b)[a-z]{2,}) ${next}`,
         'g',
       ),
       '$1 | ',

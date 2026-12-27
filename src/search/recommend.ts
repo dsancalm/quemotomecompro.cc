@@ -7,6 +7,7 @@ import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
+import { CHILD_AGE } from './vocabulary';
 
 const MAX_RESULTS = 12;
 /** Con menos resultados exactos que estos, se completa con los que se acercan. */
@@ -174,6 +175,16 @@ export function recommend(
 ): Recommendation {
   const request = withoutMisfit(asked, catalog);
   const { criteria, brands, excludedBrands, named, name } = request;
+  if (request.unsupported.includes(CHILD_AGE))
+    return {
+      kind: 'recommendation',
+      criteria: [],
+      total: 0,
+      candidates: [],
+      summary: [
+        'No te propongo ninguna moto: con menos de 15 años no hay carnet, y el catálogo no dice cuáles son infantiles. Consulta la edad y la altura que indica cada fabricante.',
+      ],
+    };
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
     // Sin esto no se sabría que solo se ha mirado ese modelo.
@@ -236,32 +247,17 @@ export function recommend(
 }
 
 /** Las que mejor responden a algo, por su posición; ninguna si están a la par. */
-function bestAt(
-  { metric, required, score }: Criterion,
-  bikes: IndexedBike[],
-): number[] {
-  if (metric) return winners(metric, bikes);
-  const scores = bikes.map((bike) => score(bike) ?? 0);
+function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
+  const { metric, required, isExtreme, score } = criterion;
+  // «¿Cuál pesa menos?» se contesta aunque gane por poco.
+  if (metric) return winners(metric, bikes, isExtreme && 0);
+  const scores = bikes.map((bike) =>
+    criterion === popular ? (bike.registrations ?? 0) : (score(bike) ?? 0),
+  );
   // Entre un tipo de moto y otro solo cuentan las diferencias claras.
   const lowest = Math.max(...scores) - (required ? 0 : 0.1);
   const best = scores.flatMap((value, i) => (value >= lowest ? i : []));
   return best.length < bikes.length ? best : [];
-}
-
-/** La que gana por tan poco que en la tabla es un empate: "¿cuál pesa menos?" merece respuesta. */
-function narrowly(
-  criterion: Criterion | undefined,
-  bikes: IndexedBike[],
-): IndexedBike[] {
-  const { metric, isExtreme } = criterion ?? {};
-  if (criterion !== popular && !(metric && isExtreme)) return [];
-  const figureOf = ({ specs, registrations }: IndexedBike) =>
-    (metric ? specs[metric.spec] : registrations) ?? 0;
-  const best = Math[!metric || metric.higherIsBetter ? 'max' : 'min'](
-    ...bikes.map(figureOf),
-  );
-  const leaders = bikes.filter((bike) => figureOf(bike) === best);
-  return leaders.length === 1 ? leaders : [];
 }
 
 /** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
@@ -326,17 +322,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         ...(met.length
           ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
           : []),
-        ...(even.length
-          ? [
-              `Para ${list(even)} no hay una que destaque${
-                even.length === 1
-                  ? narrowly(even[0], bikes).map(
-                      (bike) => `: por poco, la ${nameOf(bike)}`,
-                    )
-                  : ''
-              }.`,
-            ]
-          : []),
+        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
       ].join(' ');
     }
     const names = best
@@ -348,7 +334,11 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         required && bikes.every((bike) => score(bike) !== 1),
     );
     const verb = isShort ? 'se acerca' : 'encaja';
-    return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'} ${joinList(names)}.`;
+    const isClose = items.every(
+      ({ metric, isExtreme }) =>
+        isExtreme && metric && winners(metric, bikes).join() !== best,
+    );
+    return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'}${isClose ? ', por poco,' : ''} ${joinList(names)}.`;
   });
   if (first && !isTie && winning.filter(Boolean).length > 1)
     verdicts.push(

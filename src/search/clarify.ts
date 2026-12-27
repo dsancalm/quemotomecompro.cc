@@ -270,8 +270,8 @@ const grade = (noun: string, isLow: boolean, degree: string) =>
 const PLAIN: Rewrite[] = [
   // Primero: así "no quiero una de 5 años o más" se lee como "no quiero una de más de 5 años".
   [
-    /\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o mas)\b/g,
-    '$1 mas de $2 anos',
+    /\b(tenga|con|de(?: hace)?) (?:unos )?(\d\d?) anos (?:(?:como )?minimo|o (mas|menos))\b/g,
+    (_, link, age, limit = 'mas') => `${link} ${limit} de ${age} anos`,
   ],
   [PAST, (_, verb = '') => PRESENT[verb] ?? ''],
   [
@@ -649,6 +649,26 @@ const PLAIN: Rewrite[] = [
     /\b(?:con|en|encima de) (?:las |una )?(?:motos? )?pequenas? (?:parezco|voy|estoy|me siento|no (?:quepo|entro))\b(?: (?!(?:y|pero|quiero|busco)\b)[a-z]+)*/g,
     'moto grande',
   ],
+  // "Que no sea la MT-07, la Z650 ni la SV650" las descarta todas.
+  [
+    /(?<=\bno [^.;|]*\b(?:la|el) [^,.;|]+), (?=(?:(?:la|el) [^,.;|]+, )*(?:la|el) [^,.;|]+ ni (?:la|el) )/g,
+    ' ni ',
+  ],
+  // "No me gustan la MT-07, la Z650 y la V-Strom" también.
+  [
+    /\bno me [a-z]+n (?:la|el) [^,.;|]+(?:, (?:la|el) [^,.;|]+)* y (?:la|el) (?=[^,.;|])/g,
+    (list) => list.replace(/(?:,| y) (?=(?:la|el) )/g, ' ni '),
+  ],
+  // "En las naked voy encogido" pide otra cosa.
+  [
+    new RegExp(
+      `\\ben (?:las|los) (?=(?:${TYPE}) (?:voy|me siento) (?:muy |un poco )?(?:encogid|apretad|incomod)[ao]\\b)`,
+      'g',
+    ),
+    'no quiero ',
+  ],
+  // Con el A1 puede parecerlo, pero no serlo.
+  [/\bque parezca una moto (?:mas )?grande\b/g, 'que parezca grande'],
   [
     /\band[ea]n? (?=(?:a )?(?:mas de |unos )?(?:[89]\d|1\d\d|2\d\d)\b(?! ?(?:cv|caballos|cc|kg|kilos)))/g,
     'corra ',
@@ -719,6 +739,18 @@ const PLAIN: Rewrite[] = [
   [
     /\bde (?:la|una|mi) ([^,.;|]*?\d[^,.;|]*?|[a-z-]+) (?:me )?(quiero|quisiera|gustaria|toca) (?:pasar|saltar|cambiar|subir|ir)(?:me)? a\b/g,
     'tengo una $1, $2',
+  ],
+  // "Dar el salto desde una CB125R", "pasar de la MT-07 a algo más ligero"; a otro modelo, se comparan.
+  [
+    /\b(?:quiero |busco |para )?(dar (?:el|un) salto) (?:de|desde) (?=(?:una?|la|mi) )(?!.* a (?:la|una?) [a-z-]* ?\d)([^,.;|]*?\d[a-z\d-]*(?: (?!(?:a|y|de|con|que|para|pero|quiero|busco)\b)[a-z\d]+)*)/g,
+    'tengo $2 y quiero $1',
+  ],
+  [
+    new RegExp(
+      `\\b(?:pasar|subir|saltar) (?:de|desde) (?=(?:una?|la|mi) (?:[a-z][^,.;|]*\\d|\\d+ [a-z])[a-z\\d ]*? a (?:algo|otra|(?:una? )?${TYPE})\\b)`,
+      'g',
+    ),
+    'cambiar de ',
   ],
   [
     /\b(?:me )?(?:aburr[ei]o?|cans[aeo]|estoy (?:hart|cansad|aburrid)[ao]) (?:ya )?(?:(?:de|con) )?(?:la|mi) (?=[^,.;|]*(?:[,.;|]|\by\b|\bpero\b))/g,
@@ -954,7 +986,7 @@ const PLAIN: Rewrite[] = [
     'mas autonomia',
   ],
   [
-    /\b((?:las?|el|los|cual)(?: (?!que\b)[a-z]+){0,2} (?:que )?)((?:gast|consum|pes|cuest|corr)[ae]n?) (mas|menos)\b(?! (?:de|que)\b| ?\d)/g,
+    /\b((?:las?|el|los|cual(?:es)?)(?: (?!que\b)[a-z]+){0,2} (?:que )?)((?:gast|consum|pes|cuest|corr)[ae]n?) (mas|menos)\b(?! (?:de|que)\b| ?\d)/g,
     '$1que $3 $2',
   ],
   [
@@ -1931,6 +1963,15 @@ const PLAIN: Rewrite[] = [
     'desde',
   ],
   [new RegExp(`\\bbajen? de(?: l[ao]s)?${WITH_UNIT}`, 'g'), 'menos de'],
+  // "Que no sea de 2015 en adelante".
+  [
+    new RegExp(
+      `${NO}${BETWEEN} (desde|hasta) (${YEAR})\\b(?! ?(?:€|eur|cc))`,
+      'g',
+    ),
+    (_, words, limit, year) =>
+      `${words} ${limit === 'desde' ? `hasta ${Number(year) - 1}` : `desde ${Number(year) + 1}`}`,
+  ],
   [
     new RegExp(
       `${NO}${BETWEEN} (?:mas de|posterior(?:es)? a|despues del?)${NUMBER_NEXT}`,

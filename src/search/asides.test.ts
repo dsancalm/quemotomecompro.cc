@@ -3,6 +3,8 @@ import { answer } from './answer';
 import { testBikes } from './testBikes';
 import { like, recommend } from './testSearch';
 
+const YEAR = new Date().getFullYear();
+
 const criteriaFor = (query: string) => recommend(query).criteria.toSorted();
 
 /** Cada frase pide lo mismo que la primera de su fila. */
@@ -661,12 +663,48 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
     );
   });
 
-  it('para un niño, primero las que menos pesan', () => {
+  it('para un niño no propone ninguna y dice por qué', () => {
     for (const query of [
       'cross para mi hijo de 12 años',
       'cross, chaval de 12 años',
+      'moto para un niño',
+      'tengo un crío de 10 años y busco moto',
+    ]) {
+      const { candidates, summary } = recommend(query);
+      expect(candidates).toEqual([]);
+      expect(summary.join(' ')).toContain('con menos de 15 años no hay carnet');
+    }
+  });
+
+  it('un niño del que solo se habla no impide proponer', () => {
+    for (const query of [
+      'tengo un hijo de 8 años y busco una scooter para mí',
+      'llevo a mi hijo de 8 años de paquete, naked',
     ])
-      expect(recommend(query).criteria).toContain('La más ligera');
+      expect(recommend(query).candidates).not.toEqual([]);
+  });
+
+  it('«que tenga 10 años» es la edad de la moto si no se habla de nadie', () => {
+    expect(criteriaFor('busco algo que tenga 10 años, naked')).toEqual(
+      criteriaFor(`naked del ${YEAR - 10}`),
+    );
+    expect(criteriaFor('naked que no tenga 10 años')).toEqual(
+      criteriaFor(`naked desde ${YEAR - 10}`),
+    );
+  });
+
+  it('en las naked va encogido: no se le propone una', () => {
+    const { criteria } = recommend('mido 1,95 y en las naked voy encogido');
+    expect(criteria).toContain('Que no sea naked');
+    expect(criteria).not.toContain('Tipo: naked');
+  });
+
+  it('con el A1 una moto puede parecer grande, pero no serlo', () => {
+    const { criteria, summary } = recommend(
+      'con el A1, que parezca una moto grande',
+    );
+    expect(criteria).toEqual(['Carnet A1']);
+    expect(summary.join(' ')).toContain('No he entendido «grande»');
   });
 
   it('como se escribe en el móvil', () => {
@@ -752,8 +790,6 @@ describe('de quien cuenta su caso', () => {
 });
 
 describe('la misma palabra no siempre dice lo mismo', () => {
-  const YEAR = new Date().getFullYear();
-
   it('la X que cierra el nombre de una moto no la compara con lo que sigue', () => {
     const catalog = [...testBikes, like('Honda', 'NC750X', { yearTo: 2026 })];
     for (const [query, wanted] of [
@@ -817,7 +853,7 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'tengo una hija, tiene 12 años, busco moto para ella',
       'tengo una hija que tiene 14 años y quiere una moto',
     ])
-      expect(criteriaFor(query)).toEqual(['La más ligera']);
+      expect(recommend(query).candidates).toEqual([]);
   });
 
   it('«5 años o más» pide las de antes, y no las de después', () => {

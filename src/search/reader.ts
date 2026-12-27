@@ -210,7 +210,7 @@ export class Reader {
           };
     const year = '((?:19|20)\\d\\d)(?!\\d)';
     const between = this.take(
-      `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta)(?: (?:el|al|del))?(?: ano)? ?${year}`,
+      `(?<![a-z\\d.])${year} ?(?:y|o|a|-|al|hasta)(?: (?:el|al|del?))?(?: ano)? ?${year}`,
     );
     if (between) {
       const [a, b] = [Number(between[1]), Number(between[2])];

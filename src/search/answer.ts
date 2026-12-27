@@ -141,6 +141,8 @@ const FORMER_BIKE =
 const SOLD_BIKE =
   /\b(?:tuve|tenia|vend[io]|he tenido) (?:una?|la|mi) (?:(?! (?:y|pero|para|que|por|vs|contra)\b)[^,.;|])*/;
 
+const ITS_YEARS = /\b(?:19|20)\d\d o (?:del? )?(?:19|20)\d\d\b/;
+
 const OWNED = /\b(?:tengo|tenia|tuve|vend[io]|vengo de|llevo) (?:una?|la|mi)\b/;
 
 /** "Una café racer o scrambler" son tipos, aunque haya modelos que se llamen así. */
@@ -218,12 +220,13 @@ function tryCompare(
     isVersus ||
     ((isAsked || / o /.test(text)) && bikes.length > 0 && unknown.length > 0);
   if (!isComparison) return undefined;
-  // "Tengo una CB500, de 2018" cita una sola.
+  // "Tengo una CB500, de 2018" y "MT-07 de 2018 o 2019" citan una sola.
   if (
     !isAsked &&
     !isVersus &&
-    OWNED.test(text) &&
-    new Set(bikes.map(modelKey)).size === 1
+    (OWNED.test(text)
+      ? new Set(bikes.map(modelKey)).size === 1
+      : new Set(bikes).size === 1 && ITS_YEARS.test(text))
   )
     return undefined;
   // "Más potente que la Z900 y más barata que la Super Duke" no las compara.
