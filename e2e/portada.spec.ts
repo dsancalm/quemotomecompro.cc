@@ -35,7 +35,7 @@ test('con el tabulador se ve siempre la moto enfocada del paseo', async ({
   }
 });
 
-// Sin autor ni licencia, las fotos de Commons no se pueden publicar.
+// Las fotos de Commons no se pueden publicar sin indicar el autor y la licencia.
 test('las fotos de los tipos llevan su autor y su licencia', async ({
   page,
 }) => {
@@ -50,7 +50,8 @@ test('las fotos de los tipos llevan su autor y su licencia', async ({
 test('las flechas pasean por los años', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el móvil el paseo se arrastra con el dedo.');
   await page.goto('./');
-  // Al cargar con resultados, el paseo está oculto: las flechas no pueden quedarse apagadas.
+  // Cuando la página se carga con resultados, el paseo está oculto y las flechas no deben quedarse
+  // desactivadas.
   await page.getByRole('link', { name: 'Mido 1,60 m' }).click();
   await expect(page.locator('.ranked')).toBeVisible();
   await page.reload();
@@ -62,7 +63,7 @@ test('las flechas pasean por los años', async ({ page, isMobile }) => {
   await expect(seventh).not.toBeInViewport();
   const next = page.getByRole('button', { name: 'Motos siguientes' });
   await next.click();
-  // Pulsada a medio camino, el segundo paso se quedaría corto.
+  // Si se pulsa a medio camino, el segundo paso se quedaría corto.
   await expect(page.locator('.walk .tile').nth(4)).toBeInViewport({
     ratio: 0.9,
   });
@@ -85,7 +86,7 @@ test('aparta dos motos de páginas distintas y las compara', async ({
   expect(await violations(page)).toEqual([]);
   await tray.getByRole('link', { name: 'Comparar 2' }).click();
   await expect(page.getByRole('columnheader')).toHaveCount(2);
-  // Con la comparativa delante, la barra estorba.
+  // Mientras se muestra la comparativa, la barra no es necesaria.
   await expect(tray).toBeHidden();
 });
 
@@ -109,12 +110,12 @@ test('ir y volver de tipo deprisa no deja el hueco vacío', async ({ page }) => 
   await page.getByRole('radio', { name: 'Naked' }).focus();
   await page.keyboard.press('ArrowRight');
   await page.keyboard.press('ArrowLeft');
-  // Lo que tarda en cambiar, si cambiara.
+  // Tiempo que tardaría en cambiar, si cambiara.
   await page.waitForTimeout(1200);
   await expect(page.getByRole('list', { name: 'Naked' })).toBeVisible();
 });
 
-/** Lo que se anima por su cuenta al abrir el enlace. */
+/** Elementos que se animan por su cuenta al abrir el enlace. */
 async function travellers(page: Page, link: Locator) {
   await page.addInitScript(() => {
     addEventListener('pagereveal', async ({ viewTransition }) => {
@@ -141,7 +142,7 @@ test('de los resultados a la ficha solo viaja la moto pulsada', async ({
   const parts = await travellers(page, results.getByRole('link').first());
   expect(parts).toMatch(/\(bike\).*\(field\)/);
   expect(parts).not.toContain('bike-');
-  // Fundida con la anterior, la moto y su color se verían desvaídos.
+  // Si se fundiera con la foto anterior, la moto y su color se verían desvaídos.
   expect(parts).not.toMatch(/(old|new)\((bike|field|masthead)\)/);
 });
 
@@ -154,7 +155,8 @@ test('mientras no llega la foto, no se ve su sombra sola', async ({ page }) => {
   await expect(page.locator('.cover .shadow-cast')).toBeVisible();
 });
 
-// El titular de la portada es enorme: si el aviso toma su tamaño, el buscador se va de la pantalla.
+// El titular de la portada es muy grande. Si el aviso heredase su tamaño, el buscador quedaría
+// fuera de la pantalla.
 test('si el catálogo no carga, el buscador y el aviso se ven sin bajar', async ({
   page,
 }) => {
@@ -168,7 +170,7 @@ test('si el catálogo no carga, el buscador y el aviso se ven sin bajar', async 
   await expect(page.locator('#query')).toBeInViewport({ ratio: 1 });
 });
 
-// En un móvil con mala cobertura, el icono de imagen rota ocuparía la foto entera.
+// En un móvil con mala cobertura, el icono de imagen rota ocuparía toda la foto.
 test('si la primera foto falla, no se ve rota ni retrasa las demás', async ({
   page,
 }) => {
@@ -183,7 +185,8 @@ test('si la primera foto falla, no se ve rota ni retrasa las demás', async ({
   expect(isHeld).toBe(false);
 });
 
-// La lista está a mitad de una página larga: sin esperar a leerla entera, la moto se desvanece.
+// La lista está a mitad de una página larga. Si no se espera a leer la página entera, la moto se
+// desvanece en lugar de desplazarse.
 test('al volver de la ficha, la moto regresa a su sitio de la portada', async ({
   page,
 }) => {
@@ -228,7 +231,8 @@ test('con menos movimiento no se anima nada y no falta nada', async ({
   expect(await violations(page)).toEqual([]);
 });
 
-// Las motos entran al desplazarse: impresas sin más, salían cortadas y las gráficas, vacías.
+// Las motos aparecen al desplazarse por la página. Sin los estilos de impresión, salían cortadas y
+// las gráficas, vacías.
 for (const path of ['./', './motos/kawasaki-z900-2017/'])
   test(`en papel no queda nada a medio entrar en ${path}`, async ({ page }) => {
     await page.goto(path);
@@ -302,9 +306,10 @@ test('recorriendo la portada con el teclado, nada tapa el enlace enfocado', asyn
     const name = await page.evaluate(async () => {
       const link = document.activeElement;
       if (!link || link === document.body) return undefined;
-      // La cabecera se alcanza con desplazamiento suave: hasta que llega, no se ve.
+      // La cabecera se alcanza mediante un desplazamiento suave y no es visible hasta que este
+      // termina.
       if (link.closest('.masthead')) return '';
-      // Dos cuadros: lo que tarda en asentarse el desplazamiento.
+      // Son los dos cuadros que tarda en asentarse el desplazamiento.
       await new Promise(requestAnimationFrame);
       await new Promise(requestAnimationFrame);
       const isSeen = [...link.getClientRects()].some(

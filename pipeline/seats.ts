@@ -13,7 +13,7 @@ import {
 
 const SEATS_FILE = 'catalog/seats.json';
 
-/** Altura del asiento y página que la publica, o `null` si se buscó y no está. */
+/** Altura del asiento y página que la publica, o `null` si se buscó y no se encontró. */
 type Seats = Record<string, { seatHeightMm: number; url: string } | null>;
 
 export const readSeats = (): Seats => readRecord(SEATS_FILE);
@@ -23,7 +23,9 @@ export const writeSeats = (seats: Seats) => writeRecord(SEATS_FILE, seats);
 const covers = ({ yearFrom, yearTo }: Bike, year: number) =>
   year >= yearFrom - 1 && year <= yearTo;
 
-/** Páginas de ese modelo: antes las de nombre idéntico y las versiones más recientes. */
+/**
+ * Páginas de ese modelo. Se ordenan primero las de nombre idéntico y las versiones más recientes.
+ */
 export function pagesFor(bike: Bike, pages: SheetPage[]): SheetPage[] {
   const names = [squash(bike.model), sortedWords(bike.model)];
   const mismatch = ({ names: [own = ''] }: SheetPage) =>
@@ -47,7 +49,7 @@ const describes = (bike: Bike, sheet: Sheet) =>
   (bike.fuel === 'electric' || sheet.displacementCc !== undefined) &&
   sameEngine(bike.specs.displacementCc, sheet.displacementCc);
 
-/** Solo rellena el hueco: el dato de una fuente abierta gana. */
+/** Solo se completa el dato que falta. Si lo ofrece una fuente abierta, prevalece esta. */
 export function withSeat(bike: Bike, seats: Seats): Bike {
   const seat = seats[bike.id];
   if (!seat || bike.specs.seatHeightMm) return bike;
@@ -69,12 +71,15 @@ const MIN_REGISTRATIONS = 300;
 const MAX_PAGES = 3;
 const PAUSE_MS = 1500;
 
-/** Una página que el índice enlaza y ya no existe no detiene las demás. */
+/** Si el índice enlaza una página que ya no existe, se continúa con las demás. */
 const orUndefined = (error: Error): undefined => {
   if (error.cause !== 404) throw error;
 };
 
-/** Busca la altura de las motos más matriculadas que no la tienen y aún no se han buscado. */
+/**
+ * Busca la altura del asiento de las motos más matriculadas que no la tienen y que aún no se han
+ * buscado.
+ */
 export async function findSeats(
   bikes: Bike[],
   seats: Seats,
@@ -91,7 +96,7 @@ export async function findSeats(
   if (!missing.length) return;
   const pages = await fetchSheetPages();
   const models = new Set(bikes.map((b) => `${b.brand} ${squash(b.model)}`));
-  /** «V-Strom 800DE» también responde a «V-Strom 800», pero la DE tiene ficha propia. */
+  /** «V-Strom 800DE» también coincide con «V-Strom 800», pero la DE tiene su propia ficha. */
   const isOfAnother = (bike: Bike, { names: [own = ''] }: SheetPage) =>
     own !== squash(bike.model) && models.has(`${bike.brand} ${own}`);
   for (const bike of missing) {
@@ -106,7 +111,8 @@ export async function findSeats(
       found = { seatHeightMm: sheet.seatHeightMm, url };
       break;
     }
-    // La ficha de un lanzamiento puede no traerla aún: se busca otra vez la próxima.
+    // La ficha de un modelo recién lanzado puede no incluirla todavía, por lo que se vuelve a
+    // buscar en la próxima actualización.
     if (!found && bike.yearFrom >= LAST_YEAR - 1) continue;
     seats[bike.id] = found;
     save(seats);

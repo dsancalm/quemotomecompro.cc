@@ -1,6 +1,6 @@
 /**
- * Genera `catalog/bikes/` a partir de lo descargado. Las motos y los datos
- * publicados que ya no salen se conservan, salvo con --allow-removals.
+ * Genera `catalog/bikes/` a partir de los datos descargados. Las motos y los datos
+ * ya publicados que dejan de aparecer se conservan, salvo con --allow-removals.
  *
  *   node pipeline/build.ts [--allow-removals]
  */

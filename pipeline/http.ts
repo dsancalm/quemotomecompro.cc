@@ -1,14 +1,16 @@
 const ATTEMPTS = 12;
-/** Una conexión que se queda colgada no debe parar la actualización. */
+/** Una conexión que no responde no debe detener la actualización. */
 const TIMEOUT_MS = 120_000;
 
-/** Wikimedia pide además un contacto; sin él responde, pero más despacio. */
+/** Wikimedia solicita además un contacto. Sin él responde, pero más despacio. */
 const USER_AGENT = 'moto-catalog/1.0 (non-commercial open data catalog)';
 
-/** La consulta puede llevar matrículas, que no deben acabar en el registro de CI. */
+/** La consulta puede incluir matrículas, que no deben aparecer en el registro de CI. */
 const withoutQuery = (url: string | URL) => String(url).split('?')[0];
 
-/** Con el cuerpo ya leído, para que un corte a mitad también se reintente. */
+/**
+ * El cuerpo de la respuesta se lee aquí para que también se reintente si se interrumpe a la mitad.
+ */
 async function request(url: string | URL): Promise<Response> {
   const response = await fetch(url, {
     headers: { 'user-agent': USER_AGENT },
@@ -18,8 +20,8 @@ async function request(url: string | URL): Promise<Response> {
 }
 
 /**
- * Reintenta los límites de uso y los fallos del servidor respetando `Retry-After`.
- * El error lleva en `cause` el código de estado, o el mensaje si no hubo respuesta.
+ * Reintenta los límites de uso y los fallos del servidor respetando `Retry-After`. El
+ * error incluye en `cause` el código de estado, o el mensaje si no hubo respuesta.
  */
 export async function get(url: string | URL): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
@@ -38,13 +40,14 @@ export async function get(url: string | URL): Promise<Response> {
       response instanceof Response
         ? Number(response.headers.get('retry-after'))
         : 0;
-    // Wikimedia pide un segundo una y otra vez: solo con eso se agotarían los intentos.
+    // Wikimedia solicita una espera de un segundo de forma repetida. Con ese valor se agotarían los
+    // intentos.
     const seconds = Math.max(retryAfter || 0, Math.min(2 ** attempt, 60));
     await new Promise((resolve) => setTimeout(resolve, seconds * 1000));
   }
 }
 
-/** Wikimedia avisa de algunos fallos con un 200 y un campo `error`. */
+/** Wikimedia comunica algunos fallos con un 200 y un campo `error`. */
 export async function getJson<T>(url: string): Promise<T> {
   const body = await (await get(url)).json();
   if (body.error)

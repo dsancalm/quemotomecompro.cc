@@ -5,24 +5,32 @@ import type { Article } from './sources/wikipedia.ts';
 
 interface Match {
   article: Article;
-  /** Solo por una redirección: de otro modelo que menciona a este. */
+  /**
+   * El artículo se ha encontrado mediante una redirección, por lo que trata de otro modelo que
+   * menciona a este.
+   */
   redirected: boolean;
-  /** Por el nombre que las reglas le dan en su último año: vale si no hay otro mejor. */
+  /**
+   * El artículo coincide con el nombre que las reglas dan al modelo en su último año. Se usa si no
+   * hay otro mejor.
+   */
   later?: boolean;
-  /** Del modelo del que deriva este: vale si no hay ninguno propio. */
+  /** El artículo trata del modelo del que deriva este. Se usa si no hay ninguno propio. */
   base?: boolean;
 }
 export type ArticleIndex = Map<string, Match[]>;
 
-/** Un artículo que no dice cuándo acaba describe la moto con la que empezó. */
+/** Un artículo que no indica el año final describe la moto con la que empezó. */
 const MAX_YEARS_LATER = 4;
 
-/** Nombres que el texto del artículo da a la misma moto y su ficha no recoge. */
+/** Nombres que el texto del artículo da a la misma moto y que no figuran en su ficha. */
 const ALSO_SOLD_AS: Record<string, string[]> = {
   'Triumph Tiger Explorer': ['Triumph Tiger 1200'],
 };
 
-/** Artículos por modelo, nombrados con las mismas reglas que los registros. */
+/**
+ * Agrupa los artículos por modelo, con las mismas reglas de nombres que se aplican a los registros.
+ */
 export function indexArticles(articles: Article[]): ArticleIndex {
   const index: ArticleIndex = new Map();
   for (const article of articles) {
@@ -33,7 +41,7 @@ export function indexArticles(articles: Article[]): ArticleIndex {
       names.map((name) =>
         modelKey(brand, resolveModel(brand, name, year).name),
       );
-    // «V-Strom 800» en 2023 es la 800DE, y después también la de asfalto.
+    // «V-Strom 800» en 2023 es la 800DE y, a partir de entonces, también la versión de asfalto.
     const lastYear = yearTo ?? yearFrom + MAX_YEARS_LATER;
     const matches = new Map<string, Omit<Match, 'article'>>();
     for (const [keys, match] of [
@@ -48,7 +56,10 @@ export function indexArticles(articles: Article[]): ArticleIndex {
   return index;
 }
 
-/** Un artículo suele tratar la familia: «Honda PCX» y no «PCX125». Entonces manda la cilindrada. */
+/**
+ * Un artículo suele tratar de toda la familia: «Honda PCX» en lugar de «PCX125». En ese caso decide
+ * la cilindrada.
+ */
 export function articlesFor(
   index: ArticleIndex,
   { brand, name }: { brand: string; name: string },
@@ -57,11 +68,11 @@ export function articlesFor(
   const ofFamily = index.get(modelKey(brand, family)) ?? [];
   const words = name.split(' ');
   const hasNumber = /\d/.test(name);
-  // «Tiger 1200 GT Pro» deriva de la «Tiger 1200 GT», y esta de la «Tiger 1200».
+  // «Tiger 1200 GT Pro» deriva de «Tiger 1200 GT», que a su vez deriva de «Tiger 1200».
   const ofBase = words
     .slice(1)
     .map((_, i) => words.slice(0, -1 - i).join(' '))
-    // «Multistrada», sin número, no dice si habla de la 1000 de aire o de la V4.
+    // «Multistrada», sin número, no indica si se trata de la 1000 de aire o de la V4.
     .filter((base) => /\d/.test(base) || !hasNumber)
     .map((base) =>
       (index.get(modelKey(brand, base)) ?? []).filter(
@@ -84,9 +95,12 @@ interface Period {
 }
 const span = ({ yearFrom, yearTo }: Period) => yearTo - yearFrom + 1;
 
-/** Una ficha que abarca varias generaciones, o parte de una, no dice de cuál son sus cifras. */
+/**
+ * Una ficha que abarca varias generaciones, o parte de una, no indica a cuál corresponden sus
+ * cifras.
+ */
 const SAME_PERIOD = 0.4;
-/** Lo que no suele cambiar mientras el motor es el mismo. */
+/** Datos que no suelen cambiar mientras se mantiene el motor. */
 const LASTING = ['cooling', 'engineLayout', 'finalDrive'] as const;
 
 const lastingOf = (specs: Specs): Specs =>
@@ -96,11 +110,16 @@ const lastingOf = (specs: Specs): Specs =>
     ),
   );
 
-/** «2012», sin más, es el año en que se presentó: la ficha no dice cuándo acabó. */
+/**
+ * Cuando la ficha solo indica «2012», ese es el año de presentación y no se conoce el año final.
+ */
 const endOf = ({ yearFrom, yearTo }: Article) =>
   yearTo === yearFrom ? undefined : yearTo;
 
-/** Hasta julio de 2007 los fabricantes japoneses limitaban la potencia, y con ella el par, en su mercado. */
+/**
+ * Hasta julio de 2007, los fabricantes japoneses limitaban la potencia en su mercado y, con ella,
+ * el par.
+ */
 const figuresOf = ({ language, yearFrom = 0, specs }: Article): Specs => {
   const { torqueNm: _, ...rest } = specs;
   return language === 'ja' && yearFrom < 2008 ? rest : specs;
@@ -111,7 +130,10 @@ interface Description {
   specs: Specs;
 }
 
-/** El artículo que mejor encaja en cada idioma y lo que dice con seguridad de esa moto. */
+/**
+ * Devuelve el artículo que mejor encaja en cada idioma, junto con los datos que se pueden atribuir
+ * con seguridad a esa moto.
+ */
 export function dataFor(
   bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>,
   matches: Match[],
@@ -120,7 +142,9 @@ export function dataFor(
     yearFrom: article.yearFrom ?? 0,
     yearTo: endOf(article) ?? bike.yearTo,
   });
-  /** Qué parte de los años de una y otra coinciden: negativa si ninguno. */
+  /**
+   * Proporción de años que comparten la moto y el artículo. Es negativa si no comparten ninguno.
+   */
   const overlap = ({ yearFrom = 0, yearTo = bike.yearTo }: Article) => {
     const shared = span({
       yearFrom: Math.max(bike.yearFrom, yearFrom),
@@ -131,7 +155,7 @@ export function dataFor(
   const isLater = (article: Article) =>
     !endOf(article) &&
     bike.yearFrom - (article.yearFrom ?? 0) > MAX_YEARS_LATER;
-  // De una ficha de 1984 solo hereda años después la moto con idéntico motor.
+  // Una moto posterior solo hereda los datos de una ficha de 1984 si el motor es idéntico.
   const sameSize = ({ displacementCc: cc = 0 }: Article) =>
     Math.abs((bike.specs.displacementCc ?? 0) - cc) <= cc * 0.01;
   const all = matches
@@ -158,7 +182,7 @@ export function dataFor(
     .sort((a, b) => matches.indexOf(a) - matches.indexOf(b))
     .map(({ article, redirected, base }) => {
       if (redirected) return { article, specs: {} };
-      // La ficha de toda la serie, si el mismo artículo tiene otra para estos años.
+      // Ficha de toda la serie, cuando el mismo artículo incluye otra para estos años.
       const series = fitting.findLast(
         ({ article: other }) =>
           other.title === article.title &&

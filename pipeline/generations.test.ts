@@ -88,7 +88,7 @@ describe('toGenerations', () => {
   });
 
   it('no toma por primer año el primero del registro grande', () => {
-    // La DGT empieza en 2014 y multiplica por cien a la RDW.
+    // Los datos de la DGT empiezan en 2014 y multiplican por cien los de la RDW.
     const rdw = [2010, 2011, 2012, 2013].map((year) =>
       row(year, { units: 50, registry: 'rdw' }),
     );
@@ -116,7 +116,8 @@ describe('toGenerations', () => {
     const old = row(1995, { units: 1 });
     const series = [row(2012, { units: 12 }), row(2013, { units: 9 })];
     expect(years([old, ...series])).toContainEqual([2012, 2013]);
-    // Al revés, las pocas de después son motos viejas que se rematriculan.
+    // En el caso contrario, las pocas unidades posteriores son motos antiguas que se vuelven a
+    // matricular.
     expect(years([row(1995), row(2012, { units: 21 })])).toEqual([
       [1995, 1995],
     ]);
@@ -129,7 +130,7 @@ describe('toGenerations', () => {
     );
     expect(toGenerations(rows, 'enduro')).toHaveLength(1);
     expect(toGenerations(rows)).toHaveLength(2);
-    // De 49 a 55 kW es otro motor también en una enduro.
+    // Pasar de 49 a 55 kW implica otro motor, también en una enduro.
     const bigger = [2015, 2016, 2017, 2018].map((year) =>
       row(year, { displacementCc: 690, powerKw: year < 2017 ? 49 : 55 }),
     );

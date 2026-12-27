@@ -16,7 +16,7 @@ from PIL import Image
 from scipy import ndimage
 
 RECORD = Path('src/catalog/cutouts.json')
-# Dónde empieza y acaba cada color en la rueda cromática, en grados.
+# Grados en los que empieza y acaba cada color en la rueda cromática.
 HUES = {
     'red': (325, 16),
     'orange': (16, 38),
@@ -30,7 +30,7 @@ def contacts(photo):
     """Los dos puntos donde apoyan las ruedas: el tramo más llano de la base de la silueta."""
     width, height = photo.size
     alpha = photo.getchannel('A').resize((200, max(1, round(height * 200 / width))))
-    # Sin nada fino que baje hasta el suelo: la pata de cabra no es una rueda.
+    # Se descartan los elementos finos que llegan al suelo, porque la pata de cabra no es una rueda.
     solid = ndimage.binary_opening(np.asarray(alpha) > 150, np.ones((1, 16)))
     base = []
     for x in range(200):
@@ -75,7 +75,8 @@ def tone(photo):
         np.where(top == green, (blue - red) / depth + 2, (red - green) / depth + 4),
     )
     hue = sextant * 60
-    # El sol tiñe de naranja las motos grises: ahí se pide más color.
+    # El sol tiñe de naranja las motos grises, por lo que para este color se exige una proporción
+    # mayor.
     warm = (hue > 16) & (hue < 60)
     painted = np.where(warm & (depth < 0.3), 0, depth)
     for amount, least in ((painted, 0.03), (depth > np.where(warm, 0.33, 0.25), 0.007)):
@@ -115,12 +116,12 @@ if __name__ == '__main__':
     session = new_session('birefnet-general-lite')
     for path in map(Path, sys.argv[1:]):
         photo = Image.open(path)
-        # Recortarla otra vez le quita calidad.
+        # Recortar la foto otra vez reduce su calidad.
         if photo.mode == 'RGBA':
             continue
         photo = photo.convert('RGB')
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
-        # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
+        # Se calcula antes de guardar. Si no ha quedado moto, falla y la foto original se conserva.
         record[path.name] = describe(shot)
         shot.save(path, quality=72, alpha_quality=60, method=6)
         write(record)

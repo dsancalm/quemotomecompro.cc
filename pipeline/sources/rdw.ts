@@ -4,7 +4,7 @@ import type { Vehicle } from '../observations.ts';
 const VEHICLES = 'https://opendata.rdw.nl/resource/m9d7-ebf2.json';
 const FUELS = 'https://opendata.rdw.nl/resource/8ys7-d773.json';
 const PAGE = 50_000;
-/** Las matrículas van en la URL: con 500 ocupa unos 6 KB. */
+/** Las matrículas se incluyen en la URL. Con 500, esta ocupa unos 6 KB. */
 const PLATES_PER_QUERY = 500;
 
 type Row = Partial<Record<string, string>>;
@@ -29,11 +29,11 @@ function toVehicle(vehicle: Row, fuel: Row = {}): Vehicle {
     displacementCc: number(vehicle.cilinderinhoud),
     cylinders: number(vehicle.aantal_cilinders),
     weightKg: number(vehicle.massa_rijklaar),
-    // El registro la da en centímetros.
+    // El registro ofrece esta medida en centímetros.
     wheelbaseMm: number(vehicle.wielbasis) * 10,
     topSpeedKmh: number(vehicle.maximale_constructiesnelheid),
     priceEur: number(vehicle.catalogusprijs),
-    // De las eléctricas solo da la potencia continua, que no es la máxima.
+    // De las eléctricas solo ofrece la potencia continua, que no es la máxima.
     powerKw: number(fuel.nettomaximumvermogen),
     consumptionL100Km: number(fuel.brandstofverbruik_gecombineerd),
     ...(isElectric(fuel) && {
@@ -54,7 +54,7 @@ function fetchFuels(plates: string[]): Promise<Row[]> {
   });
 }
 
-/** Motos cuya primera matriculación, en cualquier país, fue ese año. */
+/** Motos cuya primera matriculación, en cualquier país, se produjo ese año. */
 export async function fetchYear(year: number): Promise<Vehicle[]> {
   const vehicles = await query(VEHICLES, {
     select:
@@ -71,12 +71,12 @@ export async function fetchYear(year: number): Promise<Vehicle[]> {
       .slice(i, i + PLATES_PER_QUERY)
       .map((vehicle) => vehicle.kenteken ?? '');
     for (const fuel of await fetchFuels(plates)) {
-      // Un híbrido tiene dos filas, y no es una eléctrica.
+      // Un híbrido tiene dos filas y no es una moto eléctrica.
       if (isElectric(fuel) && fuels.has(fuel.kenteken)) continue;
       fuels.set(fuel.kenteken, fuel);
     }
   }
-  // Sin ninguna, falla la tabla: guardar el año borraría los datos que ya había.
+  // Si no hay ninguna fila, la tabla ha fallado. Guardar el año borraría los datos existentes.
   if (vehicles.length && !fuels.size)
     throw new Error(`RDW no da datos de motor de ${year}`);
   return vehicles.map((row) => toVehicle(row, fuels.get(row.kenteken)));

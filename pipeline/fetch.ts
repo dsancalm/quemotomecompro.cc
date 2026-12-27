@@ -1,5 +1,5 @@
 /**
- * Actualiza `catalog/observations/` con lo publicado desde la última vez.
+ * Actualiza `catalog/observations/` con los datos publicados desde la última ejecución.
  *
  *   node pipeline/fetch.ts
  */
@@ -19,7 +19,7 @@ for (const update of sources)
   try {
     await update();
   } catch (error) {
-    // Se guarda lo que den las demás, y el fallo se nota al final.
+    // Se guardan los datos de las demás fuentes y el fallo se comunica al final.
     console.error(error);
     process.exitCode = 1;
   }

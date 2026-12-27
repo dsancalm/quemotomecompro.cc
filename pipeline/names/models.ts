@@ -9,9 +9,9 @@ import { scooters } from './scooters.ts';
 import { yamaha } from './yamaha.ts';
 
 /**
- * Qué nombre comercial y qué tipo de moto hay detrás de una denominación de
- * registro. `$1` copia el primer grupo; los años acotan un nombre que cambió, y
- * la cilindrada, uno que el registro da a varias motos.
+ * Nombre comercial y tipo de moto que corresponden a una denominación de registro.
+ * `$1` copia el primer grupo. Los años acotan un nombre que cambió y la cilindrada, uno
+ * que el registro asigna a varias motos.
  */
 export type ModelRule = [
   pattern: RegExp,
@@ -20,7 +20,7 @@ export type ModelRule = [
   years?: [from: number, to: number] | undefined,
   displacementCc?: [from: number, to: number],
 ];
-/** Por marca. Gana la primera regla que coincide: las concretas van antes. */
+/** Reglas por marca. Se aplica la primera que coincide, por lo que las más concretas van antes. */
 export type ModelRules = Record<string, ModelRule[]>;
 
 const RULES: ModelRules = {
@@ -35,14 +35,14 @@ const RULES: ModelRules = {
 interface ModelName {
   name: string;
   category?: Category;
-  /** Reconocido por una regla y no solo limpiado. */
+  /** Indica si el nombre lo ha reconocido una regla o solo se ha limpiado. */
   known: boolean;
 }
 
 const VARIANTS =
   /\b(ABS|CBS|A2|EURO ?\d|E[3-6]|\d+ ?KW|LIMITED VERSION|DE LIMITACION)\b/g;
 
-/** La denominación sin la marca repetida delante y con un solo espacio entre palabras. */
+/** Denominación sin la marca repetida al principio y con un solo espacio entre palabras. */
 export function withoutBrand(brand: string, raw: string): string {
   const text = raw
     .replace(/["'´`*]/g, '')
@@ -88,5 +88,5 @@ export function resolveModel(
 export const modelKey = (brand: string, name: string) =>
   `${squash(brand)}/${squash(name)}`;
 
-/** «PCX125» y «Vespa GTS 300» son de las familias PCX y Vespa GTS. */
+/** «PCX125» y «Vespa GTS 300» pertenecen a las familias PCX y Vespa GTS. */
 export const familyName = (name: string) => name.replace(/\s*\d{2,4}i?$/, '');

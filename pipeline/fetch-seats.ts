@@ -1,7 +1,7 @@
 /**
- * Busca en Motofichas la altura del asiento de las motos más matriculadas que no
- * la tienen en ninguna fuente abierta. Su aviso legal permite la reproducción
- * parcial si se cita con un enlace: se toma ese único dato, y no se repite.
+ * Busca en Motofichas la altura del asiento de las motos más matriculadas que no la
+ * tienen en ninguna fuente abierta. Su aviso legal permite la reproducción parcial si
+ * se cita con un enlace, por lo que solo se toma ese dato y no se repite la consulta.
  *
  *   node pipeline/fetch-seats.ts
  */

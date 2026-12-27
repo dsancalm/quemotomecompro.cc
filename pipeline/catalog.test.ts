@@ -101,7 +101,8 @@ describe('keepPublished', () => {
     expect(keepPublished([recent], [late, early])).toEqual([recent]);
   });
 
-  // Sin esto, unir dos generaciones dejaba la portada sin su moto y paraba la actualización.
+  // Sin esta comprobación, unir dos generaciones dejaba la portada sin su moto y detenía la
+  // actualización.
   it('al unir dos generaciones queda la dirección que la web cita a mano', () => {
     const [early, late] = [
       { ...recent, yearTo: 2016 },

@@ -17,10 +17,12 @@ export default defineConfig({
   ],
   webServer: {
     command: 'npm run build && npm run preview',
-    // Con agentes de IA, Astro deja la vista previa en segundo plano y sale.
+    // Cuando se ejecuta desde un agente de IA, Astro deja la vista previa en segundo plano y
+    // termina.
     env: { ASTRO_PREVIEW_BACKGROUND: '1' },
     url: baseURL,
-    // Compila miles de fichas: en CI puede pasar del minuto que Playwright espera si no se dice nada.
+    // La compilación genera miles de fichas. En CI puede superar el minuto que Playwright espera
+    // por defecto.
     timeout: 180_000,
     reuseExistingServer: !process.env.CI,
   },

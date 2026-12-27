@@ -1,4 +1,4 @@
-// Uso: npm run notices. Recibe por la entrada el JSON de license-checker.
+// Uso: npm run notices. Recibe por la entrada estándar el JSON de license-checker.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { json } from 'node:stream/consumers';
 

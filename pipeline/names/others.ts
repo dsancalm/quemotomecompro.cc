@@ -89,7 +89,7 @@ export const others: ModelRules = {
   ],
   Benelli: [
     [/^TRK ?502 ?X/, 'TRK 502 X', 'adventure'],
-    // Una homologación común a los dos: no dice cuál es.
+    // Es una homologación común a los dos y no indica de cuál se trata.
     [/^TRK ?502/, 'TRK 502', 'adventure'],
     [/^TRK ?702 ?X/, 'TRK 702 X', 'adventure'],
     [/^TRK ?902 ?X/, 'TRK 902 Xplorer', 'adventure'],
@@ -220,7 +220,7 @@ export const others: ModelRules = {
     [/^ALPHA/, 'Alpha 125', 'scooter'],
     [/^LEGRAND/, 'Legrand 125', 'scooter'],
     [/^ADV (125|530)/, 'ADV $1', 'adventure'],
-    // El ADV 125 matriculado es la trail; estos códigos son los escúteres.
+    // El ADV 125 matriculado es la trail. Estos códigos corresponden a los escúteres.
     [/^TY125T-26F/, 'ADV Xtreme 125', 'scooter'],
     [/^TY125T-26G/, 'ADV Pro 125', 'scooter'],
     [/^TY125T-58E/, 'T-Rox 125', 'scooter'],
@@ -521,7 +521,7 @@ export const others: ModelRules = {
     [/FLHS\b/, 'Electra Glide Sport', 'touring'],
     [/FLHTI?\b|ELECTRA GLIDE STANDARD/, 'Electra Glide Standard', 'touring'],
     [/ELECTRA ?GLIDE/, 'Electra Glide', 'touring'],
-    // Códigos y nombres de familia: no dicen la versión.
+    // Son códigos y nombres de familia que no indican la versión.
     [/^(?:FL ?1|FLT(?: ?1450)?)$/, 'Touring', 'touring'],
     [/^(?:FD ?1|DYNA)$/, 'Dyna', 'custom'],
     [/^(?:FS\W?2|SOFTAIL)$/, 'Softail', 'custom'],
@@ -533,7 +533,7 @@ export const others: ModelRules = {
     [/FXDL|FXRS|FXLR|LOW ?RIDER/, 'Low Rider', 'custom'],
     [/STURGIS/, 'Dyna Sturgis', 'custom'],
     [/DAYTONA/, 'Dyna Daytona', 'custom'],
-    // Con el motor de 107 pulgadas es la normal.
+    // Con el motor de 107 pulgadas se trata de la versión normal.
     [/FXBBS/, 'Street Bob', 'custom', undefined, [1690, 1760]],
     [/STREET BOB 114|FXBBS/, 'Street Bob 114', 'custom'],
     [/FXDB|FXBB|STREET[- ]?BOB/, 'Street Bob', 'custom'],
@@ -629,7 +629,7 @@ export const others: ModelRules = {
     [/^XB ?(9|12) ?S\b/, 'Lightning XB$1S', 'naked'],
     [/^XB ?(9|12) ?R\b/, 'Firebolt XB$1R', 'sport'],
     [/^FIREBOLT/, 'Firebolt', 'sport'],
-    // Tipo común a la Firebolt y la Lightning.
+    // Es el tipo común a la Firebolt y la Lightning.
     [/^XB ?1$/, 'Firebolt / Lightning XB', 'naked'],
     [/^1125 ?(CR|R)/, '1125$1', 'sport'],
     [/^M ?2/, 'M2 Cyclone', 'naked'],
@@ -691,7 +691,7 @@ export const others: ModelRules = {
     [/^S2 MULHOLLAND/, 'S2 Mulholland', 'naked'],
   ],
   Polaris: [
-    // Sin nombre, pero solo el Slingshot lleva el motor de 2.384 cc.
+    // No tiene nombre, pero solo el Slingshot lleva el motor de 2.384 cc.
     [/^-+$/, 'Slingshot', undefined, [2015, 2018]],
     [/^SPORTSMAN 570/, 'Sportsman 570'],
   ],

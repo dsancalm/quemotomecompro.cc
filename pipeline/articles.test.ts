@@ -119,12 +119,12 @@ describe('dataFor', () => {
   });
 
   it('de un artículo con un solo año solo hereda lo que no cambia', () => {
-    // La R6 de 1999 no dice qué asiento lleva la que se vendió hasta 2002.
+    // El artículo de la R6 de 1999 no indica qué asiento lleva la que se vendió hasta 2002.
     const presented = article({ yearFrom: 1998, yearTo: 1998 });
     expect(specsFrom(presented)).toEqual({ cooling: 'liquid' });
     const old = { ...presented, yearFrom: 1984, yearTo: 1984 };
     expect(specsFrom(old)).toEqual({ cooling: 'liquid' });
-    // La KTM 250 de 1984 era de aire y con otro motor.
+    // La KTM 250 de 1984 se refrigeraba por aire y tenía otro motor.
     expect(specsFrom({ ...old, displacementCc: 975 })).toBeUndefined();
   });
 

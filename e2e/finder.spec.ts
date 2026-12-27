@@ -117,7 +117,8 @@ test('lo que se pulsa mientras las fotos viajan no se pierde', async ({
   await expect(page.getByRole('radio', { name: 'Peso' })).toBeChecked();
 });
 
-// La comparativa es más corta: sin guardarlo, se perdería el punto de lectura.
+// La comparativa es más corta que la lista. Si no se guardara la posición, se perdería el punto de
+// lectura.
 for (const path of ['./', './?q=naked'])
   test(`Atrás desde la comparativa de la barra vuelve a donde se leía en ${path}`, async ({
     page,
@@ -133,7 +134,7 @@ for (const path of ['./', './?q=naked'])
     await page.getByRole('link', { name: 'Comparar 2' }).click();
     await expect(page.locator('.versus')).toBeVisible();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
-    // Mientras se va, la comparativa no salta a la altura de la página que vuelve.
+    // Mientras la comparativa desaparece, no debe saltar a la altura de la página que vuelve.
     const leaving = page.evaluate(
       () =>
         new Promise((resolve) =>
@@ -164,7 +165,8 @@ for (const [name, query, content] of [
       () => document.documentElement.scrollWidth - innerWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    // La comparativa recorta lo que se sale: no se vería en el ancho de la página.
+    // La comparativa recorta lo que sobresale, por lo que el desbordamiento no se detecta en el
+    // ancho de la página.
     const cut = await page
       .locator('.versus :not(.sheet, .sheet *, .tile *)')
       .evaluateAll((parts) =>
@@ -175,7 +177,7 @@ for (const [name, query, content] of [
     expect(cut).toEqual([]);
   });
 
-// Con la tabla más ancha que el móvil, la moto que falta no se ve ni se echa de menos.
+// Cuando la tabla es más ancha que el móvil, no se aprecia que falta una moto.
 test('en el móvil caben las cuatro motos y sus nombres no se pierden al bajar', async ({
   page,
 }) => {
@@ -187,7 +189,7 @@ test('en el móvil caben las cuatro motos y sus nombres no se pierden al bajar',
     .scrollIntoViewIfNeeded();
   const names = table.getByRole('columnheader');
   await expect(names).toHaveCount(4);
-  // Pegado arriba, el navegador puede redondear una fracción de píxel.
+  // Al quedar fijado arriba, el navegador puede redondear una fracción de píxel.
   for (const name of await names.all())
     await expect(name).toBeInViewport({ ratio: 0.98 });
 });
@@ -266,7 +268,7 @@ test('en un ordenador caben todos los tipos de una marca grande', async ({
 }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto('./marcas/honda/');
-  // Sin barra de desplazamiento, con el ratón no se llegaría a los que faltan.
+  // Sin barra de desplazamiento, con el ratón no se podrían alcanzar los que no caben.
   expect(
     await page
       .locator('.tabs ul')

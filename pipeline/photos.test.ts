@@ -199,7 +199,7 @@ describe('findPhotos', () => {
       'honda-aaa.webp',
       'honda-aaa-2018.webp',
     ]);
-    // Una búsqueda y dos descargas: la primera es también la del modelo.
+    // Son una búsqueda y dos descargas, porque la primera foto es también la del modelo.
     expect(fetch).toHaveBeenCalledTimes(3);
   });
 

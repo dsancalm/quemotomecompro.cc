@@ -177,7 +177,7 @@ export const kawasakiSuzuki: ModelRules = {
     [/^(?:AV\d? )?SV ?(650|1000) ?S/, 'SV$1S', 'sport'],
     [/^(?:AV\d? )?SV ?(650|1000)/, 'SV$1', 'naked'],
     [/^AV$|^WVBY/, 'SV650', 'naked'],
-    // El registro neerlandés dejó sin denominación a parte de las SV650 de 56 kW.
+    // El registro neerlandés dejó sin denominación una parte de las SV650 de 56 kW.
     [/^N\/A$/, 'SV650', 'naked', [2016, 2021]],
     [/^WVBX/, 'SV1000', 'naked'],
     [/^SFV ?650/, 'SFV650 Gladius', 'naked'],

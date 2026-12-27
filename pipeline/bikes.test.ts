@@ -72,14 +72,15 @@ describe('toBikes', () => {
     expect(toBikes({ dgt: rows, rdw: [] }, [])).toEqual([]);
   });
 
-  // Dos altas pueden ser una errata; con tres, un modelo raro ya cuenta.
+  // Dos matriculaciones pueden deberse a una errata. A partir de tres se acepta el modelo, aunque
+  // sea raro.
   it('de un modelo conocido pide al menos tres matriculaciones', () => {
     const count = (units: number) =>
       toBikes({ dgt: [row({ units })], rdw: [] }, []).length;
     expect([count(2), count(3)]).toEqual([0, 1]);
   });
 
-  // Hasta 2004, el registro neerlandés mezcla el peso en seco con el lleno.
+  // Hasta 2004, el registro neerlandés mezcla el peso en seco con el peso en orden de marcha.
   it('en las antiguas, el peso de Wikipedia manda sobre el del registro', () => {
     const weightIn = (year: number) =>
       toBikes({ dgt: [], rdw: [row({ year, weightKg: 200 })] }, [
@@ -322,11 +323,11 @@ describe('toBikes', () => {
       toBikes({ dgt: [row()], rdw: [] }, articles)[0]?.specs.tankL;
     const two = [inLanguage('en', 17), inLanguage('de', 15)];
     expect(tankOf(two)).toBeUndefined();
-    // La ER-5 cambió de asiento, y dos artículos solo daban el de la primera.
+    // La ER-5 cambió de asiento y dos de los artículos solo recogían la altura del primero.
     expect(tankOf([...two, inLanguage('fr', 15)])).toBeUndefined();
-    // El redondeo no es una contradicción.
+    // Una diferencia por redondeo no es una contradicción.
     expect(tankOf([inLanguage('en', 17), inLanguage('de', 16.8)])).toBe(17);
-    // La de Japón solo cuenta si las demás callan.
+    // El dato japonés solo se usa si las demás fuentes no lo incluyen.
     expect(tankOf([inLanguage('en', 17), inLanguage('ja', 15)])).toBe(17);
     expect(tankOf([...two, inLanguage('ja', 15)])).toBeUndefined();
     expect(tankOf([inLanguage('ja', 15)])).toBe(15);
@@ -382,7 +383,7 @@ describe('toBikes', () => {
         karizma('Hero Honda Karizma ZMR'),
       ]),
     ).toHaveLength(1);
-    // Con la cilindrada sola no se sabe si son la misma.
+    // La cilindrada por sí sola no permite saber si se trata de la misma moto.
     const unknown = (title: string) => ({ ...karizma(title), specs: {} });
     expect(
       toBikes(none, [unknown('Hero Alpha'), unknown('Hero Beta')]),
