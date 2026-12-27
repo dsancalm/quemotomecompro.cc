@@ -577,6 +577,30 @@ describe('comparar', () => {
     ]);
   });
 
+  it('el nombre y su código juntos son una sola moto', () => {
+    const catalog = [
+      like('Honda', 'Super Cub 125'),
+      like('Wottan', 'Civis-C 125'),
+      like('Honda', 'Forza 125'),
+      like('Honda', 'Forza 350'),
+      like('Kawasaki', 'Vulcan S'),
+      like('Kawasaki', 'VN900'),
+      ...testBikes,
+    ];
+    expect(modelsFor('super cub c125 vs z900', catalog)).toEqual([
+      'Super Cub 125',
+      'Z900',
+    ]);
+    expect(modelsFor('forza nss350 vs z900', catalog)).toEqual([
+      'Forza 350',
+      'Z900',
+    ]);
+    expect(modelsFor('vulcan vn900 vs z900', catalog)).toEqual([
+      'VN900',
+      'Z900',
+    ]);
+  });
+
   it('la que se entrega a cambio solo se compara si no hay otras dos', () => {
     expect(compared('cambio mi mt07 por una z900 o una cb650r')).toEqual([
       'Z900',
@@ -592,6 +616,19 @@ describe('comparar', () => {
     expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
       /^La que más pesa es la Z900, con \d+ kg\.$/,
     );
+    expect(
+      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[1],
+    ).toMatch(/^La que más pesa es la Z900/);
+  });
+
+  it('si pesan casi lo mismo, lo dice con las cifras', () => {
+    const catalog = [
+      like('Yamaha', 'AAA', { specs: { weightKg: 183 } }),
+      like('Kawasaki', 'BBB', { specs: { weightKg: 188 } }),
+    ];
+    expect(
+      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[1],
+    ).toBe('Pesan casi lo mismo: 183 kg la AAA y 188 kg la BBB.');
   });
 
   it.each([

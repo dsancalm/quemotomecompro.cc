@@ -61,6 +61,10 @@ const withoutNicknames = (text: string) =>
     )
     .replace(/\bfuera del asfalto\b/g, 'por campo')
     .replace(/\bbara ta\b/g, 'barata')
+    .replace(
+      /\bcual (?:(?:de (?:las|estas) )?(?:dos|tres|cuatro) )?es (?:la )?(?:moto )?(?:que )?mas pesada\b(?: de (?:las|estas) (?:dos|tres|cuatro)\b)?/g,
+      'cual pesa mas',
+    )
     .replace(/\bdl\b(?! ?\d)/g, 'del')
     .replace(/\basta(?= \d)/g, 'hasta')
     .replace(/\b([1-9])oo\b/g, '$100')
@@ -126,18 +130,34 @@ const withoutNicknames = (text: string) =>
       '',
     )
     .replace(/\b(sprint|primavera) s ?(?=\d{3}\b)/g, '$1 ')
-    .replace(/\b(?:bandit )?gsf ?(\d+)( ?s\b)?(?: bandit\b)?/g, 'bandit $1$2')
-    .replace(/\btuono factory\b/g, 'tuono v4 factory')
-    .replace(/\b(?:fireblade (?=cbr)|gold ?wing (?=gl ?1800b))/g, '')
+    .replace(
+      /\b(?:bandit )?gsf ?(\d+)(?![\df])( ?s\b)?(?: bandit\b)?/g,
+      'bandit $1$2',
+    )
+    .replace(/\btuono factory(?: v4)?\b/g, 'tuono v4 factory')
+    // El nombre y, además, su código: "Fireblade CBR", "Vulcan VN900", "Forza NSS350".
+    .replace(
+      /\b(?:fireblade (?=cbr)|gold ?wing (?=gl ?1800b)|vulcan (?=vn ?\d))/g,
+      '',
+    )
+    .replace(/\b(cub|dax) (?:c|st) ?(?=125\b)/g, '$1 ')
+    .replace(
+      /\b(forza|xmax|tmax|burgman) (?:nss|yp|xp|uh|an) ?(?=\d{3}\b)/g,
+      '$1 ',
+    )
+    .replace(
+      /(?<=^|[,.;|] ?|\b(?:vs|contra|o|u) (?:la |una )?)883\b(?! ?(?:cc|kg|€|euros?))/g,
+      'harley 883',
+    )
     .replace(/\bzx[ -]?4 ?rr\b/g, 'zx-4r')
     .replace(/\btriumf\b/g, 'triumph')
-    .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
+    .replace(/\bmulti(?= ?(?:v ?\d|(?:950|1[012]\d0)\b))/g, 'multistrada')
     .replace(/\bsas\b/g, 'super adventure s')
     .replace(/(?<=\bv-?strom \d+) dl\b/g, '')
     // La ADV350 de Honda sí se llama así.
     .replace(/(?<=\b(?:ktm|gs|\d{3,4}) ?)adv\b/g, 'adventure')
-    .replace(/(?<=\bfazer(?: 600)?) s2\b/g, '')
-    .replace(/\bfazer(?: 600)?(?= fz6\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
+    .replace(/(?<=\b(?:fazer(?: 600)?|fz6)) s2\b/g, '')
+    .replace(/\bfazer(?: 600)?(?= fz[168]\b)|(?<=\bfz6 )600 (?=fazer)/g, '')
     .replace(/\b(?:v-?strom )?dl ?(?=\d)/g, 'v-strom ')
     .replace(/\b(525|625|900) ?dsx\b/g, 'ds$1x');
 

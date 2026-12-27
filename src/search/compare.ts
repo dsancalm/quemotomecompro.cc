@@ -142,9 +142,7 @@ export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
 /** "¿Cuál pesa más?": las cifras solo destacan a la que menos. */
 export function answerMost(text: string, bikes: IndexedBike[]): string[] {
   const [, verb] =
-    /\b(?:cual|moto).* (?:que mas (?=[pgc])|es mas )(pesa(?=da)?|gasta|consume)/.exec(
-      text,
-    ) ?? [];
+    /\b(?:cual|moto).* que mas (pesa|gasta|consume)/.exec(text) ?? [];
   if (!verb) return [];
   const isWeight = verb === 'pesa';
   const metric: Figure = {
@@ -152,12 +150,18 @@ export function answerMost(text: string, bikes: IndexedBike[]): string[] {
     higherIsBetter: true,
   };
   const does = isWeight ? 'pesa' : 'gasta';
+  const names = shortNames(bikes);
+  if (bikes.some(({ fuel }) => isInapplicable(metric.spec, fuel))) return [];
   if (bikes.some(({ specs }) => specs[metric.spec] === undefined))
     return [`No puedo decirte cuál ${does} más: me falta el dato de alguna.`];
   const [index, ...others] = winners(metric, bikes);
-  if (index === undefined || others.length) return [];
+  if (index === undefined)
+    return [
+      `${isWeight ? 'Pesan' : 'Gastan'} casi lo mismo: ${joinList(bikes.map((bike, position) => `${textOf(metric, bike)} ${names[position]}`))}.`,
+    ];
+  if (others.length) return [];
   return [
-    `La que más ${does} es ${shortNames(bikes)[index]}, con ${textOf(metric, bikes[index])}.`,
+    `La que más ${does} es ${names[index]}, con ${textOf(metric, bikes[index])}.`,
   ];
 }
 
