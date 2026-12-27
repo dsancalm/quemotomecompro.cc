@@ -36,8 +36,8 @@ function readHeight(reader: Reader): number | undefined {
 }
 
 /**
- * Asiento al que se llega bien, en milímetros. Regla orientativa propia: la
- * entrepierna ronda el 47 % de la estatura y la bota suma unos 3 cm.
+ * Altura del asiento a la que se llega bien, en milímetros. Es una regla orientativa
+ * propia: la entrepierna ronda el 47 % de la estatura y la bota añade unos 3 cm.
  */
 const reachableSeat = (heightCm: number) =>
   Math.round((heightCm * 4.7 + 30) / 5) * 5;
@@ -48,7 +48,10 @@ const lightweight = (weight: number) =>
 const forTallRider = (label: string) =>
   prefer('seatHeightMm', 880, 780, label, 3);
 
-/** De dos estaturas cuenta la de quien habla; si no se sabe o la llevan los dos, la más baja. */
+/**
+ * Si se indican dos estaturas, se usa la de quien escribe. Si no se sabe cuál es, o si conducen los
+ * dos, se usa la más baja.
+ */
 function readHeights(
   reader: Reader,
 ): [height: number | undefined, which?: string] {
@@ -82,7 +85,8 @@ export function readRider(reader: Reader): Criterion[] {
   const isTall = reader.takeWish(TALL) === 'wanted';
   if (height) {
     const label = `Estatura de ${(height / 100).toFixed(2).replace('.', ',')} m${which}`;
-    // A partir de aquí se llega a casi cualquier moto: importa más ir holgado.
+    // A partir de esta estatura se llega al suelo en casi cualquier moto y resulta más importante
+    // el espacio.
     if (height >= 180) return [forTallRider(`${label}: asiento alto`)];
     const seat = reachableSeat(height);
     return [

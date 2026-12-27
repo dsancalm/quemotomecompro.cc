@@ -54,7 +54,7 @@ const faces = indexed
 </Base>
 
 <script>
-  /** Sin acentos, espacios ni guiones: «harley davidson» es Harley-Davidson. */
+  /** Ignora acentos, espacios y guiones: «harley davidson» encuentra Harley-Davidson. */
   const plain = (text: string | null | undefined) =>
     (text ?? '').normalize('NFD').replace(/[^\p{L}\d]/gu, '').toLowerCase();
   const input = document.querySelector<HTMLInputElement>('#filter');
@@ -70,10 +70,10 @@ const faces = indexed
     if (none)
       none.textContent = brands.some(({ hidden }) => !hidden)
         ? ''
-        : `No hay ninguna marca con «${input?.value.trim()}».`;
+        : `Ninguna marca coincide con «${input?.value.trim()}».`;
   }
   input?.addEventListener('input', filter);
-  // Al volver atrás, el navegador recupera lo escrito.
+  // Al volver atrás, el navegador recupera el texto escrito.
   addEventListener('pageshow', filter);
 </script>
 

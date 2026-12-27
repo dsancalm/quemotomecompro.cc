@@ -31,7 +31,7 @@ describe('cuando se pregunta un dato de una moto', () => {
 
   it('si no está en el catálogo, lo dice', () => {
     expect(ask('consumo tenere 700').summary[0]).toBe(
-      'No tengo «Consumo» de la Yamaha Ténéré 700 (2019-2026).',
+      'La ficha de la Yamaha Ténéré 700 (2019-2026) no incluye el dato «Consumo».',
     );
   });
 

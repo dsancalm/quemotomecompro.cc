@@ -1,7 +1,7 @@
 import { getJson } from '../http.ts';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
-/** Uno de los anchos que Wikimedia ya tiene generados y sirve desde caché. */
+/** Es uno de los anchos que Wikimedia ya tiene generados y sirve desde la caché. */
 const WIDTH = 960;
 const MIN_WIDTH = 800;
 
@@ -15,7 +15,7 @@ export interface CommonsImage {
 
 interface Page {
   title: string;
-  /** Puesto en los resultados de la búsqueda. */
+  /** Posición en los resultados de la búsqueda. */
   index?: number;
   imageinfo?: {
     thumburl: string;
@@ -41,7 +41,7 @@ async function query(params: Record<string, string>) {
   return reply.query ?? { pages: [] };
 }
 
-/** Código, al estilo SPDX, de las licencias que dejan publicar y adaptar la foto. */
+/** Códigos, al estilo SPDX, de las licencias que permiten publicar y adaptar la foto. */
 export function toSpdx(name: string): string | undefined {
   if (/^public domain$/i.test(name)) return 'PDM-1.0';
   if (/^cc0( 1\.0)?$/i.test(name)) return 'CC0-1.0';
@@ -63,7 +63,7 @@ const stripHtml = (html: string) =>
     .replace(/&nbsp;|\s+/g, ' ')
     .trim();
 
-/** «Ana <ana@x.es>» es Ana: el correo no hace falta para atribuir. */
+/** «Ana <ana@x.es>» se reduce a «Ana», porque el correo no es necesario para la atribución. */
 function toAuthor(html: string): string {
   const text = stripHtml(html);
   const assumed = text.match(/^No machine-readable author.*?\. (.+) assumed/);
@@ -83,7 +83,7 @@ export function toImage(page: Page): CommonsImage | undefined {
   const author = toAuthor(info.extmetadata.Artist?.value ?? '');
   if (/personality/i.test(info.extmetadata.Restrictions?.value ?? ''))
     return undefined;
-  // Sin autor no se puede cumplir la atribución de CC BY.
+  // Sin el autor no se puede cumplir la atribución que exige CC BY.
   if (!license || !author || author.length > 200) return undefined;
   return {
     title: page.title.replace(/^File:|\.\w+$/g, ''),
@@ -101,7 +101,7 @@ const IMAGE_INFO = {
   iiurlwidth: String(WIDTH),
 };
 
-/** Fotos cuyo título contiene todas las palabras, las más relevantes primero. */
+/** Devuelve las fotos cuyo título contiene todas las palabras, ordenadas por relevancia. */
 export async function searchImages(name: string): Promise<CommonsImage[]> {
   const words = name.split(/[^\p{L}\p{N}.-]+/u).filter(Boolean);
   const { pages } = await query({

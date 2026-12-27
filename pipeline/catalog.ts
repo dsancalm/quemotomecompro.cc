@@ -14,7 +14,10 @@ const isSameBike = (a: Bike, b: Bike) =>
   a.yearTo >= b.yearFrom &&
   sameEngine(a.specs.displacementCc, b.specs.displacementCc);
 
-/** Cuánto se aleja el motor, sin contar lo que baila entre dos años de registro. */
+/**
+ * Diferencia de cilindrada entre dos motos, sin contar la variación habitual entre dos años de
+ * registro.
+ */
 const engineGap = (a: Bike, b: Bike) => {
   const [x = 0, y = 0] = [a.specs.displacementCc, b.specs.displacementCc];
   const gap = Math.abs(x - y);
@@ -22,17 +25,20 @@ const engineGap = (a: Bike, b: Bike) => {
 };
 
 interface Options {
-  /** Retira las motos que ya no salen en ninguna fuente. */
+  /** Retira las motos que ya no aparecen en ninguna fuente. */
   allowRemovals?: boolean;
-  /** Direcciones que la web cita a mano: al unir dos generaciones, queda la suya. */
+  /**
+   * Direcciones que la web cita a mano. Al unir dos generaciones se conserva la que figure aquí.
+   */
   pinned?: string[];
 }
 
 /**
- * Los datos nuevos pueden mover el primer año de una generación, unir dos o
- * quitar un artículo. Una moto publicada conserva su dirección: si es la misma,
- * se actualiza con su id de siempre; si ya no sale en ninguna fuente, se queda.
- * Solo se pierde la de una generación que los datos nuevos unen a otra.
+ * Los datos nuevos pueden cambiar el primer año de una generación, unir dos o
+ * eliminar un artículo. Una moto publicada conserva su dirección: si sigue siendo la
+ * misma, se actualiza con su id de siempre y, si ya no aparece en ninguna fuente, se
+ * mantiene. Solo se pierde la dirección de una generación que los datos nuevos unen
+ * a otra.
  */
 export function keepPublished(
   bikes: Bike[],
@@ -42,7 +48,7 @@ export function keepPublished(
   const current = Map.groupBy(bikes, ({ brand, model }) =>
     modelKey(brand, model),
   );
-  /** Una regla nueva pudo cambiar el nombre con el que se publicó. */
+  /** Es posible que una regla nueva haya cambiado el nombre con el que se publicó. */
   const keyOf = ({ brand, model, yearFrom }: Bike) => {
     const key = modelKey(brand, model);
     if (current.has(key)) return key;
@@ -53,7 +59,8 @@ export function keepPublished(
   const merged: string[] = [];
   const sameId = (old: Bike) => (bike: Bike) => bike.id === old.id;
   const isPinned = ({ id }: Bike) => pinned.includes(id);
-  // Primero las que no cambian: ninguna otra debe quedarse con su dirección.
+  // En primer lugar se tratan las motos que no cambian, para que ninguna otra se quede con su
+  // dirección.
   const turnOf = (old: Bike) => {
     if (current.get(keyOf(old))?.some(sameId(old))) return 0;
     return isPinned(old) ? 1 : 2;
@@ -63,7 +70,7 @@ export function keepPublished(
       isSameBike(old, bike),
     );
     const free = same.filter((bike) => !ids.has(bike));
-    // Si su generación se ha unido a otra que ya tiene dirección, gana la citada.
+    // Si su generación se ha unido a otra que ya tiene dirección, se conserva la que cita la web.
     const [heir] = (!free.length && isPinned(old) ? same : free).sort(
       (a, b) =>
         engineGap(old, a) - engineGap(old, b) ||
@@ -93,7 +100,10 @@ export function keepPublished(
   ]);
 }
 
-/** Un dato publicado no desaparece porque una fuente deje de darlo: se queda con lo que lo cita. */
+/**
+ * Un dato publicado no desaparece porque una fuente deje de ofrecerlo. Se conserva junto con la
+ * fuente que lo respalda.
+ */
 export function keepData(bike: Bike, old: Bike | undefined): Bike {
   if (!old) return bike;
   // Un dato antiguo puede contradecir a los nuevos.

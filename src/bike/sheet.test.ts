@@ -22,10 +22,10 @@ const bike: Bike = {
 };
 
 describe('ficha', () => {
-  // Un dato nuevo del esquema que nadie coloque se quedaría sin enseñar.
+  // Un dato nuevo del esquema que no se asigne a ningún apartado no se mostraría.
   it('coloca todos los datos del esquema', () => {
     const placed = GROUPS.flatMap(({ keys }) => keys);
-    // El precio va con los años.
+    // El precio se muestra junto a los años.
     expect([...placed, 'priceEur'].sort()).toEqual([...SPEC_KEYS].sort());
   });
 
@@ -38,7 +38,7 @@ describe('ficha', () => {
 
   it('dice qué moto es aunque no conste el tipo', () => {
     expect(describeBike(bike)).toBe(
-      'Naked de 689 cc, matriculada 34.787 veces en España y Países Bajos.',
+      'Naked de 689 cc, con 34.787 unidades matriculadas en España y Países Bajos.',
     );
     const { category: _, registrations: __, ...unknown } = bike;
     expect(describeBike({ ...unknown, fuel: 'electric', specs: {} })).toBe(
@@ -52,7 +52,7 @@ describe('ficha', () => {
     expect(
       explainYears({ ...bike, sources: [source('DGT, microdatos')] }),
     ).toContain('en diciembre de 2014');
-    // La de 2015 pudo matricularse antes de que empezaran los datos.
+    // La moto de 2015 pudo matricularse antes de que empezaran los datos.
     expect(
       explainYears({
         ...bike,
@@ -68,7 +68,7 @@ describe('ficha', () => {
       }),
     ).not.toContain('Los datos empiezan');
     expect(explainYears({ ...bike, sources: [source('Wikipedia (en)')] })).toBe(
-      'Años según Wikipedia, no según las matriculaciones.',
+      'Los años proceden de Wikipedia y no de los registros de matriculación.',
     );
   });
 });

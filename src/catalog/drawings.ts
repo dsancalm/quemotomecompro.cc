@@ -15,7 +15,7 @@ const DRAWINGS: Record<Category, string> = {
   supermoto: 'offroad',
 };
 
-/** Ruta de su foto o, si no tiene, de la silueta de su tipo. */
+/** Ruta de la foto de la moto o, si no la tiene, de la silueta de su tipo. */
 export const pictureOf = (
   bike: Pick<IndexedBike, 'category' | 'fuel' | 'photo'>,
 ) =>
@@ -28,7 +28,8 @@ export function drawingFor({
   category,
   fuel,
 }: Pick<Bike, 'category' | 'fuel'>): string {
-  // Con el tipo sin dato, dibujar uno sería inventarlo; salvo el scooter, todos llevan motor y escape.
+  // Si no se conoce el tipo, dibujar uno concreto sería inventarlo. Las eléctricas tampoco usan el
+  // de su tipo, porque todos los dibujos muestran el motor y el escape, salvo el del scooter.
   const isKnown = category && (fuel !== 'electric' || category === 'scooter');
   return `${isKnown ? DRAWINGS[category] : 'covered'}.svg`;
 }

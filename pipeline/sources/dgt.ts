@@ -5,7 +5,7 @@ import type { Vehicle } from '../observations.ts';
 const LIST =
   'https://www.dgt.es/menusecundario/dgt-en-cifras/matraba-listados/matriculaciones-automoviles-mensual.html';
 
-/** Posición y longitud de cada campo, del documento de interfaz MATRABA de la DGT. */
+/** Posición y longitud de cada campo, según el documento de interfaz MATRABA de la DGT. */
 const FIELDS = {
   brand: [17, 30],
   model: [47, 22],
@@ -27,7 +27,7 @@ const NEW = 'N';
 const ELECTRIC = '2';
 
 export interface Month {
-  /** «2026-12». */
+  /** Mes con el formato «2026-12». */
   name: string;
   year: number;
   url: string;
@@ -44,7 +44,7 @@ export async function listMonths(): Promise<Month[]> {
   }));
 }
 
-/** Un mes ocupa unos 60 MB; más de esto no es un fichero de la DGT. */
+/** Un mes ocupa unos 60 MB. Un fichero mayor que este límite no procede de la DGT. */
 const MAX_BYTES = 2 ** 30;
 
 /** Los ficheros de la DGT son un ZIP con una única entrada. */
@@ -75,11 +75,11 @@ export function parseVehicle(line: string, year: number): Vehicle | undefined {
     powerKw: number('power'),
     weightKg: number('weight'),
     wheelbaseMm: number('wheelbase'),
-    // Hasta 2016 la casilla traía a menudo otra cosa: 350 g/km en una de 125.
+    // Hasta 2016, esta casilla contenía a menudo otro dato, como 350 g/km en una moto de 125.
     ...(year > 2016 && { co2GKm: number('co2') }),
     ...(field('propulsion') === ELECTRIC && {
       electric: true,
-      // Dos decimales sin coma: «013300» son 133 km.
+      // El valor incluye dos decimales sin coma: «013300» son 133 km.
       rangeKm: number('range') / 100,
     }),
   };

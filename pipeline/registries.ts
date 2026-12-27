@@ -19,7 +19,9 @@ interface Options {
 const DGT_ATTEMPTS = 6;
 const DGT_PAUSE_MS = 10_000;
 
-/** La DGT responde 404 a ratos a un mes que sí existe, y enlaza alguno que no. */
+/**
+ * La DGT responde 404 de forma intermitente a meses que sí existen y enlaza alguno que no existe.
+ */
 async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[] | undefined> {
   for (let attempt = 1; attempt <= DGT_ATTEMPTS; attempt++) {
     try {
@@ -34,7 +36,7 @@ async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[] | undefined> {
   return undefined;
 }
 
-/** Si uno responde 404 o llega roto, sigue con los demás y avisa al final. */
+/** Si un fichero responde 404 o llega dañado, se continúa con los demás y se avisa al final. */
 async function updateEach<T>(
   items: T[],
   update: (item: T) => Promise<void>,
@@ -50,7 +52,7 @@ async function updateEach<T>(
   if (failures.length) throw new Error(failures.join('; '));
 }
 
-/** Los ficheros de un año entero llegan hasta aquí, y la DGT no daba estos meses. */
+/** Los ficheros de un año entero llegan hasta aquí. La DGT no ofrecía estos meses. */
 const LAST_YEARLY = '2026-11';
 const NOT_IN_YEARLY = ['2022-07', '2022-12', '2024-10'];
 
@@ -58,8 +60,8 @@ const savedUnits = (path: string) =>
   existsSync(path) ? totalUnits(fromTsv(readFileSync(path, 'utf8'))) : 0;
 
 /**
- * Guarda las matriculaciones ya agregadas y solo pide las que faltan. Para volver
- * a pedir un fichero, basta con borrarlo.
+ * Guarda las matriculaciones ya agregadas y solicita solo las que faltan. Para volver a
+ * solicitar un fichero, basta con borrarlo.
  */
 export async function updateRegistries({
   dir,
@@ -91,7 +93,7 @@ export async function updateRegistries({
     };
     await updateEach(await dgt.listMonths(), updateMonth, ({ name }) => name);
   };
-  // Un año está cerrado si se pidió al terminar, junto con el siguiente.
+  // Un año se considera cerrado si se solicitó una vez terminado, junto con el siguiente.
   const updateRdw = async () => {
     const pathOf = (year: number) => `${dir}/rdw/${year}.tsv`;
     mkdirSync(`${dir}/rdw`, { recursive: true });
@@ -108,7 +110,7 @@ export async function updateRegistries({
     };
     await updateEach(years, updateYear, (year) => year);
   };
-  // Que uno falle no deja al otro a medias.
+  // El fallo de un registro no impide guardar el otro.
   const results = await Promise.allSettled([updateDgt(), updateRdw()]);
   const errors = results.flatMap((result) =>
     result.status === 'rejected' ? [result.reason] : [],

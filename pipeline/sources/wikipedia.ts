@@ -4,7 +4,7 @@ import { brandInName } from '../names/brands.ts';
 import { LAST_YEAR } from '../observations.ts';
 import { infoboxes, measure, plainText, withPoint } from './wikitext.ts';
 
-/** Plantilla de ficha de moto de cada Wikipedia y nombre de sus parámetros. */
+/** Plantilla de la ficha de moto de cada Wikipedia y nombre de sus parámetros. */
 const EDITIONS = {
   en: {
     template: 'Template:Infobox motorcycle',
@@ -71,7 +71,7 @@ const EDITIONS = {
 type Language = keyof typeof EDITIONS;
 type Field = Exclude<keyof (typeof EDITIONS)['en'], 'template'>;
 
-/** Lo que aporta una ficha de moto de Wikipedia. */
+/** Datos que aporta una ficha de moto de Wikipedia. */
 export interface Article {
   language: Language;
   title: string;
@@ -132,13 +132,15 @@ const FINAL_DRIVE: [RegExp, NonNullable<Specs['finalDrive']>][] = [
 const ELECTRIC =
   /electric (hub )?motor|hub motor|\bBLDC\b|brushless|permanent[- ]magnet|\bPMSM\b|induction motor|elektromotor|moteur électrique|motor eléctrico|電動機/i;
 
-/** Solo si el texto apunta a una opción: varias son versiones distintas. */
+/**
+ * Se acepta solo si el texto apunta a una opción, porque varias corresponden a versiones distintas.
+ */
 function only<T>(text: string, options: [RegExp, T][]): T | undefined {
   const found = options.filter(([pattern]) => pattern.test(text));
   return found.length === 1 ? found[0]?.[1] : undefined;
 }
 
-/** «Aire (2004-2012), líquida (desde 2013)» no dice cuál lleva cada una. */
+/** «Aire (2004-2012), líquida (desde 2013)» no indica cuál lleva cada moto. */
 function cooling(engine: string): Specs['cooling'] {
   const found = first(engine, COOLING);
   const others = COOLING.slice(1).some(([pattern]) => pattern.test(engine));
@@ -149,7 +151,7 @@ function first<T>(text: string, options: [RegExp, T][]): T | undefined {
   return options.find(([pattern]) => pattern.test(text))?.[1];
 }
 
-/** «1994–2003 VT250C» y «Second Generation WR426F» nombran la moto con su época. */
+/** «1994–2003 VT250C» y «Second Generation WR426F» nombran la moto junto con su época. */
 const PERIOD =
   /^((19|20)\d\d(\s*[-–—]\s*((19|20)?\d\d|present))?|\w+ generation)\s*|[-\s]*\w+ generation$|\s*\([^)]*\)$/gi;
 
@@ -193,13 +195,13 @@ const JAPANESE_BRANDS: Record<string, string> = {
   ヤマハ: 'Yamaha',
 };
 
-/** «ホンダ・PCX» es la PCX. Un nombre en japonés no se puede casar con los registros. */
+/** «ホンダ・PCX» es la PCX. Un nombre en japonés no se puede relacionar con los registros. */
 const latinOnly = (names: string[]) =>
   names
     .map((name) => name.replace(/^[ァ-ヶー]+・/, ''))
     .filter((name) => name && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(name));
 
-/** El primer párrafo da el nombre en alfabeto latino: «'''フォルツァ'''（''Forza''）». */
+/** El primer párrafo ofrece el nombre en alfabeto latino: «'''フォルツァ'''（''Forza''）». */
 function latinName(wikitext: string, language: Language): string[] {
   if (language !== 'ja') return [];
   const [, name = '', original = ''] =
@@ -208,10 +210,10 @@ function latinName(wikitext: string, language: Language): string[] {
   return [plainText(name), plainText(visible)];
 }
 
-/** Motos de competición, prototipos y lo que no es una moto. */
+/** Motos de competición, prototipos y artículos que no tratan de una moto. */
 const NOT_ON_SALE =
   /^(?!sport)(.*\b)?(motogp|grands? prix|rac(e|ing)|watercraft|atv|prototype|concept)\b/i;
-/** Los mismos casos cuando la ficha no trae la clase, y artículos sobre familias o empresas. */
+/** Los mismos casos cuando la ficha no indica la clase, y artículos sobre familias o empresas. */
 const EXCLUDED =
   /\b(NSR500V?|RS125R|RS250R|NSF250R|RC(\d+V|V1000R)|RGV500|YZR\d+|YZE \d+|LC4 660R|450 Rally|MuZ 500|Concept|engine|Znen|parallel-twin|standard and sport motorcycles|Piaggio Vespa LX|LiveWire \(motorcycle\))$|\bConcept\b/i;
 
@@ -234,7 +236,8 @@ export function toArticles(
     const engine = plainText(field('engine'));
     const drive = plainText(field('drive'));
     const [yearFrom, lastYear] = years(field('production'));
-    // La ficha alemana deja vacío el año final mientras se fabrica; en una antigua es un olvido.
+    // La ficha alemana deja vacío el año final mientras la moto se fabrica. En una moto antigua se
+    // debe a un olvido.
     const isCurrent =
       language === 'de' &&
       !box.get('produktion bis')?.trim() &&
@@ -251,7 +254,7 @@ export function toArticles(
         .map(plainText)
         .filter(Boolean),
     );
-    // Con varias fichas, el título y las redirecciones no dicen de cuál son.
+    // Cuando hay varias fichas, el título y las redirecciones no indican a cuál corresponden.
     const shared = boxes.length === 1 || !names.length;
     const all = shared
       ? [title, ...names, ...latinName(wikitext, language)]
@@ -294,7 +297,7 @@ interface Reply {
   query?: { pages: Page[] };
 }
 
-/** Una respuesta puede traer la página a medias. */
+/** Una respuesta puede incluir la página incompleta. */
 async function fetchEdition(language: Language): Promise<Article[]> {
   const pages = new Map<string, { redirects: string[]; text: string }>();
   let next: Record<string, string> | undefined = {};

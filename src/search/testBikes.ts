@@ -1,6 +1,6 @@
 import type { Category, IndexedBike, Specs } from '~/catalog/schema';
 
-/** Datos de prueba: aproximados, solo para los tests del buscador. */
+/** Datos de prueba aproximados, solo para los tests del buscador. */
 const bike = (
   brand: string,
   model: string,

@@ -7,7 +7,7 @@ const YEAR = new Date().getFullYear();
 
 const criteriaFor = (query: string) => recommend(query).criteria.toSorted();
 
-/** Cada frase pide lo mismo que la primera de su fila. */
+/** Todas las frases de una fila piden lo mismo que la primera. */
 const same = (groups: [string, ...string[]][]) =>
   groups.flatMap(([simplest, ...others]) =>
     others.map((phrase): [string, string] => [phrase, simplest]),
@@ -338,7 +338,7 @@ describe('se mide con la moto que se cita', () => {
   it.each(
     same([
       ['como la mt07 pero mas ligera', 'una por debajo de la mt07 en peso'],
-      // Quien no quiere que pese más admite que pese igual.
+      // Quien no quiere que la moto pese más acepta que pese igual.
       [
         'con el mismo peso o menos que la mt07',
         'que no pese mas que la mt07',
@@ -663,7 +663,7 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
     );
   });
 
-  // No se sabe si la conduce él o va detrás: se avisa, pero no se niega.
+  // No se sabe si la persona conduce o va de pasajero. Se muestra un aviso, pero se ofrecen motos.
   it('con un niño por medio, avisa del carnet y propone lo que se pide', () => {
     for (const query of [
       'naked para mi hijo de 12 años',
@@ -725,7 +725,7 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'con el A1, que parezca una moto grande',
     );
     expect(criteria).toEqual(['Carnet A1']);
-    expect(summary.join(' ')).toContain('No he entendido «grande»');
+    expect(summary.join(' ')).toContain('No se ha entendido «grande»');
   });
 
   it('como se escribe en el móvil', () => {
@@ -740,11 +740,13 @@ describe('dice de qué años es la moto que usa de medida', () => {
   const told = (text: string) => recommend(text).summary.join(' ');
 
   it('si hay varias generaciones y no se dice el año', () => {
-    expect(told(query)).toContain('Mido con la Kawasaki Z900 de 20');
+    expect(told(query)).toContain(
+      'Se ha tomado como referencia la Kawasaki Z900 de 20',
+    );
   });
 
   it('pero no si solo hay una', () => {
-    expect(told('mas ligera que la cb650r')).not.toContain('Mido con');
+    expect(told('mas ligera que la cb650r')).not.toContain('como referencia');
   });
 });
 
@@ -912,7 +914,8 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       'naked con 5 años como mínimo',
     ])
       expect(criteriaFor(query)).toContain(`Hasta ${YEAR - 5}`);
-    // Rechazarlas pide las de después, y no solo las que se rechazan.
+    // Al rechazar las motos antiguas se piden las posteriores, en lugar de descartar solo las de
+    // ese año.
     expect(criteriaFor('no quiero una moto de 5 años o más')).toEqual([
       `Desde ${YEAR - 5}`,
     ]);

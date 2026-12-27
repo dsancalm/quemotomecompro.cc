@@ -46,7 +46,7 @@ describe('Finder', () => {
   it('avisa si el catálogo no carga y se recupera al reintentar', async () => {
     const fetch = vi
       .fn<() => Promise<Response>>()
-      // Al enfocar la caja y al buscar.
+      // El catálogo se solicita al enfocar la caja y al buscar.
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValue(Response.json(catalog));
@@ -76,7 +76,7 @@ describe('Finder', () => {
     expect(screen.queryByText(/No se ha podido cargar/)).toBeNull();
   });
 
-  // Safari guarda la página entera al salir y la devuelve a altura 0.
+  // Safari guarda la página completa al salir y la recupera desplazada al principio.
   it('al volver de una ficha en Safari, la lista sigue por donde iba', async () => {
     start();
     search('z900');
@@ -113,7 +113,7 @@ describe('Finder', () => {
         }),
     );
     search('naked');
-    // Hasta aquí la búsqueda ni siquiera espera al catálogo.
+    // Hasta este punto, la búsqueda ni siquiera espera al catálogo.
     await screen.findByText('Buscando…');
     history.replaceState(null, '', '/');
     fireEvent.popState(window);
@@ -152,15 +152,15 @@ describe('Finder', () => {
     expect(table.textContent).toContain('124 CV');
     expect(table.textContent).toContain('(la mejor)');
     expect(table.textContent).toContain('Sin dato');
-    expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
-    // El veredicto y lo que falta no se quedan dentro del resumen plegado.
+    expect(screen.getByText(/Comparativa de la Kawasaki Z900/)).toBeTruthy();
+    // La conclusión y los datos que faltan se muestran fuera del resumen plegado.
     expect(document.querySelector('.verdict')?.textContent).toMatch(/^Elige /);
     expect(
       screen
         .getAllByText(/^Sin datos/)
         .every((line) => !line.closest('details')),
     ).toBe(true);
-    // Las cifras ya están en la tabla: el texto que las repite, sí.
+    // El texto que repite las cifras de la tabla sí queda plegado.
     const figures = screen.getByText(/es la más potente/);
     expect(figures.closest('details')).toBeTruthy();
   });
@@ -176,7 +176,7 @@ describe('Finder', () => {
     expect(choice.closest('details')).toBeNull();
   });
 
-  // «Elige…» podría proponer una moto que no cumple lo que se ha pedido.
+  // «Elige…» podría proponer una moto que no cumple los requisitos de la búsqueda.
   it('también si todas cumplen una parte de lo que se pregunta', async () => {
     start();
     search('z900 vs cb650r de menos de 300 kg');
@@ -196,7 +196,8 @@ describe('Finder', () => {
     expect(reasons.textContent).not.toContain('En conjunto');
   });
 
-  // En grande, lo que incumple cada moto ocupaba once líneas y escondía la respuesta.
+  // Con letra grande, los requisitos que incumple cada moto ocupaban once líneas y desplazaban la
+  // respuesta.
   it.each([
     ['con dos motos', 'z900 vs cb650r'],
     ['con cuatro', 'z900 vs cb650r vs mt07 vs v-strom 650'],
@@ -246,7 +247,8 @@ describe('Finder', () => {
     expect(
       [...table.querySelectorAll('thead th')].map((name) => name.textContent),
     ).toEqual(['Honda CB650R 2019-2026', 'Kawasaki Z900 2025-2026']);
-    // Volver a pulsar Buscar no las cambia por las que digan sus nombres.
+    // Al volver a pulsar Buscar se conservan las motos exactas, aunque sus nombres correspondan a
+    // otras.
     search('una vs otra');
     expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
     search('z900');
@@ -296,7 +298,7 @@ describe('Finder', () => {
     start();
     search('moto de 600');
     expect(await screen.findByText(/No cumple: Cilindrada/)).toBeTruthy();
-    // En la tabla, sin decirlo pasarían por ser lo que se ha pedido.
+    // Si no se indicara en la tabla, parecería que son las motos solicitadas.
     fireEvent.click(screen.getByRole('radio', { name: 'Tabla' }));
     expect(
       screen.getByRole('cell', { name: /No cumple: Cilindrada/ }),
@@ -328,7 +330,7 @@ describe('Finder', () => {
     fireEvent.click(remove);
     await vi.waitFor(() => expect(ids()).toEqual(others));
     expect(inTray()).toEqual(others);
-    // Con dos, quitar una dejaría de ser una comparativa.
+    // Si hay dos motos, quitar una dejaría la comparativa incompleta.
     await vi.waitFor(() =>
       expect(screen.queryByRole('link', { name: /^Quitar/ })).toBeNull(),
     );
@@ -338,18 +340,18 @@ describe('Finder', () => {
     start(async () => Response.json(toColumns(testBikes)));
     search('z900 vs cb650r');
     const box = await screen.findByLabelText('Añadir otra moto');
-    // Un lector de pantalla solo lee los cambios de un aviso que ya estaba.
+    // Un lector de pantalla solo anuncia los cambios de un aviso que ya estaba en la página.
     const status = screen.getByRole('status');
     fireEvent.change(box, { target: { value: 'xyz' } });
-    expect(status.textContent).toMatch(/^No encuentro otra así/);
+    expect(status.textContent).toMatch(/^No hay otra moto con ese nombre/);
     fireEvent.change(box, { target: { value: 'honda' } });
     const offered = [...document.querySelectorAll('datalist option')].map(
       (option) => option.getAttribute('value'),
     );
     expect(offered[0]).toBe('Honda SH125AD, 2012-2026, 125 cc');
-    // La que ya se compara no se puede repetir.
+    // Una moto que ya está en la comparativa no se puede repetir.
     expect(offered.join()).not.toContain('CB650R');
-    // Elegir una de la lista la añade sin pulsar el botón.
+    // Elegir una moto de la lista la añade sin necesidad de pulsar el botón.
     fireEvent.change(box, { target: { value: offered[1] } });
     await vi.waitFor(() =>
       expect(new URLSearchParams(location.search).getAll('id')[2]).toBe(
@@ -388,7 +390,7 @@ describe('Finder', () => {
         cancelable: true,
       }),
     );
-    // Si no lo atiende, la barra navega como un enlace normal.
+    // Si nadie gestiona el evento, la barra navega como un enlace normal.
     expect(isFree).toBe(false);
     await screen.findByRole('list', { name: 'Motos comparadas' });
     expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
@@ -405,7 +407,7 @@ describe('Finder', () => {
       name: 'Motos recomendadas',
     });
     fireEvent.click(screen.getByRole('radio', { name: 'Consumo' }));
-    // El botón se marca enseguida y la lista cambia después.
+    // El botón se marca de inmediato y la lista cambia después.
     await vi.waitFor(() => {
       const values = [...list.querySelectorAll('.card')].map((card) => {
         const text = card.textContent?.match(/Consumo([\d,]+)/)?.[1];
@@ -435,7 +437,8 @@ describe('Finder', () => {
     const text = document.querySelector('.card')?.textContent;
     expect(text?.match(/690 mm/g)).toHaveLength(1);
     expect(text).not.toMatch(/tipo custom/i);
-    // Ya se ven las primeras, por orden: solo hace falta decirlo en voz alta.
+    // Las primeras motos ya se ven por orden, por lo que esta frase solo se anuncia en el lector de
+    // pantalla.
     expect(screen.getByText(/^La que mejor encaja/).className).toBe('sr-only');
   });
 
@@ -446,7 +449,7 @@ describe('Finder', () => {
     search('una naked');
     await vi.waitFor(() =>
       expect(
-        (screen.getByRole('radio', { name: 'Encaje' }) as HTMLInputElement)
+        (screen.getByRole('radio', { name: 'Relevancia' }) as HTMLInputElement)
           .checked,
       ).toBe(true),
     );
@@ -458,7 +461,8 @@ describe('Finder', () => {
     fireEvent.click(await screen.findByRole('radio', { name: 'Tabla' }));
     const row = screen.getByRole('row', { name: /CE 04/ });
     const cells = [...row.querySelectorAll('td')].map((td) => td.textContent);
-    // Cilindrada y consumo no existen; el precio sí, y no se sabe.
+    // Una eléctrica no tiene cilindrada ni consumo de gasolina. El precio sí existe, pero no se
+    // conoce.
     expect(cells.filter((text) => text === 'No aplica')).toHaveLength(2);
     expect(cells.filter((text) => text === 'Sin dato')).toHaveLength(1);
   });
@@ -482,7 +486,7 @@ describe('Finder', () => {
   it('busca con un ejemplo y con la tecla Intro', async () => {
     start();
     const example = screen.getByRole('link', { name: 'Z900 vs CB650R' });
-    // Con Ctrl se abre en otra pestaña.
+    // Con Ctrl, el enlace se abre en otra pestaña.
     expect(fireEvent.click(example, { ctrlKey: true })).toBe(true);
     fireEvent.click(example);
     await screen.findByRole('table');

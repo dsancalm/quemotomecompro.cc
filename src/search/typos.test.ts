@@ -16,14 +16,14 @@ describe('erratas', () => {
   ])('entiende «%s» y dice cómo lo ha leído', (query, criterion, read) => {
     const { criteria, summary } = recommend(query);
     expect(criteria).toContain(criterion);
-    expect(summary.at(-1)).toBe(`He leído ${read}.`);
+    expect(summary.at(-1)).toBe(`Se ha leído ${read}.`);
   });
 
   it('compara la moto mal escrita y no otra', () => {
     const { bikes, summary } = compare('vstron 650 vs kawasaky z900');
     expect(bikes.map(({ model }) => model)).toEqual(['V-Strom 650', 'Z900']);
     expect(summary.at(-1)).toBe(
-      'He leído «vstron» como «vstrom» y «kawasaky» como «kawasaki».',
+      'Se ha leído «vstron» como «vstrom» y «kawasaky» como «kawasaki».',
     );
   });
 
@@ -35,7 +35,7 @@ describe('erratas', () => {
     'buenos faros',
   ])('no toma «%s» por una errata', (query) => {
     expect(answer(query, testBikes).summary.join(' ')).not.toContain(
-      'He leído',
+      'Se ha leído',
     );
   });
 
@@ -51,7 +51,7 @@ describe('erratas', () => {
       'ducati monster 821 vs ducati 1299 panigale s vs yamaha r1',
     ])
       expect(compare(query, catalog).summary.join(' ')).not.toContain(
-        'He leído',
+        'Se ha leído',
       );
   });
 

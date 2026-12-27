@@ -90,11 +90,11 @@ describe('recomendar', () => {
     expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
       'Primavera 50',
     );
-    // La GSX-R 1000 tiene 1 kW más, pero la R1 está más matriculada.
+    // La GSX-R 1000 tiene 1 kW más, pero la R1 tiene más matriculaciones.
     expect(recommend('la mas potente de todas').candidates[0]?.bike.model).toBe(
       'GSX-R 1000',
     );
-    // La marca va entre "la" y "más": no puede perderse sin decirlo.
+    // La marca aparece entre "la" y "más". Si no se usa, se debe indicar.
     expect(recommend('la honda mas potente').candidates[0]?.bike.model).toBe(
       'CRF1100L Africa Twin',
     );
@@ -156,7 +156,7 @@ describe('recomendar', () => {
   it('no dice que cumple todo si hay algo que no ha entendido', () => {
     expect(recommend('naked').summary[0]).toContain('todo lo que pides');
     expect(recommend('naked fiable').summary[0]).toContain(
-      'lo que he entendido',
+      'los criterios que se han entendido',
     );
   });
 
@@ -174,7 +174,9 @@ describe('recomendar', () => {
   ])(
     'antes de responder a «%s» avisa de que no entiende %s',
     (query, doubt) => {
-      expect(recommend(query).summary[0]).toContain(`no he entendido ${doubt}`);
+      expect(recommend(query).summary[0]).toContain(
+        `No se ha entendido ${doubt}`,
+      );
     },
   );
 
@@ -185,7 +187,7 @@ describe('recomendar', () => {
     'z900 pero no la z900 rs',
     'naked, no quiero un tanque de 250 kilos',
   ])('en «%s» entiende el «no» y no avisa', (query) => {
-    expect(recommend(query).summary.join(' ')).not.toContain('Ojo');
+    expect(recommend(query).summary.join(' ')).not.toContain('Comprueba');
   });
 
   it('avisa de que un niño no tiene carnet', () => {
@@ -212,7 +214,7 @@ describe('recomendar', () => {
       }),
     ];
     const { candidates } = recommend('moto para mi hija de 15 años', catalog);
-    // De la SR 50 no consta la velocidad: se ofrece, pero diciéndolo.
+    // No se conoce la velocidad de la SR 50. Se ofrece, pero con un aviso.
     expect(candidates).toMatchObject([
       { bike: { model: 'CUX' }, misses: [] },
       {
@@ -268,7 +270,7 @@ describe('recomendar', () => {
       recommend(query, catalog).candidates[0]?.bike.model;
     expect(first('moto para alguien muy alto')).toBe('Ténéré 700');
     expect(first('moto para el monte')).toBe('300 EXC');
-    // Decir lo que no se quiere no es pedir una de monte.
+    // Indicar lo que no se quiere no equivale a pedir una moto de monte.
     for (const rejected of ['que no sea scooter', 'con marchas', 'no custom'])
       expect(first(`moto para alguien muy alto, ${rejected}`), rejected).toBe(
         'Ténéré 700',
@@ -416,9 +418,9 @@ describe('recomendar', () => {
     const notHonda = matching('la honda 650 no me gusta, busco naked');
     expect(notHonda).toContain('CB500F');
     expect(notHonda).not.toContain('CB650R');
-    // Aquí los 900 son de la naked que se busca.
+    // En este caso, los 900 corresponden a la naked que se busca.
     expect(matching('naked que no sea honda de 900')).toContain('Z900');
-    // Sin cifra que lo acote, no se pide lo que se rechaza.
+    // Si no hay una cifra que lo acote, no se pide lo que se rechaza.
     expect(recommend('no quiero una naked potente').criteria).toEqual([
       'No: Tipo: naked',
     ]);
@@ -454,7 +456,9 @@ describe('recomendar', () => {
   it('no ofrece otro tipo de moto en lugar del pedido', () => {
     expect(recommend('moto de trial')).toMatchObject({
       candidates: [],
-      summary: ['No hay en el catálogo ninguna moto así: Tipo: trial.'],
+      summary: [
+        'Ninguna moto del catálogo cumple estos criterios: Tipo: trial.',
+      ],
     });
   });
 
@@ -470,7 +474,7 @@ describe('recomendar', () => {
       'trail de menos de 210 kg',
     );
     expect(total).toBe(0);
-    expect(summary[0]).toContain('Ninguna moto cumple todo');
+    expect(summary[0]).toContain('ninguna moto cumple todo');
     expect(candidates[0]?.bike.model).toBe('V-Strom 650');
   });
 
@@ -495,7 +499,7 @@ describe('recomendar', () => {
       'Sin dato: Precio de tarifa en Países Bajos (menos de 5000 €)',
     ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
-      'Me faltan datos para valorar «Precio bajo»',
+      'Faltan datos para valorar «Precio bajo»',
     );
   });
 
@@ -524,7 +528,7 @@ describe('recomendar', () => {
       const { candidates, summary } = recommend(query, catalog);
       expect(candidates[0]?.bike.model).toBe(model);
       expect(summary.join(' ')).toContain(
-        `en 3 de 3 (por ${basis}): ahí el orden es solo orientativo`,
+        `en 3 de 3 (se estima por ${basis}). En esos casos, el orden es orientativo`,
       );
       expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
     },
@@ -538,10 +542,14 @@ describe('recomendar', () => {
 
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
-      'No puedo tener en cuenta la fiabilidad',
+      'El catálogo no permite valorar la fiabilidad, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
     );
     expect(recommend('naked con abs').summary.join(' ')).toContain(
-      'No puedo tener en cuenta el ABS: el catálogo no lo recoge.',
+      'El catálogo no permite valorar el ABS, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
+    );
+    // La frase debe ser correcta también con un dato en plural o en femenino.
+    expect(recommend('custom que no vibre').summary.join(' ')).toContain(
+      'El catálogo no permite valorar las vibraciones, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
     );
     expect(recommend('una moto cómoda')).toMatchObject({
       candidates: [],
@@ -553,7 +561,7 @@ describe('recomendar', () => {
     'en «%s» no dice que no entiende lo que ya ha leído',
     (query) => {
       expect(recommend(query).summary.join(' ')).not.toContain(
-        'No he entendido',
+        'No se ha entendido',
       );
     },
   );
@@ -567,7 +575,7 @@ describe('recomendar', () => {
 
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
-      'No hay en el catálogo ninguna moto así: Tipo: naked.',
+      'Ninguna moto del catálogo cumple estos criterios: Tipo: naked.',
     ]);
   });
 
@@ -603,7 +611,7 @@ describe('recomendar', () => {
     ];
     const models = modelsFor('la moto mas potente y mas ligera', catalog);
     expect(models[0]).toBe('BBB2');
-    // La que no trae un dato no gana por el otro.
+    // Una moto a la que le falta un dato no debe ganar por el otro.
     expect(models.at(-1)).toBe('EEE5');
   });
 
@@ -631,7 +639,7 @@ describe('recomendar', () => {
       }),
     ];
     expect(modelsFor('honda', catalog)[0]).toBe('CBR500R');
-    // Quien pide una época no quiere que se penalice por antigua.
+    // Quien pide una época no espera que la moto se penalice por antigua.
     expect(modelsFor('honda de los 90', catalog)[0]).toBe('CBR600F');
   });
 
@@ -639,13 +647,13 @@ describe('recomendar', () => {
     const { summary } = recommend('naked que no pese mucho');
     expect(summary[0]).toMatch(/cumplen los requisitos\.$/);
     expect(summary).toContain(
-      '«Ligera» no descarta ninguna moto: solo decide el orden.',
+      '«Ligera» no descarta ninguna moto y solo influye en el orden.',
     );
   });
 
   it('dice de cuántas falta el dato para saber si cumplen', () => {
     expect(recommend('menos de 210 kg').summary.join(' ')).toMatch(
-      /De \d+ más me falta algún dato para saberlo/,
+      /En \d+ más no se puede comprobar porque falta algún dato/,
     );
   });
 
@@ -656,7 +664,7 @@ describe('recomendar', () => {
       { ...z900, id: 'sin-par', model: 'Z1', specs: {} },
     ]);
     expect(summary.join(' ')).toContain(
-      '«La de más par» es entre las que tienen el dato: falta en 1 de 2.',
+      '«La de más par» se decide entre las motos que tienen el dato, que falta en 1 de 2.',
     );
   });
   it('la más vendida cuenta todas las generaciones, como en la portada', () => {
@@ -706,7 +714,7 @@ describe('recomendar', () => {
     for (const query of ['automática que no sea scooter', 'naked automática']) {
       const { criteria, summary } = recommend(query);
       expect(criteria.join()).not.toContain('Automática');
-      expect(summary.join(' ')).toContain('en cuenta el cambio automático');
+      expect(summary.join(' ')).toContain('valorar el cambio automático');
     }
     expect(recommend('scooter automático').criteria.join()).toContain(
       'Automática',

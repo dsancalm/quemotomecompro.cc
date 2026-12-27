@@ -17,14 +17,14 @@ const SHOWN = 3;
 <section class="lists" id="listas">
   <div class="heading">
     <h2>Listas hechas</h2>
-    <p>De las primeras de cada búsqueda. Ábrela para ver más o cambiarla</p>
+    <p>Cada lista enseña algunos de los primeros resultados de una búsqueda. Ábrela para ver el resto o cambiarla</p>
   </div>
   <div class="deck">
     {
       Astro.props.lists.map(({ title, query, total, figure, bikes }) => {
         const shown = bikes.slice(0, SHOWN);
         const toneOf = ({ photo }: IndexedBike) => photo?.cutout?.[6];
-        // De las negras y las blancas, que van sobre gris, solo si no hay otra.
+        // Las motos negras y blancas, que se muestran sobre gris, solo se usan si no hay otra.
         const face = shown.find((bike) => ![undefined, 'grey', 'steel'].includes(toneOf(bike))) ?? shown.find(toneOf) ?? shown[0];
         return (
           <section class={`folder tone-${(face && toneOf(face)) ?? 'drawing'}`}>
@@ -79,10 +79,10 @@ const SHOWN = 3;
       color-mix(in oklab, var(--tone) 62%, #fff),
       var(--tone)
     );
-    /* Apiladas, dos del mismo color se confundirían. */
+    /* Dos hojas apiladas del mismo color se confundirían. */
     box-shadow: 0 -2px var(--color-background);
 
-    /* Encima de las que la tapan, para que el foco se vea. */
+    /* El enlace enfocado se coloca por encima de las hojas que lo tapan para que se vea el foco. */
     &:has(:focus-visible) {
       z-index: 1;
     }
@@ -139,7 +139,7 @@ const SHOWN = 3;
       font-size: 1.125rem;
     }
 
-    /* La moto de su fila, al otro lado de la hoja. */
+    /* La moto de su fila se sitúa al otro lado de la hoja. */
     :global(.tile) {
       position: absolute;
       inset: 0 calc(var(--gutter) * -1) 0 50%;
@@ -228,7 +228,10 @@ const SHOWN = 3;
     }
   }
 
-  /* Como carpetas de un fichero: cada una tapa la anterior y deja asomar su título. */
+  /*
+   * Las hojas se apilan como carpetas en un fichero: cada una tapa la anterior y deja visible su
+   * título.
+   */
   @media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (min-width: 20rem) {
     .folder {
       position: sticky;
@@ -286,7 +289,7 @@ const SHOWN = 3;
     }
   }
 
-  /* Con la letra muy ampliada, la moto va encima de su lista. */
+  /* Con la letra muy ampliada, la moto se coloca encima de su lista. */
   @media (max-width: 19.99rem) {
     ol {
       padding-top: 9rem;

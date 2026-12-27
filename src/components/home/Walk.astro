@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL;
 
 <script>
   const track = document.querySelector('.track');
-  // Donde ya no queda nada, la flecha se apaga.
+  // La flecha se desactiva cuando no queda contenido en su dirección.
   function mark() {
     if (!track) return;
     const { scrollLeft, scrollWidth, clientWidth } = track;
@@ -40,7 +40,7 @@ const base = import.meta.env.BASE_URL;
     if (on) on.ariaDisabled = String(scrollLeft + clientWidth > scrollWidth - 1);
   }
   track?.addEventListener('scroll', mark, { passive: true });
-  // Con una búsqueda en la dirección, al cargar está oculta y no mide nada.
+  // Si la dirección incluye una búsqueda, al cargar está oculta y sus medidas son cero.
   if (track) new ResizeObserver(mark).observe(track);
   document.querySelector('.arrows')?.addEventListener('click', ({ target }) => {
     const step = (target as Element).closest<HTMLElement>('[data-step]')?.dataset.step;
@@ -98,7 +98,7 @@ const base = import.meta.env.BASE_URL;
       padding-left: var(--gutter);
     }
 
-    /* El año en que salió, como en una línea del tiempo. */
+    /* Año de lanzamiento, presentado como en una línea del tiempo. */
     :global(.years) {
       order: -1;
       margin-bottom: 0.375rem;
@@ -151,7 +151,7 @@ const base = import.meta.env.BASE_URL;
     }
   }
 
-  /* Al pasar, la moto cruza su color más deprisa que él. */
+  /* Durante el desplazamiento, la moto se mueve más deprisa que su fondo de color. */
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
       ol :global(.card) {

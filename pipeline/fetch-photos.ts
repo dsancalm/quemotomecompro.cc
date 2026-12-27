@@ -1,6 +1,6 @@
 /**
  * Busca en Wikimedia Commons una foto libre de cada modelo que aún no se ha
- * buscado y la guarda en `public/photos/`. Las demás no se vuelven a pedir.
+ * buscado y la guarda en `public/photos/`. Las demás no se vuelven a solicitar.
  *
  *   node pipeline/fetch-photos.ts
  */

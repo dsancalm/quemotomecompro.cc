@@ -72,7 +72,7 @@ describe('plausible', () => {
     expect(plausible(specs, false, 'scooter')).toEqual(specs);
     const big = { displacementCc: 449, weightKg: 205 };
     expect(plausible(big, false, 'enduro')).not.toHaveProperty('weightKg');
-    // Una 450 de rally pesa 170 kg de verdad.
+    // Una 450 de rally pesa realmente 170 kg.
     const rally = { displacementCc: 449, weightKg: 170 };
     expect(plausible(rally, false, 'enduro')).toEqual(rally);
   });
@@ -84,15 +84,15 @@ describe('plausible', () => {
       category: 'custom' | 'sport',
     ) => plausible({ topSpeedKmh, powerKw }, false, category).topSpeedKmh;
     expect(speedOf(180, 33, 'custom')).toBeUndefined();
-    // Una deportiva carenada sí llega, con menos aire que frenar.
+    // Una deportiva carenada sí alcanza esa velocidad, porque ofrece menos resistencia al aire.
     expect(speedOf(180, 33, 'sport')).toBe(180);
     expect(speedOf(160, 33, 'custom')).toBe(160);
-    // Limitada para otro carnet.
+    // Versión limitada para otro carnet.
     expect(speedOf(80, 21, 'sport')).toBeUndefined();
-    // Con 49 cc lo que está mal es la potencia, y no los 45 km/h.
+    // Con 49 cc, el dato erróneo es la potencia y no los 45 km/h.
     const moped = { displacementCc: 49, powerKw: 12, topSpeedKmh: 45 };
     expect(plausible(moped)).toEqual({ displacementCc: 49, topSpeedKmh: 45 });
-    // Los 45 son la ley, y no la potencia.
+    // Los 45 km/h son el límite legal y no dependen de la potencia.
     const legal = { displacementCc: 49, powerKw: 3.3, topSpeedKmh: 45 };
     expect(plausible(legal)).toEqual(legal);
   });
@@ -123,7 +123,8 @@ describe('plausible', () => {
     expect(plausible({ ...specs, [name]: value })).not.toHaveProperty(name);
   });
 
-  // La Ducati 748 salía con 203 kg llena y 202 en seco: sus litros de gasolina pesan más.
+  // La Ducati 748 figuraba con 203 kg en orden de marcha y 202 en seco, cuando la gasolina del
+  // depósito pesa más que esa diferencia.
   it('descarta el peso en seco igual al lleno aunque no conste el depósito', () => {
     const specs = { displacementCc: 748, weightKg: 203 };
     expect(plausible({ ...specs, dryWeightKg: 202 })).toEqual(specs);

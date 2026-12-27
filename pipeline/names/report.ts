@@ -1,6 +1,6 @@
 /**
- * Denominaciones de una marca que ninguna regla reconoce, por unidades, y cómo
- * quedan agrupadas las demás. Sirve para ampliar las reglas.
+ * Muestra las denominaciones de una marca que ninguna regla reconoce, ordenadas por
+ * unidades, y cómo se agrupan las demás. Se utiliza para ampliar las reglas.
  *
  *   node pipeline/names/report.ts <marca> [mínimo de unidades]
  */
@@ -10,7 +10,7 @@ import { resolveModel, withoutBrand } from './models.ts';
 
 const [name = '', minimum = '5'] = process.argv.slice(2);
 const brand = canonicalBrand(name);
-if (!brand) throw new Error(`No conozco la marca «${name}»`);
+if (!brand) throw new Error(`No se reconoce la marca «${name}»`);
 
 interface Entry {
   units: number;

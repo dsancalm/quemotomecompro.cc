@@ -1,6 +1,6 @@
 type Quantity = 'length' | 'volume' | 'torque' | 'mass';
 
-/** Conversión de cada unidad de la plantilla Convert a mm, l, Nm o kg. */
+/** Conversión a mm, l, Nm o kg de cada unidad de la plantilla Convert. */
 const UNITS: Record<Quantity, Record<string, (value: number) => number>> = {
   length: {
     mm: (v) => v,
@@ -26,7 +26,10 @@ const UNITS: Record<Quantity, Record<string, (value: number) => number>> = {
   mass: { kg: (v) => v, lb: (v) => v * 0.45359, lbs: (v) => v * 0.45359 },
 };
 
-/** Medidas distintas en la misma casilla son versiones distintas: no se elige una. */
+/**
+ * Varias medidas en la misma casilla corresponden a versiones distintas, por lo que no se elige
+ * ninguna.
+ */
 const MAX_SPREAD = 1.03;
 
 const RANGE = /^(-|–|to|and|or|\/|,|x|×|\+\/-|by)$/;
@@ -58,7 +61,7 @@ function plainQuantities(text: string): [number, string][] {
   ].map(([, value, unit = '']) => [Number(value), unit]);
 }
 
-/** Las fichas en alemán y francés dan el número solo, en la unidad de la casilla. */
+/** Las fichas en alemán y en francés incluyen solo el número, en la unidad de la casilla. */
 const DEFAULT_UNIT: Partial<Record<Quantity, string>> = {
   length: 'mm',
   volume: 'l',
@@ -69,7 +72,7 @@ function bareQuantities(text: string, quantity: Quantity): [number, string][] {
   const unit = DEFAULT_UNIT[quantity];
   const values = plainText(text).match(/\d+(?:\.\d+)?/g) ?? [];
   if (!unit || /[a-z]/i.test(plainText(text))) return [];
-  // La Wikipedia alemana da la altura del asiento en centímetros.
+  // La Wikipedia alemana ofrece la altura del asiento en centímetros.
   return values
     .map(Number)
     .map((value) => [
@@ -78,7 +81,7 @@ function bareQuantities(text: string, quantity: Quantity): [number, string][] {
     ]);
 }
 
-/** «1,254» y «1.254» son miles; «124,9», decimales. */
+/** «1,254» y «1.254» son miles, mientras que «124,9» lleva decimales. */
 export const withPoint = (text: string) =>
   text
     .replace(/\b([1-9]\d{0,2})[.,](\d{3})(?![\d])/g, '$1$2')
@@ -114,7 +117,7 @@ export function infoboxes(wikitext: string): Map<string, string>[] {
   return [...starts].map(({ index }) => parseTemplate(text, index));
 }
 
-/** Los `|` de plantillas y enlaces anidados no separan parámetros. */
+/** Los `|` de las plantillas y los enlaces anidados no separan parámetros. */
 function parseTemplate(text: string, start: number): Map<string, string> {
   const params: string[] = [];
   let param = '';
@@ -146,7 +149,7 @@ function parseTemplate(text: string, start: number): Map<string, string> {
   );
 }
 
-/** Texto visible de un enlace o una plantilla sencilla. */
+/** Texto visible de un enlace o de una plantilla sencilla. */
 export function plainText(wikitext: string): string {
   return wikitext
     .replace(/\[\[(?:[^[\]|]*\|)?([^[\]|]*)\]\]/g, '$1')

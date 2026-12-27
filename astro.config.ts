@@ -10,7 +10,7 @@ export default defineConfig({
   site: siteUrl.origin,
   base: siteUrl.pathname,
   trailingSlash: 'always',
-  // Al empezar a pulsar un enlace, su página ya se pide.
+  // La página de destino se solicita en cuanto se empieza a pulsar el enlace.
   prefetch: { prefetchAll: true, defaultStrategy: 'tap' },
   security: {
     csp: {
@@ -29,7 +29,8 @@ export default defineConfig({
       provider: fontProviders.local(),
       name: 'Overpass',
       cssVariable: '--font-overpass',
-      // La que calcula Astro no tiene negrita: al llegar Overpass, las líneas se partirían en otro sitio.
+      // La fuente de reserva que calcula Astro no incluye negrita. Sin esta, al cargarse Overpass
+      // las líneas se partirían en otro sitio.
       fallbacks: ['Overpass de reserva', 'sans-serif'],
       optimizedFallbacks: false,
       options: {

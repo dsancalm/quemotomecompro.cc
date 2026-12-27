@@ -134,7 +134,7 @@ export const yamaha: ModelRules = {
     ],
     [/^XJ ?6[0O]{2} ?N/, 'XJ600N', 'naked'],
     [/^XJ ?600$/, 'XJ600S Diversion', 'sport-touring', [1992, 2005]],
-    // 599 cc, 45 kW y 209 kg: los de la XJ600, sin decir si es la S o la N.
+    // Los 599 cc, 45 kW y 209 kg son los de la XJ600, sin que se indique si es la S o la N.
     [/^4 ?LX\b/, 'XJ600'],
     [/^DIVERSION.*600/, 'XJ600S Diversion', 'sport-touring'],
     [
@@ -182,7 +182,7 @@ export const yamaha: ModelRules = {
       'XVS1100 Drag Star',
       'custom',
     ],
-    // Sin cilindrada puede ser la 650 o la 1100.
+    // Sin cilindrada puede tratarse de la 650 o de la 1100.
     [/^DRAG ?STAR$/, 'Drag Star', 'custom'],
     [/WARRIOR|^VP14/, 'XV1700 Road Star Warrior', 'custom'],
     [/XV ?1600|^VP ?0[278]|WILD[ -]?STAR/, 'XV1600A Wild Star', 'custom'],

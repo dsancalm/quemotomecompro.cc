@@ -29,7 +29,8 @@ const bestOf = (label: string, bikes: IndexedBike[]) => {
     .map((cell) => cell.textContent?.includes('(la mejor)'));
 };
 
-// En potencia gana la cifra más alta y en peso, la más baja: confundirlas aconseja al revés.
+// En potencia destaca la cifra más alta y en peso, la más baja. Si se confundieran, la tabla
+// aconsejaría lo contrario.
 it('señala la más potente y la más ligera', () => {
   const bikes = [
     bike('A', { powerKw: 70, weightKg: 180 }),
@@ -76,7 +77,8 @@ it('marca las filas en las que ninguna moto se distingue', () => {
   expect(isSame('Potencia')).toBe('false');
 });
 
-// La cifra y su unidad se separan para que la señal no caiga sola a otra línea: por el camino no puede perderse nada.
+// La cifra y su unidad se separan para que la señal no quede sola en otra línea. Al separarlas no
+// se debe perder ningún carácter.
 it('escribe entero cada dato, con unidad, con paréntesis o sin cifra', () => {
   render(
     <ComparisonTable

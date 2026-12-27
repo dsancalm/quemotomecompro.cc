@@ -5,7 +5,7 @@ import { type Observation, totalUnits } from './observations.ts';
 import { dropRowTypos } from './plausible.ts';
 import { weightedMedian } from './stats.ts';
 
-/** Lo que escriben los registros cuando no consta el modelo. */
+/** Textos que escriben los registros cuando no consta el modelo. */
 const NAMELESS = /^(\W*|N\W?[AD]\W?|NOT APPLICABLE|ONBEKEND|DESCONOCIDO)$/i;
 
 /** Quads, triciclos y coches que el registro anota en la categoría L. */
@@ -22,12 +22,12 @@ export interface Model {
   rows: (Observation & { registry: Registry })[];
 }
 
-/** Un grupo matricula con su nombre motos de sus otras marcas. */
+/** Marcas que un grupo matricula con su propio nombre. */
 const GROUPS = new Set(['Piaggio', 'KTM', 'Keeway', 'Ural', 'Honda']);
 const GROUP_BRAND =
   /^(Vespa|Gilera|Aprilia|Derbi|Moto Guzzi|Husaberg|Husqvarna|Morbidelli|Benelli|Ariic|Dnepr|Montesa(?= Cota)) (?=.)/i;
 
-/** Clásicas de los setenta y ochenta que la DGT anota como nuevas al rematricularlas. */
+/** Motos clásicas de los años setenta y ochenta que la DGT anota como nuevas al rematricularlas. */
 const REREGISTERED =
   /^(Bultaco |Montesa Cota (247|315|348|349)$|Yamaha RD500)/i;
 
@@ -62,7 +62,7 @@ export function groupModels(
     if (!resolved) continue;
     const key = modelKey(resolved.brand, resolved.name);
     const model = models.get(key) ?? { ...resolved, rows: [] };
-    // La grafía de una regla gana a la del registro.
+    // La grafía de una regla prevalece sobre la del registro.
     if (resolved.known && !model.known) Object.assign(model, resolved);
     model.rows.push(row);
     models.set(key, model);
@@ -73,7 +73,8 @@ export function groupModels(
     models,
     rows.filter((row) => NAMELESS.test(row.model) && !resolve(row)),
   );
-  // Después: el peso sin baterías, que no se publica, también dice qué modelo es.
+  // Este paso va después porque el peso sin baterías, que no se publica, también permite saber de
+  // qué modelo se trata.
   for (const model of models.values())
     model.rows = model.rows.map((row) => ({
       ...dropRowTypos(row),
@@ -82,10 +83,16 @@ export function groupModels(
   return [...models.values()];
 }
 
-/** Con menos unidades o menos parte de ellas, la coincidencia no dice qué modelo es. */
+/**
+ * Con menos unidades, o con una proporción menor, la coincidencia no basta para identificar el
+ * modelo.
+ */
 const MIN_MATCH = { units: 3, share: 0.9 };
 
-/** «---» con la cilindrada, el peso y la batalla de la Caballero 500 es una Caballero 500. */
+/**
+ * Una fila «---» con la cilindrada, el peso y la batalla de la Caballero 500 corresponde a una
+ * Caballero 500.
+ */
 function addNameless(models: Map<string, Model>, rows: Model['rows']): void {
   const keyOf = ({ brand, weightKg }: Observation) =>
     `${canonicalBrand(brand)} ${weightKg}`;
@@ -113,11 +120,13 @@ function addNameless(models: Map<string, Model>, rows: Model['rows']): void {
   }
 }
 
-/** Los nombres comerciales redondean hacia arriba: 278 cc son «300» y 124 son «125». */
+/**
+ * Los nombres comerciales redondean hacia arriba: 278 cc se anuncian como «300» y 124, como «125».
+ */
 export const isNominal = (nominal: number, cc: number) =>
   nominal >= cc * 0.985 && nominal <= cc * 1.09;
 
-/** Pasa a otro modelo las filas que le corresponden y quita los que quedan vacíos. */
+/** Pasa a otro modelo las filas que le corresponden y elimina los modelos que quedan vacíos. */
 function moveRows(
   models: Map<string, Model>,
   findTarget: (
@@ -136,27 +145,27 @@ function moveRows(
   }
 }
 
-/** El nombre corto y el completo de una moto llevan el mismo motor y se venden a la vez. */
+/** El nombre corto y el completo de una moto comparten el motor y los años de venta. */
 const SAME_CC = 0.015;
 const MAX_YEARS_APART = 3;
 /** Con menos matriculaciones, un nombre que ninguna regla reconoce puede ser una errata. */
 const MIN_UNITS = 10;
 
-/** «Vespa GTS» con 278 cc es la «Vespa GTS 300» que otras filas sí nombran entera. */
+/** «Vespa GTS» con 278 cc corresponde a la «Vespa GTS 300» que otras filas nombran completa. */
 function moveToSized(models: Map<string, Model>): void {
   const sized = Map.groupBy(
     [...models.values()].filter(
       ({ name, known, rows }) =>
         familyName(name) !== name &&
-        // «R 850 / R 1100» no dice cuál de las dos es.
+        // «R 850 / R 1100» no indica cuál de las dos es.
         !name.includes('/') &&
         (known || totalUnits(rows) >= MIN_UNITS),
     ),
     ({ brand, name }) => modelKey(brand, familyName(name)),
   );
-  // Las filas propias de cada una, antes de mover ninguna.
+  // Filas propias de cada modelo, antes de mover ninguna.
   const own = new Map([...models.values()].map((m) => [m, [...m.rows]]));
-  /** El motor habitual, y no el de una sola fila mal escrita. */
+  /** Se toma el motor habitual y no el de una sola fila mal escrita. */
   const engineOf = (model: Model, year: number) =>
     weightedMedian(
       (own.get(model) ?? [])
@@ -179,7 +188,7 @@ function moveToSized(models: Map<string, Model>): void {
   );
 }
 
-/** «Hornet» con 600 cc es la «CB600F Hornet». Un nombre con regla ya está completo. */
+/** «Hornet» con 600 cc es la «CB600F Hornet». Los nombres con regla ya están completos. */
 function moveToFullName(models: Map<string, Model>): void {
   const byLastWord = Map.groupBy(
     [...models.values()].filter(({ known }) => known),

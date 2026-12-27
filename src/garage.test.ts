@@ -37,7 +37,7 @@ it('no aparta una quinta: el buscador compara cuatro como mucho', () => {
   for (const name of NAMES) button(name).click();
   expect(button('Trident 660').ariaPressed).toBe('false');
   expect(voice()).toContain('Quita una');
-  // Sin verlo, el botón parecería roto.
+  // Si el aviso no se viera, parecería que el botón no funciona.
   expect(document.querySelector('.notice')?.hasAttribute('data-shown')).toBe(
     true,
   );
@@ -49,7 +49,7 @@ it('se quita desde su botón y desde la barra, y se vacía entera', () => {
   expect(button('Z650').ariaPressed).toBe('false');
   (document.querySelector('[data-remove="MT-07"]') as HTMLElement).click();
   expect(button('MT-07').ariaPressed).toBe('false');
-  // El botón pulsado ya no existe: sin esto, el teclado volvería al principio.
+  // El botón pulsado ya no existe. Sin este cambio, el foco volvería al principio de la página.
   expect((document.activeElement as HTMLElement).dataset.remove).toBe('SV650');
   expect(document.documentElement.hasAttribute('data-parked')).toBe(true);
   (document.querySelector('[data-empty]') as HTMLElement).click();
@@ -68,7 +68,7 @@ it('un doble toque en Vaciar no se lleva lo que Deshacer devuelve', () => {
 it('la que se añade a la comparativa de la barra no se pierde al salir', () => {
   const added = { id: 'SV650', name: 'SV650', photo: 'photos/sv650.webp' };
   for (const name of NAMES.slice(0, 2)) button(name).click();
-  // Una comparativa escrita a mano no toca lo que hay apartado.
+  // Una comparativa escrita a mano no modifica las motos guardadas en la barra.
   park(added, ['CB650R', 'Trident 660']);
   expect(go().textContent).toBe('Comparar 2');
   park(added, NAMES.slice(0, 2));
@@ -78,7 +78,7 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
 
 it('la que se quita de una comparativa sale también de la barra', () => {
   for (const name of NAMES.slice(0, 3)) button(name).click();
-  // Al quitarla de una que ha llegado por un enlace, lo apartado no se toca.
+  // Al quitar una moto de una comparativa abierta desde un enlace, la barra no cambia.
   unpark('Z650', ['Z650', 'CB650R', 'Trident 660']);
   expect(go().textContent).toBe('Comparar 3');
   unpark('Z650', NAMES.slice(0, 3));
@@ -91,7 +91,7 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
   button('MT-07').ariaPressed = 'false';
   const show = (persisted: boolean) =>
     dispatchEvent(Object.assign(new Event('pageshow'), { persisted }));
-  // Al cargar ya está dibujada: repetirlo pediría el catálogo dos veces.
+  // Al cargar la página, la barra ya está dibujada. Repetirlo solicitaría el catálogo dos veces.
   show(false);
   expect(button('MT-07').ariaPressed).toBe('false');
   show(true);
@@ -119,7 +119,8 @@ it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () 
   empty.click();
   undo()?.blur();
   vi.runAllTimers();
-  // Oculto con el aviso, el tabulador se pararía en un botón que no se ve.
+  // Si el botón estuviera oculto con el aviso, el tabulador se detendría en un elemento que no se
+  // ve.
   expect(undo()).toBeNull();
   vi.useRealTimers();
 });
@@ -142,7 +143,7 @@ it('con el ratón, el aviso se va y el foco vuelve a la página', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   button('MT-07').click();
   (document.querySelector('[data-empty]') as HTMLElement).click();
-  // happy-dom da por visible cualquier foco.
+  // happy-dom considera visible cualquier foco.
   vi.spyOn(
     document.querySelector('.notice') as HTMLElement,
     'querySelector',
@@ -174,7 +175,7 @@ it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
   };
   button('MT-07').click();
   twice('[data-remove]');
-  expect(voice()).toBe('MT-07, fuera');
+  expect(voice()).toBe('Se ha quitado la MT-07');
   await vi.waitFor(() =>
     expect(document.documentElement.hasAttribute('data-parked')).toBe(false),
   );
@@ -186,7 +187,7 @@ it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
 });
 
 it('si el navegador no deja guardar, junta motos igualmente', () => {
-  // Con un espía no basta: happy-dom sigue llamando al método que ya usó antes.
+  // Un espía no es suficiente, porque happy-dom sigue llamando al método que ya había usado.
   const storage = localStorage;
   vi.stubGlobal('localStorage', {
     getItem: () => null,
@@ -217,7 +218,7 @@ it('con el almacén lleno, lo ya guardado no pisa lo que se aparta o se vacía',
   (document.querySelector('[data-empty]') as HTMLElement).click();
   expect(document.documentElement.hasAttribute('data-parked')).toBe(false);
   vi.stubGlobal('localStorage', storage);
-  // Con sitio otra vez, manda lo guardado.
+  // Cuando vuelve a haber espacio, prevalece el contenido guardado.
   button('Z650').click();
   expect(JSON.parse(storage.garage)).toHaveLength(1);
 });
@@ -230,7 +231,7 @@ it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
     go().dispatchEvent(event);
     return event.defaultPrevented;
   };
-  // En una ficha no hay buscador: el enlace tiene que navegar.
+  // En una ficha no hay buscador, por lo que el enlace debe navegar.
   expect(click()).toBe(false);
   let detail: unknown;
   const attend = (event: Event) => {
@@ -238,13 +239,13 @@ it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
     detail = (event as CustomEvent).detail;
   };
   addEventListener('versus', attend, { once: true });
-  // Con Ctrl se abre en otra pestaña.
+  // Con Ctrl, el enlace se abre en otra pestaña.
   expect(click(true)).toBe(false);
   expect(click()).toBe(true);
   expect(detail).toBe(go().href);
 });
 
-// Con dos partes del mismo nombre, el navegador no hace viajar ninguna.
+// Si dos elementos tienen el mismo nombre, el navegador no anima ninguno.
 it('al abrir la comparativa solo viaja la foto de la barra', () => {
   document.body.insertAdjacentHTML(
     'beforeend',

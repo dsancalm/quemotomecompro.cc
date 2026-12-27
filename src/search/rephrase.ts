@@ -5,9 +5,12 @@ import { brandPattern, brandsIn, findBrands, isModelWord } from './names';
 import { REJECTED_AFTER } from './reader';
 import { TYPE } from './vocabulary';
 
-/** Entre los 15 y los 19 años, la edad de quien conduce dice qué carnet puede tener; los de carnet o los de la moto, no. */
+/**
+ * Entre los 15 y los 19 años, la edad de quien conduce determina qué carnet puede tener. No se debe
+ * confundir con los años de carnet ni con los de la moto.
+ */
 const YOUNG_AGE =
-  // Para correr en un circuito de tierra no hace falta carnet.
+  // Para correr en un circuito de tierra no se necesita carnet.
   '(?<!\\bcross\\b.*)(?!.*\\bcross\\b)' +
   '(?<=(?:^|[,.|] ?|\\b(?:teng[oa]|tiene|cumpl[a-z]*|con|para|(?<!motos? )de) ))1[5-9] anos\\b(?! (?:de (?:carnet|experiencia|antiguedad)|sin (?:carnet|experiencia)|con (?:el )?(?:carnet|a-?2?\\b)|conduciendo|montando|llevando|tuve|tenia)\\b)';
 const AGE = new RegExp(`(?!${YOUNG_AGE})\\b\\d{1,2} anos\\b`, 'g');
@@ -16,7 +19,10 @@ const PERSON =
   'personas?|alguien|gente|adultos?|jovenes|joven|chic[oa]s?|chaval(?:es|as?)?|hombres?|mujer(?:es)?|senor(?:es|as?)?|tio|tia|hij[oa]s?|sobrin[oa]s?|herman[oa]s?|novat[oa]s?|principiantes?|conductor(?:es|as?)?|pilotos?|moter[oa]s?';
 const CHILD = '(?:hij|niet|sobrin|herman|prim|ahijad|nin|cri|nen)[oa]';
 
-/** "Un chico de menos de 25 años" y "carnet de hace 3 años": los años son de la persona o de su carnet. */
+/**
+ * En "Un chico de menos de 25 años" y "carnet de hace 3 años", los años corresponden a la persona o
+ * a su carnet.
+ */
 const PERSONAL_AGE = new RegExp(
   `\\b(${PERSON}|(?:carnet?s?|permiso|licencia)(?: (?:de )?(?:moto|coche|a-?[12]|b|a))?|experiencia|soy|somos|monto|conduzco|montando|conduciendo)` +
     '((?: (?!motos?\\b|(?:nakeds?|trails?|customs?|scooters?|deportivas?)\\b)[a-z][a-z\\d-]*){0,4}?)' +
@@ -24,7 +30,10 @@ const PERSONAL_AGE = new RegExp(
   'g',
 );
 
-/** "No quiero una Yamaha de 20 años" rechaza las de ese año; "no quiero gastar mucho en una de 20 años", no. */
+/**
+ * "No quiero una Yamaha de 20 años" rechaza las de esa edad, mientras que "no quiero gastar mucho
+ * en una de 20 años" no las rechaza.
+ */
 const madeAgo = (before: string, age: string) =>
   `${/\b(?:no|ni|nada)\b(?: (?:quiero|busco|necesito)\b)?(?:(?! (?:en|con|quiero|busco|necesito)\b)[^,.;|])*$/.test(before) ? '' : '| '}de ${THIS_YEAR - Number(age)}`;
 
@@ -34,7 +43,10 @@ const DESCRIBED = new RegExp(
 const OWNED =
   /\b(?:tengo|tenia|tuve|llevo|vengo|vend[io]|cambi(?:o|ar)|dej(?:o|ar)|mi)\b(?:(?! (?:quiero|busco)\b)[^,.;|])*$/;
 
-/** "Z900 que tenga 5 años": solo si justo antes va una moto; si no, puede ser la edad de cualquiera. */
+/**
+ * Lee "Z900 que tenga 5 años" solo si justo antes se cita una moto. En otro caso puede ser la edad
+ * de cualquiera.
+ */
 const datedByBike =
   (catalog: IndexedBike[]) =>
   (text: string): string => {
@@ -55,11 +67,12 @@ const datedByBike =
             '',
           );
         const words = before.match(/[a-z\d]+/g) ?? [];
-        // "Z900 de 5 años", pero ni "tengo Z900 de 5 años" ni "hasta 3000 euros de 40 años".
+        // Reconoce "Z900 de 5 años", pero no "tengo Z900 de 5 años" ni "hasta 3000 euros de 40
+        // años".
         if (
           link !== 'que tenga' &&
           (OWNED.test(before) ||
-            // Hay una Alto 125 y una Activa, pero "un hombre alto de 50 años" no las pide.
+            // Existen una Alto 125 y una Activa, pero "un hombre alto de 50 años" no las pide.
             DESCRIBED.test(before) ||
             !isName(words.findLast((word) => /[a-z]/.test(word)) ?? ''))
         )
@@ -81,7 +94,7 @@ const datedByBike =
     );
   };
 
-/** "Que tenga menos de 5 años" y "de hace 10 años" hablan de cuándo se fabricó. */
+/** "Que tenga menos de 5 años" y "de hace 10 años" indican cuándo se fabricó la moto. */
 const datedByAge = (text: string) =>
   text
     .replace(PERSONAL_AGE, '$1$2 |')
@@ -127,7 +140,7 @@ const datedByAge = (text: string) =>
       madeAgo(whole.slice(0, at), age),
     );
 
-/** "Moto para Lucas, que tiene 8 años", y no "para ciudad que tenga 8 años". */
+/** Reconoce "Moto para Lucas, que tiene 8 años", pero no "para ciudad que tenga 8 años". */
 const IS_FOR_SOMEONE = new RegExp(
   `\\bquieren?\\b|\\b(?:${CHILD}|el pequeno) que t|\\b(?:regal|compr)arle|\\ble (?:quiero|voy a) (?:regal|compr)ar\\b|\\bpara (?!(?:la|ir|mi (?:que|mujer|marido|novi[oa]|pareja|padre|madre)|ciudad|carretera|campo|diario|viaj[a-z]+|trabaj[a-z]+|llev[a-z]+)\\b)(?!el [a-z])`,
 );
@@ -136,7 +149,10 @@ const HAS_CHILD = new RegExp(
   `\\b(?:(?:${CHILD}|chic[oa])s?|chaval[ae]?s?|adolescentes?|el pequeno)\\b`,
 );
 
-/** Con menos de 15 años se avisa de que no hay carnet; "naked que tenga 8 años" habla de la moto. */
+/**
+ * Con menos de 15 años se avisa de que no hay carnet. En "naked que tenga 8 años" se trata de la
+ * edad de la moto.
+ */
 const readChildAge = (words: string, at: number, text: string) => {
   if (
     /^t(?:enga|iene)/.test(words) &&
@@ -150,10 +166,14 @@ const readChildAge = (words: string, at: number, text: string) => {
   return '| infantil, la mas ligera |';
 };
 
-/** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
+/**
+ * Elimina las cifras que se refieren a otros datos: aceleración, trayectos, edad, peso de quien
+ * conduce o porcentajes.
+ */
 const withoutOtherNumbers = (text: string) =>
   text
-    // "Para mi hijo de 9" y "mi nieto tiene 9 y quiere una": en "ir con mi hijo de 9" va detrás.
+    // Reconoce "Para mi hijo de 9" y "mi nieto tiene 9 y quiere una". En "ir con mi hijo de 9", el
+    // hijo va de pasajero.
     .replace(
       new RegExp(
         `\\b(?:para (?:mi|un|una|el|la) ${CHILD}(?: (?:pequen[oa]|median[oa]|mayor|menor))? de (?:[4-9]|1[0-4])(?= *(?:$|[,.;|]|(?:y|que)\\b))|${CHILD} (?:tiene|cumple) (?:[4-9]|1[0-4])(?=,? (?:y )?quiere una?\\b))(?!.*\\b(?:detras|atras|paquete)\\b)`,
@@ -173,12 +193,12 @@ const withoutOtherNumbers = (text: string) =>
       /\b(?:(?:hij|niet|sobrin|herman|chic)[oa] (?:de|con)|teng[oa]|tiene|cumpl[eo]) 1[5-9]\b(?= *(?:y\b|que\b|en\b|el\b|[,.;|]|$)|(?<=[oa] (?:de|con) \d\d)(?! anos))/g,
       '$& anos',
     )
-    // La autonomía sí habla de la moto: se marca para no quitarla.
+    // La autonomía sí describe la moto, por lo que se marca para no eliminarla.
     .replace(
       /(?<=\d ?)(?:km|kms|kilometros) (?:sin (?:repostar|parar)|(?:con|por) (?:(?:un|el|cada) )?deposito|del? (?:un )?tiron)\b/g,
       'km de autonomia',
     )
-    // Los que lleva hechos una moto usada: el catálogo no sabe de unidades sueltas.
+    // Kilómetros recorridos por una moto usada. El catálogo no incluye unidades concretas.
     .replace(
       /\b(?<!\b(?:hago|hacer) )\d{4,} ?(?:km|kms|kilometros)\b(?! (?:al|por|anuales))/g,
       'kilometraje',
@@ -188,12 +208,12 @@ const withoutOtherNumbers = (text: string) =>
       /(?<!autonomia[^|\d,]*(?:\d+ ?(?:km )?(?:a|y|o|-) ?)?)(?<!(?:\/|\b(?:cada|a los|por)) ?)\b\d+ ?(?:km|kms|kilometros)\b(?! ?\/| por hora| de autonomia)(?: (?:al dia|diarios|cada dia))?/g,
       '| trayecto |',
     )
-    // Lo que se paga cada mes o por el seguro no es el precio de la moto.
+    // La cuota mensual o el precio del seguro no son el precio de la moto.
     .replace(
       /\b\d+ ?(?:€|euros)? (?=(?:al|por|cada) (?:mes|ano|semana)\b)|(?<=\b(?:seguro|mantenimiento|cuotas?)(?: (?:que|no|de|hasta|menos|mas|maximo|cueste))* )\d+ ?(?:€|euros)/g,
       '| ',
     )
-    // El par "a 6000 vueltas".
+    // Régimen del par, como "a 6000 vueltas".
     .replace(
       /(?:\b(?:(?:a|por) )?(?:(?:menos|mas|debajo|encima) de )?(?:las |unas )?)?\b\d{3,5} ?(?:rpm|vueltas|revoluciones)\b/g,
       '| revoluciones |',
@@ -207,12 +227,12 @@ const withoutOtherNumbers = (text: string) =>
       /\bpes[oa] (?:unos )?(?:cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien)(?: y [a-z]+)?(?: kilos)?\b/g,
       '| pesopiloto |',
     )
-    // "Mido 1,75, 80 kg": lo que pesa quien conduce, no la moto.
+    // En "Mido 1,75, 80 kg", el peso corresponde a quien conduce y no a la moto.
     .replace(
       /(?<=(?:\b[12]\.\d\d?|\bmetros?|\bmid[oe])\b[^|]*)(?<!\b(?:de|a|hasta|max|maximo|minimo|unos|pese|mas|menos|supere|pase) )\b(?:pes[oa] (?:unos )?)?(?:[4-9]\d|1[0-3]\d) ?(?:kg|kilos)\b(?! (?:como |de |o )?(?:max|mucho|menos|mas|min))/g,
       '| pesopiloto |',
     )
-    // "Un señor de 50": no se sabe si son años o kilos, pero cc no.
+    // En "Un señor de 50" no se sabe si son años o kilos, pero no es una cilindrada.
     .replace(
       /\b(persona|alguien|hombre|mujer|chic[oa]|ti[oa]|senora?|abuel[oa]|padre|madre) de (?:[3-9]\d)\b(?!\.| ?(?:kg|kilos|cv|cc))/g,
       '$1 | ',
@@ -226,11 +246,11 @@ const withoutOtherNumbers = (text: string) =>
       '|',
     );
 
-/** Pone en cifras la cilindrada que se dice con palabras. */
+/** Convierte en cifras la cilindrada expresada con palabras. */
 const spellOutDisplacement = (text: string) =>
   text
     .replace(/\bmedio litro\b/g, '500 cc')
-    // "1,2 litros", salvo que sea lo que gasta.
+    // Reconoce "1,2 litros", salvo que se refiera al consumo.
     .replace(
       /(?<!(?:gast|consum)[^|,]*)\b([12]\.\d) ?(?:l|litros)\b(?! ?(?:\/|a |cada|por|de))/g,
       (_, litres) => `${litres * 1000} cc`,
@@ -240,7 +260,7 @@ const spellOutDisplacement = (text: string) =>
       (words) =>
         words.includes('trail') ? 'trail maxi900' : 'scooter maxi250',
     )
-    // Más de 125 excluye las de 125: son las que piden otro carnet.
+    // Más de 125 excluye las motos de 125, porque las siguientes exigen otro carnet.
     .replace(
       /\b(?:mas de|superior a) 125(?!\d| ?(?:cv|hp|caballos|kw|kg|kilos|km|nm)\b)/g,
       'desde 126',
@@ -250,7 +270,7 @@ const spellOutDisplacement = (text: string) =>
       'de 1000 cc',
     );
 
-/** La moto que ya se tiene o que sirve de referencia no es la que se busca. */
+/** La moto actual o de referencia no es la que se busca. */
 const withoutOtherBikes = (text: string) =>
   text
     .replace(
@@ -284,13 +304,13 @@ const spreadToNumbers = (text: string) =>
     '$1 ni ',
   );
 
-/** Reparte la negación: "no quiero scooter, custom ni enduro" rechaza los tres. */
+/** Aplica la negación a cada elemento: "no quiero scooter, custom ni enduro" rechaza los tres. */
 function spreadNegation(text: string, names: string, last: string): string {
   const list = new RegExp(
     `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,.;\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
     'g',
   );
-  // Sin conjunción final no es una lista: "no quiero scooter, custom".
+  // Sin una conjunción final no se trata de una lista: "no quiero scooter, custom".
   const isList = new RegExp(` (?:${last}) (?:(?! (?:y|o|ni) )[^,])*$`);
   return text.replace(list, (items) =>
     isList.test(items) ? items.replace(/, ?| (?:y|o) /g, ' ni ') : items,
@@ -307,15 +327,18 @@ const rejectBoth = (text: string, names: string) =>
     '$1 no, $2 ',
   );
 
-/** Lo que se dice de una moto con una palabra y sin medida. */
+/** Características que se expresan con una palabra y sin medida. */
 const FEATURE =
   '(?:de )?(?:cadena|cardan|correa|(?:mono|bi|tri|tetra)cilindric[ao]s?|(?:\\d|un(?: solo)?) cilindros?)';
 
-/** Lo que sí puede seguir a lo que se niega. */
+/** Texto que se admite detrás de lo que se niega. */
 const GOES_ON =
   '(?:(?:y|e|o|ni|no|si|me|pero|muy|tan|demasiado|por|para)\\b|electric|potente|pesad|grande|pequen|car[ao]|barat|rapid|antigu|viej|nuev|modern|(?:de|del|con) (?!\\d cilindros)(?:\\d|mas|menos|ano)|(?:de )?(?:los |anos )+\\d|(?:desde|hasta|entre|antes de|anterior(?:es)? a|despues de|posterior(?:es)? a) (?:19|20)\\d\\d|que (?:sea |tenga |lleve )?(?:gaste |pese |cueste |consuma |mida |pase )?(?:de )?mas)';
 
-/** Un "no" acaba en lo que niega: en "sin cadena refrigerada por agua" se pide el agua. */
+/**
+ * Un "no" termina en lo que niega. En "sin cadena refrigerada por agua" se pide la refrigeración
+ * por agua.
+ */
 function endNegation(
   text: string,
   types: string,
@@ -327,7 +350,7 @@ function endNegation(
     '\\b(?:no|sin|ni|nada|salvo|menos)(?: (?:una?|las?|los|el|sea|lleve|tenga|de|con|que|quiero|busco|me|gustan?|nada|marca)){0,4}';
   const next = `(?=[a-z\\d])(?!${GOES_ON})`;
   const readable = text
-    // "No quiero una Honda monocilíndrica" no pide ninguna de las dos cosas.
+    // "No quiero una Honda monocilíndrica" no pide ninguna de las dos características.
     .replace(
       new RegExp(
         `(\\bno (?:quiero|busco|me gustan?) (?:(?:una?|las?|los) )?(?:${names})) (?=(?:${FEATURE}|(?:${names})(?! o ))\\b)`,
@@ -347,7 +370,7 @@ function endNegation(
       '$1 | ',
     );
   if (!brands) return readable;
-  // Detrás de una marca puede ir el modelo.
+  // Detrás de una marca puede aparecer el modelo.
   return readable.replace(
     new RegExp(`(${no} (?:${brands})) ${next}(?=([a-z\\d-]+))`, 'g'),
     (words, refused, word) =>
@@ -367,7 +390,10 @@ function rejectWorse(text: string, names: string): string {
   return text.replace(preference, '$1 | no ');
 }
 
-/** "La KTM 390 me queda pequeña": sin decir el modelo, solo se sabe la marca y la cilindrada. */
+/**
+ * "La KTM 390 me queda pequeña" no indica el modelo, por lo que solo se conocen la marca y la
+ * cilindrada.
+ */
 const rejectOutgrown = (text: string, brands: string) =>
   brands
     ? text.replace(
@@ -407,14 +433,15 @@ export function rephrase(text: string, catalog: IndexedBike[]): string {
     ),
     names,
   );
-  // "No quiero custom y una Yamaha" pide la Yamaha: con "y", la lista es de una sola cosa.
+  // "No quiero custom y una Yamaha" pide la Yamaha, porque con "y" la lista contiene un solo
+  // elemento.
   return (
     [
       [TYPE, 'ni|y|o'],
       [brands, 'ni|y|o'],
       [names, 'ni'],
     ]
-      // Al comparar no hay marcas, y una lista vacía encajaría con cualquier texto.
+      // Al comparar no hay marcas, y una lista vacía coincidiría con cualquier texto.
       .filter(([items]) => items)
       .reduce(
         (written, [items = '', last = '']) =>

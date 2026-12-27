@@ -127,13 +127,15 @@ describe('updateRegistries', () => {
     await updateRegistries({ dir, currentYear: 1991 });
     const read = () => readFileSync(join(dir, 'rdw/1991.tsv'), 'utf8');
     expect(read()).toBe(saved);
-    // Borrado a propósito, sí: puede ser para quitar un dato personal.
+    // Un fichero borrado a propósito sí se vuelve a solicitar, porque puede haberse borrado para
+    // eliminar un dato personal.
     unlinkSync(join(dir, 'rdw/1991.tsv'));
     await updateRegistries({ dir, currentYear: 1991 });
     expect(read()).not.toBe(saved);
   });
 
-  // Con el año entero en un fichero, un solo mes caído impedía guardar los demás.
+  // Cuando el año entero se guardaba en un fichero, el fallo de un solo mes impedía guardar los
+  // demás.
   it('guarda cada mes de la DGT aunque falle otro, y el siguiente día solo pide ese', async () => {
     const zip = () => new Response(new Uint8Array(zipOf(dgtLine())));
     const link = (month: string) =>
@@ -175,7 +177,7 @@ describe('updateRegistries', () => {
     expect(readdirSync(join(dir, 'dgt'))).toEqual(['2027-01.tsv']);
   });
 
-  // Pedirlo otra vez contaría dos veces sus motos.
+  // Si se volviera a solicitar, sus motos se contarían dos veces.
   it('suma los meses que faltaban a un año sin repetir los que ya van en su fichero', async () => {
     mkdirSync(join(dir, 'dgt'), { recursive: true });
     const yearly = { brand: 'YAMAHA', model: 'MTN690-U', year: 2022, units: 5 };
@@ -191,7 +193,7 @@ describe('updateRegistries', () => {
       '202207.zip': zip,
     });
     await updateRegistries({ dir, currentYear: 1991 });
-    // Julio de 2022 faltaba: la DGT no lo daba.
+    // Faltaba julio de 2022, porque la DGT no lo ofrecía.
     expect(readdirSync(join(dir, 'dgt'))).toEqual(['2022-07.tsv', '2022.tsv']);
     const rows = readObservations('dgt', dir);
     expect(rows.map(({ year, units }) => [year, units])).toEqual([

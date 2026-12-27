@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { Credit } from './BikeCard';
 
-// Lo exigen las licencias de Commons, y la foto puede no ser de esa generación.
+// Las licencias de Commons lo exigen y, además, la foto puede no ser de esa generación.
 it('acredita al autor y su licencia, y avisa si la foto sirve a varias fichas', () => {
   const { container } = render(
     <Credit

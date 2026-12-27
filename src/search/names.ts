@@ -5,7 +5,7 @@ import { atoms, normalize } from './text';
 
 interface Name {
   text: string;
-  /** Posiciones de `text` donde empieza o acaba un átomo. */
+  /** Posiciones de `text` en las que empieza o termina un átomo. */
   edges: Set<number>;
 }
 
@@ -28,13 +28,16 @@ function nameOf(bike: IndexedBike): Name {
 /** Una "a" final suele indicar ABS: la CB650RA es una CB650R. */
 const withoutAbs = (name: string) => name.replace(/(\d[a-z]*)a$/, '$1');
 
-/** "V-Strom 800DE" y "Z900SE": si no está esa versión, vale el modelo. */
+/** En "V-Strom 800DE" y "Z900SE" se acepta el modelo si no existe esa versión. */
 const withoutVersion = (name: string) =>
   name.replace(/(\d{3,})(?:de|se|xt)$/, '$1');
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
-/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r" y "hornet cb1000", con la cifra o el código delante. */
+/**
+ * Formas de leer un nombre: literal, sin el ABS y con la cifra o el código delante, como en "duke
+ * 890 r" y "hornet cb1000".
+ */
 function spellings(words: string[]): string[] {
   const name = joined(words);
   const [first = '', number = '', ...others] = words;
@@ -51,32 +54,33 @@ function spellings(words: string[]): string[] {
   ];
 }
 
-/** Se llama justo así, sin nada más. Nadie escribe el "YZF" de la R1. */
+/** El nombre coincide exactamente. El "YZF" de la R1 es opcional, porque casi nadie lo escribe. */
 const isNamed = (bike: IndexedBike, wanted: string) =>
   [wanted, `yzf${wanted}`].includes(nameOf(bike).text);
 
-/** Añade un apellido a lo escrito: la R1M para "r1", la GS Adventure para "gs". */
+/** El nombre añade un apellido al texto escrito: la R1M para "r1", la GS Adventure para "gs". */
 const isVariant = (bike: IndexedBike, wanted: string) =>
   !/^\d+$/.test(wanted) &&
   nameOf(bike).text.includes(wanted) &&
   /^[a-z]+$/.test(nameOf(bike).text.split(wanted).at(-1) ?? '');
 
 /**
- * Lo probable que es que se refieran a esta. Llamarse justo así pesa, pero no
- * basta: "multistrada" es la V4 y no la de 2013 con 6 matriculaciones.
+ * Probabilidad de que el texto se refiera a esta moto. La coincidencia exacta aumenta el
+ * valor, pero no es suficiente: "multistrada" es la V4 y no la de 2013, con 6
+ * matriculaciones.
  */
 function likelihood(bike: IndexedBike, wanted: string): number {
   const demand = demandFor(bike);
-  // Lo que ya no se vende desde hace mucho no tapa a las actuales: "tiger 900".
+  // Las motos que dejaron de venderse hace mucho no ocultan a las actuales: "tiger 900".
   if (isNamed(bike, wanted))
     return bike.yearTo > THIS_YEAR - 20 ? demand * 20 : demand;
   return isVariant(bike, wanted) ? demand / 30 : demand;
 }
 
-/** "125" o "400" sueltos son una cilindrada; "916" o "748", un modelo. */
+/** "125" o "400" sin nada más son una cilindrada, mientras que "916" o "748" son un modelo. */
 const isRound = (number: string) => Number(number) % 5 === 0;
 
-/** Compara sin espacios ni guiones, pero sin partir números: "z90" no es la Z900. */
+/** Compara sin espacios ni guiones, pero sin dividir los números: "z90" no es la Z900. */
 function matches(bike: IndexedBike, wanted: string): boolean {
   const { text, edges } = nameOf(bike);
   for (
@@ -88,17 +92,17 @@ function matches(bike: IndexedBike, wanted: string): boolean {
   return false;
 }
 
-/** Marcas que casi nadie escribe enteras. */
+/** Marcas que casi nunca se escriben completas. */
 const SHORT_BRANDS = ['harley', 'guzzi', 'enfield', 'morini', 'agusta'];
 
-/** La marca entera o su forma corta. */
+/** Nombre completo de la marca o su forma corta. */
 export function brandPattern(brand: string): string {
   const parts = atoms(brand);
   const short = parts.filter((part) => SHORT_BRANDS.includes(part));
   return `\\b(?:${[parts.join('[ -]?'), ...short].join('|')})\\b`;
 }
 
-/** También cuenta la marca que va dentro del modelo: "Piaggio Vespa Primavera" es una Vespa. */
+/** Incluye también la marca que forma parte del modelo: "Piaggio Vespa Primavera" es una Vespa. */
 export function isOfBrands(brands: string[]): (bike: IndexedBike) => boolean {
   const prefixes = brands.map((brand) => atoms(brand).join(''));
   return (bike) => {
@@ -112,18 +116,21 @@ export function isOfBrands(brands: string[]): (bike: IndexedBike) => boolean {
 
 interface CatalogNames {
   brands: [brand: string, pattern: RegExp][];
-  /** Las palabras sueltas de los modelos. */
+  /** Palabras sueltas de los nombres de los modelos. */
   words: Set<string>;
-  /** Todos los modelos seguidos: descarta de una vez lo que no está en ninguno. */
+  /**
+   * Todos los modelos en un solo texto, para descartar de una vez las palabras que no están en
+   * ninguno.
+   */
   models: string;
-  /** Las marcas, sin espacios ni guiones. */
+  /** Nombres de las marcas, sin espacios ni guiones. */
   brandWords: Set<string>;
 }
 
 const catalogNames = new WeakMap<IndexedBike[], CatalogNames>();
 const modelTexts = new WeakMap<IndexedBike, string>();
 
-/** Limpiar un nombre cuesta, y al comparar se miran todos varias veces. */
+/** Limpiar un nombre es costoso y, al comparar, todos se consultan varias veces. */
 function modelTextOf(bike: IndexedBike): string {
   const text = modelTexts.get(bike) ?? normalize(bike.model);
   modelTexts.set(bike, text);
@@ -157,7 +164,7 @@ export function findBrands(text: string, catalog: IndexedBike[]): string[] {
   );
   const brands = found.map(([brand]) => brand);
   if (brands.length < 2) return brands;
-  // "Mash X-Ride" y "Harley-Davidson LiveWire" no citan también las marcas Ride y LiveWire.
+  // "Mash X-Ride" y "Harley-Davidson LiveWire" no citan además las marcas Ride y LiveWire.
   const isModelOfAnother = ([name, pattern]: [string, RegExp]) =>
     catalog.some(
       (bike) =>
@@ -168,7 +175,7 @@ export function findBrands(text: string, catalog: IndexedBike[]): string[] {
   return found.filter((it) => !isModelOfAnother(it)).map(([brand]) => brand);
 }
 
-/** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
+/** Modelos cuyo nombre es una palabra común. Solo se tienen en cuenta si se cita la marca. */
 const COMMON_WORDS = new Set(
   `abs adventure africa alex alto america aventura base bike black cafe california carbon carrera cc centro chopper
   city classic cm country cross custom cv dark delivery deluxe dream edition electric enduro estrella evo
@@ -182,13 +189,19 @@ const COMMON_WORDS = new Set(
   ),
 );
 
-/** Modelos que se llaman como una palabra de la calle: "un caballero", "la senda del monte". */
+/**
+ * Modelos cuyo nombre se usa también en el lenguaje cotidiano: "un caballero", "la senda del
+ * monte".
+ */
 const MASCULINE_WORDS =
   /^(?:alpinista|bravo|caballero|cargo|centauro|delirio|demonio|libero|mantra|milano|mito|puma|robo|saturno|sonar|tango|tornado|vigor)$/;
 const FEMININE_WORDS =
   /^(?:area|calima|cota|diversion|duna|elite|eva|gamma|integra|leonardo|napoleon|paul|primavera|rambla|senda|vienna|vision)$/;
 
-/** Sin la marca ni la cilindrada, solo son la moto si van solas o el artículo la delata: "una Caballero", "un Integra". */
+/**
+ * Sin la marca ni la cilindrada, solo se interpretan como la moto si aparecen solos o si el
+ * artículo lo indica: "una Caballero", "un Integra".
+ */
 function isEverydayWord(words: string[], start: number): boolean {
   const word = words[start] ?? '';
   const before = words[start - 1] ?? '';
@@ -204,31 +217,33 @@ function isEverydayWord(words: string[], start: number): boolean {
 }
 
 export interface ModelMatch {
-  /** De la más a la menos probable. */
+  /** Motos de mayor a menor probabilidad. */
   bikes: IndexedBike[];
-  /** La primera se llama justo así y es el único modelo que se llama así. */
+  /** La primera coincide exactamente y es el único modelo con ese nombre. */
   isExact: boolean;
-  /** El nombre tal como se ha escrito. */
+  /** Nombre tal como se ha escrito. */
   name: string;
-  /** El texto anterior y posterior al nombre encontrado. */
+  /** Texto anterior y posterior al nombre encontrado. */
   before: string;
   after: string;
-  /** Dónde empieza y acaba el nombre en el texto. */
+  /** Posiciones en las que empieza y termina el nombre dentro del texto. */
   start: number;
   end: number;
 }
 
 interface Options {
   brands?: string[];
-  /** Con marca, acepta que un número suelto sea parte del nombre: "harley 883". */
+  /** Si se indica la marca, acepta que un número suelto forme parte del nombre: "harley 883". */
   numbers?: boolean;
-  /** Lo que sobra junto a otro nombre: el "XT" de "V-Strom 650 XT" es su versión y no otra moto. */
+  /**
+   * Texto sobrante junto a otro nombre: el "XT" de "V-Strom 650 XT" es su versión y no otra moto.
+   */
   isLeftover?: boolean;
   /** Admite nombres de dos letras: "la GS no". */
   isShort?: boolean;
 }
 
-/** "650 XT": la versión que se ha escrito y que no está en el catálogo. */
+/** Versión que se ha escrito y que no está en el catálogo, como "650 XT". */
 export function missingVersion({
   name,
   bikes,
@@ -241,10 +256,16 @@ export function missingVersion({
     : undefined;
 }
 
-/** Espacios y símbolos del final. La puntuación se queda: "Z900 no, MT-07" solo rechaza la primera. */
+/**
+ * Espacios y símbolos finales. La puntuación se conserva, porque en "Z900 no, MT-07" solo se
+ * rechaza la primera.
+ */
 const LOOSE_END = /[^a-z\d|¬€,.;]+$/;
 
-/** Busca el nombre de modelo más largo que aparezca en el texto. `|` y la puntuación separan trozos inconexos. */
+/**
+ * Busca el nombre de modelo más largo que aparece en el texto. `|` y los signos de puntuación
+ * separan fragmentos independientes.
+ */
 export function findModel(
   text: string,
   catalog: IndexedBike[],
@@ -259,19 +280,19 @@ export function findModel(
   const hasBrand = brands.length > 0;
   const candidates = hasBrand ? catalog.filter(isOfBrands(brands)) : catalog;
   const tokens = [...text.matchAll(/\d+\.\d+|[a-z\d]+|[|,;]|\.(?= |$)/g)];
-  // Ningún nombre sigue tras una coma: "custom, 125".
+  // Ningún nombre continúa después de una coma: "custom, 125".
   const words = tokens.map(([word]) => word.replace(/[,;.]$/, '|'));
   const isAlone = words.filter((word) => !isFiller(word)).length === 1;
 
   const shortest = isLeftover ? 4 : isAlone || isShort ? 2 : 3;
-  // "Hero Honda" y "Bajaj Kawasaki" llevan otra marca en el nombre: "una Honda" no las cita.
+  // "Hero Honda" y "Bajaj Kawasaki" incluyen otra marca en el nombre, y "una Honda" no las cita.
   const isDistinctive = (word: string) =>
     hasBrand ||
     (word.length >= shortest &&
       !COMMON_WORDS.has(word) &&
       !brandWords.has(word));
 
-  // "honda foo 125" no es una Honda de 125 cualquiera: falta la Foo.
+  // "honda foo 125" no equivale a cualquier Honda de 125, porque la Foo no está en el catálogo.
   const isPartOfOther = (start: number) => {
     const previous = words[start - 1] ?? '|';
     return (
@@ -285,7 +306,7 @@ export function findModel(
       ? numbers ||
         ((hasBrand || (isAlone && wanted.length > 2)) && !isRound(wanted))
       : /\d/.test(wanted) || isDistinctive(wanted);
-    // "2t o 4t me da igual" habla del motor.
+    // "2t o 4t me da igual" se refiere al motor.
     const isStroke = !hasBrand && /^[24]t$/.test(wanted);
     if (!canBeName || isStroke || !models.includes(wanted)) return [];
     return candidates.filter((bike) =>
@@ -295,11 +316,11 @@ export function findModel(
     );
   };
 
-  /** La Street Triple RS es una 765 aunque su nombre no lo diga. */
+  /** La Street Triple RS es una 765, aunque su nombre no lo indique. */
   const withSize = (span: string[]): IndexedBike[] => {
     const size = span.find((word) => /^\d{3,4}$/.test(word));
     const name = joined(span.filter((word) => word !== size));
-    // "Street Glide 2009" lleva el año.
+    // "Street Glide 2009" incluye el año.
     if (/^(?:19[89]|20[0-2])\d$/.test(size ?? '')) return [];
     if (!size || !/^[a-z]{6,}$/.test(name) || isFiller(span[0] ?? ''))
       return [];
@@ -314,7 +335,7 @@ export function findModel(
       const span = words.slice(start, start + length);
       if (span.includes('|') || isFiller(span.join(' '))) continue;
       if (length === 1 && !hasBrand && isEverydayWord(words, start)) continue;
-      // El carnet no cita la Street Triple S A2 si no se dice entera.
+      // La mención del carnet no cita la Street Triple S A2 si el nombre no está completo.
       if (length < 3 && /^a[12]$/.test(span.at(-1) ?? '')) continue;
       // "Con 300 cc más" no cita la 300 CC.
       if (
@@ -324,7 +345,7 @@ export function findModel(
         continue;
       if (numbers && /^\d+$/.test(span.join('')) && isPartOfOther(start))
         continue;
-      // "Zontes 125 U" es un nombre; "una 125", no.
+      // "Zontes 125 U" es un nombre, mientras que "una 125" no lo es.
       const isPadded = isFiller(span[0] ?? '') || isFiller(span.at(-1) ?? '');
       const tries = (isPadded ? [joined(span)] : spellings(span)).map(
         (wanted) => ({
@@ -332,7 +353,8 @@ export function findModel(
           found: search(wanted, isPadded || wanted.length === 1),
         }),
       );
-      // "Panigale 899" es la 899 Panigale antes que otra Panigale de esa cilindrada.
+      // "Panigale 899" se interpreta como la 899 Panigale antes que como otra Panigale de esa
+      // cilindrada.
       const exact = tries.find(({ wanted, found }) =>
         found.some((bike) => isNamed(bike, wanted)),
       );
@@ -371,7 +393,7 @@ export function findModel(
   return undefined;
 }
 
-/** La marca con la que acaba el texto y lo que la precede. */
+/** Marca con la que termina el texto y contenido que la precede. */
 export function splitBrand(
   text: string,
   catalog: IndexedBike[],
@@ -387,8 +409,8 @@ export const withoutBrand = (text: string, brand: string) =>
   text.replace(new RegExp(brandPattern(brand)), '|');
 
 /**
- * Junta las palabras del modelo citado con su marca y su nombre exacto, para que
- * "KTM 890 Adventure" o "Honda Cross Cub" no se lean como un tipo de moto.
+ * Une las palabras del modelo citado con su marca y su nombre exacto, para que "KTM 890
+ * Adventure" o "Honda Cross Cub" no se interpreten como un tipo de moto.
  */
 export function joinExactName(text: string, catalog: IndexedBike[]): string {
   const brands = findBrands(text, catalog);
@@ -396,7 +418,8 @@ export function joinExactName(text: string, catalog: IndexedBike[]): string {
     brands,
   });
   const name = joined([model?.name ?? '']);
-  // Sin marca, solo si el número va delante: "790 adventure" es la KTM y "scrambler 125", un tipo.
+  // Sin la marca, solo se acepta si el número va delante: "790 adventure" es la KTM y "scrambler
+  // 125", un tipo.
   if (!brands.length && !/^\d{3,4}[a-z]{4}/.test(name)) return text;
   if (!model?.bikes.some((bike) => nameOf(bike).text === name)) return text;
   const written = new RegExp(
@@ -405,11 +428,11 @@ export function joinExactName(text: string, catalog: IndexedBike[]): string {
   return text.replace(written, (words) => words.replace(/[^a-z\d]+/g, ''));
 }
 
-/** Igual para el mismo modelo aunque cambie la generación. */
+/** Es igual para el mismo modelo, aunque cambie la generación. */
 export const modelKey = (bike: IndexedBike) =>
   `${bike.brand} ${nameOf(bike).text}`;
 
-/** De la más reciente a la más antigua. */
+/** Ordena de la más reciente a la más antigua. */
 export const generationsOf = (bike: IndexedBike, bikes: IndexedBike[]) =>
   bikes
     .filter((other) => modelKey(bike) === modelKey(other))

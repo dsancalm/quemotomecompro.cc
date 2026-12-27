@@ -7,7 +7,10 @@ import { modelKey } from './names/models.ts';
 import { LAST_YEAR } from './observations.ts';
 import { type CommonsImage, searchImages } from './sources/commons.ts';
 
-/** Por la clave de `modelKey` o el `id` de una generación: su foto, o `null` si se buscó y no hay. */
+/**
+ * Foto de cada moto según la clave de `modelKey` o el `id` de una generación. Es `null` si se buscó
+ * y no hay ninguna.
+ */
 type Photos = Record<string, Photo | null>;
 
 const PHOTOS_FILE = 'catalog/photos.json';
@@ -15,15 +18,20 @@ const PHOTOS_FILE = 'catalog/photos.json';
 export const readPhotos = (): Photos => readRecord(PHOTOS_FILE);
 export const writePhotos = (photos: Photos) => writeRecord(PHOTOS_FILE, photos);
 
-/** La de su generación o, si no hay, la del modelo, que puede ser de otra. */
+/**
+ * Devuelve la foto de su generación o, si no la hay, la del modelo, que puede ser de otra
+ * generación.
+ */
 export const photoOf = (bike: Bike, photos: Photos) =>
   photos[bike.id] ?? photos[modelKey(bike.brand, bike.model)];
 
-/** Detalles, carreras y maquetas: no enseñan la moto de serie. */
+/** Detalles, carreras y maquetas, que no muestran la moto de serie. */
 const PARTIAL =
   /engine|cutaway|motor(?!cycle|rad|bike|show)|detail|cockpit|dash|instrument|tacho|speedo|logo|badge|emblem|tank|exhaust|wheel|brake|headl|\brear\b|\bback\b|seat|\brac(e|ing)\b|rider|crash|police|paper craft|model kit|\bmini\b/i;
 
-/** «(VA22 PWL)»: algunos títulos llevan la matrícula, y el enlace a la foto la publicaría. */
+/**
+ * Algunos títulos incluyen la matrícula, como «(VA22 PWL)», y el enlace a la foto la publicaría.
+ */
 const PLATE =
   /\(([A-Z]{1,2}\d{1,3}[ _]?[A-Z]{3}|\d{4}[ _]?[BCDFGHJ-NP-TV-Z]{3})\)/;
 
@@ -34,7 +42,7 @@ interface Model {
   yearTo: number;
   /** Los demás modelos de la marca. */
   siblings: string[];
-  /** Solo si el título la fecha en esos años. */
+  /** Se acepta solo si el título la fecha en esos años. */
   datedOnly?: boolean;
 }
 
@@ -43,14 +51,14 @@ const wordsOf = (text: string) => text.split(/[^\p{L}\p{N}-]+/u);
 const yearsIn = (text: string) =>
   (text.match(/(?<!\d)(19|20)\d\d(?!\d)/g) ?? []).map(Number);
 
-/** «25 May 2026», «2026-05-25» y «05-25-2026» son del día de la foto, y no del modelo. */
+/** «25 May 2026», «2026-05-25» y «05-25-2026» indican el día de la foto y no el año del modelo. */
 const CAPTURE_DATE =
   /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\p{L}*[ ,.]+(19|20)\d\d\b|\b(19|20)\d\d[-.]\d\d[-.]\d\d\b|\b\d\d?[-.]\d\d?[-.](19|20)\d\d\b/giu;
 
-/** Un salón enseña las motos del año siguiente. */
+/** En los salones se presentan las motos del año siguiente. */
 const SHOW = /\b(EICMA|Salon|Mondial|Intermot|TMS|Motor ?Show)\b/i;
 
-/** La mejor foto de ese modelo, y no la de un hermano o un antepasado con parte del nombre. */
+/** Devuelve la mejor foto de ese modelo, sin confundirlo con otro que comparta parte del nombre. */
 export function choosePhoto(
   images: CommonsImage[],
   { brand, name, yearFrom, yearTo, siblings, datedOnly }: Model,
@@ -59,7 +67,7 @@ export function choosePhoto(
   const longer = siblings
     .map(squash)
     .filter((sibling) => sibling !== own && sibling.includes(own));
-  // «QJMotor» no es una foto del motor ni «XV1900» una de 1900.
+  // «QJMotor» no indica una foto del motor, ni «XV1900» una moto de 1900.
   const ownWords = new Set(wordsOf(`${brand} ${name}`).map(squash));
   const context = (title: string) =>
     wordsOf(title)
@@ -104,12 +112,15 @@ async function download(
   return { file, author, license, sourceUrl };
 }
 
-/** Un lanzamiento aún puede no tener foto: se vuelve a buscar en la próxima actualización. */
+/**
+ * Un modelo recién lanzado puede no tener foto todavía, por lo que se vuelve a buscar en la próxima
+ * actualización.
+ */
 const isLaunch = (yearFrom: number) => yearFrom >= LAST_YEAR - 1;
 
 /**
- * Busca y guarda en `dir` una foto libre de cada modelo que aún no se ha buscado
- * y, si ha tenido varias generaciones, una fechada en los años de cada una.
+ * Busca y guarda en `dir` una foto libre de cada modelo que aún no se ha buscado y, si
+ * ha tenido varias generaciones, una fechada en los años de cada una.
  */
 export async function findPhotos(
   bikes: Bike[],
@@ -154,7 +165,7 @@ export async function findPhotos(
       for (const generation of generations)
         await find(generation.id, [generation], true);
     } catch (error) {
-      // Queda sin anotar, para intentarlo en la próxima actualización.
+      // Se deja sin anotar para volver a intentarlo en la próxima actualización.
       console.warn(`Sin foto de ${key}: ${(error as Error).message}`);
     }
   }

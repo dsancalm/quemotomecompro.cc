@@ -18,20 +18,20 @@ export const yearRange = ({
 }: Pick<Bike, 'yearFrom' | 'yearTo'>) =>
   yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
 
-/** Años y cilindrada: lo que distingue dos fichas del mismo modelo. */
+/** Años y cilindrada, que permiten distinguir dos fichas del mismo modelo. */
 export const versionOf = (bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>) =>
   [yearRange(bike), formatSpec('displacementCc', bike.specs)]
     .filter(Boolean)
     .join(', ');
 
-/** Título de la obra, que las licencias CC anteriores a la 4.0 piden citar. */
+/** Título de la obra, que las licencias CC anteriores a la 4.0 exigen citar. */
 export const photoTitle = (sourceUrl: string) =>
   decodeURIComponent(sourceUrl)
     .replace(/^.*\/wiki\/File:/, '')
     .replace(/\.\w+$/, '')
     .replaceAll('_', ' ');
 
-/** Commons guarda a veces la página del autor, o su firma con enlaces, en vez de su nombre. */
+/** En lugar del nombre del autor, Commons guarda a veces su página o su firma con enlaces. */
 export const photoAuthor = (author: string) =>
   author
     .replace(/^[^(]*(?:User|Benutzer):/, '')

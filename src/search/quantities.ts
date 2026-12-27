@@ -37,13 +37,13 @@ function describe(
 
 interface Quantity {
   spec: NumericSpec;
-  /** Lo que sigue al número. */
+  /** Texto que sigue al número. */
   unit: string;
-  /** La unidad tal como se le muestra al usuario. */
+  /** Unidad tal como se muestra en la respuesta. */
   symbol: string;
-  /** Lo que pide un número sin "más de" ni "menos de". */
+  /** Significado de un número que no lleva "más de" ni "menos de". */
   exact: (value: number) => Range;
-  /** Lo que tiene que ir delante del número. */
+  /** Texto que debe preceder al número. */
   before?: string;
   toSpec?: (value: number) => number;
   /** Margen, en `unit`, para las cifras que se muestran redondeadas. */
@@ -53,20 +53,20 @@ interface Quantity {
 const KM = '(?:km|kms|kilometros)(?! ?/| por hora)';
 const LITRES = '(?:l|litros?)';
 const KILOS = '(?:kg|kilos|kilogramos)\\b';
-/** Nadie gasta 40 litros: serán los de un baúl. */
+/** Ninguna moto gasta 40 litros, por lo que se trata de la capacidad de un baúl. */
 const UP_TO_19 = '(?<=(?<![\\d.])1?\\d(?:\\.\\d+)? ?)';
 const PER_100 = `${UP_TO_19}(?:${LITRES} ?(?:/|a los|cada|por) ?(?:100|cien)(?: ?${KM})?\\b|${LITRES}\\b)`;
-/** El número no lleva detrás ninguna unidad. */
+/** El número no lleva ninguna unidad detrás. */
 const ANY_UNIT =
   '(?:€|(?:cc|cv|hp|caballos|kw|kg|kgs|kilos?|kms?|kilometros|k?nm|mm|milimetros|cm|centimetros|metros?|l|litros?|euros?|k|mil|anos?|cilindros?|tiempos|marchas|velocidades|plazas|personas|ruedas|pulgadas|mes(?:es)?|dias?|semanas?|horas?|minutos?|segundos?|veces|rpm|vueltas|revoluciones|usd|dolares)\\b)';
 const NO_UNIT = `(?![\\d.]| ?${ANY_UNIT}| ?(?:(?:a|y|o) |-)\\d+ ?${ANY_UNIT})`;
 const SEAT = `(?:asiento|sillin)${GAP}`;
 const OF_SEAT = '(?:de (?:altura|alto) )?(?:de|del|al) (?:asiento|sillin)\\b';
-/** En "asiento bajo y de 650", el número ya no es del asiento. */
+/** En "asiento bajo y de 650", el número ya no corresponde al asiento. */
 const SEAT_ALONE =
   '(?:asiento|sillin)(?:(?! (?:baj[ao]|alt[ao]|y|para|mid[oe]|de l[ao]s?)\\b)[^|\\d,])*?';
 
-// El orden importa: el depósito va antes que el consumo porque ambos son litros.
+// El orden es importante: el depósito va antes que el consumo porque ambos se expresan en litros.
 const QUANTITIES: Quantity[] = [
   {
     spec: 'rangeKm',
@@ -109,7 +109,8 @@ const QUANTITIES: Quantity[] = [
     before: 'deposito (?:de )?',
   },
   {
-    // Más de 11 litros no son de consumo ni, sin maletero, de otra cosa que el depósito.
+    // Más de 11 litros no indican un consumo y, si no se menciona un maletero, corresponden al
+    // depósito.
     spec: 'tankL',
     unit: `(?<=(?<![\\d.])(?:1[2-9]|2\\d|3[0-5]) ?)(?<!\\b(?:baul|malet|hueco|cofre|carg|gast|consum)[^|]*)${LITRES}\\b`,
     symbol: 'l',
@@ -200,7 +201,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'topSpeedKmh',
-    // Otra unidad es otro dato: "que no llegue a 5000 euros".
+    // Una unidad distinta indica otro dato: "que no llegue a 5000 euros".
     unit: '(?<=(?<!\\d)[1-3]?\\d\\d)(?![\\d.]| ?(?:€|euros?|kg|kilos|cc|cv|kw|nm|caballos|km|kilometros|cm|l|litros)(?![a-z]))',
     symbol: 'km/h',
     exact: atLeast,
@@ -254,7 +255,7 @@ const QUANTITIES: Quantity[] = [
     spec: 'weightKg',
     unit: KILOS,
     symbol: 'kg',
-    // Un peso exacto tan bajo es el del conductor: "peso 80 kg".
+    // Un peso exacto tan bajo corresponde a quien conduce: "peso 80 kg".
     exact: (kg) => (kg > 130 ? around(kg) : {}),
   },
   {
@@ -265,7 +266,7 @@ const QUANTITIES: Quantity[] = [
   },
   {
     spec: 'priceEur',
-    // Con menos cifras es una cilindrada: "que no cueste mucho y sea de 125".
+    // Con menos cifras se trata de una cilindrada: "que no cueste mucho y sea de 125".
     unit: '(?<=\\d{4})(?![\\d.])',
     symbol: '€',
     exact: atMost,
@@ -273,10 +274,10 @@ const QUANTITIES: Quantity[] = [
   },
 ];
 
-/** Lo que separa "menos de 100" de "hasta 100". */
+/** Diferencia que separa "menos de 100" de "hasta 100". */
 const EPSILON = 1e-6;
 
-/** Un número sin unidad es el precio o, si no es tan alto, la cilindrada. */
+/** Un número sin unidad es un precio o, si no es tan alto, una cilindrada. */
 const BARE_NUMBERS: Quantity[] = [
   {
     spec: 'priceEur',
@@ -293,7 +294,7 @@ const BARE_NUMBERS: Quantity[] = [
 ];
 
 const BELOW = '(?:menos de|hasta|maxim[oa](?: de)?|como mucho) (?:los )?';
-/** "Trail de menos de 210" son kilos: no hay motos de esa cilindrada. */
+/** En "Trail de menos de 210", la cifra indica kilos, porque no hay motos de esa cilindrada. */
 const bareWeight = (figures: string): Quantity => ({
   spec: 'weightKg',
   unit: `(?<=${BELOW}${figures})(?![\\d.])`,
@@ -301,7 +302,7 @@ const bareWeight = (figures: string): Quantity => ({
   exact: atMost,
 });
 const ONLY_WEIGHT = bareWeight('(?:1[7-9]|2[1-46-9])\\d');
-/** Si la cilindrada ya se ha dicho, tampoco 200 o 250 lo son. */
+/** Si ya se ha indicado la cilindrada, 200 o 250 tampoco lo son. */
 const LIKELY_WEIGHT = bareWeight('(?:1[3-9]|2\\d|3[0-4])\\d');
 
 const SIZE_THEN_LIMIT = new RegExp(
@@ -333,7 +334,7 @@ function readAll(reader: Reader, quantities: Quantity[]): Criterion[] {
 
 export const readQuantities = (reader: Reader) => readAll(reader, QUANTITIES);
 
-/** Los números sin unidad de los que aún no se ha pedido nada en `known`. */
+/** Números sin unidad de los datos que todavía no figuran en `known`. */
 export const readBareNumbers = (reader: Reader, known: Criterion[]) =>
   readAll(
     reader,
@@ -356,7 +357,10 @@ const REJECTED_NUMBER =
 
 const REJECTED_DECADE = `\\b(?:no(?: (?:quiero|busco|sea|me gustan?))?|ni|nada)(?: ${WORDS_BETWEEN})* (?:los|anos)(?: anos)? (?:19)?([789]0|(?<=anos (?:19)?)[1-6]0)\\b`;
 
-/** "No quiero una 125" o "que no sea de 2010": se lee antes que las cantidades para que no parezca que se pide. */
+/**
+ * Lee "No quiero una 125" o "que no sea de 2010" antes que las cantidades, para que no se
+ * interprete como una petición.
+ */
 export function readRejectedNumbers(reader: Reader): Criterion[] {
   const [, decade] = reader.take(REJECTED_DECADE, REJECTION) ?? [];
   if (decade) {
@@ -381,7 +385,7 @@ export const havingPower = (cv: string): Criterion => {
   );
 };
 
-/** Un número rechazado es un año o, si no, una cilindrada. */
+/** Un número rechazado es un año o, en caso contrario, una cilindrada. */
 export function sizeOrYear(number: string): Criterion {
   const value = Number(number);
   return new RegExp(`^${YEAR}$`).test(number)
@@ -395,7 +399,7 @@ function describeYears({ min, max }: Range): string {
   return min === max ? `Año ${min}` : `Años: ${min}-${max}`;
 }
 
-/** Lo que lee `readYears` pegado a lo que se rechaza: "de 2010 a 2015", "hasta 2021", "de los 90". */
+/** Periodos que lee `readYears` junto a un rechazo: "de 2010 a 2015", "hasta 2021", "de los 90". */
 export const PERIOD = `(?:de )?(?:los |anos )+(?:19)?[789]0|(?:(?:del?|desde|hasta|antes de|anterior(?:es)? a|despues de|posterior(?:es)? a|entre) )?(?:el |ano )?${YEAR}(?: ?(?:al?|-|hasta|[oy]) ?(?:del? |el )?${YEAR}| o (?:mas|menos|anterior(?:es)?|posterior(?:es)?))?`;
 
 export function readYears(reader: Reader): Criterion[] {

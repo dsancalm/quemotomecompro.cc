@@ -7,10 +7,13 @@ const KEYWORDS =
   `asiento autonomia bajo barata barato carretera ciudad consumo custom deportiva electrica
   electrico enduro ligera naked pasajero potente scooter`.split(/\s+/);
 
-/** Matriculaciones mínimas de una palabra para corregir hacia ella: con todas, "tanto" sería una Tango. */
+/**
+ * Matriculaciones mínimas para corregir hacia una palabra. Sin este mínimo, "tanto" se convertiría
+ * en Tango.
+ */
 const WELL_KNOWN = 2000;
 
-/** Iguala las letras que suenan igual: "kawasaqui" y "susuky" ya no son erratas. */
+/** Iguala las letras que suenan igual, de forma que "kawasaqui" y "susuky" ya no son erratas. */
 const bySound = (word: string) =>
   word
     .replaceAll('qu', 'k')
@@ -19,7 +22,7 @@ const bySound = (word: string) =>
     .replaceAll('v', 'b')
     .replace(/(.)\1/g, '$1');
 
-/** Dos letras cambiadas de sitio: "yahama", "cuidad". */
+/** Dos letras intercambiadas: "yahama", "cuidad". */
 function isSwapped(written: string, word: string): boolean {
   const moved = [...word].flatMap((letter, i) =>
     letter === written[i] ? [] : [i],
@@ -33,10 +36,13 @@ function isSwapped(written: string, word: string): boolean {
   );
 }
 
-/** Suenan igual, tienen dos letras bailadas o cambia, falta o sobra una que no es la primera. */
+/**
+ * Las palabras suenan igual, tienen dos letras intercambiadas o se diferencian en una letra que no
+ * es la primera.
+ */
 function isTypo(written: string, word: string): boolean {
   if (written === word) return true;
-  // En las cortas, otra letra ya es otra palabra: "vaso" no es "bajo".
+  // En las palabras cortas, una letra distinta ya forma otra palabra: "vaso" no es "bajo".
   if (Math.min(written.length, word.length) < 5) return false;
   if (written[0] !== word[0]) return false;
   if (isSwapped(written, word)) return true;
@@ -47,10 +53,10 @@ function isTypo(written: string, word: string): boolean {
 }
 
 interface Words {
-  /** Todas las del catálogo, que están bien escritas, y sus matriculaciones. */
+  /** Todas las palabras del catálogo, que están bien escritas, con sus matriculaciones. */
   right: Map<string, number>;
   brands: Set<string>;
-  /** Las que se pueden corregir y cómo suenan, de la más a la menos conocida. */
+  /** Palabras que se pueden corregir y cómo suenan, de la más a la menos conocida. */
   spellings: [word: string, sound: string][];
 }
 
@@ -61,8 +67,8 @@ function wordsIn(catalog: IndexedBike[]): Words {
   if (cached) return cached;
   const right = new Map<string, number>();
   for (const { brand, model, registrations = 0 } of catalog) {
-    // "V-Strom" se escribe también "vstrom".
-    // Y "Gold Wing", todo junto.
+    // "V-Strom" también se escribe "vstrom".
+    // "Gold Wing" también se escribe en una sola palabra.
     const name = normalize(
       `${brand} ${model} ${model.replaceAll('-', '')} ${model.replaceAll(' ', '')}`,
     );
@@ -84,7 +90,10 @@ function wordsIn(catalog: IndexedBike[]): Words {
   return result;
 }
 
-/** Corrige las palabras no entendidas que son casi una marca, un modelo o una palabra clave. */
+/**
+ * Corrige las palabras no reconocidas que casi coinciden con una marca, un modelo o una palabra
+ * clave.
+ */
 export function fixTypos(
   text: string,
   ignored: string[],
@@ -101,7 +110,7 @@ export function fixTypos(
     const fix = spellings.find(
       ([word, sound]) =>
         isTypo(heard, sound) &&
-        // Tan corta puede ser otra palabra: "meter" no es una Meteor.
+        // Una palabra tan corta puede ser otra: "meter" no es una Meteor.
         (written.length > 5 ||
           heard === sound ||
           brands.has(word) ||
@@ -112,6 +121,6 @@ export function fixTypos(
   const read = [...fixes].map(([written, fix]) => `«${written}» como «${fix}»`);
   return {
     text: text.replace(/\b[a-z]+\b/g, (word) => fixes.get(word) ?? word),
-    notices: read.length ? [`He leído ${joinList(read)}.`] : [],
+    notices: read.length ? [`Se ha leído ${joinList(read)}.`] : [],
   };
 }

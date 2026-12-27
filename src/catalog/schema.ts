@@ -25,26 +25,28 @@ const specsSchema = z.strictObject({
   engineLayout: z.enum(['inline', 'v', 'boxer']).optional(),
   cooling: z.enum(['air', 'oil', 'liquid']).optional(),
   finalDrive: z.enum(['chain', 'belt', 'shaft']).optional(),
-  /** Máxima. La nominal continua de las eléctricas no es comparable. */
+  /** Potencia máxima. La nominal continua de las eléctricas no es comparable. */
   powerKw: between(1, 400).optional(),
   torqueNm: between(1, 1500).optional(),
-  /** En orden de marcha, con los líquidos y el depósito llenos. */
+  /** Peso en orden de marcha, con los líquidos y el depósito llenos. */
   weightKg: between(30, 700).optional(),
   dryWeightKg: between(30, 700).optional(),
   seatHeightMm: between(400, 1200).optional(),
   wheelbaseMm: between(700, 2600).optional(),
   tankL: between(1, 60).optional(),
   co2GKm: between(20, 400).optional(),
-  /** Si la moto trae co2GKm, está calculado a partir de él. */
+  /** Si la moto incluye co2GKm, el consumo se calcula a partir de él. */
   consumptionL100Km: between(0.5, 20).optional(),
   /** Autonomía de las eléctricas. */
   rangeKm: between(10, 1000).optional(),
   topSpeedKmh: between(20, 450).optional(),
-  /** Precio de tarifa en Países Bajos cuando era nueva. */
+  /** Precio de tarifa en Países Bajos cuando la moto era nueva. */
   priceEur: between(100, 500_000).optional(),
 });
 
-/** Solo licencias que permiten publicar y adaptar: sin NC ni ND. */
+/**
+ * Solo se admiten licencias que permiten publicar y adaptar la foto, sin las cláusulas NC ni ND.
+ */
 const reusableLicense = z
   .string()
   .regex(/^(CC0-1\.0|PDM-1\.0|CC-BY(-SA)?-\d\.\d(-[A-Z]{2,3})?)$/);
@@ -60,12 +62,12 @@ const photoSchema = z.strictObject({
 const sourceSchema = z.strictObject({
   name: z.string().min(1),
   url: z.url({ protocol: /^https$/ }),
-  /** «Cita con enlace»: un dato suelto que el titular deja reproducir citándolo. */
+  /** «Cita con enlace» identifica un dato suelto que el titular permite reproducir si se cita. */
   license: z.union([reusableLicense, z.literal('Cita con enlace')]),
 });
 
 /**
- * Una generación de un modelo: los años con la misma ficha según la fuente,
+ * Una generación de un modelo, es decir, los años con la misma ficha según la fuente,
  * que pueden ser de matriculación y no de fabricación.
  */
 export const bikeSchema = z
@@ -78,7 +80,10 @@ export const bikeSchema = z
     category: z.enum(CATEGORIES).optional(),
     fuel: z.enum(['gasoline', 'electric']),
     specs: specsSchema,
-    /** Unidades matriculadas en la fuente; desempata y ordena resultados. */
+    /**
+     * Unidades matriculadas en la fuente. Se utilizan para ordenar los resultados y para
+     * desempatar.
+     */
     registrations: z.int().positive().optional(),
     photo: photoSchema.optional(),
     sources: z.array(sourceSchema).min(1),
@@ -113,10 +118,15 @@ export type Bike = z.infer<typeof bikeSchema>;
 export type Specs = Bike['specs'];
 export type Photo = NonNullable<Bike['photo']>;
 
-/** Color de la carrocería, y del fondo que se le pone. `steel` son las motos blancas y plateadas; `grey`, las negras y grises. */
+/**
+ * Color de la carrocería y del fondo que se le asigna. `steel` corresponde a las motos blancas y
+ * plateadas y `grey`, a las negras y grises.
+ */
 type Tone = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'steel' | 'grey';
 
-/** Foto sin fondo: ancho, alto, los dos puntos (x, y) donde apoyan las ruedas y su color. */
+/**
+ * Foto sin fondo, con su ancho, su alto, los dos puntos (x, y) donde apoyan las ruedas y su color.
+ */
 export type Cutout = [
   width: number,
   height: number,
@@ -127,10 +137,10 @@ export type Cutout = [
   tone: Tone,
 ];
 
-/** Lo que descarga el navegador para buscar y comparar. */
+/** Datos que descarga el navegador para buscar y comparar. */
 export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
   photo?: Omit<Photo, 'sourceUrl'> & {
-    /** Puede ser de otra generación o versión. */
+    /** La foto puede ser de otra generación o versión. */
     isShared?: true;
     cutout?: Cutout;
   };

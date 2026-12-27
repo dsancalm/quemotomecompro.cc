@@ -1,6 +1,9 @@
 @reference "../layouts/global.css";
 
-/* Este fichero puede cargarse antes que global.css: el orden de las capas hay que decirlo aquí también. */
+/*
+ * Este fichero puede cargarse antes que global.css, por lo que el orden de las capas se declara
+ * también aquí.
+ */
 @layer theme, base, components, utilities;
 
 @layer components {
@@ -27,7 +30,7 @@
     background: var(--color-background);
 
     &:has(textarea:focus-visible) {
-      /* Con los colores del sistema no hay sombras. */
+      /* Con los colores del sistema no se muestran las sombras. */
       outline: 3px solid transparent;
       box-shadow: 0 0 0 3px var(--color-foreground);
     }
@@ -52,7 +55,7 @@
       font-size: 0.875rem;
     }
 
-    /* El contador solo se enseña cuando queda poco. */
+    /* El contador solo se muestra cuando quedan pocos caracteres. */
     > span:not([data-near="true"]),
     :root[data-searching] .ask:has(&) label {
       @apply sr-only;
@@ -99,7 +102,7 @@
     flex-wrap: wrap;
     gap: 0 1.25rem;
 
-    /* Al lado de la moto, así caben en una línea. */
+    /* Los datos se colocan al lado de la moto para que quepan en una línea. */
     @media (min-width: 64.01rem) {
       font-size: 0.9375rem;
     }
@@ -114,7 +117,7 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     gap: 0 clamp(2rem, 5vw, 5.5rem);
 
-    /* Firefox no reparte bien una rejilla entre hojas. */
+    /* Firefox no divide correctamente una rejilla entre varias hojas. */
     @media print {
       display: block;
     }
@@ -127,14 +130,14 @@
       grid-column: 1 / -1;
     }
 
-    /* El pie espera abajo: sin esto subiría y bajaría al llegar los resultados. */
+    /* El pie se mantiene abajo. Sin esta regla se movería al llegar los resultados. */
     :root[data-searching] & {
       align-content: start;
       min-height: 100svh;
     }
   }
 
-  /* Sin resultados, los ejemplos para volver a probar. */
+  /* Si no hay resultados, se muestran los ejemplos para volver a probar. */
   :root[data-searching]:has(.nothing) .examples {
     display: flex;
     padding-top: 0.25rem;
@@ -188,7 +191,10 @@
     }
   }
 
-  /* Al abrir un enlace, desde antes de que cargue el buscador; con todo ya en caché no llega a verse. */
+  /*
+   * Al abrir un enlace, el indicador se muestra antes de que cargue el buscador. Si todo está en
+   * caché, no llega a verse.
+   */
   :root[data-searching] .reply:empty {
     animation: appear 0s 0.5s backwards;
 
@@ -197,7 +203,7 @@
     }
   }
 
-  /* Una raya que va y viene bajo «Buscando…». */
+  /* Línea que se desplaza de un lado a otro bajo «Buscando…». */
   .searching::after,
   :root[data-searching] .reply:empty::after {
     display: block;
@@ -265,7 +271,7 @@
     }
   }
 
-  /* Las que mejor encajan, las primeras y más grandes. */
+  /* Las motos que mejor encajan aparecen primero y con un tamaño mayor. */
   .ranked {
     grid-template-columns: repeat(60, minmax(0, 1fr));
     margin: 1rem var(--gutter) 0;
@@ -391,7 +397,7 @@
       padding-bottom: 4.5rem;
     }
 
-    /* De lado a lado, cada una con su color. */
+    /* Las motos ocupan todo el ancho, cada una con su color. */
     .cards {
       grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
     }
@@ -414,7 +420,10 @@
       padding-left: var(--gutter);
     }
 
-    /* Las cuatro en fila o de dos en dos, y en todas las motos igual: la primera tiene menos sitio. */
+    /*
+     * Las cuatro cifras se colocan en fila o de dos en dos, igual en todas las motos, porque la
+     * primera tiene menos sitio.
+     */
     .figures {
       grid-template-columns: repeat(4, minmax(max-content, 5.5rem));
       justify-content: start;
@@ -434,7 +443,7 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      /* Las que llegan desde la barra de comparar ya vienen de viaje. */
+      /* Las motos que llegan desde la barra de comparar ya tienen su propia transición. */
       :root:not([data-flown]) & .cards .shot {
         animation: roll-in 0.8s var(--ease-glide) backwards;
       }
@@ -508,7 +517,7 @@
       table-layout: fixed;
     }
 
-    /* La foto solo hace falta en el móvil, donde el dato no tiene columna y todo va más junto. */
+    /* La foto solo es necesaria en el móvil, donde el dato no tiene columna y hay menos espacio. */
     .tile {
       display: none;
       height: 3.25rem;
@@ -543,7 +552,7 @@
       font-weight: 400;
     }
 
-    /* Los nombres de las motos no se pierden al bajar. */
+    /* Los nombres de las motos se mantienen visibles al bajar. */
     thead :is(th, td) {
       position: sticky;
       top: 0;
@@ -647,7 +656,7 @@
       padding-right: var(--gutter);
     }
 
-    /* En una frase: «Lo que he entendido: naked, carnet A2». */
+    /* Los criterios se presentan en una frase: «Criterios de la búsqueda: naked, carnet A2». */
     .understood {
       padding: 0 var(--gutter) 1.25rem;
 
@@ -684,7 +693,7 @@
   }
 
   @media (max-width: 48rem) {
-    /* La columna fija deja sitio a las cifras. */
+    /* La columna fija se estrecha para dejar sitio a las cifras. */
     .results .sheet th:first-child {
       min-width: 10.5rem;
       max-width: 10.5rem;
@@ -730,7 +739,7 @@
       padding-block: 1rem;
     }
 
-    /* La respuesta manda, y la letra pequeña deja sitio a la primera moto. */
+    /* La respuesta tiene prioridad y la letra pequeña deja sitio a la primera moto. */
     [data-kind="recommendation"] {
       .reply {
         h1 {
@@ -754,7 +763,10 @@
       }
     }
 
-    /* Los órdenes se deslizan hasta el borde; cómo verlos se queda a mano. */
+    /*
+     * Los criterios de orden se deslizan hasta el borde y el selector de vista queda siempre
+     * accesible.
+     */
     .controls {
       flex-wrap: nowrap;
       gap: 0;
@@ -764,7 +776,10 @@
         flex: none;
       }
 
-      /* Se paran siempre a principio de botón, y se desvanecen al pasar: así no asoma media letra junto a «Tabla». */
+      /*
+       * El desplazamiento se detiene al principio de un botón y los botones se desvanecen en el
+       * borde, para que no queden letras cortadas junto a «Tabla».
+       */
       .orders {
         overflow-x: auto;
         margin-left: 0.5rem;
@@ -826,7 +841,7 @@
         }
       }
 
-      /* La tercera empieza la primera fila de dos. */
+      /* La tercera tarjeta inicia la primera fila de dos. */
       .card:nth-child(n + 3) .about {
         padding-inline: 0.75rem 0.5rem;
       }
@@ -836,7 +851,10 @@
       }
     }
 
-    /* Las demás fotos no le quitan conexión a la primera, la única que se ve al llegar; como mucho, dos segundos. */
+    /*
+     * Las demás fotos esperan a la primera, que es la única visible al llegar, para no quitarle
+     * conexión. La espera es de dos segundos como máximo.
+     */
     .ranked:has(> :first-child .shot:not([data-loaded]))
       > :not(:first-child)
       .shot:not([data-loaded])
@@ -859,7 +877,7 @@
         }
       }
 
-      /* De dos en dos: cuatro en fila no se verían. */
+      /* Cuatro motos en fila no se verían bien, por lo que se colocan de dos en dos. */
       &[data-bikes="4"] {
         .cards {
           grid-template-columns: 1fr 1fr;
@@ -870,7 +888,7 @@
         }
       }
 
-      /* Tres sí caben, y así ninguna queda suelta ni se ve más que otra. */
+      /* Tres motos sí caben en fila, y así todas se muestran con el mismo tamaño. */
       &[data-bikes="3"] {
         --tall: clamp(9.5rem, 28vw, 12rem);
 
@@ -910,7 +928,7 @@
         margin-left: 0.125rem;
       }
 
-      /* Con tres o cuatro, el nombre del dato va encima: así caben todas. */
+      /* Con tres o cuatro motos, el nombre del dato se coloca encima para que quepan todas. */
       table:is([data-bikes="3"], [data-bikes="4"]) {
         &,
         tbody {
@@ -968,7 +986,10 @@
           background: none;
         }
 
-        /* Aquí puede no caber en una línea: baja la unidad con su señal, no la señal sola. */
+        /*
+         * En este caso el valor puede no caber en una línea. La unidad pasa a la siguiente junto
+         * con su señal.
+         */
         .value {
           white-space: normal;
         }
@@ -978,14 +999,14 @@
         font-size: 1rem;
       }
 
-      /* Más grande, «Adventure» se partía. */
+      /* Con un tamaño mayor, «Adventure» se dividía en dos líneas. */
       table[data-bikes="4"] thead th {
         font-size: 0.875rem;
       }
     }
   }
 
-  /* Con la letra muy ampliada, una por fila. */
+  /* Con la letra muy ampliada, se muestra una moto por fila. */
   @media (max-width: 19.99rem) {
     :is(.ranked, .versus[data-bikes] .cards) {
       grid-template-columns: minmax(0, 1fr);

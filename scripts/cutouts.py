@@ -3,8 +3,8 @@
     uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp …
 
 Las fotos nuevas se añaden antes con `git add`, porque el recorte se guarda encima. Hay
-que mirarlo a ojo: si sale mal, se recupera la foto con `git checkout` y se deja su
-nombre con `null` en el JSON, y la web la enseña con su fondo.
+que revisar el resultado. Si no es correcto, se recupera la foto con `git checkout`, se deja
+su nombre con `null` en el JSON y la web la muestra con su fondo.
 """
 
 import json
@@ -16,7 +16,7 @@ from PIL import Image
 from scipy import ndimage
 
 RECORD = Path('src/catalog/cutouts.json')
-# Dónde empieza y acaba cada color en la rueda cromática, en grados.
+# Grados en los que empieza y acaba cada color en la rueda cromática.
 HUES = {
     'red': (325, 16),
     'orange': (16, 38),
@@ -27,10 +27,10 @@ HUES = {
 
 
 def contacts(photo):
-    """Los dos puntos donde apoyan las ruedas: el tramo más llano de la base de la silueta."""
+    """Localiza los puntos donde apoyan las ruedas en el tramo más llano de la base de la silueta."""
     width, height = photo.size
     alpha = photo.getchannel('A').resize((200, max(1, round(height * 200 / width))))
-    # Sin nada fino que baje hasta el suelo: la pata de cabra no es una rueda.
+    # Se descartan los elementos finos que llegan al suelo, porque la pata de cabra no es una rueda.
     solid = ndimage.binary_opening(np.asarray(alpha) > 150, np.ones((1, 16)))
     base = []
     for x in range(200):
@@ -52,7 +52,7 @@ def contacts(photo):
 
 
 def shares(hue, amount, total):
-    """Cuánto de la moto es de cada color."""
+    """Calcula qué proporción de la moto es de cada color."""
     return {
         name: amount[(hue - start) % 360 < (end - start) % 360].sum() / total
         for name, (start, end) in HUES.items()
@@ -60,7 +60,7 @@ def shares(hue, amount, total):
 
 
 def tone(photo):
-    """El color de la carrocería o, si no tiene, el del detalle que más se ve (llantas, horquilla…)."""
+    """Devuelve el color de la carrocería o, en su defecto, el del detalle más visible (llantas…)."""
     small = photo.resize((160, max(1, round(photo.height * 160 / photo.width))))
     pixels = np.asarray(small, float) / 255
     pixels = pixels[pixels[..., 3] > 0.8][:, :3]
@@ -75,7 +75,8 @@ def tone(photo):
         np.where(top == green, (blue - red) / depth + 2, (red - green) / depth + 4),
     )
     hue = sextant * 60
-    # El sol tiñe de naranja las motos grises: ahí se pide más color.
+    # El sol tiñe de naranja las motos grises, por lo que para este color se exige una proporción
+    # mayor.
     warm = (hue > 16) & (hue < 60)
     painted = np.where(warm & (depth < 0.3), 0, depth)
     for amount, least in ((painted, 0.03), (depth > np.where(warm, 0.33, 0.25), 0.007)):
@@ -91,7 +92,7 @@ def describe(shot):
 
 
 def cut(photo, mask):
-    """La moto sin fondo ni restos sueltos, ajustada a su silueta."""
+    """Devuelve la moto sin fondo ni restos sueltos, ajustada a su silueta."""
     photo = photo.convert('RGB')
     solid = np.array(mask)
     islands, count = ndimage.label(solid > 40)
@@ -115,12 +116,12 @@ if __name__ == '__main__':
     session = new_session('birefnet-general-lite')
     for path in map(Path, sys.argv[1:]):
         photo = Image.open(path)
-        # Recortarla otra vez le quita calidad.
+        # Recortar la foto otra vez reduce su calidad.
         if photo.mode == 'RGBA':
             continue
         photo = photo.convert('RGB')
         shot = cut(photo, remove(photo, session=session, only_mask=True).convert('L'))
-        # Antes de guardar: si no ha quedado moto, falla y la foto sigue entera.
+        # Se calcula antes de guardar. Si no ha quedado moto, falla y la foto original se conserva.
         record[path.name] = describe(shot)
         shot.save(path, quality=72, alpha_quality=60, method=6)
         write(record)

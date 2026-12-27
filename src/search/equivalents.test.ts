@@ -3,7 +3,7 @@ import { like, recommend } from './testSearch';
 
 const criteriaFor = (query: string) => [...recommend(query).criteria].sort();
 
-/** La primera frase de cada grupo es la forma más simple de pedirlo; las demás piden lo mismo. */
+/** La primera frase de cada grupo es la forma más sencilla de pedirlo. Las demás piden lo mismo. */
 const GROUPS = [
   // Estatura.
   [
@@ -18,7 +18,7 @@ const GROUPS = [
     'mido 165 y pico',
   ],
   ['naked de 600 cc', 'naked de 600 centímetros', 'naked cilindrada 600'],
-  // Cifras sin unidad que solo pueden ser kilos.
+  // Cifras sin unidad que solo pueden indicar kilos.
   [
     'trail de 90 cv y menos de 210 kg',
     'trail de 90 cv y menos de 210',
@@ -26,7 +26,7 @@ const GROUPS = [
   ],
   ['trail de 800 cc y menos de 220 kg', 'trail de 800, menos de 220'],
   ['naked de menos de 250 cc', 'naked de menos de 250'],
-  // «Más de lo mismo» que la que se tiene.
+  // Se pide «más de lo mismo» respecto a la moto actual.
   [
     'tengo una cb500f y quiero mas potencia con el mismo peso',
     'tengo una cb500f y quiero mas potencia pero que pese parecido',
@@ -40,10 +40,10 @@ const GROUPS = [
     'una con el mismo precio que la z900 pero mas ligera',
     'una que cueste lo mismo que la z900 pero mas ligera',
   ],
-  // Circular a 120 es una velocidad, no una cilindrada.
+  // Circular a 120 indica una velocidad y no una cilindrada.
   ['para ir por autopista', 'que pueda ir por autopista a 120'],
   ['electrica', 'que no tenga que echarle gasolina'],
-  // La unidad la da la palabra que acompaña a la cifra.
+  // La palabra que acompaña a la cifra determina la unidad.
   [
     'trail de 100 cv y 220 kg',
     'trail de 100 cv y 220 de peso',
@@ -66,7 +66,7 @@ const GROUPS = [
     'algo parecido a la tmax pero mas ligero',
     'de mi tmax me gusta todo menos el peso',
   ],
-  // La que ya se tiene, y lo que se cuenta de ella, no se pide.
+  // La moto actual y sus características no se piden.
   [
     'tengo una mt07 y quiero mas potencia',
     'mi actual moto es una mt07 y quiero mas potencia',
@@ -90,7 +90,7 @@ const GROUPS = [
     'la mt07 me sabe a poco, quiero mas potencia',
     'a mi mt07 le falta potencia, quiero mas potencia',
   ],
-  // Lo que da igual no se pide.
+  // Una característica indiferente no se pide.
   [
     'scooter barato',
     'scooter barato, electrico o de gasolina, me da igual',
@@ -108,7 +108,7 @@ const GROUPS = [
     'naked, prefiero que sea ligera a que sea potente',
     'naked, me importa mas que sea ligera que que sea potente',
   ],
-  // El límite que se rechaza vale para todo lo que se rechaza con él.
+  // Un límite rechazado se aplica a todo lo que se rechaza junto con él.
   [
     'ni custom ni scooter, hasta 200 kg',
     'no quiero scooter ni custom de mas de 200 kg',
@@ -127,7 +127,7 @@ const GROUPS = [
     'no me convence una trail de mas de 200 kg',
   ],
   ['que no tenga mas de 10 años', 'que no sea mas vieja de 10 años'],
-  // Quien va detrás no necesita llegar al suelo.
+  // Quien va de pasajero no necesita llegar al suelo.
   [
     'llevar pasajero',
     'mi mujer mide 1,60 y va detras',
@@ -142,7 +142,7 @@ const GROUPS = [
     '50 50 campo y carretera',
   ],
   ['trail 650', 'trai 650'],
-  // Con el del coche, una 125 pide tres años de carnet.
+  // Con el carnet de coche, una 125 exige tres años de antigüedad.
   [
     'carnet de coche de hace 2 años',
     'carnet de coche con menos de 3 años',
@@ -157,7 +157,7 @@ const GROUPS = [
     'scooter, carnet de coche desde 2015',
   ],
   ['scooter, carnet am', 'scooter para mi hija con el am'],
-  // La edad es de la moto, no de quien conduce.
+  // La edad corresponde a la moto y no a quien conduce.
   [
     'z900 de 2011',
     'z900 de 15 años',
@@ -204,7 +204,7 @@ const GROUPS = [
     'touring con cardan, estoy harto de engrasar la cadena',
   ],
   ['4 cilindros en linea y que no sea motor en v', '4 en linea, ni una v4'],
-  // Lo que se conserva.
+  // Características que se quieren conservar.
   [
     'algo de mas de 500 cc que sea deportiva',
     'algo de mas de 500 cc sin dejar de ser deportiva',
@@ -223,7 +223,7 @@ const GROUPS = [
     'naked de 2010 en adelante, hasta 6000 euros',
     'naked del dos mil diez en adelante, hasta seis mil euros',
   ],
-  // Rechazos sin coma detrás.
+  // Rechazos sin una coma detrás.
   [
     'no quiero custom, que gaste poco',
     'las custom no me gustan y que gaste poco',
@@ -316,7 +316,7 @@ const GROUPS = [
   ['scooter hasta 125', 'scooter 125 max'],
   ['mas de 125 cc', 'tengo una 125 y quiero subir de cilindrada'],
   ['naked de 70 a 100 cv', 'naked con potencia entre 70 y 100 cv'],
-  // Lo que se pide sin cifras.
+  // Peticiones sin cifras.
   [
     'naked barata',
     'naked poco cara',
@@ -421,9 +421,9 @@ const GROUPS = [
   ['carnet a2, naked', 'a2 desde 2024, naked'],
   ['moto de cross', 'moto de cross para mi hijo de 15 años'],
   ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
-  // Quien va detrás no conduce.
+  // Quien va de pasajero no conduce.
   ['viajar con mi hijo, trail', 'viajar con mi hijo de 9, trail'],
-  // Con varios carnets manda el que más deja llevar.
+  // Si se tienen varios carnets, se aplica el que más motos permite.
   [
     'naked, carnet a2',
     'tengo 19 años y el b y el a2, naked',
@@ -471,7 +471,7 @@ const GROUPS = [
     'que no sea custom ni scooter, hasta 200 kg',
     'no quiero custom ni scooter que pesen mas de 200',
   ],
-  // El «no» es de otra cosa.
+  // El «no» se refiere a otra cosa.
   [
     'naked de menos de 250 kg, no soy alto',
     'no soy alto y una naked de menos de 250 kg la manejo',
@@ -488,7 +488,7 @@ const GROUPS = [
     'nada con mas de 10 años, naked',
   ],
   ['hasta 5000 euros, naked', 'mi mujer no me deja gastar mas de 5000, naked'],
-  // El límite no es del «no» de antes.
+  // El límite no pertenece al «no» anterior.
   [
     'naked de más de 100 cv, que no sea honda ni yamaha',
     'naked que no sea honda ni yamaha con más de 100 cv',
@@ -500,7 +500,7 @@ const GROUPS = [
     'naked o trail de más de 70 cv',
     'no soy experto, naked o trail de más de 70 cv',
   ],
-  // Nadie rechaza una moto por gastar o pesar poco.
+  // Nadie rechaza una moto porque gaste o pese poco.
   [
     'que gaste menos de 5 litros, que no sea scooter ni custom',
     'que no sea scooter ni custom que gaste menos de 5 litros',
@@ -527,7 +527,8 @@ const GROUPS = [
     'scooter 125, tengo 20 años y el b',
     'scooter 125, tengo 19 años y el b',
   ],
-  // Lo que se rechaza por viejo, pesado o caro es un máximo, se diga como se diga.
+  // Rechazar una moto por antigua, pesada o cara indica un máximo, con independencia de cómo se
+  // exprese.
   [
     'naked de menos de 10 años',
     'naked, no quiero nada con más de 10 años',
@@ -538,7 +539,7 @@ const GROUPS = [
     'naked, no quiero ninguna que pese más de 200 kg',
     'naked y todo lo que pese más de 200 kg me asusta',
   ],
-  // Nadie rechaza una moto por barata: es el precio que se busca.
+  // Nadie rechaza una moto por barata: ese es el precio que se busca.
   [
     'que no sea scooter ni custom, de menos de 5000 euros',
     'que no sea scooter ni custom de menos de 5000 euros',
@@ -547,13 +548,13 @@ const GROUPS = [
     'tengo el a2, no quiero custom, hasta 200 kg',
     'tengo el a2, no quiero custom ni ninguna de más de 200 kg',
   ],
-  // El carnet que cuenta es el último.
+  // Se aplica el último carnet que se menciona.
   [
     'naked, tengo el carnet a',
     'llevo dos años con el a2 y me acabo de sacar el a, naked',
     'me saqué el a2 en 2020 y ahora tengo el a, naked',
   ],
-  // Lo que se cuenta entre la moto de ahora y la que se busca también vale.
+  // También se tienen en cuenta los datos que aparecen entre la moto actual y la que se busca.
   [
     'naked, tengo el a2',
     'mi moto es de 2012 y tengo el a2, quiero una naked',
@@ -573,7 +574,7 @@ const GROUPS = [
     'no quiero ninguna que pese más de 200 kg ni que cueste más de 6000 euros',
     'no quiero ninguna que pese más de 200 kg o cueste más de 6000 euros',
   ],
-  // La edad de una moto usada no es la de quien la lleva.
+  // La edad de una moto usada no es la de quien la conduce.
   [
     `vespa 125 de ${new Date().getFullYear() - 19}, tengo el b`,
     'vespa 125 de 19 años, tengo el b',
@@ -598,14 +599,14 @@ const GROUPS = [
   ['naked de más de 200 km/h', 'naked de más de 200 de punta'],
   ['naked, tengo el a2', 'naked, tengo el a dos'],
   ['naked de hasta 6500 euros', 'naked, hasta 6 mil 500'],
-  // Con el B de hace menos de tres años no se puede llevar una 125.
+  // Con un carnet B de menos de tres años no se puede llevar una 125.
   [
     'scooter 125, llevo 2 años con el carnet de coche',
     'scooter 125, llevo el b 2 años',
     `scooter 125, el b desde mayo de ${new Date().getFullYear() - 1}`,
     'tengo una moto de 50 cc y tengo el b desde hace 2 años, quiero una scooter 125',
   ],
-  // La moto de ahora no es la que se busca.
+  // La moto actual no es la que se busca.
   ['naked', 'mi moto es de 2012, quiero una naked'],
   ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
   [
@@ -628,12 +629,12 @@ const GROUPS = [
     'naked, tengo el a2',
     'tengo una moto de 125 cc con 15 cv y tengo el a2 y quiero una naked',
   ],
-  // Lo de otra persona no es de la moto de ahora.
+  // Los datos de otra persona no describen la moto actual.
   [
     'scooter, para mi hija de 16 años',
     'tengo una moto de 125 cc y mi hija tiene 16 años y necesito una scooter',
   ],
-  // El año no siempre es el del carnet, ni la edad la de quien conduce.
+  // El año no siempre corresponde al carnet, ni la edad a quien conduce.
   [
     'scooter 125, tengo el b',
     'scooter 125 con el carnet b en 2026',
@@ -644,7 +645,7 @@ const GROUPS = [
     'scooter, llevo 1 año con el carnet de coche',
     `carnet b de ${new Date().getFullYear() - 1}, scooter`,
   ],
-  // El carnet que aún no se tiene no cuenta, salvo que la moto sea para entonces.
+  // El carnet que todavía no se tiene no se aplica, salvo que la moto sea para entonces.
   [
     'naked, tengo el a1',
     'tengo el a1 pero me voy a sacar el a2, naked',
@@ -692,7 +693,7 @@ const GROUPS = [
   ['scooter entre 2000 y 3000 euros', 'scooter de 2000 a 3000'],
   ['naked de los años 2000 a 2010', 'naked de 2000 a 2010'],
   ['trail de entre 2 y 3 años', 'trail de 2 o 3 años'],
-  // La estatura de quien va detrás no cuenta para el asiento.
+  // La estatura de quien va de pasajero no se tiene en cuenta para el asiento.
   [
     'trail con mi mujer detras',
     'mi mujer, que mide 1,60, va detras, trail',
@@ -825,7 +826,7 @@ describe('lo que se pide no se lee al revés', () => {
   ])('en «%s» solo duda de lo que no entiende', (query, type) => {
     const { criteria, summary } = recommend(query);
     expect(criteria).toContain(type);
-    expect(summary.join()).toContain('no he entendido «no ca');
+    expect(summary.join()).toContain('No se ha entendido «no ca');
   });
 
   it('no dice que falten ciclomotores eléctricos: le falta su velocidad', () => {
@@ -848,7 +849,7 @@ describe('lo que se pide no se lee al revés', () => {
 
   it('si se excluye la marca del modelo citado, dice las dos cosas', () => {
     expect(recommend('una mt07 que no sea yamaha').summary[0]).toBe(
-      'No hay en el catálogo ninguna moto así: «mt07» y que no sea Yamaha.',
+      'Ninguna moto del catálogo cumple estos criterios: «mt07» y que no sea Yamaha.',
     );
   });
 });

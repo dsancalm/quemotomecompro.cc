@@ -1,7 +1,7 @@
 import { deflateRawSync } from 'node:zlib';
 import { vi } from 'vitest';
 
-/** Sustituye la red: cada URL que contiene la clave recibe esa respuesta. */
+/** Sustituye la red. Cada URL que contiene la clave recibe esa respuesta. */
 export function mockFetch(replies: Record<string, () => Response>) {
   const fetch = vi.fn(async (input: string | URL) => {
     const url = decodeURIComponent(String(input)).replaceAll('+', ' ');
@@ -35,7 +35,7 @@ export function dgtLine(fields: Record<number, string> = {}): string {
   return line.join('');
 }
 
-/** Un ZIP con una única entrada, como los de la DGT. */
+/** ZIP con una única entrada, como los de la DGT. */
 export function zipOf(text: string): Buffer {
   const name = Buffer.from('export.txt');
   const header = Buffer.alloc(30);

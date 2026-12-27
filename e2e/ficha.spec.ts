@@ -6,7 +6,7 @@ const catalog = readCatalog();
 const withoutPhoto = catalog.filter((bike) => !bike.photo);
 const scooter = withoutPhoto.find(({ category }) => category === 'scooter');
 const unknown = withoutPhoto.find(({ category }) => !category);
-// Se busca en el catálogo para que una actualización de datos no rompa el test.
+// La moto se busca en el catálogo para que una actualización de los datos no rompa el test.
 const [older, newer] =
   [
     ...Map.groupBy(
@@ -26,7 +26,7 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
     await drawing.evaluate((img: HTMLImageElement) => img.naturalWidth),
   ).toBeGreaterThan(0);
   await expect(
-    page.getByText('Dibujo orientativo, no es una foto de este modelo'),
+    page.getByText('Dibujo orientativo: todavía no hay foto de este modelo'),
   ).toBeVisible();
 });
 
@@ -45,7 +45,7 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
   await page.waitForURL('**/marcas/');
   expect(await violations(page)).toEqual([]);
-  // Casi nadie escribe el guion.
+  // Casi nadie escribe el guion del nombre.
   const box = page.getByLabel('Buscar una marca');
   await box.fill('harley davidson');
   await expect(
@@ -59,7 +59,7 @@ test('se llega a cualquier ficha sin buscar', async ({ page }) => {
   await page.waitForURL('**/marcas/*/');
   expect(await violations(page)).toEqual([]);
   const link = page.locator(`a[href$="/motos/${older?.id}/"]`);
-  // Las generaciones de un modelo con foto van plegadas.
+  // En los modelos con foto, las generaciones aparecen plegadas.
   await page.locator('details', { has: link }).locator('summary').click();
   await link.click();
   await expect(

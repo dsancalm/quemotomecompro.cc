@@ -2,10 +2,13 @@ import type { Bike } from '~/catalog/schema';
 
 const SHOWN = 4;
 const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
-/** Lo que cuenta un dato que falta: como una diferencia del 30 %. */
+/** Un dato que falta cuenta como una diferencia del 30 %. */
 const UNKNOWN = 0.3;
 
-/** Con más diferencia en un dato ya no compiten: una de 50 cc y una de 1000. */
+/**
+ * Si la diferencia en un dato es mayor, las motos no compiten entre sí, como una de 50 cc y una de
+ * 1000.
+ */
 const MAX_RATIO = 1.6;
 
 const areComparable = (a: Bike, b: Bike) => {
@@ -24,8 +27,8 @@ const distance = (a: Bike, b: Bike) =>
   }, 0);
 
 /**
- * Las motos de otras marcas que se vendían a la vez y más se parecen, una por
- * marca. A igual parecido gana la más matriculada, que es más fácil de encontrar.
+ * Motos de otras marcas que se vendían en los mismos años y más se parecen, una por
+ * marca. A igual parecido se elige la más matriculada, que es más fácil de encontrar.
  */
 export function rivalsOf(bike: Bike, peers: Bike[]): Bike[] {
   const brands = new Set([bike.brand]);

@@ -18,8 +18,8 @@ import {
 } from './criteria';
 import type { Range } from './reader';
 
-// 'sport-touring' va antes que 'touring' para que no se quede con parte del nombre,
-// y 'classic' antes que 'naked' porque una "naked retro" es una clásica.
+// 'sport-touring' va antes que 'touring' para que este no tome parte del nombre, y 'classic' antes
+// que 'naked' porque una "naked retro" es una clásica.
 export const CATEGORY_WORDS: [Category, string][] = [
   [
     'sport-touring',
@@ -47,8 +47,8 @@ export const CATEGORY_WORDS: [Category, string][] = [
   ['trial', 'trial'],
 ];
 
-/** La única pista del catálogo: las scooters no llevan marchas. */
-export const automatic = suits('Automática (solo sé que lo son los scooters)', {
+/** Es el único indicio del catálogo, porque las scooters no llevan marchas. */
+export const automatic = suits('Automática (solo consta en los scooters)', {
   scooter: 1,
 });
 
@@ -56,7 +56,7 @@ export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
 
 type Rule = [pattern: string, criteria: Criterion[]];
 
-/** Aparte de `RULES` porque decir "no tengo el A2" no pide una moto que no sea de A2. */
+/** Se mantiene separada de `RULES` porque "no tengo el A2" no pide una moto que no sea de A2. */
 export const LICENCE_RULES: Rule[] = [
   [
     '\\b(?:limitables?|pued[ae]n? limitar(?:se)?)\\b(?: (?:(?:a|al|para)(?: el)? )?(?:carnet )?a-?2\\b)?|\\ba-?2 limitables?\\b',
@@ -84,18 +84,18 @@ export const LICENCE_RULES: Rule[] = [
     '\\b(?:carnet|carne|permiso|licencia|el) (?:de )?am\\b|\\bciclomotor(?:es)?\\b',
     [ridableWith('AM', 'Carnet AM'), isMoped],
   ],
-  // Con esas edades no se puede llevar nada más grande.
+  // Con esas edades no se puede llevar ninguna moto mayor.
   ['\\b15 anos\\b', [ridableWith('AM', 'Carnet AM, por la edad'), isMoped]],
   [
     '\\b(?:carnet|carne|permiso|licencia|el|saque el|saco el) a\\b(?= *(?:[,.;|?]|$|(?:y|pero|para|que|desde|hace|quiero|busco|con|sin|de|hasta)\\b))',
     [anyLicence],
   ],
   ['\\b1[67] anos\\b', [ridableWith('A1', 'Carnet A1, por la edad')]],
-  // El A no se puede tener hasta los 20.
+  // El carnet A no se puede obtener hasta los 20 años.
   ['\\b1[89] anos\\b', [ridableWith('A2', 'Carnet A2, por la edad')]],
 ];
 
-// Sin consumir lo de en medio, que se lee aparte: "la honda más potente".
+// El texto intermedio no se consume, porque se lee aparte: "la honda más potente".
 const THE_MOST =
   '(?<=^(?:mas [a-z]+)?[ |y]*|^ *(?:(?!(?:algo|una?|mucho|poco|otra|pero|busco|quiero|necesito|prefiero|tengo|que|sea|para)\\b)[a-z\\d|]+ +){1,5}|\\b(?:el|las?|los|cual(?:es)?)\\b(?: +(?!(?:mas|algo|una?|pero|quiero|busco)\\b)[a-z\\d|]+){0,5} +)mas ';
 const THE_LEAST = THE_MOST.replace(/mas $/, 'menos ');
@@ -103,27 +103,27 @@ const THE_LEAST = THE_MOST.replace(/mas $/, 'menos ');
 const NOT_THAN =
   '\\b(?! (?:que (?:una?|las?|el|los|mi)|de (?:consumo|gasolina))\\b| \\| parecido)';
 
-/** Ir a diario por autovía no es ir por ciudad. */
+/** Circular a diario por autovía no equivale a circular por ciudad. */
 const NO_MOTORWAY = '(?!.*\\bauto(?:via|pista))(?<!\\bauto(?:via|pista)\\b.*)';
 
-/** Un tamaño dicho sin cifras. */
+/** Tamaño expresado sin cifras. */
 const aboutSize = (range: Range, label: string): Criterion => ({
   ...within('displacementCc', range, label),
   isVague: true,
 });
 
 const layoutV = equals('engineLayout', 'v', 'Motor en V');
-/** Si la ficha no lo dice, a veces lo dice el nombre: "Panigale V4". */
+/** Si la ficha no incluye el dato, a veces figura en el nombre: "Panigale V4". */
 const inV: Criterion = {
   ...layoutV,
   score: (bike) =>
     layoutV.score(bike) ?? (/\bV[24]\b/.test(bike.model) ? 1 : undefined),
 };
 
-/** Cualquier palabra que nombra un tipo de moto. */
+/** Palabras que designan un tipo de moto. */
 export const TYPE = `(?:${CATEGORY_WORDS.map(([, words]) => words).join('|')})`;
 
-/** Nadie distingue las de aire de las de aire y aceite. */
+/** Los usuarios no distinguen la refrigeración por aire de la refrigeración por aire y aceite. */
 const byAir: Criterion = {
   ...equals('cooling', 'air', 'Refrigeración por aire'),
   score: ({ specs: { cooling } }) => cooling && Number(cooling !== 'liquid'),
@@ -168,7 +168,7 @@ export const RULES: Rule[] = [
     [most('displacementCc', 'max', 'La de más cilindrada')],
   ],
   [`${THE_MOST}car[ao]s?${NOT_THAN}`, [most('priceEur', 'max', 'La más cara')]],
-  // La única pista del catálogo: los scooters no llevan marchas.
+  // Es el único indicio del catálogo, porque los scooters no llevan marchas.
   [
     '\\bcon marchas\\b|(?<!cambio |automatico )\\bde marchas\\b|(?<=\\b\\d{3} )marchas\\b|\\bcambio manual\\b',
     [{ ...isNoneOf(['scooter']), label: 'Con marchas: que no sea scooter' }],
@@ -286,7 +286,7 @@ export const RULES: Rule[] = [
     '(?<=(?:^|[|,] *|(?<!\\bparezca )\\b(?:una?|algo|y|motos?|muy|bastante|bien) ))grandes?\\b|\\b(?:motos?|algo|una) (?:muy |bien |mas )?gord[ao]s?\\b',
     [aboutSize({ min: 500 }, 'Moto grande: desde 500 cc')],
   ],
-  // Los pone `rephrase` en lugar de "maxitrail" y "maxiscooter".
+  // `rephrase` los introduce en lugar de "maxitrail" y "maxiscooter".
   ['\\bmaxi900\\b', [aboutSize({ min: 900 }, 'Cilindrada: desde 900 cc')]],
   ['\\bmaxi250\\b', [aboutSize({ min: 250 }, 'Cilindrada: desde 250 cc')]],
   [
@@ -412,20 +412,20 @@ export const RULES: Rule[] = [
 ];
 
 export const UNSUPPORTED: [string, string][] = [
-  // Lo pone `clarify` en lugar de "salvo que sea eléctrica".
+  // `clarify` lo introduce en lugar de "salvo que sea eléctrica".
   ['\\bexcepcionante\\b', 'las excepciones a lo que descartas'],
-  // Lo pone `rephrase` en lugar de "mi hijo de 12 años".
+  // `rephrase` lo introduce en lugar de "mi hijo de 12 años".
   [
     '\\binfantil(?:es)?\\b|\\bpara una? (?:nin|cri)[oa]\\b(?= *(?:$|[,.;|]))',
     'la edad (con menos de 15 años no hay carnet)',
   ],
-  // Lo pone `rephrase` en lugar de "como la mt07".
+  // `rephrase` lo introduce en lugar de "como la mt07".
   ['\\bparecido\\b', 'el parecido con otra moto'],
-  // Lo pone `rephrase` en lugar de "peso 80 kg".
+  // `rephrase` lo introduce en lugar de "peso 80 kg".
   ['\\bpesopiloto\\b', 'el peso de quien la conduce'],
-  // Lo pone `rephrase` en lugar de "60 km diarios".
+  // `rephrase` lo introduce en lugar de "60 km diarios".
   ['\\btrayecto\\b', 'los kilómetros que haces'],
-  // Lo pone `rephrase` en lugar de "20000 km".
+  // `rephrase` lo introduce en lugar de "20000 km".
   [
     '\\bkilometraje\\b|\\bpocos (?:km|kilometros)\\b',
     'los kilómetros recorridos',
@@ -444,7 +444,7 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bmantenimiento\\b|\\brevisiones\\b|(?<!\\b(?:algo|muy|mas|bien|estoy|estar) )\\bseguro\\b',
     'el coste de mantenimiento o del seguro',
   ],
-  // Lo pone `rephrase` en lugar de "de 0 a 100".
+  // `rephrase` lo introduce en lugar de "de 0 a 100".
   ['\\bacelera[a-z]*\\b', 'la aceleración'],
   ['\\bvibraciones\\b|\\bvibr[ae]n?\\b', 'las vibraciones'],
   ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
@@ -453,7 +453,7 @@ export const UNSUPPORTED: [string, string][] = [
     '\\bcolor(?:es)?\\b|\\b(?:roj|negr|blanc|amarill)[ao]s?\\b|\\b(?:azul|verde|gris|naranja)(?:es|s)?\\b',
     'el color',
   ],
-  // Lo pone `rephrase` en lugar de "a 6000 rpm".
+  // `rephrase` lo introduce en lugar de "a 6000 rpm".
   ['\\brevoluciones\\b', 'las revoluciones del motor'],
   ['\\bmatriculables?\\b', 'si se puede matricular'],
   ['\\beuro ?[3-6]\\b', 'la norma de emisiones'],

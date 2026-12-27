@@ -25,12 +25,15 @@ export interface Vehicle extends Measures {
   electric?: true;
 }
 
-/** Lo que un registro oficial dice de un modelo en un año. */
+/** Datos que un registro oficial recoge de un modelo en un año. */
 export interface Observation extends Vehicle {
   units: number;
 }
 
-/** Algunas altas llevan el bastidor en la casilla del modelo: identifica a una moto concreta. También los de homologación individual, como «FLA12345». */
+/**
+ * Algunas matriculaciones incluyen el bastidor en la casilla del modelo, lo que identifica a una
+ * moto concreta. Ocurre también en las de homologación individual, como «FLA12345».
+ */
 const FRAME_NUMBER =
   /\b[A-HJ-NPR-Z0-9]{11,13}\d{4}\b|\b[A-Z]{2}[A-Z0-9]*\d{6}\b|[- ]\d{6,}\b|\bFLA\d{5}\b|\b[A-Z]{3} ?\d\d[A-Z]\d\d[A-Z]\d{3}\b/i;
 
@@ -63,7 +66,7 @@ export function aggregate(vehicles: Vehicle[]): Observation[] {
   });
 }
 
-/** El valor representativo de cada medida, por unidades si las filas ya están agregadas. */
+/** Valor representativo de cada medida, ponderado por unidades si las filas ya están agregadas. */
 export function summarize(rows: (Vehicle & { units?: number })[]): Measures {
   return Object.fromEntries(
     MEASURES.flatMap((name) => {
@@ -93,7 +96,10 @@ const COLUMNS = [
 ] as const satisfies (keyof Observation)[];
 const TEXT = new Set<string>(['brand', 'model']);
 
-/** TSV y no JSON: ocupa una cuarta parte y el diff de cada actualización se lee. */
+/**
+ * Se utiliza TSV en lugar de JSON porque ocupa la cuarta parte y el diff de cada actualización es
+ * legible.
+ */
 export function toTsv(observations: Observation[]): string {
   const rows = observations.map((row) =>
     COLUMNS.map((column) => {
@@ -117,14 +123,14 @@ export function fromTsv(tsv: string): Observation[] {
   });
 }
 
-/** Desde 1990 hasta hoy: el catálogo sigue creciendo con cada actualización. */
+/** El catálogo abarca desde 1990 hasta hoy y crece con cada actualización. */
 export const FIRST_YEAR = 1990;
 export const LAST_YEAR = new Date().getFullYear();
 
 export const OBSERVATIONS_DIR = 'catalog/observations';
 const ARTICLES_FILE = `${OBSERVATIONS_DIR}/wikipedia.json`;
 
-/** De la DGT hay ficheros de un año entero y de un mes suelto: se suman. */
+/** La DGT ofrece ficheros de un año entero y de un mes suelto, que se suman. */
 export function readObservations(
   source = '*',
   dir = OBSERVATIONS_DIR,
@@ -137,7 +143,7 @@ export function readObservations(
 export const readArticles = (path = ARTICLES_FILE): Article[] =>
   existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : [];
 
-/** Con muchas menos fichas que antes, lo que ha cambiado es la plantilla y no las motos. */
+/** Si hay muchas menos fichas que antes, ha cambiado la plantilla y no las motos. */
 const MIN_KEPT = 0.9;
 
 export function saveArticles(articles: Article[], path = ARTICLES_FILE): void {

@@ -77,7 +77,7 @@ export const CATEGORY_NAMES: Record<Category, string> = {
   supermoto: 'supermoto',
 };
 
-/** Para hablar de todas las de un tipo: «las deportivas». */
+/** Nombres para referirse a todas las motos de un tipo, como «las deportivas». */
 export const CATEGORY_PLURALS: Record<Category, string> = {
   ...CATEGORY_NAMES,
   sport: 'deportivas',
@@ -95,7 +95,7 @@ const GASOLINE_ONLY: (keyof Specs)[] = [
   'co2GKm',
 ];
 
-/** Lo que una eléctrica no tiene no es un dato que falte. */
+/** Un dato que no se aplica a las eléctricas no se considera un dato que falta. */
 export const isInapplicable = (key: keyof Specs, fuel: Bike['fuel']) =>
   fuel === 'electric' && GASOLINE_ONLY.includes(key);
 
@@ -117,7 +117,7 @@ export function formatSpec<K extends keyof Specs>(
   return (SPECS[key].format as (value: Specs[K]) => string)(value);
 }
 
-/** Añade la autonomía que sale del depósito y el consumo si la ficha no la trae. */
+/** Si la ficha no incluye la autonomía, la calcula a partir del depósito y el consumo. */
 export function withRange(specs: Specs): Specs {
   const { rangeKm, tankL, consumptionL100Km } = specs;
   if (rangeKm || !tankL || !consumptionL100Km) return specs;

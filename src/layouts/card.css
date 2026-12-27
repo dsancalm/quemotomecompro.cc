@@ -1,6 +1,7 @@
 /*
- * Una moto sobre el color de su carrocería y sus datos debajo, sobre blanco.
- * Las fotos están hechas desde ángulos distintos: detrás no se dibuja suelo ni nada que tenga perspectiva.
+ * Tarjeta con la moto sobre el color de su carrocería y sus datos debajo, sobre blanco.
+ * Las fotos están tomadas desde ángulos distintos, por lo que detrás no se dibuja el suelo
+ * ni ningún elemento con perspectiva.
  */
 @layer components {
   .tone-red {
@@ -64,7 +65,7 @@
       stroke: none;
     }
 
-    /* Una sombra sin moto parece una mancha: espera a que llegue la foto. */
+    /* Una sombra sin moto parece una mancha, por lo que se espera a que llegue la foto. */
     @media (scripting: enabled) {
       &:not([data-loaded]) > .shadow-cast {
         visibility: hidden;
@@ -93,7 +94,7 @@
     }
   }
 
-  /* La misma foto con más luz, vista por una rendija inclinada que cruza la moto. */
+  /* Copia de la foto con más luz, visible a través de una franja inclinada que cruza la moto. */
   .glint {
     position: absolute;
     inset: 0;
@@ -107,7 +108,7 @@
     }
   }
 
-  /* Por debajo del botón de comparar, para que no tape la moto. */
+  /* El texto queda por debajo del botón de comparar para que no tape la moto. */
   .card:has(.compare) .tile:not(.tone-photo) > .shot {
     top: max(12%, 3rem);
   }
@@ -139,7 +140,7 @@
       letter-spacing: 0;
     }
 
-    /* Toda la foto es el enlace. */
+    /* Toda la foto funciona como enlace. */
     :is(h2, h3) a::after {
       position: absolute;
       inset: 0 0 auto;
@@ -154,7 +155,7 @@
       }
     }
 
-    /* En la esquina de la foto. */
+    /* El botón se sitúa en la esquina de la foto. */
     > .compare {
       position: absolute;
       top: 0;
@@ -162,7 +163,7 @@
     }
   }
 
-  /* Con el ratón encima, la moto avanza un poco, como en los tipos y en los duelos. */
+  /* Al pasar el ratón, la moto avanza un poco, igual que en los tipos y en los duelos. */
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .card .shot {
       transition: translate 0.5s var(--ease-glide);
@@ -221,7 +222,7 @@
     }
   }
 
-  /* Con las fotos estrechas, el botón es solo el signo. */
+  /* Cuando las fotos son estrechas, el botón muestra solo el signo. */
   @media (max-width: 80rem) {
     .four {
       --label: none;
@@ -235,7 +236,7 @@
 
     .four {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      /* De lado a lado: el texto empieza donde los títulos. */
+      /* Las tarjetas ocupan todo el ancho y el texto se alinea con los títulos. */
       margin-inline: 0;
 
       .tile,
@@ -262,7 +263,10 @@
       }
     }
 
-    /* De dos en dos mientras quepan: con la letra del sistema ampliada, cada cifra en su línea. */
+    /*
+     * Las cifras se colocan de dos en dos mientras quepan. Con la letra del sistema ampliada, cada
+     * una ocupa su línea.
+     */
     .figures {
       display: flex;
       flex-wrap: wrap;
@@ -279,7 +283,7 @@
     }
   }
 
-  /* Con la letra muy ampliada, una por fila. */
+  /* Con la letra muy ampliada, se muestra una moto por fila. */
   @media (max-width: 19.99rem) {
     .four {
       grid-template-columns: minmax(0, 1fr);
@@ -313,7 +317,7 @@
         animation-range: 0 40svh;
       }
 
-      /* La rendija se mueve; la foto que hay detrás, no. */
+      /* Se mueve la franja, mientras que la foto que hay detrás permanece fija. */
       .glint img {
         animation-direction: reverse;
       }

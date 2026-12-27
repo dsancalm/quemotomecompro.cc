@@ -71,7 +71,7 @@ describe('toArticles', () => {
       recent,
       undefined,
     ]);
-    // En una antigua es un olvido: no se fabrica desde entonces.
+    // En una moto antigua se debe a un olvido, porque ya no se fabrica.
     expect(periodOf('|Produktion von = 1972')).toEqual([1972, 1972]);
     expect(periodOf('|Produktion von = 1987\n|Produktion bis = 2012')).toEqual([
       1987, 2012,

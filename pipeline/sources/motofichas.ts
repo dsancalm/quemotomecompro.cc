@@ -9,14 +9,14 @@ const SITEMAP =
 /** Página de una versión de un modelo. */
 export interface SheetPage {
   brand: string;
-  /** Claves con las que puede casar: su nombre tal cual y el comercial. */
+  /** Claves con las que puede coincidir: su nombre literal y el comercial. */
   names: string[];
-  /** Año de la versión; la vigente no lo lleva en la dirección. */
+  /** Año de la versión. La versión vigente no lo incluye en la dirección. */
   year?: number;
   url: string;
 }
 
-/** «sh-mode-125» y «sh-125-mode» son la misma. */
+/** «sh-mode-125» y «sh-125-mode» corresponden a la misma moto. */
 export const sortedWords = (name: string) =>
   name
     .toUpperCase()
@@ -56,7 +56,10 @@ export interface Sheet {
   seatHeightMm?: number;
 }
 
-/** Dos alturas distintas son versiones o ajustes distintos: no se elige una. */
+/**
+ * Dos alturas distintas corresponden a versiones o ajustes distintos, por lo que no se elige
+ * ninguna.
+ */
 export function toSheet(html: string): Sheet {
   const row = (label: string) =>
     html
@@ -79,7 +82,8 @@ export function toSheet(html: string): Sheet {
 
 export async function fetchSheet(url: string): Promise<Sheet> {
   const html = await (await get(url)).text();
-  // Sin esto, un cambio de diseño contaría como que ninguna moto trae el dato.
+  // Sin esta comprobación, un cambio de diseño se interpretaría como que ninguna moto incluye el
+  // dato.
   if (!html.includes('class="rd"'))
     throw new Error(`${url} ya no tiene el formato de una ficha`);
   return toSheet(html);

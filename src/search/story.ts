@@ -10,14 +10,17 @@ import { ANNOYS } from './reference';
 import { normalize } from './text';
 import { TYPE } from './vocabulary';
 
-/** Donde se deja de contar y se pide: "..., quiero algo", "... pero busco una trail". */
+/**
+ * Punto en el que termina el relato y empieza la petición: "..., quiero algo", "... pero busco una
+ * trail".
+ */
 const ASKS = new RegExp(
   `(?:(?:^|[,.;:|?]) ?|\\b(?:pero|y|asi que) )(?:(?:yo|ahora|ya|hoy|me|hay|que|una?|algun[ao]?|otr[ao]s?|existe|tambien|dame|dime) )*(?:quiero|quiere|busca|busco|necesito|queremos|buscamos|necesitamos|gustaria|apetece|toca|falta(?! (?:potencia|fuerza|chicha|motor|par|chispa|altura|sitio|espacio))|opciones|(?<=\\bque )motos?|pillarme|algo|alternativas?|recomend[a-z]*|cojo|pillo|compro|${TYPE})\\b`,
 );
-/** Lo que se dice de una moto para no comprarla, o de quién es. */
+/** Comentarios que indican que una moto no se va a comprar, o de quién es. */
 const DISMISSED =
   /\b(?:aburr[a-z]*|unica|miedo|sos[ao]s?|pero|fe[ao]|pareci[oa]|probe|probado|prestaron|alquile|queja|quejo|duele|accidente|burrada|arrepiento|no|ni|nada|locura|armario|jubilar|regal[a-z]*|ofrec[a-z]*|vende|deja(?:do)?|se (?:ha )?(?:quedo|pillado|comprado)|he (?:ido|hecho|llegado)|fue|sentir|muy|demasiado|mucho|lent[ao]|es car[ao]|vendieron)\b/;
-/** "Más ligera", "50 kilos menos": se mide con la que se ha citado. */
+/** "Más ligera" y "50 kilos menos" se miden respecto a la moto citada. */
 const RELATIVE_WISH =
   /(?<!\b(?:la|el|lo|las|los|que) )\b(?:mas|menos)\b(?! (?:de|que|no|como)\b| ?\d)/;
 /** "Se me ha quemado la Hornet, quiero otra igual". */
@@ -27,29 +30,32 @@ const ALIKE_WISH =
 /** "Otra naked con la misma potencia". */
 const SAME_DATA =
   /\bcon (?:el|la) mism[oa] (?:potencia|cilindrada|peso|precio|consumo)\b(?! que)/;
-/** Lo que se dice de la moto que sí se busca. */
+/** Comentarios sobre la moto que sí se busca. */
 const LIKED =
   /\b(?:me|nos) (?:gust|encant|mol|flip|interes|llam|tira|atra|apetec|enamor|chifl|pon)[a-z]*\b|\b(?:mirando|miro|viendo|pensando|pensaba|pienso|dud[a-z]*|por ejemplo|si puede ser|tipo|estilo|como|parecid[a-z]*|similar[a-z]*|entre|visto|mejor|ideal|perfecta|quiero|busco|comprar(?:me)?)\b/;
-/** "Siempre scooter, un Integra": el nombre que se añade a la moto que se tiene. */
+/** En "Siempre scooter, un Integra", el nombre identifica la moto actual. */
 const TOLD_BEFORE =
   /\b(?:tengo(?! (?:pasta|dinero|presupuesto))|tenia|tuve|llevo|siempre|hasta ahora|voy|conduzco|moto (?:actual|de ahora))\b/;
-/** "Con el precio de la Z900", "tan rápida como la R6" y "la R7 es una MT-07 carenada" hablan de la que se busca. */
+/**
+ * "Con el precio de la Z900", "tan rápida como la R6" y "la R7 es una MT-07 carenada" se refieren a
+ * la moto que se busca.
+ */
 const IS_MEASURE =
   /\b(?:mism[oa]s?|precio|dinero|lo que (?:cuesta|vale)|(?:tan [a-z]+|gast[ea]|cuest[ea]|corra?) como|motor|debajo|o|vs|contra)\b[^,.;|]*$|\bes una? *$/;
-/** De estas ya se ocupa la moto de referencia. */
+/** De estas frases ya se ocupa la moto de referencia. */
 const IS_OWN =
   /\b(?:tengo(?! (?:pasta|dinero|presupuesto))|tenia|tuve(?! un (?:accidente|susto|percance))|llevo una?|vengo de|vend[io]|paso de|cambi[a-z]*|dejo|robaron|robado)\b[^,.;|]*$|(?<!\b(?:volver|sentir|echo de menos)\b.*)\bmi $/;
-/** Lo que no deja de contar aunque se diga hablando de otra moto. */
+/** Datos que se tienen en cuenta aunque aparezcan al hablar de otra moto. */
 const OF_THE_RIDER =
   /\b(?:mido |mi )?1\.\d\d?\b|\ba-?[12]\b|\bcarnet (?:[ab]|de coche)\b|\bhasta \d+ cv\b|\bcon mi (?:pareja|mujer|marido|novi[oa]|chic[oa]|senora)\b|\bpara dos\b|\b(?:no llego(?: bien)?(?: al suelo)?|llegar (?:bien )?al suelo)\b/g;
 
-/** Desde la última coma; la de «1.88» no cuenta. */
+/** Texto a partir de la última coma, sin contar el separador decimal de «1.88». */
 const CLAUSE = /(?:[^,.;|]|\.(?=\d))*$/;
 
-/** "Mi hermano lleva una Honda", "las Harley me parecen caras": se habla de la marca sin pedirla. */
+/** "Mi hermano lleva una Honda" y "las Harley me parecen caras" mencionan la marca sin pedirla. */
 const TOLD_OF_BRAND =
   /\b(?:mis?|su|tien[ae]n?|tengo|tenia(?:mos)?|tuve|llev(?:o|a|an|aba|aban|amos|ado)|van?|voy|hay|vengo|vendo|vendi|trabaja|taller|concesionario|fan|ofrecen?|regalan?|vende|hered[eo]|aprendi|autoescuela|h[ae]|probad[oa]|probe|jubil[a-z]*|cambi[a-z]*|alquil[a-z]*|dicen?|recomiendan?|precio de|tira para atras|sali(?:o|eron)|corren?|gustan?|deja|quedo|es|son|me (?:parec|aburr|da|cans|quit|rob)[a-z]*|robado|cans[eao][a-z]*|hart[oa]|esta|era|somos|anda|vend[a-z]*|repito|vuelvo|se)\b/;
-/** Por lo que se dice de ella, además, no se quiere. */
+/** Comentarios que, además, indican que la moto no se quiere. */
 const REFUSED =
   /\b(?:no (?:me (?!lleg)[a-z]+|repito|vuelvo)|car[ao]s|carisim[ao]s?|fe[ao]s?|pesad[ao]s?|sos[ao]s?|mal[ao]s?|rana|rompen?|aburr[a-z]*|miedo|decepcion[a-z]*|atras|regal[a-z]*|vende|ofrecen?|cambi[a-z]* de)\b/;
 const KEEPS_BRAND =
@@ -57,10 +63,13 @@ const KEEPS_BRAND =
 const NEXT_WISH =
   /([,.;|](?!\d)| (?=(?:y|pero|asi que) (?:(?:yo|ahora|ya|hoy|me) )*(?:quiero|busco|necesito|gustaria|apetece|prefiero)\b))/;
 
-/** "Me regalan la Vespa pero quiero otra cosa" y "las Harley me parecen caras": tampoco se busca esa marca. */
+/**
+ * En "Me regalan la Vespa pero quiero otra cosa" y "las Harley me parecen caras", esa marca tampoco
+ * se busca.
+ */
 function dismissBrand(text: string, brands: string[]): string {
   const clauses = text
-    // Quien quiere jubilar la suya no la pide.
+    // Quien quiere retirar su moto no la pide.
     .replace(/\bquiero (?=(?:jubilar|cambiar|vender|dejar)\b)/g, '')
     .split(NEXT_WISH);
   const names = brands.map(
@@ -73,7 +82,7 @@ function dismissBrand(text: string, brands: string[]): string {
     names.some(([, name]) => name.test(clause)) &&
     !isWish(clause) &&
     TOLD_OF_BRAND.test(clause) &&
-    // "Las Yamaha no me gustan" ya se lee como un rechazo.
+    // "Las Yamaha no me gustan" ya se interpreta como un rechazo.
     !/\b(?:no|ni|nada|menos|fuera|descart[a-z]*|excepto|quitando|sin)\b/.test(
       clause.replace(
         /\bpero no me [a-z]+|\b(?:no (?=(?:tira|tengo|repito|vuelvo|corre|puedo|llego)\b)|ni (?=me\b))/,
@@ -104,7 +113,7 @@ function dismissBrand(text: string, brands: string[]): string {
     .join('');
 }
 
-/** Un nombre corriente, como "custom", solo es un modelo si va junto a la marca. */
+/** Un nombre común, como "custom", solo se considera un modelo si aparece junto a la marca. */
 const isNextToBrand = (
   text: string,
   { name, start, end }: ModelMatch,
@@ -117,11 +126,11 @@ const isNextToBrand = (
       new RegExp(`^ *${brandPattern(brand)}`).test(text.slice(end)),
   );
 
-/** Lo que se cuenta de una moto, y no lo que se busca en ella. */
+/** Descripciones de una moto que no son características que se busquen. */
 const IS_STATEMENT =
   /\b(?:mi|se|le|es|ha|he|han|fue|fui|no|ya|tienen?|tenia|va|voy|iba|esta|suena|pesa|solo|todos|soy|uso|conduzco|aprendi|dejo|llegar|no me|me(?! (?:val|sirv|cuadr|encaj)))\b/;
 
-/** Lo que se dice de quien conduce al contar otra cosa: "mido 1,60", "no llego al suelo". */
+/** Datos de quien conduce que aparecen al hablar de otra cosa: "mido 1,60", "no llego al suelo". */
 const ofTheRider = (told: string) =>
   (told.match(OF_THE_RIDER) ?? []).map((it) =>
     it
@@ -132,7 +141,7 @@ const ofTheRider = (told: string) =>
       ),
   );
 
-/** "Quiero una con cardán, la NC750 me aburre": la que se cita después de pedir. */
+/** En "Quiero una con cardán, la NC750 me aburre", la moto se cita después de la petición. */
 function dismissLast(
   text: string,
   { name, start, end }: ModelMatch,
@@ -168,7 +177,10 @@ function dismissLast(
   ].join(' | ');
 }
 
-/** "La Rocket 3 es una burrada, quiero una custom de 80 CV": la que se descarta no es la que se busca. */
+/**
+ * En "La Rocket 3 es una burrada, quiero una custom de 80 CV", la moto descartada no es la que se
+ * busca.
+ */
 export function dismissStory(text: string, catalog: IndexedBike[]): string {
   const brands = findBrands(text, catalog);
   const nameless = brands.reduce(
@@ -206,7 +218,7 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
     /^ *(?:y |pero |con )?la *$/.test(lead) &&
     ANNOYS.test(text.slice(model.end)) &&
     !/^ me parec/.test(text.slice(model.end));
-  // Se cita de paso o para descartarla, y no porque guste.
+  // La moto se cita de paso o para descartarla, y no porque guste.
   const isPassing =
     DISMISSED.test(told) ||
     (!LIKED.test(told) &&
@@ -239,7 +251,7 @@ export function dismissStory(text: string, catalog: IndexedBike[]): string {
   if (!isTold || isListed || isWished || IS_MEASURE.test(lead)) return text;
   const name = `${brand ? `${normalize(brand)} ` : ''}${model.name}`;
   const kept = [
-    // Lo que se cuenta de la moto que se tiene tampoco se pide.
+    // Los comentarios sobre la moto actual tampoco son peticiones.
     ...before
       .slice(0, clause)
       .replace(isAdded ? /\b(?:siempre|hasta ahora)\b[^,.;|]*(?=,)/ : '', '')

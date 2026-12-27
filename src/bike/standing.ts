@@ -1,7 +1,7 @@
 import type { Bike } from '~/catalog/schema';
 import { formatNumber, type NumericSpec } from '~/catalog/specs';
 
-/** Qué se dice de una cifra por debajo y por encima de las de su tipo. */
+/** Textos para una cifra que está por debajo o por encima de las de su tipo. */
 const WORDS = {
   powerKw: ['Menos potente', 'Más potente'],
   weightKg: ['Más ligera', 'Más pesada'],
@@ -12,11 +12,11 @@ const WORDS = {
 
 type RankedSpec = keyof typeof WORDS;
 const RANKED = Object.keys(WORDS) as RankedSpec[];
-/** Con menos motos, un porcentaje no dice nada. */
+/** Con menos motos, un porcentaje no es representativo. */
 const MIN_PEERS = 20;
 const BINS = 40;
 
-/** Las cifras de un tipo de moto, ordenadas. */
+/** Cifras de un tipo de moto, ordenadas. */
 export type Distributions = Record<RankedSpec, number[]>;
 
 export const distributionsOf = (peers: Bike[]) =>
@@ -32,15 +32,15 @@ interface Standing {
   text: string;
   /** Altura de cada barra del histograma, de 0 a 1. */
   bars: number[];
-  /** Barra en la que cae esta moto. */
+  /** Barra que corresponde a esta moto. */
   own: number;
 }
 
-/** Dónde cae cada cifra de la moto entre las de su tipo. */
+/** Posición de cada cifra de la moto respecto a las de su tipo. */
 export function standingsOf(
   { specs }: Pick<Bike, 'specs'>,
   distributions: Distributions | undefined,
-  /** Cómo se llaman las de su tipo: «deportivas». */
+  /** Nombre en plural de las motos de su tipo, como «deportivas». */
   peersName = '',
 ): Standing[] {
   return RANKED.flatMap((key) => {
@@ -50,16 +50,17 @@ export function standingsOf(
     if (values.length < MIN_PEERS) return [];
     const below = values.filter((other) => other < value).length;
     const above = values.filter((other) => other > value).length;
-    // Ella misma está entre las de su tipo: nunca gana al 100 %.
+    // La propia moto está entre las de su tipo, por lo que nunca supera al 100 %.
     const share = Math.min(
       99,
       Math.round((Math.max(below, above) / values.length) * 100),
     );
 
-    // No todas traen el dato: se dice entre cuántas se compara.
+    // No todas las motos incluyen el dato, por lo que se indica entre cuántas se compara.
     const peers = `las ${formatNumber(values.length)} ${peersName} con este dato`;
 
-    // Las cifras extremas aplastarían el dibujo: comparten la primera o la última barra.
+    // Las cifras extremas comprimirían el gráfico, por lo que se agrupan en la primera o en la
+    // última barra.
     const low = values[Math.floor(values.length * 0.01)] as number;
     const high = values[Math.ceil(values.length * 0.99) - 1] as number;
     const binOf = (number: number) =>

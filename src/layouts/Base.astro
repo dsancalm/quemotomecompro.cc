@@ -47,7 +47,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url}>
     <meta property="og:image" content={new URL(image, Astro.site)}>
     <meta name="twitter:card" content="summary_large_image">
-    {/* Desde la hoja de estilos, a veces el navegador lo mira antes de haberla leído. */}
+    {/* Si se declara en la hoja de estilos, a veces el navegador la consulta antes de haberla leído. */}
     <style is:inline>
       @media (prefers-reduced-motion: no-preference) {
         @view-transition {
@@ -56,13 +56,13 @@ const url = new URL(Astro.url.pathname, Astro.site);
         }
       }
     </style>
-    {/* Los scripts sin fichero van antes que la política de seguridad, que Astro pone al final de <head>. */}
+    {/* Los scripts sin fichero se colocan antes que la política de seguridad, que Astro añade al final de <head>. */}
     <script is:inline set:html={travel} />
     <slot name="head" />
   </head>
   <body>
     <a href="#contenido" class="skip">Saltar al contenido</a>
-    {/* La sombra de todas las motos: cada una la coloca bajo sus ruedas. */}
+    {/* Sombra común a todas las motos. Cada una la coloca bajo sus ruedas. */}
     <svg width="0" height="0" class="absolute" aria-hidden="true">
       <radialGradient id="shadow">
         <stop offset="0" stop-opacity="0.7" />
@@ -89,7 +89,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <footer class="foot" id="pie">
-      <p>Hecha por @dsancalm para quien va en moto. Sin anuncios ni ánimo de lucro.</p>
+      <p>Web hecha por @dsancalm para quien va en moto, sin anuncios ni ánimo de lucro.</p>
       <a href={`${base}avisos.txt`} class="link">Licencias de terceros</a>
     </footer>
     <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
@@ -97,14 +97,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <a href={base}>Comparar</a>
       <button type="button" data-empty>Vaciar</button>
     </aside>
-    {/* Fuera de la barra: escondida con ella, no anunciaría la primera moto ni la última. */}
+    {/* El aviso está fuera de la barra. Si se ocultara con ella, no anunciaría la primera moto ni la última. */}
     <p role="status" class="notice"></p>
     <script>
       import { openGarage } from '~/garage';
 
       const tray = document.querySelector<HTMLElement>('.tray');
       if (tray) openGarage(tray);
-      // En una fila que se desplaza de lado, al navegador le basta con que asome el enlace enfocado.
+      // En una fila con desplazamiento lateral, el navegador se conforma con que el enlace enfocado
+      // se vea en parte.
       document.addEventListener('focusin', ({ target }) => {
         if (target instanceof Element && target.matches(':is(a, button):focus-visible'))
           target.scrollIntoView({ block: 'nearest', inline: 'center' });
@@ -114,7 +115,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       menu?.addEventListener('click', () => {
         if (menu.matches(':popover-open')) menu.hidePopover();
       });
-      // Ni al salir de él con el tabulador, y taparía lo enfocado.
+      // El menú tampoco se cierra al salir de él con el tabulador, y taparía el elemento enfocado.
       menu?.addEventListener('focusout', ({ relatedTarget }) => {
         if (relatedTarget instanceof Node && !menu.contains(relatedTarget) && menu.matches(':popover-open'))
           menu.hidePopover();

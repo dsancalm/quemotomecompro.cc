@@ -1,7 +1,10 @@
 import type { Category } from '../../src/catalog/schema.ts';
 import { squash } from './brands.ts';
 
-/** Tipo de los modelos sin regla propia. Los que no constan en ninguna fuente fiable se quedan sin él. */
+/**
+ * Tipo de los modelos sin regla propia. Los que no figuran en ninguna fuente fiable se dejan sin
+ * tipo.
+ */
 const MODELS: Partial<Record<Category, string[]>> = {
   scooter: [
     'SYM AZ',

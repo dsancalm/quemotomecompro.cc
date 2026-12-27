@@ -3,7 +3,7 @@ const PUBLIC_DOMAIN: Record<string, string> = {
   'PDM-1.0': 'mark/1.0',
 };
 
-/** Nombre y texto de la licencia: CC BY pide enlazarlo junto al autor. */
+/** Nombre y texto de la licencia. CC BY exige enlazarlo junto al autor. */
 export function describeLicense(license: string): {
   name: string;
   url?: string;

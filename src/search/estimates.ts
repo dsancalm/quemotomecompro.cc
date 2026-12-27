@@ -1,7 +1,7 @@
 import type { Category, IndexedBike } from '~/catalog/schema';
 import type { NumericSpec } from '~/catalog/specs';
 
-/** Asiento medio de cada tipo en las fichas del catálogo que lo traen. */
+/** Altura media del asiento de cada tipo, según las fichas del catálogo que la incluyen. */
 const TYPICAL_SEAT_MM: Record<Category, number> = {
   custom: 710,
   scooter: 770,
@@ -17,7 +17,7 @@ const TYPICAL_SEAT_MM: Record<Category, number> = {
   cross: 965,
 };
 
-/** Potencia por litro de cilindrada: la mediana de cada tipo en el catálogo. */
+/** Potencia por litro de cilindrada, como mediana de cada tipo en el catálogo. */
 const TYPICAL_KW_PER_LITRE: Record<Category, number> = {
   touring: 38,
   custom: 42,
@@ -34,12 +34,12 @@ const TYPICAL_KW_PER_LITRE: Record<Category, number> = {
 };
 
 interface Estimate {
-  /** En qué se basa, para contárselo al usuario. */
+  /** Base de la estimación, que se indica en el aviso. */
   basis: string;
   value: (bike: IndexedBike) => number | undefined;
 }
 
-/** Ajuste lineal sobre las fichas que sí traen el consumo: error medio de 0,9 l/100 km. */
+/** Ajuste lineal sobre las fichas que incluyen el consumo, con un error medio de 0,9 l/100 km. */
 function guessConsumption({ specs }: IndexedBike): number | undefined {
   const { powerKw, displacementCc } = specs;
   if (powerKw) return 2.9 + 0.04 * powerKw;
@@ -47,13 +47,13 @@ function guessConsumption({ specs }: IndexedBike): number | undefined {
 }
 
 /**
- * Valores aproximados para ordenar las motos cuya ficha no trae el dato. Nunca
- * se muestran ni cuentan como dato.
+ * Valores aproximados para ordenar las motos cuya ficha no incluye el dato. Nunca se
+ * muestran ni se tratan como un dato.
  */
 export const ESTIMATES: Partial<Record<NumericSpec, Estimate>> = {
   powerKw: {
     basis: 'el tipo de moto y la cilindrada',
-    // Casi todas las eléctricas del catálogo son scooters de unos pocos kW.
+    // Casi todas las eléctricas del catálogo son scooters de pocos kW.
     value: ({ specs, fuel, category }) => {
       if (fuel === 'electric') return 5;
       const perLitre = (category && TYPICAL_KW_PER_LITRE[category]) ?? 63;

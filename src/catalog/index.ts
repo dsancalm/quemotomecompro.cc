@@ -6,13 +6,16 @@ import { readCatalog, toIndexed } from './store';
 
 export const catalog = readCatalog();
 
-// Por su origen: la misma foto puede estar guardada con dos nombres.
+// Las fotos se comparan por su origen, porque la misma puede estar guardada con dos nombres.
 const photoUses = Map.groupBy(catalog, ({ photo }) => photo?.sourceUrl);
 
-/** Las generaciones de cada modelo. */
+/** Generaciones de cada modelo. */
 export const models = Map.groupBy(catalog, fullName);
 
-/** Sirve para varias fichas, o es la del modelo y no la de esta generación: puede ser de otra. */
+/**
+ * Indica si la foto se usa en varias fichas o es la del modelo y no la de esta generación. En ambos
+ * casos puede ser de otra.
+ */
 export const isSharedPhoto = (bike: Bike) => {
   const { id, photo } = bike;
   if (!photo) return false;
@@ -24,12 +27,12 @@ export const isSharedPhoto = (bike: Bike) => {
   );
 };
 
-/** `null` si el recorte salía mal y se enseña con su fondo. */
+/** Es `null` si el recorte no era correcto y la foto se muestra con su fondo. */
 const cutoutOf = ({ photo }: Bike) =>
   photo && ((cutouts as Record<string, unknown>)[photo.file] as Cutout | null);
 
 export const indexBike = (bike: Bike): IndexedBike =>
   toIndexed(bike, isSharedPhoto(bike), cutoutOf(bike));
 
-/** El catálogo como lo ve el buscador. */
+/** Catálogo con el formato que utiliza el buscador. */
 export const indexed = catalog.map(indexBike);

@@ -36,22 +36,22 @@ const biggest = brands
 
 <Base
   title="¿Qué moto me compro?"
-  description="Encuentra tu moto entre las que se han vendido desde 1990 o compara hasta cuatro."
+  description="Buscador y comparador de motos vendidas desde 1990. Describe la que necesitas o compara hasta cuatro."
 >
   <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
   <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
   <script slot="head" is:inline>
-    // Antes de pintar: quien llega con una búsqueda en la URL no ve pasar la portada.
+    // Se ejecuta antes de pintar para que no se vea la portada cuando la URL incluye una búsqueda.
     if (new URLSearchParams(location.search).get('q')?.trim()) {
       document.documentElement.dataset.searching = '';
-      // Y el catálogo se pide ya, sin esperar a que arranque el buscador.
+      // El catálogo se solicita ya, sin esperar a que arranque el buscador.
       document.getElementById('catalogo').rel = 'preload';
     } else document.getElementById('portada').rel = 'preload';
   </script>
   <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
     <h1 class="tour">¿Qué moto me compro?</h1>
     <noscript>
-      <p class="off">El buscador y el comparador necesitan JavaScript. Sin él, las fichas se abren desde <a href={`${base}marcas/`} class="underline">las marcas</a>.</p>
+      <p class="off">El buscador y el comparador necesitan JavaScript. Si lo tienes desactivado, puedes abrir las fichas desde la <a href={`${base}marcas/`} class="underline">lista de marcas</a>.</p>
     </noscript>
     <Finder client:load {indexUrl} baseUrl={base} />
     <div class="tour cover">
@@ -71,7 +71,7 @@ const biggest = brands
     <section id="marcas">
       <div class="heading">
         <h2>Marcas</h2>
-        <p>Las {BRANDS_SHOWN} con más fichas</p>
+        <p>Las {BRANDS_SHOWN} marcas con más fichas</p>
         <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
       </div>
       <Brands brands={biggest} />
@@ -85,7 +85,7 @@ const biggest = brands
     display: none;
   }
 
-  /* El color de la moto, por detrás de la cabecera y de lado a lado. */
+  /* El color de la moto ocupa todo el ancho, por detrás de la cabecera. */
   :root:not([data-searching]) .entry {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -189,13 +189,15 @@ const biggest = brands
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Entra rodando y frena; al bajar, se queda atrás y la página la tapa. */
+    /*
+     * La moto entra rodando y frena. Al bajar por la página, se queda atrás y el contenido la tapa.
+     */
     :global(:root:not([data-toured])) .cover :global(.shot) {
       transform-origin: 14% 100%;
       animation: drive-in 1.25s backwards;
     }
 
-    /* La sombra no sale antes que la moto. */
+    /* La sombra no aparece antes que la moto. */
     @media (scripting: enabled) {
       :global(:root:not([data-toured])) .cover :global(.shot:not([data-loaded])) {
         animation-play-state: paused;
@@ -210,7 +212,7 @@ const biggest = brands
         animation-timeline: scroll(root);
         animation-range: 0 90svh;
 
-        /* Retrasada, la página taparía el enlace enfocado. */
+        /* Si la moto se quedara atrás, la página taparía el enlace enfocado. */
         &:has(:focus-visible) {
           animation: none;
         }
@@ -218,7 +220,7 @@ const biggest = brands
     }
   }
 
-  /* Al frenar se hunde la horquilla, y vuelve. */
+  /* Al frenar, la horquilla se hunde y se recupera. */
   @keyframes drive-in {
     from {
       transform: translateX(70vw);

@@ -1,4 +1,7 @@
-/** Nombre comercial y formas en que los registros escriben la marca, sin espacios ni signos. */
+/**
+ * Nombre comercial de cada marca y formas en las que la escriben los registros, sin espacios ni
+ * signos.
+ */
 const BRANDS: Record<string, string[]> = {
   Aeon: [],
   AJP: [],
@@ -172,7 +175,9 @@ const byAlias = new Map(
   ),
 );
 
-/** Sin marca conocida suele ser una moto artesana, un quad o un triciclo de reparto. */
+/**
+ * Una marca desconocida suele corresponder a una moto artesana, un quad o un triciclo de reparto.
+ */
 export function canonicalBrand(raw: string): string | undefined {
   return byAlias.get(squash(raw));
 }

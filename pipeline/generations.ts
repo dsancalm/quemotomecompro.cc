@@ -8,10 +8,10 @@ type Measure = Exclude<
   'brand' | 'model' | 'year' | 'units' | 'electric'
 >;
 
-/** Una observación y el registro que la trae. */
+/** Una observación y el registro del que procede. */
 export type Row = Observation & { registry?: string };
 
-/** Un modelo durante los años en que se matriculó con la misma ficha. */
+/** Un modelo durante los años en los que se matriculó con la misma ficha. */
 export interface Generation {
   yearFrom: number;
   yearTo: number;
@@ -20,7 +20,7 @@ export interface Generation {
   measures: Partial<Record<Measure, number>>;
 }
 
-/** Cambio mínimo que delata una moto nueva y no el redondeo o la fuente. */
+/** Cambio mínimo que indica una moto nueva y no una diferencia de redondeo o de fuente. */
 const CHANGE: Partial<Record<Measure, number>> = {
   displacementCc: 0.015,
   powerKw: 0.05,
@@ -28,17 +28,26 @@ const CHANGE: Partial<Record<Measure, number>> = {
   wheelbaseMm: 0.02,
 };
 
-/** Cilindradas que difieren menos son la misma moto o su evolución. */
+/** Si dos cilindradas difieren menos de este valor, se trata de la misma moto o de su evolución. */
 const SAME_ENGINE = 0.08;
 const RESIDUAL = 0.02;
 const MAX_GAP = 3;
-/** Tras un hueco, menos unidades son motos viejas que se vuelven a matricular. */
+/**
+ * Tras un hueco, si hay menos unidades que estas, se trata de motos antiguas que se vuelven a
+ * matricular.
+ */
 const RELAUNCH_UNITS = 30;
-/** Pero una o dos sueltas de años antes no son «la moto vieja» de las que vienen después. */
+/**
+ * Por debajo de este número, las unidades sueltas de años anteriores no se consideran la moto
+ * antigua de las que llegan después.
+ */
 const FIRST_SERIES_UNITS = 10;
-/** «1246» en una de 125 es una coma perdida: cuatro veces más no es otra versión. */
+/**
+ * «1246» en una moto de 125 se debe a una coma perdida. Una cilindrada cuatro veces mayor no es
+ * otra versión.
+ */
 const OTHER_SCALE = 3;
-/** Con menos unidades, la mediana de un año no distingue un cambio de una errata. */
+/** Con menos unidades, la mediana de un año no permite distinguir un cambio de una errata. */
 const RELIABLE_UNITS = 5;
 
 const differs = (a: number, b: number, tolerance: number) =>
@@ -47,7 +56,7 @@ const differs = (a: number, b: number, tolerance: number) =>
 export const sameEngine = (a?: number, b?: number) =>
   !a || !b || !differs(a, b, SAME_ENGINE);
 
-/** También la cilindrada, que en cada fila es fija. */
+/** Incluye también la cilindrada, que es fija en cada fila. */
 const measuresOf = (rows: Observation[]): Generation['measures'] => {
   const displacementCc = weightedMedian(
     rows.map((row) => [row.displacementCc ?? 0, row.units]),
@@ -55,7 +64,10 @@ const measuresOf = (rows: Observation[]): Generation['measures'] => {
   return { ...(displacementCc && { displacementCc }), ...summarize(rows) };
 };
 
-/** Separa motores distintos vendidos con el mismo nombre, como una scooter de 125 y de 300. */
+/**
+ * Separa los motores distintos que se vendieron con el mismo nombre, como una scooter de 125 y otra
+ * de 300.
+ */
 function splitByEngine(rows: Row[]): Row[][] {
   const engines: { cc: number; rows: Row[] }[] = [];
   const unknown: Row[] = [];
@@ -85,9 +97,10 @@ interface Year {
 }
 
 /**
- * Un año o una generación con muy pocas unidades son restos de almacén o
- * importaciones sueltas. Se mira también cada registro por separado: el español
- * empieza en 2014 y es mucho mayor que el neerlandés, que ya la traía de antes.
+ * Un año o una generación con muy pocas unidades corresponden a restos de almacén o a
+ * importaciones sueltas. Cada registro se examina también por separado, porque el
+ * español empieza en 2014 y es mucho mayor que el neerlandés, que ya incluía la moto
+ * con anterioridad.
  */
 function residualAmong(groups: Row[][]): (rows: Row[]) => boolean {
   const all = groups.flat();
@@ -119,7 +132,7 @@ function commonYears(rows: Row[]): Year[] {
   );
 }
 
-/** La potencia homologada de una enduro cambia según cómo se limite, y no con la moto. */
+/** La potencia homologada de una enduro depende de cómo se limite y no indica un cambio de moto. */
 function comparable(
   rows: Row[],
   category: Bike['category'],
@@ -142,15 +155,17 @@ function isNewModel(
   if (year.year - last.year > MAX_GAP) return true;
   if (totalUnits(year.rows) < RELIABLE_UNITS) return false;
   const all = current.map(({ rows }) => rows);
-  // También con lo que decía antes el mismo registro: cada uno redondea a su manera.
+  // Se compara también con los valores anteriores del mismo registro, porque cada uno redondea a su
+  // manera.
   const largest = year.rows.toSorted((a, b) => b.units - a.units)[0]?.registry;
   const own = all
     .map((rows) => rows.filter(({ registry }) => registry === largest))
     .filter((rows) => rows.length);
   return [all, own].some((years) => {
-    // Con los primeros años, para que una suma de cambios pequeños también cuente.
+    // Se compara con los primeros años para detectar también una suma de cambios pequeños.
     const before = comparable(years.slice(0, 3).flat(), category);
-    // Se compara con dos años seguidos: el primero mezcla lo nuevo y lo que queda de lo anterior.
+    // Se compara con dos años seguidos, porque en el primero se mezclan las unidades nuevas y las
+    // que quedan de la versión anterior.
     return next.slice(0, 2).every(({ rows }) => {
       const after = comparable(rows, category);
       return Object.entries(CHANGE).some(([name, tolerance]) => {

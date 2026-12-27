@@ -9,22 +9,22 @@ import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
 
 const MAX_RESULTS = 12;
-/** Con menos resultados exactos que estos, se completa con los que se acercan. */
+/** Si hay menos resultados exactos que este número, la lista se completa con los que se acercan. */
 const ENOUGH = 6;
 
 interface Candidate {
   bike: IndexedBike;
-  /** Datos de la moto que responden a lo pedido. */
+  /** Datos de la moto que responden a la búsqueda. */
   facts: string[];
-  /** Requisitos que no cumple o que no se pueden comprobar. */
+  /** Requisitos que la moto no cumple o que no se pueden comprobar. */
   misses: string[];
 }
 
 export interface Recommendation {
   kind: 'recommendation';
-  /** Cómo se ha entendido la búsqueda. */
+  /** Interpretación de la búsqueda. */
   criteria: string[];
-  /** Cuántas motos cumplen todos los requisitos, aunque no quepan en la lista. */
+  /** Número de motos que cumplen todos los requisitos, aunque no quepan en la lista. */
   total: number;
   candidates: Candidate[];
   summary: string[];
@@ -33,22 +33,27 @@ export interface Recommendation {
 interface Ranked {
   bike: IndexedBike;
   misses: string[];
-  /** Lo que falta para cumplir los requisitos; un dato que falta, algo más que quedarse a las puertas. */
+  /**
+   * Distancia hasta cumplir los requisitos. Un dato que falta cuenta algo más que no alcanzar el
+   * límite por poco.
+   */
   distance: number;
   score: number;
-  /** Puesto en los superlativos pedidos: el menor, primero. */
+  /** Posición en los superlativos solicitados. El valor menor va primero. */
   place: number;
   demand: number;
 }
 
-/** Lo que vale un dato que falta: algo más que uno malo, para no premiar la ficha vacía. */
+/**
+ * Valor de un dato que falta. Es algo mejor que un dato malo, pero sin favorecer a una ficha vacía.
+ */
 const UNKNOWN_SCORE = 0.1;
 
-/** A partir de aquí una moto se encuentra sin problema y solo decide el encaje. */
+/** A partir de este valor, la moto se encuentra con facilidad y solo cuenta el encaje. */
 const EASY_TO_FIND = 500;
 const DEMAND_WEIGHT = 2;
 
-/** Con `demand`, las motos difíciles de encontrar bajan aunque encajen. */
+/** Con `demand`, las motos difíciles de encontrar bajan en la lista aunque encajen. */
 function rank(
   bike: IndexedBike,
   criteria: Criterion[],
@@ -66,24 +71,28 @@ function rank(
   for (const criterion of criteria) {
     const { label, required, weight, score, guess } = criterion;
     const value = score(bike);
-    // Ya lleva dos puntos delante.
+    // La etiqueta ya incluye los dos puntos.
     const asked = label.replace(/: (.+)/, ' ($1)');
     if (value === undefined) misses.push(`Sin dato: ${asked}`);
     else if (required && value !== 1) misses.push(`No cumple: ${asked}`);
     if (required) distance += 1 - (value ?? 0.4);
     const guessed = guess?.score(bike);
-    // Una estimación orienta, pero no llega a valer lo que un dato.
+    // Una estimación orienta, pero vale menos que un dato.
     const assumed = guessed === undefined ? UNKNOWN_SCORE : guessed / 2;
-    // La raíz premia el equilibrio: "potente y que gaste poco" no es una 125 que gasta poquísimo.
+    // La raíz favorece el equilibrio: "potente y que gaste poco" no debe dar como resultado una 125
+    // de consumo mínimo.
     points += weight * Math.sqrt(value ?? assumed);
     weights += weight;
   }
-  // Redondear deja que la popularidad decida entre motos casi igual de adecuadas.
+  // El redondeo permite que la popularidad decida entre motos con un encaje casi igual.
   const score = weights ? Math.round((points / weights) * 20) : 0;
   return { bike, misses, distance, score, place: 0, demand: demand ?? 0 };
 }
 
-/** Suma el puesto en cada superlativo, para que en "la más potente y más ligera" cuenten los dos. */
+/**
+ * Suma la posición en cada superlativo, para que en "la más potente y más ligera" se tengan en
+ * cuenta los dos.
+ */
 function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
   for (const { isExtreme, metric } of criteria) {
     if (!isExtreme || !metric) continue;
@@ -101,7 +110,10 @@ function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
 
 const OFF_ROAD: (Category | undefined)[] = ['trial', 'cross', 'enduro'];
 
-/** Una moto de monte solo va delante si se pide el tipo, la marca, ir por campo o un superlativo. */
+/**
+ * Una moto de monte solo aparece en primer lugar si se piden el tipo, la marca, un uso por campo o
+ * un superlativo.
+ */
 function sinkOffRoad(
   ranked: Ranked[],
   { criteria, brands, named }: Request,
@@ -119,18 +131,18 @@ const byFit = (a: Ranked, b: Ranked) =>
   a.distance - b.distance ||
   a.place - b.place ||
   b.score - a.score ||
-  // A igual encaje, mejor la que tiene los datos que lo demuestran.
+  // A igual encaje, va antes la moto que tiene los datos que lo demuestran.
   a.misses.length - b.misses.length ||
   b.demand - a.demand ||
   b.bike.yearTo - a.bike.yearTo;
 
-/** Las motos entre las que elegir: las citadas o las de la marca, y solo del tipo pedido. */
+/** Motos entre las que se elige: las citadas o las de la marca, y solo las del tipo solicitado. */
 function choosePool(
   { criteria, brands, excludedBrands, named }: Request,
   catalog: IndexedBike[],
 ): IndexedBike[] {
   const isExcluded = isOfBrands(excludedBrands);
-  // Ni la marca ni el tipo descartan una moto citada: "multistrada enduro" es un nombre.
+  // Ni la marca ni el tipo descartan una moto citada, porque "multistrada enduro" es un nombre.
   if (named) return named.filter((bike) => !isExcluded(bike));
   const filters = criteria.filter(({ isFilter }) => isFilter);
   const isWanted = isOfBrands(brands);
@@ -145,7 +157,10 @@ function choosePool(
 const isInName = (label: string, model: string) =>
   model.toLowerCase().includes(label.replace('Tipo: ', ''));
 
-/** "Me ofrecen una R1 pero no quiero deportivas": si la moto citada no es del tipo que se pide, no es la que se busca. */
+/**
+ * En "Me ofrecen una R1 pero no quiero deportivas", la moto citada no es del tipo solicitado, por
+ * lo que no es la que se busca.
+ */
 function withoutMisfit(request: Request, catalog: IndexedBike[]): Request {
   const { criteria, named = [], name } = request;
   const filters = criteria.filter(({ isFilter }) => isFilter);
@@ -154,7 +169,7 @@ function withoutMisfit(request: Request, catalog: IndexedBike[]): Request {
     filters.length > 0 &&
     named.every((bike) => filters.some(({ score }) => score(bike) === 0));
   if (!isMisfit) return request;
-  // "Multistrada Enduro" es un nombre, aunque sea una trail.
+  // "Multistrada Enduro" es un nombre, aunque la moto sea una trail.
   const namesake = filters.find(({ label }) =>
     named.some(({ model }) => isInName(label, model)),
   );
@@ -170,7 +185,10 @@ function withoutMisfit(request: Request, catalog: IndexedBike[]): Request {
     : request;
 }
 
-/** Las más vendidas se cuentan como en la portada: con todas las generaciones del modelo. */
+/**
+ * Las motos más vendidas se calculan igual que en la portada, con todas las generaciones del
+ * modelo.
+ */
 export function withAllSales(bikes: IndexedBike[], catalog: IndexedBike[]) {
   const models = Map.groupBy(catalog, modelKey);
   return bikes.map((bike) => ({
@@ -190,7 +208,7 @@ export function recommend(
   const { criteria, brands, excludedBrands, named, name } = request;
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
-    // Sin esto no se sabría que solo se ha mirado ese modelo.
+    // Sin este aviso no se sabría que solo se ha consultado ese modelo.
     ...(name ? [`Modelo: «${name}»`] : []),
     ...(excludedBrands.length
       ? [`Que no sea ${excludedBrands.join(' ni ')}`]
@@ -206,7 +224,7 @@ export function recommend(
       summary: [explainNothingUnderstood(request)],
     };
 
-  // Quien pide una época ya cuenta con que la moto sea antigua.
+  // Quien pide una época ya sabe que la moto será antigua.
   const isDated = criteria.some(({ isPeriod }) => isPeriod);
   const pool = choosePool(request, catalog);
   const isSummed = criteria.includes(popular) && !isDated && !named;
@@ -215,7 +233,7 @@ export function recommend(
   );
   addPlaces(ranked, criteria);
   sinkOffRoad(ranked, request);
-  // Con nombre propio, el orden de coincidencia del nombre ya es el bueno.
+  // Cuando se cita un nombre, el orden de coincidencia ya es el adecuado.
   if (criteria.length || !named) ranked.sort(byFit);
   const distinct = named ? ranked : onePerModel(ranked);
   const total = distinct.filter(({ distance }) => !distance).length;
@@ -238,7 +256,7 @@ export function recommend(
       request,
       candidates,
       total,
-      // Puede que cumplan, pero falta el dato que lo dice.
+      // Es posible que cumplan los requisitos, pero falta el dato que lo confirma.
       distinct.filter(
         ({ distance, misses }) =>
           distance && !misses.some((miss) => miss.startsWith('No cumple')),
@@ -256,21 +274,27 @@ export function recommend(
   };
 }
 
-/** Las que mejor responden a algo, por su posición; ninguna si están a la par. */
+/**
+ * Posiciones de las motos que mejor responden a un criterio. La lista queda vacía si están
+ * igualadas.
+ */
 function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
   const { metric, required, isExtreme, score } = criterion;
-  // «¿Cuál pesa menos?» se contesta aunque gane por poco.
+  // «¿Cuál pesa menos?» se contesta aunque la diferencia sea pequeña.
   if (metric) return winners(metric, bikes, isExtreme && 0);
   const scores = bikes.map((bike) =>
     criterion === popular ? (bike.registrations ?? 0) : (score(bike) ?? 0),
   );
-  // Entre un tipo de moto y otro solo cuentan las diferencias claras.
+  // Entre un tipo de moto y otro solo se tienen en cuenta las diferencias claras.
   const lowest = Math.max(...scores) - (required ? 0 : 0.1);
   const best = scores.flatMap((value, i) => (value >= lowest ? i : []));
   return best.length < bikes.length ? best : [];
 }
 
-/** Cuál de las motos comparadas responde mejor a lo que además se pide, solo con lo que se sabe de todas. */
+/**
+ * Indica cuál de las motos comparadas responde mejor a los demás criterios, solo con los datos que
+ * se conocen de todas.
+ */
 export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const bikes = cited.map(withEstimates);
   const known = criteria.filter(({ metric, score }) =>
@@ -285,7 +309,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     bikes.filter((other) => fullName(other) === fullName(bike)).length > 1
       ? `${fullName(bike)} de ${yearRange(bike)}`
       : fullName(bike);
-  // Si todo son cifras, gana la que gana en la tabla.
+  // Si todos los criterios son cifras, destaca la misma moto que en la tabla.
   const isNumeric = known.every(({ metric }) => metric);
   const ranked = bikes
     .map((bike, index) => {
@@ -316,7 +340,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   });
   if (unknown.length)
     sentences.push(
-      `Para ${list(unknown)} no puedo elegir: no tengo el dato de todas.`,
+      `Para ${list(unknown)} no se puede elegir porque falta el dato de alguna.`,
     );
   const bests = known.map((criterion) => bestAt(criterion, bikes).join());
   const winning = [...new Set(bests)];
@@ -332,7 +356,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         ...(met.length
           ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
           : []),
-        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
+        ...(even.length ? [`Para ${list(even)} no destaca ninguna.`] : []),
       ].join(' ');
     }
     const names = best
@@ -362,13 +386,13 @@ const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [
   ...new Set(criteria.flatMap(({ fact }) => fact?.(bike) ?? [])),
 ];
 
-/** Lo básico, para quien solo da el nombre: "¿qué tal es la MT-07?". */
+/** Datos básicos para quien solo indica el nombre: "¿qué tal es la MT-07?". */
 const describe = (bike: IndexedBike) =>
   (['displacementCc', 'powerKw', 'weightKg', 'seatHeightMm'] as const).flatMap(
     (spec) => factOf(spec)(bike) ?? [],
   );
 
-/** Deja solo la generación que mejor encaja de cada modelo. */
+/** Conserva solo la generación de cada modelo que mejor encaja. */
 function onePerModel(ranked: Ranked[]): Ranked[] {
   const seen = new Set<string>();
   return ranked.filter(({ bike }) => {
@@ -379,19 +403,19 @@ function onePerModel(ranked: Ranked[]): Ranked[] {
 
 const explainNothingUnderstood = ({ unsupported }: Request) =>
   unsupported.length
-    ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Prueba con la cilindrada, el tipo de moto, el uso o tu estatura.`
-    : 'No he entendido qué buscas. Prueba con la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
+    ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Puedes indicar la cilindrada, el tipo de moto, el uso o tu estatura.`
+    : 'No se ha entendido la búsqueda. Puedes indicar la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
 
-/** La "más ligera" solo lo es entre las que tienen el dato. */
+/** La "más ligera" se determina solo entre las motos que tienen el dato. */
 const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
   criteria.flatMap(({ isExtreme, label, score }) => {
     const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
     return isExtreme && count
-      ? `«${label}» es entre las que tienen el dato: falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
+      ? `«${label}» se decide entre las motos que tienen el dato, que falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
       : [];
   });
 
-/** Avisa de los datos que faltan y de cuáles se han suplido con una estimación. */
+/** Avisa de los datos que faltan y de cuáles se han sustituido por una estimación. */
 function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   const unknown: string[] = [];
   const guessed: string[] = [];
@@ -405,8 +429,8 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
     if (guess && isGuessed)
       guessed.push(
         required && missing.length > isGuessed
-          ? `${gap(missing.length)} (en ${isGuessed} me guío por ${guess.basis})`
-          : `${gap(isGuessed)} (por ${guess.basis})`,
+          ? `${gap(missing.length)} (en ${isGuessed} se estima por ${guess.basis})`
+          : `${gap(isGuessed)} (se estima por ${guess.basis})`,
       );
     if (missing.length > isGuessed && !required && !isExtreme)
       unknown.push(gap(missing.length - isGuessed));
@@ -414,24 +438,27 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   return [
     ...(guessed.length
       ? [
-          `El dato no consta para ${joinList(guessed)}: ahí el orden es solo orientativo.`,
+          `Falta el dato de ${joinList(guessed)}. En esos casos, el orden es orientativo.`,
         ]
       : []),
     ...(unknown.length
-      ? [`Me faltan datos para valorar ${joinList(unknown)}.`]
+      ? [`Faltan datos para valorar ${joinList(unknown)}.`]
       : []),
   ];
 }
 
-/** Un rechazo sin entender puede volver la respuesta del revés: se avisa antes de darla. */
+/**
+ * Un rechazo que no se ha entendido puede invertir la respuesta, por lo que se avisa antes de
+ * mostrarla.
+ */
 export const explainDoubts = ({ doubts }: Pick<Request, 'doubts'>) =>
   doubts.length
     ? [
-        `Ojo, no he entendido ${joinList(doubts.map((words) => `«${words}»`))}: comprueba que lo que te propongo lo respeta.`,
+        `No se ha entendido ${joinList(doubts.map((words) => `«${words}»`))}. Comprueba que los resultados lo respetan.`,
       ]
     : [];
 
-/** Lo que se pide y no se puede responder, para no callarlo. */
+/** Peticiones que no se pueden responder y que se indican en un aviso. */
 export const explainLimits = ({
   unsupported,
   refused,
@@ -439,17 +466,17 @@ export const explainLimits = ({
 }: Pick<Request, 'unsupported' | 'refused' | 'ignored'>): string[] => [
   ...(refused.length
     ? [
-        `No sé descartar motos por ${joinList(refused.map((label) => `«${label}»`))}: compruébalo en cada una.`,
+        `No se pueden descartar motos por ${joinList(refused.map((label) => `«${label}»`))}. Compruébalo en cada una.`,
       ]
     : []),
   ...(unsupported.length
     ? [
-        `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
+        `El catálogo no permite valorar ${joinList(unsupported)}, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.`,
       ]
     : []),
   ...(ignored.length
     ? [
-        `No he entendido ${joinList([...new Set(ignored)].map((words) => `«${words}»`))}.`,
+        `No se ha entendido ${joinList([...new Set(ignored)].map((words) => `«${words}»`))}.`,
       ]
     : []),
 ];
@@ -465,7 +492,7 @@ function summarize(
   const [first, ...others] = candidates;
   if (!first)
     return [
-      `No hay en el catálogo ninguna moto así: ${joinList([
+      `Ninguna moto del catálogo cumple estos criterios: ${joinList([
         ...request.brands,
         ...(named && request.name ? [`«${request.name}»`] : []),
         ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
@@ -476,7 +503,7 @@ function summarize(
   const summary = explainDoubts(request);
   if (request.misfit)
     summary.push(
-      `La «${request.misfit}» no es del tipo que pides: busco otras que sí.`,
+      `La «${request.misfit}» no es del tipo que pides, así que se muestran otras que sí lo son.`,
     );
   const isWhole = ![
     request.doubts,
@@ -485,28 +512,28 @@ function summarize(
     request.refused,
   ].some(({ length }) => length);
   const noun = named ? 'moto' : 'modelo';
-  // Las preferencias no descartan: decir que todas "cumplen" sería falso.
+  // Las preferencias no descartan motos. Indicar que todas las "cumplen" no sería correcto.
   const wishes = criteria.filter(({ required, weight, isExtreme }) =>
     Boolean(!required && (weight || isExtreme)),
   );
   if (criteria.some(({ required }) => required)) {
     const met = wishes.length
-      ? `los requisitos${isWhole ? '' : ' que he entendido'}`
+      ? `los requisitos${isWhole ? '' : ' que se han entendido'}`
       : isWhole
         ? 'todo lo que pides'
-        : 'lo que he entendido';
+        : 'los criterios que se han entendido';
     summary.push(
       total
         ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${met}.`
-        : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
+        : 'Con los datos disponibles, ninguna moto cumple todo lo que pides. Estas son las que más se acercan.',
     );
     if (total && uncertain)
       summary.push(
-        `De ${formatNumber(uncertain)} más me falta algún dato para saberlo.`,
+        `En ${formatNumber(uncertain)} más no se puede comprobar porque falta algún dato.`,
       );
     if (total > 1 && wishes.length)
       summary.push(
-        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto: solo ${wishes.length > 1 ? 'deciden' : 'decide'} el orden.`,
+        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto y solo ${wishes.length > 1 ? 'influyen' : 'influye'} en el orden.`,
       );
   }
   if (named && !criteria.some(({ required }) => required))
@@ -516,14 +543,14 @@ function summarize(
 
   if (total > candidates.length)
     summary.push(
-      `Muestro ${candidates.length} de ${formatNumber(total)}: primero, las que mejor encajan y más fáciles son de encontrar.`,
+      `Se muestran ${candidates.length} de ${formatNumber(total)}, empezando por las que mejor encajan y son más fáciles de encontrar.`,
     );
 
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';
   summary.push(
     `La que mejor encaja es la ${fullName(first.bike)} (${yearRange(first.bike)})${facts}.`,
   );
-  // Las que cumplen todo van delante: si las hay, solo se citan esas.
+  // Las motos que cumplen todos los requisitos van primero. Si las hay, solo se citan esas.
   const next = others
     .slice(0, total ? Math.min(2, total - 1) : 2)
     .map(({ bike }) => `la ${fullName(bike)}`);

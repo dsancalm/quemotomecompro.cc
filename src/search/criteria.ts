@@ -12,34 +12,34 @@ import { LICENCES, type Licence, licenceFor } from './licence';
 import { isOfBrands } from './names';
 import type { Range } from './reader';
 
-/** Algo que pide el usuario, listo para puntuar una moto. */
+/** Un criterio de la búsqueda, preparado para puntuar una moto. */
 export interface Criterion {
   label: string;
   spec?: NumericSpec;
-  /** Si es obligatorio, una puntuación menor que 1 es un incumplimiento. */
+  /** Si el criterio es obligatorio, una puntuación menor que 1 indica que no se cumple. */
   required: boolean;
-  /** Las motos que no lo cumplen no se ofrecen ni como alternativa: no puntúa. */
+  /** Las motos que no lo cumplen no se ofrecen ni como alternativa. No influye en la puntuación. */
   isFilter?: true;
-  /** Dice lo que no se quiere, no lo que se busca. */
+  /** Indica una característica que se rechaza y no una que se busca. */
   isRejection?: true;
-  /** Si se piden varios valores del mismo dato, vale cualquiera: "cardán o correa". */
+  /** Si se piden varios valores del mismo dato, se acepta cualquiera: "cardán o correa". */
   choiceOf?: keyof Specs;
-  /** Pide ir por campo: caben las motos de monte. */
+  /** Indica un uso por campo, por lo que se admiten las motos de monte. */
   isOffRoad?: true;
-  /** Pide motos de unos años concretos. */
+  /** Limita los años de la moto. */
   isPeriod?: true;
-  /** Se dice sin cifras ("moderna", "grande"): si además se da la cifra, manda ella. */
+  /** Se expresa sin cifras ("moderna", "grande"). Si además se indica la cifra, esta prevalece. */
   isVague?: true;
   weight: number;
-  /** De 0 a 1; `undefined` si la ficha no trae el dato. */
+  /** Puntuación de 0 a 1. Es `undefined` si la ficha no incluye el dato. */
   score: (bike: IndexedBike) => number | undefined;
-  /** La cifra que decide y si es mejor cuanto más alta. */
+  /** Cifra que determina el resultado e indicación de si es mejor cuanto más alta. */
   metric?: { spec: NumericSpec; higherIsBetter: boolean };
-  /** Para "la más potente": ordena por la cifra, por delante de la puntuación. */
+  /** En peticiones como "la más potente", ordena por la cifra antes que por la puntuación. */
   isExtreme?: true;
   /** Puntuación aproximada para ordenar cuando falta el dato, y en qué se basa. */
   guess?: { basis: string; score: Criterion['score'] };
-  /** El dato de la moto que responde al criterio. */
+  /** Dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
 }
 
@@ -82,7 +82,9 @@ function scoreWith(
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
-/** Fuera del rango puntúa menos cuanto más lejos, para ordenar las que se acercan. */
+/**
+ * Fuera del rango, la puntuación disminuye con la distancia, para ordenar las motos que se acercan.
+ */
 const closeness = (value: number, min: number, max: number) => {
   if (value >= min && value <= max) return 1;
   const limit = value < min ? min : max;
@@ -94,7 +96,7 @@ export const within = (
   { min = 0, max = Number.POSITIVE_INFINITY, isRough, isAbove }: Range,
   label: string,
 ): Criterion => {
-  // Una 600 suele tener 599 cc y una 125, 124.
+  // Una moto de 600 suele tener 599 cc y una de 125, 124.
   const isNominal =
     spec === 'displacementCc' &&
     !isRough &&
@@ -110,7 +112,7 @@ export const within = (
   };
 };
 
-/** Preferencia gradual: `best` puntúa 1 y `worst`, 0. */
+/** Preferencia gradual en la que `best` puntúa 1 y `worst`, 0. */
 export const prefer = (
   spec: NumericSpec,
   best: number,
@@ -125,7 +127,7 @@ export const prefer = (
   ...scoreWith(spec, (value) => clamp((value - worst) / (best - worst))),
 });
 
-/** La que más o la que menos tenga de algo. */
+/** Pide la moto con el valor más alto o más bajo de un dato. */
 export const most = (
   spec: NumericSpec,
   direction: 'max' | 'min',
@@ -155,7 +157,10 @@ export const equals = <K extends keyof Specs>(
     specs[spec] === value ? label.toLowerCase() : undefined,
 });
 
-/** Junta los que piden valores distintos del mismo dato: una moto no puede tener los dos. */
+/**
+ * Agrupa los criterios que piden valores distintos del mismo dato, porque una moto no puede tener
+ * los dos.
+ */
 export const joinChoices = (criteria: Criterion[]): Criterion[] =>
   criteria.flatMap((criterion, index) => {
     const { choiceOf } = criterion;
@@ -197,7 +202,7 @@ export const isOneOf = (categories: Category[]): Criterion => ({
   fact: describeCategory,
 });
 
-/** Descarta motos sin puntuar las que quedan. */
+/** Descarta motos sin puntuar las restantes. */
 const reject = (label: string, score: Criterion['score']): Criterion => ({
   label,
   required: true,
@@ -213,7 +218,7 @@ export const isNoneOf = (categories: Category[]) =>
     ({ category }) => category && Number(!categories.includes(category)),
   );
 
-/** Lo adecuado que es cada tipo de moto para un uso; los que no aparecen puntúan 0. */
+/** Grado de adecuación de cada tipo de moto a un uso. Los tipos que no aparecen puntúan 0. */
 export const suits = (
   label: string,
   fitness: Partial<Record<Category, number>>,
@@ -225,7 +230,7 @@ export const suits = (
   fact: describeCategory,
 });
 
-/** Aunque falte algún dato, basta con que otro pase del límite del carnet. */
+/** Aunque falte algún dato, basta con que otro supere el límite del carnet. */
 const exceeds = (
   { displacementCc = 0, powerKw = 0, topSpeedKmh = 0 }: Specs,
   licence: Exclude<Licence, 'A'>,
@@ -247,7 +252,7 @@ export const ridableWith = (
     const needed = licenceFor(bike);
     if (!needed) {
       if (exceeds(bike.specs, licence)) return 0;
-      // Aunque falte la potencia, ninguna scooter de 50 pasa de los 11 kW del A1.
+      // Aunque falte la potencia, ninguna scooter de 50 supera los 11 kW del A1.
       const isSmall =
         bike.category === 'scooter' && (bike.specs.displacementCc ?? 125) <= 50;
       return licence === 'A1' && isSmall ? 1 : undefined;
@@ -264,7 +269,7 @@ export const ridableWith = (
   },
 });
 
-/** Matriculaciones a partir de las que una moto es de las que más se ven. */
+/** Matriculaciones a partir de las cuales una moto se considera habitual. */
 const VERY_POPULAR = 50_000;
 
 export const popular: Criterion = {
@@ -276,16 +281,21 @@ export const popular: Criterion = {
     `${formatNumber(registrations)} matriculadas`,
 };
 
-/** Con el carnet A se puede llevar cualquiera: se dice que se ha entendido. */
+/**
+ * Con el carnet A se puede llevar cualquier moto. El criterio solo confirma que se ha entendido.
+ */
 export const anyLicence: Criterion = {
   label: 'Carnet A: puedes llevar cualquiera',
   required: false,
   weight: 2,
-  // Quien tiene el A no suele buscar una de las que se llevan con el del coche.
+  // Quien tiene el A no suele buscar una moto de las que se llevan con el carnet de coche.
   score: ({ specs }) => ((specs.displacementCc ?? 126) > 125 ? 1 : 0.3),
 };
 
-/** Falta casi siempre la velocidad que decide si es un ciclomotor: sin ella, solo se ofrecen las de 50. */
+/**
+ * Casi nunca se conoce la velocidad que determina si es un ciclomotor. Sin ese dato, solo se
+ * ofrecen las motos de 50.
+ */
 export const isMoped: Criterion = {
   label: 'Ciclomotor: hasta 50 cc',
   required: true,
@@ -300,7 +310,7 @@ export const isMoped: Criterion = {
 const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
 
-/** Quien tiene el A2 no busca una 125, aunque pueda llevarla. */
+/** Quien tiene el A2 no suele buscar una 125, aunque pueda llevarla. */
 export const usesA2: Criterion = {
   label: 'Potencia propia del A2',
   required: false,
@@ -314,7 +324,7 @@ export const limitable: Criterion = {
     licenceFor(bike) === undefined ? undefined : Number(canBeRestricted(bike)),
 };
 
-/** El modelo que se cita sin exigirlo: "tipo MT-07", "si puede ser, la MT-07". */
+/** Modelo que se cita sin exigirlo: "tipo MT-07", "si puede ser, la MT-07". */
 export const preferModel = (
   names: string[],
   bikes: IndexedBike[],
@@ -348,7 +358,7 @@ export const isOfBrand = (brand: string): Criterion => {
   };
 };
 
-/** "De otra marca". */
+/** Reconoce "De otra marca". */
 export const isNotOfBrand = (brand: string) => {
   const isOfThis = isOfBrands([brand]);
   return reject(`Que no sea ${brand}`, (bike) => Number(!isOfThis(bike)));
@@ -365,7 +375,10 @@ export const isElectric: Criterion = {
   score: ({ fuel }) => Number(fuel === 'electric'),
 };
 
-/** Rechaza la suma de las dos cosas: "scooters eléctricos" no son ni todos los scooters ni todas las eléctricas. */
+/**
+ * Rechaza la combinación de las dos características: "scooters eléctricos" no abarca todos los
+ * scooters ni todas las eléctricas.
+ */
 export const isNotBoth = (
   name: string,
   { score: first }: Criterion,

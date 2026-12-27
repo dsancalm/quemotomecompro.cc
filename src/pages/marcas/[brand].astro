@@ -19,12 +19,12 @@ interface Props {
 
 const { brand, bikes } = Astro.props;
 const base = import.meta.env.BASE_URL;
-/** Las demás de cada tipo esperan plegadas. */
+/** Las demás motos de cada tipo aparecen plegadas. */
 const SHOWN = 6;
 
 const demand = (versions: Bike[]) =>
   versions.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
-/** Cada modelo con sus generaciones, de la más nueva a la más vieja. */
+/** Modelos con sus generaciones, de la más reciente a la más antigua. */
 const modelsOf = (group: Bike[]) =>
   [...Map.groupBy(group, ({ model }) => model)].map(([model, bikes]) => {
     const versions = bikes.toSorted((a, b) => b.yearFrom - a.yearFrom);
@@ -37,7 +37,8 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
       id: category ?? 'otras',
       name: category ? CATEGORY_PLURALS[category] : 'sin tipo',
       count: models.length,
-      // Con foto, primero las que más se ven por la calle; sin ella, por orden de nombre.
+      // Primero se muestran los modelos con foto, ordenados por matriculaciones, y después los que
+      // no la tienen, por nombre.
       pictured: models
         .filter(({ shown }) => shown)
         .sort((a, b) => demand(b.versions) - demand(a.versions)),
@@ -63,9 +64,9 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
 <Base
   title={`Motos ${brand}: modelos y fichas técnicas`}
-  description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
+  description={`Modelos de ${brand} que incluye el catálogo, con sus años, cilindrada y ficha técnica.`}
 >
-  {/* Las dos primeras se ven al abrir: se piden sin esperar a que se coloque la página. */}
+  {/* Las dos primeras fotos se ven al abrir la página, por lo que se solicitan sin esperar a que se coloque el contenido. */}
   {types[0]?.pictured.slice(0, 2).map(({ shown }) => (
     <link slot="head" rel="preload" as="image" href={`${base}photos/${shown?.photo?.file}`}>
   ))}
@@ -142,7 +143,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 </Base>
 
 <script>
-  // Al volver de una ficha, siguen abiertos los plegados que se habían abierto.
+  // Al volver de una ficha se mantienen abiertos los grupos que se habían desplegado.
   const folds = [...document.querySelectorAll('details')];
   for (const index of history.state?.open ?? [])
     if (folds[index]) folds[index].open = true;
@@ -176,7 +177,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
       padding: 4px var(--gutter);
       scrollbar-width: none;
 
-      /* Con ratón, los tipos que no caben no se podrían alcanzar. */
+      /* Con ratón no se podrían alcanzar los tipos que no caben. */
       @media (min-width: 64rem) {
         flex-wrap: wrap;
       }
@@ -224,7 +225,10 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Hay marcas con trescientos modelos: fotos pequeñas y solo cilindrada y potencia. */
+  /*
+   * Hay marcas con trescientos modelos, por lo que se usan fotos pequeñas y solo se indican la
+   * cilindrada y la potencia.
+   */
   .type :global(.cards) {
     --label: none;
 
@@ -250,7 +254,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* Con dos o tres motos, fotos grandes. */
+  /* Con dos o tres motos se usan fotos grandes. */
   @media (min-width: 48.01rem) {
     .few :global(.cards) {
       --label: inline;
@@ -259,7 +263,10 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
     }
   }
 
-  /* En el móvil, una fila por tipo que se desliza: en dos columnas, una marca grande no se acababa nunca. */
+  /*
+   * En el móvil, cada tipo ocupa una fila que se desliza. En dos columnas, la página de una marca
+   * grande resultaría demasiado larga.
+   */
   @media screen and (max-width: 48rem) {
     .type:not(.few) > :global(.cards:has(> :nth-child(3))) {
       grid-template-columns: none;

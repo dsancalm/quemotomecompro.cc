@@ -40,7 +40,7 @@ describe('frases de motero', () => {
     );
     expect(candidates.map(({ bike }) => bike.category)).not.toContain('sport');
     expect(summary).toContain(
-      'La «r1» no es del tipo que pides: busco otras que sí.',
+      'La «r1» no es del tipo que pides, así que se muestran otras que sí lo son.',
     );
   });
 
@@ -199,10 +199,10 @@ describe('frases de motero', () => {
     const catalog = [...testBikes, like('Royal Enfield', 'Meteor 350')];
     expect(
       recommend('custom para meter en casa', catalog).summary.join(' '),
-    ).not.toContain('He leído');
+    ).not.toContain('Se ha leído');
     const wings = [like('Honda', 'GL1800 Gold Wing')];
     expect(recommend('goldwin', wings).summary.join(' ')).toContain(
-      'He leído «goldwin» como «goldwing»',
+      'Se ha leído «goldwin» como «goldwing»',
     );
   });
 });

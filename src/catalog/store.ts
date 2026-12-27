@@ -8,7 +8,10 @@ import {
   type IndexedBike,
 } from './schema.ts';
 
-/** Marca y década acotan cada fichero muy por debajo del límite de GitHub. */
+/**
+ * Los ficheros se dividen por marca y década, lo que mantiene su tamaño muy por debajo del límite
+ * de GitHub.
+ */
 export function chunkPath(bike: Bike): string {
   const decade = Math.floor(bike.yearFrom / 10) * 10;
   return `${brandSlug(bike.brand)}/${decade}.json`;

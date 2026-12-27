@@ -14,9 +14,9 @@ export const european: ModelRules = {
     [/^R ?1200 ?C MONTAUK/, 'R 1200 C Montauk', 'custom'],
     [/^R ?(850|1200) ?C\b/, 'R $1 C', 'custom'],
     [/^(BMW)?259 ?C\b/, 'R 1200 C', 'custom'],
-    // 259 es el tipo común a las R 850 y R 1100 GS, R, RT y RS.
+    // El código 259 es el tipo común a las R 850 y R 1100 GS, R, RT y RS.
     [/^(BMW)?259$/, 'R 850 / R 1100'],
-    // Del 247 E y del 100 solo se conoce la cilindrada: 980 y 1.093 cc.
+    // De los códigos 247 E y 100 solo se conoce la cilindrada: 980 y 1.093 cc.
     [/^247 ?E$/, 'R 100'],
     [/^100$/, 'K 1100', undefined, [1992, 1999]],
     [/^R ?(80|100|850|1100|1150|1200|1250|1300) ?RT/, 'R $1 RT', 'touring'],
@@ -103,7 +103,7 @@ export const european: ModelRules = {
       'Multistrada V4 Pikes Peak',
       'adventure',
     ],
-    // El motor de 890 cc es el de la V2, aunque el registro la llame V4.
+    // El motor de 890 cc es el de la V2, aunque el registro la denomine V4.
     [
       /^MULTISTRADA V4 S/,
       'Multistrada V2 S',
@@ -226,7 +226,7 @@ export const european: ModelRules = {
     [/^(MONSTER )?S4[ -]?RS|^999 MONSTER/, 'Monster S4RS', 'naked'],
     [/^(MONSTER )?S4[ -]?R/, 'Monster S4R', 'naked'],
     [/^(MONSTER )?S4\b/, 'Monster S4', 'naked'],
-    // «M4» son todas las Monster de 2002: el motor de 916 cc solo lo lleva la S4.
+    // «M4» agrupa todas las Monster de 2002. El motor de 916 cc solo lo lleva la S4.
     [
       /^(M ?4|MONSTER)\b(?! ?(SP|S\d))/,
       'Monster S4',
@@ -258,7 +258,7 @@ export const european: ModelRules = {
     [/^(748|916|996) ?SPS/, '$1 SPS', 'sport'],
     [/^H1\b/, '996 SPS', 'sport'],
     [/^H2 ?\(?(996|998)/, '$1', 'sport'],
-    // El código H2 pasó de la 996 a la 998 durante 2002: ese año es ambiguo.
+    // El código H2 pasó de la 996 a la 998 durante 2002, por lo que ese año es ambiguo.
     [/^H ?2$/, '996', 'sport', [1998, 2001]],
     [/^H ?2$/, '998', 'sport', [2003, 2100]],
     [/^H ?2$/, 'Superbike 996 / 998', 'sport', [2002, 2002]],
@@ -407,7 +407,7 @@ export const european: ModelRules = {
     [/^TIGER 955/, 'Tiger 955i', 'adventure'],
     [/^TIGER$/, 'Tiger 900', 'adventure', [1993, 2000]],
     [/^TIGER$/, 'Tiger 955i', 'adventure', [2001, 2005]],
-    // En 2006 conviven la 955i y la 1050 con la misma denominación.
+    // En 2006 coinciden la 955i y la 1050 con la misma denominación.
     [/^TIGER$/, 'Tiger 1050', 'sport-touring', [2007, 2014]],
     [/^TIGER$/, 'Tiger', 'adventure'],
 
@@ -418,7 +418,7 @@ export const european: ModelRules = {
     [/^SPEED TRIPLE (RS|R|S)\b/, 'Speed Triple $1', 'naked'],
     [/^SPEED TRIPLE|^T[ -]?509/, 'Speed Triple', 'naked'],
     [/^STREET ?TRIPLE (765 )?MOTO2/, 'Street Triple 765 Moto2', 'naked'],
-    // La del carnet A2 lleva otro motor, de 660 cc y no de 765.
+    // La versión para el carnet A2 lleva un motor de 660 cc, distinto del de 765.
     [
       /^STREET ?TRIPLE S\b/,
       'Street Triple S A2',
@@ -477,7 +477,7 @@ export const european: ModelRules = {
     [/^THUNDERBIRD/, 'Thunderbird 900', 'classic', [1994, 2006]],
     [/^THUNDERBIRD/, 'Thunderbird', 'custom'],
     [/^LEGEND/, 'Legend TT', 'classic', [1997, 2002]],
-    // Tipo común a las tres.
+    // Es el tipo común a las tres.
     [/^T ?309 ?RT$/, 'Thunderbird 900 / Adventurer / Legend TT'],
     [/^ADVENTURER/, 'Adventurer', 'custom'],
 
@@ -533,7 +533,7 @@ export const european: ModelRules = {
     [/^RSV ?4 ?(RF|SUPERPOLE)/, 'RSV4 RF', 'sport'],
     [/^RSV ?4 ?(1100 )?FACTORY/, 'RSV4 Factory', 'sport'],
     [/^RSV ?4/, 'RSV4', 'sport'],
-    // Desde 2011 el código RK incluye también la primera Tuono V4 R.
+    // Desde 2011, el código RK incluye también la primera Tuono V4 R.
     [/^RK$/, 'RSV4', 'sport', [2009, 2010]],
     [/^RK$/, 'RSV4 / Tuono V4 R', undefined, [2011, 2100]],
     [/^RSV ?(1000 )?TUONO/, 'Tuono 1000', 'naked'],
@@ -546,7 +546,7 @@ export const european: ModelRules = {
     // RR es la RSV 1000 R y, desde 2006, también la Tuono 1000 R.
     [/^RR$/, 'RSV 1000 R', 'sport', [2003, 2005]],
     [/^RR$/, 'RSV 1000 R / Tuono 1000 R', undefined, [2006, 2100]],
-    // RP es la RSV Mille y la Tuono 1000, que conviven en 2003.
+    // RP es la RSV Mille y la Tuono 1000, que coinciden en 2003.
     [/^RP$/, 'RSV Mille', 'sport', [2000, 2002]],
     [/^RP$/, 'RSV Mille / Tuono 1000', 'sport', [2003, 2003]],
     [/^RP$/, 'Tuono 1000', 'naked', [2004, 2012]],
@@ -653,7 +653,7 @@ export const european: ModelRules = {
     [/^BREVA (V ?)?(750|850|1100|1200)/, 'Breva $2', 'naked'],
     [/^BREVA$/, 'Breva', 'naked'],
     [/^LL\b/, 'Breva 750', 'naked'],
-    // Desde 2006 el código LP agrupa Breva, Norge y 1200 Sport.
+    // Desde 2006, el código LP agrupa las Breva, Norge y 1200 Sport.
     [/^LP$/, 'Breva 1100', 'naked', [2005, 2005]],
     [/^LP$/, 'Breva / Norge / 1200 Sport', 'touring', [2006, 2100]],
     [/^GRISO (850|1100)/, 'Griso $1', 'naked'],
@@ -663,7 +663,7 @@ export const european: ModelRules = {
   'MV Agusta': [
     [/^DRAGSTER R\b/, 'Dragster R', 'naked'],
     [/^DRAGSTER ROSSO/, 'Dragster Rosso', 'naked'],
-    // El registro corta la denominación a 22 letras: «DRAGSTER R» es la RR.
+    // El registro corta la denominación a 22 letras, por lo que «DRAGSTER R» es la RR.
     [
       /^(DRAGSTER |BRUTALE 800 DRAG.*ER ?)R|DRAGS RR|800RR DRAG/,
       'Dragster 800 RR',

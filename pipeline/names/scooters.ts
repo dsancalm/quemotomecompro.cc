@@ -15,7 +15,7 @@ export const scooters: ModelRules = {
     [/SUPER ?DINK GT 125/, 'Super Dink GT 125', 'scooter'],
     [/SUPER ?DINK GT/, 'Super Dink GT 350', 'scooter'],
     [/^SUPER ?DINK ?(\d{3})?/, 'Super Dink $1', 'scooter'],
-    // Downtown y Dink Street son el nombre del Super Dink fuera de España.
+    // Downtown y Dink Street son los nombres del Super Dink fuera de España.
     [/^(?:DOWNTOWN|DINK STREET) ?(\d{3})?/, 'Super Dink $1', 'scooter'],
     [/^X-?TOWN CT ?(\d{3})/, 'X-Town CT $1', 'scooter'],
     [/^X-?TOWN ST/, 'X-Town ST 250', 'scooter'],
@@ -322,7 +322,7 @@ export const scooters: ModelRules = {
   Torrot: [[/^MUVI/, 'Muvi', 'scooter']],
   Nerva: [
     [/^EXE II/, 'Exe II', 'scooter'],
-    // Hasta 2025 la Exe era su única moto y se matriculó solo con la marca.
+    // Hasta 2025, la Exe era su única moto y se matriculó solo con la marca.
     [/^(?:EXE|NERVA)$/, 'Exe', 'scooter'],
     [/^LIFT/, 'Lift', 'scooter'],
     [/^SPARK/, 'Spark', 'scooter'],
@@ -337,7 +337,7 @@ export const scooters: ModelRules = {
   ],
   Segway: [
     [/^E250S/, 'E250S', 'scooter'],
-    // Sin nombre en el registro, pero todas con los 101 kg de la E300SE.
+    // El registro no incluye el nombre, pero todas tienen los 101 kg de la E300SE.
     [/^(?:-+|N\/A)$/, 'E300SE', 'scooter'],
   ],
   Velca: [

@@ -16,9 +16,9 @@ export const MAX_COMPARED = 4;
 
 interface Row {
   label: string;
-  /** Un valor por moto, en el mismo orden; `undefined` si falta el dato. */
+  /** Un valor por moto, en el mismo orden. Es `undefined` si falta el dato. */
   values: (string | undefined)[];
-  /** Posiciones de las motos que ganan en este dato. */
+  /** Posiciones de las motos que destacan en este dato. */
   best: number[];
 }
 
@@ -32,11 +32,11 @@ export interface Comparison {
 type Figure = NonNullable<Criterion['metric']>;
 
 interface Metric extends Figure {
-  /** Nombre con artículo: "la potencia". */
+  /** Nombre con artículo, como "la potencia". */
   name: string;
-  /** Completa "es la ...": "más potente". */
+  /** Texto que completa "es la ...", como "más potente". */
   best: string;
-  /** Completa "si buscas ...": "más potencia". */
+  /** Texto que completa "si buscas ...", como "más potencia". */
   reason: string;
 }
 
@@ -106,14 +106,20 @@ const METRICS: Metric[] = [
   },
 ];
 
-/** Sin los kW entre paréntesis, que en una frase estorban. */
+/** Omite los kW entre paréntesis, que dificultan la lectura dentro de una frase. */
 const textOf = ({ spec }: Figure, bike: IndexedBike | undefined) =>
   bike && formatSpec(spec, bike.specs)?.replace(/ \(.*/, '');
 
-/** Por debajo de esta diferencia relativa, dos motos empatan. Un centímetro y medio de asiento sí se nota. */
+/**
+ * Por debajo de esta diferencia relativa, dos motos se consideran empatadas. Una diferencia de un
+ * centímetro y medio en el asiento sí se aprecia.
+ */
 const tieFor = ({ spec }: Figure) => (spec === 'seatHeightMm' ? 0.015 : 0.03);
 
-/** Posiciones de las motos que destacan entre las que tienen el dato; vacío si empatan. */
+/**
+ * Posiciones de las motos que destacan entre las que tienen el dato. La lista queda vacía si
+ * empatan.
+ */
 function leaders(
   metric: Figure,
   bikes: IndexedBike[],
@@ -133,13 +139,13 @@ function leaders(
   return best.length < known.length ? best : [];
 }
 
-/** Sin el dato de todas no se puede decir cuál es la mejor. */
+/** Si falta el dato de alguna moto, no se puede indicar cuál es la mejor. */
 export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
   bikes.every(({ specs }) => specs[metric.spec] !== undefined)
     ? leaders(metric, bikes, tie)
     : [];
 
-/** "¿Cuál pesa más?": las cifras solo destacan a la que menos. */
+/** Responde a "¿Cuál pesa más?", porque las cifras solo destacan la moto que menos pesa. */
 export function answerMost(text: string, bikes: IndexedBike[]): string[] {
   const [, verb] =
     /\b(?:cual|moto).* que mas (pesa|gasta|consume)/.exec(text) ?? [];
@@ -153,7 +159,9 @@ export function answerMost(text: string, bikes: IndexedBike[]): string[] {
   const names = shortNames(bikes);
   if (bikes.some(({ fuel }) => isInapplicable(metric.spec, fuel))) return [];
   if (bikes.some(({ specs }) => specs[metric.spec] === undefined))
-    return [`No puedo decirte cuál ${does} más: me falta el dato de alguna.`];
+    return [
+      `No se puede saber cuál ${does} más porque falta el dato de alguna.`,
+    ];
   const [index, ...others] = winners(metric, bikes);
   if (index === undefined)
     return [
@@ -191,7 +199,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
   );
 }
 
-/** Solo el modelo; con los años si se comparan dos generaciones del mismo. */
+/** Nombre del modelo. Incluye los años cuando se comparan dos generaciones del mismo. */
 function shortNames(bikes: IndexedBike[]): string[] {
   return bikes.map((bike) => {
     const namesakes = bikes.filter(({ model }) => model === bike.model);
@@ -229,7 +237,7 @@ function describeMetric(
     known.length < bikes.length ? 'De las que tienen el dato, ' : '';
   if (!best.length)
     return capitalize(`${scope}en ${topic} están a la par: ${list(known)}.`);
-  // Con tres o cuatro motos, repetir las cifras de la tabla no deja leer el resumen.
+  // Con tres o cuatro motos, repetir las cifras de la tabla dificultaría la lectura del resumen.
   const rest = bikes.length > 2 ? '' : `, frente a ${list(lost)}`;
   const sentence =
     won.length === 1 && only
@@ -242,7 +250,7 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
   const choices = names.flatMap((name, index) => {
     const reasons = METRICS.filter((metric) => {
-      // El peso en seco solo decide si falta el otro: pueden contradecirse.
+      // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
       if (metric.spec === 'dryWeightKg' && isWeighed) return false;
       const best = winners(metric, bikes);
       return best.length === 1 && best[0] === index;
@@ -254,7 +262,10 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
   return choices.length ? `Elige ${choices.join('; ')}.` : undefined;
 }
 
-/** No cuenta lo que no aplica: gasolina en una eléctrica o el peso en seco si ya hay otro. */
+/**
+ * Excluye los datos que no se aplican, como la gasolina en una eléctrica o el peso en seco si ya
+ * consta el otro.
+ */
 function lacks(bike: IndexedBike, metric: Metric): boolean {
   if (metric.spec === 'dryWeightKg') return false;
   if (metric.spec === 'weightKg' && bike.specs.dryWeightKg) return false;
@@ -264,7 +275,7 @@ function lacks(bike: IndexedBike, metric: Metric): boolean {
   );
 }
 
-/** Las motos a las que les falta lo mismo van en una sola frase. */
+/** Las motos a las que les faltan los mismos datos se agrupan en una sola frase. */
 function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   const isMissingInAll = (metric: Metric) =>
     bikes.every((bike) => lacks(bike, metric));
@@ -284,7 +295,7 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   });
   return [...owners].map(
     ([gap, whose]) =>
-      // La "EM1 e:" ya acaba en dos puntos.
+      // El nombre "EM1 e:" ya termina en dos puntos.
       `Sin datos de ${joinList(whose).replace(/:$/, '')}: ${gap}.`,
   );
 }
@@ -307,13 +318,13 @@ export function compare(cited: IndexedBike[]): Comparison {
     const paragraph = METRICS.map((metric) =>
       describeMetric(metric, bikes, names),
     ).filter(Boolean);
-    summary.push(`Comparo ${joinList(bikes.map(introduce))}.`);
+    summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
     const choice = verdict(bikes, names);
     if (choice) summary.push(choice);
     if (paragraph.length) summary.push(paragraph.join(' '));
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
-        'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
+        'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
       );
     summary.push(...describeGaps(bikes, names));
   }
