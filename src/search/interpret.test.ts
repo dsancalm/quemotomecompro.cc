@@ -101,7 +101,7 @@ describe('lo que se entiende de una descripción', () => {
     ['con marchas', ['Con marchas: que no sea scooter']],
     [
       'cambio automatico de marchas',
-      ['Automática (solo sé que lo son los scooters)'],
+      ['Automática (solo consta en los scooters)'],
     ],
     ['para dos', ['Llevar pasajero']],
     ['moto de reparto', ['Ciudad', 'Ágil entre el tráfico']],
@@ -530,7 +530,7 @@ describe('lo que se entiende de una descripción', () => {
         'La de más autonomía',
       ],
     ],
-    ['no quiero marchas', ['Automática (solo sé que lo son los scooters)']],
+    ['no quiero marchas', ['Automática (solo consta en los scooters)']],
     [
       'naked con carnet A',
       ['Tipo: naked', 'Carnet A: puedes llevar cualquiera'],
@@ -774,26 +774,28 @@ describe('lo que se entiende de una descripción', () => {
   it('dice que no puede descartar un uso', () => {
     const { criteria, summary } = recommend('trail que no sea para viajar');
     expect(criteria).toEqual(['Tipo: trail']);
-    expect(summary.join()).toContain('No sé descartar motos por «Viajes»');
+    expect(summary.join()).toContain(
+      'No se pueden descartar motos por «Viajes»',
+    );
   });
 
   it('dice que no ha entendido un modelo que no está, en vez de dar otro parecido', () => {
     const { summary, candidates } = recommend('Yamaha MT-08');
-    expect(summary).toContain('No he entendido «mt08».');
+    expect(summary).toContain('No se ha entendido «mt08».');
     expect(candidates.length).toBeGreaterThan(0);
     expect(recommend('MT-08').total).toBe(0);
   });
 
   it('dice lo que no ha entendido', () => {
     expect(recommend('naked molona').summary.at(-1)).toBe(
-      'No he entendido «molona».',
+      'No se ha entendido «molona».',
     );
     expect(recommend('quiero una naked, gracias').summary.join()).not.toContain(
-      'No he entendido',
+      'No se ha entendido',
     );
     expect(
       recommend('alguna marca que llegue a 200 km/h').summary.join(),
-    ).not.toContain('No he entendido');
+    ).not.toContain('No se ha entendido');
   });
 
   it.each([
@@ -847,7 +849,9 @@ describe('lo que se entiende de una descripción', () => {
       'una naked, no me convence tanto xyzw potente',
     );
     expect(criteria).toEqual(['Tipo: naked']);
-    expect(summary.join(' ')).toContain('No sé descartar motos por «Potente»');
+    expect(summary.join(' ')).toContain(
+      'No se pueden descartar motos por «Potente»',
+    );
   });
 
   it.each([

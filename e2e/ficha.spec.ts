@@ -26,7 +26,7 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
     await drawing.evaluate((img: HTMLImageElement) => img.naturalWidth),
   ).toBeGreaterThan(0);
   await expect(
-    page.getByText('Dibujo orientativo, no es una foto de este modelo'),
+    page.getByText('Dibujo orientativo: todavía no hay foto de este modelo'),
   ).toBeVisible();
 });
 

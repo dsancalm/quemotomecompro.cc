@@ -196,7 +196,10 @@ export function openGarage(tray: HTMLElement) {
     const parked = read();
     if (parked.some((bike) => bike.id === id)) return remove(id);
     if (parked.length === spaces.length) {
-      say(`Ya hay ${spaces.length}. Quita una para añadir la ${name}.`, true);
+      say(
+        `Se pueden comparar hasta ${spaces.length} motos. Quita una para añadir la ${name}.`,
+        true,
+      );
       if (!isCalm())
         tray.animate(
           { translate: ['0', '-6px', '6px', '0'] },
@@ -208,7 +211,9 @@ export function openGarage(tray: HTMLElement) {
     write(next);
     draw(next);
     if (!parked.length) slide('up');
-    say(`${name}, ${next.length} de ${spaces.length} para comparar`);
+    say(
+      `Se ha añadido la ${name}. Motos para comparar: ${next.length} de ${spaces.length}`,
+    );
     const shot = button
       .closest('.card, .pinned')
       ?.querySelector<HTMLImageElement>('.shot img');
@@ -248,7 +253,7 @@ export function openGarage(tray: HTMLElement) {
       write(next);
       draw(next);
     } else empty();
-    say(`${gone.name}, fuera`);
+    say(`Se ha quitado la ${gone.name}`);
   }
 
   /** El botón pulsado ya no está: el foco sigue en la barra o vuelve a la página. */
@@ -271,7 +276,7 @@ export function openGarage(tray: HTMLElement) {
       // Con dos clics seguidos, «Deshacer» no tendría nada que devolver.
       if (!before.length) return;
       empty();
-      say('No queda ninguna moto apartada.', true);
+      say('Se ha vaciado la comparativa.', true);
       const undo = document.createElement('button');
       undo.type = 'button';
       undo.className = 'link';
@@ -280,7 +285,7 @@ export function openGarage(tray: HTMLElement) {
         write(before);
         draw(before);
         slide('up');
-        say(`${before.length} de ${spaces.length} para comparar`);
+        say(`Motos para comparar: ${before.length} de ${spaces.length}`);
         leave();
       };
       voice?.append(' ', undo);

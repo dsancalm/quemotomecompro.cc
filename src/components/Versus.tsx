@@ -96,7 +96,7 @@ function Adder({
       <p role="status">
         {words.length > 0 &&
           !offered.length &&
-          'No encuentro otra así. Prueba con la marca y el modelo.'}
+          'No hay otra moto con ese nombre. Prueba con la marca y el modelo.'}
       </p>
     </form>
   );
@@ -129,7 +129,7 @@ export default function Versus({
     answered?.trim() ?? said.find((one) => one.startsWith('Elige '));
   // Las cifras ya están en la tabla; lo que falta o se estima, no.
   const prose = compare(bikes).summary.find(
-    (one) => !/^(Comparo|Elige|Sin datos|La autonomía) /.test(one),
+    (one) => !/^(Comparativa|Elige|Sin datos|La autonomía) /.test(one),
   );
   const notices = said
     .filter((one) => one !== verdict && one !== prose)

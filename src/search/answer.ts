@@ -348,7 +348,7 @@ function tryCompare(
     comparison.summary.splice(
       1,
       0,
-      `Ojo, has escrito que no sea ${joinList(rejected)}, pero comparo también ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque la citas.`,
+      `Has escrito que no sea ${joinList(rejected)}, pero la comparativa incluye ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque aparece en tu búsqueda.`,
     );
   comparison.summary.push(
     ...explainLimits({ ...request, ignored }),
@@ -359,7 +359,7 @@ function tryCompare(
       .slice(MAX_COMPARED)
       .map((bike) => `la ${fullName(bike)}`);
     comparison.summary.push(
-      `Solo comparo ${MAX_COMPARED} motos a la vez: dejo fuera ${joinList(left)}.`,
+      `Se pueden comparar hasta ${MAX_COMPARED} motos a la vez, así que queda fuera ${joinList(left)}.`,
     );
   }
   const [only] = distinct;
@@ -402,7 +402,7 @@ function respond(
   const recommendation = recommend(request, catalog);
   if (request.assumed)
     recommendation.summary.push(
-      `Mido con la ${request.assumed}: si es de otros años, escribe el año.`,
+      `Se ha tomado como referencia la ${request.assumed}. Si es de otros años, escribe el año.`,
     );
   if (recommendation.candidates.length)
     recommendation.summary.unshift(

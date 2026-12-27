@@ -36,7 +36,7 @@ const biggest = brands
 
 <Base
   title="¿Qué moto me compro?"
-  description="Encuentra tu moto entre las que se han vendido desde 1990 o compara hasta cuatro."
+  description="Buscador y comparador de motos vendidas desde 1990. Describe la que necesitas o compara hasta cuatro."
 >
   <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
   <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
@@ -51,7 +51,7 @@ const biggest = brands
   <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
     <h1 class="tour">¿Qué moto me compro?</h1>
     <noscript>
-      <p class="off">El buscador y el comparador necesitan JavaScript. Sin él, las fichas se abren desde <a href={`${base}marcas/`} class="underline">las marcas</a>.</p>
+      <p class="off">El buscador y el comparador necesitan JavaScript. Si lo tienes desactivado, puedes abrir las fichas desde la <a href={`${base}marcas/`} class="underline">lista de marcas</a>.</p>
     </noscript>
     <Finder client:load {indexUrl} baseUrl={base} />
     <div class="tour cover">
@@ -71,7 +71,7 @@ const biggest = brands
     <section id="marcas">
       <div class="heading">
         <h2>Marcas</h2>
-        <p>Las {BRANDS_SHOWN} con más fichas</p>
+        <p>Las {BRANDS_SHOWN} marcas con más fichas</p>
         <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
       </div>
       <Brands brands={biggest} />

@@ -48,7 +48,7 @@ export const CATEGORY_WORDS: [Category, string][] = [
 ];
 
 /** La única pista del catálogo: las scooters no llevan marchas. */
-export const automatic = suits('Automática (solo sé que lo son los scooters)', {
+export const automatic = suits('Automática (solo consta en los scooters)', {
   scooter: 1,
 });
 

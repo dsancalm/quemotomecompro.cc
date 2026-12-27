@@ -100,8 +100,8 @@ export default function Recommendations({ result, baseUrl }: Props) {
     <>
       {criteria.length > 0 && (
         <section className="understood">
-          <h2>Lo que he entendido</h2>
-          <ul aria-label="Lo que he entendido">
+          <h2>Criterios de la búsqueda</h2>
+          <ul aria-label="Criterios de la búsqueda">
             {criteria.map((criterion) => (
               <li key={criterion}>{criterion}</li>
             ))}
@@ -136,7 +136,7 @@ export default function Recommendations({ result, baseUrl }: Props) {
                 <legend className="sr-only">Ordenar por</legend>
                 {/* Safari no deja poner el título del grupo en línea con sus botones. */}
                 <span aria-hidden="true">Ordenar por</span>
-                {[{ key: undefined, label: 'Encaje' }, ...ORDERS].map(
+                {[{ key: undefined, label: 'Relevancia' }, ...ORDERS].map(
                   ({ key, label }) => (
                     <label key={label} className="pick">
                       <input

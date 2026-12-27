@@ -174,7 +174,7 @@ it('pulsar otra vez mientras la barra baja no pierde nada', async () => {
   };
   button('MT-07').click();
   twice('[data-remove]');
-  expect(voice()).toBe('MT-07, fuera');
+  expect(voice()).toBe('Se ha quitado la MT-07');
   await vi.waitFor(() =>
     expect(document.documentElement.hasAttribute('data-parked')).toBe(false),
   );

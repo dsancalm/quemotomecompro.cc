@@ -126,22 +126,22 @@ export function findUnused(
   return [
     ...(excluded.length && TOLERANCE.test(written)
       ? [
-          `He entendido lo que no quieres así: ${joinList(excluded.map((label) => `«${label}»`))}. Si querías decir otra cosa, escríbelo de otra forma.`,
+          `Lo que no quieres se ha entendido así: ${joinList(excluded.map((label) => `«${label}»`))}. Si querías decir otra cosa, escríbelo de otra forma.`,
         ]
       : []),
     ...(lost.length
       ? [
-          `Ojo, no he usado ${joinList(lost.map((word) => `«${word}»`))} de tu frase: comprueba que lo que te propongo te vale.`,
+          `No se ha tenido en cuenta ${joinList(lost.map((word) => `«${word}»`))} de tu frase. Comprueba que los resultados te sirven.`,
         ]
       : []),
     ...(several && model
       ? [
-          `Ojo, solo busco el ${model.replace(': ', ' ')}: para ver también otras marcas, pídelas en otra búsqueda.`,
+          `Solo se ha buscado el ${model.replace(': ', ' ')}. Para ver también otras marcas, haz otra búsqueda.`,
         ]
       : []),
     ...(isRefusal && !LIMITS.test(told)
       ? [
-          'Ojo, he leído un «no» en tu frase, pero no he descartado nada por él: comprueba que lo que te propongo lo respeta.',
+          'Tu frase incluye un «no», pero no se ha descartado ninguna moto por él. Comprueba que los resultados lo respetan.',
         ]
       : []),
   ];

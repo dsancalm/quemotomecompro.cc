@@ -65,17 +65,18 @@ export function describeBike(bike: Bike) {
     .join(' ');
   const count =
     registrations &&
-    `, matriculada ${formatNumber(registrations)} ${registrations === 1 ? 'vez' : 'veces'} en ${countriesOf(bike)}`;
+    `, con ${formatNumber(registrations)} ${registrations === 1 ? 'unidad matriculada' : 'unidades matriculadas'} en ${countriesOf(bike)}`;
   return `${kind.charAt(0).toUpperCase()}${kind.slice(1)}${count || ''}.`;
 }
 
 /** Los años son de matriculación, no de fabricación, y cada registro empieza cuando empieza. */
 export function explainYears(bike: Bike) {
   const countries = countriesOf(bike);
-  if (!countries) return 'Años según Wikipedia, no según las matriculaciones.';
+  if (!countries)
+    return 'Los años proceden de Wikipedia y no de los registros de matriculación.';
   // La moto más vieja de un registro puede ser anterior a él.
   const start =
     (isFrom('RDW', bike) && bike.yearFrom === 1990 && '1990') ||
     (!isFrom('RDW', bike) && bike.yearFrom < 2016 && 'diciembre de 2014');
-  return `Años de primera matriculación, según los registros de ${countries}: pudo fabricarse antes.${start ? ` Los datos empiezan en ${start}: también pudo matricularse antes.` : ''}`;
+  return `Son los años de primera matriculación en los registros de ${countries}, por lo que la moto pudo fabricarse antes.${start ? ` Los datos empiezan en ${start}, así que también pudo matricularse antes.` : ''}`;
 }

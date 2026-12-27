@@ -725,7 +725,7 @@ describe('la moto que sale en lo que se cuenta no es la que se busca', () => {
       'con el A1, que parezca una moto grande',
     );
     expect(criteria).toEqual(['Carnet A1']);
-    expect(summary.join(' ')).toContain('No he entendido «grande»');
+    expect(summary.join(' ')).toContain('No se ha entendido «grande»');
   });
 
   it('como se escribe en el móvil', () => {
@@ -740,11 +740,13 @@ describe('dice de qué años es la moto que usa de medida', () => {
   const told = (text: string) => recommend(text).summary.join(' ');
 
   it('si hay varias generaciones y no se dice el año', () => {
-    expect(told(query)).toContain('Mido con la Kawasaki Z900 de 20');
+    expect(told(query)).toContain(
+      'Se ha tomado como referencia la Kawasaki Z900 de 20',
+    );
   });
 
   it('pero no si solo hay una', () => {
-    expect(told('mas ligera que la cb650r')).not.toContain('Mido con');
+    expect(told('mas ligera que la cb650r')).not.toContain('como referencia');
   });
 });
 

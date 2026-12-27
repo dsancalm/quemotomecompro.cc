@@ -152,7 +152,7 @@ describe('Finder', () => {
     expect(table.textContent).toContain('124 CV');
     expect(table.textContent).toContain('(la mejor)');
     expect(table.textContent).toContain('Sin dato');
-    expect(screen.getByText(/Comparo la Kawasaki Z900/)).toBeTruthy();
+    expect(screen.getByText(/Comparativa de la Kawasaki Z900/)).toBeTruthy();
     // El veredicto y lo que falta no se quedan dentro del resumen plegado.
     expect(document.querySelector('.verdict')?.textContent).toMatch(/^Elige /);
     expect(
@@ -341,7 +341,7 @@ describe('Finder', () => {
     // Un lector de pantalla solo lee los cambios de un aviso que ya estaba.
     const status = screen.getByRole('status');
     fireEvent.change(box, { target: { value: 'xyz' } });
-    expect(status.textContent).toMatch(/^No encuentro otra así/);
+    expect(status.textContent).toMatch(/^No hay otra moto con ese nombre/);
     fireEvent.change(box, { target: { value: 'honda' } });
     const offered = [...document.querySelectorAll('datalist option')].map(
       (option) => option.getAttribute('value'),
@@ -446,7 +446,7 @@ describe('Finder', () => {
     search('una naked');
     await vi.waitFor(() =>
       expect(
-        (screen.getByRole('radio', { name: 'Encaje' }) as HTMLInputElement)
+        (screen.getByRole('radio', { name: 'Relevancia' }) as HTMLInputElement)
           .checked,
       ).toBe(true),
     );

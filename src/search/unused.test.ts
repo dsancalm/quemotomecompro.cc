@@ -22,7 +22,7 @@ describe('lo que se pierde por el camino', () => {
     ['naked de 600', ['Tipo: naked'], '«600»'],
     ['naked que no sea honda', ['Tipo: naked'], '«Honda»'],
     ['naked o trail de 600', ['Tipo: naked', 'De 540 a 660 cc'], '«trail»'],
-    ['naked que no corra', ['Tipo: naked'], 'he leído un «no»'],
+    ['naked que no corra', ['Tipo: naked'], 'Tu frase incluye un «no»'],
   ])('«%s» leído como %j avisa de %s', (text, labels, notice) => {
     expect(unused(text, labels)).toContain(notice);
   });
@@ -51,10 +51,12 @@ describe('lo que se pierde por el camino', () => {
         'Tipo: naked',
         'Que no sea trail',
       ]),
-    ).toContain('He entendido lo que no quieres así: «Que no sea trail».');
+    ).toContain('Lo que no quieres se ha entendido así: «Que no sea trail».');
   });
 
   it('el aviso va delante de la recomendación', () => {
-    expect(recommend('deposito de 18 o 20 litros').summary[0]).toContain('Ojo');
+    expect(recommend('deposito de 18 o 20 litros').summary[0]).toContain(
+      'No se ha tenido en cuenta',
+    );
   });
 });

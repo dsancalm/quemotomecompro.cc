@@ -266,7 +266,7 @@ export default function Finder({ indexUrl, baseUrl }: Props) {
     <>
       <form onSubmit={handleSubmit} className="ask">
         <label htmlFor="query">
-          Describe tu moto o compara varias con «vs»
+          Describe la moto que buscas o compara varias con «vs»
         </label>
         <div className="ask-box">
           <textarea

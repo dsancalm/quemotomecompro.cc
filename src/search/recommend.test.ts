@@ -156,7 +156,7 @@ describe('recomendar', () => {
   it('no dice que cumple todo si hay algo que no ha entendido', () => {
     expect(recommend('naked').summary[0]).toContain('todo lo que pides');
     expect(recommend('naked fiable').summary[0]).toContain(
-      'lo que he entendido',
+      'los criterios que se han entendido',
     );
   });
 
@@ -174,7 +174,9 @@ describe('recomendar', () => {
   ])(
     'antes de responder a «%s» avisa de que no entiende %s',
     (query, doubt) => {
-      expect(recommend(query).summary[0]).toContain(`no he entendido ${doubt}`);
+      expect(recommend(query).summary[0]).toContain(
+        `No se ha entendido ${doubt}`,
+      );
     },
   );
 
@@ -185,7 +187,7 @@ describe('recomendar', () => {
     'z900 pero no la z900 rs',
     'naked, no quiero un tanque de 250 kilos',
   ])('en «%s» entiende el «no» y no avisa', (query) => {
-    expect(recommend(query).summary.join(' ')).not.toContain('Ojo');
+    expect(recommend(query).summary.join(' ')).not.toContain('Comprueba');
   });
 
   it('avisa de que un niño no tiene carnet', () => {
@@ -454,7 +456,9 @@ describe('recomendar', () => {
   it('no ofrece otro tipo de moto en lugar del pedido', () => {
     expect(recommend('moto de trial')).toMatchObject({
       candidates: [],
-      summary: ['No hay en el catálogo ninguna moto así: Tipo: trial.'],
+      summary: [
+        'Ninguna moto del catálogo cumple estos criterios: Tipo: trial.',
+      ],
     });
   });
 
@@ -470,7 +474,7 @@ describe('recomendar', () => {
       'trail de menos de 210 kg',
     );
     expect(total).toBe(0);
-    expect(summary[0]).toContain('Ninguna moto cumple todo');
+    expect(summary[0]).toContain('ninguna moto cumple todo');
     expect(candidates[0]?.bike.model).toBe('V-Strom 650');
   });
 
@@ -495,7 +499,7 @@ describe('recomendar', () => {
       'Sin dato: Precio de tarifa en Países Bajos (menos de 5000 €)',
     ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
-      'Me faltan datos para valorar «Precio bajo»',
+      'Faltan datos para valorar «Precio bajo»',
     );
   });
 
@@ -524,7 +528,7 @@ describe('recomendar', () => {
       const { candidates, summary } = recommend(query, catalog);
       expect(candidates[0]?.bike.model).toBe(model);
       expect(summary.join(' ')).toContain(
-        `en 3 de 3 (por ${basis}): ahí el orden es solo orientativo`,
+        `en 3 de 3 (se estima por ${basis}). En esos casos, el orden es orientativo`,
       );
       expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
     },
@@ -538,10 +542,10 @@ describe('recomendar', () => {
 
   it('dice lo que el catálogo no puede responder', () => {
     expect(recommend('naked fiable').summary.join(' ')).toContain(
-      'No puedo tener en cuenta la fiabilidad',
+      'No se ha tenido en cuenta la fiabilidad',
     );
     expect(recommend('naked con abs').summary.join(' ')).toContain(
-      'No puedo tener en cuenta el ABS: el catálogo no lo recoge.',
+      'No se ha tenido en cuenta el ABS porque el catálogo no recoge esa información.',
     );
     expect(recommend('una moto cómoda')).toMatchObject({
       candidates: [],
@@ -553,7 +557,7 @@ describe('recomendar', () => {
     'en «%s» no dice que no entiende lo que ya ha leído',
     (query) => {
       expect(recommend(query).summary.join(' ')).not.toContain(
-        'No he entendido',
+        'No se ha entendido',
       );
     },
   );
@@ -567,7 +571,7 @@ describe('recomendar', () => {
 
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
-      'No hay en el catálogo ninguna moto así: Tipo: naked.',
+      'Ninguna moto del catálogo cumple estos criterios: Tipo: naked.',
     ]);
   });
 
@@ -639,13 +643,13 @@ describe('recomendar', () => {
     const { summary } = recommend('naked que no pese mucho');
     expect(summary[0]).toMatch(/cumplen los requisitos\.$/);
     expect(summary).toContain(
-      '«Ligera» no descarta ninguna moto: solo decide el orden.',
+      '«Ligera» no descarta ninguna moto y solo influye en el orden.',
     );
   });
 
   it('dice de cuántas falta el dato para saber si cumplen', () => {
     expect(recommend('menos de 210 kg').summary.join(' ')).toMatch(
-      /De \d+ más me falta algún dato para saberlo/,
+      /En \d+ más no se puede comprobar porque falta algún dato/,
     );
   });
 
@@ -656,7 +660,7 @@ describe('recomendar', () => {
       { ...z900, id: 'sin-par', model: 'Z1', specs: {} },
     ]);
     expect(summary.join(' ')).toContain(
-      '«La de más par» es entre las que tienen el dato: falta en 1 de 2.',
+      '«La de más par» se decide entre las motos que tienen el dato, que falta en 1 de 2.',
     );
   });
   it('la más vendida cuenta todas las generaciones, como en la portada', () => {

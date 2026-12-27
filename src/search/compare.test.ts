@@ -30,7 +30,9 @@ describe('comparar', () => {
     'comparar la z900 a la cb650r',
     'z900 - cb650r',
   ])('reconoce «%s» sin confundirse con el resto de la frase', (query) => {
-    expect(compare(query).summary.join(' ')).not.toContain('No encuentro');
+    expect(compare(query).summary.join(' ')).not.toContain(
+      'No se ha encontrado',
+    );
     expect(compared(query)).toEqual(['Z900', 'CB650R']);
   });
 
@@ -430,7 +432,9 @@ describe('comparar', () => {
   it('dice qué moto no encuentra', () => {
     const { bikes, summary } = compare('z900 vs sv650');
     expect(bikes).toHaveLength(1);
-    expect(summary.join(' ')).toContain('No encuentro en el catálogo: «sv650»');
+    expect(summary.join(' ')).toContain(
+      'No se ha encontrado en el catálogo: «sv650»',
+    );
     expect(compare('foo vs bar').bikes).toEqual([]);
   });
 
@@ -468,7 +472,7 @@ describe('comparar', () => {
       like('Voge', 'R125', { registrations: 9000 }),
       ...testBikes,
     ];
-    const notice = 'Hay varios modelos con ese nombre: uso la Voge R125';
+    const notice = 'Hay varios modelos con ese nombre. Se usa la Voge R125';
     expect(compare('r125 vs z900', catalog).summary.join(' ')).toContain(
       notice,
     );
@@ -490,7 +494,7 @@ describe('comparar', () => {
 
   it('avisa si el nombre vale para varios modelos', () => {
     expect(compare('r1250 vs z900').summary.join(' ')).toContain(
-      'Hay varios modelos con ese nombre: uso la BMW R 1250 GS',
+      'Hay varios modelos con ese nombre. Se usa la BMW R 1250 GS',
     );
   });
 
@@ -511,7 +515,7 @@ describe('comparar', () => {
     expect(
       compare('street triple 2020 vs z900', catalog).summary.join(' '),
     ).toContain(
-      'Hay varios modelos con ese nombre: uso la Triumph Street Triple RS.',
+      'Hay varios modelos con ese nombre. Se usa la Triumph Street Triple RS.',
     );
   });
 
@@ -557,8 +561,10 @@ describe('comparar', () => {
 
   it('sin la generación del año pedido usa la más cercana y lo dice', () => {
     const summary = compare('z900 2010 vs cb650r').summary.join(' ');
-    expect(summary).toContain('No tengo la Kawasaki Z900 de 2010: uso la de');
-    expect(summary).not.toContain('uso la de 2025-2026');
+    expect(summary).toContain(
+      'El catálogo no incluye la Kawasaki Z900 de 2010. En su lugar se usa la de',
+    );
+    expect(summary).not.toContain('se usa la de 2025-2026');
   });
 
   it('el código detrás del nombre es de la misma moto', () => {
@@ -722,7 +728,9 @@ describe('comparar', () => {
     const { bikes, summary } = compare(query);
     expect(bikes).toHaveLength(2);
     expect(summary.join(' ')).toContain(price);
-    expect(summary.join(' ')).not.toMatch(/No encuentro|No tengo/);
+    expect(summary.join(' ')).not.toMatch(
+      /No se ha encontrado|El catálogo no incluye/,
+    );
   });
 
   it('explica por qué no puede comparar', () => {
@@ -730,7 +738,7 @@ describe('comparar', () => {
       'Has escrito la misma moto más de una vez',
     );
     expect(compare('harley vs honda').summary.join(' ')).toContain(
-      'necesito el modelo, además de la marca',
+      'hay que indicar el modelo además de la marca',
     );
   });
 
@@ -740,33 +748,33 @@ describe('comparar', () => {
     );
     expect(bikes).toHaveLength(4);
     expect(summary.join(' ')).toContain(
-      'Solo comparo 4 motos a la vez: dejo fuera la Suzuki V-Strom 650.',
+      'Se pueden comparar hasta 4 motos a la vez, así que queda fuera la Suzuki V-Strom 650.',
     );
-    expect(summary.join(' ')).not.toContain('uso la Suzuki V-Strom');
+    expect(summary.join(' ')).not.toMatch(/se usa la Suzuki V-Strom/i);
   });
 
   it('dice lo que se pide en la comparativa y no puede responder', () => {
     const { summary } = compare('z900 vs cb650r molona, cual es mas fiable');
     expect(summary).toContain(
-      'No puedo tener en cuenta la fiabilidad: el catálogo no lo recoge.',
+      'No se ha tenido en cuenta la fiabilidad porque el catálogo no recoge esa información.',
     );
-    expect(summary).toContain('No he entendido «molona».');
+    expect(summary).toContain('No se ha entendido «molona».');
     // El nombre que no se encuentra se avisa una sola vez.
     expect(compare('z900 vs xk999').summary.join(' ')).not.toContain(
-      'No he entendido',
+      'No se ha entendido',
     );
   });
 
   it('no niega que exista una marca del catálogo', () => {
     expect(compare('honda vs xk999').summary).toEqual([
-      'Para comparar necesito el modelo, además de la marca: Honda.',
-      'No encuentro en el catálogo: «xk999». Revisa el nombre o escribe también la marca.',
+      'Para comparar hay que indicar el modelo además de la marca: Honda.',
+      'No se ha encontrado en el catálogo: «xk999». Revisa el nombre o escribe también la marca.',
     ]);
   });
 
   it('«vs» a secas no deja la página en blanco', () => {
     expect(recommend('vs').summary).toEqual([
-      expect.stringContaining('No he entendido qué buscas'),
+      expect.stringContaining('No se ha entendido la búsqueda'),
     ]);
   });
 
@@ -798,7 +806,7 @@ describe('comparar', () => {
       'z900 2018 vs cb650r que no gaste mucho y sea ligera',
     ).summary.join(' ');
     expect(summary).toContain('Para «Consumo bajo» y «Ligera» encaja mejor');
-    expect(summary).not.toContain('No sé descartar');
+    expect(summary).not.toContain('No se pueden descartar');
   });
 
   it('no elige ninguna si falta el dato que decide', () => {
@@ -809,14 +817,14 @@ describe('comparar', () => {
       'aaa300 vs bbb300, cual gasta menos',
       catalog,
     ).summary.join(' ');
-    expect(summary).toContain('Para «La que menos gasta» no puedo elegir');
+    expect(summary).toContain('Para «La que menos gasta» no se puede elegir');
     expect(summary).not.toContain('encaja mejor');
   });
 
   it('no dice que gasta menos una de gasolina que una eléctrica', () => {
     const summary = compare('cb500f vs ce 04, cual gasta menos').summary;
     expect(summary.join(' ')).toContain(
-      'Para «La que menos gasta» no puedo elegir: no tengo el dato de todas.',
+      'Para «La que menos gasta» no se puede elegir porque falta el dato de alguna.',
     );
   });
 
@@ -935,7 +943,7 @@ describe('comparar', () => {
     (query) => {
       const { bikes, summary } = compare(query);
       expect(bikes.map(({ yearFrom }) => yearFrom)).toEqual([2017, 2025]);
-      expect(summary.join(' ')).not.toContain('No he entendido');
+      expect(summary.join(' ')).not.toContain('No se ha entendido');
     },
   );
 
@@ -951,7 +959,7 @@ describe('comparar', () => {
 
   it('avisa si compara una moto de la marca que no se quiere', () => {
     expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
-      'Ojo, has escrito que no sea Yamaha, pero comparo también la Yamaha MT-07 porque la citas.',
+      'Has escrito que no sea Yamaha, pero la comparativa incluye la Yamaha MT-07 porque aparece en tu búsqueda.',
     );
   });
 
@@ -1139,7 +1147,7 @@ describe('comparar', () => {
   it('calcula la autonomía con el depósito y el consumo', () => {
     const { rows, summary } = compare('cb500f vs mt07');
     expect(summary).toContain(
-      'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
+      'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
     );
     expect(rows.find(({ label }) => label === 'Autonomía')).toEqual({
       label: 'Autonomía',
@@ -1174,7 +1182,7 @@ describe('comparar', () => {
   it('el año del final vale para todas las comparadas', () => {
     const { bikes, summary } = compare('z900 o mt07 de 2018');
     expect(bikes.map(({ yearFrom }) => yearFrom <= 2018)).toEqual([true, true]);
-    expect(summary.join()).not.toContain('No tengo');
+    expect(summary.join()).not.toContain('El catálogo no incluye');
   });
 
   it('«más potente que la X y más barata que la Y» no las compara', () => {
@@ -1237,7 +1245,7 @@ describe('comparar', () => {
 
   it('avisa de la versión SE que no está, vaya donde vaya', () => {
     const { summary } = compare('mt07 o z900 se o cb650r');
-    expect(summary.join(' ')).toContain('No tengo la versión SE');
+    expect(summary.join(' ')).toContain('El catálogo no incluye la versión SE');
   });
 
   it('dice que no tiene la versión citada aunque vaya separada', () => {
@@ -1249,7 +1257,7 @@ describe('comparar', () => {
       'transalp 750 frente a v-strom 800 de',
       catalog,
     );
-    expect(summary.join(' ')).toContain('No tengo la versión DE');
+    expect(summary.join(' ')).toContain('El catálogo no incluye la versión DE');
   });
 
   it.each([

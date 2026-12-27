@@ -146,7 +146,7 @@ describe('buscar por nombre', () => {
       ['CB500', 1997],
     ]);
     // Se ha elegido una entre varias: hay que decirlo.
-    expect(summary.join(' ')).toContain('uso la Ducati Multistrada V4.');
+    expect(summary.join(' ')).toContain('Se usa la Ducati Multistrada V4.');
   });
 
   it('«r125» es la YZF-R125 y no la de otra marca que se vende menos', () => {

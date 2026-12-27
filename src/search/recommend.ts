@@ -316,7 +316,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   });
   if (unknown.length)
     sentences.push(
-      `Para ${list(unknown)} no puedo elegir: no tengo el dato de todas.`,
+      `Para ${list(unknown)} no se puede elegir porque falta el dato de alguna.`,
     );
   const bests = known.map((criterion) => bestAt(criterion, bikes).join());
   const winning = [...new Set(bests)];
@@ -332,7 +332,7 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
         ...(met.length
           ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
           : []),
-        ...(even.length ? [`Para ${list(even)} no hay una que destaque.`] : []),
+        ...(even.length ? [`Para ${list(even)} no destaca ninguna.`] : []),
       ].join(' ');
     }
     const names = best
@@ -379,15 +379,15 @@ function onePerModel(ranked: Ranked[]): Ranked[] {
 
 const explainNothingUnderstood = ({ unsupported }: Request) =>
   unsupported.length
-    ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Prueba con la cilindrada, el tipo de moto, el uso o tu estatura.`
-    : 'No he entendido qué buscas. Prueba con la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
+    ? `El catálogo no tiene datos sobre ${joinList(unsupported)}. Puedes indicar la cilindrada, el tipo de moto, el uso o tu estatura.`
+    : 'No se ha entendido la búsqueda. Puedes indicar la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
 
 /** La "más ligera" solo lo es entre las que tienen el dato. */
 const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
   criteria.flatMap(({ isExtreme, label, score }) => {
     const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
     return isExtreme && count
-      ? `«${label}» es entre las que tienen el dato: falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
+      ? `«${label}» se decide entre las motos que tienen el dato, que falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
       : [];
   });
 
@@ -405,8 +405,8 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
     if (guess && isGuessed)
       guessed.push(
         required && missing.length > isGuessed
-          ? `${gap(missing.length)} (en ${isGuessed} me guío por ${guess.basis})`
-          : `${gap(isGuessed)} (por ${guess.basis})`,
+          ? `${gap(missing.length)} (en ${isGuessed} se estima por ${guess.basis})`
+          : `${gap(isGuessed)} (se estima por ${guess.basis})`,
       );
     if (missing.length > isGuessed && !required && !isExtreme)
       unknown.push(gap(missing.length - isGuessed));
@@ -414,11 +414,11 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
   return [
     ...(guessed.length
       ? [
-          `El dato no consta para ${joinList(guessed)}: ahí el orden es solo orientativo.`,
+          `Falta el dato de ${joinList(guessed)}. En esos casos, el orden es orientativo.`,
         ]
       : []),
     ...(unknown.length
-      ? [`Me faltan datos para valorar ${joinList(unknown)}.`]
+      ? [`Faltan datos para valorar ${joinList(unknown)}.`]
       : []),
   ];
 }
@@ -427,7 +427,7 @@ function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
 export const explainDoubts = ({ doubts }: Pick<Request, 'doubts'>) =>
   doubts.length
     ? [
-        `Ojo, no he entendido ${joinList(doubts.map((words) => `«${words}»`))}: comprueba que lo que te propongo lo respeta.`,
+        `No se ha entendido ${joinList(doubts.map((words) => `«${words}»`))}. Comprueba que los resultados lo respetan.`,
       ]
     : [];
 
@@ -439,17 +439,17 @@ export const explainLimits = ({
 }: Pick<Request, 'unsupported' | 'refused' | 'ignored'>): string[] => [
   ...(refused.length
     ? [
-        `No sé descartar motos por ${joinList(refused.map((label) => `«${label}»`))}: compruébalo en cada una.`,
+        `No se pueden descartar motos por ${joinList(refused.map((label) => `«${label}»`))}. Compruébalo en cada una.`,
       ]
     : []),
   ...(unsupported.length
     ? [
-        `No puedo tener en cuenta ${joinList(unsupported)}: el catálogo no lo recoge.`,
+        `No se ha tenido en cuenta ${joinList(unsupported)} porque el catálogo no recoge esa información.`,
       ]
     : []),
   ...(ignored.length
     ? [
-        `No he entendido ${joinList([...new Set(ignored)].map((words) => `«${words}»`))}.`,
+        `No se ha entendido ${joinList([...new Set(ignored)].map((words) => `«${words}»`))}.`,
       ]
     : []),
 ];
@@ -465,7 +465,7 @@ function summarize(
   const [first, ...others] = candidates;
   if (!first)
     return [
-      `No hay en el catálogo ninguna moto así: ${joinList([
+      `Ninguna moto del catálogo cumple estos criterios: ${joinList([
         ...request.brands,
         ...(named && request.name ? [`«${request.name}»`] : []),
         ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
@@ -476,7 +476,7 @@ function summarize(
   const summary = explainDoubts(request);
   if (request.misfit)
     summary.push(
-      `La «${request.misfit}» no es del tipo que pides: busco otras que sí.`,
+      `La «${request.misfit}» no es del tipo que pides, así que se muestran otras que sí lo son.`,
     );
   const isWhole = ![
     request.doubts,
@@ -491,22 +491,22 @@ function summarize(
   );
   if (criteria.some(({ required }) => required)) {
     const met = wishes.length
-      ? `los requisitos${isWhole ? '' : ' que he entendido'}`
+      ? `los requisitos${isWhole ? '' : ' que se han entendido'}`
       : isWhole
         ? 'todo lo que pides'
-        : 'lo que he entendido';
+        : 'los criterios que se han entendido';
     summary.push(
       total
         ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${met}.`
-        : 'Ninguna moto cumple todo lo que pides con los datos que tengo. Estas son las que más se acercan.',
+        : 'Con los datos disponibles, ninguna moto cumple todo lo que pides. Estas son las que más se acercan.',
     );
     if (total && uncertain)
       summary.push(
-        `De ${formatNumber(uncertain)} más me falta algún dato para saberlo.`,
+        `En ${formatNumber(uncertain)} más no se puede comprobar porque falta algún dato.`,
       );
     if (total > 1 && wishes.length)
       summary.push(
-        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto: solo ${wishes.length > 1 ? 'deciden' : 'decide'} el orden.`,
+        `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto y solo ${wishes.length > 1 ? 'influyen' : 'influye'} en el orden.`,
       );
   }
   if (named && !criteria.some(({ required }) => required))
@@ -516,7 +516,7 @@ function summarize(
 
   if (total > candidates.length)
     summary.push(
-      `Muestro ${candidates.length} de ${formatNumber(total)}: primero, las que mejor encajan y más fáciles son de encontrar.`,
+      `Se muestran ${candidates.length} de ${formatNumber(total)}, empezando por las que mejor encajan y son más fáciles de encontrar.`,
     );
 
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';

@@ -63,7 +63,7 @@ const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
 
 <Base
   title={`Motos ${brand}: modelos y fichas técnicas`}
-  description={`Motos ${brand} del catálogo: modelos, años, cilindrada y ficha técnica.`}
+  description={`Modelos de ${brand} que incluye el catálogo, con sus años, cilindrada y ficha técnica.`}
 >
   {/* Las dos primeras se ven al abrir: se piden sin esperar a que se coloque la página. */}
   {types[0]?.pictured.slice(0, 2).map(({ shown }) => (

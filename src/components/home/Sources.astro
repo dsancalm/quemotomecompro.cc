@@ -35,7 +35,7 @@ const SOURCES = [
     name: 'Motofichas',
     url: 'https://www.motofichas.com/',
     gives:
-      'Solo la altura del asiento de algunas motos, citada y enlazada en su ficha',
+      'Solo la altura del asiento de algunas motos, con cita y enlace en su ficha',
   },
 ];
 ---
@@ -44,10 +44,10 @@ const SOURCES = [
   <div>
     <h2>De dónde salen los datos</h2>
     <p>
-      Las {formatNumber(bikes.length)} fichas salen de registros públicos, Wikipedia y Motofichas; {formatNumber(withPhoto)} llevan foto. Si un dato falta, no lo rellenamos, y nadie cobra por recomendarte una moto.
+      Las {formatNumber(bikes.length)} fichas se elaboran con datos de registros públicos, Wikipedia y Motofichas, y {formatNumber(withPhoto)} incluyen foto. Cuando falta un dato, se deja vacío. Nadie cobra por recomendarte una moto.
     </p>
     <p>
-      El consumo se calcula a partir del CO₂ homologado. No hay opiniones ni datos de ABS.
+      El consumo se calcula a partir del CO₂ homologado. Las fichas no incluyen opiniones ni indican si la moto lleva ABS.
     </p>
   </div>
   <dl>

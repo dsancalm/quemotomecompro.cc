@@ -825,7 +825,7 @@ describe('lo que se pide no se lee al revés', () => {
   ])('en «%s» solo duda de lo que no entiende', (query, type) => {
     const { criteria, summary } = recommend(query);
     expect(criteria).toContain(type);
-    expect(summary.join()).toContain('no he entendido «no ca');
+    expect(summary.join()).toContain('No se ha entendido «no ca');
   });
 
   it('no dice que falten ciclomotores eléctricos: le falta su velocidad', () => {
@@ -848,7 +848,7 @@ describe('lo que se pide no se lee al revés', () => {
 
   it('si se excluye la marca del modelo citado, dice las dos cosas', () => {
     expect(recommend('una mt07 que no sea yamaha').summary[0]).toBe(
-      'No hay en el catálogo ninguna moto así: «mt07» y que no sea Yamaha.',
+      'Ninguna moto del catálogo cumple estos criterios: «mt07» y que no sea Yamaha.',
     );
   });
 });

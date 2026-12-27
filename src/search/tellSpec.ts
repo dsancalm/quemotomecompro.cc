@@ -54,7 +54,7 @@ export function tellSpec(
     found.summary.unshift(
       value
         ? `${specLabel(spec)} de ${about}: ${value}.`
-        : `No tengo «${specLabel(spec)}» de ${about}.`,
+        : `La ficha de ${about} no incluye el dato «${specLabel(spec)}».`,
     );
     return found;
   }

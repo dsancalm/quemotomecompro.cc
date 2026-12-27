@@ -38,7 +38,7 @@ describe('ficha', () => {
 
   it('dice qué moto es aunque no conste el tipo', () => {
     expect(describeBike(bike)).toBe(
-      'Naked de 689 cc, matriculada 34.787 veces en España y Países Bajos.',
+      'Naked de 689 cc, con 34.787 unidades matriculadas en España y Países Bajos.',
     );
     const { category: _, registrations: __, ...unknown } = bike;
     expect(describeBike({ ...unknown, fuel: 'electric', specs: {} })).toBe(
@@ -68,7 +68,7 @@ describe('ficha', () => {
       }),
     ).not.toContain('Los datos empiezan');
     expect(explainYears({ ...bike, sources: [source('Wikipedia (en)')] })).toBe(
-      'Años según Wikipedia, no según las matriculaciones.',
+      'Los años proceden de Wikipedia y no de los registros de matriculación.',
     );
   });
 });

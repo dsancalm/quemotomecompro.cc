@@ -108,7 +108,7 @@ const price = formatSpec('priceEur', bike.specs);
             ? <>
                 Foto: <a href={photo.sourceUrl}>{photoAuthor(photo.author)}</a>, <License license={photo.license} />{indexedBike.photo?.isShared && '. Puede ser de otra generación o versión'}
               </>
-            : 'Dibujo orientativo, no es una foto de este modelo'
+            : 'Dibujo orientativo: todavía no hay foto de este modelo'
         }
       </p>
     </div>
@@ -144,7 +144,7 @@ const price = formatSpec('priceEur', bike.specs);
       {
         standings.length > 0 && (
           <section class="standings">
-            <h2 class="sr-only">Entre las {peers}</h2>
+            <h2 class="sr-only">Comparación con las {peers} del catálogo</h2>
             <Standing {standings} specs={bike.specs} />
           </section>
         )
@@ -182,10 +182,10 @@ const price = formatSpec('priceEur', bike.specs);
         <p class="note">
           {
             licence
-              ? 'Calculado con los datos de esta ficha. Confírmalo en los papeles de la moto que vayas a comprar.'
-              : 'Faltan datos para calcularlo. Míralo en los papeles de la moto que vayas a comprar.'
+              ? 'Se calcula con los datos de esta ficha. Compruébalo en los papeles de la moto que vayas a comprar.'
+              : 'Faltan datos para calcularlo. Consúltalo en los papeles de la moto que vayas a comprar.'
           }
-          {licence === 'A' && ' No cuenta si está limitada.'}
+          {licence === 'A' && ' No se tiene en cuenta si está limitada.'}
           {licence === 'A1' && ' En España también vale el carnet B con tres años de antigüedad.'}
         </p>
       </section>
@@ -217,8 +217,8 @@ const price = formatSpec('priceEur', bike.specs);
     rivals.length > 0 && (
       <section class="rivals">
         <div class="heading">
-          <h2>Parecidas</h2>
-          <p>De otras marcas, de los mismos años y parecidas en cilindrada, potencia y peso</p>
+          <h2>Motos parecidas</h2>
+          <p>Motos de otras marcas y de los mismos años, con cilindrada, potencia y peso similares</p>
         </div>
         <ol class="cards four arriving">
           {rivals.map((rival) => (

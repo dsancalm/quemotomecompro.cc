@@ -23,7 +23,7 @@ interface Props {
 
 export function Credit({ bike: { photo } }: { bike: IndexedBike }) {
   if (!photo)
-    return <p className="credit">Dibujo orientativo, no es una foto</p>;
+    return <p className="credit">Dibujo orientativo, sin foto del modelo</p>;
   return (
     <p className="credit">
       Foto: {photoAuthor(photo.author)},{' '}

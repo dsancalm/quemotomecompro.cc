@@ -58,7 +58,9 @@ test('volver de una ficha a los resultados no deja errores en la consola', async
 
 test('Atrás vuelve a la búsqueda anterior', async ({ page }) => {
   await page.goto('./?q=naked');
-  const understood = page.getByRole('list', { name: 'Lo que he entendido' });
+  const understood = page.getByRole('list', {
+    name: 'Criterios de la búsqueda',
+  });
   await expect(understood).toHaveText('Tipo: naked');
   await page.getByRole('textbox').fill('z900 vs cb650r');
   await page.getByRole('button', { name: 'Buscar' }).click();
@@ -150,9 +152,9 @@ for (const path of ['./', './?q=naked'])
   });
 
 for (const [name, query, content] of [
-  ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No encuentro/],
-  ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparo/],
-  ['una búsqueda que no se entiende', 'qwertyzz', /No he entendido/],
+  ['un texto larguísimo', `z900 vs ${'x'.repeat(180)}`, /No se ha encontrado/],
+  ['una comparativa', 'z900 vs cb650r vs mt07 vs r1250gs', /Comparativa de/],
+  ['una búsqueda que no se entiende', 'qwertyzz', /No se ha entendido/],
 ] as const)
   test(`${name} no desborda la página`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });

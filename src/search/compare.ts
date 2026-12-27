@@ -153,7 +153,9 @@ export function answerMost(text: string, bikes: IndexedBike[]): string[] {
   const names = shortNames(bikes);
   if (bikes.some(({ fuel }) => isInapplicable(metric.spec, fuel))) return [];
   if (bikes.some(({ specs }) => specs[metric.spec] === undefined))
-    return [`No puedo decirte cuál ${does} más: me falta el dato de alguna.`];
+    return [
+      `No se puede saber cuál ${does} más porque falta el dato de alguna.`,
+    ];
   const [index, ...others] = winners(metric, bikes);
   if (index === undefined)
     return [
@@ -307,13 +309,13 @@ export function compare(cited: IndexedBike[]): Comparison {
     const paragraph = METRICS.map((metric) =>
       describeMetric(metric, bikes, names),
     ).filter(Boolean);
-    summary.push(`Comparo ${joinList(bikes.map(introduce))}.`);
+    summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
     const choice = verdict(bikes, names);
     if (choice) summary.push(choice);
     if (paragraph.length) summary.push(paragraph.join(' '));
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
-        'La autonomía de las de gasolina es una estimación: depósito entre consumo.',
+        'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
       );
     summary.push(...describeGaps(bikes, names));
   }

@@ -70,7 +70,7 @@ const faces = indexed
     if (none)
       none.textContent = brands.some(({ hidden }) => !hidden)
         ? ''
-        : `No hay ninguna marca con «${input?.value.trim()}».`;
+        : `Ninguna marca coincide con «${input?.value.trim()}».`;
   }
   input?.addEventListener('input', filter);
   // Al volver atrás, el navegador recupera lo escrito.

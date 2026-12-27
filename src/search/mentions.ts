@@ -179,13 +179,13 @@ function readMentions(
     const version = missingVersion(match);
     if (version)
       found.notices.push(
-        `No tengo la versión ${version.toUpperCase()}: uso ${name}.`,
+        `El catálogo no incluye la versión ${version.toUpperCase()}. En su lugar se usa ${name}.`,
       );
     // De la que se deja fuera no se puede decir que se usa.
     const isUsed = new Set(found.bikes).size <= MAX_COMPARED;
     if (isUsed && year && !isFrom(bike, year))
       found.notices.push(
-        `No tengo ${name} de ${year}: uso la de ${yearRange(bike)}.`,
+        `El catálogo no incluye ${name} de ${year}. En su lugar se usa la de ${yearRange(bike)}.`,
       );
     if (
       isUsed &&
@@ -200,7 +200,7 @@ function readMentions(
       bikes.some(({ yearTo }) => yearTo > bike.yearTo + 5)
     )
       found.notices.push(
-        `Uso ${name} de ${yearRange(bike)}, aunque hay versiones más recientes. Escribe el nombre completo para elegir otra.`,
+        `Se usa ${name} de ${yearRange(bike)}, aunque hay versiones más recientes. Escribe el nombre completo para elegir otra.`,
       );
   } else if (!likeliest) found.unknown.push(clean(text));
   readMentions(after, catalog, found, true);
@@ -252,7 +252,7 @@ function shareYear(found: Mentions, catalog: IndexedBike[]): void {
     const closest = closestTo(year, generationsOf(bike, catalog));
     if (!isFrom(closest, year))
       found.notices.push(
-        `No tengo la ${fullName(closest)} de ${year}: uso la de ${yearRange(closest)}.`,
+        `El catálogo no incluye la ${fullName(closest)} de ${year}. En su lugar se usa la de ${yearRange(closest)}.`,
       );
     return closest;
   });
@@ -393,7 +393,7 @@ export function findMentions(text: string, catalog: IndexedBike[]): Mentions {
   const ambiguous = [...new Set(found.ambiguous)];
   if (ambiguous.length)
     found.notices.push(
-      `Hay varios modelos con ${ambiguous.length > 1 ? 'esos nombres' : 'ese nombre'}: uso ${joinList(ambiguous)}. Escribe el nombre completo para elegir otro.`,
+      `Hay varios modelos con ${ambiguous.length > 1 ? 'esos nombres' : 'ese nombre'}. Se usa ${joinList(ambiguous)}. Escribe el nombre completo para elegir otro.`,
     );
   if (found.unknown.length)
     found.notices.push(...explainUnknown(found.unknown, catalog));
@@ -411,12 +411,12 @@ function explainUnknown(unknown: string[], catalog: IndexedBike[]): string[] {
   return [
     ...(brands.length
       ? [
-          `Para comparar necesito el modelo, además de la marca: ${joinList(brands)}.`,
+          `Para comparar hay que indicar el modelo además de la marca: ${joinList(brands)}.`,
         ]
       : []),
     ...(names.length
       ? [
-          `No encuentro en el catálogo: ${names.join(', ')}. Revisa el nombre o escribe también la marca.`,
+          `No se ha encontrado en el catálogo: ${names.join(', ')}. Revisa el nombre o escribe también la marca.`,
         ]
       : []),
   ];

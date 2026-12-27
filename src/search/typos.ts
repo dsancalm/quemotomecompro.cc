@@ -112,6 +112,6 @@ export function fixTypos(
   const read = [...fixes].map(([written, fix]) => `«${written}» como «${fix}»`);
   return {
     text: text.replace(/\b[a-z]+\b/g, (word) => fixes.get(word) ?? word),
-    notices: read.length ? [`He leído ${joinList(read)}.`] : [],
+    notices: read.length ? [`Se ha leído ${joinList(read)}.`] : [],
   };
 }

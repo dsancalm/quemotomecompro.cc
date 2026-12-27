@@ -17,11 +17,11 @@ export default function ComparisonTable({
   return (
     <div className="facts">
       <div className="heading">
-        <h2>Dato a dato</h2>
+        <h2>Todos los datos</h2>
         {bikes.length > 1 && (
           <label className="switch">
             <input type="checkbox" />
-            Solo lo que cambia
+            Mostrar solo las diferencias
           </label>
         )}
       </div>
