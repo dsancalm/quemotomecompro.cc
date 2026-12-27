@@ -141,16 +141,23 @@ export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
 
 /** "¿Cuál pesa más?": las cifras solo destacan a la que menos. */
 export function answerMost(text: string, bikes: IndexedBike[]): string[] {
-  const [, verb] = /\bcual.* que mas (pesa|gasta)\b/.exec(text) ?? [];
+  const [, verb] =
+    /\b(?:cual|moto).* (?:que mas (?=[pgc])|es mas )(pesa(?=da)?|gasta|consume)/.exec(
+      text,
+    ) ?? [];
   if (!verb) return [];
+  const isWeight = verb === 'pesa';
   const metric: Figure = {
-    spec: verb === 'pesa' ? 'weightKg' : 'consumptionL100Km',
+    spec: isWeight ? 'weightKg' : 'consumptionL100Km',
     higherIsBetter: true,
   };
+  const does = isWeight ? 'pesa' : 'gasta';
+  if (bikes.some(({ specs }) => specs[metric.spec] === undefined))
+    return [`No puedo decirte cuál ${does} más: me falta el dato de alguna.`];
   const [index, ...others] = winners(metric, bikes);
   if (index === undefined || others.length) return [];
   return [
-    `La que más ${verb} es ${shortNames(bikes)[index]}, con ${textOf(metric, bikes[index])}.`,
+    `La que más ${does} es ${shortNames(bikes)[index]}, con ${textOf(metric, bikes[index])}.`,
   ];
 }
 

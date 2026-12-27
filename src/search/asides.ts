@@ -3,7 +3,7 @@ import { type Rewrite, rewrite } from './text';
 import { TYPE } from './vocabulary';
 
 const RELATIVE =
-  '(?:mujer|marido|novi[oa]|pareja|espos[oa]|hij[oa]s?|herman[oa]s?|amig[oa]s?|padres?|madre|suegr[oa]|cunad[oa]s?|prim[oa]s?|colegas?|vecin[oa]s?|sobrin[oa]s?)';
+  '(?:mujer|marido|novi[oa]|pareja|espos[oa]|hij[oa]s?|herman[oa]s?|amig[oa]s?|padres?|madre|suegr[oa]|cunad[oa]s?|prim[oa]s?|colegas?|vecin[oa]s?|sobrin[oa]s?|alumn[oa]s?|companer[oa]s?)';
 const UNIT =
   '(?:cc|c\\.c|cv|caballos|kw|nm|kg|kilos|€|euros?|mil|k|km|kms|kilometros|l|litros|cm|mm|anos)(?![a-z])';
 const BEHIND = '(?:detras|atras|de (?:paquete|pasajer[oa]|acompanante))';
@@ -339,6 +339,14 @@ const ASIDES: Rewrite[] = [
     /\b(?:con )?el (?:carnet )?a-?2 limitad[ao]\b([^;|]*?\bahora (?:ya )?)puedo (?:con )?(?:todo|todas|cualquiera)\b/g,
     '$1carnet a',
   ],
+  // "Mi carnet de coche es de 2008": el año es el del carnet.
+  [
+    /\b(?:((?:el|carnet?|permiso)(?: del?)? (?:a-?[12]?|b|coche)),? (?:es|(?:que )?(?:me )?l[oa] (?:tengo|saque)|sacado)|(?:me )?saque ((?:el )?(?:carnet?|permiso) (?:del? )?(?:b|coche)|el b)) (?:desde|del?|en) (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) (?:del? )?)?((?:19|20)\d\d)\b/g,
+    (_, had, got, year) =>
+      /(?:b|coche)$/.test(had ?? got) && Number(year) > THIS_YEAR - 3
+        ? 'carnet de cochenovel'
+        : (had ?? got),
+  ],
   [
     /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) )?(?:del? )?(?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
     // Con el del coche, menos de tres años cambian lo que se puede llevar.
@@ -353,9 +361,10 @@ const ASIDES: Rewrite[] = [
   ],
   // La de ahora no es la que se busca.
   [
-    /\b(?:mi moto(?: actual)? (?:es del?|pesa|tiene|gasta) (?:unos )?\d|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )[^,.;|]*?(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )/g,
+    /\b(?:mi moto(?: actual)? (?:es del? (?:unos )?(?=\d+ ?(?:cc|anos)\b|(?:19|20)\d\d\b|(?<=del )\d\d (?!cc|cv))|pesa (?:unos )?\d|tiene (?:unos )?(?=\d+ ?(?:anos|cc|cv)\b))|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )[^,.;|]*?(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )(?!.*\b(?:igual|lo mismo|eso|parecid[ao])\b)/g,
     '',
   ],
+  [/\b(vibr)[ae]n? (?:nada )?a (?:los )?\d{2,3}\b/g, '$1e'],
   [/\bme (?:siento|veo) [^,.;|]*? en (?:todas )?las \d[^,.;|]*/g, ''],
   [
     /\b(carretera|asfalto) y (?:algo de |un poco de )?pistas?\b|\bpistas? y (carretera|asfalto)\b/g,
@@ -422,12 +431,16 @@ const ASIDES: Rewrite[] = [
   ],
   // Su estatura no cuenta para el asiento.
   [
+    /\byo mido (?=[12]\S* (?:m )?y (?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el) [12])/g,
+    'yo ',
+  ],
+  [
     /\b(?:llevo|llevar|llevare) (?:detras|atras|de paquete) a mi (?:chic[oa]|mujer|marido|novi[oa]|pareja),? que mide \d[\d.]*(?: ?(?:m|cm|metros)\b)?/g,
     'para dos',
   ],
   [
-    /\b(yo|(?<=\bmido \d[\d.,]*(?: ?(?:m|cm|metros))?,? (?:y )?)(?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el)) (?=1[4-9]\d\b(?! ?(?:cc|kg|kilos|cv|anos)))/g,
-    '$1 mide ',
+    /\b(yo|(?<=\b(?:mido|yo(?: mido)?) \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y )?)(?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el)|mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?= \d{3} y yo \d{3}\b)) 1([4-9]\d)\b(?! ?(?:cc|kg|kilos|cv|anos))/g,
+    '$1 1.$2',
   ],
   [
     /(?<!\b(?:con|para) )\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?:,? (?:que )?mide \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y |que )?(?:va|viene|ira|iria|montara|(?:se )?(?:monta|sube))(?: a (?:ir|venir|montar))?| (?:se )?(?:monta|sube|sentada|montada|viene|ira))? (?:detras|atras|de paquete)\b/g,

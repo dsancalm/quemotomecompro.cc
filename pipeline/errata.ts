@@ -8,6 +8,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'aprilia-caponord-1200-rally-2015': ['co2GKm', 'consumptionL100Km'],
   'aprilia-rsv4-2009': ['torqueNm'],
   'aprilia-shiver-750-2007': ['co2GKm', 'consumptionL100Km'],
+  // Las altas con el nombre TUONO dan 245, no 273.
+  'aprilia-tuono-1000-2003': ['topSpeedKmh'],
   // La RSV 1000 R, con el mismo motor, da 107; el asiento, según la fuente, de 810 a 840.
   'aprilia-tuono-1000-2007': ['torqueNm', 'seatHeightMm'],
   // Lleva sumado al conductor: vacía pesa 174.
@@ -26,13 +28,18 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'bmw-r-850-rt-1996': ['tankL', 'dryWeightKg', 'cooling'],
   'ducati-1199-panigale-2012': ['torqueNm'],
   'ducati-998-2002': ['powerKw'],
-  'ducati-monster-1000-2003': ['powerKw'],
+  // La velocidad es la de la S4R.
+  'ducati-monster-1000-2003': ['powerKw', 'topSpeedKmh'],
   // La mitad son S4R matriculadas como «MONSTER».
   'ducati-monster-1000-2005': ['powerKw'],
   'ducati-multistrada-950-2016': ['cooling'],
+  // Las demás Panigale R dan 299.
+  'ducati-panigale-r-2015': ['topSpeedKmh'],
   // La de 2021 da 157,5 kW y 299 km/h.
   'ducati-panigale-v4-sp-2022': ['powerKw', 'topSpeedKmh'],
   'harley-davidson-cross-bones-2012': ['powerKw'],
+  // Toda la familia da entre 175 y 180.
+  'harley-davidson-road-glide-2019': ['topSpeedKmh'],
   'harley-davidson-street-750-2014': ['seatHeightMm'],
   'honda-crf450r-2002': ['seatHeightMm'],
   'honda-dn-01-2008': ['seatHeightMm'],
@@ -50,14 +57,22 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'kawasaki-gpz400-1992': ['cooling'],
   // El mismo que en 2015 y 2016, sin impuestos.
   'kawasaki-klx250-2009': ['priceEur'],
+  // Es el de una sola moto, limitada a 25 kW.
+  'kawasaki-zephyr-550-1990': ['topSpeedKmh'],
   'kawasaki-zxr400-1991': ['topSpeedKmh'],
   'ktm-390-duke-2013': ['tankL'],
   // Es el de una sola moto importada, y supera al de la DTX 350.
   'kymco-dtx-125-2022': ['priceEur'],
+  // Es la de una sola moto; las demás V7 III dan 170.
+  'moto-guzzi-v7-iii-stone-2017': ['topSpeedKmh'],
   'moto-morini-corsaro-1200-2005': ['priceEur'],
+  // La de 2009 da 301.
+  'mv-agusta-f4-rr-2007': ['topSpeedKmh'],
   'mv-agusta-f4-r-2013': ['topSpeedKmh'],
   'norton-commander-1988': ['tankL'],
   'piaggio-zip-1995-70cc': ['powerKw'],
+  // La Aventura 125, con mucha menos potencia, da 99.
+  'rieju-aventura-500-2023': ['topSpeedKmh'],
   // Hasta 2006 era de aire y aceite.
   'suzuki-bandit-650-2005': ['cooling'],
   'suzuki-bandit-650-s-2005': ['cooling'],
@@ -72,6 +87,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'suzuki-gsx1100f-1990': ['cooling'],
   // La de 1990, con 14 CV menos, da 267.
   'suzuki-gsx-r1100-1993': ['topSpeedKmh'],
+  // La misma moto da 212 en 2001.
+  'suzuki-gsx750-inazuma-1997': ['topSpeedKmh'],
   'suzuki-gsx600f-2003': ['topSpeedKmh'],
   'suzuki-intruder-m1800r-2006': ['co2GKm', 'consumptionL100Km'],
   // La misma cifra que la GSX-R1100, y moto-data.net da 256.
@@ -84,6 +101,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'suzuki-sv650-2016': ['tankL'],
   'suzuki-ts50x-1984': ['displacementCc'],
   'suzuki-v-strom-650-2004': ['wheelbaseMm'],
+  // Con 30 CV no llega a 165.
+  'swm-gran-milano-440-2016': ['topSpeedKmh'],
   'triumph-bonneville-t100-2003': ['powerKw'],
   'triumph-bonneville-t120-2016': ['torqueNm'],
   'triumph-daytona-955i-2003': ['torqueNm'],

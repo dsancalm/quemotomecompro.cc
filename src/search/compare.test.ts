@@ -49,6 +49,9 @@ describe('comparar', () => {
     ['tengo un dilema: mt07 o z900', ['MT-07', 'Z900']],
     ['mi mujer prefiere la mt07 y yo la z900', ['MT-07', 'Z900']],
     ['he probado la mt07 y la z900 y no me decido', ['MT-07', 'Z900']],
+    ['mt07 vs z900, no me gusta nada honda', ['MT-07', 'Z900']],
+    ['mt07 vs z900 no me gustan nada las honda', ['MT-07', 'Z900']],
+    ['carnet a de 10 años, mt07 vs z900', ['MT-07', 'Z900']],
   ])('«%s» compara las dos', (query, models) => {
     expect(compared(query)).toEqual(models);
   });
@@ -554,10 +557,34 @@ describe('comparar', () => {
     ]);
   });
 
-  it('la que se entrega a cambio no se compara', () => {
+  it.each(['cb500f/cb500x', 'compara cb500f cb500x'])(
+    'en «%s» el mismo código con otra letra es otra moto',
+    (query) => {
+      const catalog = [like('Honda', 'CB500F'), like('Honda', 'CB500X')];
+      expect(modelsFor(query, catalog)).toEqual(['CB500F', 'CB500X']);
+    },
+  );
+
+  it('la cifra que empieza el nombre siguiente no es de la anterior', () => {
+    const catalog = [
+      like('Yamaha', 'Tracer 9'),
+      like('KTM', '790 Duke'),
+      like('KTM', '125 Duke', { registrations: 9000 }),
+    ];
+    expect(modelsFor('compara tracer 9 790 duke', catalog)).toEqual([
+      'Tracer 9',
+      '790 Duke',
+    ]);
+  });
+
+  it('la que se entrega a cambio solo se compara si no hay otras dos', () => {
     expect(compared('cambio mi mt07 por una z900 o una cb650r')).toEqual([
       'Z900',
       'CB650R',
+    ]);
+    expect(compared('cambio mi mt07 por una z900 o no')).toEqual([
+      'MT-07',
+      'Z900',
     ]);
   });
 

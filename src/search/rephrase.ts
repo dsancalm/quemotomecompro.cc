@@ -118,7 +118,7 @@ const datedByAge = (text: string) =>
     // "Una naked de 10 años".
     .replace(
       new RegExp(
-        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|amig[oa])\\b)(?:[a-z]+(?:[ -]?\\d+[a-z]*)?|\\d{3,4}[a-z]*))? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|permiso|licencia|experiencia|garantia|conduciendo|montando)\\b)`,
+        `(?<=\\b(?:motos?|nakeds?|trails?|customs?|scooters?|deportivas?|enduros?|touring|clasicas?|usad[ao]s?|segunda mano|una|125)(?: (?!(?:para|despues|tras|desde|hace|durante|a|y|${PERSON}|${CHILD}|madre|padre|abuel[oa]|pareja|novi[oa]|(?:amig|vecin|alumn|companer|cunad)[oa])\\b)(?:[a-z]+(?:[ -]?\\d+[a-z]*)?|\\d{3,4}[a-z]*))? )(?:de|que tenga|con(?= (?:unos )?(?:\\d|1[0-4]) ))(?: unos)? (\\d\\d?) anos\\b(?! (?:de |con )?(?:el |la )?(?:carnet?|permiso|licencia|experiencia|garantia|conduciendo|montando)\\b)`,
         'g',
       ),
       'de hace $1 anos',

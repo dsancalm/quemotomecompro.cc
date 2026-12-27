@@ -71,6 +71,19 @@ describe('updateRegistries', () => {
     expect(existsSync(join(dir, 'rdw/1991.tsv'))).toBe(true);
   });
 
+  it('un año roto de la RDW no deja sin guardar los siguientes', async () => {
+    const answers = [Response.json([row]), new Response('', { status: 400 })];
+    mockFetch({
+      ...network,
+      'm9d7-ebf2': () => answers.shift() ?? Response.json([row]),
+    });
+    await expect(updateRegistries({ dir, currentYear: 1992 })).rejects.toThrow(
+      '1991: ',
+    );
+    expect(existsSync(join(dir, 'rdw/1991.tsv'))).toBe(false);
+    expect(existsSync(join(dir, 'rdw/1992.tsv'))).toBe(true);
+  });
+
   it('completa un año cerrado que falta', async () => {
     mockFetch(network);
     await updateRegistries({ dir, currentYear: 1993 });

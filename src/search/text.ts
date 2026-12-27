@@ -118,7 +118,11 @@ export function normalize(text: string): string {
         (_, metres, rest) => `${metres === 'un' ? 1 : metres}.${rest} m`,
       )
       // "Dos mil quinientos", "mil doscientos" y "mil euros".
-      .replace(/\b(\d+) ?mil (?=[1-9][05]0\b(?! ?c))/g, '$1')
+      .replace(
+        /\b(\d+) ?mil ([1-9][05]0)\b(?! ?(?:c[cv]|rpm|km|kilometros|€|euros|eur|pavos|\d)\b| ?€)/g,
+        '$1$2 euros',
+      )
+      .replace(/\b(\d+) ?mil (?=[1-9][05]0\b(?! ?c[cv]\b))/g, '$1')
       .replace(/(?<!\d ?)\bmil (?=[1-9][05]0\b|9\d\d\b)/g, '1')
       .replace(/(?<!\d ?)\bmil(?= ?(?:€|euros|cc))/g, '1000')
       .replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2')

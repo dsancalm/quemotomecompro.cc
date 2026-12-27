@@ -441,11 +441,44 @@ const GROUPS = [
     'mi hija de 19 años tiene el b, scooter 125',
   ],
   ['scooter 125, carnet de coche', 'el b de hace 4 años, scooter 125'],
+  [
+    'scooter 125, carnet de coche',
+    'llevo más de 20 años con el carnet de coche, scooter 125',
+    'mi mujer lleva 19 años con el b, scooter 125',
+    'mi carnet de coche es de 2008, scooter 125',
+  ],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'aun no tengo 3 años de carnet b, scooter 125',
+  ],
+  [
+    'naked, carnet a2',
+    'tuve el a1 y luego me saque el a2, naked',
+    'no tengo el a1 pero en un año tendre el a2, naked',
+  ],
   // Límites escritos como rechazo.
   [
     'que no sea scooter, hasta 200 kg',
     'no quiero ninguna scooter de mas de 200 kg',
     'fuera scooters y todo lo que pese mas de 200 kg',
+  ],
+  [
+    'que no sea scooter, hasta 200 kg',
+    'no quiero ni las scooter ni las de mas de 200 kg',
+    'no quiero scooter o moto de mas de 200 kg',
+  ],
+  [
+    'que no sea custom ni scooter, hasta 200 kg',
+    'no quiero custom ni scooter que pesen mas de 200',
+  ],
+  // El «no» es de otra cosa.
+  [
+    'naked de menos de 250 kg, no soy alto',
+    'no soy alto y una naked de menos de 250 kg la manejo',
+  ],
+  [
+    'que no sea custom, menos de 9000 euros',
+    'nada de custom y lo que cueste menos de 9000 me vale',
   ],
   ['naked, hasta 100 cv', 'nada con mas de 100cv, naked'],
   ['naked, desde 60 cv', 'nada con menos de 60cv, naked'],
@@ -455,13 +488,30 @@ const GROUPS = [
     'nada con mas de 10 años, naked',
   ],
   ['hasta 5000 euros, naked', 'mi mujer no me deja gastar mas de 5000, naked'],
+  // El límite no es del «no» de antes.
+  [
+    'naked de más de 100 cv, que no sea honda ni yamaha',
+    'naked que no sea honda ni yamaha con más de 100 cv',
+  ],
+  ['trail por campo', 'trail para fuera del asfalto'],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'scooter 125, tengo desde hace 2 años el carnet b',
+    'scooter 125, tengo 20 años y el b',
+    'scooter 125, tengo 19 años y el b',
+  ],
   // La moto de ahora no es la que se busca.
   ['naked', 'mi moto es de 2012, quiero una naked'],
   ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
+  [
+    'hasta 6 litros a los 100, que gaste poco',
+    'mi moto gasta 6 litros y quiero una que gaste menos',
+  ],
   ['ligera', 'mi moto pesa 250 kg y quiero una mas ligera'],
   ['trail hasta 7500 euros', "7'5k trail"],
   ['naked, mido 1,70', "1'70 de altura, naked"],
   ['naked hasta 6500 euros', 'naked de 6mil quinientos'],
+  ['scooter hasta 3500 euros', '3 mil 500 como mucho, scooter'],
   ['scooter entre 2000 y 3000 euros', 'scooter de 2000 a 3000'],
   ['naked de los años 2000 a 2010', 'naked de 2000 a 2010'],
   ['trail de entre 2 y 3 años', 'trail de 2 o 3 años'],

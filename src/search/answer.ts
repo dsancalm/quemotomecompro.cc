@@ -50,12 +50,16 @@ const withoutNicknames = (text: string) =>
     .replace(/\bpok([oa])\b/g, 'poc$1')
     .replace(/\bnakd\b/g, 'naked')
     .replace(/\btrai\b/g, 'trail')
-    .replace(/\bns (?=(?:si|que|cual)\b)/g, 'no se ')
+    .replace(
+      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|cual)\b)/g,
+      'no se ',
+    )
     // "80 carretera 20 campo" y "50 50 ciudad y carretera".
     .replace(
       /\b[1-9]0 ((?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?,? (?:y )?)[1-9]0 (?=(?:carretera|asfalto|ciudad|campo|autopista|autovia|pista|tierra|monte)s?\b)|\b50 50\b(?! ?(?:cc|cv|kg|€|euros))/g,
       '$1',
     )
+    .replace(/\bfuera del asfalto\b/g, 'por campo')
     .replace(/\bbara ta\b/g, 'barata')
     .replace(/\bdl\b(?! ?\d)/g, 'del')
     .replace(/\basta(?= \d)/g, 'hasta')
@@ -122,7 +126,10 @@ const withoutNicknames = (text: string) =>
       '',
     )
     .replace(/\b(sprint|primavera) s ?(?=\d{3}\b)/g, '$1 ')
-    .replace(/\b(?:bandit )?gsf ?(?=\d)/g, 'bandit ')
+    .replace(/\b(?:bandit )?gsf ?(\d+)( ?s\b)?(?: bandit\b)?/g, 'bandit $1$2')
+    .replace(/\btuono factory\b/g, 'tuono v4 factory')
+    .replace(/\b(?:fireblade (?=cbr)|gold ?wing (?=gl ?1800b))/g, '')
+    .replace(/\bzx[ -]?4 ?rr\b/g, 'zx-4r')
     .replace(/\btriumf\b/g, 'triumph')
     .replace(/\bmulti(?= ?v ?\d)/g, 'multistrada')
     .replace(/\bsas\b/g, 'super adventure s')
@@ -209,7 +216,7 @@ function tryCompare(
     text,
   );
   const isVersus = /\b(?:vs|versus)\b/.test(text);
-  const current = text.replace(SOLD_BIKE, '|').replace(TRADED_BIKE, '|');
+  const current = text.replace(SOLD_BIKE, '|');
   // La marca que se rechaza no completa el nombre de ninguna: "custom que no sea Harley".
   const rejection = (brand: string) =>
     new RegExp(
@@ -222,10 +229,14 @@ function tryCompare(
     (rest, brand) => rest.replace(rejection(brand), '|'),
     current.replace(FORMER_BIKE, '|'),
   );
-  let mentions = findMentions(
-    isAsked || isVersus ? cited : cited.replace(NAMED_LIKE_A_TYPE, '|'),
-    catalog,
-  );
+  const read = (words: string) =>
+    findMentions(
+      isAsked || isVersus ? words : words.replace(NAMED_LIKE_A_TYPE, '|'),
+      catalog,
+    );
+  let mentions = read(cited.replace(TRADED_BIKE, '|'));
+  // "Cambio mi MT-07 por una Z900 o no": con una sola nueva, se compara con la que se tiene.
+  if (mentions.bikes.length < 2) mentions = read(cited);
   // "Tengo una MT-07 y quiero compararla con la Z900" sí cuenta la que se tiene.
   if (
     mentions.bikes.length === 1 &&

@@ -34,6 +34,22 @@ async function fetchDgtMonth(month: dgt.Month): Promise<Vehicle[] | undefined> {
   return undefined;
 }
 
+/** Si uno responde 404 o llega roto, sigue con los demás y avisa al final. */
+async function updateEach<T>(
+  items: T[],
+  update: (item: T) => Promise<void>,
+  nameOf: (item: T) => unknown,
+): Promise<void> {
+  const failures: string[] = [];
+  for (const item of items)
+    try {
+      await update(item);
+    } catch (error) {
+      failures.push(`${nameOf(item)}: ${(error as Error).message}`);
+    }
+  if (failures.length) throw new Error(failures.join('; '));
+}
+
 /** Los ficheros de un año entero llegan hasta aquí, y la DGT no daba estos meses. */
 const LAST_YEARLY = '2026-11';
 const NOT_IN_YEARLY = ['2022-07', '2022-12', '2024-10'];
@@ -60,38 +76,37 @@ export async function updateRegistries({
     console.log(`${path}: ${observations.length} filas`);
   };
 
-  // Mes a mes: si uno responde 404 o llega roto, no debe parar los demás.
   const updateDgt = async () => {
     const pathOf = (period: number | string) => `${dir}/dgt/${period}.tsv`;
     mkdirSync(`${dir}/dgt`, { recursive: true });
-    const failures: string[] = [];
-    for (const month of await dgt.listMonths()) {
+    const updateMonth = async (month: dgt.Month) => {
       const { name, year } = month;
       const isInYearly =
         name <= LAST_YEARLY &&
         !NOT_IN_YEARLY.includes(name) &&
         existsSync(pathOf(year));
-      if (isInYearly || existsSync(pathOf(name))) continue;
-      try {
-        const vehicles = await fetchDgtMonth(month);
-        if (vehicles) save(pathOf(name), vehicles);
-      } catch (error) {
-        failures.push(`${name}: ${(error as Error).message}`);
-      }
-    }
-    if (failures.length) throw new Error(failures.join('; '));
+      if (isInYearly || existsSync(pathOf(name))) return;
+      const vehicles = await fetchDgtMonth(month);
+      if (vehicles) save(pathOf(name), vehicles);
+    };
+    await updateEach(await dgt.listMonths(), updateMonth, ({ name }) => name);
   };
   // Un año está cerrado si se pidió al terminar, junto con el siguiente.
   const updateRdw = async () => {
     const pathOf = (year: number) => `${dir}/rdw/${year}.tsv`;
     mkdirSync(`${dir}/rdw`, { recursive: true });
-    for (let year = FIRST_YEAR; year <= currentYear; year++) {
+    const years = Array.from(
+      { length: currentYear - FIRST_YEAR + 1 },
+      (_, i) => FIRST_YEAR + i,
+    );
+    const updateYear = async (year: number) => {
       const isClosed =
         year < currentYear - 1 &&
         existsSync(pathOf(year)) &&
         existsSync(pathOf(year + 1));
       if (!isClosed) save(pathOf(year), await rdw.fetchYear(year));
-    }
+    };
+    await updateEach(years, updateYear, (year) => year);
   };
   // Que uno falle no deja al otro a medias.
   const results = await Promise.allSettled([updateDgt(), updateRdw()]);

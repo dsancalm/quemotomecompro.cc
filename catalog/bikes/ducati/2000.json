@@ -1482,8 +1482,7 @@
    "cooling": "air",
    "finalDrive": "chain",
    "weightKg": 209,
-   "wheelbaseMm": 1440,
-   "topSpeedKmh": 240
+   "wheelbaseMm": 1440
   },
   "registrations": 325,
   "photo": {
