@@ -421,6 +421,57 @@ const GROUPS = [
   ['carnet a2, naked', 'a2 desde 2024, naked'],
   ['moto de cross', 'moto de cross para mi hijo de 15 años'],
   ['como la mt07', 'rivales de la mt07', 'que se parezca a la mt07'],
+  // Quien va detrás no conduce.
+  ['viajar con mi hijo, trail', 'viajar con mi hijo de 9, trail'],
+  // Con varios carnets manda el que más deja llevar.
+  [
+    'naked, carnet a2',
+    'tengo 19 años y el b y el a2, naked',
+    'llevo 2 años con el b y tengo el a2, naked',
+    'tengo el a2 y en un año me saco el a, naked',
+    'carnet a2 desde mayo de 2022, naked',
+  ],
+  ['naked, carnet a', 'tengo el b y el a, naked'],
+  ['naked, carnet a1', 'tengo el a1 y en dos años el a2, naked'],
+  ['naked', 'hace 2 años que tengo coche y me aburre, quiero una naked'],
+  [
+    'scooter 125, llevo 2 años con el carnet de coche',
+    'acabo de sacarme el b, scooter 125',
+    'me he sacado el carnet de coche este mes, scooter 125',
+    'mi hija de 19 años tiene el b, scooter 125',
+  ],
+  ['scooter 125, carnet de coche', 'el b de hace 4 años, scooter 125'],
+  // Límites escritos como rechazo.
+  [
+    'que no sea scooter, hasta 200 kg',
+    'no quiero ninguna scooter de mas de 200 kg',
+    'fuera scooters y todo lo que pese mas de 200 kg',
+  ],
+  ['naked, hasta 100 cv', 'nada con mas de 100cv, naked'],
+  ['naked, desde 60 cv', 'nada con menos de 60cv, naked'],
+  [
+    'naked de menos de 10 años',
+    'nada de mas de 10 años, naked',
+    'nada con mas de 10 años, naked',
+  ],
+  ['hasta 5000 euros, naked', 'mi mujer no me deja gastar mas de 5000, naked'],
+  // La moto de ahora no es la que se busca.
+  ['naked', 'mi moto es de 2012, quiero una naked'],
+  ['de 1000 cc', 'mi moto es de 600cc y quiero una de 1000 cc'],
+  ['ligera', 'mi moto pesa 250 kg y quiero una mas ligera'],
+  ['trail hasta 7500 euros', "7'5k trail"],
+  ['naked, mido 1,70', "1'70 de altura, naked"],
+  ['naked hasta 6500 euros', 'naked de 6mil quinientos'],
+  ['scooter entre 2000 y 3000 euros', 'scooter de 2000 a 3000'],
+  ['naked de los años 2000 a 2010', 'naked de 2000 a 2010'],
+  ['trail de entre 2 y 3 años', 'trail de 2 o 3 años'],
+  // La estatura de quien va detrás no cuenta para el asiento.
+  [
+    'trail con mi mujer detras',
+    'mi mujer, que mide 1,60, va detras, trail',
+    'llevo detras a mi mujer que mide 1,60, trail',
+  ],
+  ['que no sea harley, custom', 'custom que no sea harley porque son caras'],
 ];
 
 describe('lo mismo dicho de otra forma', () => {

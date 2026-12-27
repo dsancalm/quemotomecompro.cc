@@ -448,7 +448,9 @@ export const explainLimits = ({
       ]
     : []),
   ...(ignored.length
-    ? [`No he entendido ${joinList(ignored.map((words) => `«${words}»`))}.`]
+    ? [
+        `No he entendido ${joinList([...new Set(ignored)].map((words) => `«${words}»`))}.`,
+      ]
     : []),
 ];
 

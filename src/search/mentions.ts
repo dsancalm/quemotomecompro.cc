@@ -133,8 +133,18 @@ function readMentions(
   );
   const readNumber = (rest: string) =>
     rest.replace(NUMBER_AFTER, (_, number, short) => narrow(number ?? short));
+  // "Shadow VT600": el código dice cuál de la familia es.
+  const readCode = (rest: string) =>
+    rest.replace(/^[a-z]{1,4}\d{3,4}(?!\d)/, (code) => {
+      const same = bikes.filter(({ model }) =>
+        new RegExp(`${code}(?!\\d)`).test(atoms(model).join('')),
+      );
+      if (!same.length) return code;
+      bikes = same;
+      return '|';
+    });
   // Pueden ser dos: "hornet 600 2005".
-  const after = readNumber(readNumber(match.after));
+  const after = readNumber(readNumber(readCode(match.after)));
 
   readMentions(before, catalog, found, true);
   const [likeliest] = bikes;
@@ -190,14 +200,24 @@ const hasNamesake = (bike: IndexedBike, bikes: IndexedBike[]) =>
 const isFrom = ({ yearFrom, yearTo }: IndexedBike, year: number) =>
   yearFrom <= year && year <= yearTo;
 
-/** La del año pedido o, si no se pide o no existe, la última generación de la más probable. */
+const yearsAway = ({ yearFrom, yearTo }: IndexedBike, year: number) =>
+  Math.max(yearFrom - year, year - yearTo, 0);
+
+const closestTo = (year: number, bikes: IndexedBike[]) =>
+  bikes.reduce((best, bike) =>
+    yearsAway(bike, year) < yearsAway(best, year) ? bike : best,
+  );
+
+/** La del año pedido o la más cercana; si no se pide, la última generación de la más probable. */
 function chooseGeneration(
   likeliest: IndexedBike,
   bikes: IndexedBike[],
   year: number | undefined,
 ): IndexedBike {
-  const inYear = year && bikes.find((bike) => isFrom(bike, year));
-  if (inYear) return inYear;
+  if (year) {
+    const inYear = bikes.find((bike) => isFrom(bike, year));
+    return inYear ?? closestTo(year, generationsOf(likeliest, bikes));
+  }
   // Una generación con cuatro matrículas sueltas suele ser un error de fechas.
   const minimum = (likeliest.registrations ?? 0) * 0.05;
   const latest = generationsOf(likeliest, bikes).find(
@@ -213,14 +233,12 @@ function shareYear(found: Mentions, catalog: IndexedBike[]): void {
   const dated = found.bikes.at(-1);
   found.bikes = found.bikes.map((bike) => {
     if (dated && modelKey(bike) === modelKey(dated)) return bike;
-    const inYear = generationsOf(bike, catalog).find((one) =>
-      isFrom(one, year),
-    );
-    if (!inYear)
+    const closest = closestTo(year, generationsOf(bike, catalog));
+    if (!isFrom(closest, year))
       found.notices.push(
-        `No tengo la ${fullName(bike)} de ${year}: uso la de ${yearRange(bike)}.`,
+        `No tengo la ${fullName(closest)} de ${year}: uso la de ${yearRange(closest)}.`,
       );
-    return inYear ?? bike;
+    return closest;
   });
 }
 

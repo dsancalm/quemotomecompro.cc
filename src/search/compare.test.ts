@@ -517,9 +517,53 @@ describe('comparar', () => {
     expect(bikes[0]).toBe(old);
   });
 
-  it('avisa si no tiene la generación del año pedido', () => {
-    expect(compare('z900 2010 vs cb650r').summary.join(' ')).toContain(
-      'No tengo la Kawasaki Z900 de 2010: uso la de 2025-2026.',
+  it('sin la generación del año pedido usa la más cercana y lo dice', () => {
+    const summary = compare('z900 2010 vs cb650r').summary.join(' ');
+    expect(summary).toContain('No tengo la Kawasaki Z900 de 2010: uso la de');
+    expect(summary).not.toContain('uso la de 2025-2026');
+  });
+
+  it('el código detrás del nombre es de la misma moto', () => {
+    const catalog = [
+      like('Honda', 'CB750 Hornet', { registrations: 9000 }),
+      like('Honda', 'CB1000 Hornet'),
+      like('Honda', 'CB1000R', { registrations: 5000 }),
+      like('Honda', 'VT750C Shadow', { registrations: 9000 }),
+      like('Honda', 'VT600C Shadow'),
+      like('Yamaha', 'MT-09'),
+      like('Aprilia', 'Tuono V4 Factory'),
+    ];
+    const models = (query: string) => {
+      const result = answer(query, catalog);
+      return result.kind === 'comparison'
+        ? result.bikes.map(({ model }) => model)
+        : [];
+    };
+    expect(models('honda hornet cb1000 vs yamaha mt-09')).toEqual([
+      'CB1000 Hornet',
+      'MT-09',
+    ]);
+    expect(models('honda shadow vt600 vs yamaha mt-09')).toEqual([
+      'VT600C Shadow',
+      'MT-09',
+    ]);
+    // Un apellido que no existe no trae la moto de otra marca.
+    expect(models('mt-09 factory vs hornet cb1000')).toEqual([
+      'MT-09',
+      'CB1000 Hornet',
+    ]);
+  });
+
+  it('la que se entrega a cambio no se compara', () => {
+    expect(compared('cambio mi mt07 por una z900 o una cb650r')).toEqual([
+      'Z900',
+      'CB650R',
+    ]);
+  });
+
+  it('responde cuál pesa más, aunque las cifras destaquen a la ligera', () => {
+    expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
+      /^La que más pesa es la Z900, con \d+ kg\.$/,
     );
   });
 

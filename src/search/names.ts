@@ -34,16 +34,20 @@ const withoutVersion = (name: string) =>
 
 const joined = (words: string[]) => atoms(words.join('')).join('');
 
-/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r", con la cifra delante. */
+/** Las formas de leer un nombre: tal cual, sin el ABS y, para "duke 890 r" y "hornet cb1000", con la cifra o el código delante. */
 function spellings(words: string[]): string[] {
   const name = joined(words);
   const [first = '', number = '', ...others] = words;
+  const code = words.at(-1) ?? '';
   return [
     ...new Set([name, withoutAbs(name), withoutVersion(name)]),
     ...(words.length === 1
       ? [name.replace(/^([a-z]{2,})(\d{3,4})$/, '$2$1')]
       : []),
     ...(/^\d{3,}$/.test(number) ? [joined([number, first, ...others])] : []),
+    ...(words.length > 1 && /^[a-z]{1,4}\d{3,4}[a-z]*$/.test(code)
+      ? [joined([code, ...words.slice(0, -1)])]
+      : []),
   ];
 }
 
@@ -158,12 +162,12 @@ export function findBrands(text: string, catalog: IndexedBike[]): string[] {
 
 /** Modelos con nombre de palabra corriente: solo cuentan si se cita la marca. */
 const COMMON_WORDS = new Set(
-  `abs adventure africa alex alto america aventura base bike black cafe california carrera cc centro chopper
-  city classic cm country cross custom cv dark delivery dream edition electric enduro estrella evo
-  express fast final flash florida four free freedom fun futura gold good grand gt habana high hybrid icon
-  ibiza ice india largo light limited line lite long low luna magic mar martin max mini mono montana
+  `abs adventure africa alex alto america aventura base bike black cafe california carbon carrera cc centro chopper
+  city classic cm country cross custom cv dark delivery deluxe dream edition electric enduro estrella evo
+  express factory fast final flash florida four free freedom fun futura gold good grand gt habana high hybrid icon
+  ibiza ice india largo legend light limited line lite long low luna magic mar martin max mini mono montana
   monte motion naked nevada new night one over pan paso passion performance pista plus police pro
-  race racing rally red replica retro rider road royal rr rs scooter silver smart special speed sport sports
+  race racing rally red replica retro rider road royal rr rs scooter silver sixty smart special speed sport sports
   standard star storm strada street style super supermoto te terra tour tourer touring town track
   trail travel trial triple turismo two ultra urban vertical vino vintage white wild`.split(
     /\s+/,

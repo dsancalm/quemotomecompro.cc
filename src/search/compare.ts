@@ -139,6 +139,21 @@ export const winners = (metric: Figure, bikes: IndexedBike[], tie?: number) =>
     ? leaders(metric, bikes, tie)
     : [];
 
+/** "¿Cuál pesa más?": las cifras solo destacan a la que menos. */
+export function answerMost(text: string, bikes: IndexedBike[]): string[] {
+  const [, verb] = /\bcual.* que mas (pesa|gasta)\b/.exec(text) ?? [];
+  if (!verb) return [];
+  const metric: Figure = {
+    spec: verb === 'pesa' ? 'weightKg' : 'consumptionL100Km',
+    higherIsBetter: true,
+  };
+  const [index, ...others] = winners(metric, bikes);
+  if (index === undefined || others.length) return [];
+  return [
+    `La que más ${verb} es ${shortNames(bikes)[index]}, con ${textOf(metric, bikes[index])}.`,
+  ];
+}
+
 const NOT_APPLICABLE = 'No aplica';
 
 function buildRows(bikes: IndexedBike[]): Row[] {
@@ -257,7 +272,9 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
     );
   });
   return [...owners].map(
-    ([gap, whose]) => `Sin datos de ${joinList(whose)}: ${gap}.`,
+    ([gap, whose]) =>
+      // La "EM1 e:" ya acaba en dos puntos.
+      `Sin datos de ${joinList(whose).replace(/:$/, '')}: ${gap}.`,
   );
 }
 

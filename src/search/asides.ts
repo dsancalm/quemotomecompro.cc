@@ -340,12 +340,21 @@ const ASIDES: Rewrite[] = [
     '$1carnet a',
   ],
   [
-    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
+    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) desde (?:(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) )?(?:del? )?(?:el )?(?:ano )?((?:19|20)\d\d)\b/g,
     // Con el del coche, menos de tres años cambian lo que se puede llevar.
     (words, licence, year) =>
       /(?:b|coche)$/.test(licence) && Number(year) > THIS_YEAR - 3
         ? words
         : licence,
+  ],
+  [
+    /\b((?:el|carnet)(?: de)? (?:a-?[12]?|b|coche)) de hace (?:unos |mas de )?(?:[3-9]|\d\d) anos\b/g,
+    '$1',
+  ],
+  // La de ahora no es la que se busca.
+  [
+    /\b(?:mi moto(?: actual)? (?:es del?|pesa|tiene|gasta) (?:unos )?\d|tengo una moto de (?:unos )?\d+ ?(?:anos|cc) )[^,.;|]*?(?:,| y| pero) (?=(?:ahora )?(?:quiero|busco|necesito) )/g,
+    '',
   ],
   [/\bme (?:siento|veo) [^,.;|]*? en (?:todas )?las \d[^,.;|]*/g, ''],
   [
@@ -413,7 +422,15 @@ const ASIDES: Rewrite[] = [
   ],
   // Su estatura no cuenta para el asiento.
   [
-    /(?<!\b(?:con|para) )\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?: (?:que )?mide \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y |que )?(?:va|viene|ira|iria|montara)(?: a (?:ir|venir|montar))?| (?:se )?(?:monta|sube|sentada|montada|viene|ira))? (?:detras|atras|de paquete)\b/g,
+    /\b(?:llevo|llevar|llevare) (?:detras|atras|de paquete) a mi (?:chic[oa]|mujer|marido|novi[oa]|pareja),? que mide \d[\d.]*(?: ?(?:m|cm|metros)\b)?/g,
+    'para dos',
+  ],
+  [
+    /\b(yo|(?<=\bmido \d[\d.,]*(?: ?(?:m|cm|metros))?,? (?:y )?)(?:mi (?:chic[oa]|mujer|marido|novi[oa]|pareja)|ella|el)) (?=1[4-9]\d\b(?! ?(?:cc|kg|kilos|cv|anos)))/g,
+    '$1 mide ',
+  ],
+  [
+    /(?<!\b(?:con|para) )\bmi (?:chic[oa]|mujer|marido|novi[oa]|pareja)(?:,? (?:que )?mide \d[\d.]*(?: ?(?:m|cm|metros))?,? (?:y |que )?(?:va|viene|ira|iria|montara|(?:se )?(?:monta|sube))(?: a (?:ir|venir|montar))?| (?:se )?(?:monta|sube|sentada|montada|viene|ira))? (?:detras|atras|de paquete)\b/g,
     'para dos',
   ],
   [

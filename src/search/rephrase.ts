@@ -153,10 +153,10 @@ const readChildAge = (words: string, at: number, text: string) => {
 /** Quita las cifras que hablan de otra cosa: aceleración, trayectos, edad, peso del conductor o porcentajes. */
 const withoutOtherNumbers = (text: string) =>
   text
-    // "Mi hijo de 9" y "mi nieto tiene 9 y quiere una".
+    // "Para mi hijo de 9" y "mi nieto tiene 9 y quiere una": en "ir con mi hijo de 9" va detrás.
     .replace(
       new RegExp(
-        `\\b${CHILD}(?: (?:pequen|median|mayor|menor)[oa]?)? (?:de|con|(?:que )?(?:tiene|cumple)) (?:[4-9]|1[0-4])(?= *(?:$|[,.;|]|(?:y|que|en|el|quiere)\\b))(?!.*\\b(?:detras|atras|paquete)\\b)`,
+        `\\b(?:para (?:mi|un|una|el|la) ${CHILD}(?: (?:pequen[oa]|median[oa]|mayor|menor))? de (?:[4-9]|1[0-4])(?= *(?:$|[,.;|]|(?:y|que)\\b))|${CHILD} (?:tiene|cumple) (?:[4-9]|1[0-4])(?=,? (?:y )?quiere una?\\b))(?!.*\\b(?:detras|atras|paquete)\\b)`,
         'g',
       ),
       '$& anos',
