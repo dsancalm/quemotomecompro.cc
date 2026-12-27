@@ -682,7 +682,8 @@
     .ask,
     .types,
     .duels,
-    .leaders .more {
+    .leaders .more,
+    .masthead a:is([href$="#tipos"], [href$="#frente-a-frente"]) {
       display: none;
     }
   }
@@ -844,7 +845,9 @@
     display: none;
   }
 
-  .arriving .shot {
-    animation: none;
+  .shot,
+  .standings path {
+    /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */
+    animation: none !important;
   }
 }

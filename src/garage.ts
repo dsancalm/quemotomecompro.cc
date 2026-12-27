@@ -306,6 +306,8 @@ export function openGarage(tray: HTMLElement) {
   });
   // Otra pestaña, o la página que el navegador guardó al salir.
   addEventListener('storage', () => draw());
-  addEventListener('pageshow', () => draw());
+  addEventListener('pageshow', ({ persisted }) => {
+    if (persisted) draw();
+  });
   draw();
 }

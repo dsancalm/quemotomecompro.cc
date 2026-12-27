@@ -125,6 +125,11 @@ const types = Astro.props.types.filter(({ bikes }) => bikes.length === 4);
     overflow-x: auto;
     padding: 4px var(--gutter);
     scrollbar-width: none;
+
+    /* Sin JavaScript no cambia nada. */
+    @media (scripting: none) {
+      display: none;
+    }
   }
 
   label {

@@ -119,17 +119,23 @@ export default function Versus({
   const asked = said.find((one) =>
     /^(Para «|(Las dos|Todas) cumplen )/.test(one),
   );
-  // Con varias condiciones, de la respuesta se destaca con cuál quedarse.
-  const [overall] = asked?.match(/En conjunto, .+?\.(?= |$)/) ?? [];
+  // Se destaca con cuál quedarse o, si no la hay, qué moto va mejor para cada
+  // condición; las que incumple cada una van al lado.
+  const [answered] =
+    asked?.match(/En conjunto, .+?\.(?= |$)/) ??
+    asked?.match(/^(?:(?:Para «|Las dos |Todas ).+?\.(?: |$))+/) ??
+    [];
   const verdict =
-    overall ?? asked ?? said.find((one) => one.startsWith('Elige '));
+    answered?.trim() ?? said.find((one) => one.startsWith('Elige '));
   // Las cifras ya están en la tabla; lo que falta o se estima, no.
   const prose = compare(bikes).summary.find(
     (one) => !/^(Comparo|Elige|Sin datos|La autonomía) /.test(one),
   );
   const notices = said
     .filter((one) => one !== verdict && one !== prose)
-    .map((one) => (overall ? one.replace(overall, '').trim() : one));
+    .map((one) =>
+      one === asked && verdict ? one.replace(verdict, '').trim() : one,
+    );
 
   const adder = bikes.length < MAX_COMPARED && (
     <Adder

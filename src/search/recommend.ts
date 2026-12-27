@@ -368,7 +368,9 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'} ${joinList(names)}.`;
   });
   if (first && !isTie && winning.filter(Boolean).length > 1)
-    verdicts.push(`En conjunto, encaja mejor la ${nameOf(first.bike)}.`);
+    verdicts.push(
+      `En conjunto, ${first.misses.length ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
+    );
   sentences.unshift(...verdicts);
   return sentences.join(' ');
 }

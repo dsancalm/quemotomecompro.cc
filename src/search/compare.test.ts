@@ -674,6 +674,18 @@ describe('comparar', () => {
     ).toContain('encaja mejor la Honda BBB300.');
   });
 
+  // La web pone esta frase de titular, sin lo que no cumple al lado.
+  it('en conjunto, la que incumple algo se acerca más, no encaja mejor', () => {
+    const overall = (wish: string) =>
+      compare(`z900 vs cb650r, ${wish}`).summary.join(' ');
+    expect(overall('de menos de 150 kg y mas de 200 cv')).toContain(
+      'En conjunto, se acerca más la Kawasaki Z900.',
+    );
+    expect(overall('que pese poco y con mas de 100 cv')).toContain(
+      'En conjunto, encaja mejor la Kawasaki Z900.',
+    );
+  });
+
   it('no elige por una diferencia que la tabla da por empate', () => {
     const catalog = [200, 199].map((weightKg, i) =>
       like('Honda', `Prueba ${i + 1}`, { specs: { weightKg } }),
