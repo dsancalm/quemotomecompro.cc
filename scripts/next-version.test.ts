@@ -4,14 +4,22 @@ import { nextVersion } from './next-version.ts';
 describe('nextVersion', () => {
   it.each([
     ['una función nueva', ['fix: a', 'feat(web): b'], 'v1.3.0'],
-    ['una corrección o un cambio de datos', ['chore: a', 'fix: b'], 'v1.2.4'],
-    ['una ruptura', ['feat: a', 'fix!: b'], 'v2.0.0'],
-    ['«feat» fuera del tipo', ['docs: feat: a'], 'v1.2.4'],
-  ])('con %s', (_, subjects, expected) => {
-    expect(nextVersion('v1.2.3', subjects)).toBe(expected);
+    ['una corrección', ['chore: a', 'fix: b'], 'v1.2.4'],
+    ['una ruptura', ['feat: a', 'chore(web)!: b'], 'v2.0.0'],
+  ])('con %s', (_, titles, expected) => {
+    expect(nextVersion('v1.2.3', titles)).toBe(expected);
   });
 
-  it('la primera es v0.1.0', () => {
-    expect(nextVersion('', ['feat: a'])).toBe('v0.1.0');
+  it.each([
+    ['lo que no cambia la web', ['docs: a', 'ci: b', 'chore: c', '']],
+    ['«feat» fuera del tipo', ['docs: feat: a']],
+    ['ningún PR', ['']],
+  ])('no publica nada con %s', (_, titles) => {
+    expect(nextVersion('v1.2.3', titles)).toBe('');
+  });
+
+  it('la primera sale de los mismos tipos', () => {
+    expect(nextVersion('', ['ci: a', 'fix: b', 'feat: c'])).toBe('v0.1.0');
+    expect(nextVersion('', ['ci: a'])).toBe('');
   });
 });
