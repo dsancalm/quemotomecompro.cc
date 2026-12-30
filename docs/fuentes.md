@@ -8,6 +8,6 @@
 | [Wikimedia Commons](https://commons.wikimedia.org/)                                                                           | Fotos, con autor y licencia en cada una                            | La de cada foto |
 | [Motofichas](https://www.motofichas.com/aviso-legal)                                                                          | Altura del asiento de las más matriculadas, enlazada en cada ficha | Cita con enlace |
 
-El consumo se calcula a partir del CO₂ homologado. Lo que no publica ninguna fuente queda vacío.
+El consumo se calcula a partir del CO₂ homologado. El precio es la tarifa de nueva en Países Bajos, con el IVA y el impuesto de matriculación. Algunas marcas declararon ciertos años precios sin esos impuestos, y ahí el precio queda vacío (`pipeline/plausible.ts`). Lo que no publica ninguna fuente queda vacío.
 
 Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas, con las matrículas tapadas y muchas sin fondo, conservan la licencia de su fuente, anotada en cada ficha y junto a cada foto.

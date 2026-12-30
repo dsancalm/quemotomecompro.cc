@@ -2381,12 +2381,8 @@
   "category": "sport",
   "fuel": "gasoline",
   "specs": {
-   "displacementCc": 998,
-   "powerKw": 162.3,
    "weightKg": 200,
-   "wheelbaseMm": 1470,
-   "co2GKm": 175,
-   "consumptionL100Km": 7.6
+   "wheelbaseMm": 1470
   },
   "registrations": 39,
   "photo": {

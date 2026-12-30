@@ -29,6 +29,25 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
   ).toBeVisible();
 });
 
+// Solo lo decía la «i» de la foto, y quien no la abría la tomaba por la moto de la ficha.
+test('la ficha dice, sin abrir nada, que la foto es de otra generación', async ({
+  page,
+}) => {
+  await page.goto('./motos/yamaha-yzf-r1-2015/');
+  const notice = page.getByText('Foto del modelo de 1998');
+  await expect(notice).toBeVisible();
+  // Un texto reservado a los lectores de pantalla mide 1 px y también cuenta como visible.
+  expect((await notice.boundingBox())?.width).toBeGreaterThan(100);
+});
+
+test('la ficha dice que la moto se podría limitar al A2', async ({ page }) => {
+  await page.goto('./motos/yamaha-mt-07-2014/');
+  await expect(page.locator('.lead').getByText('o A2 limitada')).toBeVisible();
+  await expect(
+    page.getByText('Por potencia se podría limitar para llevarla con el A2.'),
+  ).toBeVisible();
+});
+
 test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
   page,
 }) => {

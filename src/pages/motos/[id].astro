@@ -8,7 +8,7 @@ import {
   standingsOf,
 } from '~/bike/standing';
 import { versusUrl } from '~/bike/versus';
-import { catalog, indexBike, models } from '~/catalog';
+import { catalog, indexBike, models, photoNotice } from '~/catalog';
 import { brandSlug, fullName, photoAuthor, photoTitle, versionOf, yearRange } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
@@ -26,6 +26,7 @@ import Credit from '~/components/Credit';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
+import { canBeRestricted } from '~/search/criteria';
 import { isTrike, licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
@@ -78,7 +79,11 @@ const name = fullName(bike);
 const version = versionOf(bike);
 const indexedBike = indexBike(bike);
 const { photo } = bike;
+const notice = photo
+  ? photoNotice(bike)
+  : 'Dibujo orientativo: todavía no hay foto de este modelo';
 const licence = licenceFor(indexedBike);
+const isLimitable = licence === 'A' && canBeRestricted(indexedBike);
 const peers =
   bike.category &&
   `${CATEGORY_PLURALS[bike.category]}${bike.fuel === 'electric' ? ' eléctricas' : ''}`;
@@ -102,10 +107,12 @@ const price = formatSpec('priceEur', bike.specs);
 >
   <article>
     <div class="top wrap">
-      <div class="scene card sheet-top">
-        <BikeShot bike={indexedBike} baseUrl={base} isEager alt={photo ? name : ''} />
-        <Credit bike={indexedBike} />
-        {!photo && <p class="drawn">Dibujo orientativo: todavía no hay foto de este modelo</p>}
+      <div>
+        <div class="scene card sheet-top">
+          <BikeShot bike={indexedBike} baseUrl={base} isEager alt={photo ? name : ''} />
+          <Credit bike={indexedBike} />
+        </div>
+        {notice && <p class="photo-notice">{notice}</p>}
       </div>
       <div class="lead">
         <p class="trail">
@@ -135,7 +142,7 @@ const price = formatSpec('priceEur', bike.specs);
               </div>
             ))
           }
-          {licence && <div><dt>Carnet</dt><dd>{licence}</dd></div>}
+          {licence && <div><dt>Carnet</dt><dd>{licence} {isLimitable && <small>o A2 limitada</small>}</dd></div>}
         </dl>
         <CompareButton bike={indexedBike} isWide />
       </div>
@@ -168,6 +175,9 @@ const price = formatSpec('priceEur', bike.specs);
             {title.startsWith('Consumo') && bike.specs.co2GKm && (
               <p class="note">El consumo está calculado a partir del CO₂ homologado.</p>
             )}
+            {title.startsWith('Consumo') && !bike.specs.rangeKm && rows.some(({ label }) => label === specLabel('rangeKm')) && (
+              <p class="note">La autonomía es una estimación: el depósito dividido entre el consumo.</p>
+            )}
           </section>
         ))
       }
@@ -190,6 +200,7 @@ const price = formatSpec('priceEur', bike.specs);
                 ? 'Tiene tres ruedas y el carnet depende de cómo esté homologada. Consúltalo en los papeles de la moto que vayas a comprar.'
                 : 'Faltan datos para calcularlo. Consúltalo en los papeles de la moto que vayas a comprar.'
           }
+          {isLimitable && ' Por potencia se podría limitar para llevarla con el A2.'}
           {licence === 'A' && ' No se tiene en cuenta si está limitada.'}
           {licence === 'A1' && ' En España también vale el carnet B con tres años de antigüedad.'}
         </p>
@@ -246,8 +257,6 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .scene {
-    align-self: start;
-
     :global(.tile) {
       aspect-ratio: 3 / 2;
       max-height: min(40rem, calc(100svh - var(--masthead) - var(--dock) - 3rem));
@@ -287,7 +296,7 @@ const price = formatSpec('priceEur', bike.specs);
     }
   }
 
-  .drawn {
+  .photo-notice {
     padding-top: 0.5rem;
     color: var(--color-muted-foreground);
     font-size: 0.875rem;

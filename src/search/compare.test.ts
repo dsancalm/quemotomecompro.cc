@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { answer } from './answer';
+import { THIS_YEAR } from './bikes';
 import { testBikes } from './testBikes';
 import { compare, like, modelsFor, recommend } from './testSearch';
 
@@ -834,12 +835,47 @@ describe('comparar', () => {
     ['que gaste poco', { consumptionL100Km: 9 }, { consumptionL100Km: 7.5 }],
   ])('entre dos que no son «%s» elige la que más se acerca', (wish, a, b) => {
     const catalog = [
-      like('Honda', 'AAA300', { specs: a }),
-      like('Honda', 'BBB300', { specs: b }),
+      like('Honda', 'AAA300', { specs: a, yearTo: THIS_YEAR }),
+      like('Honda', 'BBB300', { specs: b, yearTo: THIS_YEAR }),
     ];
     expect(
       compare(`aaa300 vs bbb300, ${wish}`, catalog).summary.join(' '),
     ).toContain('encaja mejor la Honda BBB300.');
+  });
+
+  // La tarifa de hace años no dice cuánto cuesta ahora la moto usada.
+  describe('si una ya no se vende nueva', () => {
+    const versus = (yearTo: number, wish = '') => {
+      const { summary, rows } = compare(`aaa300 vs bbb300${wish}`, [
+        like('Honda', 'AAA300', {
+          specs: { priceEur: 3000, weightKg: 200 },
+          yearFrom: 1996,
+          yearTo,
+        }),
+        like('Honda', 'BBB300', {
+          specs: { priceEur: 9000, weightKg: 180 },
+          yearTo: THIS_YEAR,
+        }),
+      ]);
+      return { text: summary.join(' '), rows };
+    };
+
+    it('no la recomienda por su tarifa, que se queda en la tabla', () => {
+      expect(versus(THIS_YEAR - 1).text).toContain('tarifa más baja');
+      const { text, rows } = versus(THIS_YEAR - 2);
+      expect(text).not.toContain('tarifa más baja');
+      expect(text).toContain('BBB300');
+      expect(JSON.stringify(rows)).toContain('3000');
+    });
+
+    it('no elige la más barata', () => {
+      expect(versus(THIS_YEAR - 1, ', la más barata').text).toContain(
+        'encaja mejor la Honda AAA300',
+      );
+      expect(versus(THIS_YEAR - 2, ', la más barata').text).toContain(
+        'no se puede elegir porque alguna ya no se vende nueva.',
+      );
+    });
   });
 
   // La web usa esta frase como titular, sin los requisitos incumplidos al lado.

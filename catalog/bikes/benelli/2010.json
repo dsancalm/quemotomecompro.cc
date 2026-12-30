@@ -47,8 +47,7 @@
    "wheelbaseMm": 1580,
    "co2GKm": 85,
    "consumptionL100Km": 3.7,
-   "topSpeedKmh": 160,
-   "priceEur": 6471
+   "topSpeedKmh": 160
   },
   "registrations": 643,
   "photo": {
@@ -91,8 +90,7 @@
    "wheelbaseMm": 1460,
    "co2GKm": 96,
    "consumptionL100Km": 4.2,
-   "topSpeedKmh": 190,
-   "priceEur": 6816
+   "topSpeedKmh": 190
   },
   "registrations": 195,
   "photo": {
@@ -133,8 +131,7 @@
    "wheelbaseMm": 1360,
    "co2GKm": 39,
    "consumptionL100Km": 1.7,
-   "topSpeedKmh": 95,
-   "priceEur": 3024
+   "topSpeedKmh": 95
   },
   "registrations": 4870,
   "photo": {
@@ -229,8 +226,7 @@
    "wheelbaseMm": 1410,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 160,
-   "priceEur": 4662
+   "topSpeedKmh": 160
   },
   "registrations": 878,
   "sources": [
@@ -306,7 +302,7 @@
    "co2GKm": 91,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 185,
-   "priceEur": 6674
+   "priceEur": 5499
   },
   "registrations": 22,
   "sources": [
@@ -343,8 +339,7 @@
    "tankL": 12,
    "co2GKm": 82,
    "consumptionL100Km": 3.6,
-   "topSpeedKmh": 120,
-   "priceEur": 3929
+   "topSpeedKmh": 120
   },
   "registrations": 661,
   "photo": {
@@ -388,8 +383,7 @@
    "wheelbaseMm": 1380,
    "co2GKm": 75,
    "consumptionL100Km": 3.3,
-   "topSpeedKmh": 129,
-   "priceEur": 4212
+   "topSpeedKmh": 129
   },
   "registrations": 418,
   "sources": [
@@ -427,8 +421,7 @@
    "wheelbaseMm": 1460,
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 160,
-   "priceEur": 6471
+   "topSpeedKmh": 160
   },
   "registrations": 1110,
   "sources": [
@@ -465,8 +458,7 @@
    "wheelbaseMm": 1470,
    "co2GKm": 98,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 160,
-   "priceEur": 6471
+   "topSpeedKmh": 160
   },
   "registrations": 202,
   "sources": [
@@ -580,8 +572,7 @@
    "wheelbaseMm": 1215,
    "co2GKm": 50,
    "consumptionL100Km": 2.2,
-   "topSpeedKmh": 95,
-   "priceEur": 2679
+   "topSpeedKmh": 95
   },
   "registrations": 3485,
   "photo": {
@@ -664,8 +655,7 @@
    "wheelbaseMm": 1505,
    "co2GKm": 91,
    "consumptionL100Km": 3.9,
-   "topSpeedKmh": 165,
-   "priceEur": 7448
+   "topSpeedKmh": 165
   },
   "registrations": 5567,
   "photo": {
@@ -712,8 +702,7 @@
    "wheelbaseMm": 1505,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 165,
-   "priceEur": 7445
+   "topSpeedKmh": 165
   },
   "registrations": 2057,
   "photo": {

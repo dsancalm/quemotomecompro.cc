@@ -1268,12 +1268,7 @@
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
  },
- "BMW/R1200GSADVENTURE": {
-  "file": "bmw-r1200gsadventure.webp",
-  "author": "Thesupermat",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
- },
+ "BMW/R1200GSADVENTURE": null,
  "BMW/R1200R": {
   "file": "bmw-r1200r.webp",
   "author": "Jeffrey M Dean",
@@ -4912,12 +4907,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Ninja_400_June_2022_001.jpg"
  },
- "KAWASAKI/NINJA500": {
-  "file": "kawasaki-ninja500.webp",
-  "author": "Nathan Bittinger from Rochester, NY, USA",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kawasaki_Ninja_500R_front-right.jpg"
- },
+ "KAWASAKI/NINJA500": null,
  "KAWASAKI/NINJA650": {
   "file": "kawasaki-ninja650.webp",
   "author": "A7N8X",
@@ -5491,12 +5481,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure_2015.jpg"
  },
- "KTM/1290SUPERADVENTURER": {
-  "file": "ktm-1290superadventurer.webp",
-  "author": "Cjp24",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure,_right_view.jpg"
- },
+ "KTM/1290SUPERADVENTURER": null,
  "KTM/1290SUPERADVENTURES": null,
  "KTM/1290SUPERADVENTURET": null,
  "KTM/1290SUPERDUKEGT": {
@@ -7927,12 +7912,7 @@
  "SURRON/STORMBEE": null,
  "SURRON/ULTRABEE": null,
  "SUZUKI/ACCESS125": null,
- "SUZUKI/ADDRESS110": {
-  "file": "suzuki-address110.webp",
-  "author": "Aprilia rs125r",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Address_110_20160704.jpg"
- },
+ "SUZUKI/ADDRESS110": null,
  "SUZUKI/ADDRESS125": null,
  "SUZUKI/AVENIS125": null,
  "SUZUKI/AX100": {
@@ -8600,12 +8580,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_HD300_2024.jpg"
  },
- "SYM/JET14125": {
-  "file": "sym-jet14125.webp",
-  "author": "AVMOTO",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_Evo_125_2025.jpg"
- },
+ "SYM/JET14125": null,
  "SYM/JET14125LC": null,
  "SYM/JET14EVO125": {
   "file": "sym-jet14evo125.webp",
@@ -10780,7 +10755,12 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_K50_2016.jpg"
  },
  "bmw-r-1200-gs-2017": null,
- "bmw-r-1200-gs-adventure-2006": null,
+ "bmw-r-1200-gs-adventure-2006": {
+  "file": "bmw-r1200gsadventure.webp",
+  "author": "Thesupermat",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
+ },
  "bmw-r-1200-gs-adventure-2010": {
   "file": "bmw-r1200gsadventure.webp",
   "author": "Thesupermat",
@@ -11098,12 +11078,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
  },
- "harley-davidson-fat-boy-1990": {
-  "file": "harleydavidson-fatboy.webp",
-  "author": "Nitot",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
- },
+ "harley-davidson-fat-boy-1990": null,
  "harley-davidson-fat-boy-1994": null,
  "harley-davidson-fat-boy-1999": null,
  "harley-davidson-fat-boy-2006": null,
@@ -11855,12 +11830,7 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Kawasaki_Ninja_ZX-6R.jpg"
  },
  "kawasaki-versys-1000-2012": null,
- "kawasaki-versys-1000-2019": {
-  "file": "kawasaki-versys1000.webp",
-  "author": "Cjp24",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Versys_1000_(1).jpg"
- },
+ "kawasaki-versys-1000-2019": null,
  "kawasaki-versys-650-2006": null,
  "kawasaki-versys-650-2015": null,
  "kawasaki-vn1500-1990": null,
@@ -13151,12 +13121,7 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_YZF-R125_2025.jpg"
  },
- "yamaha-yzf-r6-1999": {
-  "file": "yamaha-yzfr6.webp",
-  "author": "Roger Hartmans",
-  "license": "CC-BY-SA-3.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha-YZF-R6-09.jpg"
- },
+ "yamaha-yzf-r6-1999": null,
  "yamaha-yzf-r6-2003": {
   "file": "yamaha-yzfr6-2003.webp",
   "author": "Jdiaspatel at English Wikipedia",

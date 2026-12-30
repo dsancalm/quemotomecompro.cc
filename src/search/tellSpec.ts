@@ -2,12 +2,18 @@ import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatSpec, type NumericSpec, specLabel } from '~/catalog/specs';
 import { withEstimates } from './bikes';
+import { canBeRestricted } from './criteria';
 import { interpret } from './interpret';
+import { licenceFor } from './licence';
 import { joinExactName } from './names';
 import { type Recommendation, recommend } from './recommend';
 
 /** Datos que se pueden consultar de una moto concreta. */
-const ASKED_SPECS: [NumericSpec, string][] = [
+const ASKED_SPECS: [NumericSpec | 'licence', string][] = [
+  [
+    'licence',
+    '(?:con que )?(?:carnet|permiso)(?: (?:se|necesit[ao]|hace|falta|hay que tener|pide|exige|para|llevar?|conduc(?:e|ir)))*',
+  ],
   ['consumptionL100Km', 'consumo|gasta|consume'],
   ['weightKg', 'peso|pesa'],
   ['seatHeightMm', '(?:altura|alto) (?:del? )?(?:asiento|sillin)|asiento'],
@@ -52,8 +58,17 @@ export function tellSpec(
     const found = recommend(request, catalog);
     const [first] = found.candidates;
     if (!first) continue;
-    const value = formatSpec(spec, withEstimates(first.bike).specs);
     const about = `la ${fullName(first.bike)} (${yearRange(first.bike)})`;
+    if (spec === 'licence') {
+      const licence = licenceFor(first.bike);
+      found.summary.unshift(
+        licence
+          ? `Carnet mínimo de ${about}: ${licence}.${licence === 'A' && canBeRestricted(first.bike) ? ' Por potencia se podría limitar para llevarla con el A2.' : ''}`
+          : `No se puede calcular el carnet de ${about}. Consúltalo en sus papeles.`,
+      );
+      return found;
+    }
+    const value = formatSpec(spec, withEstimates(first.bike).specs);
     found.summary.unshift(
       value
         ? `${specLabel(spec)} de ${about}: ${value}.`

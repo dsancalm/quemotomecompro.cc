@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
+import { THIS_YEAR } from './bikes';
 import { testBikes } from './testBikes';
 import { compare, like, matching, modelsFor, recommend } from './testSearch';
 
@@ -503,6 +504,25 @@ describe('recomendar', () => {
     ]);
     expect(recommend('moto barata').summary.join(' ')).toContain(
       'Faltan datos para valorar «Precio bajo»',
+    );
+  });
+
+  // «La más barata» la ganaba una Skyteam de 2007 por los 896 € que costaba entonces.
+  it('la más barata es una que sigue a la venta', () => {
+    const old = like('Skyteam', 'Skymini', {
+      specs: { priceEur: 896 },
+      yearFrom: 2007,
+      yearTo: THIS_YEAR - 2,
+    });
+    const current = like('Honda', 'Vision 110', {
+      specs: { priceEur: 2499 },
+      yearTo: THIS_YEAR,
+    });
+    const found = recommend('la moto más barata', [old, current]);
+    expect(found.candidates[0]?.bike.model).toBe('Vision 110');
+    expect(found.summary.join(' ')).toContain('siguen a la venta');
+    expect(recommend('la moto más barata', [old]).summary.join(' ')).toContain(
+      'no se puede decidir',
     );
   });
 

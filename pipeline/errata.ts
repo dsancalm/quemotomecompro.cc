@@ -19,6 +19,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Casi todas las matriculaciones son de la versión francesa, limitada a 106 CV, mientras que el
   // nombre indica 160.
   'benelli-tnt-1130-r-160-2010': ['powerKw'],
+  // Sin el BPM. Con él, el precio es de 54.299 €.
+  'bimota-tera-2025': ['priceEur'],
   'bmw-f-800-gs-2008': ['seatHeightMm'],
   'bmw-hp4-2012': ['cooling'],
   'bmw-k-100-lt-1990': ['cooling'],
@@ -38,6 +40,14 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'ducati-multistrada-950-2016': ['cooling'],
   // En las demás Panigale R figuran 299 km/h.
   'ducati-panigale-r-2015': ['topSpeedKmh'],
+  // La DGT anotó en 2019 las V4 S con el motor de 998 cc y 162,3 kW de la V4 R. El de la V4 S es de
+  // 1103 cc, como figura en Países Bajos.
+  'ducati-panigale-v4-s-2019': [
+    'displacementCc',
+    'powerKw',
+    'co2GKm',
+    'consumptionL100Km',
+  ],
   // En la de 2021 figuran 157,5 kW y 299 km/h.
   'ducati-panigale-v4-sp-2022': ['powerKw', 'topSpeedKmh'],
   'harley-davidson-cross-bones-2012': ['powerKw'],
@@ -52,7 +62,6 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'honda-vf750c-magna-1990': ['powerKw'],
   'honda-xl600v-transalp-1990': ['engineLayout'],
   'honda-xl600v-transalp-1991': ['engineLayout'],
-  'hyosung-comet-2010': ['priceEur'],
   'indian-chief-2004': ['powerKw'],
   // Todas las generaciones tienen el asiento a 770 mm y un depósito de 16 litros.
   'honda-nsr250r-1990': ['seatHeightMm', 'tankL'],
@@ -61,6 +70,11 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'kawasaki-gpz400-1992': ['cooling'],
   // Es el mismo precio que en 2015 y 2016, sin impuestos.
   'kawasaki-klx250-2009': ['priceEur'],
+  // Según el año y el acabado, la misma moto figura con 62, 79 y 98 g/km.
+  'kawasaki-vn900-2007': ['co2GKm', 'consumptionL100Km'],
+  'kawasaki-vn900-classic-2016': ['co2GKm', 'consumptionL100Km'],
+  // La normal figura con 98 g/km y la ABS, con 117.
+  'kawasaki-z800-2012': ['co2GKm', 'consumptionL100Km'],
   // El dato procede de una sola moto, limitada a 25 kW.
   'kawasaki-zephyr-550-1990': ['topSpeedKmh'],
   'kawasaki-zxr400-1991': ['topSpeedKmh'],
@@ -70,6 +84,10 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // El dato procede de una sola moto. En las demás V7 III figuran 170 km/h.
   'moto-guzzi-v7-iii-stone-2017': ['topSpeedKmh'],
   'moto-morini-corsaro-1200-2005': ['priceEur'],
+  // Equivalen, sin impuestos, a 7290 y a 16.090 €. La X-Cape 1200 se anuncia nueva a 16.499:
+  // https://www.motoroccasion.nl/motoren/moto-morini-x-cape-1200-m1623717.html
+  'moto-morini-alltrhike-2026': ['priceEur'],
+  'moto-morini-x-cape-1200-2026': ['priceEur'],
   // En la de 2009 figuran 301 km/h.
   'mv-agusta-f4-rr-2007': ['topSpeedKmh'],
   'mv-agusta-f4-r-2013': ['topSpeedKmh'],
@@ -131,6 +149,9 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'yamaha-xv1600a-wild-star-2001': ['weightKg', 'dryWeightKg'],
   'yamaha-ybr250-2009': ['priceEur'],
   'yamaha-yz250-1991': ['powerKw'],
+  // La Wikipedia inglesa da una sola altura, de 856 mm, para todas las generaciones.
+  'yamaha-yzf-r1-1998': ['seatHeightMm'],
+  'yamaha-yzf-r1-2001': ['seatHeightMm'],
   'yamaha-yzf-r6-1999': ['topSpeedKmh'],
 };
 

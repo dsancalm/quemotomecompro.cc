@@ -10,8 +10,7 @@
   "specs": {
    "wheelbaseMm": 1290,
    "rangeKm": 134,
-   "topSpeedKmh": 70,
-   "priceEur": 4324
+   "topSpeedKmh": 70
   },
   "registrations": 311,
   "sources": [

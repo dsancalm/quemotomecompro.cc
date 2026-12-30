@@ -1,13 +1,56 @@
 import { type Bike, bikeSchema, type Specs } from '../src/catalog/schema.ts';
+import { canonicalBrand } from './names/brands.ts';
 import type { Observation } from './observations.ts';
 
 /**
- * De 2010 a 2016, Kawasaki declaró en Países Bajos unas motos con impuestos y otras
- * sin ellos. Por ejemplo, la Z800 figura a 9.148 y a 7.057 €. No se puede saber de qué
- * tipo es cada precio.
+ * Años en los que el precio que una marca declaró en Países Bajos no es fiable, porque unas motos
+ * figuran con impuestos y otras sin ellos y no se puede saber de qué tipo es cada precio. Por
+ * ejemplo, la Kawasaki Z800 figura a 9148 y a 7057 €.
+ *
+ * El precio de tarifa suma al neto un 21 % de IVA y el BPM, que en las motos es desde 2008 el 19,4 %
+ * menos 210 €: https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/motor-bpm-tarief-berekenen
+ * Los precios incompletos se reconocen porque solo son redondos al sumar lo que falta: la SYM ADX
+ * 300 figura en 2025 a 5093 € (5700 con el BPM) y en 2026 a 4209 (5699 con el IVA y el BPM).
  */
-const isMaybeNetPrice = ({ brand, year }: Observation) =>
-  /^KAWASAKI/i.test(brand) && year >= 2010 && year <= 2016;
+const UNRELIABLE_PRICES: Record<string, { from: number; to?: number }> = {
+  Benelli: { from: 2017 },
+  Beta: { from: 2014, to: 2018 },
+  Husaberg: { from: 2012 },
+  Hyosung: { from: 2010, to: 2016 },
+  Kawasaki: { from: 2010, to: 2016 },
+  Lambretta: { from: 2024 },
+  Mash: { from: 2020, to: 2021 },
+  Morbidelli: { from: 2025 },
+  'MV Agusta': { from: 2025 },
+  // Declara 4324 € para modelos de precios muy distintos.
+  NIU: { from: 2019 },
+  Peugeot: { from: 2014 },
+  Sherco: { from: 2014, to: 2020 },
+  SYM: { from: 2014 },
+  Voge: { from: 2026 },
+};
+const hasUnreliablePrice = ({ brand, year }: Observation) => {
+  const { from = Infinity, to = Infinity } =
+    UNRELIABLE_PRICES[canonicalBrand(brand) ?? ''] ?? {};
+  return year >= from && year <= to;
+};
+
+const VAT = 1.21;
+/** Margen para el redondeo. Una rebaja comercial no coincide con el IVA hasta el último euro. */
+const SAME_EUR = 2;
+
+/** Descarta el precio que equivale, sin el IVA, al que tenía la misma moto en un año anterior. */
+export const dropNetPrices = <T extends Observation>(rows: T[]): T[] =>
+  rows.map((row) => {
+    const { priceEur = 0, ...clean } = row;
+    const isNet = rows.some(
+      (other) =>
+        other.year < row.year &&
+        other.displacementCc === row.displacementCc &&
+        Math.abs((other.priceEur ?? 0) / VAT - priceEur) <= SAME_EUR,
+    );
+    return priceEur && isNet ? (clean as T) : row;
+  });
 
 /**
  * Una errata en miles de matriculaciones dividiría la generación en dos, por lo que se elimina
@@ -28,7 +71,7 @@ export function dropRowTypos(row: Observation): Observation {
     delete clean.wheelbaseMm;
   // El carnet A1 limita las motos de 125 a 11 kW. El valor 15 corresponde a los caballos.
   if (is125 && year >= 2013 && (row.powerKw ?? 0) > 11.5) delete clean.powerKw;
-  if (isMaybeNetPrice(row)) delete clean.priceEur;
+  if (hasUnreliablePrice(row)) delete clean.priceEur;
   if (row.electric) {
     // La masa homologada no incluye las baterías y la potencia es la continua.
     delete clean.weightKg;

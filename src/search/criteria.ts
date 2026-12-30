@@ -7,6 +7,7 @@ import {
   type NumericSpec,
   withRange,
 } from '~/catalog/specs';
+import { isOnSale } from './bikes';
 import { ESTIMATES } from './estimates';
 import { LICENCES, type Licence, licenceFor } from './licence';
 import { isOfBrands } from './names';
@@ -138,7 +139,11 @@ export const most = (
   weight: 0,
   metric: { spec, higherIsBetter: direction === 'max' },
   isExtreme: true,
-  score: ({ specs }) => (withRange(specs)[spec] === undefined ? undefined : 1),
+  score: (bike) =>
+    withRange(bike.specs)[spec] === undefined ||
+    (spec === 'priceEur' && !isOnSale(bike))
+      ? undefined
+      : 1,
   fact: factOf(spec),
 });
 
@@ -307,7 +312,7 @@ export const isMoped: Criterion = {
     ),
 };
 
-const canBeRestricted = ({ specs }: IndexedBike) =>
+export const canBeRestricted = ({ specs }: IndexedBike) =>
   specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
 
 /** Quien tiene el A2 no suele buscar una 125, aunque pueda llevarla. */

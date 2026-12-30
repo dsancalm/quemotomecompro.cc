@@ -36,6 +36,14 @@ describe('ficha', () => {
     ]);
   });
 
+  // La tabla y el comparador ya la calculaban, y la ficha la callaba.
+  it('da la autonomía que sale del depósito y el consumo', () => {
+    const specs = { tankL: 14, consumptionL100Km: 4 };
+    expect(
+      groupsOf({ ...bike, specs }).flatMap(({ rows }) => rows),
+    ).toContainEqual({ label: 'Autonomía', value: '350 km' });
+  });
+
   it('dice qué moto es aunque no conste el tipo', () => {
     expect(describeBike(bike)).toBe(
       'Naked de 689 cc, con 34.787 unidades matriculadas en España y Países Bajos.',

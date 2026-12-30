@@ -167,12 +167,12 @@ export const LISTS: List[] = [
   {
     slug: 'nuevas-baratas',
     group: 'Por gasto',
-    title: '300 cc o más por menos de 6000 €',
+    title: '300 cc o más por menos de 6500 €',
     about:
       'El precio es la tarifa de nueva en Países Bajos: sirve para comparar, no como oferta.',
     filters: {
       cilindrada: [300, undefined],
-      precio: [undefined, 6000],
+      precio: [undefined, 6500],
       anos: [2025, undefined],
     },
     weights: { precio: 50, ventas: 50 },

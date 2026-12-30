@@ -480,12 +480,6 @@
    "priceEur": 20947
   },
   "registrations": 439,
-  "photo": {
-   "file": "ktm-1290superadventurer.webp",
-   "author": "Cjp24",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure,_right_view.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

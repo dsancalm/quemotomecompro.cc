@@ -1,7 +1,7 @@
 import { fullName, yearRange } from '~/catalog/names';
 import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber, withRange } from '~/catalog/specs';
-import { demandFor, withEstimates } from './bikes';
+import { demandFor, isOnSale, withEstimates } from './bikes';
 import { winners } from './compare';
 import { type Criterion, factOf, popular } from './criteria';
 import type { Request } from './interpret';
@@ -95,9 +95,10 @@ function rank(
  * cuenta los dos.
  */
 function addPlaces(ranked: Ranked[], criteria: Criterion[]): void {
-  for (const { isExtreme, metric } of criteria) {
+  for (const { isExtreme, metric, score } of criteria) {
     if (!isExtreme || !metric) continue;
-    const figureOf = ({ bike }: Ranked) => withRange(bike.specs)[metric.spec];
+    const figureOf = ({ bike }: Ranked) =>
+      score(bike) && withRange(bike.specs)[metric.spec];
     const values = [...new Set(ranked.map(figureOf))]
       .filter((value) => value !== undefined)
       .sort((a, b) => (metric.higherIsBetter ? b - a : a - b));
@@ -306,12 +307,22 @@ function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
  */
 export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
   const bikes = cited.map(withEstimates);
-  const known = criteria.filter(({ metric, score }) =>
-    bikes.every(
-      (bike) => (metric ? bike.specs[metric.spec] : score(bike)) !== undefined,
-    ),
+  const outdated = bikes.every(isOnSale)
+    ? []
+    : criteria.filter(({ metric }) => metric?.spec === 'priceEur');
+  const known = criteria.filter(
+    (criterion) =>
+      !outdated.includes(criterion) &&
+      bikes.every(
+        (bike) =>
+          (criterion.metric
+            ? bike.specs[criterion.metric.spec]
+            : criterion.score(bike)) !== undefined,
+      ),
   );
-  const unknown = criteria.filter((criterion) => !known.includes(criterion));
+  const unknown = criteria.filter(
+    (criterion) => !known.includes(criterion) && !outdated.includes(criterion),
+  );
   const list = (items: Criterion[]) =>
     joinList(items.map(({ label }) => `«${label}»`));
   const nameOf = (bike: IndexedBike) =>
@@ -347,6 +358,10 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     );
     return `${nameOf(bike)}: ${[...misses, ...factsFor(bike, missed)].join('; ')}.`;
   });
+  if (outdated.length)
+    sentences.push(
+      `Para ${list(outdated)} no se puede elegir porque alguna ya no se vende nueva.`,
+    );
   if (unknown.length)
     sentences.push(
       `Para ${list(unknown)} no se puede elegir porque falta el dato de alguna.`,
@@ -417,8 +432,12 @@ const explainNothingUnderstood = ({ unsupported }: Request) =>
 
 /** La "más ligera" se determina solo entre las motos que tienen el dato. */
 const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
-  criteria.flatMap(({ isExtreme, label, score }) => {
+  criteria.flatMap(({ isExtreme, label, score, metric }) => {
     const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
+    if (isExtreme && count && metric?.spec === 'priceEur')
+      return count === ranked.length
+        ? `«${label}» no se puede decidir: ninguna sigue a la venta con su precio, y la tarifa de hace años no dice cuánto cuesta ahora.`
+        : `«${label}» se decide por la tarifa de nueva en Países Bajos, solo entre las motos que siguen a la venta y tienen el dato: ${formatNumber(ranked.length - count)} de ${formatNumber(ranked.length)}.`;
     return isExtreme && count
       ? `«${label}» se decide entre las motos que tienen el dato, que falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
       : [];

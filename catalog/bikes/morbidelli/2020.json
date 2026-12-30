@@ -15,8 +15,7 @@
    "wheelbaseMm": 1665,
    "co2GKm": 118,
    "consumptionL100Km": 5.1,
-   "topSpeedKmh": 198,
-   "priceEur": 10236
+   "topSpeedKmh": 198
   },
   "registrations": 280,
   "photo": {
@@ -54,8 +53,7 @@
    "wheelbaseMm": 1645,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 170,
-   "priceEur": 5276
+   "topSpeedKmh": 170
   },
   "registrations": 23,
   "sources": [
@@ -124,8 +122,7 @@
    "wheelbaseMm": 1375,
    "co2GKm": 95,
    "consumptionL100Km": 4.1,
-   "topSpeedKmh": 155,
-   "priceEur": 4877
+   "topSpeedKmh": 155
   },
   "registrations": 61,
   "sources": [
@@ -219,8 +216,7 @@
    "wheelbaseMm": 1420,
    "co2GKm": 47,
    "consumptionL100Km": 2,
-   "topSpeedKmh": 102,
-   "priceEur": 2570
+   "topSpeedKmh": 102
   },
   "registrations": 63,
   "sources": [
@@ -402,8 +398,7 @@
    "wheelbaseMm": 1581,
    "co2GKm": 109,
    "consumptionL100Km": 4.7,
-   "topSpeedKmh": 195,
-   "priceEur": 10263
+   "topSpeedKmh": 195
   },
   "registrations": 466,
   "photo": {
@@ -508,8 +503,7 @@
    "wheelbaseMm": 1400,
    "co2GKm": 98,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 155,
-   "priceEur": 3554
+   "topSpeedKmh": 155
   },
   "registrations": 146,
   "photo": {
@@ -547,8 +541,7 @@
    "wheelbaseMm": 1465,
    "co2GKm": 93,
    "consumptionL100Km": 4,
-   "topSpeedKmh": 160,
-   "priceEur": 5276
+   "topSpeedKmh": 160
   },
   "registrations": 280,
   "photo": {

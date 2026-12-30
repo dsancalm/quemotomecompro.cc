@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Observation } from './observations.ts';
-import { dropRowTypos, plausible } from './plausible.ts';
+import { dropNetPrices, dropRowTypos, plausible } from './plausible.ts';
 
 const row = (extra: Partial<Observation>): Observation => ({
   brand: 'KYMCO',
@@ -48,9 +48,48 @@ describe('dropRowTypos', () => {
     expect(priceOf({ brand: 'YAMAHA' })).toBe(7122);
   });
 
+  // La Voge DS625X costaba 8799 € y figura en 2026 a 5990, sin el IVA ni el BPM.
+  it.each([
+    ['VOGE', 2026, 2025],
+    ['SYM', 2025, 2013],
+    ['PEUGEOT MOTOCYCLES', 2018, 2013],
+  ])(
+    'no publica el precio de una %s de %d, que no se sabe si lleva impuestos',
+    (brand, year, reliable) => {
+      const priceOf = (y: number) =>
+        dropRowTypos(row({ brand, year: y, priceEur: 5990 })).priceEur;
+      expect(priceOf(year)).toBeUndefined();
+      expect(priceOf(reliable)).toBe(5990);
+    },
+  );
+
   it('no publica como kW los 15 CV de una 125 con límite A1', () => {
     const clean = dropRowTypos(row({ displacementCc: 125, powerKw: 15 }));
     expect(clean).not.toHaveProperty('powerKw');
+  });
+});
+
+describe('dropNetPrices', () => {
+  const pricesOf = (...prices: [number, number, number?][]) =>
+    dropNetPrices(
+      prices.map(([year, priceEur, displacementCc = 278]) =>
+        row({ year, priceEur, displacementCc }),
+      ),
+    ).map(({ priceEur }) => priceEur);
+
+  it('quita el precio de un año que es el de otro anterior sin el IVA', () => {
+    expect(pricesOf([2025, 5093], [2026, 4209])).toEqual([5093, undefined]);
+  });
+
+  it('conserva una rebaja, aunque se parezca al IVA', () => {
+    // La KTM 390 Adventure bajó de verdad de 7900 a 6599 €.
+    expect(pricesOf([2022, 7900], [2024, 6599])).toEqual([7900, 6599]);
+  });
+
+  it('no compara una moto con otra de distinta cilindrada', () => {
+    expect(pricesOf([2025, 5093, 278], [2026, 4209, 125])).toEqual([
+      5093, 4209,
+    ]);
   });
 });
 

@@ -8,7 +8,7 @@ import {
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
-import { withEstimates } from './bikes';
+import { isOnSale, withEstimates } from './bikes';
 import type { Criterion } from './criteria';
 import { licenceFor } from './licence';
 import { joinList } from './text';
@@ -262,6 +262,7 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
       (metric) =>
         // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
         !(metric.spec === 'dryWeightKg' && isWeighed) &&
+        !(metric.spec === 'priceEur' && !bikes.every(isOnSale)) &&
         winners(metric, bikes).includes(index),
     ).map(({ reason }) => reason);
     const text = joinList([...new Set(reasons)]);

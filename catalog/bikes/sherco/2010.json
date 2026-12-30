@@ -15,7 +15,7 @@
    "seatHeightMm": 950,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 75,
-   "priceEur": 9326
+   "priceEur": 9376
   },
   "registrations": 1033,
   "sources": [
@@ -116,7 +116,7 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 123,
-   "priceEur": 10104
+   "priceEur": 9200
   },
   "registrations": 66,
   "sources": [
@@ -149,7 +149,7 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 122,
-   "priceEur": 11599
+   "priceEur": 11750
   },
   "registrations": 1843,
   "sources": [
@@ -186,8 +186,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 84,
    "consumptionL100Km": 3.6,
-   "topSpeedKmh": 126,
-   "priceEur": 6974
+   "topSpeedKmh": 126
   },
   "registrations": 116,
   "sources": [
@@ -221,7 +220,7 @@
    "co2GKm": 83,
    "consumptionL100Km": 3.6,
    "topSpeedKmh": 124,
-   "priceEur": 11215
+   "priceEur": 11340
   },
   "registrations": 631,
   "sources": [
@@ -257,8 +256,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 88,
    "consumptionL100Km": 3.8,
-   "topSpeedKmh": 116,
-   "priceEur": 7180
+   "topSpeedKmh": 116
   },
   "registrations": 17,
   "sources": [
@@ -290,7 +288,7 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 116,
-   "priceEur": 10980
+   "priceEur": 12763
   },
   "registrations": 129,
   "sources": [
@@ -322,7 +320,7 @@
    "co2GKm": 92,
    "consumptionL100Km": 4,
    "topSpeedKmh": 118,
-   "priceEur": 11980
+   "priceEur": 12725
   },
   "registrations": 46,
   "sources": [
@@ -375,8 +373,7 @@
    "wheelbaseMm": 1480,
    "co2GKm": 88,
    "consumptionL100Km": 3.8,
-   "topSpeedKmh": 124,
-   "priceEur": 5847
+   "topSpeedKmh": 124
   },
   "registrations": 49,
   "sources": [
@@ -431,8 +428,7 @@
    "weightKg": 128,
    "wheelbaseMm": 1480,
    "co2GKm": 95,
-   "consumptionL100Km": 4.1,
-   "priceEur": 6592
+   "consumptionL100Km": 4.1
   },
   "registrations": 292,
   "sources": [
@@ -487,8 +483,7 @@
    "weightKg": 78,
    "wheelbaseMm": 1325,
    "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "priceEur": 5864
+   "consumptionL100Km": 3
   },
   "registrations": 63,
   "sources": [

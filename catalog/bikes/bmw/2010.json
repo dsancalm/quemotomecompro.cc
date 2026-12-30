@@ -1362,12 +1362,6 @@
    "priceEur": 24154
   },
   "registrations": 7915,
-  "photo": {
-   "file": "bmw-r1200gsadventure.webp",
-   "author": "Thesupermat",
-   "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

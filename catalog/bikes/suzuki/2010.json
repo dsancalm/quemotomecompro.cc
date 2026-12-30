@@ -19,12 +19,6 @@
    "priceEur": 2199
   },
   "registrations": 5096,
-  "photo": {
-   "file": "suzuki-address110.webp",
-   "author": "Aprilia rs125r",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_Address_110_20160704.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
