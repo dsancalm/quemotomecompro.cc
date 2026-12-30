@@ -453,12 +453,16 @@ it('una búsqueda empieza por la que mejor encaja, no por la más matriculada', 
 
 it('una comparación escrita en el buscador lleva al comparador', async () => {
   const replace = vi.spyOn(location, 'replace').mockReturnValue();
+  const referrer = vi
+    .spyOn(document, 'referrer', 'get')
+    .mockReturnValue(`${location.origin}/motos/`);
   await open('?q=modelo 1 vs modelo 2');
   await vi.waitFor(() =>
     expect(replace).toHaveBeenCalledWith(
       '/comparar/?q=modelo%201%20vs%20modelo%202',
     ),
   );
+  referrer.mockRestore();
   replace.mockRestore();
 });
 

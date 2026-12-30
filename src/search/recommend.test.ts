@@ -314,15 +314,32 @@ describe('recomendar', () => {
       'scooter 125 para carnet de coche desde hace un año',
     );
     expect(criteria).toContain(
-      'Carnet de coche con menos de 3 años: solo ciclomotores',
+      'Carnet de coche con menos de 3 años: solo ciclomotores y triciclos',
     );
     expect(summary[0]).toBe(
-      'Con el B desde hace menos de tres años todavía no puedes llevar una 125, solo ciclomotores.',
+      'Con el B desde hace menos de tres años todavía no puedes llevar una moto de 125, solo ciclomotores y vehículos homologados como triciclo. Hasta los 21 años, el triciclo no puede pasar de 15 kW.',
     );
     // A quien aún no puede usar el B no se le dice que le vale.
     expect(candidates.flatMap(({ facts }) => facts)).not.toContain(
       'carnet A1 o B',
     );
+  });
+
+  // El B permite llevar triciclos desde el primer día (artículo 4.2 del Reglamento General de
+  // Conductores), pero el catálogo no guarda si la moto está homologada como tal.
+  it('con el B de hace un año, una de tres ruedas ni se descarta ni se da por buena', () => {
+    const trike = like('Piaggio', 'MP3 300', {
+      id: 'piaggio-mp3-300-2019',
+      category: 'scooter',
+    });
+    const big = like('Honda', 'SH300', { category: 'scooter' });
+    const { total, candidates } = recommend(
+      'scooter, saque el carnet de coche hace un año',
+      [big, trike],
+    );
+    expect(total).toBe(0);
+    expect(candidates[0]?.bike.model).toBe('MP3 300');
+    expect(candidates[0]?.misses[0]).toMatch(/^Sin dato: Carnet de coche/);
   });
 
   it('entre barata y potente, una ficha sin el dato no gana a una que cumple a medias', () => {

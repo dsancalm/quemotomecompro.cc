@@ -269,7 +269,7 @@ export const ridableWith = (
   score: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) {
-      // Los triciclos no se rigen por esos límites.
+      // Los triciclos no se rigen por esos límites. Con el B se pueden llevar desde el primer día.
       if (isTrike(bike)) return undefined;
       if (exceeds(bike.specs, licence)) return 0;
       // Aunque falte la potencia, ninguna scooter de 50 supera los 11 kW del A1.

@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
+import { isFromSite } from '~/arrival';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import BikeCard from '~/components/BikeCard';
@@ -129,7 +130,7 @@ export default function Explorer({
         const result = answer(query, catalog);
         if (result.kind === 'comparison')
           location.replace(
-            `${baseUrl}comparar/?q=${encodeURIComponent(query)}`,
+            `${baseUrl}comparar/?q=${encodeURIComponent(query)}${isFromSite(baseUrl) ? '' : '&origen=enlace'}`,
           );
         else setFound({ ...result, query });
       },

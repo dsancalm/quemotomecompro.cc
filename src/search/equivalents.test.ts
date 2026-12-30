@@ -810,7 +810,7 @@ describe('lo que se pide no se lee al revés', () => {
     ],
     [
       'carnet de coche desde el año pasado',
-      ['Carnet de coche con menos de 3 años: solo ciclomotores'],
+      ['Carnet de coche con menos de 3 años: solo ciclomotores y triciclos'],
     ],
     [
       'trail a2, la honda 500 me queda pequeña',

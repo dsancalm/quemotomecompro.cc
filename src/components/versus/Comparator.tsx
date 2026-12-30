@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { isFromSite } from '~/arrival';
 import { MAX_COMPARED, versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
 import { fullName, named, yearRange } from '~/catalog/names';
@@ -119,11 +120,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
         const next = (found?.bikes ?? []).map(parkedFrom);
         const ids = next.map(({ id }) => id);
         // Un enlace de fuera no modifica la barra, pero desde la propia web se espera poder seguir.
-        if (
-          shown ||
-          (ids.length > 1 &&
-            document.referrer.startsWith(location.origin + baseUrl))
-        )
+        if (shown || (ids.length > 1 && isFromSite(baseUrl)))
           follow(shown ?? ids, next);
         shown = ids;
       }

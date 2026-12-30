@@ -188,6 +188,37 @@ for (const [old, now] of [
     await expect(page).toHaveURL(now);
   });
 
+// Las motos de un enlace compartido no las ha elegido quien lo abre, aunque la portada o el catálogo
+// lo reenvíen al comparador.
+for (const link of [
+  './?q=z900%20vs%20cb650r&id=kawasaki-z900-2017&id=honda-cb650r-2019',
+  './?q=z900%20vs%20cb650r',
+  './catalogo/?q=z900%20vs%20cb650r',
+  './comparar/?id=kawasaki-z900-2017&id=honda-cb650r-2019',
+])
+  test(`el enlace ${link} no llena la barra de comparar`, async ({ page }) => {
+    await page.goto(link);
+    const compared = page.locator('.versus .card h3 a');
+    await expect(compared).toHaveCount(2);
+    await page.reload();
+    await expect(compared).toHaveCount(2);
+    expect(
+      await page.evaluate(() => localStorage.getItem('garage')),
+    ).toBeNull();
+  });
+
+test('una comparación escrita en la web sí llena la barra', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await page.locator('#query').fill('z900 vs cb650r');
+  await page.locator('#query').press('Enter');
+  await expect(page.locator('.versus .card h3 a')).toHaveCount(2);
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('garage')))
+    .toContain('kawasaki-z900');
+});
+
 // Solo con el texto saldría la MT-09 de 2021.
 test('un enlace antiguo abre la misma generación que se guardó', async ({
   page,

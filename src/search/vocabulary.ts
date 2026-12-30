@@ -83,8 +83,8 @@ export const LICENCE_RULES: Rule[] = [
     [
       ridableWith(
         'AM',
-        'Carnet de coche con menos de 3 años: solo ciclomotores',
-        'Con el B desde hace menos de tres años todavía no puedes llevar una 125, solo ciclomotores.',
+        'Carnet de coche con menos de 3 años: solo ciclomotores y triciclos',
+        'Con el B desde hace menos de tres años todavía no puedes llevar una moto de 125, solo ciclomotores y vehículos homologados como triciclo. Hasta los 21 años, el triciclo no puede pasar de 15 kW.',
       ),
     ],
   ],
