@@ -26,7 +26,7 @@ import Credit from '~/components/Credit';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
-import { licenceFor } from '~/search/licence';
+import { isTrike, licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
   // Una moto eléctrica no se compara con las de gasolina.
@@ -122,7 +122,7 @@ const price = formatSpec('priceEur', bike.specs);
               ))}
             </ul>
           ) : (
-            <p class="only">{version}</p>
+            <p class="only">{yearRange(bike)}</p>
           )
         }
         <p class="summary">{describeBike(bike)}</p>
@@ -186,7 +186,9 @@ const price = formatSpec('priceEur', bike.specs);
           {
             licence
               ? 'Se calcula con los datos de esta ficha. Compruébalo en los papeles de la moto que vayas a comprar.'
-              : 'Faltan datos para calcularlo. Consúltalo en los papeles de la moto que vayas a comprar.'
+              : isTrike(bike)
+                ? 'Tiene tres ruedas y el carnet depende de cómo esté homologada. Consúltalo en los papeles de la moto que vayas a comprar.'
+                : 'Faltan datos para calcularlo. Consúltalo en los papeles de la moto que vayas a comprar.'
           }
           {licence === 'A' && ' No se tiene en cuenta si está limitada.'}
           {licence === 'A1' && ' En España también vale el carnet B con tres años de antigüedad.'}
@@ -372,6 +374,10 @@ const price = formatSpec('priceEur', bike.specs);
     gap: 0 1.25rem;
     margin-block: 1.25rem 1.5rem;
 
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
     > div {
       padding-block: 0.75rem;
       border-top: 1px solid var(--color-border);
@@ -424,10 +430,14 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .papers {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    gap: 3rem clamp(2rem, 4vw, 4rem);
+    columns: 3 21rem;
+    column-gap: clamp(2rem, 4vw, 4rem);
     padding-top: clamp(2.5rem, 5vw, 4rem);
+
+    section {
+      padding-bottom: 3rem;
+      break-inside: avoid;
+    }
 
     h2 {
       padding-bottom: 0.625rem;
@@ -470,6 +480,12 @@ const price = formatSpec('priceEur', bike.specs);
 
   .rivals {
     padding-top: clamp(3.5rem, 7vw, 6rem);
+
+    @media (min-width: 64rem) {
+      .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
 
     > p {
       margin-block: 0.5rem 1.5rem;

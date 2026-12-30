@@ -237,15 +237,16 @@ export function recommend(
   // Cuando se cita un nombre, el orden de coincidencia ya es el adecuado.
   if (criteria.length || !named) ranked.sort(byFit);
   const distinct = named ? ranked : onePerModel(ranked);
-  const total = distinct.filter(({ distance }) => !distance).length;
-  const isEnough = total >= ENOUGH;
+  const fits = distinct.filter(({ distance }) => !distance).length;
+  const isEnough = fits >= ENOUGH;
   const tolerated = isEnough ? 0 : Math.max(1, distinct[0]?.distance ?? 0);
   const chosen = distinct
     .filter(({ distance }) => distance <= tolerated)
-    .slice(0, isEnough ? undefined : total ? ENOUGH : SUMMARIZED);
+    .slice(0, isEnough ? undefined : fits ? ENOUGH : SUMMARIZED);
   // Primero va una generación de cada modelo. Las demás que también cumplen van detrás de ellas.
   const isShown = new Set(distinct);
   const others = ranked.filter((item) => !item.distance && !isShown.has(item));
+  const total = fits + others.length;
   const explain = ({ bike, misses }: Ranked) => ({
     bike,
     facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
@@ -256,9 +257,9 @@ export function recommend(
     criteria: labels,
     total,
     candidates: [
-      ...chosen.slice(0, total),
+      ...chosen.slice(0, fits),
       ...others,
-      ...chosen.slice(total),
+      ...chosen.slice(fits),
     ].map(explain),
     summary: summarize(
       request,
@@ -523,7 +524,6 @@ function summarize(
     request.unsupported,
     request.refused,
   ].some(({ length }) => length);
-  const noun = named ? 'moto' : 'modelo';
   // Las preferencias no descartan motos. Indicar que todas las "cumplen" no sería correcto.
   const wishes = criteria.filter(({ required, weight, isExtreme }) =>
     Boolean(!required && (weight || isExtreme)),
@@ -536,7 +536,7 @@ function summarize(
         : 'los criterios que se han entendido';
     summary.push(
       total
-        ? `${formatNumber(total)} ${total === 1 ? `${noun} cumple` : `${noun}s cumplen`} ${met}.`
+        ? `${formatNumber(total)} ${total === 1 ? 'moto cumple' : 'motos cumplen'} ${met}.`
         : 'Con los datos disponibles, ninguna moto cumple todo lo que pides. Estas son las que más se acercan.',
     );
     if (total && uncertain)

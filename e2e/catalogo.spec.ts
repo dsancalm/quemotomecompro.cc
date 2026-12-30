@@ -90,6 +90,64 @@ test('Atrás deshace el último filtro', async ({ page }) => {
   await expect(total(page)).toHaveText(both ?? '');
 });
 
+test('en el móvil, Atrás cierra los filtros y conserva lo elegido', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador los filtros no se abren.');
+  await page.goto('./');
+  await page.goto('./catalogo/');
+  const all = await total(page).textContent();
+  const panel = await filters(page, isMobile);
+  await page.goBack();
+  await expect(panel).toBeHidden();
+  await expect(page).toHaveURL(/catalogo\/$/);
+
+  // Desde el medio de la lista, varios filtros seguidos cuentan como un solo paso.
+  await page.evaluate(() => scrollTo(0, 3000));
+  await filters(page, isMobile);
+  await panel.getByRole('checkbox', { name: /^Naked/ }).check();
+  await panel.getByRole('checkbox', { name: /^A2/ }).check();
+  await page.goBack();
+  await expect(panel).toBeHidden();
+  await expect(page).toHaveURL(/\?tipo=naked&carnet=A2$/);
+  await expect(total(page)).toBeInViewport();
+  await page.goBack();
+  await expect(total(page)).toHaveText(all ?? '');
+
+  // Cerrarlo sin cambiar nada no añade un paso.
+  await filters(page, isMobile);
+  await panel.getByRole('button', { name: 'Cerrar los filtros' }).click();
+  await expect(panel).toBeHidden();
+  await expect
+    .poll(() => page.evaluate(() => history.state?.shown))
+    .toBeDefined();
+  await page.goBack();
+  await expect(page.locator('.hero')).toBeVisible();
+});
+
+test('en el móvil, los filtros y el orden siguen a mano al bajar', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador los filtros están al lado.');
+  await page.goto('./catalogo/');
+  await ready(page);
+  await page.evaluate(() => scrollTo(0, 5000));
+  await expect(page.getByRole('button', { name: 'Filtros' })).toBeInViewport({
+    ratio: 1,
+  });
+  await expect(page.getByRole('combobox')).toBeInViewport({ ratio: 1 });
+});
+
+test('la tabla enseña la columna que la ordena', async ({ page }) => {
+  await page.goto('./catalogo/?vista=tabla&orden=autonomia');
+  await ready(page);
+  await expect(page.locator('.listing [aria-sort]')).toBeInViewport({
+    ratio: 1,
+  });
+});
+
 test('Atrás y Adelante conservan las motos cargadas', async ({ page }) => {
   await page.goto('./catalogo/?tipo=naked,sport');
   await ready(page);

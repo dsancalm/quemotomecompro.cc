@@ -28,6 +28,6 @@ export const shortcuts = [
   { path: 'carnet=A2', text: 'Para el carnet A2' },
   { path: 'carnet=A1', text: 'Para el A1 o el B' },
   { path: 'energia=electric', text: 'Eléctricas' },
-  { path: 'asiento=-780', text: 'Asiento a menos de 780 mm' },
+  { path: 'asiento=-780', text: 'Asiento a 780 mm o menos' },
   { path: 'anos=2025-', text: 'A la venta desde 2025' },
 ];

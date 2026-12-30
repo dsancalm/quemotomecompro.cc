@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import type { Filters } from './filters';
 import { leadingFigure, readView, writeView } from './view';
 
 const preset = { tipo: ['naked'] };
@@ -38,4 +39,19 @@ it('cada tarjeta empieza por la cifra que decide el orden', () => {
     'seatHeightMm',
   );
   expect(leadingFigure('mejores', { ventas: 100 })).toBeUndefined();
+});
+
+// Quien filtra por precio quiere ver el precio, que las tarjetas no enseñan si no se pide.
+it('al filtrar por un dato, las tarjetas empiezan por él', () => {
+  const potent: Filters = { potencia: [80, undefined] };
+  const cheap: Filters = { ...potent, precio: [undefined, 6000] };
+  const lead = (filters: Filters, preset?: Filters) =>
+    leadingFigure('mejores', { peso: 100 }, filters, preset);
+  expect(lead(cheap)).toBe('priceEur');
+  expect(lead(cheap, potent)).toBe('priceEur');
+  // Los filtros con los que empieza una lista no cambian su cifra.
+  expect(lead(potent, { potencia: [80, undefined] })).toBe('weightKg');
+  // Los años no son una cifra de la tarjeta.
+  expect(lead({ anos: [2020, undefined] })).toBe('weightKg');
+  expect(leadingFigure('consumo', {}, cheap)).toBe('consumptionL100Km');
 });

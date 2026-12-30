@@ -44,7 +44,7 @@ const lists = FEATURED.map((slug) => {
             );
           })}
         </ol>
-        <p>y {formatNumber(total - best.length)} más <ArrowRight size={16} aria-hidden="true" /></p>
+        <a href={`${base}listas/${slug}/`} class="go">Ver las {formatNumber(total)} motos <ArrowRight size={18} aria-hidden="true" /></a>
       </li>
     ))
   }
@@ -90,6 +90,8 @@ const lists = FEATURED.map((slug) => {
         padding 0.3s var(--ease-out);
 
       &::before {
+        flex: none;
+        width: 0.75rem;
         color: var(--color-muted-foreground);
         content: counter(place);
       }
@@ -110,12 +112,7 @@ const lists = FEATURED.map((slug) => {
     }
   }
 
-  p {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding-top: 0.625rem;
+  .go {
     border-top: 1px solid var(--color-border);
-    color: var(--color-muted-foreground);
   }
 </style>

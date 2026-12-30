@@ -43,12 +43,18 @@ const barsPath = (bars: number[]) =>
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
     margin-top: 1.5rem;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
   }
 
+  /* Las filas son comunes, para que todos los histogramas empiecen a la misma altura. */
   div {
     display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
     grid-template-columns: 1fr auto;
-    align-content: start;
     gap: 0 1rem;
   }
 

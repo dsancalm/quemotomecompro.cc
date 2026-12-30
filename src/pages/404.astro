@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
 
 <Base title="Página no encontrada" description="Esta página no existe.">
   <section class="lost">
-    <div class="words">
+    <div class="words wrap">
       <h1>Aquí no hay ninguna moto</h1>
       <p>
         La página no existe. Es posible que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL;
   }
 
   .words {
-    padding: clamp(1.5rem, 6vh, 4rem) var(--gutter) 1rem;
+    padding-block: clamp(1.5rem, 6vh, 4rem) 1rem;
 
     h1 {
       font-size: clamp(2.5rem, 6vw, 5rem);
@@ -52,5 +52,14 @@ const base = import.meta.env.BASE_URL;
     flex: 1;
     min-height: 16rem;
     aspect-ratio: auto;
+  }
+
+  /* Sin un alto fijo, la fila mide lo que el dibujo y este se corta. */
+  .shot {
+    grid-template-rows: minmax(0, 1fr);
+
+    img {
+      height: 100%;
+    }
   }
 </style>

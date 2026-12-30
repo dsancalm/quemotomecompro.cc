@@ -26,7 +26,7 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
 ---
 
 <Base
-  title={`${list.title}: las mejores motos`}
+  title={list.group === 'Récords' ? list.title : `${list.title}: las mejores motos`}
   description={`${list.about} Las 12 mejores y todas las demás, con filtros.`}
 >
   <Pending slot="head" />
@@ -38,7 +38,7 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
   </header>
   <Listing preset={list.filters} weights={list.weights} />
   <nav class="wrap others" aria-label="Otras listas">
-    <h2>Más listas {list.group.toLowerCase()}</h2>
+    <h2>Más listas {list.group === 'Récords' ? 'de récords' : list.group.toLowerCase()}</h2>
     <ul class="jump">
       {others.map(({ slug, title }) => <li><a href={`${base}listas/${slug}/`}>{title}</a></li>)}
     </ul>

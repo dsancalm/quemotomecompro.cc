@@ -37,6 +37,7 @@
     aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--plate, color-mix(in oklab, var(--tone) 14%, #f1f3f5));
+    transition: scale 0.35s var(--ease-spring);
 
     &::before {
       position: absolute;
@@ -129,6 +130,10 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+
+    &:has(h3 a:active) .tile {
+      scale: 0.98;
+    }
 
     @media (hover: hover) {
       &:has(h3 a:hover) {
@@ -318,6 +323,10 @@
           color: var(--color-background);
           scale: 1.15;
         }
+      }
+
+      &:active::before {
+        scale: 0.85;
       }
     }
 

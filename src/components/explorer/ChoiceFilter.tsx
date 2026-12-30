@@ -31,18 +31,19 @@ export default function ChoiceFilter({
   const [text, setText] = useState('');
   const [isWhole, setIsWhole] = useState(false);
   const { label, name: nameOf, values } = choiceOf(name);
+  // El orden no cambia mientras se ven, para que la opción que se marca no salte de sitio.
+  const [first] = useState(counts);
   const known = [...new Set([...Object.keys(counts), ...chosen])];
   const options = values
     ? values.filter((value) => known.includes(value))
-    : known.sort((a, b) => (counts[b] ?? 0) - (counts[a] ?? 0));
+    : known.sort((a, b) => (first[b] ?? 0) - (first[a] ?? 0));
   const isLong = options.length > SHORT || Boolean(text) || isWhole;
   const asked = plain(text);
   const shown =
     !isLong || isWhole || asked
       ? options.filter((value) => plain(nameOf(value)).includes(asked))
-      : [...new Set([...chosen, ...options])].slice(
-          0,
-          Math.max(SHOWN, chosen.length),
+      : options.filter(
+          (value, index) => index < SHOWN || chosen.includes(value),
         );
 
   return (

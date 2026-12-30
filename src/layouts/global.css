@@ -224,6 +224,26 @@
     }
   }
 
+  /* Enlace que lleva a una lista de motos. */
+  .go {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--color-primary);
+    font-weight: 700;
+
+    svg {
+      transition: translate 0.35s var(--ease-spring);
+    }
+
+    @media (hover: hover) {
+      &:hover svg {
+        translate: 0.375rem;
+      }
+    }
+  }
+
   /*
    * Al pulsar o pasar el ratón, el color entra desde la izquierda y la flecha avanza.
    */
@@ -241,6 +261,7 @@
     overflow: hidden;
     background: var(--color-primary);
     color: var(--color-primary-foreground);
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.2;
     text-align: center;

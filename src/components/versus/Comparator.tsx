@@ -126,7 +126,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   return (
     <div className="comparator">
       <p role="status" className="sr-only">
-        {bikes.length > 1 && `Comparativa de ${joinNames(bikes)}`}
+        {bikes.length > 1 && `Comparativa: ${joinNames(bikes)}`}
       </p>
       {failed && (
         <div className="wrap">

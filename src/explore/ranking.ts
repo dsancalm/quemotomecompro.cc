@@ -25,6 +25,15 @@ function sharesOf(values: (number | undefined)[]) {
   return (value: number) => (places.get(value) ?? 0) / last;
 }
 
+/**
+ * Parte de las matriculaciones de la más vendida, de 0 a 1. Por puestos, una moto con 30.000
+ * unidades puntuaría casi igual que otra con 2.000. La raíz evita que solo cuenten las primeras.
+ */
+function salesOf(values: (number | undefined)[]) {
+  const top = Math.max(1, ...values.map((value) => value ?? 0));
+  return (value: number) => Math.sqrt(value / top);
+}
+
 /** Una moto por modelo al principio y, detrás, las demás generaciones en el mismo orden. */
 function spreadModels(bikes: IndexedBike[]) {
   const seen = new Set<string>();
@@ -46,7 +55,9 @@ export function rankByWeights(bikes: IndexedBike[], weights: Weights) {
   const parts = (
     Object.entries(weights) as [RangeKey | 'ventas', number][]
   ).map(([key, weight]) => {
-    const shareOf = sharesOf(bikes.map((bike) => figureFor(key, bike)));
+    const shareOf = (key === 'ventas' ? salesOf : sharesOf)(
+      bikes.map((bike) => figureFor(key, bike)),
+    );
     const isHigh =
       (key === 'ventas' || Boolean(rangeOf(key).isDescending)) === weight > 0;
     return (bike: IndexedBike) => {

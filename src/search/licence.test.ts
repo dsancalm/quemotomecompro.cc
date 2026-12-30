@@ -34,6 +34,22 @@ describe('licenceFor', () => {
     expect(licence({ ...bike, weightKg: 150 })).toBe('A');
   });
 
+  // La KTM 390 Duke de 2013 se vende para el A2 y con los datos redondeados sale 0,213 kW/kg.
+  it('no la descarta para el A2 si supera el límite por el redondeo', () => {
+    expect(
+      licence({ displacementCc: 373, powerKw: 32, weightKg: 150 }),
+    ).toBeUndefined();
+  });
+
+  it('no calcula el carnet de las que pueden ser triciclos', () => {
+    const specs = { displacementCc: 530, powerKw: 32.5, weightKg: 280 };
+    const bike = { brand: 'X', model: 'X', yearFrom: 2022, yearTo: 2026 };
+    const of = (id: string) =>
+      licenceFor({ ...bike, id, fuel: 'gasoline', specs });
+    expect(of('piaggio-mp3-530-2022')).toBeUndefined();
+    expect(of('yamaha-tmax-530-2022')).toBe('A2');
+  });
+
   it('no lo deduce si falta el dato que decide', () => {
     expect(licence({ displacementCc: 125 })).toBeUndefined();
     expect(licence({ displacementCc: 125, powerKw: 11 })).toBeUndefined();

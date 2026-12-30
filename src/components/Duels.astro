@@ -19,7 +19,7 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     {
       duels.map((pair) => (
         <li>
-          <a href={versusUrl(base, pair.map(({ id }) => id))} class="go"><span class="sr-only">Comparar la {pair.map(fullName).join(' y la ')}</span></a>
+          <a href={versusUrl(base, pair.map(({ id }) => id))} class="cover"><span class="sr-only">Comparar la {pair.map(fullName).join(' y la ')}</span></a>
           {pair.map((bike) => (
             <div class="side">
               <div class="card"><BikeShot {bike} baseUrl={base} /><Credit {bike} /></div>
@@ -45,7 +45,7 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
 
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, 30%)), 1fr));
     gap: 2.25rem 1.5rem;
   }
 
@@ -56,7 +56,7 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     gap: 2px;
   }
 
-  .go {
+  .cover {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -99,8 +99,12 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
       color 0.25s;
   }
 
+  li:has(.cover:active) :global(.tile) {
+    scale: 0.98;
+  }
+
   @media (hover: hover) {
-    li:has(.go:hover) {
+    li:has(.cover:hover) {
       :global(.tile::before) {
         clip-path: circle(125% at 50% 92%);
       }

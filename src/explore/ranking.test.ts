@@ -28,6 +28,18 @@ it('en peso gana la más ligera y en potencia, la más potente', () => {
   expect(ids(rankByWeights(bikes, { potencia: 100 }))[0]).toBe('pesada-2020');
 });
 
+// Por puestos, la Z900 con 30.000 unidades quedaba detrás de motos más potentes que apenas se ven.
+it('en ventas cuenta la cantidad y no solo el puesto', () => {
+  const bikes = [
+    bike('superventas', { powerKw: 92 }, { registrations: 30_000 }),
+    bike('rara', { powerKw: 154 }, { registrations: 500 }),
+    bike('normal', { powerKw: 70 }, { registrations: 400 }),
+  ];
+  expect(ids(rankByWeights(bikes, { ventas: 60, potencia: 40 }))[0]).toBe(
+    'superventas-2020',
+  );
+});
+
 // La lista «Para gente alta» premia el asiento alto, al revés que las demás.
 it('un peso negativo premia lo contrario', () => {
   const bikes = [

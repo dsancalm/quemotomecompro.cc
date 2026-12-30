@@ -3,10 +3,22 @@ import type { IndexedBike } from '~/catalog/schema';
 export const LICENCES = ['AM', 'A1', 'A2', 'A'] as const;
 export type Licence = (typeof LICENCES)[number];
 
+const TRIKES =
+  /^(can-am-(ryker|spyder|canyon)|gilera-fuoco|harley-davidson-(freewheeler|tri-glide|road-glide-3)|peugeot-metropolis|piaggio-mp3|quadro-qv3|yamaha-tricity-300)-/;
+
+/**
+ * Motos de tres ruedas que pueden estar homologadas como triciclo. El catálogo no guarda ese dato.
+ * La Niken y las Tricity pequeñas no se incluyen, porque se homologan como motocicletas.
+ */
+export const isTrike = ({ id }: Pick<IndexedBike, 'id'>) => TRIKES.test(id);
+
 /**
  * Carnet mínimo en España. Devuelve `undefined` si falta el dato que lo determina.
  */
-export function licenceFor({ specs, fuel }: IndexedBike): Licence | undefined {
+export function licenceFor(bike: IndexedBike): Licence | undefined {
+  // Los triciclos no se rigen por los límites de las motos.
+  if (isTrike(bike)) return undefined;
+  const { specs, fuel } = bike;
   const { displacementCc, powerKw, topSpeedKmh, weightKg, dryWeightKg } = specs;
   if (powerKw !== undefined && powerKw > 35) return 'A';
   const isSmall =
@@ -23,6 +35,9 @@ export function licenceFor({ specs, fuel }: IndexedBike): Licence | undefined {
   const ratio = powerKw / (weightKg ?? dryWeightKg ?? 0);
   if (weightKg === undefined && ratio > 0.1 && (ratio > 0.2 || powerKw <= 11))
     return undefined;
+  // La potencia y el peso están redondeados. Las motos que se fabrican para el A2, como la primera
+  // KTM 390 Duke, superan el límite por muy poco con esas cifras.
+  if (ratio > 0.2 && ratio <= 0.22) return undefined;
   if (ratio > 0.2) return 'A';
   if (powerKw > 11 || ratio > 0.1) return 'A2';
   if (fuel === 'electric') return 'A1';

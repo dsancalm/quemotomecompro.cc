@@ -53,5 +53,20 @@ const base = import.meta.env.BASE_URL;
     h2 {
       margin-bottom: 1.25rem;
     }
+
+    /* Columnas que reparten cada grupo en filas completas. */
+    @media (min-width: 64rem) {
+      .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        &:has(> :nth-child(5):last-child) {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        &:has(> :is(:nth-child(3), :nth-child(6)):last-child) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    }
   }
 </style>

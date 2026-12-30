@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import { figureOf } from '~/bike/figures';
 import { pictureOf } from '~/catalog/drawings';
 import { fullName, yearRange } from '~/catalog/names';
@@ -25,12 +26,29 @@ const SHORT: Partial<Record<RangeKey, string>> = {
 
 /** Las mismas motos con todas sus cifras en columnas. Al pulsar un título se ordenan por él. */
 export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
+  const box = useRef<HTMLElement>(null);
+  // En el móvil, la columna que ordena la tabla puede quedar fuera.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cambia de columna con el orden.
+  useEffect(() => {
+    const active = box.current?.querySelector<HTMLElement>('[aria-sort]');
+    if (box.current && active)
+      box.current.scrollLeft =
+        active.offsetLeft - (box.current.clientWidth - active.offsetWidth) / 2;
+  }, [order]);
   return (
-    <section className="listing" aria-label="Tabla de motos" tabIndex={-1}>
+    <section
+      className="listing"
+      aria-label="Tabla de motos"
+      tabIndex={-1}
+      ref={box}
+    >
       <table>
         <thead>
           <tr>
             <th scope="col">Moto</th>
+            <th scope="col">
+              <span className="sr-only">Comparar</span>
+            </th>
             <th scope="col">Carnet</th>
             {COLUMNS.map((key) => {
               const { label, unit, isDescending } = rangeOf(key);
@@ -60,9 +78,6 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                 </th>
               );
             })}
-            <th scope="col">
-              <span className="sr-only">Comparar</span>
-            </th>
           </tr>
         </thead>
         <tbody>
@@ -82,6 +97,9 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                     </span>
                   </a>
                 </th>
+                <td>
+                  <CompareButton bike={bike} name={fullName(bike)} />
+                </td>
                 <td>{licenceFor(bike)}</td>
                 {COLUMNS.map((key) => (
                   <td key={key} data-active={order === key || undefined}>
@@ -93,9 +111,6 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                     )}
                   </td>
                 ))}
-                <td>
-                  <CompareButton bike={bike} name={fullName(bike)} />
-                </td>
               </tr>
             );
           })}

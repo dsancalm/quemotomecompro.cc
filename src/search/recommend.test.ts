@@ -531,7 +531,7 @@ describe('recomendar', () => {
       const { candidates, summary } = recommend(query, catalog);
       expect(candidates[0]?.bike.model).toBe(model);
       expect(summary.join(' ')).toContain(
-        `en 3 de 3 (se estima por ${basis}). En esos casos, el orden es orientativo`,
+        `en 3 de las 3 primeras (se estima por ${basis}). En esos casos, el orden es orientativo`,
       );
       expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
     },

@@ -16,7 +16,7 @@ const base = import.meta.env.BASE_URL;
   <Pending slot="head" />
   <header class="page-head wrap">
     <h1>Comparar motos</h1>
-    <p>Hasta {MAX_COMPARED} a la vez, con todos sus datos y un resumen de cuál encaja mejor con cada cosa.</p>
+    <p>Hasta {MAX_COMPARED} a la vez, con todos sus datos y un resumen de cuál conviene según lo que busques.</p>
   </header>
   <noscript><p class="wrap">El comparador necesita JavaScript.</p></noscript>
   <Comparator client:load baseUrl={base} indexUrl={`${base}indice.json?v=${catalogVersion}`}>

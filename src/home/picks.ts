@@ -34,7 +34,7 @@ export const DUELS: [string, string][] = [
   ['yamaha-mt-07-2014', 'kawasaki-z650-2017'],
   ['yamaha-tenere-700-2019', 'honda-xl750-transalp-2023'],
   ['honda-forza-350-2021', 'yamaha-xmax-300-2017'],
-  ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1992'],
+  ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1996'],
   ['piaggio-liberty-125-2016', 'sym-symphony-sr-125-2021'],
   ['ducati-monster-900-1993', 'suzuki-sv650-1999'],
 ];

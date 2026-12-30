@@ -10,6 +10,7 @@ import SpreadChart from '~/components/stats/SpreadChart.astro';
 import { type RangeKey, rangeOf } from '~/explore/filters';
 import { sortBy } from '~/explore/ranking';
 import Base from '~/layouts/Base.astro';
+import { isTrike } from '~/search/licence';
 import { crossCount, medianByYear, spreadByType, topBrands } from '~/stats/stats';
 
 const base = import.meta.env.BASE_URL;
@@ -46,9 +47,11 @@ const RECORDS: { key: RangeKey; title: string }[] = [
   { key: 'autonomia', title: 'La que más autonomía tiene' },
 ];
 const records = RECORDS.map((record) => {
-  const bike = sortBy(indexed, record.key)[0] as IndexedBike;
   const { of, unit } = rangeOf(record.key);
-  return { ...record, bike, value: formatNumber(of(bike) ?? 0), unit };
+  // Una moto de tres ruedas no compite en asiento bajo con las que hay que sujetar con los pies.
+  const [bike, ...others] = sortBy(indexed, record.key).filter((one) => !isTrike(one)) as [IndexedBike];
+  const ties = others.filter((other) => of(other) === of(bike)).length;
+  return { ...record, bike, ties, value: formatNumber(of(bike) ?? 0), unit };
 });
 const first = power[0];
 const last = power.at(-1);
@@ -62,7 +65,7 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
 >
   <header class="page-head wrap">
     <h1>Las motos en cifras</h1>
-    <p>Calculado con las {formatNumber(indexed.length)} fichas del catálogo. Cada gráfico lleva a las motos que hay detrás.</p>
+    <p>Calculado con las {formatNumber(indexed.length)} fichas del catálogo.</p>
   </header>
 
   <section class="wrap chapter">
@@ -150,12 +153,13 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
     <h2>Los récords del catálogo</h2>
     <ul class="cards records">
       {
-        records.map(({ title, bike, value, unit, key }) => (
+        records.map(({ title, bike, ties, value, unit, key }) => (
           <li class="card">
             <BikeShot {bike} baseUrl={base} />
             <p class="figure"><b>{value}</b> {unit}</p>
             <h3><a href={`${base}motos/${bike.id}/`}><span>{title}</span> {fullName(bike)}</a></h3>
             <Credit {bike} />
+            {ties > 0 && <p class="years">Empata con {ties === 1 ? 'otra' : `otras ${ties}`}</p>}
             <p class="years"><a href={`${base}catalogo/?orden=${key}`} class="link">Ver el catálogo por {rangeOf(key).label.toLowerCase()}</a></p>
           </li>
         ))
@@ -198,8 +202,6 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
   }
 
   .tabs {
-    max-width: 64rem;
-
     fieldset {
       display: flex;
       flex-wrap: wrap;
@@ -223,7 +225,12 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
       border-bottom: 3px solid var(--color-border);
       transition:
         border-color 0.25s,
-        color 0.2s;
+        color 0.2s,
+        scale 0.35s var(--ease-spring);
+    }
+
+    label:active > span {
+      scale: 0.96;
     }
 
     :checked + span {
@@ -313,6 +320,10 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
           outline: 2px solid var(--color-foreground);
         }
       }
+
+      &:active {
+        scale: 0.97;
+      }
     }
 
     [data-level="1"] {
@@ -335,10 +346,6 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
   }
 
   .brands {
-    ol {
-      max-width: 64rem;
-    }
-
     a {
       display: grid;
       grid-template-columns: 9.5rem minmax(0, 1fr) 5rem;

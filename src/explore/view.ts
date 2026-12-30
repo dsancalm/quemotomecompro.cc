@@ -59,12 +59,23 @@ export const FIGURES = {
 const figureOf = (key: string): FigureSpec | undefined =>
   (FIGURES as Record<string, FigureSpec>)[key];
 
-/** Cifra que decide el orden de la lista y que cada tarjeta muestra la primera. */
+/** Cifra por la que se ordena o se filtra la lista, que cada tarjeta muestra la primera. */
 export function leadingFigure(
   order: Order,
   weights: Weights,
+  filters: Filters = {},
+  preset: Filters = {},
 ): FigureSpec | undefined {
   if (order !== 'mejores') return figureOf(order);
+  // Los filtros propios de la lista no cuentan, porque ya tiene su cifra. Si hay varios se elige el
+  // último, porque los primeros se ven siempre en la tarjeta.
+  const asked = RANGE_KEYS.findLast(
+    (key) =>
+      figureOf(key) &&
+      filters[key] &&
+      String(filters[key]) !== String(preset[key]),
+  );
+  if (asked) return figureOf(asked);
   const [heaviest] = Object.entries(weights)
     .filter(([key]) => figureOf(key))
     .sort(([, a], [, b]) => Math.abs(b) - Math.abs(a));

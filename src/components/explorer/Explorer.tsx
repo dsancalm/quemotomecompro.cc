@@ -2,6 +2,7 @@ import { LayoutGrid, SlidersHorizontal, Table2, X } from 'lucide-react';
 import {
   type ReactNode,
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -23,6 +24,7 @@ import {
   type Filters,
   type Order,
   RANGE_KEYS,
+  type RangeKey,
   rangeOf,
   readFilters,
   select,
@@ -46,6 +48,12 @@ const NONE: Filters = {};
 const VIEWS = [
   { name: 'Fotos', isTable: false, Icon: LayoutGrid },
   { name: 'Tabla', isTable: true, Icon: Table2 },
+];
+
+/** Datos con una aclaración, y cómo se reconocen en una búsqueda escrita. */
+const EXPLAINED: [RangeKey, RegExp][] = [
+  ['precio', /precio|barata|cara$/i],
+  ['autonomia', /autonomía/i],
 ];
 
 /** Ancho a partir del cual los filtros caben al lado de la lista. */
@@ -91,6 +99,8 @@ export default function Explorer({
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [found, setFound] = useState<Found>();
   const [failed, setFailed] = useState<'catalog' | 'search'>();
+  // Búsqueda que había en la dirección al abrir el panel de filtros. Sin ella, está cerrado.
+  const [opened, setOpened] = useState<string>();
   const top = useRef<HTMLDivElement>(null);
   const { query, filters, order, isTable } = view;
 
@@ -100,17 +110,33 @@ export default function Explorer({
   };
 
   // La dirección manda: al abrir la página, al volver atrás y al avanzar.
+  const read = () => {
+    setView(readView(location.search, preset));
+    setShown(history.state?.shown ?? PAGE);
+  };
+  const travel = useEffectEvent(() => {
+    if (opened === undefined) return read();
+    // Con el panel abierto, Atrás lo cierra y conserva los filtros elegidos.
+    setOpened(undefined);
+    if (written === opened) return;
+    push(written);
+    // El navegador vuelve a la altura que tenía la lista anterior.
+    requestAnimationFrame(showStart);
+  });
   // biome-ignore lint/correctness/useExhaustiveDependencies: solo depende de la página.
   useLayoutEffect(() => {
-    const read = () => {
-      setView(readView(location.search, preset));
-      setShown(history.state?.shown ?? PAGE);
-    };
     read();
     load();
-    addEventListener('popstate', read);
-    return () => removeEventListener('popstate', read);
+    addEventListener('popstate', travel);
+    return () => removeEventListener('popstate', travel);
   }, []);
+
+  // El buscador de la cabecera enseña la búsqueda, para poder retocarla.
+  useEffect(() => {
+    const field = document.querySelector<HTMLInputElement>('#buscar');
+    // Así no se borra lo que ya se esté escribiendo.
+    if (field) field.defaultValue = query;
+  }, [query]);
 
   useEffect(() => {
     if (!catalog || !query) return;
@@ -156,8 +182,7 @@ export default function Explorer({
   const notes = new Map(
     answered?.candidates.map((candidate) => [candidate.bike, candidate]),
   );
-  const first =
-    query && order === 'mejores' ? undefined : leadingFigure(order, weights);
+  const first = leadingFigure(order, query ? {} : weights, filters, preset);
   const active = listActive(filters);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
@@ -178,17 +203,37 @@ export default function Explorer({
     return () => removeEventListener('pagehide', save);
   }, [shown]);
 
-  const go = (change: Partial<View>) => {
-    const next = { ...view, ...change };
-    history.replaceState({ ...history.state, shown, scrollY }, '');
-    history.pushState(null, '', location.pathname + writeView(next, preset));
-    setView(next);
-    setShown(PAGE);
-    // Si la lista empieza más arriba, sus primeras motos no se verían.
+  const written = writeView(view, preset);
+  /** Si la lista empieza más arriba, sus primeras motos no se verían. */
+  const showStart = () => {
     if ((top.current?.getBoundingClientRect().top ?? 0) < 0)
       top.current?.scrollIntoView();
   };
+  const push = (search: string) =>
+    history.pushState(null, '', location.pathname + search);
+  const leave = () =>
+    history.replaceState({ ...history.state, shown, scrollY }, '');
+  const go = (change: Partial<View>) => {
+    const next = { ...view, ...change };
+    const search = writeView(next, preset);
+    if (opened === undefined) {
+      leave();
+      push(search);
+    } else history.replaceState(null, '', location.pathname + search);
+    setView(next);
+    setShown(PAGE);
+    showStart();
+  };
   const filter = (next: Filters) => go({ filters: next });
+  // El panel ocupa un paso del historial, para que Atrás lo cierre. Al cerrarlo de otra forma, ese
+  // paso se queda si se ha filtrado, y Atrás lo deshace. Si no, se retira.
+  const toggle = (isOpen: boolean) => {
+    if (isOpen) {
+      leave();
+      push(written);
+    } else if (written === opened) history.back();
+    setOpened(isOpen ? written : undefined);
+  };
   const showMore = () => {
     // Se guarda al momento, porque Atrás y Adelante no avisan antes de cambiar de dirección.
     history.replaceState({ shown: shown + PAGE }, '');
@@ -345,12 +390,15 @@ export default function Explorer({
               </>
             )}
           </p>
-          <Sheet>
+          <Sheet open={opened !== undefined} onOpenChange={toggle}>
             <SheetTrigger className="btn btn-quiet open-filters">
               <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
               {active.length > 0 && <b className="count">{active.length}</b>}
             </SheetTrigger>
-            <SheetContent side="left" className="filter-sheet">
+            <SheetContent
+              side="left"
+              className="filter-sheet data-[side=left]:w-[min(100vw,25rem)] data-[side=left]:sm:max-w-none"
+            >
               <header>
                 <SheetTitle>Filtros</SheetTitle>
                 <SheetClose aria-label="Cerrar los filtros">
@@ -452,6 +500,17 @@ export default function Explorer({
             falta alguno de los datos que se piden.
           </p>
         )}
+        {list &&
+          EXPLAINED.map(
+            ([key, pattern]) =>
+              (filters[key] ||
+                order === key ||
+                answered?.criteria.some((one) => pattern.test(one))) && (
+                <p key={key} className="unknown">
+                  <b>{rangeOf(key).label}.</b> {rangeOf(key).note}
+                </p>
+              ),
+          )}
         <div className="results">{results}</div>
         {list && total !== undefined && total > BEST && (
           <div className="more">

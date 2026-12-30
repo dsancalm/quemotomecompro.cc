@@ -144,6 +144,17 @@ it('escribir un límite filtra, y escrito al revés se entiende igual', async ()
   expect(location.search).toBe('?potencia=60-100');
 });
 
+// El teclado del móvil no tiene tabulador, y sin esto no pasaba nada al pulsar «Intro».
+it('Intro aplica el límite escrito', async () => {
+  await ready(await open());
+  const field = screen.getByRole('textbox', { name: 'Potencia: desde' });
+  act(() => field.focus());
+  fireEvent.change(field, { target: { value: '70' } });
+  expect(location.search).toBe('');
+  fireEvent.keyDown(field, { key: 'Enter' });
+  expect(location.search).toBe('?potencia=70-');
+});
+
 // Antes, el tope del control se tomaba como si alguien lo hubiera escrito.
 it('un límite escrito fuera del control filtra tal cual', async () => {
   await ready(await open());
@@ -332,6 +343,87 @@ it('entre muchas marcas se puede buscar sin tildes', async () => {
   expect(screen.queryAllByRole('checkbox', { name: /^Marca/ })).toHaveLength(
     59,
   );
+});
+
+// Si la lista se reordena al marcar, la siguiente pulsación cae en otra opción.
+it('las opciones no cambian de sitio al marcarlas ni al filtrar', async () => {
+  // Cada marca tiene menos motos que la anterior y, salvo la primera, más deportivas.
+  const many = Array.from({ length: 15 }, (_, brand) =>
+    Array.from({ length: 16 - brand }, (_, index) => ({
+      ...(catalog[0] as IndexedBike),
+      id: `${brand}-${index}`,
+      brand: `Marca ${brand}`,
+      category: brand === 14 || (brand && index < brand) ? 'sport' : 'naked',
+    })),
+  ).flat() as IndexedBike[];
+  vi.stubGlobal('fetch', async () => Response.json(toColumns(many)));
+  const { bikes, facets } = select(many, {});
+  const { container } = render(
+    <View
+      baseUrl="/"
+      indexUrl="/c.json"
+      initial={{ bikes: bikes.slice(0, 24), total: bikes.length, facets }}
+    />,
+  );
+  await ready(container);
+  const brands = () =>
+    screen
+      .getAllByRole('checkbox', { name: /^Marca/ })
+      .map((box) =>
+        box.closest('label')?.querySelector(':scope > span:last-of-type'),
+      )
+      .map((name) => name?.textContent);
+  const mark = (name: string) =>
+    fireEvent.click(screen.getByText(name, { selector: 'label *' }));
+  const before = brands();
+  expect(before).toHaveLength(8);
+  mark('Marca 5');
+  expect(location.search).toBe('?marca=Marca%205');
+  expect(brands()).toEqual(before);
+  // Con otro tipo cambian los recuentos, pero no el orden.
+  mark('Deportiva');
+  expect(brands().slice(0, 7)).toEqual(before.slice(1));
+  // Una elegida que no cabe entre las primeras se enseña detrás.
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar en marca' }), {
+    target: { value: 'marca 14' },
+  });
+  mark('Marca 14');
+  fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar en marca' }), {
+    target: { value: '' },
+  });
+  expect(brands().at(-1)).toBe('Marca 14');
+});
+
+// Es una tarifa de Países Bajos: sin decirlo, parecería el precio de aquí.
+it.each(['?precio=-6000', '?orden=precio', '?q=la mas barata'])(
+  'con %s se explica de dónde sale el precio',
+  async (search) => {
+    await ready(await open(search));
+    expect(
+      await screen.findByText(/Tarifa en Países Bajos/, {
+        selector: '.unknown',
+      }),
+    ).toBeTruthy();
+  },
+);
+
+it('sin pedir el precio no se explica', async () => {
+  const container = await open('?tipo=naked');
+  await ready(container);
+  expect(container.querySelector('.found .unknown')).toBeNull();
+});
+
+it('la búsqueda queda escrita en el buscador hasta que se quita', async () => {
+  const field = document.createElement('input');
+  field.id = 'buscar';
+  document.body.append(field);
+  await ready(await open('?q=naked'));
+  expect(field.value).toBe('naked');
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Quitar «naked»' }),
+  );
+  expect(field.value).toBe('');
+  field.remove();
 });
 
 it('al volver de una ficha recupera las motos que se veían y su altura', async () => {

@@ -139,6 +139,10 @@ export default function RangeFilter({
                 aria-label={`${label}: ${side.toLowerCase()}`}
                 aria-roledescription={undefined}
                 placeholder={write(index ? max : min)}
+                onKeyDown={({ key, currentTarget }) => {
+                  // Al salir del campo se aplica el límite y se cierra el teclado del móvil.
+                  if (key === 'Enter') currentTarget.blur();
+                }}
               />
               {unit && <span aria-hidden="true">{unit}</span>}
             </NumberFieldGroup>
