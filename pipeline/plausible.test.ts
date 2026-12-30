@@ -63,7 +63,7 @@ describe('dropRowTypos', () => {
     },
   );
 
-  // La R 1150 R de 2004 figura a 1784 €, y ese año decidía el precio de la moto.
+  // La R 1150 R de 2004 figura a 1784 €. Si no se quita, ese sería el precio de la ficha.
   it('quita el precio que no puede ser el de una moto de esa cilindrada', () => {
     const priceOf = (priceEur: number) =>
       dropRowTypos(row({ displacementCc: 1130, priceEur })).priceEur;
@@ -94,7 +94,7 @@ describe('dropNetPrices', () => {
     expect(pricesOf([2022, 7900], [2024, 6599])).toEqual([7900, 6599]);
   });
 
-  it('conserva un precio al que años después sigue otro un 21 % más alto', () => {
+  it('conserva un precio aunque años después suba un 21 %', () => {
     expect(pricesOf([2020, 5000], [2024, 6050])).toEqual([5000, 6050]);
   });
 

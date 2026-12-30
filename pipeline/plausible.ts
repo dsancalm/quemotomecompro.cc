@@ -24,7 +24,7 @@ const UNRELIABLE_PRICES: Record<string, { from: number; to?: number }> = {
   Mash: { from: 2020, to: 2021 },
   Morbidelli: { from: 2025 },
   'MV Agusta': { from: 2025 },
-  // Declara 4324 € para modelos de precios muy distintos.
+  // La marca declara 4324 € para modelos de precios muy distintos.
   NIU: { from: 2019 },
   Peugeot: { from: 2014 },
   Sherco: { from: 2014, to: 2020 },

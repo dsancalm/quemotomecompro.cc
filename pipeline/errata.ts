@@ -19,7 +19,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Casi todas las matriculaciones son de la versión francesa, limitada a 106 CV, mientras que el
   // nombre indica 160.
   'benelli-tnt-1130-r-160-2010': ['powerKw'],
-  // Sin el BPM. Con él, el precio es de 54.299 €.
+  // El precio no incluye el BPM. Con él es de 54.299 €.
   'bimota-tera-2025': ['priceEur'],
   'bmw-f-800-gs-2008': ['seatHeightMm'],
   'bmw-hp4-2012': ['cooling'],
@@ -55,7 +55,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'harley-davidson-cross-bones-2012': ['powerKw'],
   // En toda la familia figuran entre 175 y 180 km/h.
   'harley-davidson-road-glide-2019': ['topSpeedKmh'],
-  // En 2015 y 2016 se mezclan nuevas e importadas usadas, de 8429 a 45.999 €.
+  // En 2015 y 2016 se mezclan motos nuevas y motos usadas importadas, de 8429 a 45.999 €.
   'harley-davidson-road-glide-2013': ['priceEur'],
   'harley-davidson-street-750-2014': ['seatHeightMm'],
   'honda-crf450r-2002': ['seatHeightMm'],
@@ -69,14 +69,15 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'indian-chief-2004': ['powerKw'],
   // Todas las generaciones tienen el asiento a 770 mm y un depósito de 16 litros.
   'honda-nsr250r-1990': ['seatHeightMm', 'tankL'],
-  // En 2026 baja de 6999 a 4721 €, que no es una tarifa redonda ni con impuestos ni sin ellos.
+  // En 2026 el precio baja de 6999 a 4721 €, que no es una tarifa redonda ni con impuestos ni sin
+  // ellos.
   'italjet-dragster-200-2021': ['priceEur'],
   // La GPz400 se refrigeraba por aire y la GPZ400R, por agua. El registro no indica de cuál se
   // trata.
   'kawasaki-gpz400-1992': ['cooling'],
   // Es el mismo precio que en 2015 y 2016, sin impuestos.
   'kawasaki-klx250-2009': ['priceEur'],
-  // Hasta 2018 declaraba 200 CV y desde 2019, 231:
+  // La marca declaraba 200 CV hasta 2018 y declara 231 desde 2019:
   // https://es.motor1.com/news/261934/kawasaki-h2-2019-231cv/
   'kawasaki-ninja-h2-2019': ['powerKw'],
   // Según el año y el acabado, la misma moto figura con 62, 79 y 98 g/km.
@@ -96,16 +97,17 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'ktm-1290-super-adventure-2015': ['tankL'],
   // El precio procede de una sola moto importada y supera al de la DTX 350.
   'kymco-dtx-125-2022': ['priceEur'],
-  // En 2026 bajan de 6999 a 5199 € y de 13.999 a 9999, mientras que las demás Kymco apenas cambian.
-  // Ese precio no aparece en ningún anuncio.
+  // En 2026 los precios bajan de 6999 a 5199 € y de 13.999 a 9999, mientras que los de las demás
+  // Kymco apenas cambian. Esos precios no aparecen en ningún anuncio.
   'kymco-dtx-350-2022': ['priceEur'],
   'kymco-ak-550-2023': ['priceEur'],
-  // En 2006 pasa de 8720 a 11.529 €, casi lo que costaba la Breva 1100.
+  // En 2006 el precio pasa de 8720 a 11.529 €, casi lo que costaba la Breva 1100.
   'moto-guzzi-breva-750-2003': ['priceEur'],
   // El dato procede de una sola moto. En las demás V7 III figuran 170 km/h.
   'moto-guzzi-v7-iii-stone-2017': ['topSpeedKmh'],
   'moto-morini-corsaro-1200-2005': ['priceEur'],
-  // Equivalen, sin impuestos, a 7290 y a 16.090 €. La X-Cape 1200 se anuncia nueva a 16.499:
+  // Los precios no incluyen los impuestos. Con ellos son de 7290 y 16.090 €. La X-Cape 1200 se
+  // anuncia nueva a 16.499:
   // https://www.motoroccasion.nl/motoren/moto-morini-x-cape-1200-m1623717.html
   'moto-morini-alltrhike-2026': ['priceEur'],
   'moto-morini-x-cape-1200-2026': ['priceEur'],
@@ -116,7 +118,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // En la de 2009 figuran 301 km/h.
   'mv-agusta-f4-rr-2007': ['topSpeedKmh'],
   'mv-agusta-f4-r-2013': ['topSpeedKmh'],
-  // En 2021 baja de 24.188 a 19.500 € y en 2022 vuelve a 24.557.
+  // En 2021 el precio baja de 24.188 a 19.500 € y en 2022 vuelve a 24.557.
   'mv-agusta-turismo-veloce-lusso-2015': ['priceEur'],
   'norton-commander-1988': ['tankL'],
   'piaggio-zip-1995-70cc': ['powerKw'],
@@ -170,7 +172,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Afecta a las dos TMAX 500, porque la correa llegó en 2012.
   'yamaha-tmax-500-2001': ['finalDrive'],
   'yamaha-tmax-500-2004': ['finalDrive'],
-  // Desde 2027 heredaría estos datos de la ficha de Wikipedia de la Tracer 9 de 2021.
+  // Desde 2027, la moto heredaría estos datos de la ficha de Wikipedia de la Tracer 9 de 2021.
   'yamaha-tracer-9-gt-2025': ['seatHeightMm', 'tankL', 'torqueNm'],
   // El propio artículo indica que lleva correa.
   'yamaha-vity-125-2014': ['finalDrive'],

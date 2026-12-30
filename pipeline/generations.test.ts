@@ -137,7 +137,8 @@ describe('toGenerations', () => {
     expect(toGenerations(bigger, 'enduro')).toHaveLength(2);
   });
 
-  // La MT-07 costaba 6600 € en 2014 y 8898 en 2026, y su ficha enseñaba 7599.
+  // La MT-07 costaba 6600 € en 2014 y 8898 en 2026. Con todos los años, el resultado es 7599, que
+  // no es el precio actual.
   it('enseña el precio, el CO2 y la velocidad de los dos últimos años en que constan', () => {
     const rows = [2014, 2015, 2016, 2017].map((year) =>
       row(year, { priceEur: 6600, co2GKm: 139, topSpeedKmh: 195 }),
@@ -153,7 +154,7 @@ describe('toGenerations', () => {
     expect(bike?.measures).toMatchObject(recent);
   });
 
-  // De la Road King, que cuesta 28.850 €, constan al final dos a 13.830.
+  // La Road King cuesta 28.850 €, pero en los últimos años constan dos unidades a 13.830.
   it('no toma por precio actual el de unas pocas motos sueltas', () => {
     const [bike] = toGenerations([
       row(2017, { priceEur: 27200 }),
