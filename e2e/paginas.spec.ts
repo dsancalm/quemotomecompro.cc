@@ -359,3 +359,25 @@ test('en una tableta apaisada, el nombre de la web se lee entero', async ({
     .evaluate((name) => name.scrollWidth - name.clientWidth);
   expect(cut).toBe(0);
 });
+
+// Al compartir casi cualquier página se enseñaba el cartel del README, con otro diseño.
+test('la web anuncia su mapa y una imagen para compartir que existe', async ({
+  page,
+  request,
+}) => {
+  const robots = await (await request.get('./robots.txt')).text();
+  const map = robots.match(/^Sitemap: (.+)$/m)?.[1];
+  expect(map).toBeTruthy();
+  const local = (url: string) => new URL(url).pathname;
+  expect((await request.get(local(`${map}`))).ok()).toBe(true);
+  await page.goto('./listas/mas-potentes/');
+  await expect(page).toHaveTitle(/motos/);
+  const meta = (name: string) =>
+    page.locator(`meta[property="og:image${name}"]`).getAttribute('content');
+  const image = await request.get(local(`${await meta('')}`));
+  expect(image.headers()['content-type']).toBe('image/jpeg');
+  expect([await meta(':width'), await meta(':height')]).toEqual([
+    '1200',
+    '630',
+  ]);
+});

@@ -26,7 +26,7 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
 ---
 
 <Base
-  title={list.group === 'Récords' ? list.title : `${list.title}: las mejores motos`}
+  title={`${list.title}: ${list.group === 'Récords' ? 'ranking de motos' : 'las mejores motos'}`}
   description={`${list.about} Las 12 mejores y todas las demás, con filtros.`}
 >
   <Pending slot="head" />

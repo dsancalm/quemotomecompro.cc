@@ -264,7 +264,7 @@ export const LISTS: List[] = [
   {
     slug: 'novedades',
     group: 'Por época',
-    title: 'Novedades: a la venta desde 2024',
+    title: 'Novedades desde 2024',
     about:
       'Todas las que se han vendido desde 2024, empezando por las más nuevas.',
     filters: { anos: [2024, undefined], cilindrada: [300, undefined] },

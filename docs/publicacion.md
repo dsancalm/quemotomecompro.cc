@@ -27,3 +27,7 @@ La web se compila con su dirección definitiva y se despliega mediante los sigui
 SITE_URL=https://quemotomecompro.cc/ npm run build
 npx wrangler deploy
 ```
+
+## Buscadores
+
+La web genera `sitemap.xml` y un `robots.txt` que lo anuncia. Los buscadores solo leen `robots.txt` en la raíz de un dominio, por lo que solo sirve con uno propio. En GitHub Pages, la web está en una subcarpeta y el mapa se da de alta a mano, por ejemplo en Google Search Console.
