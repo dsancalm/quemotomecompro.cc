@@ -308,6 +308,10 @@ it('avisa de las que no tienen el dato que se pide', async () => {
 it('sin resultados, ofrece quitar el filtro que los devuelve', async () => {
   await ready(await open('?tipo=naked&velocidad=200-'));
   expect(screen.getByText('Ninguna moto cumple todo')).toBeTruthy();
+  // No es que ninguna corra tanto: es que no se sabe.
+  expect(
+    screen.getByText('A otras 20 les falta el dato de velocidad máxima.'),
+  ).toBeTruthy();
   // Quitar el tipo no serviría de nada, porque ninguna tiene velocidad.
   expect(screen.queryByRole('button', { name: /Quitar «Naked»/ })).toBeNull();
   fireEvent.click(
@@ -375,8 +379,9 @@ it('una búsqueda escrita usa el buscador y se combina con los filtros', async (
 
 it('una búsqueda empieza por la que mejor encaja, no por la más matriculada', async () => {
   await ready(await open('?q=la mas potente'));
-  await screen.findByText(/^La que mejor encaja/);
-  expect(cards()[0]?.textContent).toBe('Honda Modelo 59');
+  await vi.waitFor(() =>
+    expect(cards()[0]?.textContent).toBe('Honda Modelo 59'),
+  );
 });
 
 it('una comparación escrita en el buscador lleva al comparador', async () => {
@@ -416,21 +421,20 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
   await vi.waitFor(() => expect(cards()).toHaveLength(48));
 });
 
-// Las 12 primeras ya se ven debajo, así que estas frases solo se leen en voz alta. Se reconocen por su
-// principio: si cambia en `recommend.ts`, hay que cambiarlo también en el explorador.
-it('las frases que repiten el recuento o las primeras motos no se ven', async () => {
-  await ready(await open('?q=naked'));
-  for (const start of [
-    '20 motos cumplen todo lo que pides.',
-    /^La que mejor encaja/,
-    /^Después, /,
-  ])
-    expect((await screen.findByText(start)).className).toBe('sr-only');
-  cleanup();
-  await ready(await open('?q=naked que gaste poco'));
-  expect(
-    (await screen.findByText('20 motos cumplen los requisitos.')).className,
-  ).toBe('sr-only');
+// Con filtros o con otro orden no serían ciertas, y un lector de pantalla las leería igual. Se reconocen
+// por su principio: si cambia en `recommend.ts`, hay que cambiarlo también en el explorador.
+it('las frases que repiten el recuento o las primeras motos no se escriben', async () => {
+  for (const [search, rest] of [
+    ['naked', ''],
+    ['naked que gaste poco', 'Falta'],
+  ] as const) {
+    const container = await open(`?q=${search}&marca=Honda`);
+    await vi.waitFor(() => expect(total()).toBe('10 motos'));
+    const said = container.querySelector('.summary')?.textContent;
+    expect(said).toContain(rest);
+    expect(said).not.toMatch(/motos cumplen|La que mejor encaja|Después/);
+    cleanup();
+  }
 });
 
 // Arriba se cuentan también las que solo se acercan, y parecía que todas servían.
@@ -467,9 +471,8 @@ it('mientras se busca, ya se ve dónde irá la respuesta', async () => {
   const container = await open('?q=naked');
   const place = container.querySelector('.summary');
   expect(place?.textContent).toBe('Buscando las que mejor encajan…');
-  await screen.findByText(/^La que mejor encaja/);
+  await vi.waitFor(() => expect(place?.textContent).not.toContain('Buscando'));
   expect(container.querySelector('.summary')).toBe(place);
-  expect(place?.textContent).not.toContain('Buscando');
 });
 
 it('en pantallas estrechas, los filtros se abren en un panel', async () => {

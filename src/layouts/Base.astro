@@ -226,6 +226,8 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         const menu = document.querySelector<HTMLElement>(':is(.panel, .drawer):popover-open');
         const to = target as HTMLButtonElement;
         if (menu && !menu.contains(to) && to.popoverTargetElement !== menu && to.matches(':focus-visible')) menu.hidePopover();
+        // El navegador no desplaza una fila si lo que recibe el foco ya asoma por el borde.
+        if (to.matches(':is(.versions, .chips, .listing) :focus-visible')) to.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       });
       document.querySelector('#buscador')?.addEventListener('toggle', (event) => {
         if ((event as ToggleEvent).newState === 'open') field?.focus();

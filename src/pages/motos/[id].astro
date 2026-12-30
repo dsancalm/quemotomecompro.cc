@@ -275,11 +275,6 @@ const others = {
   const current = list?.querySelector<HTMLElement>('[aria-current]');
   if (list && current)
     list.scrollLeft += current.getBoundingClientRect().left - list.getBoundingClientRect().left - Number.parseFloat(getComputedStyle(list).scrollPaddingLeft);
-  // El navegador no desplaza la fila si el enlace que recibe el foco ya asoma por el borde.
-  list?.addEventListener('focusin', ({ target }) => {
-    const link = target as HTMLElement;
-    if (link.matches(':focus-visible')) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  });
 </script>
 
 <style>
@@ -518,11 +513,11 @@ const others = {
     }
   }
 
-  .lead > :global(.compare[aria-pressed="true"]) {
+  .lead > :global(.compare[data-added]) {
     background: var(--color-foreground);
   }
 
-  .lead > :global(.compare[aria-pressed="false"] span.added) {
+  .lead > :global(.compare:not([data-added]) span.added) {
     display: none;
   }
 

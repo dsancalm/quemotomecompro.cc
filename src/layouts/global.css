@@ -452,7 +452,7 @@
       scale: 0.9;
     }
 
-    &[aria-pressed="true"] {
+    &[data-added] {
       background: var(--color-primary);
       color: var(--color-primary-foreground);
 

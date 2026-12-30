@@ -189,3 +189,18 @@ test('cada botón de comparar dice de qué generación es', async ({ page }) => 
   expect(names.length).toBeGreaterThan(1);
   expect(new Set(names).size).toBe(names.length);
 });
+
+// Con una celda menos arriba, un lector de pantalla daba las cifras de una moto a la de al lado.
+test('la fila de los títulos tiene tantas celdas como las demás', async ({
+  page,
+}) => {
+  await page.goto('./comparar/?q=z900 vs cb650r');
+  await expect(page.getByRole('columnheader')).toHaveCount(2);
+  for (const row of await page.getByRole('row').all())
+    await expect(
+      row
+        .getByRole('columnheader')
+        .or(row.getByRole('rowheader'))
+        .or(row.getByRole('cell')),
+    ).toHaveCount(3);
+});

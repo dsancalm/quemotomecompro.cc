@@ -6,6 +6,7 @@ import {
   NumberFieldInput,
 } from '~/components/reui/number-field';
 import {
+  inOrder,
   type Limits,
   type RangeKey,
   rangeOf,
@@ -46,15 +47,12 @@ export default function RangeFilter({
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
-  const commit = ([least, most]: Limits) => {
+  const commit = (next: Limits) => {
     setKeyed(undefined);
     typed.current = undefined;
-    // Si se escriben al revés, se entiende el intervalo entre los dos.
-    const next: Limits =
-      least !== undefined && most !== undefined && least > most
-        ? [most, least]
-        : [least, most];
-    onChange(next.some((limit) => limit !== undefined) ? next : undefined);
+    onChange(
+      next.some((limit) => limit !== undefined) ? inOrder(next) : undefined,
+    );
   };
   /** El lado que no se mueve conserva su límite. El que se lleva hasta el tope se queda sin él. */
   const toLimits = ([nextLow = min, nextHigh = max]: number[]): Limits => [

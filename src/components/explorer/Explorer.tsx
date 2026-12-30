@@ -50,7 +50,10 @@ const EXPLAINED: [RangeKey, RegExp][] = [
   ['autonomia', /autonomía/i],
 ];
 
-/** Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. */
+/**
+ * Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. Con filtros o con
+ * otro orden, además, dejarían de ser ciertas.
+ */
 const REPEATED = /^(La que mejor encaja|Después,)/;
 const COUNTED = /^[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\./;
 
@@ -238,6 +241,7 @@ export default function Explorer({
       <NoMatches
         pool={pool ?? []}
         filters={applied}
+        missing={missing}
         onFilter={filter}
         onClear={() => go({ filters: {}, query: '' })}
       />
@@ -375,18 +379,13 @@ export default function Explorer({
           <div className="summary">
             {/* Guarda el sitio de la respuesta, para que la lista no salte al llegar. */}
             {!answered && <p>Buscando las que mejor encajan…</p>}
-            {answered?.summary.map((one) => (
-              <p
-                key={one}
-                className={
-                  REPEATED.test(one) || (isExact && COUNTED.test(one))
-                    ? 'sr-only'
-                    : undefined
-                }
-              >
-                {one}
-              </p>
-            ))}
+            {answered?.summary
+              .filter(
+                (one) => !REPEATED.test(one) && !(isExact && COUNTED.test(one)),
+              )
+              .map((one) => (
+                <p key={one}>{one}</p>
+              ))}
           </div>
         )}
         {!hasFailed &&

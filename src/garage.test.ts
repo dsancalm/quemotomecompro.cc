@@ -12,7 +12,7 @@ beforeAll(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   document.body.innerHTML = `
     <b data-parked-count></b>
-    ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}">Comparar</button>`).join('')}
+    ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}" aria-pressed="false">Comparar</button>`).join('')}
     <aside class="tray" data-base="/base/">
       <ol>${'<li></li>'.repeat(4)}</ol><a></a><button data-empty>Vaciar</button>
     </aside>

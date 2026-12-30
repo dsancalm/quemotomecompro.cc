@@ -59,10 +59,13 @@ export function follow(compared: string[], next: Parked[]) {
  * nuevos.
  */
 export function markButtons(parked = read()) {
-  for (const button of buttons())
-    button.ariaPressed = String(
-      parked.some(({ id }) => id === button.dataset.compare),
-    );
+  for (const button of buttons()) {
+    const isAdded = parked.some(({ id }) => id === button.dataset.compare);
+    button.toggleAttribute('data-added', isAdded);
+    // El botón ancho no lo lleva, porque lo dice con su texto.
+    if (button.hasAttribute('aria-pressed'))
+      button.ariaPressed = String(isAdded);
+  }
 }
 
 /** Anima la moto desde su posición hasta su hueco en la barra. */

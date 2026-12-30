@@ -18,7 +18,7 @@ export default function CompareButton({ bike, isWide = false }: Props) {
     <button
       type="button"
       className="compare"
-      aria-pressed="false"
+      aria-pressed={isWide ? undefined : 'false'}
       aria-label={isWide ? undefined : `Comparar ${name}`}
       title={isWide ? undefined : 'Añadir a la comparativa'}
       data-compare={bike.id}

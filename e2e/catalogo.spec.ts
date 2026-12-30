@@ -449,3 +449,63 @@ test('en una tarjeta estrecha nada tapa la moto', async ({
     shot.y + shot.height,
   );
 });
+
+// La tabla no volvía al principio, y el botón enfocado quedaba detrás del nombre de la moto.
+test('la columna fija de la tabla no tapa el botón que recibe el foco', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 700, height: 800 });
+  await page.goto('./catalogo/?vista=tabla&orden=autonomia');
+  await ready(page);
+  await page.locator('.listing thead button').last().focus();
+  for (let index = 0; index < 3; index += 1) {
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    const button = page.locator('.listing .compare').nth(index);
+    await expect(button).toBeFocused();
+    await expect
+      .poll(() =>
+        button.evaluate((node) => {
+          const { x, y, width, height } = node.getBoundingClientRect();
+          return node.contains(
+            document.elementFromPoint(x + width / 2, y + height / 2),
+          );
+        }),
+      )
+      .toBe(true);
+  }
+});
+
+test('en el móvil, el filtro activo que recibe el foco se ve entero', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador ocupan varias filas.');
+  await page.goto(
+    './catalogo/?tipo=naked,sport,touring&carnet=A&potencia=100-&peso=-250',
+  );
+  await ready(page);
+  const chips = page.locator('.chips button');
+  await chips.first().focus();
+  const count = await chips.count();
+  for (let index = 0; index < count; index += 1) {
+    await expect(chips.nth(index)).toBeFocused();
+    await expect(chips.nth(index)).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Tab');
+  }
+});
+
+// Entre la cabecera y los botones del panel quedaba una franja en la que no cabía ningún filtro.
+test('con la página muy ampliada, los filtros se pueden usar', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 256 });
+  await page.goto('./catalogo/?asiento=-800&precio=3000-9000');
+  const panel = await filters(page, true);
+  await expect(panel.getByText(/les falta algún dato/)).toBeAttached();
+  await panel.getByRole('checkbox', { name: /^Trail/ }).focus();
+  const row = panel.locator('label', { hasText: 'Trail' });
+  await expect(row).toBeInViewport({ ratio: 1 });
+  await panel.getByRole('button', { name: /^Ver \d+/ }).click();
+  await expect(panel).toBeHidden();
+});

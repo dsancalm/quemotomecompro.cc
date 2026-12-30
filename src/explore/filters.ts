@@ -1,9 +1,10 @@
-import type { IndexedBike } from '~/catalog/schema';
+import type { IndexedBike, Specs } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   CV_PER_KW,
   FUEL_NAMES,
   formatNumber,
+  isInapplicable,
   withRange,
 } from '~/catalog/specs';
 import { DATA_YEAR } from '~/search/bikes';
@@ -206,12 +207,22 @@ export const isRange = (key: string): key is RangeKey =>
   Object.hasOwn(RANGES, key);
 const isChoice = (key: string): key is ChoiceKey => Object.hasOwn(CHOICES, key);
 
+/** Datos que no se aplican a todas las motos: una eléctrica no tiene cilindrada. */
+const PARTIAL: Partial<Record<ChoiceKey | RangeKey, keyof Specs>> = {
+  cilindros: 'cylinders',
+  disposicion: 'engineLayout',
+  cilindrada: 'displacementCc',
+  consumo: 'consumptionL100Km',
+};
+
 /** Indica si la moto cumple el filtro. Devuelve `undefined` si le falta el dato. */
 function meets(
   bike: IndexedBike,
   key: ChoiceKey | RangeKey,
   value: string[] | Limits,
 ): boolean | undefined {
+  const spec = PARTIAL[key];
+  if (spec && isInapplicable(spec, bike.fuel)) return false;
   if (isChoice(key)) {
     const own = choiceOf(key).of(bike);
     return own === undefined ? undefined : (value as string[]).includes(own);
@@ -306,6 +317,10 @@ export function describeUnknown({ unknown, lacking }: Selection): string {
     : `${who} falta el dato de ${most}.`;
 }
 
+/** Escritos al revés, se entiende el intervalo entre los dos. */
+export const inOrder = ([min, max]: Limits): Limits =>
+  (min ?? -Infinity) > (max ?? Infinity) ? [max, min] : [min, max];
+
 /** Lee los filtros de la dirección y descarta los que no existen. */
 export function readFilters(params: URLSearchParams): Filters {
   const filters: Filters = {};
@@ -317,7 +332,8 @@ export function readFilters(params: URLSearchParams): Filters {
       const [min, max] = text
         .split('-')
         .map((part) => (part && Number.isFinite(+part) ? +part : undefined));
-      if (min !== undefined || max !== undefined) filters[key] = [min, max];
+      if (min !== undefined || max !== undefined)
+        filters[key] = inOrder([min, max]);
     }
   }
   return filters;

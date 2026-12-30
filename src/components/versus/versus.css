@@ -314,8 +314,9 @@
         top: var(--masthead);
         z-index: 2;
 
+        /* Con `display: none`, un lector de pantalla asociaría cada cifra a la moto de al lado. */
         td {
-          display: none;
+          @apply sr-only;
         }
 
         th {

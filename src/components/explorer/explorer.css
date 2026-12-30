@@ -472,9 +472,11 @@
     @media (max-width: 47.99rem) {
       position: relative;
       flex-wrap: nowrap;
-      margin-inline: calc(var(--gutter) * -1);
-      padding-inline: var(--gutter);
+      /* El margen de arriba deja sitio al contorno del foco, que se cortaría. */
+      margin: -0.375rem calc(var(--gutter) * -1) 0;
+      padding: 0.375rem var(--gutter) 1rem;
       overflow-x: auto;
+      scroll-padding-inline: var(--gutter);
 
       li {
         flex: none;
@@ -534,8 +536,8 @@
   }
 
   .summary {
-    /* Con todas sus frases ocultas quedaría una franja vacía. */
-    &:has(> :not(.sr-only)) {
+    /* Sin ninguna frase quedaría una franja vacía. */
+    &:not(:empty) {
       margin-bottom: 1.25rem;
       padding: 1rem 1.25rem;
       background: var(--color-muted);
@@ -635,6 +637,12 @@
     isolation: isolate;
     overflow-x: auto;
     overscroll-behavior-x: contain;
+
+    /* La columna fija no tapa lo que recibe el foco. Es el ancho mínimo de `tbody th`. */
+    @media (min-width: 40.01rem) {
+      scroll-padding-left: 13rem;
+    }
+
     /* La sombra del borde indica que hay más columnas. Al llegar a la última, el blanco la tapa. */
     background:
       linear-gradient(to left, var(--color-background) 1.5rem, transparent)
@@ -942,6 +950,17 @@
 
       .btn {
         flex: 1;
+      }
+    }
+
+    /* Con la página muy ampliada, entre la cabecera y los botones no cabe ningún filtro. */
+    @media (max-height: 20rem) {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+
+      .groups {
+        flex: none;
+        overflow: visible;
       }
     }
   }

@@ -34,7 +34,7 @@ export default function ComparisonTable({
       >
         <thead {...as('rowgroup')}>
           <tr {...as('row')}>
-            <td />
+            <td {...as('cell')} />
             {bikes.map((bike) => (
               <th key={bike.id} scope="col" {...as('columnheader')}>
                 <Name bike={bike} />

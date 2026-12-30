@@ -97,6 +97,19 @@ describe('seleccionar motos', () => {
     expect(select(bikes, filters).unknown).toBe(1);
   });
 
+  // El aviso decía que a las eléctricas les falta la cilindrada, que ninguna tiene.
+  it('a una eléctrica no le falta lo que solo tienen las de gasolina', () => {
+    const bikes = [bike('electrica', { fuel: 'electric' }), bike('gasolina')];
+    const asked: Filters[] = [
+      { cilindrada: [125, undefined] },
+      { consumo: [undefined, 4] },
+      { cilindros: ['2'] },
+      { disposicion: ['v'] },
+    ];
+    for (const filters of asked) expect(select(bikes, filters).unknown).toBe(1);
+    expect(select(bikes, { peso: [undefined, 200] }).unknown).toBe(2);
+  });
+
   // Sin ellas no se vería cuántas motos hay al otro lado del límite que se está moviendo.
   it('el dibujo de un dato conserva las motos que descarta su propio filtro', () => {
     const { facets } = select(catalog, { potencia: [100, undefined] });
@@ -148,6 +161,14 @@ describe('filtros en la dirección', () => {
       consumo: [2.5, 4],
     };
     expect(read(writeFilters(filters))).toEqual(filters);
+  });
+
+  // Un enlace escrito a mano así no enseñaba ninguna moto.
+  it('unos límites al revés son el intervalo entre los dos', () => {
+    expect(read('potencia=100-50&peso=0-200')).toEqual({
+      potencia: [50, 100],
+      peso: [0, 200],
+    });
   });
 
   it('ignora lo que no es un filtro o no es un número', () => {

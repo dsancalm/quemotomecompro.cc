@@ -342,6 +342,11 @@
         content: "i";
       }
 
+      /* Sobre una foto oscura, el azul del foco no se distinguiría sin el blanco. */
+      &:focus-visible {
+        box-shadow: 0 0 0 2px var(--color-background);
+      }
+
       @media (hover: hover) {
         &:hover::before {
           background: var(--color-foreground);

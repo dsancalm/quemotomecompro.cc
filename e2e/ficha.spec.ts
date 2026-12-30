@@ -92,6 +92,8 @@ test('el botón de la ficha dice qué va a hacer', async ({ page }) => {
   await expect(button).toHaveAccessibleName(
     /^Añadida, quitar Kawasaki Z900, 2017/,
   );
+  // Junto al texto se leería «pulsado», que parece decir que ya se ha quitado.
+  await expect(button).not.toHaveAttribute('aria-pressed');
   // El texto visible no es el de los dos estados a la vez.
   await expect(button.getByText('Comparar', { exact: true })).toBeHidden();
   await page.mouse.move(0, 0);

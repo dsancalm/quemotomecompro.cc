@@ -7,12 +7,20 @@ interface Props {
   /** Motos entre las que se filtra: el catálogo o la respuesta a la búsqueda. */
   pool: IndexedBike[];
   filters: Filters;
+  /** Aviso de las motos que se descartan porque les falta un dato. */
+  missing: string | undefined;
   onFilter: (filters: Filters) => void;
   onClear: () => void;
 }
 
 /** Sin resultados se ofrece quitar solo los filtros que devuelven alguna moto. */
-export default function NoMatches({ pool, filters, onFilter, onClear }: Props) {
+export default function NoMatches({
+  pool,
+  filters,
+  missing,
+  onFilter,
+  onClear,
+}: Props) {
   const asked = listActive(filters);
   const options = asked
     .map((one) => ({ ...one, count: select(pool, one.without).bikes.length }))
@@ -24,6 +32,7 @@ export default function NoMatches({ pool, filters, onFilter, onClear }: Props) {
   return (
     <div className="empty">
       <h2>Ninguna moto cumple todo</h2>
+      {missing && <p>{missing}</p>}
       <p>{advice}</p>
       {options.length > 0 && (
         <ul>
