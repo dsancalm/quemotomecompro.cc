@@ -142,7 +142,7 @@ export default function Explorer({
   }, [catalog, query, baseUrl]);
 
   const answered = found?.query === query ? found : undefined;
-  // Si no, el recuento de arriba incluye motos que solo se acercan a lo que se pide.
+  // Cuando no coinciden, el recuento de arriba incluye motos que solo se acercan a lo que se pide.
   const isExact = answered?.total === answered?.candidates.length;
   const pool = useMemo(
     () => (query ? answered?.candidates.map(({ bike }) => bike) : catalog),
@@ -371,15 +371,15 @@ export default function Explorer({
             ))}
           </fieldset>
         </div>
-        {/* También mientras se filtra, para que la lista no salte después. */}
+        {/* La nota se mantiene mientras se filtra, para que la lista no cambie de altura. */}
         {total !== 0 &&
           !hasFailed &&
           weights === POPULAR &&
           !query &&
           order === 'mejores' && (
             <p className="ranking">
-              Las recientes cuentan más y primero va una generación de cada
-              modelo.
+              Las motos recientes cuentan más y primero va una generación de
+              cada modelo.
             </p>
           )}
         <ActiveFilters
@@ -392,8 +392,8 @@ export default function Explorer({
         />
         {query && !hasFailed && !reason && (
           <div className="summary">
-            {/* Guarda el sitio de la respuesta, para que la lista no salte al llegar. */}
-            {!answered && <p>Buscando las que mejor encajan…</p>}
+            {/* Este texto reserva el sitio de la respuesta, para que la lista no se mueva cuando llegue. */}
+            {!answered && <p>Buscando las motos que mejor encajan…</p>}
             {answered?.summary
               .filter(
                 (one) =>
@@ -420,7 +420,7 @@ export default function Explorer({
         <div className="results" data-stale={filters !== applied || undefined}>
           {results}
         </div>
-        {/* Se sabe al llegar el catálogo. Encima de la lista, la empujaría hacia abajo. */}
+        {/* El aviso se conoce al llegar el catálogo. Encima de la lista, la empujaría hacia abajo. */}
         {missing && list && list.length > 0 && (
           <p className="unknown">{missing}</p>
         )}

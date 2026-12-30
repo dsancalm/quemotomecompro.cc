@@ -12,7 +12,7 @@ import { readView, type View, writeView } from '~/explore/view';
 const PAGE = 48;
 
 /**
- * Lo que se está viendo, que es siempre lo que dice la dirección. Cada cambio es un paso del
+ * Estado de la lista, que siempre se corresponde con la dirección. Cada cambio es un paso del
  * historial, y cada paso guarda cuántas motos se veían (`shown`) y a qué altura (`scrollY`).
  */
 export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
@@ -24,11 +24,11 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
   const [opened, setOpened] = useState<string>();
   const written = writeView(view, preset);
 
-  // La dirección manda: al abrir la página, al volver atrás y al avanzar.
+  // El estado se lee de la dirección al abrir la página, al volver atrás y al avanzar.
   const read = () => {
     const next = readView(location.search, preset);
     setView(next);
-    // Sin esperar, para que el navegador pueda volver a la altura que tenía la lista.
+    // Se aplican sin esperar, para que el navegador pueda volver a la altura que tenía la lista.
     setApplied(next.filters);
     setShown(history.state?.shown ?? PAGE);
   };
@@ -45,7 +45,7 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     setOpened(undefined);
     if (written === opened) return;
     push(written);
-    // Después de que el navegador vuelva a la altura que tenía la lista anterior.
+    // Se espera a que el navegador vuelva a la altura que tenía la lista anterior.
     requestAnimationFrame(showStart);
   });
   const hide = useEffectEvent(leave);

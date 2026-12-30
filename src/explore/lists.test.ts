@@ -61,7 +61,7 @@ it('ninguna moto de tres ruedas se recomienda por llegar bien al suelo', () => {
   expect(bikesOf('asiento-bajo').filter(isTrike)).toEqual([]);
 });
 
-// Tienen 346 o 349 cc, y son las monocilíndricas más conocidas.
+// Las motos que se conocen como de 350 cc tienen 346 o 349, y son las monocilíndricas más conocidas.
 it('las 350 entran en la lista de monocilíndricas de 350 o más', () => {
   const sizes = bikesOf('monocilindricas').map((bike) => bike.specs);
   expect(sizes.map((specs) => specs.displacementCc)).toContain(349);

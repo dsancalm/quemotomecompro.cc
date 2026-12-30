@@ -110,7 +110,7 @@ export default function BikePicker({ label, baseUrl, catalog, onPick }: Props) {
             </AutocompleteList>
             <AutocompleteStatus>
               {found.length > OFFERED &&
-                'Hay más: escribe el año o la cilindrada.'}
+                'Hay más motos. Escribe el año o la cilindrada.'}
             </AutocompleteStatus>
           </AutocompleteContent>
         )}

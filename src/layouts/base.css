@@ -17,11 +17,11 @@
     background: var(--color-background);
     view-transition-name: masthead;
 
-    /* En un móvil apaisado, la barra inferior ya basta. Con `static`, al girarlo la página volvía arriba. */
+    /* En un móvil apaisado basta con la barra inferior. Con `static`, la página volvería arriba al girarlo. */
     @media (max-height: 30rem) {
       top: calc(-1 * var(--masthead) - 1px);
 
-      /* Quien llega con el teclado tiene que verla. */
+      /* La cabecera se muestra cuando el teclado llega a ella. */
       &:has(:focus-visible) {
         top: 0;
       }
@@ -70,7 +70,7 @@
       display: flex;
     }
 
-    /* Ocupan todo el alto de la cabecera, y el contorno se salía por arriba. */
+    /* Los enlaces ocupan todo el alto de la cabecera, y el contorno se saldría por arriba. */
     > :is(a, button):focus-visible {
       outline-offset: -3px;
     }
@@ -515,7 +515,7 @@
       }
     }
 
-    /* Se descubren desde la cabecera, siempre opacos, para que la página no se vea a través. */
+    /* Los menús se despliegan desde la cabecera, siempre opacos, para que la página no se vea a través. */
     .panel {
       clip-path: inset(0 0 100%);
     }

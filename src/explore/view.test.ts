@@ -12,7 +12,7 @@ it('una lista sin nada en la dirección usa sus filtros', () => {
   });
 });
 
-// Sin esta marca, quitar todos los filtros de una lista los volvería a poner al recargar.
+// Sin `todo` en la dirección, al recargar se volverían a aplicar los filtros propios de la lista.
 it('quitar todos los filtros de una lista se conserva al recargar', () => {
   const search = writeView({ ...readView('', preset), filters: {} }, preset);
   expect(search).toBe('?todo');
@@ -29,7 +29,7 @@ it('lo que se comparte se abre igual', () => {
   expect(readView(writeView(view))).toEqual(view);
 });
 
-it('lo que no se ha cambiado no ensucia la dirección', () => {
+it('la dirección solo lleva lo que se ha cambiado', () => {
   expect(writeView(readView('?orden=nada&vista=x', preset), preset)).toBe('');
 });
 

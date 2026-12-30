@@ -67,7 +67,8 @@ it('contesta en grande a lo que se pregunta', async () => {
   );
 });
 
-// Con un enlace antiguo o una dirección escrita a mano, el comparador salía vacío y sin explicación.
+// Un enlace antiguo o una dirección escrita a mano pueden llevar una búsqueda, y el comparador saldría
+// vacío y sin explicación.
 it('lo que no es una comparación lo responde el catálogo', async () => {
   const replace = vi
     .spyOn(location, 'replace')
@@ -78,7 +79,8 @@ it('lo que no es una comparación lo responde el catálogo', async () => {
   );
 });
 
-// Se veía una sola moto, sin ninguna explicación.
+// Si una de las motos no se reconoce o está repetida, el comparador enseña solo la otra. Sin un aviso,
+// parecería que la comparación ha fallado.
 it('dice por qué solo se ve una moto', async () => {
   open('?q=z900 2025 vs motoinventada 500');
   expect(await compared()).toEqual(['Kawasaki Z900']);
@@ -108,8 +110,8 @@ it('entiende una comparación escrita', async () => {
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
 });
 
-// Los enlaces antiguos llevan las dos cosas, y «z900» a secas puede ser otra generación.
-it('los identificadores mandan sobre el texto, salvo que falte alguno', async () => {
+// Los enlaces antiguos llevan los identificadores y el texto, y «z900» a secas puede ser otra generación.
+it('los identificadores tienen prioridad sobre el texto, salvo que falte alguno', async () => {
   open(`?q=z900 2025 vs cb650r&id=${CB650R}&id=kawasaki-z900-2017`);
   expect(await compared()).toEqual(['Honda CB650R', 'Kawasaki Z900']);
   cleanup();
@@ -140,7 +142,8 @@ it('una comparación escrita no se cambia por las motos que se han apartado', as
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
 });
 
-// Al volver al catálogo a por una tercera, la barra estaba vacía y la comparativa se perdía.
+// Si no se guardara, al volver al catálogo a por una tercera moto la barra estaría vacía y la
+// comparativa se perdería.
 it('guarda en la barra la comparativa abierta desde la propia web', async () => {
   const from = (referrer: string) =>
     vi.spyOn(document, 'referrer', 'get').mockReturnValue(referrer);
@@ -163,7 +166,7 @@ it('guarda en la barra la comparativa abierta desde la propia web', async () => 
   await compared();
   expect(parked()).toEqual([Z900, CB650R]);
   cleanup();
-  // «Compararlas» desde la ficha de una moto que ya estaba en la barra.
+  // El enlace «Compararlas» también se puede pulsar en la ficha de una moto que ya está en la barra.
   localStorage.setItem('garage', JSON.stringify([{ id: Z900, name: 'x' }]));
   open(versus);
   await compared();
@@ -184,7 +187,7 @@ it('se añade una moto por su nombre y se quita con su botón', async () => {
   fireEvent.focus(field);
   fireEvent.change(field, { target: { value: 'z900' } });
   fireEvent.keyDown(field, { key: 'ArrowDown' });
-  // La que ya está en la comparativa no se vuelve a ofrecer.
+  // La moto que ya está en la comparativa no se vuelve a ofrecer.
   const [option] = await screen.findAllByRole('option');
   fireEvent.click(option as HTMLElement);
   await vi.waitFor(async () => expect(await compared()).toHaveLength(2));

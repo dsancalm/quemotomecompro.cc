@@ -161,7 +161,7 @@
       }
     }
 
-    /* Después de la respuesta, cuál elegir por el resto de los datos. */
+    /* Debajo de la respuesta a lo que se ha preguntado va la moto que conviene por el resto de los datos. */
     .verdict + .verdict {
       margin-top: 0.75rem;
       font-size: 1.125rem;
@@ -346,7 +346,7 @@
       }
     }
 
-    /* Partido en una sola columna, su barra quedaba más baja que las de al lado. */
+    /* Si el paréntesis bajara de línea solo en una columna, su barra quedaría más baja que las demás. */
     @media (max-width: 63.99rem) {
       .aside {
         display: block;
@@ -366,7 +366,7 @@
   [data-pending] .comparator {
     visibility: hidden;
 
-    /* Lo que solo se oculta se descarga, y esas fotos no se van a ver. */
+    /* Con `visibility: hidden`, el navegador descargaría unas fotos que no se van a ver. */
     img {
       display: none;
     }

@@ -108,7 +108,8 @@ const likeness = isElectric
       ].filter((one) => typeof one === 'string'),
     )
   : 'cilindrada, potencia y peso';
-// Sin motos parecidas, la ficha lleva a las de su tipo. Si no se conoce, o es la única, a las de su energía.
+// Sin motos parecidas, la ficha enlaza las de su tipo. Si el tipo no se conoce o no hay otra moto del
+// mismo tipo, enlaza las de su energía.
 const sameFuel = catalog.filter(({ fuel }) => fuel === bike.fuel);
 const sameType = sameFuel.filter(({ category }) => category && category === bike.category);
 const hasType = sameType.length > 1;
@@ -196,7 +197,7 @@ const others = {
               <p class="note">El consumo está calculado a partir del CO₂ homologado.</p>
             )}
             {title.startsWith('Consumo') && !bike.specs.rangeKm && rows.some(({ label }) => label === specLabel('rangeKm')) && (
-              <p class="note">La autonomía es una estimación: el depósito dividido entre el consumo.</p>
+              <p class="note">La autonomía es una estimación que se obtiene al dividir el depósito entre el consumo.</p>
             )}
           </section>
         ))
@@ -234,7 +235,7 @@ const others = {
             ))
           }
         </ul>
-        <p class="note">Datos adaptados: agrupados por generación.</p>
+        <p class="note">Los datos se han adaptado para agruparlos por generación.</p>
         {
           photo && (
             <p class="note">

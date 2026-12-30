@@ -116,7 +116,7 @@ test('en el móvil, la lupa deja el cursor en el buscador', async ({
   await expect(page.locator('#buscar')).toBeFocused();
 });
 
-// El fondo de un menú no recoge los toques, y cerrarlo abría la moto que había debajo.
+// El fondo de un menú no recoge los toques, y al cerrarlo se podría abrir la moto que hay debajo.
 test('en el móvil, tocar fuera de un menú lo cierra y no pulsa nada', async ({
   page,
   isMobile,
@@ -175,7 +175,7 @@ test('el buscador de la portada no admite más de 200 caracteres', async ({
   await expect(box).toHaveValue('a'.repeat(200));
 });
 
-// La versión anterior guardaba las búsquedas en la portada, y esos enlaces siguen por ahí.
+// En la versión anterior, las búsquedas se abrían en la portada, y puede haber enlaces guardados.
 for (const [old, now] of [
   ['./?q=naked', /\/catalogo\/\?q=naked$/],
   [
@@ -345,7 +345,7 @@ test('en un portátil se ve una moto entera al abrir el catálogo', async ({
   });
 });
 
-// Por debajo del pliegue, el mando no se descubre y la portada parece una foto fija.
+// Si el mando no se viera al abrir la página, la portada parecería una foto fija.
 test('en un portátil bajo, el mando de la portada se ve entero', async ({
   page,
   isMobile,
@@ -372,7 +372,7 @@ test('en una tableta apaisada, el nombre de la web se lee entero', async ({
   expect(cut).toBe(0);
 });
 
-// Al compartir casi cualquier página se enseñaba el cartel del README, con otro diseño.
+// Al compartir una página sin foto propia se debe ver la imagen de la web.
 test('la web anuncia su mapa y una imagen para compartir que existe', async ({
   page,
   request,

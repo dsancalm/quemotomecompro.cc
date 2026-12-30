@@ -10,7 +10,7 @@ const standingOf = (weightKg: number, among = peers) =>
   standingsOf({ specs: { weightKg } }, distributionsOf(among), 'naked')[0];
 
 describe('standingsOf', () => {
-  it('dice a cuántas gana, por el lado que más dice, y entre cuántas', () => {
+  it('dice a qué porcentaje supera, por arriba o por abajo, y entre cuántas motos', () => {
     const partial = [...peers, { specs: {} } as Bike];
     expect(standingOf(171, partial)?.text).toBe(
       'Más ligera que el 79 % de las 100 naked con este dato',
@@ -18,7 +18,7 @@ describe('standingsOf', () => {
     expect(standingOf(231)?.text).toMatch(/^Más pesada que el 80 %/);
   });
 
-  it('cerca del medio no presume de nada, y la primera no gana a todas', () => {
+  it('cerca del medio dice que está en la media, y la primera no supera a todas', () => {
     expect(standingOf(203)?.text).toMatch(/^En la media/);
     const many = Array.from({ length: 300 }, () => peers).flat();
     expect(standingOf(150, many)?.text).toMatch(/^Más ligera que el 99 %/);
@@ -31,12 +31,12 @@ describe('standingsOf', () => {
     expect(Math.max(...(standingOf(151)?.bars ?? []))).toBe(1);
   });
 
-  it('una moto descomunal no aplasta el dibujo de las demás', () => {
+  it('una moto con una cifra extrema no comprime el dibujo de las demás', () => {
     const withGiant = [...peers, { specs: { weightKg: 700 } } as Bike];
     expect(standingOf(200, withGiant)?.own).toBe(standingOf(200)?.own);
   });
 
-  // Sin la escala no se sabía si la barra de la derecha eran 200 kg o 700.
+  // Sin la escala no se sabría si la barra de la derecha eran 200 kg o 700.
   it('dice de qué cifra a qué cifra va el dibujo, y si queda alguna fuera', () => {
     const few = standingOf(200, peers.slice(0, 50));
     expect(few).toMatchObject({ low: 151, high: 200 });

@@ -29,7 +29,7 @@ test('una ficha sin foto muestra un dibujo y avisa de que no es el modelo', asyn
   ).toBeVisible();
 });
 
-// Solo lo decía la «i» de la foto, y quien no la abría la tomaba por la moto de la ficha.
+// Si solo lo dijera la «i» de la foto, quien no la abriera pensaría que es la moto de la ficha.
 test('la ficha dice, sin abrir nada, que la foto es de otra generación', async ({
   page,
 }) => {
@@ -81,7 +81,7 @@ test('se llega a cualquier ficha desde las marcas', async ({ page }) => {
   await page.waitForURL(`**/motos/${newer?.id}/`);
 });
 
-// El botón decía «Comparar» con la moto ya añadida, y al pulsarlo la quitaba.
+// Con la moto ya añadida, el botón la quita y no puede seguir diciendo «Comparar».
 test('el botón de la ficha dice qué va a hacer', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
   const button = page.locator('.lead .compare');

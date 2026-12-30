@@ -12,7 +12,7 @@ it('avisa de toda foto repetida, aunque esté guardada con dos nombres', () => {
   expect(silent.map(({ id }) => id)).toEqual([]);
 });
 
-// La S 1000 RR de 2019 aparecía con una foto de 2014 sin indicarlo.
+// La S 1000 RR de 2019, por ejemplo, se muestra con una foto de 2014.
 it('avisa de la foto del modelo que puede ser de otra generación', () => {
   const silent = [
     ...Map.groupBy(catalog, ({ brand, model }) => `${brand} ${model}`).values(),

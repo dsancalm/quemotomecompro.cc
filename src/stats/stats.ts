@@ -63,7 +63,7 @@ const A2_POWER = 48;
 
 /**
  * Motos del A2, en porcentaje, y potencia central de las demás en dos años. Sirve para explicar que
- * la potencia de la moto del medio no suba: no se devuelve nada si no han crecido las dos cifras.
+ * la potencia de la moto del medio no suba. Si no han crecido las dos cifras, no se devuelve nada.
  */
 export function splitByA2(bikes: IndexedBike[], from: number, to: number) {
   const all = medianByYear(bikes, 'potencia');

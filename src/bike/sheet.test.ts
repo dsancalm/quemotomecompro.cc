@@ -29,14 +29,14 @@ describe('ficha', () => {
     expect([...placed, 'priceEur'].sort()).toEqual([...SPEC_KEYS].sort());
   });
 
-  it('calla los apartados vacíos', () => {
+  it('omite los apartados vacíos', () => {
     expect(groupsOf(bike).map(({ title }) => title)).toEqual([
       'Motor',
       'Peso y medidas',
     ]);
   });
 
-  // La tabla y el comparador ya la calculaban, y la ficha la callaba.
+  // La tabla y el comparador también la calculan, y las tres pantallas deben dar la misma cifra.
   it('da la autonomía que sale del depósito y el consumo', () => {
     const specs = { tankL: 14, consumptionL100Km: 4 };
     expect(

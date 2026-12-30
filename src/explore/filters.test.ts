@@ -29,7 +29,7 @@ it('descarta lo que no es un filtro, aunque sea un nombre propio de los objetos'
   expect(read('constructor=1&valueOf=5-6&toString=1&nada=2')).toEqual({});
 });
 
-// Con un enlace así, el nombre era una función y la página se quedaba en blanco.
+// Si se leyera la propiedad heredada, el nombre sería una función y la página se quedaría en blanco.
 it('una opción que se llama como una propiedad de los objetos se escribe tal cual', () => {
   expect(choiceOf('tipo').name('constructor')).toBe('Constructor');
   expect(choiceOf('energia').name('toString')).toBe('ToString');
@@ -97,7 +97,7 @@ describe('seleccionar motos', () => {
     expect(select(bikes, filters).unknown).toBe(1);
   });
 
-  // El aviso decía que a las eléctricas les falta la cilindrada, que ninguna tiene.
+  // Las eléctricas no tienen cilindrada, y el aviso no debe contarla como un dato que falta.
   it('a una eléctrica no le falta lo que solo tienen las de gasolina', () => {
     const bikes = [bike('electrica', { fuel: 'electric' }), bike('gasolina')];
     const asked: Filters[] = [
@@ -110,7 +110,7 @@ describe('seleccionar motos', () => {
     expect(select(bikes, { peso: [undefined, 200] }).unknown).toBe(2);
   });
 
-  // Sin ellas no se vería cuántas motos hay al otro lado del límite que se está moviendo.
+  // Sin esas motos no se vería cuántas hay al otro lado del límite que se está moviendo.
   it('el dibujo de un dato conserva las motos que descarta su propio filtro', () => {
     const { facets } = select(catalog, { potencia: [100, undefined] });
     expect(facets.ranges.potencia.reduce((sum, count) => sum + count)).toBe(3);
@@ -163,7 +163,7 @@ describe('filtros en la dirección', () => {
     expect(read(writeFilters(filters))).toEqual(filters);
   });
 
-  // Un enlace escrito a mano así no enseñaba ninguna moto.
+  // Un enlace escrito a mano puede llevarlos así, y sin intercambiarlos no saldría ninguna moto.
   it('unos límites al revés son el intervalo entre los dos', () => {
     expect(read('potencia=100-50&peso=0-200')).toEqual({
       potencia: [50, 100],

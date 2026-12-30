@@ -10,7 +10,8 @@ interface Props {
 }
 
 const { name, groups } = Astro.props;
-// La posición lleva el dato, no la longitud, y desde cero todos los asientos parecerían iguales.
+// El dato se lee en la posición, por lo que la escala puede no empezar en cero. Desde cero, todos los
+// asientos parecerían iguales.
 const { unit, min } = rangeOf(name);
 const highest = Math.max(...groups.flatMap(({ rows }) => rows.map(({ high }) => high)));
 const x = (value: number) => Number((((value - min) / (highest - min)) * 100).toFixed(2));

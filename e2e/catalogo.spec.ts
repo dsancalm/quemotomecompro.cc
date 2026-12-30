@@ -33,7 +33,7 @@ test('filtra todo el catálogo por tipo, potencia y marca', async ({
     expect(name).toMatch(/^Ducati/);
 });
 
-// La cabecera, la barra y la respuesta ocupaban la pantalla entera de un móvil.
+// La cabecera, la barra y la respuesta no deben ocupar la pantalla entera de un móvil.
 test('al buscar se ven las primeras motos sin deslizar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(
@@ -55,7 +55,7 @@ test('al buscar se ven las primeras motos sin deslizar', async ({ page }) => {
   );
 });
 
-// Plegado, un filtro que ya está puesto no se encuentra.
+// Si el grupo está plegado, no se encuentra el filtro que ya está puesto.
 test('los grupos con algo elegido salen abiertos', async ({
   page,
   isMobile,
@@ -121,7 +121,7 @@ test('al volver de una ficha se sigue donde se estaba', async ({ page }) => {
   await expect(page.locator('.card')).not.toHaveCount(48);
 });
 
-// El título seguía diciendo «Motos Yamaha» encima del catálogo entero, y nada devolvía los filtros.
+// Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
 for (const [path, name, own] of [
   ['marcas/yamaha', 'Volver a los filtros de la marca', 'Quitar Yamaha'],
   ['listas/electricas', 'Volver a los filtros de la lista', 'Quitar Eléctrica'],
@@ -204,7 +204,7 @@ test('en el móvil, Atrás cierra los filtros y conserva lo elegido', async ({
   await expect(page.locator('.hero')).toBeVisible();
 });
 
-// La cabecera de la página ocupaba el sitio, y solo se veía cambiar el número.
+// Debajo de la cabecera de la página no cabe ninguna moto, y solo se vería cambiar el recuento.
 test('en un móvil pequeño, al cerrar los filtros se ve la primera moto', async ({
   page,
   isMobile,
@@ -224,7 +224,7 @@ test('en un móvil pequeño, al cerrar los filtros se ve la primera moto', async
     .toBeLessThanOrEqual(dock?.y ?? 0);
 });
 
-// El panel se cerraba antes de aplicarlo, y el límite escrito se perdía sin avisar.
+// Si el panel se cerrara antes de aplicar el límite, este se perdería sin avisar.
 for (const { control, change } of [
   {
     control: 'el campo',
@@ -280,7 +280,7 @@ test('la tabla enseña la columna que la ordena', async ({ page }) => {
   });
 });
 
-// Lejos del principio no se sabía de qué dato era cada cifra.
+// Sin los títulos no se sabría de qué dato es cada cifra.
 test('al bajar por la tabla se siguen viendo los títulos', async ({
   page,
   isMobile,
@@ -320,7 +320,7 @@ test('la autoría de cada foto se abre en su «i»', async ({ page }) => {
   await expect(card.getByText('Foto:')).toBeHidden();
 });
 
-// Se conocen al llegar el catálogo, y la lista bajaba cuando ya se estaba mirando.
+// El dato que falta se conoce al llegar el catálogo, y la lista bajaría cuando ya se está mirando.
 test('la explicación del precio y el dato que falta no empujan la lista', async ({
   page,
 }) => {
@@ -349,7 +349,7 @@ test('si el catálogo tarda, ya se ven las primeras motos', async ({ page }) => 
   await expect(total(page)).toHaveText(/^\d+ motos$/);
 });
 
-// Sin reintento, la página se quedaba en blanco.
+// Sin el botón para reintentar, la página se quedaría en blanco.
 for (const path of ['./catalogo/?q=naked', './comparar/?q=z900 vs cb650r'])
   test(`si el buscador no se descarga, ${path} se puede reintentar`, async ({
     page,
@@ -364,7 +364,7 @@ for (const path of ['./catalogo/?q=naked', './comparar/?q=z900 vs cb650r'])
     await expect(page.locator('.card').first()).toBeVisible();
   });
 
-// Con un corte de cobertura o un HTML guardado de una versión anterior, la espera no acababa nunca.
+// Con un corte de cobertura o un HTML guardado de una versión anterior, la espera no acabaría nunca.
 for (const [path, file] of [
   ['./catalogo/', 'Explorer'],
   ['./catalogo/?tipo=naked', 'Explorer'],
@@ -476,7 +476,7 @@ test('en una tarjeta estrecha nada tapa la moto', async ({
   );
 });
 
-// La tabla no volvía al principio, y el botón enfocado quedaba detrás del nombre de la moto.
+// Si la tabla no se desplazara, el botón enfocado quedaría detrás del nombre de la moto.
 test('la columna fija de la tabla no tapa el botón que recibe el foco', async ({
   page,
 }) => {
@@ -521,7 +521,7 @@ test('en el móvil, el filtro activo que recibe el foco se ve entero', async ({
   }
 });
 
-// Entre la cabecera y los botones del panel quedaba una franja en la que no cabía ningún filtro.
+// Si los botones del panel fueran fijos, entre ellos y la cabecera no cabría ningún filtro.
 test('con la página muy ampliada, los filtros se pueden usar', async ({
   page,
 }) => {
@@ -536,7 +536,7 @@ test('con la página muy ampliada, los filtros se pueden usar', async ({
   await expect(panel).toBeHidden();
 });
 
-// La cabecera dejaba de ser fija, y el navegador llevaba la página al principio.
+// Si la cabecera dejara de ser fija, el navegador llevaría la página al principio.
 test('al girar el móvil, la página no vuelve arriba', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./catalogo/');
@@ -548,7 +548,7 @@ test('al girar el móvil, la página no vuelve arriba', async ({ page }) => {
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1500);
 });
 
-// Debajo de la columna fija de los nombres, 2458 cc se leía como 458.
+// Debajo de la columna fija de los nombres, 2458 cc se leería como 458.
 test('en la tabla, la columna que ordena se ve entera', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('./catalogo/?vista=tabla&orden=cilindrada');

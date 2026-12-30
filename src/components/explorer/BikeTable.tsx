@@ -38,7 +38,7 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
     const { current } = box;
     const active = current?.querySelector<HTMLElement>('[aria-sort]');
     const names = current?.querySelector<HTMLElement>('tbody th');
-    // Se centra en el hueco que deja la columna fija. Debajo de ella, 2458 cc se leía como 458.
+    // Se centra en el hueco que deja la columna fija. Si quedara debajo, 2458 cc se leería como 458.
     if (current && active && names)
       current.scrollLeft =
         active.offsetLeft -

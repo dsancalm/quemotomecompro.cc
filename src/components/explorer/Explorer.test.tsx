@@ -32,7 +32,7 @@ const catalog = Array.from(
     yearTo: 2026,
     category: TYPES[index % 3] as (typeof TYPES)[number],
     fuel: 'gasoline',
-    // La de 0 no tiene peso.
+    // La primera moto no tiene peso.
     specs: {
       powerKw: 30 + index,
       ...(index && { weightKg: 150 + index }),
@@ -132,7 +132,7 @@ it('se ve la lista antes de que llegue el catálogo', async () => {
   expect(cards()).toHaveLength(20);
 });
 
-// Hasta entonces no hay más motos que enseñar, y pulsarlo no haría nada.
+// Hasta que llega el catálogo no hay más motos que enseñar, y pulsar el botón no haría nada.
 it('«Ver más motos» espera a que llegue el catálogo', async () => {
   await open('', {}, () => new Promise(() => {}));
   expect(cards()).toHaveLength(24);
@@ -163,7 +163,7 @@ it('el panel tiene todos los filtros', async () => {
   );
 });
 
-// En las eléctricas, «Carnet mínimo» y «Potencia» se abrían vacíos: al tocarlos quedaban 0 motos.
+// En las eléctricas, «Carnet mínimo» y «Potencia» se abrirían vacíos, y al usarlos quedarían 0 motos.
 it('no se ofrece un filtro sin ningún dato, y el que se vacía al filtrar se queda', async () => {
   const labels = (container: HTMLElement) =>
     [...container.querySelectorAll('.group > summary')].map(
@@ -226,11 +226,11 @@ it.each(['', '?vista=tabla'])(
 
 it('explica el orden por matriculaciones solo cuando se usa', async () => {
   await ready(await open());
-  expect(screen.getByText(/Las recientes cuentan más/)).toBeTruthy();
+  expect(screen.getByText(/Las motos recientes cuentan más/)).toBeTruthy();
   fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar por' }), {
     target: { value: 'peso' },
   });
-  expect(screen.queryByText(/Las recientes cuentan más/)).toBeNull();
+  expect(screen.queryByText(/Las motos recientes cuentan más/)).toBeNull();
 });
 
 it('una lista empieza con sus filtros, y al quitarlos se ve todo', async () => {
@@ -249,7 +249,7 @@ it('escribir un límite filtra, y escrito al revés se entiende igual', async ()
   expect(location.search).toBe('?potencia=60-100');
 });
 
-// El teclado del móvil no tiene tabulador, y sin esto no pasaba nada al pulsar «Intro».
+// El teclado del móvil no tiene tabulador, y sin esto no pasaría nada al pulsar «Intro».
 it('Intro aplica el límite escrito', async () => {
   await ready(await open());
   const field = screen.getByRole('textbox', { name: 'Potencia: desde' });
@@ -260,7 +260,7 @@ it('Intro aplica el límite escrito', async () => {
   expect(location.search).toBe('?potencia=70-');
 });
 
-// Antes, el tope del control se tomaba como si alguien lo hubiera escrito.
+// El control se dibuja en su tope, y ese tope no debe sustituir al límite escrito.
 it('un límite escrito fuera del control filtra tal cual', async () => {
   await ready(await open());
   fireEvent.click(screen.getByText('Precio de nueva'));
@@ -340,7 +340,7 @@ it('avisa de las que no tienen el dato que se pide', async () => {
 it('sin resultados, ofrece quitar el filtro que los devuelve', async () => {
   await ready(await open('?tipo=naked&velocidad=200-'));
   expect(screen.getByText('Ninguna moto cumple todo')).toBeTruthy();
-  // No es que ninguna corra tanto: es que no se sabe.
+  // La velocidad de estas motos no se conoce, y el aviso lo tiene que decir.
   expect(
     screen.getByText('A otras 20 les falta el dato de velocidad máxima.'),
   ).toBeTruthy();
@@ -364,7 +364,7 @@ it('si no basta con quitar un filtro, no lo propone', async () => {
   expect(container.querySelector('.empty ul')).toBeNull();
 });
 
-// Un enlace mal escrito dejaba la página sin lista ni filtros.
+// Un enlace mal escrito no debe dejar la página sin lista ni filtros.
 it.each(['tipo=constructor', 'energia=toString', 'carnet=valueOf'])(
   'con ?%s no sale ninguna moto, pero se puede quitar',
   async (search) => {
@@ -469,7 +469,7 @@ it('las frases que repiten el recuento o las primeras motos no se escriben', asy
   }
 });
 
-// La respuesta se redacta para la lista entera y en su orden. Al filtrar decía «en 12 de las 12
+// La respuesta se redacta para la lista entera y en su orden. Al filtrar, diría «en 12 de las 12
 // primeras» con menos motos, o «Estas son las que más se acercan» sin ninguna.
 it.each([
   ['naked que gaste poco', '', /^«Consumo bajo» no descarta.*Falta/],
@@ -491,7 +491,7 @@ it.each([
   },
 );
 
-// Arriba se cuentan también las que solo se acercan, y parecía que todas servían.
+// El recuento incluye las motos que solo se acercan, y sin esta frase parecería que todas sirven.
 it('si alguna moto no cumple todo, se ve cuántas lo cumplen', async () => {
   await ready(await open('?q=naked de mas de 115 cv'));
   expect(
@@ -508,7 +508,7 @@ it('si no se ha entendido todo, se ve', async () => {
   );
 });
 
-// Salían dos cajas seguidas: «No se ha entendido» y «Ninguna moto cumple todo».
+// Sin unirlas, saldrían dos cajas seguidas, «No se ha entendido» y «Ninguna moto cumple todo».
 it('una búsqueda sin ninguna moto se explica en una sola caja', async () => {
   const container = await open('?q=xyzzy');
   const title = await screen.findByRole('heading', { level: 2 });
@@ -522,7 +522,7 @@ it('una búsqueda sin ninguna moto se explica en una sola caja', async () => {
   expect(total()).toBe('0 motos. No se ha entendido la búsqueda.');
 });
 
-// El título de la página seguía diciendo «Motos Yamaha» encima del catálogo entero.
+// Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
 it('en una lista o en una marca se puede volver a sus filtros', async () => {
   await ready(await open('', { marca: ['Yamaha'] }));
   const back = () =>
@@ -544,7 +544,8 @@ it('el catálogo entero no tiene filtros a los que volver', async () => {
   expect(screen.queryByRole('button', { name: /^Volver/ })).toBeNull();
 });
 
-// Con ella, en un móvil no cabría ninguna moto. La página la oculta mientras lleva la marca.
+// Con la cabecera, en un móvil no cabría ninguna moto. La página la oculta mientras lleva
+// `data-searching`.
 it('la cabecera de la página deja el sitio a una búsqueda y vuelve al quitarla', async () => {
   const isSearching = () =>
     document.documentElement.hasAttribute('data-searching');
@@ -560,7 +561,7 @@ it('la cabecera de la página deja el sitio a una búsqueda y vuelve al quitarla
 it('mientras se busca, ya se ve dónde irá la respuesta', async () => {
   const container = await open('?q=naked');
   const place = container.querySelector('.summary');
-  expect(place?.textContent).toBe('Buscando las que mejor encajan…');
+  expect(place?.textContent).toBe('Buscando las motos que mejor encajan…');
   await vi.waitFor(() => expect(place?.textContent).not.toContain('Buscando'));
   expect(container.querySelector('.summary')).toBe(place);
 });
@@ -575,7 +576,7 @@ it('en pantallas estrechas, los filtros se abren en un panel', async () => {
   expect(panel.getByRole('button', { name: 'Ver 20 motos' })).toBeTruthy();
 });
 
-// Con el panel abierto no se ve la lista, y parecía que el catálogo tenía muy pocas motos.
+// Con el panel abierto no se ve la lista, y sin el aviso parecería que el catálogo tiene pocas motos.
 it('el panel de filtros avisa de las motos que se descartan sin conocer el dato', async () => {
   isWide = false;
   await ready(await open('?peso=-300'));
@@ -654,7 +655,7 @@ it('las opciones no cambian de sitio al marcarlas ni al filtrar', async () => {
   expect(brands().at(-1)).toBe('Marca 14');
 });
 
-// Es una tarifa de Países Bajos: sin decirlo, parecería el precio de aquí.
+// El precio es una tarifa de Países Bajos. Sin la aclaración, parecería el de España.
 it.each(['?precio=-6000', '?orden=precio', '?q=la mas barata'])(
   'con %s se explica de dónde sale el precio',
   async (search) => {

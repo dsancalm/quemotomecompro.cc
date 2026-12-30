@@ -45,7 +45,7 @@ describe('rivalsOf', () => {
     ).toEqual([]);
   });
 
-  // La primera parecida a la MT-07 de 2014 era una Monster que dejó de venderse ese mismo año.
+  // Sin este límite, la más parecida a la MT-07 de 2014 sería una Monster que dejó de venderse ese año.
   it('no propone la que solo coincidió con ella al final de su vida', () => {
     expect(
       brandsFor([
@@ -64,7 +64,7 @@ describe('rivalsOf', () => {
     ).toEqual(['Honda', 'Suzuki']);
   });
 
-  it('enseña cuatro como mucho: las que caben en una fila', () => {
+  it('enseña cuatro como mucho, que son las que caben en una fila', () => {
     const peers = ['Honda', 'Suzuki', 'KTM', 'BMW', 'Ducati'];
     expect(brandsFor(peers.map((brand) => bike(brand)))).toEqual(
       peers.slice(0, 4),
@@ -103,7 +103,7 @@ describe('rivalsOf', () => {
     expect(brandsFor(larger)).toEqual(['De 900']);
   });
 
-  // Casi ninguna eléctrica tiene la potencia o el peso, y ninguna ficha enseñaba motos parecidas.
+  // Casi ninguna eléctrica tiene la potencia o el peso, y con esos datos no habría motos parecidas.
   it('compara las eléctricas por velocidad y autonomía', () => {
     const electric = (brand: string, specs: Bike['specs']) =>
       bike(brand, { fuel: 'electric', specs });
@@ -116,7 +116,7 @@ describe('rivalsOf', () => {
     // Con la misma autonomía hay motos de 70 km/h y de 200, por lo que se debe saber la velocidad.
     const unknown = electric('Volta', { rangeKm: 100, ...sizeOf(1350) });
     expect(names(scooter, [fast, unknown, similar])).toEqual(['Silence']);
-    // Si la que falta es la de la propia moto, basta con la autonomía y el tamaño.
+    // Si la velocidad que falta es la de la propia moto, basta con la autonomía y el tamaño.
     expect(names(unknown.specs, [similar])).toEqual(['Silence']);
     expect(names(sizeOf(1350), [similar])).toEqual([]);
   });

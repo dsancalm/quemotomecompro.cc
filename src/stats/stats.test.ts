@@ -25,7 +25,7 @@ const bikes = (
     ...make(index),
   }));
 
-it('la cifra central no cambia por una moto disparatada', () => {
+it('la cifra central no cambia por una moto con una cifra extrema', () => {
   expect(quantile([1000, 3, 1, 2, 4], 0.5)).toBe(3);
   expect(quantile([], 0.5)).toBeUndefined();
 });

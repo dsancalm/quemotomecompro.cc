@@ -47,7 +47,7 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
   await expect(page.getByRole('columnheader')).toHaveCount(3);
 });
 
-// Se veían las comparativas propuestas y, al llegar el catálogo, la página cambiaba entera.
+// Si se vieran las comparativas propuestas, la página cambiaría entera al llegar el catálogo.
 test('con motos apartadas no se enseña antes el comparador vacío', async ({
   page,
 }) => {
@@ -69,7 +69,7 @@ test('con motos apartadas no se enseña antes el comparador vacío', async ({
   ).toBeVisible();
 });
 
-// Al volver, se veía la moto recién quitada o las de la barra en lugar de la comparativa anterior.
+// Al volver se debe ver la comparativa anterior, y no la moto recién quitada ni las de la barra.
 test('«Atrás» deshace cada cambio, también en la barra', async ({ page }) => {
   const parked = () =>
     page.evaluate(
@@ -103,13 +103,13 @@ test('«Atrás» deshace cada cambio, también en la barra', async ({ page }) =>
   await shows(1);
 });
 
-// Con doce opciones, tres de cada cuatro Vespa no aparecían y nada lo decía.
+// Con doce opciones, tres de cada cuatro Vespa no aparecerían y nada lo diría.
 test('ofrece todas las motos con ese nombre o dice que hay más', async ({
   page,
 }) => {
   await page.goto('./comparar/');
   const field = page.getByRole('combobox');
-  const more = page.getByText('Hay más: escribe el año o la cilindrada.');
+  const more = page.getByText('Hay más motos. Escribe el año o la cilindrada.');
   await field.pressSequentially('honda');
   await expect(page.getByRole('option')).toHaveCount(50);
   await expect(more).toBeVisible();
@@ -190,7 +190,7 @@ test('cada botón de comparar dice de qué generación es', async ({ page }) => 
   expect(new Set(names).size).toBe(names.length);
 });
 
-// Con una celda menos arriba, un lector de pantalla daba las cifras de una moto a la de al lado.
+// Con una celda menos arriba, un lector de pantalla asociaría cada cifra a la moto de al lado.
 test('la fila de los títulos tiene tantas celdas como las demás', async ({
   page,
 }) => {

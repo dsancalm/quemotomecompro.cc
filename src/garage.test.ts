@@ -56,7 +56,7 @@ it('si la foto de una moto apartada ya no existe, en su hueco se lee el nombre',
   expect(space?.querySelector('img')).toBeNull();
 });
 
-it('no aparta una quinta: el buscador compara cuatro como mucho', () => {
+it('no aparta una quinta, porque se comparan cuatro como mucho', () => {
   for (const name of NAMES) button(name).click();
   expect(button('Trident 660').ariaPressed).toBe('false');
   expect(voice()).toContain('Quita una');

@@ -15,7 +15,7 @@ const UNKNOWN = 0.3;
  */
 const MAX_RATIO = 1.6;
 
-/** Coincidieron a la venta al menos la mitad de los años de la que menos tiempo se vendió. */
+/** Indica si coincidieron a la venta al menos la mitad de los años de la que menos tiempo se vendió. */
 const areContemporary = (a: Bike, b: Bike) => {
   const shared =
     Math.min(a.yearTo, b.yearTo) - Math.max(a.yearFrom, b.yearFrom) + 1;
@@ -31,7 +31,7 @@ const areComparable = (a: Bike, b: Bike) => {
     return one && other ? Math.max(one / other, other / one) : [];
   });
   // Con un solo dato en común, el parecido sería una suposición. Una eléctrica debe tener además
-  // todos los de la otra: con la misma autonomía hay motos de 70 km/h y de 200.
+  // todos los de la otra, porque con la misma autonomía hay motos de 70 km/h y de 200.
   const needed =
     a.fuel === 'electric' ? COMPARED[a.fuel].filter((key) => a.specs[key]) : [];
   return (

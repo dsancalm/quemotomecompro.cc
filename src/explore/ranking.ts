@@ -26,8 +26,9 @@ function sharesOf(values: (number | undefined)[]) {
 }
 
 /**
- * Parte de las matriculaciones de la más vendida, de 0 a 1. Por puestos, una moto con 30.000
- * unidades puntuaría casi igual que otra con 2.000. La raíz evita que solo cuenten las primeras.
+ * Matriculaciones en relación con las de la moto más vendida, de 0 a 1. Si se puntuara por puestos,
+ * una moto con 30.000 unidades quedaría casi igual que otra con 2.000. La raíz evita que solo cuenten
+ * las primeras.
  */
 function salesOf(values: (number | undefined)[]) {
   const top = Math.max(1, ...values.map((value) => value ?? 0));

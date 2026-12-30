@@ -25,7 +25,7 @@
   --color-night-raised: #222b35;
   --color-night-muted: #a9b4bf;
 
-  /* Todo es recto. Solo son redondos los tiradores y la «i» de las fotos. */
+  /* Las esquinas son rectas. Solo son redondos los tiradores y la «i» de las fotos. */
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
@@ -230,7 +230,7 @@
     text-underline-offset: 0.2em;
     transition: color 0.2s;
 
-    /* Es el azul, y sobre las bandas oscuras, uno más claro. */
+    /* Este color es el azul de la web y, sobre las bandas oscuras, uno más claro. */
     &:active {
       color: var(--color-ring);
     }
@@ -516,7 +516,7 @@
     }
   }
 
-  /* Los fondos desaparecen, y los botones parecían texto suelto. */
+  /* Con colores forzados desaparecen los fondos, y sin borde los botones parecerían texto suelto. */
   @media (forced-colors: active) {
     .btn,
     .compare,

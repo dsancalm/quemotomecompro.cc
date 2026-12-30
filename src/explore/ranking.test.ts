@@ -28,7 +28,8 @@ it('en peso gana la más ligera y en potencia, la más potente', () => {
   expect(ids(rankByWeights(bikes, { potencia: 100 }))[0]).toBe('pesada-2020');
 });
 
-// Por puestos, la Z900 con 30.000 unidades quedaba detrás de motos más potentes que apenas se ven.
+// Si se puntuara por puestos, la Z900, con 30.000 unidades, quedaría detrás de motos más potentes que
+// apenas se venden.
 it('en ventas cuenta la cantidad y no solo el puesto', () => {
   const bikes = [
     bike('superventas', { powerKw: 92 }, { registrations: 30_000 }),
@@ -40,7 +41,8 @@ it('en ventas cuenta la cantidad y no solo el puesto', () => {
   );
 });
 
-// En proporción, la segunda más vendida puntuaría en ventas casi como una que no se vende.
+// Si la puntuación fuera proporcional a las ventas, la segunda más vendida puntuaría casi como una que
+// no se vende.
 it('la más vendida no gana solo por sus ventas a otra popular y mucho más potente', () => {
   const bikes = [
     bike('lider', { powerKw: 40 }, { registrations: 100_000 }),

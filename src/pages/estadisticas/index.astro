@@ -24,7 +24,7 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
 /** Primer año en el que la moto central ya daba la potencia de la actual. */
 const caught = power.find(({ value }) => value >= (last?.value ?? 0));
 const split = splitByA2(indexed, caught?.year ?? 0, last?.year ?? 0);
-/** Las que se han vendido en los dos últimos años de datos, que todavía se pueden comprar. */
+/** Motos vendidas en los dos últimos años de datos, que todavía se pueden comprar. */
 const lastYear = last?.year ?? 0;
 const TODAY: Filters = { anos: [lastYear - 1, undefined] };
 const TYPE_MEASURES: RangeKey[] = ['potencia', 'peso', 'asiento', 'consumo', 'precio'];
@@ -98,7 +98,7 @@ const records = RECORDS.map((record) => {
       split && (
         <ul class="two split">
           <li><b>{split.now.small} %</b> de las motos de más de 125 cc a la venta en {last?.year} tiene 48 CV o menos, el tope del A2. En {caught?.year} era el {split.before.small} %.</li>
-          <li><b>{split.now.others} CV</b> tiene la que queda justo en el medio entre las demás. En {caught?.year} tenía {split.before.others} CV.</li>
+          <li><b>{split.now.others} CV</b> tiene la moto que queda justo en el medio entre las demás. En {caught?.year} tenía {split.before.others} CV.</li>
         </ul>
       )
     }
@@ -113,7 +113,7 @@ const records = RECORDS.map((record) => {
 
   <section class="wrap chapter">
     <h2>Qué puedes esperar según el tipo y el carnet</h2>
-    <p class="intro">La barra abarca ocho de cada diez motos de cada grupo. La marca oscura señala la que queda justo en el medio.</p>
+    <p class="intro">La barra abarca ocho de cada diez motos de cada grupo. La marca oscura señala la moto que queda justo en el medio.</p>
     <div class="tabs">
       <fieldset>
         <legend class="sr-only">Dato</legend>
@@ -136,7 +136,7 @@ const records = RECORDS.map((record) => {
 
   <section class="wrap chapter">
     <h2>Elige por peso y potencia</h2>
-    <p class="intro">Cuántas motos hay en cada cruce. Pulsa una casilla para verlas.</p>
+    <p class="intro">Cada casilla indica cuántas motos hay con ese peso y esa potencia. Púlsala para verlas.</p>
     <table class="heat">
       <thead>
         <tr>
@@ -162,7 +162,7 @@ const records = RECORDS.map((record) => {
   <section class="chapter on-night brands">
     <div class="wrap">
       <h2>{brands[0]?.brand}, la marca más matriculada</h2>
-      <p class="intro">Matriculaciones de los modelos del catálogo: en España desde diciembre de 2014 y en Países Bajos desde 1990.</p>
+      <p class="intro">Matriculaciones de los modelos del catálogo, en España desde diciembre de 2014 y en Países Bajos desde 1990.</p>
       <ol>
         {
           brands.map(({ brand, total }) => (
@@ -180,7 +180,7 @@ const records = RECORDS.map((record) => {
   </section>
 
   <section class="wrap chapter">
-    <h2>Los récords de las que se venden hoy</h2>
+    <h2>Los récords de las motos que se venden hoy</h2>
     <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más, sin contar las de tres ruedas.</p>
     <ul class="cards records">
       {

@@ -39,7 +39,7 @@ const stops = dialStops(indexed);
     }
   </div>
   <div class="control">
-    {/* El mando ya dice la potencia y la moto. */}
+    {/* El mando ya anuncia la potencia y la moto a los lectores de pantalla. */}
     <label for="power">Potencia <output for="power" aria-live="off">{stops[START]?.label}</output></label>
     <input type="range" id="power" min="0" max={stops.length - 1} value={START} autocomplete="off">
   </div>
@@ -156,7 +156,7 @@ const stops = dialStops(indexed);
   .who {
     font-size: 1.125rem;
 
-    /* Con un nombre largo las cifras bajaban de línea, y el mando se movía bajo el dedo. */
+    /* Con un nombre largo, las cifras bajarían de línea y el mando se movería bajo el dedo. */
     @media (max-width: 30rem) {
       flex-basis: 100%;
     }

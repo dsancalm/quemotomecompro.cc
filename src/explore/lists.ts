@@ -66,7 +66,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para pistas y caminos',
     about:
-      'Trail de hasta 220\u00a0kg que no se atascan cuando se acaba el asfalto.',
+      'Trail de 250\u00a0cc o más y hasta 220\u00a0kg, para salir del asfalto.',
     filters: {
       tipo: ['adventure'],
       peso: [undefined, 220],
@@ -178,7 +178,7 @@ export const LISTS: List[] = [
     group: 'Por gasto',
     title: '300\u00a0cc o más por menos de 6500\u00a0€',
     about:
-      'El precio es la tarifa de nueva en Países Bajos: sirve para comparar, no como oferta.',
+      'El precio es la tarifa de nueva en Países Bajos y solo sirve para comparar.',
     filters: {
       cilindrada: [300, undefined],
       precio: [undefined, 6500],
@@ -212,10 +212,10 @@ export const LISTS: List[] = [
     slug: 'monocilindricas',
     group: 'Por motor',
     title: 'Monocilíndricas de 350\u00a0cc o más',
-    about: 'Un solo cilindro: sencillas y con mucho empuje abajo.',
+    about: 'Motos de un solo cilindro, sencillas y con mucho empuje abajo.',
     filters: {
       cilindros: ['1'],
-      // Las de 350 tienen 346 o 349 cc.
+      // Las motos que se conocen como de 350 cc tienen 346 o 349.
       cilindrada: [340, undefined],
       tipo: ['naked', 'classic', 'adventure', 'supermoto', 'custom'],
     },
@@ -226,7 +226,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Bicilíndricas de media cilindrada',
     about:
-      'Dos cilindros de 600 a 900\u00a0cc: el término medio que sirve para casi todo.',
+      'Motos de dos cilindros de 600 a 900\u00a0cc, un término medio que sirve para casi todo.',
     filters: {
       cilindros: ['2'],
       cilindrada: [600, 900],
@@ -239,7 +239,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Tricilíndricas',
     about:
-      'Tres cilindros: el empuje de una bicilíndrica y el estirón de una de cuatro.',
+      'Motos de tres cilindros, con el empuje de una bicilíndrica y el estirón de una de cuatro.',
     filters: { cilindros: ['3'] },
     weights: { ventas: 80, potencia: 20 },
   },
@@ -285,7 +285,7 @@ export const LISTS: List[] = [
     slug: 'deportivas-de-los-90',
     group: 'Por época',
     title: 'Deportivas de los noventa',
-    about: 'Las de los pósteres de la época, con 60\u00a0CV o más.',
+    about: 'Deportivas a la venta entre 1990 y 1999, con 60\u00a0CV o más.',
     filters: { tipo: ['sport'], anos: [1990, 1999], potencia: [60, undefined] },
     weights: { ventas: 70, potencia: 30 },
   },
@@ -294,7 +294,7 @@ export const LISTS: List[] = [
     group: 'Por época',
     title: 'Las naked de los 2000',
     about:
-      'Las que llenaron la calle entre 2000 y 2006, ahora de segunda mano.',
+      'Naked de 60\u00a0CV o más a la venta entre 2000 y 2006, ahora de segunda mano.',
     filters: { tipo: ['naked'], anos: [2000, 2006], potencia: [60, undefined] },
     weights: { ventas: 80, potencia: 20 },
   },
@@ -311,7 +311,7 @@ export const LISTS: List[] = [
     group: 'Récords',
     title: 'Las más vendidas',
     about:
-      'Por matriculaciones en España y Países Bajos. Las recientes pesan más que las descatalogadas.',
+      'Por matriculaciones en España y Países Bajos. Las motos recientes cuentan más que las descatalogadas.',
     filters: {},
     weights: { ventas: 100 },
   },
@@ -335,7 +335,7 @@ export const LISTS: List[] = [
     slug: 'potentes-y-ligeras',
     group: 'Récords',
     title: '100\u00a0CV o más y hasta 200\u00a0kg',
-    about: 'Las que mueven más potencia con menos peso.',
+    about: 'Primero van las que tienen más potencia y menos peso.',
     filters: { potencia: [100, undefined], peso: [undefined, 200] },
     weights: { potencia: 50, peso: 50 },
   },

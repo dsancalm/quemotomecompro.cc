@@ -81,7 +81,7 @@ export const choiceOf = (key: ChoiceKey): Choice => CHOICES[key];
 
 interface Range {
   label: string;
-  /** Cómo se llama el orden por este dato. Más largo no cabe en un móvil. */
+  /** Nombre del orden por este dato. Un texto más largo no cabe en un móvil. */
   order: string;
   unit: string;
   of: (bike: IndexedBike) => number | undefined;
@@ -207,7 +207,7 @@ export const isRange = (key: string): key is RangeKey =>
   Object.hasOwn(RANGES, key);
 const isChoice = (key: string): key is ChoiceKey => Object.hasOwn(CHOICES, key);
 
-/** Datos que no se aplican a todas las motos: una eléctrica no tiene cilindrada. */
+/** Datos que no se aplican a todas las motos. Por ejemplo, una eléctrica no tiene cilindrada. */
 const PARTIAL: Partial<Record<ChoiceKey | RangeKey, keyof Specs>> = {
   cilindros: 'cylinders',
   disposicion: 'engineLayout',
@@ -317,7 +317,7 @@ export function describeUnknown({ unknown, lacking }: Selection): string {
     : `${who} falta el dato de ${most}.`;
 }
 
-/** Escritos al revés, se entiende el intervalo entre los dos. */
+/** Si los límites están escritos al revés, se intercambian. */
 export const inOrder = ([min, max]: Limits): Limits =>
   (min ?? -Infinity) > (max ?? Infinity) ? [max, min] : [min, max];
 

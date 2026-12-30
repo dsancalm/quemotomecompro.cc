@@ -1,6 +1,6 @@
 /*
  * La moto se ve siempre entera, apoyada en la parte inferior y sobre un gris con un poco del color
- * de su carrocería. Al pasar el ratón, la tarjeta se enciende con ese color.
+ * de su carrocería. Al pasar el ratón, el fondo pasa a ser de ese color.
  */
 @layer components {
   .tone-red {
@@ -304,14 +304,14 @@
     }
   }
 
-  /* Autor y licencia de la foto, a un toque de distancia. */
+  /* Autor y licencia de la foto, que se abren al pulsar la «i». */
   .credit {
     summary {
       position: absolute;
       right: 0;
       bottom: 0;
       display: grid;
-      /* Cuanto más cerca de la esquina, más lejos de la rueda. */
+      /* La «i» se coloca en la esquina, para alejarla de la rueda. */
       place-items: end;
       width: 2.75rem;
       height: 2.75rem;

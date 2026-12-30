@@ -56,7 +56,7 @@ async function read(
     const { answer } = await import('~/search/answer');
     const found = answer(query, catalog);
     if (found.kind === 'comparison') return found;
-    // Es una búsqueda, y el catálogo es quien la responde. Se espera a que se abra esa página.
+    // El texto es una búsqueda, que se responde en el catálogo. Se espera a que se abra esa página.
     location.replace(`${baseUrl}catalogo/?q=${encodeURIComponent(query)}`);
     return new Promise(() => {});
   }

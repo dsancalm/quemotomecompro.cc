@@ -63,7 +63,7 @@
     border-bottom: 1px solid var(--color-border);
     transition: padding-bottom 0.25s var(--ease-out);
 
-    /* El contenido se corta solo mientras se despliega. Abierto, se vería cortado el foco. */
+    /* El contenido se recorta solo mientras se despliega. Después cortaría el contorno del foco. */
     &::details-content {
       height: 0;
       overflow-y: clip;
@@ -309,7 +309,7 @@
       max-width: 24rem;
     }
 
-    /* Arriba, cuántas hay y cómo se ven. Debajo, los filtros y el orden. */
+    /* El recuento y la vista van arriba. Los filtros y el orden, debajo. */
     @media (max-width: 47.99rem) {
       p {
         flex-basis: calc(100% - 7rem);
@@ -625,7 +625,7 @@
     visibility: hidden;
   }
 
-  /* Lo que solo se oculta se descarga, y esas fotos no se van a ver. */
+  /* Con `visibility: hidden`, el navegador descargaría unas fotos que no se van a ver. */
   [data-pending] .explorer .results img {
     display: none;
   }
@@ -650,7 +650,8 @@
       linear-gradient(to left, rgb(20 26 33 / 0.18), transparent) right /
       1.25rem 100% no-repeat scroll;
 
-    /* Caben todas las columnas. Sin desplazamiento propio, los títulos se quedan debajo de la cabecera. */
+    /* A partir de 80rem caben todas las columnas. Sin desplazamiento propio, los títulos se quedan fijos
+     * debajo de la cabecera. */
     @media (max-width: 79.99rem) {
       thead th:first-child {
         position: sticky;
@@ -675,7 +676,7 @@
         scroll-margin-top: 3.75rem;
       }
 
-      /* Los títulos siguen a la vista y ya la llevan. */
+      /* Los títulos siguen a la vista y ya llevan la unidad. */
       td small {
         display: none;
       }
