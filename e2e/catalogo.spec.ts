@@ -121,6 +121,32 @@ test('al volver de una ficha se sigue donde se estaba', async ({ page }) => {
   await expect(page.locator('.card')).not.toHaveCount(48);
 });
 
+// El título seguía diciendo «Motos Yamaha» encima del catálogo entero, y nada devolvía los filtros.
+for (const [path, name, own] of [
+  ['marcas/yamaha', 'Volver a los filtros de la marca', 'Quitar Yamaha'],
+  ['listas/electricas', 'Volver a los filtros de la lista', 'Quitar Eléctrica'],
+] as const)
+  test(`en ${path} se vuelve a sus filtros sin que se mueva la lista`, async ({
+    page,
+  }) => {
+    await page.goto(`./${path}/`);
+    await ready(page);
+    const before = (await total(page).textContent()) ?? '';
+    const top = async () =>
+      (await page.locator('.results').boundingBox())?.y ?? 0;
+    const start = await top();
+    const back = page.getByRole('button', { name });
+    await expect(back).toBeHidden();
+    await page.getByRole('button', { name: own, exact: true }).click();
+    await expect(total(page)).not.toHaveText(before);
+    await expect(back).toBeInViewport({ ratio: 1 });
+    expect(await top()).toBeCloseTo(start, 0);
+    await back.click();
+    await expect(total(page)).toHaveText(before);
+    await expect(page).toHaveURL(new RegExp(`${path}/$`));
+    await expect(back).toBeHidden();
+  });
+
 test('Atrás deshace el último filtro', async ({ page }) => {
   await page.goto('./catalogo/?tipo=naked&carnet=A2');
   await ready(page);

@@ -50,10 +50,7 @@ const EXPLAINED: [RangeKey, RegExp][] = [
   ['autonomia', /autonomía/i],
 ];
 
-/**
- * Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. Con filtros o con
- * otro orden, además, dejarían de ser ciertas.
- */
+/** Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. */
 const REPEATED = /^(La que mejor encaja|Después,)/;
 const COUNTED = /^[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\./;
 
@@ -161,6 +158,20 @@ export default function Explorer({
     return query ? selection.bikes : rankByWeights(selection.bikes, weights);
   }, [selection, order, query, weights]);
 
+  // Sin ninguna moto, la respuesta explica por qué en el sitio de la lista.
+  const [title = '', ...details] =
+    answered && !answered.candidates.length
+      ? answered.summary.join(' ').split(/(?<=\.) /)
+      : [];
+  const reason = title
+    ? { title: title.slice(0, -1), details: details.join(' ') }
+    : undefined;
+  // Con filtros o con otro orden, parte de la respuesta deja de ser cierta.
+  const outdated = [
+    ...(bikes?.length === pool?.length ? [] : (answered?.ofWhole ?? [])),
+    ...(order === 'mejores' ? [] : (answered?.ofOrder ?? [])),
+  ];
+
   // Hasta que llega el catálogo se enseña lo que se calculó al compilar, si es lo que se pide.
   const isInitial = !query && filters === preset && order === 'mejores';
   const list = bikes ?? (isInitial ? initial.bikes : undefined);
@@ -242,6 +253,7 @@ export default function Explorer({
         pool={pool ?? []}
         filters={applied}
         missing={missing}
+        reason={reason}
         onFilter={filter}
         onClear={() => go({ filters: {}, query: '' })}
       />
@@ -309,6 +321,7 @@ export default function Explorer({
             ) : (
               <>
                 <b>{formatNumber(total)}</b> {total === 1 ? 'moto' : 'motos'}
+                {reason && <span className="sr-only">. {reason.title}.</span>}
               </>
             )}
           </p>
@@ -372,16 +385,21 @@ export default function Explorer({
         <ActiveFilters
           query={query}
           filters={filters}
+          preset={preset}
+          owner={weights === POPULAR ? 'la marca' : 'la lista'}
           onFilter={filter}
           onClearQuery={() => go({ query: '' })}
         />
-        {query && !hasFailed && (
+        {query && !hasFailed && !reason && (
           <div className="summary">
             {/* Guarda el sitio de la respuesta, para que la lista no salte al llegar. */}
             {!answered && <p>Buscando las que mejor encajan…</p>}
             {answered?.summary
               .filter(
-                (one) => !REPEATED.test(one) && !(isExact && COUNTED.test(one)),
+                (one) =>
+                  !REPEATED.test(one) &&
+                  !(isExact && COUNTED.test(one)) &&
+                  !outdated.includes(one),
               )
               .map((one) => (
                 <p key={one}>{one}</p>

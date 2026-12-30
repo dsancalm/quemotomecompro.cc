@@ -8,6 +8,7 @@ import {
   RANGE_KEYS,
   type RangeKey,
   rangeOf,
+  writeFilters,
 } from '~/explore/filters';
 
 interface Active {
@@ -52,6 +53,10 @@ export function listActive(filters: Filters): Active[] {
 interface Props {
   query: string;
   filters: Filters;
+  /** Filtros de partida de la página. */
+  preset: Filters;
+  /** De quién son esos filtros. */
+  owner: 'la lista' | 'la marca';
   onFilter: (filters: Filters) => void;
   onClearQuery: () => void;
 }
@@ -60,11 +65,15 @@ interface Props {
 export default function ActiveFilters({
   query,
   filters,
+  preset,
+  owner,
   onFilter,
   onClearQuery,
 }: Props) {
   const active = listActive(filters);
-  if (!query && !active.length) return null;
+  const own = writeFilters(preset);
+  const hasLeft = own && writeFilters(filters) !== own;
+  if (!query && !active.length && !hasLeft) return null;
   return (
     <ul className="chips" aria-label="Filtros activos">
       {query && (
@@ -88,6 +97,17 @@ export default function ActiveFilters({
         <li>
           <button type="button" className="clear" onClick={() => onFilter({})}>
             Quitar todos
+          </button>
+        </li>
+      )}
+      {hasLeft && (
+        <li>
+          <button
+            type="button"
+            className="clear"
+            onClick={() => onFilter(preset)}
+          >
+            Volver a los filtros de {owner}
           </button>
         </li>
       )}

@@ -453,21 +453,43 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
   await vi.waitFor(() => expect(cards()).toHaveLength(48));
 });
 
-// Con filtros o con otro orden no serían ciertas, y un lector de pantalla las leería igual. Se reconocen
-// por su principio: si cambia en `recommend.ts`, hay que cambiarlo también en el explorador.
+// Se reconocen por su principio: si cambia en `recommend.ts`, hay que cambiarlo también en el
+// explorador.
 it('las frases que repiten el recuento o las primeras motos no se escriben', async () => {
   for (const [search, rest] of [
     ['naked', ''],
     ['naked que gaste poco', 'Falta'],
   ] as const) {
-    const container = await open(`?q=${search}&marca=Honda`);
-    await vi.waitFor(() => expect(total()).toBe('10 motos'));
+    const container = await open(`?q=${search}`);
+    await vi.waitFor(() => expect(total()).toBe('20 motos'));
     const said = container.querySelector('.summary')?.textContent;
     expect(said).toContain(rest);
     expect(said).not.toMatch(/motos cumplen|La que mejor encaja|Después/);
     cleanup();
   }
 });
+
+// La respuesta se redacta para la lista entera y en su orden. Al filtrar decía «en 12 de las 12
+// primeras» con menos motos, o «Estas son las que más se acercan» sin ninguna.
+it.each([
+  ['naked que gaste poco', '', /^«Consumo bajo» no descarta.*Falta/],
+  [
+    'naked que gaste poco',
+    '&marca=Honda',
+    /^«Consumo bajo» no descarta[^.]*\.$/,
+  ],
+  ['naked que gaste poco', '&orden=potencia', /^$/],
+  ['naked de mas de 200 cv', '', /^.*ninguna moto cumple.*Estas son/],
+  ['naked de mas de 200 cv', '&marca=Honda', /ninguna moto cumple[^.]*\.$/],
+  ['naked de mas de 200 cv', '&orden=potencia', /ninguna moto cumple.*Estas/],
+])(
+  '«%s%s» solo dice lo que es cierto de esa lista',
+  async (search, rest, said) => {
+    const container = await open(`?q=${search}${rest}`);
+    await vi.waitFor(() => expect(total()).toMatch(/moto/));
+    expect(container.querySelector('.summary')?.textContent).toMatch(said);
+  },
+);
 
 // Arriba se cuentan también las que solo se acercan, y parecía que todas servían.
 it('si alguna moto no cumple todo, se ve cuántas lo cumplen', async () => {
@@ -484,6 +506,42 @@ it('si no se ha entendido todo, se ve', async () => {
   expect((await screen.findByText(/que se han entendido\.$/)).className).toBe(
     '',
   );
+});
+
+// Salían dos cajas seguidas: «No se ha entendido» y «Ninguna moto cumple todo».
+it('una búsqueda sin ninguna moto se explica en una sola caja', async () => {
+  const container = await open('?q=xyzzy');
+  const title = await screen.findByRole('heading', { level: 2 });
+  expect(title.textContent).toBe('No se ha entendido la búsqueda');
+  expect(container.querySelector('.empty')?.textContent).toContain(
+    'Puedes indicar la cilindrada',
+  );
+  expect(container.querySelector('.summary')).toBeNull();
+  expect(container.textContent).not.toMatch(/cumple todo|usa los filtros/);
+  // El recuento es lo que anuncian los lectores de pantalla.
+  expect(total()).toBe('0 motos. No se ha entendido la búsqueda.');
+});
+
+// El título de la página seguía diciendo «Motos Yamaha» encima del catálogo entero.
+it('en una lista o en una marca se puede volver a sus filtros', async () => {
+  await ready(await open('', { marca: ['Yamaha'] }));
+  const back = () =>
+    screen.queryByRole('button', { name: 'Volver a los filtros de la marca' });
+  expect(back()).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar Yamaha' }));
+  expect(total()).toBe('60 motos');
+  fireEvent.click(back() as HTMLElement);
+  expect(total()).toBe('30 motos');
+  expect(location.search).toBe('');
+  expect(back()).toBeNull();
+  // Con un filtro más también se ha salido de los de partida.
+  fireEvent.click(screen.getByText('Naked'));
+  expect(back()).toBeTruthy();
+});
+
+it('el catálogo entero no tiene filtros a los que volver', async () => {
+  await ready(await open('?tipo=naked'));
+  expect(screen.queryByRole('button', { name: /^Volver/ })).toBeNull();
 });
 
 // Con ella, en un móvil no cabría ninguna moto. La página la oculta mientras lleva la marca.

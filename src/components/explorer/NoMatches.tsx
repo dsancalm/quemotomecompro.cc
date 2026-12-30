@@ -3,12 +3,19 @@ import { formatNumber } from '~/catalog/specs';
 import { type Filters, select } from '~/explore/filters';
 import { listActive } from './ActiveFilters';
 
+export interface Reason {
+  title: string;
+  details: string;
+}
+
 interface Props {
   /** Motos entre las que se filtra: el catálogo o la respuesta a la búsqueda. */
   pool: IndexedBike[];
   filters: Filters;
   /** Aviso de las motos que se descartan porque les falta un dato. */
   missing: string | undefined;
+  /** Por qué la búsqueda no encuentra ninguna moto, aunque se quiten los filtros. */
+  reason: Reason | undefined;
   onFilter: (filters: Filters) => void;
   onClear: () => void;
 }
@@ -18,6 +25,7 @@ export default function NoMatches({
   pool,
   filters,
   missing,
+  reason,
   onFilter,
   onClear,
 }: Props) {
@@ -25,13 +33,14 @@ export default function NoMatches({
   const options = asked
     .map((one) => ({ ...one, count: select(pool, one.without).bikes.length }))
     .filter(({ count }) => count);
-  let advice = 'Prueba a escribirlo de otra forma o usa los filtros.';
+  let advice = 'Prueba a escribirlo de otra forma.';
   if (options.length) advice = 'Prueba a quitar uno de los filtros:';
   else if (asked.length)
     advice = 'Prueba a quitar varios filtros o a escribirlo de otra forma.';
   return (
     <div className="empty">
-      <h2>Ninguna moto cumple todo</h2>
+      <h2>{reason?.title ?? 'Ninguna moto cumple todo'}</h2>
+      {reason?.details && <p>{reason.details}</p>}
       {missing && <p>{missing}</p>}
       <p>{advice}</p>
       {options.length > 0 && (
