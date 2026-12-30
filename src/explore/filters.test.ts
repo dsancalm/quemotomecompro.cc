@@ -1,0 +1,96 @@
+import { describe, expect, it } from 'vitest';
+import type { IndexedBike } from '~/catalog/schema';
+import {
+  describeLimits,
+  type Filters,
+  readFilters,
+  select,
+  writeFilters,
+} from './filters';
+
+const bike = (id: string, rest: Partial<IndexedBike> = {}): IndexedBike => ({
+  id,
+  brand: 'Yamaha',
+  model: id,
+  yearFrom: 2014,
+  yearTo: 2020,
+  fuel: 'gasoline',
+  specs: {},
+  ...rest,
+});
+const ids = (catalog: IndexedBike[], filters: Filters) =>
+  select(catalog, filters).bikes.map(({ id }) => id);
+const read = (search: string) => readFilters(new URLSearchParams(search));
+
+describe('seleccionar motos', () => {
+  const catalog = [
+    bike('naked-73', { category: 'naked', specs: { powerKw: 54 } }),
+    bike('naked-125', { category: 'naked', specs: { powerKw: 92 } }),
+    bike('trail-73', { category: 'adventure', specs: { powerKw: 54 } }),
+    bike('naked-sin-dato', { category: 'naked' }),
+  ];
+
+  it('exige todos los filtros, y dentro de uno basta con una opción', () => {
+    expect(
+      ids(catalog, { tipo: ['naked'], potencia: [undefined, 100] }),
+    ).toEqual(['naked-73']);
+    expect(ids(catalog, { tipo: ['naked', 'adventure'] })).toHaveLength(4);
+  });
+
+  // El usuario piensa en caballos. Si se comparasen los kilovatios, saldrían otras motos.
+  it('el límite incluye la moto que tiene justo esa potencia en CV', () => {
+    expect(ids(catalog, { potencia: [73, 73] })).toEqual([
+      'naked-73',
+      'trail-73',
+    ]);
+  });
+
+  it('descarta la que no tiene el dato, pero la cuenta aparte', () => {
+    const { bikes, unknown } = select(catalog, { potencia: [50, undefined] });
+    expect(bikes).toHaveLength(3);
+    expect(unknown).toBe(1);
+  });
+
+  it('una moto a la venta de 2014 a 2020 aparece al buscar las de 2017', () => {
+    expect(ids(catalog, { anos: [2017, 2017] })).toHaveLength(4);
+    expect(ids(catalog, { anos: [2021, undefined] })).toEqual([]);
+  });
+
+  // El número que hay junto a cada opción debe coincidir con las motos que salen al marcarla.
+  it('cada recuento es lo que quedaría al elegir esa opción', () => {
+    const filters: Filters = { tipo: ['naked'], potencia: [undefined, 100] };
+    const { facets } = select(catalog, filters);
+    for (const [type, count] of Object.entries(facets.choices.tipo))
+      expect(ids(catalog, { ...filters, tipo: [type] })).toHaveLength(count);
+    expect(facets.choices.tipo).toEqual({ naked: 1, adventure: 1 });
+  });
+
+  it('lo que pasa del límite del control se dibuja en el último tramo', () => {
+    const { facets } = select([bike('h2r', { specs: { powerKw: 240 } })], {});
+    expect(facets.ranges.potencia.at(-1)).toBe(1);
+  });
+});
+
+describe('filtros en la dirección', () => {
+  it('lo escrito se vuelve a leer igual', () => {
+    const filters: Filters = {
+      marca: ['Harley-Davidson', 'SWM'],
+      potencia: [50, undefined],
+      peso: [undefined, 200],
+      consumo: [2.5, 4],
+    };
+    expect(read(writeFilters(filters))).toEqual(filters);
+  });
+
+  it('ignora lo que no es un filtro o no es un número', () => {
+    expect(read('utm=x&potencia=abc&tipo=&peso=-')).toEqual({});
+  });
+});
+
+it('describe los intervalos como se dicen', () => {
+  expect(describeLimits('potencia', [50, undefined])).toBe('desde 50 CV');
+  expect(describeLimits('precio', [undefined, 10_000])).toBe('hasta 10.000 €');
+  expect(describeLimits('peso', [150, 200])).toBe('de 150 a 200 kg');
+  // Un año no lleva punto de millar ni unidad.
+  expect(describeLimits('anos', [2015, 2015])).toBe('2015');
+});

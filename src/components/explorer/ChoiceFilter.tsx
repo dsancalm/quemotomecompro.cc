@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { formatNumber } from '~/catalog/specs';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type ChoiceKey, choiceOf } from '~/explore/filters';
@@ -28,7 +28,6 @@ export default function ChoiceFilter({
   counts,
   onChange,
 }: Props) {
-  const id = useId();
   const [text, setText] = useState('');
   const [isWhole, setIsWhole] = useState(false);
   const { label, name: nameOf, values } = choiceOf(name);
@@ -61,9 +60,9 @@ export default function ChoiceFilter({
       <ul className="options">
         {shown.map((value) => (
           <li key={value}>
-            <label htmlFor={`${id}-${value}`}>
+            {/* biome-ignore lint/a11y/noLabelWithoutControl: la casilla está dentro. */}
+            <label>
               <Checkbox
-                id={`${id}-${value}`}
                 checked={chosen.includes(value)}
                 onCheckedChange={(isChecked) => {
                   const next = isChecked

@@ -1,0 +1,182 @@
+import { expect, type Page, test } from '@playwright/test';
+import { violations } from './axe';
+
+const PAGES = [
+  './',
+  './catalogo/',
+  './catalogo/?tipo=naked&potencia=70-120',
+  './catalogo/?vista=tabla&orden=peso',
+  './catalogo/?q=trail para el A2 que gaste poco',
+  './listas/',
+  './listas/primera-moto-a2/',
+  './comparar/',
+  './comparar/?q=z900 vs cb650r',
+  './estadisticas/',
+  './marcas/',
+  './marcas/honda/',
+  './motos/kawasaki-z900-2017/',
+  './404.html',
+];
+const settle = async (page: Page, path: string) => {
+  await page.goto(path);
+  await page.waitForLoadState('networkidle');
+};
+
+for (const path of PAGES) {
+  test(`${path} no tiene errores ni fallos de accesibilidad`, async ({
+    page,
+  }) => {
+    const errors: string[] = [];
+    page.on('pageerror', ({ message }) => errors.push(message));
+    // Aquí aparecen también los incumplimientos de la política de contenido.
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await settle(page, path);
+    expect(errors).toEqual([]);
+    expect(await violations(page)).toEqual([]);
+  });
+
+  test(`${path} cabe en un móvil de 320 px`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'La anchura es la misma en los dos proyectos.');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await settle(page, path);
+    // Con `innerWidth` no se detectaría, porque el móvil aleja la página para que quepa.
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
+  });
+}
+
+test('los menús se abren, se recorren y se cierran con el teclado', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'En el móvil el menú es la barra inferior.');
+  await page.goto('./');
+  const lists = page.getByRole('button', { name: 'Listas' });
+  await lists.focus();
+  await page.keyboard.press('Enter');
+  const first = page.locator('.masthead').getByRole('link', {
+    name: 'Para la ciudad',
+  });
+  await expect(first).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(first).toBeHidden();
+  await expect(lists).toBeFocused();
+  await lists.click();
+  await first.click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Para la ciudad' }),
+  ).toBeVisible();
+});
+
+test('en el móvil, el menú llega a las marcas y a cada tipo', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador el menú está en la cabecera.');
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Menú' }).click();
+  await expect(page.locator('#menu')).toBeVisible();
+  expect(await violations(page)).toEqual([]);
+  await page
+    .locator('#menu')
+    .getByRole('link', { name: /^Trail/ })
+    .click();
+  await expect(page).toHaveURL(/catalogo\/\?tipo=adventure$/);
+});
+
+test('el buscador de la portada no admite más de 200 caracteres', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const box = page.locator('#query');
+  await box.pressSequentially('a'.repeat(205));
+  await expect(box).toHaveValue('a'.repeat(200));
+});
+
+// La versión anterior guardaba las búsquedas en la portada, y esos enlaces siguen por ahí.
+for (const [old, now] of [
+  ['./?q=naked', /\/catalogo\/\?q=naked$/],
+  [
+    './?q=z900%20vs%20cb650r&id=kawasaki-z900-2017&id=honda-cb650r-2019',
+    /\/comparar\/\?q=/,
+  ],
+] as const)
+  test(`el enlace antiguo ${old} sigue funcionando`, async ({ page }) => {
+    await page.goto(old);
+    await expect(page).toHaveURL(now);
+  });
+
+test('el mando de la portada cambia de moto y lleva a su tramo', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const dial = page.getByRole('slider');
+  const shown = page.locator('.hero .go:visible');
+  const before = await shown.textContent();
+  await dial.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(shown).not.toHaveText(before ?? '');
+  await shown.click();
+  await expect(page).toHaveURL(/catalogo\/\?potencia=/);
+});
+
+test('con menos movimiento no se anima nada', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./');
+  const running = await page.evaluate(() =>
+    document
+      .getAnimations()
+      .map((animation) => (animation as CSSAnimation).animationName),
+  );
+  expect(running).toEqual([]);
+});
+
+test('con el teclado, la cabecera y la barra no tapan el enlace enfocado', async ({
+  page,
+}) => {
+  await page.goto('./');
+  await page.locator('footer a').last().focus();
+  const hidden: string[] = [];
+  for (let step = 0; step < 150; step += 1) {
+    await page.keyboard.press('Shift+Tab');
+    const name = await page.evaluate(async () => {
+      const link = document.activeElement;
+      if (!link || link === document.body) return undefined;
+      if (link.closest('.masthead, .dock')) return '';
+      // Son los dos cuadros que tarda en asentarse el desplazamiento.
+      await new Promise(requestAnimationFrame);
+      await new Promise(requestAnimationFrame);
+      const isSeen = [...link.getClientRects()].some(
+        ({ x, y, width, height }) => {
+          const top = document.elementFromPoint(x + width / 2, y + height / 2);
+          return link.contains(top) || top?.contains(link);
+        },
+      );
+      return isSeen ? '' : link.textContent || link.outerHTML;
+    });
+    if (name === undefined) break;
+    if (name) hidden.push(name.trim());
+  }
+  expect(hidden).toEqual([]);
+});
+
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('se ven las primeras motos de una lista y se llega a cualquier otra', async ({
+    page,
+  }) => {
+    await page.goto('./listas/para-ciudad/');
+    await expect(page.locator('.card h3 a').first()).toBeVisible();
+    await expect(page.locator('.card')).toHaveCount(24);
+    await page.locator('.no-script a').click();
+    await expect(page).toHaveURL(/marcas\/$/);
+  });
+});

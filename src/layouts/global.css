@@ -75,6 +75,12 @@
     &:has(.versus) {
       --tray: 0px;
     }
+
+    /* Con la página muy ampliada, las barras fijas taparían casi todo. */
+    @media (max-height: 20rem) {
+      --dock: 0px;
+      --tray: 0px;
+    }
   }
 
   body {

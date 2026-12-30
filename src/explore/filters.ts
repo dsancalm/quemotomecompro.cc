@@ -90,7 +90,7 @@ interface Range {
 }
 
 const FIRST_YEAR = 1990;
-const LAST_YEAR = 2026;
+const LAST_YEAR = new Date().getFullYear();
 
 /** Filtros con un mínimo y un máximo. */
 export const RANGES = {

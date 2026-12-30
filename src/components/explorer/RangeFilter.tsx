@@ -34,7 +34,12 @@ export default function RangeFilter({
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
-  const commit = (nextLow: number | null, nextHigh: number | null) => {
+  const commit = (typedLow: number | null, typedHigh: number | null) => {
+    // Si se escriben al revés, se entiende el intervalo entre los dos.
+    const isSwapped =
+      typedLow !== null && typedHigh !== null && typedLow > typedHigh;
+    const nextLow = isSwapped ? typedHigh : typedLow;
+    const nextHigh = isSwapped ? typedLow : typedHigh;
     const next: Limits = [
       nextLow === null || nextLow <= min ? undefined : nextLow,
       nextHigh === null || nextHigh >= max ? undefined : nextHigh,

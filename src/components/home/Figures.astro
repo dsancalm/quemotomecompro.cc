@@ -5,7 +5,7 @@ import { formatNumber } from '~/catalog/specs';
 import { medianByYear, spreadByType } from '~/stats/stats';
 
 const base = import.meta.env.BASE_URL;
-const power = medianByYear(indexed, 'potencia', [1990, 2026]);
+const power = medianByYear(indexed, 'potencia');
 const last = power.length - 1;
 const highest = Math.max(...power.map(({ value }) => value));
 const bars = power.map(({ value }, index) => `M${index + 0.5} 40v-${((value / highest) * 38).toFixed(1)}`);

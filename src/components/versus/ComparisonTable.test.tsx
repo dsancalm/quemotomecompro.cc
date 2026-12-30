@@ -22,7 +22,7 @@ const bike = (
 });
 
 const bestOf = (label: string, bikes: IndexedBike[]) => {
-  render(<ComparisonTable {...compare(bikes)} baseUrl="/" />);
+  render(<ComparisonTable {...compare(bikes)} />);
   const row = screen.getByRole('row', { name: new RegExp(`^${label}`) });
   return within(row)
     .getAllByRole('cell')
@@ -51,7 +51,6 @@ it('con dos casi empatadas señala las dos', () => {
 it('distingue por los años dos generaciones del mismo modelo', () => {
   render(
     <ComparisonTable
-      baseUrl="/"
       {...compare([bike('MT-09', {}, 2013), bike('MT-09', {}, 2021)])}
     />,
   );
@@ -64,7 +63,6 @@ it('distingue por los años dos generaciones del mismo modelo', () => {
 it('marca las filas en las que ninguna moto se distingue', () => {
   render(
     <ComparisonTable
-      baseUrl="/"
       {...compare([
         bike('A', { powerKw: 70, tankL: 17 }),
         bike('B', { powerKw: 90, tankL: 17 }),
@@ -82,7 +80,6 @@ it('marca las filas en las que ninguna moto se distingue', () => {
 it('escribe entero cada dato, con unidad, con paréntesis o sin cifra', () => {
   render(
     <ComparisonTable
-      baseUrl="/"
       {...compare([
         bike('A', { powerKw: 92.2, priceEur: 10599, cylinders: 4 }),
         bike('B', { powerKw: 54, consumptionL100Km: 4.3 }),

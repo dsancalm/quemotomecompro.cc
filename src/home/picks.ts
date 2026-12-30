@@ -1,22 +1,5 @@
 /** Motos elegidas a mano para la portada y el índice de marcas. */
 
-/** Moto principal de la portada. */
-export const COVER = 'suzuki-sv650-1999';
-
-/** Una moto por época, para el recorrido desde 1990 hasta hoy. */
-export const WALK = [
-  'honda-xl600v-transalp-1990',
-  'honda-cb-seven-fifty-1992',
-  'kawasaki-ninja-zx-6r-1995',
-  'yamaha-yzf-r1-1998',
-  'triumph-speed-triple-2002',
-  'ducati-desmosedici-rr-2008',
-  'ktm-390-duke-2013',
-  'royal-enfield-interceptor-650-2019',
-  'bmw-r-1300-gs-2023',
-  'yamaha-yzf-r9-2025',
-];
-
 /**
  * Moto que representa a cada tipo, fotografiada de lado para que se distinga. En los tipos que
  * faltan se usa la más matriculada.
@@ -61,8 +44,6 @@ export const DUELS: [string, string][] = [
  * navegador.
  */
 export const PINNED = [
-  COVER,
-  ...WALK,
   ...TYPE_FACES,
   ...BRAND_FACES,
   ...DUELS.flat(),

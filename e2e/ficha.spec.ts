@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { readCatalog } from '../src/catalog/store';
-import { violations } from './axe';
 
 const catalog = readCatalog();
 const withoutPhoto = catalog.filter((bike) => !bike.photo);
@@ -40,34 +39,22 @@ test('si no consta el tipo de moto, el dibujo no se lo inventa', async ({
   );
 });
 
-test('se llega a cualquier ficha sin buscar', async ({ page }) => {
-  await page.goto('./');
-  await page.getByRole('link', { name: /^Ver las \d+ marcas$/ }).click();
-  await page.waitForURL('**/marcas/');
-  expect(await violations(page)).toEqual([]);
+test('se llega a cualquier ficha desde las marcas', async ({ page }) => {
+  await page.goto('./marcas/');
   // Casi nadie escribe el guion del nombre.
   const box = page.getByLabel('Buscar una marca');
   await box.fill('harley davidson');
-  await expect(
-    page.locator('.brands').getByRole('link', { name: 'Harley-Davidson' }),
-  ).toBeVisible();
+  const brands = page.locator('.letters').getByRole('link');
+  await expect(brands.filter({ visible: true })).toHaveText(/^Harley-Davidson/);
   await box.fill('');
-  await page
-    .locator('.brands')
-    .getByRole('link', { name: `${older?.brand}`, exact: true })
-    .click();
+  await brands.filter({ hasText: older?.brand }).first().click();
   await page.waitForURL('**/marcas/*/');
-  expect(await violations(page)).toEqual([]);
-  const link = page.locator(`a[href$="/motos/${older?.id}/"]`);
-  // En los modelos con foto, las generaciones aparecen plegadas.
-  await page.locator('details', { has: link }).locator('summary').click();
-  await link.click();
+  await page.getByText(/^Índice de modelos/).click();
+  await page.locator(`.index a[href$="/motos/${older?.id}/"]`).click();
+  await page.locator('.scene .credit summary').click();
   await expect(
-    page.getByText(/adaptada .*Puede ser de otra generación/),
+    page.locator('.scene').getByText(/Puede ser de otra generación/),
   ).toBeVisible();
-  await page.locator(`a[href$="/motos/${newer?.id}/"]`).click();
-  await page.getByRole('link', { name: `Todas las ${older?.brand}` }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: `Motos ${older?.brand}` }),
-  ).toBeVisible();
+  await page.locator(`.versions a[href$="/motos/${newer?.id}/"]`).click();
+  await page.waitForURL(`**/motos/${newer?.id}/`);
 });

@@ -2,6 +2,7 @@ import type { Category, IndexedBike } from '~/catalog/schema';
 import { CATEGORY_NAMES } from '~/catalog/specs';
 import {
   type Filters,
+  type Limits,
   type RangeKey,
   rangeOf,
   select,
@@ -17,6 +18,9 @@ export function quantile(values: number[], share: number): number | undefined {
 const known = (bikes: IndexedBike[], key: RangeKey) =>
   bikes.flatMap((bike) => rangeOf(key).of(bike) ?? []);
 
+/** Con menos motos, las cifras no son representativas. */
+const MIN_COUNT = 20;
+
 interface Point {
   year: number;
   value: number;
@@ -28,12 +32,10 @@ interface Point {
  * Cifra central de las motos a la venta cada año. Se dejan fuera las de 125 cc o menos, porque la
  * proporción de scooters pequeños en los registros cambia según la época.
  */
-export function medianByYear(
-  bikes: IndexedBike[],
-  key: RangeKey,
-  [from, to]: [number, number],
-): Point[] {
+export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
   const big = bikes.filter(({ specs }) => (specs.displacementCc ?? 0) > 125);
+  const from = Math.min(...big.map(({ yearFrom }) => yearFrom));
+  const to = Math.max(...big.map(({ yearTo }) => yearTo));
   return Array.from({ length: to - from + 1 }, (_, index) => from + index)
     .map((year) => {
       const values = known(
@@ -44,7 +46,7 @@ export function medianByYear(
       );
       return { year, value: quantile(values, 0.5), count: values.length };
     })
-    .filter((point): point is Point => point.value !== undefined);
+    .filter((point): point is Point => point.count >= MIN_COUNT);
 }
 
 export interface TypeSpread {
@@ -55,9 +57,6 @@ export interface TypeSpread {
   high: number;
   count: number;
 }
-
-/** Con menos motos, el reparto no es representativo. */
-const MIN_COUNT = 20;
 
 /** Entre qué valores está el 80 % central de cada tipo de moto, de menor a mayor. */
 export function spreadByType(
@@ -98,16 +97,18 @@ export function crossCount(
   column: { key: RangeKey; cuts: number[] },
 ): Cell[][] {
   const bandsOf = ({ cuts }: typeof row) =>
-    [undefined, ...cuts].map((from, index): [number?, number?] => [
-      from,
-      cuts[index] === undefined ? undefined : (cuts[index] as number) - 1,
-    ]);
+    [undefined, ...cuts].map(
+      (from, index): Limits => [
+        from,
+        cuts[index] === undefined ? undefined : (cuts[index] as number) - 1,
+      ],
+    );
   const cells = bandsOf(row).map((rowBand) =>
     bandsOf(column).map((columnBand) => {
-      const filters = {
+      const filters: Filters = {
         [row.key]: rowBand,
         [column.key]: columnBand,
-      } as Filters;
+      };
       return {
         count: select(bikes, filters).bikes.length,
         search: `?${writeFilters(filters)}`,

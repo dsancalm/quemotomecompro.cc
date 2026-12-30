@@ -1,0 +1,110 @@
+// @vitest-environment happy-dom
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { toColumns } from '~/columns';
+import { testBikes } from '~/search/testBikes';
+import type Comparator from './Comparator';
+
+let View: typeof Comparator;
+beforeEach(async () => {
+  // El catálogo se guarda en el módulo. Con uno nuevo, cada test parte de cero.
+  vi.resetModules();
+  View = (await import('./Comparator')).default;
+});
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+  history.replaceState(null, '', '/');
+  vi.unstubAllGlobals();
+});
+
+function open(
+  search = '',
+  fetch: () => Promise<Response> = async () =>
+    Response.json(toColumns(testBikes)),
+) {
+  vi.stubGlobal('fetch', fetch);
+  history.replaceState(null, '', `/comparar/${search}`);
+  render(
+    <View baseUrl="/" indexUrl="/c.json">
+      <p>Las dudas de siempre</p>
+    </View>,
+  );
+}
+const compared = async () =>
+  within(await screen.findByRole('list', { name: 'Motos comparadas' }))
+    .getAllByRole('heading', { level: 3 })
+    .map(({ textContent }) => textContent);
+const Z900 = 'kawasaki-z900-2025';
+const CB650R = 'honda-cb650r-2019';
+
+it('compara las motos de la dirección y destaca cuál elegir', async () => {
+  open(`?id=${Z900}&id=${CB650R}&id=${Z900}&id=no-existe`);
+  expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
+  expect(document.title).toBe('Z900 o CB650R');
+  expect(document.querySelector('.verdict')?.textContent).toMatch(/^Elige /);
+  expect(screen.getByRole('table')).toBeTruthy();
+});
+
+it('entiende una comparación escrita', async () => {
+  open('?q=z900 2025 vs cb650r');
+  expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
+});
+
+it('sin motos en la dirección, empieza con las que se han apartado', async () => {
+  localStorage.setItem('garage', JSON.stringify([{ id: CB650R, name: 'x' }]));
+  open();
+  expect(await compared()).toEqual(['Honda CB650R']);
+});
+
+it('se añade una moto por su nombre y se quita con su botón', async () => {
+  open(`?id=${CB650R}`);
+  await compared();
+  const field = screen.getByRole('combobox', { name: 'Añadir otra moto' });
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value: 'z900' } });
+  fireEvent.keyDown(field, { key: 'ArrowDown' });
+  // La que ya está en la comparativa no se vuelve a ofrecer.
+  const [option] = await screen.findAllByRole('option');
+  fireEvent.click(option as HTMLElement);
+  await vi.waitFor(async () => expect(await compared()).toHaveLength(2));
+  expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar Honda CB650R' }));
+  await vi.waitFor(async () =>
+    expect(await compared()).toEqual(['Kawasaki Z900']),
+  );
+});
+
+it('con cuatro motos ya no ofrece añadir otra', async () => {
+  const ids = testBikes.slice(0, 5).map(({ id }) => `id=${id}`);
+  open(`?${ids.join('&')}`);
+  expect(await compared()).toHaveLength(4);
+  expect(screen.queryByRole('combobox')).toBeNull();
+});
+
+it('sin ninguna moto propone comparativas, y al quitar la última también', async () => {
+  open(`?id=${CB650R}`);
+  await compared();
+  expect(screen.queryByText('Las dudas de siempre')).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar Honda CB650R' }));
+  expect(await screen.findByText('Las dudas de siempre')).toBeTruthy();
+  expect(document.title).toBe('Comparador de motos');
+});
+
+it('si el catálogo no carga, se puede reintentar', async () => {
+  open(
+    `?id=${CB650R}`,
+    vi
+      .fn<() => Promise<Response>>()
+      .mockResolvedValueOnce(new Response(null, { status: 503 }))
+      .mockResolvedValue(Response.json(toColumns(testBikes))),
+  );
+  fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }));
+  expect(await compared()).toEqual(['Honda CB650R']);
+});

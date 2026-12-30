@@ -12,6 +12,11 @@
     border-bottom: 1px solid var(--color-border);
     background: var(--color-background);
     view-transition-name: masthead;
+
+    /* En un móvil apaisado, la barra inferior ya basta. */
+    @media (max-height: 30rem) {
+      position: static;
+    }
   }
 
   .home-link {
@@ -278,6 +283,11 @@
     background: var(--color-background);
     view-transition-name: dock;
 
+    @media (max-height: 20rem) {
+      position: static;
+      height: 3.75rem;
+    }
+
     @media (min-width: 64rem) {
       display: none;
     }
@@ -484,6 +494,10 @@
     height: 4.75rem;
     padding-inline: var(--gutter);
     view-transition-name: tray;
+
+    @media (max-height: 20rem) {
+      position: static;
+    }
 
     [data-parked] & {
       display: flex;

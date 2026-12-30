@@ -13,6 +13,8 @@ export default defineConfig({
       // Los puntos de entrada solo encadenan módulos que ya tienen tests.
       exclude: [
         'src/pages/**',
+        // Componentes copiados de shadcn/ui y ReUI.
+        'src/components/{ui,reui}/**',
         'pipeline/{fetch,fetch-photos,fetch-seats,build}.ts',
         'pipeline/names/report.ts',
       ],

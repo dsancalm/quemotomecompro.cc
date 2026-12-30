@@ -1052,6 +1052,7 @@ describe('comparar', () => {
       label: 'Consumo',
       values: [undefined, '4,9 l/100 km'],
       best: [],
+      shares: [undefined, 1],
     });
   });
 
@@ -1156,6 +1157,8 @@ describe('comparar', () => {
       label: 'Autonomía',
       values: ['489 km', '326 km'],
       best: [0],
+      // La barra de la segunda mide dos tercios de la primera, como su autonomía.
+      shares: [1, expect.closeTo(2 / 3)],
     });
   });
 

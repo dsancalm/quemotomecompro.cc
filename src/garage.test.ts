@@ -28,8 +28,7 @@ it('con dos motos apartadas enlaza su comparativa', () => {
   expect(go().hasAttribute('href')).toBe(false);
   button('Z650').click();
   const url = new URL(go().href, 'https://x.es');
-  expect(url.pathname).toBe('/base/');
-  expect(url.searchParams.get('q')).toBe('MT-07 vs Z650');
+  expect(url.pathname).toBe('/base/comparar/');
   expect(url.searchParams.getAll('id')).toEqual(['MT-07', 'Z650']);
 });
 
@@ -221,45 +220,6 @@ it('con el almacén lleno, lo ya guardado no pisa lo que se aparta o se vacía',
   // Cuando vuelve a haber espacio, prevalece el contenido guardado.
   button('Z650').click();
   expect(JSON.parse(storage.garage)).toHaveLength(1);
-});
-
-it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
-  button('MT-07').click();
-  button('Z650').click();
-  const click = (ctrlKey = false) => {
-    const event = new MouseEvent('click', { cancelable: true, ctrlKey });
-    go().dispatchEvent(event);
-    return event.defaultPrevented;
-  };
-  // En una ficha no hay buscador, por lo que el enlace debe navegar.
-  expect(click()).toBe(false);
-  let detail: unknown;
-  const attend = (event: Event) => {
-    event.preventDefault();
-    detail = (event as CustomEvent).detail;
-  };
-  addEventListener('versus', attend, { once: true });
-  // Con Ctrl, el enlace se abre en otra pestaña.
-  expect(click(true)).toBe(false);
-  expect(click()).toBe(true);
-  expect(detail).toBe(go().href);
-});
-
-// Si dos elementos tienen el mismo nombre, el navegador no anima ninguno.
-it('al abrir la comparativa solo viaja la foto de la barra', () => {
-  document.body.insertAdjacentHTML(
-    'beforeend',
-    '<span class="shot" style="view-transition-name: bike-R7"><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button></span>',
-  );
-  button('R7').click();
-  button('Z650').click();
-  addEventListener('versus', (event) => event.preventDefault(), { once: true });
-  go().click();
-  const nameOf = (selector: string) =>
-    document.querySelector<HTMLElement>(selector)?.style.viewTransitionName;
-  expect(nameOf('.tray img')).toBe('bike-R7');
-  expect(nameOf('.shot')).toBe('none');
-  document.querySelector('.shot')?.remove();
 });
 
 it('la moto que vuela a la barra no se queda encima de la página', async () => {
