@@ -36,7 +36,7 @@ import Reasons from './Reasons';
 import { useSavedHeight, useView } from './useView';
 import './explorer.css';
 
-export const BEST = 12;
+const BEST = 12;
 /** Sin filtros ni lista, primero van las motos que más se matriculan. */
 export const POPULAR: Weights = { ventas: 100 };
 const VIEWS = [

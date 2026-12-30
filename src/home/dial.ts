@@ -11,7 +11,7 @@ import { rankByWeights } from '~/explore/ranking';
 const CUTS = [0, 12, 20, 30, 45, 49, 65, 80, 100, 120, 150, 180];
 const SINCE = 2005;
 
-export interface Stop {
+interface Stop {
   label: string;
   bike: IndexedBike;
   count: number;

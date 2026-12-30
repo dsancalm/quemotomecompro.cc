@@ -19,7 +19,6 @@
   --color-popover-foreground: var(--color-foreground);
   /* Barras de un gráfico que no son la que se señala. */
   --color-bar: #aeb7c0;
-  --color-destructive: #c42121;
   --color-ring: var(--color-primary);
   /* Bandas oscuras: la barra de comparar, las cifras de la portada y el pie. */
   --color-night: #141a21;

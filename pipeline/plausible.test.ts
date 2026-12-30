@@ -94,6 +94,10 @@ describe('dropNetPrices', () => {
     expect(pricesOf([2022, 7900], [2024, 6599])).toEqual([7900, 6599]);
   });
 
+  it('conserva un precio al que años después sigue otro un 21 % más alto', () => {
+    expect(pricesOf([2020, 5000], [2024, 6050])).toEqual([5000, 6050]);
+  });
+
   it('no compara una moto con otra de distinta cilindrada', () => {
     expect(pricesOf([2025, 5093, 278], [2026, 4209, 125])).toEqual([
       5093, 4209,

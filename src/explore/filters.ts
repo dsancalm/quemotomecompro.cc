@@ -248,7 +248,7 @@ export interface Facets {
   ranges: Record<RangeKey, number[]>;
 }
 
-export interface Selection {
+interface Selection {
   bikes: IndexedBike[];
   facets: Facets;
   /** Motos descartadas solo porque les falta alguno de los datos que se piden. */

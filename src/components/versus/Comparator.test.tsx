@@ -67,6 +67,17 @@ it('contesta en grande a lo que se pregunta', async () => {
   );
 });
 
+// Con un enlace antiguo o una dirección escrita a mano, el comparador salía vacío y sin explicación.
+it('lo que no es una comparación lo responde el catálogo', async () => {
+  const replace = vi
+    .spyOn(location, 'replace')
+    .mockImplementation(() => undefined);
+  open('?q=naked para el A2');
+  await vi.waitFor(() =>
+    expect(replace).toHaveBeenCalledWith('/catalogo/?q=naked%20para%20el%20A2'),
+  );
+});
+
 // Se veía una sola moto, sin ninguna explicación.
 it('dice por qué solo se ve una moto', async () => {
   open('?q=z900 2025 vs motoinventada 500');

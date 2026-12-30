@@ -42,7 +42,10 @@ const REMOVER = '.versus .compare';
  * Busca las motos de la dirección. Los identificadores van antes que el texto, porque los enlaces
  * antiguos llevan los dos y el texto no distingue las generaciones.
  */
-async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
+async function read(
+  catalog: IndexedBike[],
+  baseUrl: string,
+): Promise<Comparison> {
   const params = new URLSearchParams(location.search);
   const query = params.get('q');
   const ids = [...new Set(params.getAll('id'))];
@@ -52,7 +55,10 @@ async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
   if (query && (!ids.length || bikes.length < ids.length)) {
     const { answer } = await import('~/search/answer');
     const found = answer(query, catalog);
-    return found.kind === 'comparison' ? found : undefined;
+    if (found.kind === 'comparison') return found;
+    // Es una búsqueda, y el catálogo es quien la responde. Se espera a que se abra esa página.
+    location.replace(`${baseUrl}catalogo/?q=${encodeURIComponent(query)}`);
+    return new Promise(() => {});
   }
   const comparison = compare(bikes.slice(0, MAX_COMPARED));
   if (bikes.length < ids.length)
@@ -99,7 +105,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     const show = async () => {
       const { search } = location;
       let hasFailed = false;
-      const found = await read(catalog).catch(() => {
+      const found = await read(catalog, baseUrl).catch(() => {
         hasFailed = true;
         return undefined;
       });

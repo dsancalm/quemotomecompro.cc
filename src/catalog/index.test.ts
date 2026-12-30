@@ -33,6 +33,7 @@ it.each([
   ['yamaha-yzf-r1-2015', 'Foto del modelo de 1998'],
   ['yamaha-yzf-r1-1998', undefined],
   ['honda-forza-125-2015', 'Foto de otra versión'],
+  ['ducati-diavel-2014', 'Foto de otra generación'],
 ])('la ficha de %s dice de qué moto es la foto: %s', (id, notice) => {
   const bike = catalog.find((other) => other.id === id);
   expect(bike?.photo).toBeDefined();

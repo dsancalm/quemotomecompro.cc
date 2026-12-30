@@ -125,7 +125,7 @@ export function spreadBy(
     .sort((a, b) => a.middle - b.middle);
 }
 
-export interface Cell {
+interface Cell {
   count: number;
   /** Intensidad del color, de 0 a 5. */
   level: number;

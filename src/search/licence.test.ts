@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import type { Specs } from '~/catalog/schema';
-import { licenceFor } from './licence';
+import { describeLicence, licenceFor } from './licence';
 
-const licence = (specs: Specs, fuel: 'gasoline' | 'electric' = 'gasoline') =>
-  licenceFor({
+const licence = (
+  specs: Specs,
+  fuel: 'gasoline' | 'electric' = 'gasoline',
+  of: typeof describeLicence = licenceFor,
+) =>
+  of({
     id: 'x',
     brand: 'X',
     model: 'X',
@@ -38,6 +42,15 @@ describe('licenceFor', () => {
     expect(licence(bike)).toBe('A2');
     expect(licence({ ...bike, powerKw: 36 })).toBe('A');
     expect(licence({ ...bike, weightKg: 150 })).toBe('A');
+  });
+
+  // Con más de 70 kW, la versión limitada no se puede llevar con el A2.
+  it('solo se puede limitar para el A2 la que no pasa de 70 kW', () => {
+    const bike = { displacementCc: 700, weightKg: 190 };
+    const told = (powerKw: number) =>
+      licence({ ...bike, powerKw }, 'gasoline', describeLicence);
+    expect(told(70)).toBe('A o A2 limitada');
+    expect(told(71)).toBe('A');
   });
 
   // La KTM 390 Duke de 2013 se vende para el A2 y con los datos redondeados sale 0,213 kW/kg.

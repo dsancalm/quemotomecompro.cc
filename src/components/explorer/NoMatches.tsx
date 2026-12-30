@@ -3,7 +3,7 @@ import { formatNumber } from '~/catalog/specs';
 import { type Filters, select } from '~/explore/filters';
 import { listActive } from './ActiveFilters';
 
-export interface Reason {
+interface Reason {
   title: string;
   details: string;
 }
