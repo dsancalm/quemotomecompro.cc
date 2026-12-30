@@ -242,3 +242,23 @@ it('la moto que vuela a la barra no se queda encima de la página', async () => 
   card.remove();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });
+
+it('en la ficha, la moto también vuela a la barra', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel() {} }));
+  Object.assign(Element.prototype, { animate });
+  // La foto y el botón están en columnas distintas.
+  const top = document.createElement('div');
+  top.className = 'top';
+  top.innerHTML =
+    '<div class="card"><span class="shot"><img alt="R7"></span></div><div><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button></div>';
+  document.body.append(top);
+  Object.defineProperty(top.querySelector('img'), 'naturalWidth', {
+    value: 640,
+  });
+  button('R7').click();
+  expect(document.querySelector('.ghost')).toBeTruthy();
+  await vi.waitFor(() => expect(document.querySelector('.ghost')).toBeNull());
+  top.remove();
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+});

@@ -82,9 +82,9 @@ test('de una ficha a otra parecida, y al volver, la moto viaja', async ({
   await page.goto('./motos/kawasaki-z900-2017/');
   await page.locator('.rivals .card h3 a').first().click();
   await page.waitForURL((url) => !url.pathname.includes('z900'));
-  expect(await arrival()).toBe('viaja');
+  await expect.poll(arrival).toBe('viaja');
   await page.goBack();
-  expect(await arrival()).toBe('viaja');
+  await expect.poll(arrival).toBe('viaja');
   await expect(page.locator('.scene .shot img')).toHaveCSS(
     'view-transition-name',
     'bike',

@@ -34,6 +34,11 @@
     font-weight: 700;
     font-stretch: 112%;
     letter-spacing: -0.02em;
+    transition: scale 0.35s var(--ease-spring);
+
+    &:active {
+      scale: 0.97;
+    }
 
     img {
       flex: none;
@@ -189,6 +194,11 @@
         color 0.2s,
         translate 0.3s var(--ease-out);
 
+      &:active {
+        color: var(--color-primary);
+        translate: 0.25rem;
+      }
+
       @media (hover: hover) {
         &:hover {
           color: var(--color-primary);
@@ -216,6 +226,21 @@
 
     @media (min-width: 64rem) {
       display: none;
+    }
+  }
+
+  /* El icono se encoge al pulsar, como en el menú inferior. */
+  .seek-button,
+  .seek button,
+  .drawer > button {
+    svg {
+      transition:
+        scale 0.35s var(--ease-spring),
+        translate 0.3s var(--ease-spring);
+    }
+
+    &:active svg {
+      scale: 0.8;
     }
   }
 
@@ -261,10 +286,6 @@
         &:hover svg {
           translate: 0.2rem;
         }
-      }
-
-      svg {
-        transition: translate 0.3s var(--ease-spring);
       }
     }
 
@@ -402,6 +423,14 @@
       gap: 0.5rem;
       min-height: 2.75rem;
       border-bottom: 1px solid var(--color-border);
+      transition:
+        color 0.2s,
+        translate 0.3s var(--ease-out);
+
+      &:active {
+        color: var(--color-primary);
+        translate: 0.25rem;
+      }
     }
 
     .main a {
@@ -422,11 +451,10 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    :is(.panel, .drawer),
-    .seek:popover-open {
+    :is(.panel, .drawer, .seek) {
       transition:
         translate 0.35s var(--ease-out),
-        opacity 0.25s,
+        clip-path 0.35s var(--ease-out),
         overlay 0.35s allow-discrete,
         display 0.35s allow-discrete;
 
@@ -447,19 +475,28 @@
       }
     }
 
+    /* Se descubren desde la cabecera, siempre opacos, para que la página no se vea a través. */
     .panel {
-      opacity: 0;
-      translate: 0 -0.75rem;
+      clip-path: inset(0 0 100%);
+    }
 
-      &:popover-open {
-        opacity: 1;
-        translate: 0;
-
-        @starting-style {
-          opacity: 0;
-          translate: 0 -0.75rem;
-        }
+    @media (max-width: 63.99rem) {
+      .seek {
+        clip-path: inset(0 0 100%);
       }
+    }
+
+    :is(.panel, .seek):popover-open {
+      clip-path: inset(0);
+
+      @starting-style {
+        clip-path: inset(0 0 100%);
+      }
+    }
+
+    /* Al cambiar de menú, el anterior no se recoge hasta que el nuevo lo ha tapado. */
+    .main-nav:has(:popover-open) .panel:not(:popover-open) {
+      transition-delay: 0.2s;
     }
 
     .drawer {
@@ -473,6 +510,12 @@
         }
       }
     }
+  }
+
+  /* El fondo de un menú no recoge los toques, y cerrarlo pulsaría lo que hay debajo. */
+  body:has(:is(.panel, .drawer, .seek):popover-open)
+    :is(main, main *, .foot, .home-link, .tray) {
+    pointer-events: none;
   }
 
   .foot {

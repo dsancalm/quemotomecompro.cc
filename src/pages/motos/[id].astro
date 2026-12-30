@@ -256,6 +256,7 @@ const price = formatSpec('priceEur', bike.specs);
 
     :global(.tile::before) {
       clip-path: circle(125% at 50% 92%);
+      opacity: 1;
     }
 
     /* Una foto más grande que el original se vería borrosa. */
@@ -345,11 +346,18 @@ const price = formatSpec('priceEur', bike.specs);
         color 0.2s,
         scale 0.35s var(--ease-spring);
 
-      &[aria-current],
-      &:hover {
+      &[aria-current] {
         border-color: var(--color-foreground);
         background: var(--color-foreground);
         color: var(--color-background);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--color-foreground);
+          background: var(--color-foreground);
+          color: var(--color-background);
+        }
       }
 
       &:active {

@@ -76,7 +76,9 @@ export default function Versus({ result, baseUrl, picker, onRemove }: Props) {
         <div className="judgement">
           {/* El carácter invisible evita que «MT-07» se divida por el guion. */}
           {verdict && (
-            <p className="verdict">{verdict.replaceAll('-', '-\u2060')}</p>
+            <p key={verdict} className="verdict">
+              {verdict.replaceAll('-', '-\u2060')}
+            </p>
           )}
           {notices.map((notice) => (
             <p key={notice}>{notice}</p>

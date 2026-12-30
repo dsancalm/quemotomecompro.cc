@@ -44,7 +44,11 @@
       inset: 0;
       background: var(--tone);
       clip-path: circle(0 at 50% 92%);
-      transition: clip-path 0.55s var(--ease-out);
+      opacity: 0;
+      /* Al salir, el color se funde entero en lugar de encogerse debajo de la moto. */
+      transition:
+        opacity 0.2s,
+        clip-path 0s 0.2s;
       content: "";
     }
   }
@@ -150,16 +154,19 @@
       &:has(h3 a:hover) {
         .tile::before {
           clip-path: circle(125% at 50% 92%);
-        }
-
-        .shot img,
-        .shadow-cast {
-          scale: 1.05;
+          opacity: 1;
+          transition: clip-path 0.45s var(--ease-out);
         }
 
         h3 a {
           color: var(--color-primary);
         }
+      }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:has(h3 a:hover) :is(.shot img, .shadow-cast) {
+        scale: 1.05;
       }
     }
 

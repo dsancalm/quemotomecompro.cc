@@ -110,6 +110,40 @@ test('en el móvil, la lupa deja el cursor en el buscador', async ({
   await expect(page.locator('#buscar')).toBeFocused();
 });
 
+// El fondo de un menú no recoge los toques, y cerrarlo abría la moto que había debajo.
+test('en el móvil, tocar fuera de un menú lo cierra y no pulsa nada', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Con el ratón se prueba igual que con el dedo.');
+  await page.goto('./listas/');
+  const pressed = page.evaluateHandle(() => {
+    const names: string[] = [];
+    addEventListener(
+      'click',
+      ({ target }) => {
+        const control = (target as Element).closest('a, summary');
+        if (control) names.push(control.outerHTML);
+      },
+      true,
+    );
+    return names;
+  });
+  for (const [opener, menu, below] of [
+    ['.seek-button', '#buscador', '.card .tile'],
+    ['.seek-button', '#buscador', '.card .credit summary'],
+    ['.dock button', '#menu', '.home-link'],
+  ] as const) {
+    await page.locator(opener).first().tap();
+    await expect(page.locator(menu)).toBeVisible();
+    const box = await page.locator(below).first().boundingBox();
+    if (!box) throw new Error(`No se ve ${below}`);
+    await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.locator(menu)).toBeHidden();
+    expect(await (await pressed).jsonValue()).toEqual([]);
+  }
+});
+
 test('en el móvil, el menú llega a las marcas y a cada tipo', async ({
   page,
   isMobile,

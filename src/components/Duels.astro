@@ -125,6 +125,8 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     li:has(.cover:hover) {
       :global(.tile::before) {
         clip-path: circle(125% at 50% 92%);
+        opacity: 1;
+        transition: clip-path 0.45s var(--ease-out);
       }
 
       b {

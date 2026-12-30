@@ -217,6 +217,11 @@
     text-underline-offset: 0.2em;
     transition: color 0.2s;
 
+    /* Es el azul, y sobre las bandas oscuras, uno más claro. */
+    &:active {
+      color: var(--color-ring);
+    }
+
     @media (hover: hover) {
       &:hover {
         color: var(--color-primary);
@@ -237,6 +242,10 @@
       transition: translate 0.35s var(--ease-spring);
     }
 
+    &:active svg {
+      translate: 0.375rem;
+    }
+
     @media (hover: hover) {
       &:hover svg {
         translate: 0.375rem;
@@ -245,10 +254,12 @@
   }
 
   /*
-   * Al pulsar o pasar el ratón, el color entra desde la izquierda y la flecha avanza.
+   * Al pulsar o pasar el ratón, el color entra desde abajo y la flecha avanza. El texto cambia cuando
+   * el color lo cruza, para que se lea en todo momento.
    */
   .btn {
     --fill: var(--color-foreground);
+    --ink: var(--color-primary-foreground);
 
     position: relative;
     isolation: isolate;
@@ -266,7 +277,7 @@
     line-height: 1.2;
     text-align: center;
     transition:
-      color 0.25s,
+      color 0.12s 0.03s,
       scale 0.35s var(--ease-spring);
 
     &::before {
@@ -274,9 +285,9 @@
       inset: 0;
       z-index: -1;
       background: var(--fill);
-      transform: scaleX(0);
-      transform-origin: 100% 50%;
-      transition: transform 0.45s var(--ease-out);
+      transform: scaleY(0);
+      transform-origin: 50% 0;
+      transition: transform 0.3s var(--ease-out);
       content: "";
     }
 
@@ -285,19 +296,29 @@
       transition: translate 0.35s var(--ease-spring);
     }
 
-    @media (hover: hover) {
-      &:hover::before {
-        transform: none;
-        transform-origin: 0 50%;
-      }
+    &:active {
+      color: var(--ink);
+      scale: 0.96;
 
-      &:hover svg {
-        translate: 0.25rem;
+      &::before {
+        transform: none;
+        transform-origin: 50% 100%;
       }
     }
 
-    &:active {
-      scale: 0.96;
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ink);
+
+        &::before {
+          transform: none;
+          transform-origin: 50% 100%;
+        }
+
+        svg {
+          translate: 0.25rem;
+        }
+      }
     }
   }
 
@@ -307,16 +328,19 @@
   }
 
   .btn-quiet {
-    --fill: var(--color-foreground);
+    --ink: var(--color-background);
 
     border: 1px solid var(--color-input);
     background: transparent;
     color: var(--color-foreground);
 
+    &:active {
+      border-color: var(--fill);
+    }
+
     @media (hover: hover) {
       &:hover {
-        border-color: var(--color-foreground);
-        color: var(--color-background);
+        border-color: var(--fill);
       }
     }
   }
@@ -329,12 +353,7 @@
 
     .btn {
       --fill: #ffffff;
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--color-night);
-        }
-      }
+      --ink: var(--color-night);
     }
   }
 
@@ -352,7 +371,7 @@
     }
   }
 
-  /* El signo + gira hasta convertirse en la marca de elegida. */
+  /* Al añadir la moto, el signo + deja paso a la marca, que se dibuja de un trazo. */
   .compare {
     display: inline-flex;
     align-items: center;
@@ -363,7 +382,10 @@
     background: rgb(255 255 255 / 0.85);
     color: var(--color-foreground);
     font-weight: 700;
-    transition: scale 0.35s var(--ease-spring);
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      scale 0.35s var(--ease-spring);
 
     svg {
       width: 1.25rem;
@@ -374,18 +396,22 @@
       transition: rotate 0.4s var(--ease-spring);
     }
 
+    /* El trazo mide 17,7. */
     .added {
-      display: none;
+      stroke-dasharray: 18;
+      stroke-dashoffset: 18;
     }
 
     @media (hover: hover) {
       &:hover {
         background: var(--color-foreground);
         color: var(--color-background);
+      }
+    }
 
-        svg {
-          rotate: 90deg;
-        }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      &:hover svg {
+        rotate: 90deg;
       }
     }
 
@@ -398,7 +424,8 @@
       color: var(--color-primary-foreground);
 
       svg {
-        rotate: 360deg;
+        rotate: none;
+        transition: none;
       }
 
       .add {
@@ -406,7 +433,12 @@
       }
 
       .added {
-        display: inline;
+        stroke-dashoffset: 0;
+      }
+
+      /* Las que ya estaban elegidas al abrir la página no se dibujan de nuevo. */
+      &:is(:hover, :focus) .added {
+        transition: stroke-dashoffset 0.3s var(--ease-out);
       }
     }
   }
@@ -445,8 +477,13 @@
 
 /* La moto viaja de la lista a su ficha. La cabecera y las barras no se mueven. */
 ::view-transition-group(*) {
-  animation-duration: 0.45s;
+  animation-duration: 0.22s;
   animation-timing-function: var(--ease-out);
+}
+
+/* Hasta que termina no se puede pulsar nada, por lo que el viaje es corto. */
+::view-transition-group(bike) {
+  animation-duration: 0.35s;
 }
 
 ::view-transition-old(bike),
@@ -457,9 +494,13 @@
   object-position: 50% 100%;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.22s;
+/* La sombra no viaja, y sin la moto parecería una mancha. */
+.sheet-top .shadow-cast {
+  transition: opacity 0.2s;
+}
+
+:root:active-view-transition .sheet-top .shadow-cast {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

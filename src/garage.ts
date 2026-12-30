@@ -90,8 +90,13 @@ function fly(from: HTMLImageElement, to: Element) {
   const start = from.getBoundingClientRect();
   const end = (photo ?? to).getBoundingClientRect();
   // Al añadir la primera moto, la barra todavía está subiendo.
-  const tray = to.closest('.tray')?.getBoundingClientRect().bottom ?? 0;
-  const rising = Math.max(0, tray - innerHeight);
+  const tray = to.closest('.tray');
+  // En el móvil se apoya en el menú inferior, no en el borde de la pantalla.
+  const rising = tray
+    ? tray.getBoundingClientRect().bottom +
+      Number.parseFloat(getComputedStyle(tray).bottom) -
+      innerHeight
+    : 0;
   // El hueco permanece vacío hasta que llega la moto.
   const parked = photo?.animate({ opacity: [0, 0] }, { duration: FLIGHT_MS });
   // La moto no ocupa toda su caja, por lo que se compara la parte visible en cada sitio.
@@ -239,7 +244,7 @@ export function openGarage(tray: HTMLElement) {
       `Se ha añadido la ${name}. Motos para comparar: ${next.length} de ${spaces.length}`,
     );
     const shot = button
-      .closest('.card, .sheet-top')
+      .closest('.card, .top')
       ?.querySelector<HTMLImageElement>('.shot img');
     const space = spaces[parked.length];
     if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
@@ -248,14 +253,18 @@ export function openGarage(tray: HTMLElement) {
   /** La barra sube al añadir la primera moto y baja al quitar la última. */
   function slide(way: 'up' | 'down') {
     if (isCalm()) return;
-    return tray.animate(
-      { translate: ['0 100%', '0'] },
-      {
-        duration: 320,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        direction: way === 'up' ? 'normal' : 'reverse',
-      },
-    ).finished;
+    // El aviso está apoyado en la barra y se mueve con ella.
+    const [moving] = [tray, voice].map((bar) =>
+      bar?.animate(
+        { translate: [`0 ${tray.offsetHeight}px`, '0'] },
+        {
+          duration: 320,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          direction: way === 'up' ? 'normal' : 'reverse',
+        },
+      ),
+    );
+    return moving?.finished;
   }
 
   function empty() {

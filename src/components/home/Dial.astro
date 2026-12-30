@@ -63,7 +63,11 @@ const stops = dialStops(indexed);
     paint();
     // Las demás fotos se piden cuando se va a usar el mando, para no retrasar la portada.
     const warm = () => {
-      for (const photo of dial?.querySelectorAll<HTMLImageElement>('.shot img') ?? []) photo.loading = 'eager';
+      for (const photo of dial?.querySelectorAll<HTMLImageElement>('.shot img') ?? []) {
+        photo.loading = 'eager';
+        // De otro modo, la moto falta en el primer cuadro.
+        photo.decoding = 'sync';
+      }
     };
     input.addEventListener('pointerenter', warm, { once: true });
     input.addEventListener('focus', warm, { once: true });
@@ -112,6 +116,7 @@ const stops = dialStops(indexed);
 
     :global(.tile::before) {
       clip-path: circle(125% at 50% 92%);
+      opacity: 1;
     }
 
     :global(.shot) {
@@ -128,29 +133,18 @@ const stops = dialStops(indexed);
   @media (prefers-reduced-motion: no-preference) {
     .stop[data-from] {
       :global(.shot) {
-        animation: ride-in 0.5s var(--ease-out);
-      }
-
-      :global(.tile::before) {
-        animation: flood 0.6s var(--ease-out);
+        animation: ride-in 0.35s var(--ease-out);
       }
 
       &[data-from="left"] :global(.shot) {
-        --from: -5rem;
+        --from: -2.5rem;
       }
     }
   }
 
   @keyframes ride-in {
     from {
-      opacity: 0;
-      transform: translateX(var(--from, 5rem));
-    }
-  }
-
-  @keyframes flood {
-    from {
-      clip-path: circle(0 at 50% 92%);
+      transform: translateX(var(--from, 2.5rem));
     }
   }
 

@@ -138,6 +138,15 @@
       font-stretch: 110%;
       line-height: 1.25;
       letter-spacing: -0.015em;
+      transition:
+        opacity 0.3s,
+        translate 0.35s var(--ease-out);
+
+      /* Al cambiar de motos, la recomendación nueva entra en lugar de aparecer de golpe. */
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
 
       ~ :is(p, details) {
         color: var(--color-night-muted);
@@ -318,6 +327,15 @@
     /* Lo que solo se oculta se descarga, y esas fotos no se van a ver. */
     img {
       display: none;
+    }
+
+    &::before {
+      display: block;
+      padding-inline: var(--gutter);
+      color: var(--color-muted-foreground);
+      text-align: center;
+      visibility: visible;
+      content: "Cargando la comparativa…";
     }
   }
 }
