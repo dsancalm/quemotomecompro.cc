@@ -701,9 +701,9 @@
   "registrations": 2048,
   "photo": {
    "file": "honda-cmx1100rebel.webp",
-   "author": "Retired electrician",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_CMX_1100_Rebel_black,_Aug_2026_01.jpg"
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Rebel_CMX1100.jpg"
   },
   "sources": [
    {
@@ -752,9 +752,9 @@
   "registrations": 259,
   "photo": {
    "file": "honda-cmx1100rebel.webp",
-   "author": "Retired electrician",
-   "license": "CC0-1.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_CMX_1100_Rebel_black,_Aug_2026_01.jpg"
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Rebel_CMX1100.jpg"
   },
   "sources": [
    {
@@ -1507,6 +1507,12 @@
    "priceEur": 6639
   },
   "registrations": 6785,
+  "photo": {
+   "file": "honda-sh350i.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_350i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

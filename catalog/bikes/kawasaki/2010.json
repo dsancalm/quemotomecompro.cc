@@ -1257,6 +1257,12 @@
    "priceEur": 9499
   },
   "registrations": 8640,
+  "photo": {
+   "file": "kawasaki-vulcans.webp",
+   "author": "Wikithulhu",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KawasakiVulcanS2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

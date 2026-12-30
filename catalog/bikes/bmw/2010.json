@@ -1362,6 +1362,12 @@
    "priceEur": 25911
   },
   "registrations": 7915,
+  "photo": {
+   "file": "bmw-r1200gsadventure-2014.webp",
+   "author": "D-Platoon",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_Adventure_racing_blue.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1645,6 +1651,12 @@
    "priceEur": 29913
   },
   "registrations": 12013,
+  "photo": {
+   "file": "bmw-r1250gsadventure.webp",
+   "author": "Bayahusa",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ADV_im_bayrischen_Wald_(resized).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

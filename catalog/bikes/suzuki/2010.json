@@ -19,6 +19,12 @@
    "priceEur": 2485
   },
   "registrations": 5096,
+  "photo": {
+   "file": "suzuki-address110.webp",
+   "author": "Rikita",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szuki_Address_110_(2015).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

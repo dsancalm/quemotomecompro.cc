@@ -1305,7 +1305,12 @@
   "license": "CC-BY-SA-3.0-DE",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1250_GS_(2024-04-29_Sp).JPG"
  },
- "BMW/R1250GSADVENTURE": null,
+ "BMW/R1250GSADVENTURE": {
+  "file": "bmw-r1250gsadventure.webp",
+  "author": "Bayahusa",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:ADV_im_bayrischen_Wald_(resized).jpg"
+ },
  "BMW/R1250R": {
   "file": "bmw-r1250r.webp",
   "author": "Riddler3123",
@@ -3555,9 +3560,9 @@
  },
  "HONDA/CMX1100REBEL": {
   "file": "honda-cmx1100rebel.webp",
-  "author": "Retired electrician",
-  "license": "CC0-1.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Honda_CMX_1100_Rebel_black,_Aug_2026_01.jpg"
+  "author": "MotorideSA",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Rebel_CMX1100.jpg"
  },
  "HONDA/CMX250REBEL": null,
  "HONDA/CMX450REBEL": {
@@ -3989,7 +3994,12 @@
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH300i_2011_First_Fill-Up.jpg"
  },
- "HONDA/SH350I": null,
+ "HONDA/SH350I": {
+  "file": "honda-sh350i.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_SH_350i.jpg"
+ },
  "HONDA/SH50": null,
  "HONDA/SH50HANDKMODELS": null,
  "HONDA/SHADOWSABRE": null,
@@ -5092,7 +5102,12 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2003_Kawasaki_Vulcan_1500_Meanstreak.jpg"
  },
- "KAWASAKI/VULCANS": null,
+ "KAWASAKI/VULCANS": {
+  "file": "kawasaki-vulcans.webp",
+  "author": "Wikithulhu",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KawasakiVulcanS2020.jpg"
+ },
  "KAWASAKI/W175": {
   "file": "kawasaki-w175.webp",
   "author": "Ilhamajipratomo",
@@ -7846,9 +7861,9 @@
  },
  "SILENCE/S02": {
   "file": "silence-s02.webp",
-  "author": "Matti Blume",
+  "author": "Herodotptlomeu",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02,_Barcelona_(P1170638).jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02_-_Acciona.jpg"
  },
  "SILENCE/S03": null,
  "SILENCE/SEATMO125": null,
@@ -7912,7 +7927,12 @@
  "SURRON/STORMBEE": null,
  "SURRON/ULTRABEE": null,
  "SUZUKI/ACCESS125": null,
- "SUZUKI/ADDRESS110": null,
+ "SUZUKI/ADDRESS110": {
+  "file": "suzuki-address110.webp",
+  "author": "Rikita",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Szuki_Address_110_(2015).jpg"
+ },
  "SUZUKI/ADDRESS125": null,
  "SUZUKI/AVENIS125": null,
  "SUZUKI/AX100": {
@@ -9468,7 +9488,12 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_DS625X.jpg"
  },
- "VOGE/DS800XRALLY": null,
+ "VOGE/DS800XRALLY": {
+  "file": "voge-ds800xrally.webp",
+  "author": "AVMOTO",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_800DS_Rally.jpg"
+ },
  "VOGE/DS900X": null,
  "VOGE/ER10": null,
  "VOGE/R125": null,
@@ -9648,9 +9673,9 @@
  },
  "YAMAHA/FZ1": {
   "file": "yamaha-fz1.webp",
-  "author": "Glen MacLarty",
-  "license": "CC-BY-2.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Yamaha_FZ1_blue.jpg"
+  "author": "This photo was taken by Arkadiusz Zarzecki Autorem zdjęcia jest Arkadiusz Zarzecki",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZ1.jpg"
  },
  "YAMAHA/FZ1FAZER": {
   "file": "yamaha-fz1fazer.webp",
@@ -10767,7 +10792,12 @@
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
  },
- "bmw-r-1200-gs-adventure-2014": null,
+ "bmw-r-1200-gs-adventure-2014": {
+  "file": "bmw-r1200gsadventure-2014.webp",
+  "author": "D-Platoon",
+  "license": "CC-BY-SA-3.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_Adventure_racing_blue.jpg"
+ },
  "bmw-r-1200-r-2006": {
   "file": "bmw-r1200r-2006.webp",
   "author": "order_242 from Chile",
@@ -11259,6 +11289,12 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Softail_Deuce_(2000).jpg"
  },
  "harley-davidson-softail-deuce-2001": null,
+ "harley-davidson-sport-glide-2018": {
+  "file": "harleydavidson-sportglide-2018.webp",
+  "author": "Olinone",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Sport_Glide_2022.jpg"
+ },
  "harley-davidson-sportster-883-1990": {
   "file": "harleydavidson-sportster883-1990.webp",
   "author": "order_242 from Chile",

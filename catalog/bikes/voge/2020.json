@@ -699,6 +699,12 @@
    "topSpeedKmh": 210
   },
   "registrations": 6690,
+  "photo": {
+   "file": "voge-ds800xrally.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_800DS_Rally.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

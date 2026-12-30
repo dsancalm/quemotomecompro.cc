@@ -3063,6 +3063,12 @@
    "priceEur": 24295
   },
   "registrations": 1348,
+  "photo": {
+   "file": "harleydavidson-sportglide-2018.webp",
+   "author": "Olinone",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Sport_Glide_2022.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
