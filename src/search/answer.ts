@@ -27,7 +27,7 @@ import { dismissStory } from './story';
 import { tellSpec } from './tellSpec';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
-import { findUnused } from './unused';
+import { explainUntold, findUnused } from './unused';
 import { TYPE } from './vocabulary';
 
 export const MAX_QUERY_LENGTH = 200;
@@ -409,6 +409,7 @@ function respond(
     recommendation.summary.push(
       `Se ha tomado como referencia la ${request.assumed}. Si es de otros años, escribe el año.`,
     );
+  recommendation.summary.push(...explainUntold(query, request));
   if (recommendation.candidates.length)
     recommendation.summary.unshift(
       ...findUnused(query, request, recommendation.criteria, catalog),

@@ -29,6 +29,10 @@ export interface Recommendation {
   total: number;
   candidates: Candidate[];
   summary: string[];
+  /** Frases del resumen que solo son ciertas si se enseñan todas las motos. */
+  ofWhole: string[];
+  /** Frases del resumen que solo son ciertas si las motos siguen en su orden. */
+  ofOrder: string[];
 }
 
 interface Ranked {
@@ -247,6 +251,8 @@ export function recommend(
       total: 0,
       candidates: [],
       summary: [explainNothingUnderstood(request)],
+      ofWhole: [],
+      ofOrder: [],
     };
 
   // Quien pide una época ya sabe que la moto será antigua.
@@ -285,7 +291,7 @@ export function recommend(
       ...others,
       ...chosen.slice(fits),
     ].map(explain),
-    summary: summarize(
+    ...summarize(
       request,
       chosen.slice(0, SUMMARIZED).map(explain),
       total,
@@ -294,17 +300,11 @@ export function recommend(
         ({ distance, misses }) =>
           distance && !misses.some((miss) => miss.startsWith('No cumple')),
       ).length,
-      [
-        ...explainUnranked(
-          criteria,
-          distinct.filter(({ distance }) => !distance),
-        ),
-        ...(isSummed
-          ? [
-              'Las matriculaciones suman las de España y Países Bajos y todas las generaciones de cada modelo.',
-            ]
-          : []),
-      ],
+      explainUnranked(
+        criteria,
+        distinct.filter(({ distance }) => !distance),
+      ),
+      isSummed,
     ),
   };
 }
@@ -558,11 +558,14 @@ function summarize(
   total: number,
   uncertain: number,
   unranked: string[],
-): string[] {
+  isSummed: boolean,
+): Pick<Recommendation, 'summary' | 'ofWhole' | 'ofOrder'> {
   const { criteria, named } = request;
   const [first, ...others] = candidates;
-  if (!first)
-    return [
+  const ofWhole: string[] = [];
+  const ofOrder: string[] = [];
+  if (!first) {
+    const summary = [
       `Ninguna moto del catálogo cumple estos criterios: ${joinList([
         ...request.brands,
         ...(named && request.name ? [`«${request.name}»`] : []),
@@ -571,6 +574,8 @@ function summarize(
       ])}.`,
       ...explainLimits(request),
     ];
+    return { summary, ofWhole, ofOrder };
+  }
   const summary = [
     ...explainDoubts(request),
     ...criteria.flatMap(({ note }) => note ?? []),
@@ -595,24 +600,38 @@ function summarize(
       : isWhole
         ? 'todo lo que pides'
         : 'los criterios que se han entendido';
-    summary.push(
-      total
-        ? `${formatNumber(total)} ${total === 1 ? 'moto cumple' : 'motos cumplen'} ${met}.`
-        : 'Con los datos disponibles, ninguna moto cumple todo lo que pides. Estas son las que más se acercan.',
-    );
-    if (total && uncertain)
-      summary.push(
-        `En ${formatNumber(uncertain)} más no se puede comprobar porque falta algún dato.`,
+    if (total)
+      ofWhole.push(
+        `${formatNumber(total)} ${total === 1 ? 'moto cumple' : 'motos cumplen'} ${met}.`,
+        ...(uncertain
+          ? [
+              `En ${formatNumber(uncertain)} más no se puede comprobar porque falta algún dato.`,
+            ]
+          : []),
       );
-    if (total > 1 && wishes.length)
+    else {
       summary.push(
+        uncertain
+          ? 'No se puede saber si alguna moto cumple todo lo que pides.'
+          : 'Con los datos disponibles, ninguna moto cumple todo lo que pides.',
+      );
+      ofWhole.push(
+        `${uncertain ? `En ${formatNumber(uncertain)} falta algún dato. ` : ''}Estas son las que más se acercan.`,
+      );
+    }
+    summary.push(...ofWhole);
+    if (total > 1 && wishes.length)
+      ofOrder.push(
         `${joinList(wishes.map(({ label }) => `«${label}»`))} no ${wishes.length > 1 ? 'descartan' : 'descarta'} ninguna moto y solo ${wishes.length > 1 ? 'influyen' : 'influye'} en el orden.`,
       );
+    summary.push(...ofOrder);
   }
-  if (named && !criteria.some(({ required }) => required))
-    summary.push(
+  if (named && !criteria.some(({ required }) => required)) {
+    ofWhole.push(
       `${formatNumber(total)} ${total === 1 ? 'moto coincide' : 'motos coinciden'} con ese nombre.`,
     );
+    summary.push(...ofWhole);
+  }
 
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';
   summary.push(
@@ -624,10 +643,16 @@ function summarize(
     .map(({ bike }) => `la ${fullName(bike)}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
-  summary.push(
+  if (isSummed)
+    summary.push(
+      'Las matriculaciones suman las de España y Países Bajos y todas las generaciones de cada modelo.',
+    );
+  const gaps = [
     ...unranked,
     ...explainGaps(criteria, candidates, total > candidates.length),
-  );
-  summary.push(...explainLimits(request));
-  return summary;
+  ];
+  ofWhole.push(...gaps);
+  ofOrder.push(...gaps);
+  summary.push(...gaps, ...explainLimits(request));
+  return { summary, ofWhole, ofOrder };
 }

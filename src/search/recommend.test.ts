@@ -774,6 +774,19 @@ describe('recomendar', () => {
     );
   });
 
+  // Decía que ninguna cumplía, y de esas motos solo falta la potencia.
+  it('si a las que podrían cumplir les falta un dato, no dice que ninguna cumple', () => {
+    const volta = like('Volta', 'BCN', { fuel: 'electric', specs: {} });
+    const said = (query: string, catalog?: IndexedBike[]) =>
+      recommend(query, catalog).summary.join(' ');
+    expect(said('electrica a2', [volta])).toContain(
+      'No se puede saber si alguna moto cumple todo lo que pides. En 1 falta algún dato. Estas son las que más se acercan.',
+    );
+    expect(said('naked de mas de 900 cv')).toContain(
+      'Con los datos disponibles, ninguna moto cumple todo lo que pides.',
+    );
+  });
+
   it('un superlativo avisa de las que no tienen el dato', () => {
     const [z900] = testBikes as [IndexedBike];
     const { summary } = recommend('la de más par', [

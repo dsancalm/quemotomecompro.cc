@@ -150,3 +150,33 @@ export function findUnused(
       : []),
   ];
 }
+
+/** Límites que descartan motos con una cifra o un carnet que no se han escrito. */
+export function explainUntold(
+  written: string,
+  { criteria }: Request,
+): string[] {
+  const untold = criteria.filter(({ label, required, isVague, note }) => {
+    // El carnet de coche ya lleva su propia nota, y al pedir una de 125 se espera una de 124.
+    if (!required || note || (!isVague && label.startsWith('Cilindrada: ')))
+      return false;
+    const [, licence] = /^Carnet A(\w)/.exec(label) ?? [];
+    if (licence) return !new RegExp(`\\ba-?${licence}\\b`, 'i').test(written);
+    // "Que no sea «z900»" repite el nombre, y el consumo es siempre a los 100 km.
+    const numbers =
+      normalize(label.replace(/«.*?»|\/100/g, '')).match(
+        /(?<![a-z\d.])\d+(?:\.\d+)?/g,
+      ) ?? [];
+    // "De los 90" ya indica de 1990 a 1999.
+    const [decade] = /(?<=Años: \d\d)\d0(?=-)/.exec(label) ?? [];
+    return !(decade ? [decade] : numbers).every((number) =>
+      isNumberTold(number, written),
+    );
+  });
+  const limits = joinList(untold.map(({ label }) => `«${label}»`));
+  return untold.length
+    ? [
+        `Se ha buscado con ${untold.length > 1 ? 'estos límites' : 'este límite'}: ${limits}.`,
+      ]
+    : [];
+}
