@@ -41,7 +41,7 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
   }
   await expect(page.getByRole('combobox')).toHaveCount(0);
   expect(errors).toEqual([]);
-  await expect(page.locator('.verdict')).toBeVisible();
+  await expect(page.locator('.verdict').first()).toBeVisible();
   expect(await violations(page)).toEqual([]);
   await page.goBack();
   await expect(page.getByRole('columnheader')).toHaveCount(3);

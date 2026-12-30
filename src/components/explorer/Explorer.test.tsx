@@ -169,15 +169,15 @@ it('no se ofrece un filtro sin ningún dato, y el que se vacía al filtrar se qu
     [...container.querySelectorAll('.group > summary')].map(
       ({ textContent }) => textContent,
     );
+  const container = await open();
+  await ready(container);
+  fireEvent.click(screen.getByText('Naked', { selector: 'label span' }));
+  expect(total()).toBe('20 motos');
+  expect(labels(container)).toContain('Consumo');
+  cleanup();
   const naked = await open('', { tipo: ['naked'] });
   expect(labels(naked)).toContain('Potencia');
   expect(labels(naked)).not.toContain('Consumo');
-  cleanup();
-  const container = await open();
-  await ready(container);
-  fireEvent.click(screen.getByRole('checkbox', { name: /^Naked/ }));
-  await vi.waitFor(() => expect(total()).toBe('20 motos'));
-  expect(labels(container)).toContain('Consumo');
 });
 
 it('cada filtro activo se quita por separado', async () => {

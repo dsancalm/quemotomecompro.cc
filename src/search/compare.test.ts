@@ -1234,7 +1234,7 @@ describe('comparar', () => {
         })),
         2010,
       )[1],
-    ).toBe('La Prueba 3 solo destaca en el precio de tarifa.');
+    ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
   });
 
   // Sin esto, el veredicto callaba que las dos BMW dan más potencia y no nombraba ninguna.
@@ -1247,7 +1247,7 @@ describe('comparar', () => {
     ]);
     expect(verdict).toEqual([
       'Elige la Prueba 2 si buscas menos peso; la Prueba 3 si buscas más potencia.',
-      'La Prueba 1 solo destaca en el peso en orden de marcha.',
+      'La Prueba 1 se acerca a la mejor en el peso en orden de marcha.',
     ]);
   });
 

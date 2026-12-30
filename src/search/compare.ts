@@ -261,7 +261,10 @@ function describeMetric(
 function choose(bikes: IndexedBike[], names: string[]): string[] {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
   const choices = new Map<string, string[]>();
-  const others = new Map<string, string[]>();
+  const others = new Map<
+    string,
+    { best: string; near: string; owners: string[] }
+  >();
   names.forEach((name, index) => {
     const won = METRICS.filter(
       (metric) =>
@@ -280,16 +283,21 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
     else {
+      const winsIn = (tie?: number) =>
+        joinList(
+          METRICS.filter((metric) =>
+            winners(metric, bikes, tie).includes(index),
+          ).map((metric) => metric.name),
+        );
       // Puede ser la mejor en un dato que no decide, como el precio de una que ya no se vende.
-      const best = joinList(
-        METRICS.filter((metric) => winners(metric, bikes).includes(index)).map(
-          (metric) => metric.name,
-        ),
-      );
-      others.set(best, [...(others.get(best) ?? []), name]);
+      const best = winsIn(0);
+      const near = best ? '' : winsIn();
+      const key = `${best}|${near}`;
+      const alike = others.get(key)?.owners ?? [];
+      others.set(key, { best, near, owners: [...alike, name] });
     }
   });
-  if (others.get('')?.length === bikes.length)
+  if (others.get('|')?.owners.length === bikes.length)
     return ['Ninguna destaca en los datos que se conocen de todas.'];
   return [
     // Las motos con las mismas ventajas se nombran juntas.
@@ -298,10 +306,15 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
           `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`,
         ]
       : []),
-    ...[...others].map(([best, owners]) => {
+    ...[...others.values()].map(({ best, near, owners }) => {
       const isMany = owners.length > 1;
       const are = isMany ? 'son las mejores' : 'es la mejor';
-      return `${capitalize(joinList(owners))} ${best ? `solo destaca${isMany ? 'n' : ''} en ${best}` : `no ${are} en ninguno de los datos que se conocen de todas`}.`;
+      const verdict = best
+        ? `solo ${are} en ${best}`
+        : near
+          ? `se acerca${isMany ? 'n' : ''} a la mejor en ${near}`
+          : `no ${are} en ninguno de los datos que se conocen de todas`;
+      return `${capitalize(joinList(owners))} ${verdict}.`;
     }),
   ];
 }
