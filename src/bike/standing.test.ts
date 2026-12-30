@@ -36,6 +36,18 @@ describe('standingsOf', () => {
     expect(standingOf(200, withGiant)?.own).toBe(standingOf(200)?.own);
   });
 
+  // Sin la escala no se sabía si la barra de la derecha eran 200 kg o 700.
+  it('dice de qué cifra a qué cifra va el dibujo, y si queda alguna fuera', () => {
+    const few = standingOf(200, peers.slice(0, 50));
+    expect(few).toMatchObject({ low: 151, high: 200 });
+    expect(few).toMatchObject({ hasLower: false, hasHigher: false });
+    const withGiant = [...peers, { specs: { weightKg: 700 } } as Bike];
+    expect(standingOf(200, withGiant)).toMatchObject({
+      high: 250,
+      hasHigher: true,
+    });
+  });
+
   it('con pocas motos de su tipo no la compara', () => {
     expect(standingOf(200, peers.slice(0, 19))).toBeUndefined();
     expect(standingsOf({ specs: { powerKw: 50 } }, undefined)).toEqual([]);

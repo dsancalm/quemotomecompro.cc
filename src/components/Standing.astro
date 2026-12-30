@@ -1,5 +1,5 @@
 ---
-import { figureOf } from '~/bike/figures';
+import { type FigureSpec, figureOf } from '~/bike/figures';
 import type { standingsOf } from '~/bike/standing';
 import type { Specs } from '~/catalog/schema';
 import { formatSpec } from '~/catalog/specs';
@@ -18,11 +18,12 @@ const barsPath = (bars: number[]) =>
       share ? `M${index} ${HEIGHT}v-${(share * HEIGHT).toFixed(1)}` : '',
     )
     .join('');
+const limit = (key: FigureSpec, value: number) => figureOf(key, { specs: { [key]: value } });
 ---
 
 <dl>
   {
-    standings.map(({ key, text, bars, own }) => (
+    standings.map(({ key, text, bars, own, low, high, hasLower, hasHigher }) => (
       <div>
         <dt>{figureOf(key, { specs })?.label}</dt>
         <dd><b>{formatSpec(key, specs)}</b></dd>
@@ -32,6 +33,10 @@ const barsPath = (bars: number[]) =>
             <path d={barsPath(bars.map((share, index) => (index === own ? share : 0)))} class="own" />
             <path d={`M${own} ${HEIGHT}V0`} class="own mark" />
           </svg>
+          <small>
+            <span>{limit(key, low)?.value}{hasLower && ' o menos'}</span>
+            <span>{limit(key, high)?.value} {limit(key, high)?.unit}{hasHigher && ' o más'}</span>
+          </small>
           {text}
         </dd>
       </div>
@@ -48,6 +53,13 @@ const barsPath = (bars: number[]) =>
 
     @media (min-width: 64rem) {
       grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+
+    /* Uno o dos histogramas no se estiran para llenar la fila. */
+    @media (min-width: 32rem) {
+      &:not(:has(> :nth-child(3))) {
+        grid-template-columns: repeat(2, minmax(0, 24rem));
+      }
     }
   }
 
@@ -80,9 +92,17 @@ const barsPath = (bars: number[]) =>
   svg {
     width: 100%;
     height: 3.5rem;
-    margin-block: 0.5rem;
+    margin-top: 0.5rem;
     border-bottom: 1px solid var(--color-foreground);
     overflow: visible;
+  }
+
+  small {
+    display: flex;
+    justify-content: space-between;
+    margin-block: 0.25rem 0.5rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
   }
 
   path {

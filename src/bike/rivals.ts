@@ -1,7 +1,11 @@
 import type { Bike } from '~/catalog/schema';
 
 const SHOWN = 4;
-const COMPARED = ['displacementCc', 'powerKw', 'weightKg'] as const;
+const COMPARED = {
+  gasoline: ['displacementCc', 'powerKw', 'weightKg'],
+  // De las eléctricas casi nunca constan la potencia ni el peso.
+  electric: ['topSpeedKmh', 'rangeKm', 'wheelbaseMm'],
+} as const;
 /** Un dato que falta cuenta como una diferencia del 30 %. */
 const UNKNOWN = 0.3;
 
@@ -22,16 +26,22 @@ const areContemporary = (a: Bike, b: Bike) => {
 };
 
 const areComparable = (a: Bike, b: Bike) => {
-  const ratios = COMPARED.flatMap((key) => {
+  const ratios = COMPARED[a.fuel].flatMap((key) => {
     const [one, other] = [a.specs[key], b.specs[key]];
     return one && other ? Math.max(one / other, other / one) : [];
   });
-  // Con un solo dato en común, el parecido sería una suposición.
-  return ratios.length > 1 && Math.max(...ratios) <= MAX_RATIO;
+  // Con un solo dato en común, el parecido sería una suposición. Una eléctrica debe tener además
+  // todos los de la otra: con la misma autonomía hay motos de 70 km/h y de 200.
+  const needed =
+    a.fuel === 'electric' ? COMPARED[a.fuel].filter((key) => a.specs[key]) : [];
+  return (
+    ratios.length >= Math.max(2, needed.length) &&
+    Math.max(...ratios) <= MAX_RATIO
+  );
 };
 
 const distance = (a: Bike, b: Bike) =>
-  COMPARED.reduce((total, key) => {
+  COMPARED[a.fuel].reduce((total, key) => {
     const [one, other] = [a.specs[key], b.specs[key]];
     return total + (one && other ? Math.abs(Math.log(one / other)) : UNKNOWN);
   }, 0);

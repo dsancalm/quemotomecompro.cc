@@ -81,6 +81,67 @@ test('se llega a cualquier ficha desde las marcas', async ({ page }) => {
   await page.waitForURL(`**/motos/${newer?.id}/`);
 });
 
+// El botón decía «Comparar» con la moto ya añadida, y al pulsarlo la quitaba.
+test('el botón de la ficha dice qué va a hacer', async ({ page }) => {
+  await page.goto('./motos/kawasaki-z900-2017/');
+  const button = page.locator('.lead .compare');
+  await expect(button).toHaveText(/^Comparar/, { useInnerText: true });
+  await expect(button).toHaveAccessibleName(/^Comparar Kawasaki Z900, 2017/);
+  const before = await button.boundingBox();
+  await button.click();
+  await expect(button).toHaveAccessibleName(
+    /^Añadida, quitar Kawasaki Z900, 2017/,
+  );
+  // El texto visible no es el de los dos estados a la vez.
+  await expect(button.getByText('Comparar', { exact: true })).toBeHidden();
+  await page.mouse.move(0, 0);
+  await expect
+    .poll(async () => (await button.boundingBox())?.width)
+    .toBe(before?.width);
+  await button.click();
+  await expect(button).toHaveAccessibleName(/^Comparar Kawasaki Z900, 2017/);
+});
+
+test('en el móvil, las generaciones van en una fila que empieza en la actual', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el escritorio caben todas.');
+  const [first, ...others] = [
+    ...Map.groupBy(catalog, ({ brand, model }) => `${brand} ${model}`).values(),
+  ].reduce((most, versions) =>
+    versions.length > most.length ? versions : most,
+  );
+  await page.goto(`./motos/${others.at(-1)?.id}/`);
+  const current = page.locator('.versions [aria-current]');
+  await expect(current).toBeInViewport({ ratio: 1 });
+  const list = page.locator('.versions');
+  expect((await list.boundingBox())?.height).toBeLessThan(70);
+  // Con el tabulador, cada una se ve entera, también la que asomaba cortada por el borde.
+  await list.locator(`a[href$="/motos/${first?.id}/"]`).focus();
+  for (const _ of others) {
+    await expect(list.locator(':focus')).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Tab');
+  }
+  await expect(current).toBeFocused();
+  await expect(current).toBeInViewport({ ratio: 1 });
+});
+
+test('sin motos parecidas, la ficha lleva a las de su tipo', async ({
+  page,
+}) => {
+  await page.goto('./motos/zero-ds-2011/');
+  const link = page.getByRole('link', {
+    name: /^Ver las \d+ trail eléctricas/,
+  });
+  const count = (await link.textContent())?.match(/\d+/)?.[0];
+  await link.click();
+  await page.waitForURL('**/catalogo/?tipo=adventure&energia=electric');
+  await expect(
+    page.getByText(new RegExp(`^${count} motos`)).first(),
+  ).toBeVisible();
+});
+
 // Dos fotos con el mismo nombre en una página anulan la transición, y el cambio se ve de golpe.
 test('de una ficha a otra parecida, y al volver, la moto viaja', async ({
   page,

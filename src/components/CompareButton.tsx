@@ -19,7 +19,7 @@ export default function CompareButton({ bike, isWide = false }: Props) {
       type="button"
       className="compare"
       aria-pressed="false"
-      aria-label={`Comparar ${name}`}
+      aria-label={isWide ? undefined : `Comparar ${name}`}
       title={isWide ? undefined : 'Añadir a la comparativa'}
       data-compare={bike.id}
       data-name={name}
@@ -29,7 +29,13 @@ export default function CompareButton({ bike, isWide = false }: Props) {
         <path className="add" d="M10 3v14M3 10h14" />
         <path className="added" d="M4 10.5l4 4 8-9" />
       </svg>
-      {isWide && <span>Comparar</span>}
+      {isWide && (
+        <span>
+          <span className="add">Comparar</span>
+          <span className="added">Añadida, quitar</span>
+          <span className="sr-only"> {name}</span>
+        </span>
+      )}
     </button>
   );
 }

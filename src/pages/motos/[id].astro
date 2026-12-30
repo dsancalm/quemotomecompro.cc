@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from 'lucide-react';
 import { type FigureSpec, figuresOf } from '~/bike/figures';
 import { rivalsOf } from '~/bike/rivals';
 import { describeBike, explainYears, groupsOf } from '~/bike/sheet';
@@ -83,9 +84,10 @@ const notice = photo
   : 'Dibujo orientativo: todavía no hay foto de este modelo';
 const licence = licenceFor(indexedBike);
 const isLimitable = licence === 'A' && canBeRestricted(indexedBike);
+const isElectric = bike.fuel === 'electric';
 const peers =
   bike.category &&
-  `${CATEGORY_PLURALS[bike.category]}${bike.fuel === 'electric' ? ' eléctricas' : ''}`;
+  `${CATEGORY_PLURALS[bike.category]}${isElectric ? ' eléctricas' : ''}`;
 const standings = standingsOf(bike, distributions, peers);
 const figures = figuresOf(bike, KEY_FIGURES).slice(0, licence ? 5 : 6);
 const title = `${name} (${version})`;
@@ -96,6 +98,24 @@ const summary = [
   formatSpec('weightKg', bike.specs),
 ].filter(Boolean);
 const price = formatSpec('priceEur', bike.specs);
+/** En qué se parecen las motos parecidas. De muchas eléctricas falta la velocidad o la autonomía. */
+const likeness = isElectric
+  ? new Intl.ListFormat('es').format(
+      [
+        bike.specs.topSpeedKmh && 'velocidad',
+        bike.specs.rangeKm && 'autonomía',
+        'tamaño',
+      ].filter((one) => typeof one === 'string'),
+    )
+  : 'cilindrada, potencia y peso';
+// Sin motos parecidas, la ficha lleva a las de su tipo. Si no se conoce, o es la única, a las de su energía.
+const sameFuel = catalog.filter(({ fuel }) => fuel === bike.fuel);
+const sameType = sameFuel.filter(({ category }) => category && category === bike.category);
+const hasType = sameType.length > 1;
+const others = {
+  href: `${base}catalogo/?${hasType ? `tipo=${bike.category}&` : ''}energia=${bike.fuel}`,
+  text: `Ver las ${formatNumber((hasType ? sameType : sameFuel).length)} ${(hasType && bike.category && CATEGORY_PLURALS[bike.category]) || 'motos'} ${isElectric ? 'eléctricas' : 'de gasolina'}`,
+};
 ---
 
 <Base
@@ -117,7 +137,8 @@ const price = formatSpec('priceEur', bike.specs);
         <p class="trail">
           <a href={`${base}catalogo/`} class="link">Catálogo</a>{bike.category && <>{' / '}<a href={`${base}catalogo/?tipo=${bike.category}`} class="link first-letter:uppercase">{CATEGORY_PLURALS[bike.category]}</a></>}
         </p>
-        <h1 class="wrap-anywhere"><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a>{' '}{bike.model}</h1>
+        {/* En «Thunderbird 900 / Adventurer», la barra no empieza línea. */}
+        <h1 class="wrap-anywhere"><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a>{' '}{bike.model.replaceAll(' /', '\u00a0/')}</h1>
         {
           versions.length > 1 ? (
             <ul class="versions" aria-label="Generaciones">
@@ -226,10 +247,10 @@ const price = formatSpec('priceEur', bike.specs);
   </article>
 
   {
-    rivals.length > 0 && (
+    rivals.length > 0 ? (
       <section class="rivals wrap">
         <h2>Motos parecidas</h2>
-        <p>Motos de otras marcas y de los mismos años, con cilindrada, potencia y peso similares</p>
+        <p>Motos de otras marcas y de los mismos años, con {likeness} similares</p>
         <ol class="cards">
           {rivals.map((rival) => (
             <BikeCard bike={indexBike(rival)} baseUrl={base}>
@@ -240,9 +261,26 @@ const price = formatSpec('priceEur', bike.specs);
           ))}
         </ol>
       </section>
+    ) : (
+      <p class="others wrap">
+        <a href={others.href} class="btn btn-quiet">{others.text} <ArrowRight size={18} aria-hidden="true" /></a>
+      </p>
     )
   }
 </Base>
+
+<script>
+  // En el móvil y en la tableta, las generaciones van en una fila que empieza por la de esta ficha.
+  const list = document.querySelector<HTMLElement>('.versions');
+  const current = list?.querySelector<HTMLElement>('[aria-current]');
+  if (list && current)
+    list.scrollLeft += current.getBoundingClientRect().left - list.getBoundingClientRect().left - Number.parseFloat(getComputedStyle(list).scrollPaddingLeft);
+  // El navegador no desplaza la fila si el enlace que recibe el foco ya asoma por el borde.
+  list?.addEventListener('focusin', ({ target }) => {
+    const link = target as HTMLElement;
+    if (link.matches(':focus-visible')) link.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+</script>
 
 <style>
   .top {
@@ -303,6 +341,7 @@ const price = formatSpec('priceEur', bike.specs);
 
   .lead {
     align-self: center;
+    min-width: 0;
   }
 
   .trail {
@@ -342,10 +381,28 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .versions {
+    --peek: 2.5rem;
+
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-top: 1rem;
+
+    /* Una sola fila que se desliza. Se difumina en los bordes, donde sigue habiendo generaciones. */
+    @media (max-width: 63.99rem) {
+      flex-wrap: nowrap;
+      margin: 0.625rem calc(var(--gutter) * -1) -0.375rem;
+      padding: 0.375rem var(--peek) 0.375rem var(--gutter);
+      overflow-x: auto;
+      scroll-padding-inline: var(--peek);
+      scrollbar-width: none;
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        #000 var(--gutter) calc(100% - var(--peek)),
+        transparent
+      );
+    }
 
     a {
       display: grid;
@@ -354,6 +411,7 @@ const price = formatSpec('priceEur', bike.specs);
       padding-inline: 0.75rem;
       border: 1px solid var(--color-input);
       font-size: 0.9375rem;
+      white-space: nowrap;
       transition:
         background-color 0.2s,
         color 0.2s,
@@ -457,6 +515,10 @@ const price = formatSpec('priceEur', bike.specs);
     background: var(--color-foreground);
   }
 
+  .lead > :global(.compare[aria-pressed="false"] span.added) {
+    display: none;
+  }
+
   .standings {
     margin-top: var(--section);
     padding-block: clamp(2rem, 4vw, 3.5rem);
@@ -512,6 +574,10 @@ const price = formatSpec('priceEur', bike.specs);
   .sources li {
     padding-block: 0.5rem;
     border-bottom: 1px solid var(--color-border);
+  }
+
+  .others {
+    padding-top: var(--section);
   }
 
   .rivals {

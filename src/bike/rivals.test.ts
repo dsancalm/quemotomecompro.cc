@@ -102,4 +102,22 @@ describe('rivalsOf', () => {
     );
     expect(brandsFor(larger)).toEqual(['De 900']);
   });
+
+  // Casi ninguna eléctrica tiene la potencia o el peso, y ninguna ficha enseñaba motos parecidas.
+  it('compara las eléctricas por velocidad y autonomía', () => {
+    const electric = (brand: string, specs: Bike['specs']) =>
+      bike(brand, { fuel: 'electric', specs });
+    const sizeOf = (wheelbaseMm: number) => ({ wheelbaseMm });
+    const scooter = { topSpeedKmh: 90, rangeKm: 100, ...sizeOf(1350) };
+    const names = (specs: Bike['specs'], peers: Bike[]) =>
+      rivalsOf(electric('Zero', specs), peers).map(({ brand }) => brand);
+    const similar = electric('Silence', { ...scooter, topSpeedKmh: 95 });
+    const fast = electric('Energica', { ...scooter, topSpeedKmh: 200 });
+    // Con la misma autonomía hay motos de 70 km/h y de 200, por lo que se debe saber la velocidad.
+    const unknown = electric('Volta', { rangeKm: 100, ...sizeOf(1350) });
+    expect(names(scooter, [fast, unknown, similar])).toEqual(['Silence']);
+    // Si la que falta es la de la propia moto, basta con la autonomía y el tamaño.
+    expect(names(unknown.specs, [similar])).toEqual(['Silence']);
+    expect(names(sizeOf(1350), [similar])).toEqual([]);
+  });
 });

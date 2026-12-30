@@ -34,6 +34,12 @@ interface Standing {
   bars: number[];
   /** Barra que corresponde a esta moto. */
   own: number;
+  /** Cifras en las que empieza y acaba el histograma. */
+  low: number;
+  high: number;
+  /** Fuera de ellas hay más motos, agrupadas en la primera o en la última barra. */
+  hasLower: boolean;
+  hasHigher: boolean;
 }
 
 /** Posición de cada cifra de la moto respecto a las de su tipo. */
@@ -81,6 +87,10 @@ export function standingsOf(
             : `${WORDS[key][below > above ? 1 : 0]} que el ${share} % de ${peers}`,
         bars: counts.map((count) => count / highest),
         own: binOf(value),
+        low,
+        high,
+        hasLower: (values[0] as number) < low,
+        hasHigher: (values.at(-1) as number) > high,
       },
     ];
   });
