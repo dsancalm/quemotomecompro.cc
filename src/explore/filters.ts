@@ -21,6 +21,8 @@ interface Choice {
   name: (value: string) => string;
   /** Orden en el que se muestran las opciones. Sin él, primero va la que tiene más motos. */
   values?: readonly string[];
+  /** Aclaración sobre el dato, si su nombre puede llevar a engaño. */
+  note?: string;
 }
 
 /** Filtros con opciones. Cada clave es también el nombre del parámetro en la dirección. */
@@ -40,6 +42,7 @@ export const CHOICES = {
     of: licenceFor,
     name: named({ A1: 'A1 o B' }),
     values: LICENCES,
+    note: 'Con el B hacen falta tres años de antigüedad.',
   },
   energia: {
     label: 'Energía',
@@ -189,7 +192,8 @@ export type Filters = Partial<
  */
 export type Order = 'mejores' | RangeKey;
 
-const isRange = (key: string): key is RangeKey => Object.hasOwn(RANGES, key);
+export const isRange = (key: string): key is RangeKey =>
+  Object.hasOwn(RANGES, key);
 const isChoice = (key: string): key is ChoiceKey => Object.hasOwn(CHOICES, key);
 
 /** Indica si la moto cumple el filtro. Devuelve `undefined` si le falta el dato. */
@@ -228,6 +232,8 @@ export interface Selection {
   facets: Facets;
   /** Motos descartadas solo porque les falta alguno de los datos que se piden. */
   unknown: number;
+  /** Filtros a los que no responden esas motos. Primero va el que falta en más. */
+  lacking: (ChoiceKey | RangeKey)[];
 }
 
 /** Motos que cumplen todos los filtros y las que quedarían al cambiar cada uno. */
@@ -244,13 +250,16 @@ export function select(catalog: IndexedBike[], filters: Filters): Selection {
   } as Facets;
   const bikes: IndexedBike[] = [];
   let unknown = 0;
+  const gaps = new Map<ChoiceKey | RangeKey, number>();
   for (const bike of catalog) {
     const failed = asked.filter(([key, value]) => !meets(bike, key, value));
     if (!failed.length) bikes.push(bike);
     else if (
       failed.every(([key, value]) => meets(bike, key, value) === undefined)
-    )
+    ) {
       unknown += 1;
+      for (const [key] of failed) gaps.set(key, (gaps.get(key) ?? 0) + 1);
+    }
     if (failed.length > 1) continue;
     // Si solo incumple un filtro, la moto volvería a aparecer al cambiar ese filtro.
     const [only] = failed[0] ?? [];
@@ -271,7 +280,20 @@ export function select(catalog: IndexedBike[], filters: Filters): Selection {
         facets.ranges[key][bin] = (facets.ranges[key][bin] ?? 0) + 1;
     }
   }
-  return { bikes, facets, unknown };
+  const lacking = [...gaps].sort(([, a], [, b]) => b - a).map(([key]) => key);
+  return { bikes, facets, unknown, lacking };
+}
+
+/** «A otras 185 les falta algún dato, sobre todo el de altura del asiento». */
+export function describeUnknown({ unknown, lacking }: Selection): string {
+  const [most, ...others] = lacking.map((key) =>
+    (isRange(key) ? rangeOf(key) : choiceOf(key)).label.toLowerCase(),
+  );
+  const who =
+    unknown === 1 ? 'A otra le' : `A otras ${formatNumber(unknown)} les`;
+  return others.length
+    ? `${who} falta algún dato, sobre todo el de ${most}.`
+    : `${who} falta el dato de ${most}.`;
 }
 
 /** Lee los filtros de la dirección y descarta los que no existen. */
@@ -307,11 +329,14 @@ export function writeFilters(filters: Filters): string {
   ].join('&');
 }
 
+/** Un año no lleva punto de millar. */
+export const writeLimit = (key: RangeKey, value: number) =>
+  key === 'anos' ? String(value) : formatNumber(value);
+
 /** Describe un intervalo: «desde 50 CV», «hasta 200 kg» o «de 50 a 100 CV». */
 export function describeLimits(key: RangeKey, [min, max]: Limits): string {
   const { unit } = rangeOf(key);
-  const write = (value: number) =>
-    key === 'anos' ? String(value) : formatNumber(value);
+  const write = (value: number) => writeLimit(key, value);
   const text =
     min === undefined
       ? `hasta ${write(max as number)}`

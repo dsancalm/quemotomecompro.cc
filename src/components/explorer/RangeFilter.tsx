@@ -1,12 +1,16 @@
 import { Slider } from '@base-ui/react/slider';
 import { useEffect, useEffectEvent, useState } from 'react';
-import { formatNumber } from '~/catalog/specs';
 import {
   NumberField,
   NumberFieldGroup,
   NumberFieldInput,
 } from '~/components/reui/number-field';
-import { type Limits, type RangeKey, rangeOf } from '~/explore/filters';
+import {
+  type Limits,
+  type RangeKey,
+  rangeOf,
+  writeLimit,
+} from '~/explore/filters';
 
 /** Espera entre pulsaciones, para que varias flechas seguidas cuenten como un solo cambio. */
 const KEYS_PAUSE = 400;
@@ -37,8 +41,6 @@ export default function RangeFilter({
   const [low = min, high = max] = drag;
   const [keyed, setKeyed] = useState<Limits>();
   const written = keyed ?? limits;
-  const write = (value: number) =>
-    name === 'anos' ? String(value) : formatNumber(value);
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
@@ -112,7 +114,9 @@ export default function RangeFilter({
                 index={index}
                 className="thumb"
                 getAriaLabel={() => `${label}, ${index ? 'máximo' : 'mínimo'}`}
-                getAriaValueText={(_, value) => `${write(value)} ${unit}`}
+                getAriaValueText={(_, value) =>
+                  `${writeLimit(name, value)} ${unit}`
+                }
               />
             ))}
           </Slider.Track>
@@ -140,7 +144,7 @@ export default function RangeFilter({
               <NumberFieldInput
                 aria-label={`${label}: ${side.toLowerCase()}`}
                 aria-roledescription={undefined}
-                placeholder={write(index ? max : min)}
+                placeholder={writeLimit(name, index ? max : min)}
                 onKeyDown={({ key, currentTarget }) => {
                   // Al salir del campo se aplica el límite y se cierra el teclado del móvil.
                   if (key === 'Enter') currentTarget.blur();

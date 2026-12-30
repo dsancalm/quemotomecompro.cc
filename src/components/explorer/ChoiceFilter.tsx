@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { plain } from '~/catalog/names';
 import { formatNumber } from '~/catalog/specs';
 import { Checkbox } from '~/components/ui/checkbox';
 import { type ChoiceKey, choiceOf } from '~/explore/filters';
@@ -15,12 +16,6 @@ interface Props {
   onChange: (values: string[] | undefined) => void;
 }
 
-const plain = (text: string) =>
-  text
-    .normalize('NFD')
-    .replace(/[^\p{L}\d]/gu, '')
-    .toLowerCase();
-
 /** Opciones de un filtro. Se pueden elegir varias a la vez. */
 export default function ChoiceFilter({
   name,
@@ -30,7 +25,7 @@ export default function ChoiceFilter({
 }: Props) {
   const [text, setText] = useState('');
   const [isWhole, setIsWhole] = useState(false);
-  const { label, name: nameOf, values } = choiceOf(name);
+  const { label, name: nameOf, values, note } = choiceOf(name);
   // El orden no cambia mientras se ven, para que la opción que se marca no salte de sitio.
   const [first] = useState(counts);
   const known = [...new Set([...Object.keys(counts), ...chosen])];
@@ -84,6 +79,7 @@ export default function ChoiceFilter({
           Ver las {options.length}
         </button>
       )}
+      {note && <p>{note}</p>}
     </>
   );
 }

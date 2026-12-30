@@ -84,6 +84,9 @@ const type = (name: string, value: string) => {
   fireEvent.change(field, { target: { value } });
   fireEvent.blur(field);
 };
+/** Despliega un grupo de filtros. */
+const unfold = (name: string) =>
+  fireEvent.click(screen.getByText(name, { selector: 'summary' }));
 const cards = () => screen.queryAllByRole('heading', { level: 3 });
 
 it('enseña las 12 mejores numeradas y deja llegar hasta la última', async () => {
@@ -104,11 +107,19 @@ it('se ve la lista antes de que llegue el catálogo', async () => {
   expect(cards()).toHaveLength(20);
 });
 
+// Hasta entonces no hay más motos que enseñar, y pulsarlo no haría nada.
+it('«Ver más motos» espera a que llegue el catálogo', async () => {
+  await open('', {}, () => new Promise(() => {}));
+  expect(cards()).toHaveLength(24);
+  expect(screen.queryByRole('button', { name: 'Ver más motos' })).toBeNull();
+});
+
 it('filtra al marcar, lo escribe en la dirección y vuelve atrás', async () => {
   await ready(await open());
   fireEvent.click(screen.getByText('Naked'));
   expect(total()).toBe('20 motos');
   expect(location.search).toBe('?tipo=naked');
+  unfold('Marca');
   fireEvent.click(screen.getByText('Honda', { selector: 'label *' }));
   expect(total()).toBe('10 motos');
   expect(location.search).toBe('?tipo=naked&marca=Honda');
@@ -271,7 +282,7 @@ describe('con las flechas del teclado', () => {
 it('avisa de las que no tienen el dato que se pide', async () => {
   await ready(await open('?peso=-400'));
   expect(total()).toBe('59 motos');
-  expect(screen.getByText(/Otras 1 podrían|Otra podría/)).toBeTruthy();
+  expect(screen.getByText('A otra le falta el dato de peso.')).toBeTruthy();
 });
 
 it('sin resultados, ofrece quitar el filtro que los devuelve', async () => {
@@ -356,10 +367,39 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
 
 // Las 12 primeras ya se ven debajo, así que estas frases solo se leen en voz alta. Se reconocen por su
 // principio: si cambia en `recommend.ts`, hay que cambiarlo también en el explorador.
-it('las frases que repiten las primeras motos no se ven', async () => {
+it('las frases que repiten el recuento o las primeras motos no se ven', async () => {
   await ready(await open('?q=naked'));
-  for (const start of [/^La que mejor encaja/, /^Después, /])
+  for (const start of [
+    '20 motos cumplen todo lo que pides.',
+    /^La que mejor encaja/,
+    /^Después, /,
+  ])
     expect((await screen.findByText(start)).className).toBe('sr-only');
+  cleanup();
+  await ready(await open('?q=naked que gaste poco'));
+  expect(
+    (await screen.findByText('20 motos cumplen los requisitos.')).className,
+  ).toBe('sr-only');
+});
+
+// Esta frase avisa de que falta algo, y el recuento de arriba no lo dice.
+it('si no se ha entendido todo, se ve', async () => {
+  await ready(await open('?q=naked zxqwv'));
+  expect((await screen.findByText(/que se han entendido\.$/)).className).toBe(
+    '',
+  );
+});
+
+// Con ella, en un móvil no cabría ninguna moto. La página la oculta mientras lleva la marca.
+it('la cabecera de la página deja el sitio a una búsqueda y vuelve al quitarla', async () => {
+  const isSearching = () =>
+    document.documentElement.hasAttribute('data-searching');
+  await ready(await open('?q=naked'));
+  expect(isSearching()).toBe(true);
+  fireEvent.click(
+    await screen.findByRole('button', { name: 'Quitar «naked»' }),
+  );
+  expect(isSearching()).toBe(false);
 });
 
 // Sin su sitio reservado, la respuesta empujaría la lista hacia abajo.
@@ -388,6 +428,7 @@ it('entre muchas marcas se puede buscar sin tildes', async () => {
     brand: index ? `Marca ${index}` : 'Mondiál',
   }));
   await ready(await open('', {}, async () => Response.json(toColumns(many))));
+  unfold('Marca');
   const field = screen.getByRole('searchbox', { name: 'Buscar en marca' });
   expect(screen.queryAllByRole('checkbox', { name: /^Marca/ })).toHaveLength(7);
   fireEvent.change(field, { target: { value: 'mondial' } });
@@ -422,6 +463,7 @@ it('las opciones no cambian de sitio al marcarlas ni al filtrar', async () => {
     />,
   );
   await ready(container);
+  unfold('Marca');
   const brands = () =>
     screen
       .getAllByRole('checkbox', { name: /^Marca/ })

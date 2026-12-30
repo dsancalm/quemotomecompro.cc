@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   describeLimits,
+  describeUnknown,
   type Filters,
   RANGES,
   readFilters,
@@ -54,6 +55,28 @@ describe('seleccionar motos', () => {
     const { bikes, unknown } = select(catalog, { potencia: [50, undefined] });
     expect(bikes).toHaveLength(3);
     expect(unknown).toBe(1);
+  });
+
+  // Sin saber qué dato falta no se puede decidir si merece la pena quitar ese filtro.
+  it('nombra el dato que falta en más motos', () => {
+    const catalog = [
+      bike('a', { specs: { powerKw: 54 } }),
+      bike('b', { specs: { powerKw: 54 } }),
+      bike('c'),
+      // Esta no encajaría aunque se conociera su asiento.
+      bike('d', { specs: { powerKw: 200 } }),
+    ];
+    const potencia: Filters = { potencia: [undefined, 100] };
+    expect(describeUnknown(select(catalog, potencia))).toBe(
+      'A otra le falta el dato de potencia.',
+    );
+    expect(
+      describeUnknown(
+        select(catalog, { ...potencia, asiento: [undefined, 800] }),
+      ),
+    ).toBe(
+      'A otras 3 les falta algún dato, sobre todo el de altura del asiento.',
+    );
   });
 
   it('una moto a la venta de 2014 a 2020 aparece al buscar las de 2017', () => {

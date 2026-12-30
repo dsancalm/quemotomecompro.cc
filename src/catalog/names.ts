@@ -9,6 +9,13 @@ export const brandSlug = (brand: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+/** Ignora acentos, espacios y guiones: «harley davidson» encuentra Harley-Davidson. */
+export const plain = (text: string) =>
+  text
+    .normalize('NFD')
+    .replace(/[^\p{L}\d]/gu, '')
+    .toLowerCase();
+
 export const fullName = ({ brand, model }: Pick<Bike, 'brand' | 'model'>) =>
   `${brand} ${model}`;
 

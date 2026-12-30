@@ -5,19 +5,21 @@ import {
   choiceOf,
   type Facets,
   type Filters,
-  RANGES,
+  isRange,
   type RangeKey,
   rangeOf,
 } from '~/explore/filters';
 import ChoiceFilter from './ChoiceFilter';
 import RangeFilter from './RangeFilter';
 
-/** Filtros en el orden en que se suelen decidir. Los primeros están desplegados. */
+/** Filtros en el orden en que se suelen decidir. Los primeros están desplegados, y también
+ * los que ya tienen algo elegido al abrir el panel. */
 const GROUPS: (ChoiceKey | RangeKey)[] = [
   'tipo',
   'carnet',
   'potencia',
   'marca',
+  'anos',
   'precio',
   'asiento',
   'peso',
@@ -25,14 +27,13 @@ const GROUPS: (ChoiceKey | RangeKey)[] = [
   'consumo',
   'autonomia',
   'velocidad',
-  'anos',
   'energia',
   'cilindros',
   'disposicion',
   'transmision',
   'foto',
 ];
-const OPEN = 4;
+const OPEN = 3;
 
 interface Props {
   filters: Filters;
@@ -40,17 +41,18 @@ interface Props {
   onChange: (filters: Filters) => void;
 }
 
-const isRange = (key: ChoiceKey | RangeKey): key is RangeKey => key in RANGES;
-
 export default function FilterPanel({ filters, facets, onChange }: Props) {
   // En un móvil es lento dibujar los 17 a la vez. Los plegados esperan a que se abran.
-  const [drawn, setDrawn] = useState(() => new Set(GROUPS.slice(0, OPEN)));
+  const [open] = useState(
+    () => new Set(GROUPS.filter((key, index) => index < OPEN || filters[key])),
+  );
+  const [drawn, setDrawn] = useState(open);
   const change = (key: ChoiceKey | RangeKey, value: Filters[typeof key]) => {
     const { [key]: _, ...others } = filters;
     onChange(value ? { ...others, [key]: value } : others);
   };
-  return GROUPS.map((key, index) => (
-    <details key={key} className="group" open={index < OPEN}>
+  return GROUPS.map((key) => (
+    <details key={key} className="group" open={open.has(key)}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: ya es un control de `details`. */}
       <summary onClick={() => setDrawn(new Set(drawn).add(key))}>
         {(isRange(key) ? rangeOf(key) : choiceOf(key)).label}

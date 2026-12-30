@@ -17,5 +17,14 @@ const total = formatNumber(indexed.length);
     <h1>Todas las motos</h1>
     <p>{total} fichas de motos vendidas desde 1990. Combina los filtros que quieras y ordénalas por lo que más te importe.</p>
   </header>
+  <h1 class="answer sr-only">Resultados</h1>
   <Listing />
 </Base>
+
+<style>
+  /* Con una búsqueda puesta, el sitio de la cabecera es para las motos. */
+  :global(:root:not([data-searching])) .answer,
+  :global([data-searching]) .page-head {
+    display: none;
+  }
+</style>

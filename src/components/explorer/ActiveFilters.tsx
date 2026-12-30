@@ -51,7 +51,7 @@ export function listActive(filters: Filters): Active[] {
 
 interface Props {
   query: string;
-  active: Active[];
+  filters: Filters;
   onFilter: (filters: Filters) => void;
   onClearQuery: () => void;
 }
@@ -59,10 +59,11 @@ interface Props {
 /** Lo que se está pidiendo. Cada elemento se quita al pulsarlo. */
 export default function ActiveFilters({
   query,
-  active,
+  filters,
   onFilter,
   onClearQuery,
 }: Props) {
+  const active = listActive(filters);
   if (!query && !active.length) return null;
   return (
     <ul className="chips" aria-label="Filtros activos">

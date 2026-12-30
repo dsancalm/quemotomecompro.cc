@@ -22,6 +22,7 @@ test('filtra todo el catálogo por tipo, potencia y marca', async ({
   await panel.getByRole('checkbox', { name: /^Naked/ }).check();
   await panel.getByRole('textbox', { name: 'Potencia: desde' }).fill('100');
   await page.keyboard.press('Tab');
+  await panel.getByText('Marca', { exact: true }).click();
   await panel.getByRole('searchbox', { name: 'Buscar en marca' }).fill('duc');
   await panel.getByRole('checkbox', { name: /^Ducati/ }).check();
   await expect(page).toHaveURL(/\?tipo=naked&marca=Ducati&potencia=100-$/);
@@ -30,6 +31,46 @@ test('filtra todo el catálogo por tipo, potencia y marca', async ({
   await expect(total(page)).not.toHaveText(before ?? '');
   for (const name of await page.locator('.card h3').allTextContents())
     expect(name).toMatch(/^Ducati/);
+});
+
+// La cabecera, la barra y la respuesta ocupaban la pantalla entera de un móvil.
+test('al buscar se ven las primeras motos sin deslizar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(
+    './catalogo/?q=scooter barato que gaste poco con el carnet de coche',
+  );
+  await expect(page.locator('.summary')).not.toContainText('Buscando');
+  const dock = await page.locator('.dock').boundingBox();
+  for (const index of [0, 1]) {
+    const name = await page.locator('.card h3').nth(index).boundingBox();
+    expect((name?.y ?? 0) + (name?.height ?? 0)).toBeGreaterThan(0);
+    expect((name?.y ?? 0) + (name?.height ?? 0)).toBeLessThan(dock?.y ?? 0);
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Resultados',
+  );
+  await page.getByRole('button', { name: /^Quitar «scooter/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Todas las motos',
+  );
+});
+
+// Plegado, un filtro que ya está puesto no se encuentra.
+test('los grupos con algo elegido salen abiertos', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./catalogo/?cilindros=2');
+  const panel = await filters(page, isMobile);
+  const box = panel.getByRole('checkbox', { name: /^2/ });
+  await expect(box).toBeVisible();
+  // Quitarlo no lo cierra mientras se está usando.
+  await box.uncheck();
+  await expect(page).toHaveURL(/catalogo\/$/);
+  await expect(box).toBeVisible();
+  await expect(
+    panel.getByRole('searchbox', { name: 'Buscar en marca' }),
+  ).toBeHidden();
 });
 
 test('el control de la potencia filtra al arrastrarlo', async ({

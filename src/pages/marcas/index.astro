@@ -63,18 +63,17 @@ const letters = [
 </Base>
 
 <script>
-  /** Ignora acentos, espacios y guiones: «harley davidson» encuentra Harley-Davidson. */
-  const plain = (text: string | null | undefined) =>
-    (text ?? '').normalize('NFD').replace(/[^\p{L}\d]/gu, '').toLowerCase();
+  import { plain } from '~/catalog/names';
+
   const input = document.querySelector<HTMLInputElement>('#filter');
   const brands = [...document.querySelectorAll<HTMLElement>('.letters dd')];
   const letters = document.querySelectorAll<HTMLElement>('.letters > div');
   const none = document.querySelector('.none');
 
   function filter() {
-    const asked = plain(input?.value);
+    const asked = plain(input?.value ?? '');
     for (const brand of brands)
-      brand.hidden = !plain(brand.querySelector('a')?.firstChild?.textContent).includes(asked);
+      brand.hidden = !plain(brand.querySelector('a')?.firstChild?.textContent ?? '').includes(asked);
     for (const letter of letters)
       letter.hidden = !letter.querySelector('dd:not([hidden])');
     if (none)
@@ -120,6 +119,13 @@ const letters = [
     display: none;
   }
 
+  /* Son ocho fotos, y así ninguna fila queda a medias. */
+  .faces {
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
   .letters {
     columns: 5 13rem;
     column-gap: 2rem;
@@ -146,6 +152,11 @@ const letters = [
           padding-left: 0.375rem;
           color: var(--color-primary);
         }
+      }
+
+      &:active {
+        padding-left: 0.375rem;
+        color: var(--color-primary);
       }
     }
 

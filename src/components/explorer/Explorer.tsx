@@ -1,9 +1,7 @@
-import { LayoutGrid, SlidersHorizontal, Table2, X } from 'lucide-react';
+import { LayoutGrid, Table2 } from 'lucide-react';
 import {
   type ReactNode,
-  startTransition,
   useEffect,
-  useEffectEvent,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -14,13 +12,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
 import BikeCard from '~/components/BikeCard';
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetTitle,
-  SheetTrigger,
-} from '~/components/ui/sheet';
-import {
+  describeUnknown,
   type Facets,
   type Filters,
   type Order,
@@ -32,20 +24,21 @@ import {
 } from '~/explore/filters';
 import { loadCatalog } from '~/explore/load';
 import { rankByWeights, sortBy, type Weights } from '~/explore/ranking';
-import { leadingFigure, readView, type View, writeView } from '~/explore/view';
+import { leadingFigure } from '~/explore/view';
 import { markButtons } from '~/garage';
 import type { Recommendation } from '~/search/recommend';
-import ActiveFilters, { listActive } from './ActiveFilters';
+import ActiveFilters from './ActiveFilters';
 import BikeTable from './BikeTable';
 import FilterPanel from './FilterPanel';
+import FilterSheet from './FilterSheet';
+import NoMatches from './NoMatches';
 import Reasons from './Reasons';
+import { useSavedHeight, useView } from './useView';
 import './explorer.css';
 
 export const BEST = 12;
-const PAGE = 48;
 /** Sin filtros ni lista, primero van las motos que más se matriculan. */
 export const POPULAR: Weights = { ventas: 100 };
-const NONE: Filters = {};
 const VIEWS = [
   { name: 'Fotos', isTable: false, Icon: LayoutGrid },
   { name: 'Tabla', isTable: true, Icon: Table2 },
@@ -56,6 +49,10 @@ const EXPLAINED: [RangeKey, RegExp][] = [
   ['precio', /precio|barata|cara$/i],
   ['autonomia', /autonomía/i],
 ];
+
+/** Frases de la respuesta que repiten el recuento o las primeras motos, que ya se ven. */
+const REPEATED =
+  /^(La que mejor encaja|Después,|[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\.)/;
 
 /** Ancho a partir del cual los filtros caben al lado de la lista. */
 const WIDE = '(min-width: 64rem)';
@@ -95,51 +92,28 @@ export default function Explorer({
     () => matchMedia(WIDE).matches,
     () => false,
   );
-  const [view, setView] = useState<View>(() => readView('', preset));
-  // Filtros que ya cumple la lista. Rehacerla es lento, y primero se pinta el control pulsado.
-  const [applied, setApplied] = useState(view.filters);
-  const [shown, setShown] = useState(PAGE);
+  const top = useRef<HTMLDivElement>(null);
+  const { view, applied, shown, isOpen, go, toggle, showMore } = useView(
+    preset,
+    top,
+  );
+  const { query, filters, order, isTable } = view;
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [found, setFound] = useState<Found>();
   const [failed, setFailed] = useState<'catalog' | 'search'>();
-  // Búsqueda que había en la dirección al abrir el panel de filtros. Sin ella, está cerrado.
-  const [opened, setOpened] = useState<string>();
-  const top = useRef<HTMLDivElement>(null);
-  const count = useRef<HTMLParagraphElement>(null);
-  const { query, filters, order, isTable } = view;
 
   const load = () => {
     setFailed(undefined);
     loadCatalog(indexUrl).then(setCatalog, () => setFailed('catalog'));
   };
 
-  // La dirección manda: al abrir la página, al volver atrás y al avanzar.
-  const read = () => {
-    const next = readView(location.search, preset);
-    setView(next);
-    // Sin esperar, para que el navegador pueda volver a la altura que tenía la lista.
-    setApplied(next.filters);
-    setShown(history.state?.shown ?? PAGE);
-  };
-  const travel = useEffectEvent(() => {
-    if (opened === undefined) return read();
-    // Con el panel abierto, Atrás lo cierra y conserva los filtros elegidos.
-    setOpened(undefined);
-    if (written === opened) return;
-    push(written);
-    // El navegador vuelve a la altura que tenía la lista anterior.
-    requestAnimationFrame(showStart);
-  });
-  // biome-ignore lint/correctness/useExhaustiveDependencies: solo depende de la página.
-  useLayoutEffect(() => {
-    read();
-    load();
-    addEventListener('popstate', travel);
-    return () => removeEventListener('popstate', travel);
-  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: el catálogo se pide una vez.
+  useEffect(load, []);
 
-  // El buscador de la cabecera enseña la búsqueda, para poder retocarla.
-  useEffect(() => {
+  // Antes de pintar, para que la cabecera no se vea aparecer ni desaparecer.
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute('data-searching', Boolean(query));
+    // El buscador de la cabecera enseña la búsqueda, para poder retocarla.
     const field = document.querySelector<HTMLInputElement>('#buscar');
     // Así no se borra lo que ya se esté escribiendo.
     if (field) field.defaultValue = query;
@@ -191,7 +165,6 @@ export default function Explorer({
     answered?.candidates.map((candidate) => [candidate.bike, candidate]),
   );
   const first = leadingFigure(order, query ? {} : weights, applied, preset);
-  const active = listActive(filters);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
   useEffect(() => markButtons(), [list, shown, isTable]);
@@ -199,71 +172,11 @@ export default function Explorer({
   const hasFailed = Boolean(failed && !list);
   const isReady = Boolean(list) || hasFailed;
   useEffect(() => {
-    if (!isReady) return;
-    document.documentElement.removeAttribute('data-pending');
-    // El navegador recupera el desplazamiento antes de que haya motos.
-    if (history.state?.scrollY && bikes) scrollTo(0, history.state.scrollY);
-  }, [isReady, bikes]);
-  useEffect(() => {
-    const save = () =>
-      history.replaceState({ ...history.state, shown, scrollY }, '');
-    addEventListener('pagehide', save);
-    return () => removeEventListener('pagehide', save);
-  }, [shown]);
+    if (isReady) document.documentElement.removeAttribute('data-pending');
+  }, [isReady]);
+  useSavedHeight(bikes);
 
-  const written = writeView(view, preset);
-  /** Si la lista empieza más arriba, sus primeras motos no se verían. */
-  const showStart = () => {
-    if ((top.current?.getBoundingClientRect().top ?? 0) < 0)
-      top.current?.scrollIntoView();
-  };
-  const push = (search: string) =>
-    history.pushState(null, '', location.pathname + search);
-  const leave = () =>
-    history.replaceState({ ...history.state, shown, scrollY }, '');
-  const go = (change: Partial<View>) => {
-    const next = { ...view, ...change };
-    const search = writeView(next, preset);
-    if (opened === undefined) {
-      leave();
-      push(search);
-    } else history.replaceState(null, '', location.pathname + search);
-    setView(next);
-    const apply = () => setApplied(next.filters);
-    if (next.query === query) startTransition(apply);
-    else apply();
-    setShown(PAGE);
-    showStart();
-    // El botón pulsado ya no existe o va a desaparecer con la lista vacía, y sin esto el teclado
-    // volvería al principio.
-    if (opened === undefined)
-      requestAnimationFrame(() => {
-        const { activeElement } = document;
-        if (activeElement === document.body || activeElement?.closest('.empty'))
-          count.current?.focus({ preventScroll: true });
-      });
-  };
   const filter = (next: Filters) => go({ filters: next });
-  // El panel ocupa un paso del historial, para que Atrás lo cierre. Al cerrarlo de otra forma, ese
-  // paso se queda si se ha filtrado, y Atrás lo deshace. Si no, se retira.
-  const toggle = (isOpen: boolean) => {
-    if (isOpen) {
-      leave();
-      push(written);
-    } else if (written === opened) history.back();
-    setOpened(isOpen ? written : undefined);
-  };
-  const showMore = () => {
-    // Se guarda al momento, porque Atrás y Adelante no avisan antes de cambiar de dirección.
-    history.replaceState({ shown: shown + PAGE }, '');
-    setShown(shown + PAGE);
-    // El botón se aleja o desaparece. El foco pasa a la primera moto nueva.
-    requestAnimationFrame(() =>
-      top.current
-        ?.querySelectorAll<HTMLElement>('.results h3 a, .results tbody th a')
-        [shown]?.focus(),
-    );
-  };
 
   const card = (bike: IndexedBike, index: number, isRanked: boolean) => (
     <BikeCard
@@ -306,7 +219,8 @@ export default function Explorer({
       </div>
     );
   else if (!list)
-    results = (
+    // La respuesta a una búsqueda ocupa más o menos, y los huecos se moverían al llegar.
+    results = !query && (
       <ol className="cards" aria-hidden="true">
         {Array.from({ length: BEST }, (_, index) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: son huecos iguales.
@@ -316,46 +230,16 @@ export default function Explorer({
         ))}
       </ol>
     );
-  else if (!list.length) {
-    const asked = listActive(applied);
+  else if (!list.length)
     results = (
-      <div className="empty">
-        <h2>Ninguna moto cumple todo</h2>
-        <p>
-          {asked.length
-            ? 'Prueba a quitar uno de los filtros:'
-            : 'Prueba a escribirlo de otra forma o usa los filtros.'}
-        </p>
-        <ul>
-          {pool &&
-            asked
-              .map((one) => ({
-                ...one,
-                count: select(pool, one.without).bikes.length,
-              }))
-              .filter(({ count }) => count)
-              .map(({ key, text, without, count }) => (
-                <li key={key + text}>
-                  <button
-                    type="button"
-                    className="btn btn-quiet"
-                    onClick={() => filter(without)}
-                  >
-                    Quitar «{text}» <small>({formatNumber(count)})</small>
-                  </button>
-                </li>
-              ))}
-        </ul>
-        <button
-          type="button"
-          className="link"
-          onClick={() => go({ filters: NONE, query: '' })}
-        >
-          Quitarlo todo y ver el catálogo entero
-        </button>
-      </div>
+      <NoMatches
+        pool={pool ?? []}
+        filters={applied}
+        onFilter={filter}
+        onClear={() => go({ filters: {}, query: '' })}
+      />
     );
-  } else if (isTable)
+  else if (isTable)
     results = (
       <BikeTable
         bikes={list.slice(0, shown)}
@@ -412,7 +296,7 @@ export default function Explorer({
       <div className="found" id="motos" tabIndex={-1}>
         <div className="toolbar">
           {/* Con el panel de filtros abierto, solo se anuncia lo que lleva escrito `aria-live`. */}
-          <p role="status" aria-live="polite" tabIndex={-1} ref={count}>
+          <p role="status" aria-live="polite" tabIndex={-1}>
             {total === undefined ? (
               !hasFailed && 'Buscando…'
             ) : (
@@ -421,45 +305,14 @@ export default function Explorer({
               </>
             )}
           </p>
-          <Sheet open={opened !== undefined} onOpenChange={toggle}>
-            <SheetTrigger className="btn btn-quiet open-filters">
-              <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
-              {active.length > 0 && <b className="count">{active.length}</b>}
-            </SheetTrigger>
-            <SheetContent
-              side="left"
-              className="filter-sheet data-[side=left]:w-[min(100vw,25rem)] data-[side=left]:sm:max-w-none"
-            >
-              <header>
-                <SheetTitle>Filtros</SheetTitle>
-                <SheetClose aria-label="Cerrar los filtros">
-                  <X size={22} aria-hidden="true" />
-                </SheetClose>
-              </header>
-              <div className="groups">
-                <FilterPanel
-                  filters={filters}
-                  facets={facets}
-                  onChange={filter}
-                />
-              </div>
-              <footer>
-                {active.length > 0 && (
-                  <button
-                    type="button"
-                    className="link"
-                    onClick={() => filter(NONE)}
-                  >
-                    Quitar todos
-                  </button>
-                )}
-                <SheetClose className="btn">
-                  Ver {formatNumber(total ?? 0)}{' '}
-                  {total === 1 ? 'moto' : 'motos'}
-                </SheetClose>
-              </footer>
-            </SheetContent>
-          </Sheet>
+          <FilterSheet
+            isOpen={isOpen}
+            onToggle={toggle}
+            filters={filters}
+            facets={facets}
+            total={total ?? 0}
+            onChange={filter}
+          />
           <label className="order">
             <span>Ordenar por</span>
             <select
@@ -515,7 +368,7 @@ export default function Explorer({
           )}
         <ActiveFilters
           query={query}
-          active={active}
+          filters={filters}
           onFilter={filter}
           onClearQuery={() => go({ query: '' })}
         />
@@ -526,12 +379,7 @@ export default function Explorer({
             {answered?.summary.map((one) => (
               <p
                 key={one}
-                // Las primeras motos ya se ven justo debajo.
-                className={
-                  /^(La que mejor encaja|Después,)/.test(one)
-                    ? 'sr-only'
-                    : undefined
-                }
+                className={REPEATED.test(one) ? 'sr-only' : undefined}
               >
                 {one}
               </p>
@@ -539,10 +387,7 @@ export default function Explorer({
           </div>
         )}
         {selection && selection.unknown > 0 && list && list.length > 0 && (
-          <p className="unknown">
-            Otras {formatNumber(selection.unknown)} podrían encajar, pero les
-            falta alguno de los datos que se piden.
-          </p>
+          <p className="unknown">{describeUnknown(selection)}</p>
         )}
         {list &&
           EXPLAINED.map(
@@ -555,7 +400,9 @@ export default function Explorer({
                 </p>
               ),
           )}
-        <div className="results">{results}</div>
+        <div className="results" data-stale={filters !== applied || undefined}>
+          {results}
+        </div>
         {list && total !== undefined && total > BEST && (
           <div className="more">
             <p>
@@ -572,6 +419,8 @@ export default function Explorer({
                 </button>
               </>
             ) : (
+              // Antes de que llegue el catálogo no hay más motos que enseñar.
+              bikes &&
               total > shown && (
                 <button type="button" className="btn" onClick={showMore}>
                   Ver más motos

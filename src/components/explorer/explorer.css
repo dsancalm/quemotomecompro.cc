@@ -366,7 +366,24 @@
   }
 
   .views {
-    display: flex;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    /* El fondo de la vista elegida se desliza de una a otra. */
+    &::before {
+      position: absolute;
+      inset: 0 50% 0 0;
+      z-index: -1;
+      background: var(--color-foreground);
+      transition: translate 0.3s var(--ease-out);
+      content: "";
+    }
+
+    &:has(label:last-child :checked)::before {
+      translate: 100%;
+    }
 
     label {
       position: relative;
@@ -393,7 +410,6 @@
       padding-inline: 0.75rem;
       border: 1px solid var(--color-input);
       transition:
-        background-color 0.2s,
         color 0.2s,
         scale 0.35s var(--ease-spring);
     }
@@ -411,7 +427,6 @@
     }
 
     :checked + span {
-      background: var(--color-foreground);
       color: var(--color-background);
     }
 
@@ -572,8 +587,15 @@
   .results {
     transition: opacity 0.2s;
 
+    /* Si la nueva llega enseguida, no hay tiempo de que se atenúe. */
     &[data-stale] {
       opacity: 0.45;
+      transition-delay: 0.15s;
+    }
+
+    /* Mientras se busca, el pie no sube para volver a bajar. */
+    &:empty {
+      height: 100dvh;
     }
   }
 

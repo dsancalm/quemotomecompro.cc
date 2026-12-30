@@ -512,9 +512,12 @@
     }
   }
 
-  /* El fondo de un menú no recoge los toques, y cerrarlo pulsaría lo que hay debajo. */
+  /*
+   * El fondo de un menú no recoge los toques, y cerrarlo pulsaría lo que hay debajo. Se nombran las
+   * piezas que siempre los recogen, porque `main *` recalcula la página entera con cada tarjeta nueva.
+   */
   body:has(:is(.panel, .drawer, .seek):popover-open)
-    :is(main, main *, .foot, .home-link, .tray) {
+    :is(main, .credit summary, .credit p, .thumb, .foot, .home-link, .tray) {
     pointer-events: none;
   }
 

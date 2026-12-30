@@ -1,4 +1,6 @@
-{/* Antes de pintar, para que no se vea la lista sin los filtros que lleva la dirección. */}
+{/* Antes de pintar, para que no se vea la lista sin los filtros que lleva la dirección, ni la cabecera
+    que se oculta al buscar. */}
 <script is:inline>
   if (location.search) document.documentElement.dataset.pending = '';
+  if (new URLSearchParams(location.search).get('q')?.trim()) document.documentElement.dataset.searching = '';
 </script>

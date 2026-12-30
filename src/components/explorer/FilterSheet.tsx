@@ -1,0 +1,66 @@
+import { SlidersHorizontal, X } from 'lucide-react';
+import { formatNumber } from '~/catalog/specs';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from '~/components/ui/sheet';
+import type { Facets, Filters } from '~/explore/filters';
+import { listActive } from './ActiveFilters';
+import FilterPanel from './FilterPanel';
+
+interface Props {
+  isOpen: boolean;
+  onToggle: (isOpen: boolean) => void;
+  filters: Filters;
+  facets: Facets;
+  /** Motos que quedan con los filtros puestos. */
+  total: number;
+  onChange: (filters: Filters) => void;
+}
+
+/** Los filtros en una pantalla estrecha: un botón y el panel que se abre con él. */
+export default function FilterSheet({
+  isOpen,
+  onToggle,
+  filters,
+  facets,
+  total,
+  onChange,
+}: Props) {
+  const count = listActive(filters).length;
+  return (
+    <Sheet open={isOpen} onOpenChange={onToggle}>
+      <SheetTrigger className="btn btn-quiet open-filters">
+        <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
+        {count > 0 && <b className="count">{count}</b>}
+      </SheetTrigger>
+      <SheetContent
+        side="left"
+        className="filter-sheet data-[side=left]:w-[min(100vw,25rem)] data-[side=left]:sm:max-w-none"
+      >
+        <header>
+          <SheetTitle>Filtros</SheetTitle>
+          <SheetClose aria-label="Cerrar los filtros">
+            <X size={22} aria-hidden="true" />
+          </SheetClose>
+        </header>
+        <div className="groups">
+          <FilterPanel filters={filters} facets={facets} onChange={onChange} />
+        </div>
+        <footer>
+          {count > 0 && (
+            <button type="button" className="link" onClick={() => onChange({})}>
+              Quitar todos
+            </button>
+          )}
+          <SheetClose className="btn">
+            Ver {formatNumber(total)} {total === 1 ? 'moto' : 'motos'}
+          </SheetClose>
+        </footer>
+      </SheetContent>
+    </Sheet>
+  );
+}
