@@ -94,6 +94,10 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'ktm-1290-super-adventure-2015': ['tankL'],
   // El precio procede de una sola moto importada y supera al de la DTX 350.
   'kymco-dtx-125-2022': ['priceEur'],
+  // En 2026 bajan de 6999 a 5199 € y de 13.999 a 9999, mientras que las demás Kymco apenas cambian.
+  // Ese precio no aparece en ningún anuncio.
+  'kymco-dtx-350-2022': ['priceEur'],
+  'kymco-ak-550-2023': ['priceEur'],
   // En 2006 pasa de 8720 a 11.529 €, casi lo que costaba la Breva 1100.
   'moto-guzzi-breva-750-2003': ['priceEur'],
   // El dato procede de una sola moto. En las demás V7 III figuran 170 km/h.
