@@ -73,6 +73,20 @@ it('sin alguno de los datos va detrás, aunque los demás sean los mejores', () 
 });
 
 // Si no, las 12 mejores serían varias generaciones de las mismas motos.
+// La lista promete que las motos sin alguno de los datos van al final.
+it('una segunda generación con todos los datos va antes que una moto sin ellos', () => {
+  const bikes = [
+    bike('sin dato', {}, { registrations: 90_000 }),
+    bike('completa', { powerKw: 92 }),
+    bike('completa', { powerKw: 80 }, { yearFrom: 2010 }),
+  ];
+  expect(ids(rankByWeights(bikes, { ventas: 60, potencia: 40 }))).toEqual([
+    'completa-2020',
+    'completa-2010',
+    'sin dato-2020',
+  ]);
+});
+
 it('primero va una generación de cada modelo', () => {
   const bikes = [
     bike('MT-07', { powerKw: 90 }, { yearFrom: 2021 }),

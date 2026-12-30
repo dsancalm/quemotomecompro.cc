@@ -75,11 +75,11 @@ export function rankByWeights(bikes: IndexedBike[], weights: Weights) {
       score: points.reduce<number>((sum, point = 0) => sum + point, 0),
     };
   });
-  return spreadModels(
-    scored
-      .sort((a, b) => a.gaps - b.gaps || b.score - a.score)
-      .map(({ bike }) => bike),
+  const ranked = scored.sort((a, b) => a.gaps - b.gaps || b.score - a.score);
+  const [complete = [], incomplete = []] = [true, false].map((isComplete) =>
+    ranked.filter(({ gaps }) => !gaps === isComplete).map(({ bike }) => bike),
   );
+  return [...spreadModels(complete), ...spreadModels(incomplete)];
 }
 
 /** Ordena por un dato. Las motos que no lo tienen van al final. */

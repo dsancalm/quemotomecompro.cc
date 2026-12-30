@@ -11,6 +11,8 @@ import type { Observation } from './observations.ts';
  * menos 210 €: https://www.belastingdienst.nl/wps/wcm/connect/nl/bpm/content/motor-bpm-tarief-berekenen
  * Los precios incompletos se reconocen porque solo son redondos al sumar lo que falta: la SYM ADX
  * 300 figura en 2025 a 5093 € (5700 con el BPM) y en 2026 a 4209 (5699 con el IVA y el BPM).
+ *
+ * Una marca nueva solo pierde los precios ya publicados con `node pipeline/build.ts --allow-removals`.
  */
 const UNRELIABLE_PRICES: Record<string, { from: number; to?: number }> = {
   Benelli: { from: 2017 },

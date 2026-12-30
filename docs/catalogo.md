@@ -19,7 +19,7 @@ Esta actualización no añade fotos: los modelos nuevos salen sin ella hasta que
 
 `npm run catalog` actualiza los datos y las fotos sin repetir lo que ya se tiene: solo pide los meses de la DGT que faltan, los dos últimos años de la RDW, Wikipedia, y las fotos y alturas que aún no se han buscado.
 
-- Lo publicado se conserva aunque una fuente deje de darlo. Para retirar lo que ya no sale se utiliza `node pipeline/build.ts --allow-removals`.
+- Lo publicado se conserva aunque una fuente deje de darlo. Para retirar lo que ya no sale se utiliza `node pipeline/build.ts --allow-removals`. También hace falta para que una marca añadida a `UNRELIABLE_PRICES`, en `pipeline/plausible.ts`, pierda los precios que ya tenía.
 - Cada moto mantiene su dirección, salvo que los datos nuevos la unan a otra generación. Las que cita la portada la mantienen siempre.
 - Para volver a pedir un mes o un año, se borra su fichero de `catalog/observations/`.
 - Los nombres comerciales («WW125A» es la «PCX125») salen de las reglas de `pipeline/names/`. El comando `node pipeline/names/report.ts <marca>` muestra cuáles se reconocen y cuáles no.

@@ -37,7 +37,10 @@ export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
   const big = bikes.filter(({ specs }) => (specs.displacementCc ?? 0) > 125);
   const from = Math.min(...big.map(({ yearFrom }) => yearFrom));
   const to = Math.max(...big.map(({ yearTo }) => yearTo));
-  return Array.from({ length: to - from + 1 }, (_, index) => from + index)
+  const points = Array.from(
+    { length: to - from + 1 },
+    (_, index) => from + index,
+  )
     .map((year) => {
       const values = known(
         big.filter(
@@ -48,6 +51,11 @@ export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
       return { year, value: quantile(values, 0.5), count: values.length };
     })
     .filter((point): point is Point => point.count >= MIN_COUNT);
+  // En enero solo constan las primeras matriculaciones, que son de las motos más vendidas.
+  const [previous, last] = points.slice(-2);
+  return previous && last && last.count < previous.count / 2
+    ? points.slice(0, -1)
+    : points;
 }
 
 export interface Spread {

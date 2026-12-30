@@ -6,6 +6,7 @@ import {
   formatNumber,
   withRange,
 } from '~/catalog/specs';
+import { DATA_YEAR } from '~/search/bikes';
 import { LICENCES, licenceFor } from '~/search/licence';
 
 const capitalize = (text: string) =>
@@ -94,7 +95,6 @@ interface Range {
 }
 
 const FIRST_YEAR = 1990;
-const LAST_YEAR = new Date().getFullYear();
 
 /** Filtros con un mínimo y un máximo. */
 export const RANGES = {
@@ -182,7 +182,7 @@ export const RANGES = {
     unit: '',
     of: ({ yearFrom }) => yearFrom,
     min: FIRST_YEAR,
-    max: LAST_YEAR,
+    max: DATA_YEAR,
     step: 1,
     isDescending: true,
   },

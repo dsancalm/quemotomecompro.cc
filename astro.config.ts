@@ -43,5 +43,8 @@ export default defineConfig({
       },
     },
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    define: { 'import.meta.env.BUILD_YEAR': new Date().getFullYear() },
+  },
 });

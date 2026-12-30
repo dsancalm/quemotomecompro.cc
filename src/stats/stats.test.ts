@@ -44,6 +44,19 @@ it('cada año cuenta las motos que estaban a la venta, sin las de 125', () => {
   ]);
 });
 
+// El 20 de enero solo constan las motos más vendidas, y la portada diría que la potencia se dispara.
+it('un año recién empezado no cuenta hasta que tiene motos suficientes', () => {
+  const make = (lasting: number) =>
+    bikes(100, (index) => ({
+      yearTo: index < lasting ? 2027 : 2026,
+      specs: { displacementCc: 600, powerKw: index < lasting ? 80 : 50 },
+    }));
+  const lastYear = (lasting: number) =>
+    medianByYear(make(lasting), 'potencia').at(-1)?.year;
+  expect(lastYear(30)).toBe(2026);
+  expect(lastYear(60)).toBe(2027);
+});
+
 it('el reparto por tipo va del menos al más, sin los tipos con pocas motos', () => {
   const rows = spreadBy(
     [
