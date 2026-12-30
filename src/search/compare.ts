@@ -358,16 +358,6 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   );
 }
 
-function introduce(bike: IndexedBike): string {
-  const details = [
-    bike.category && CATEGORY_NAMES[bike.category],
-    bike.fuel === 'electric' && 'eléctrica',
-    formatSpec('displacementCc', bike.specs),
-    yearRange(bike),
-  ].filter(Boolean);
-  return `la ${fullName(bike)} (${details.join(', ')})`;
-}
-
 export function compare(cited: IndexedBike[]): Comparison {
   const bikes = cited.map(withEstimates);
   const names = shortNames(bikes);
@@ -376,8 +366,6 @@ export function compare(cited: IndexedBike[]): Comparison {
   const prose = METRICS.map((metric) => describeMetric(metric, bikes, names))
     .filter(Boolean)
     .join(' ');
-  if (bikes.length)
-    summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
   if (bikes.length > 1) {
     summary.push(...verdict);
     if (prose) summary.push(prose);

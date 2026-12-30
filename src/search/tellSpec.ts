@@ -62,7 +62,7 @@ export function tellSpec(
       const licence = licenceFor(first.bike);
       found.summary.unshift(
         licence
-          ? `Carnet mínimo de ${about}: ${licence}.${licence === 'A' && canBeRestricted(first.bike) ? ' Por potencia se podría limitar para llevarla con el A2.' : ''}${licence === 'A1' ? ' También vale el B con tres años de antigüedad.' : ''}`
+          ? `Carnet mínimo de ${about}: ${licence}.${licence === 'A' && canBeRestricted(first.bike) ? ' Por potencia se podría limitar para llevarla con el A2.' : ''}${licence === 'A1' ? ' También vale el B con tres años de carnet.' : ''}`
           : `No se puede calcular el carnet de ${about}. Consúltalo en sus papeles.`,
       );
       return found;

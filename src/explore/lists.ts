@@ -112,7 +112,7 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Con el carnet de coche',
     about:
-      'Gasolina de hasta 125\u00a0cc y 15\u00a0CV. En España basta el B con tres años de antigüedad.',
+      'Gasolina de hasta 125\u00a0cc y 15\u00a0CV. En España basta el B con tres años de carnet.',
     filters: { carnet: ['A1'], energia: ['gasoline'], anos: [2015, undefined] },
     weights: { ventas: 60, consumo: 40 },
   },

@@ -16,9 +16,9 @@ interface Props {
 
 export default function Versus({ result, baseUrl, picker, onRemove }: Props) {
   const { bikes, rows, summary, verdict, prose } = result;
-  const notices = summary
-    .slice(1)
-    .filter((one) => !verdict.includes(one) && one !== prose);
+  const notices = summary.filter(
+    (one) => !verdict.includes(one) && one !== prose,
+  );
   return (
     <section className="versus wrap">
       <h2 className="sr-only">Las motos</h2>

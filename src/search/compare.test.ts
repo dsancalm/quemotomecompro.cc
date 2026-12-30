@@ -298,7 +298,7 @@ describe('comparar', () => {
     const { summary, verdict } = compare('z900 vs cb650r cual es mas bajita');
     expect(verdict[0]).toContain('encaja mejor la Honda CB650R');
     expect(verdict[1]).toMatch(/^Elige /);
-    expect(summary[1]).toBe(verdict[0]);
+    expect(summary[0]).toBe(verdict[0]);
     expect(summary.findIndex((one) => one.startsWith('Elige '))).toBeLessThan(
       summary.findIndex((one) => one.includes('frente a')),
     );
@@ -696,11 +696,11 @@ describe('comparar', () => {
   });
 
   it('responde cuál pesa más, aunque las cifras destaquen a la ligera', () => {
-    expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
+    expect(compare('z900 vs mt07 cual pesa mas').summary[0]).toMatch(
       /^La que más pesa es la Z900, con \d+ kg\.$/,
     );
     expect(
-      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[1],
+      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[0],
     ).toMatch(/^La que más pesa es la Z900/);
   });
 
@@ -710,7 +710,7 @@ describe('comparar', () => {
       like('Kawasaki', 'BBB', { specs: { weightKg: 188 } }),
     ];
     expect(
-      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[1],
+      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[0],
     ).toBe('Pesan casi lo mismo: 183 kg la AAA y 188 kg la BBB.');
   });
 
@@ -818,7 +818,7 @@ describe('comparar', () => {
   });
 
   it('un dato suelto pregunta cuál gana en él', () => {
-    const asked = (query: string) => compare(query).summary[1];
+    const asked = (query: string) => compare(query).summary[0];
     expect(asked('z900 vs mt07, consumo')).toBe(
       asked('z900 vs mt07 cual gasta menos'),
     );
@@ -1025,11 +1025,11 @@ describe('comparar', () => {
   });
 
   it('avisa si compara una moto de la marca que no se quiere', () => {
-    expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
+    expect(compare('z900 vs mt07 que no sea yamaha').summary[0]).toBe(
       'Has escrito que no sea Yamaha, pero la comparativa incluye la Yamaha MT-07 porque aparece en tu búsqueda.',
     );
     expect(
-      compare('z900 vs mt-07 vs yzf-r1 que no sea yamaha').summary[1],
+      compare('z900 vs mt-07 vs yzf-r1 que no sea yamaha').summary[0],
     ).toMatch(/Yamaha MT-07 y la Yamaha YZF-R1 porque aparecen en tu búsqueda/);
   });
 
@@ -1317,8 +1317,9 @@ describe('comparar', () => {
   });
 
   it('no echa en falta el consumo de gasolina de una eléctrica', () => {
-    const summary = compare('z900 2018 vs ce 04').summary.join(' ');
-    expect(summary).toContain('BMW CE 04 (scooter, eléctrica');
+    const { summary: sentences, bikes } = compare('z900 2018 vs ce 04');
+    const summary = sentences.join(' ');
+    expect(bikes.map(({ model }) => model)).toContain('CE 04');
     expect(summary).not.toMatch(/Sin datos de la CE 04:[^.]*consumo/);
   });
 

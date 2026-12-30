@@ -344,17 +344,15 @@ function tryCompare(
         : compared,
     );
     if (verdict) comparison.verdict.unshift(verdict);
-    comparison.summary.splice(1, 0, ...[verdict, details].filter(Boolean));
+    comparison.summary.unshift(...[verdict, details].filter(Boolean));
   }
   const most = answerMost(text, compared);
   comparison.verdict.unshift(...most);
-  comparison.summary.splice(1, 0, ...most);
-  comparison.summary.splice(1, 0, ...explainDoubts(request));
+  comparison.summary.unshift(...most);
+  comparison.summary.unshift(...explainDoubts(request));
   const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
   if (unwanted.length)
-    comparison.summary.splice(
-      1,
-      0,
+    comparison.summary.unshift(
       `Has escrito que no sea ${joinList(rejected)}, pero la comparativa incluye ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque ${unwanted.length > 1 ? 'aparecen' : 'aparece'} en tu búsqueda.`,
     );
   comparison.summary.push(

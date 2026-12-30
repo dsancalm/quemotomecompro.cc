@@ -43,7 +43,7 @@ export const CHOICES = {
     of: licenceFor,
     name: named({ A1: 'A1 o B' }),
     values: LICENCES,
-    note: 'Con el B hacen falta tres años de antigüedad.',
+    note: 'Con el B hacen falta tres años de carnet.',
   },
   energia: {
     label: 'Energía',

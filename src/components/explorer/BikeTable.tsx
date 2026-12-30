@@ -6,7 +6,12 @@ import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { withRange } from '~/catalog/specs';
 import CompareButton from '~/components/CompareButton';
-import { type Order, type RangeKey, rangeOf } from '~/explore/filters';
+import {
+  choiceOf,
+  type Order,
+  type RangeKey,
+  rangeOf,
+} from '~/explore/filters';
 import { FIGURES } from '~/explore/view';
 import { licenceFor } from '~/search/licence';
 
@@ -82,6 +87,7 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
         </thead>
         <tbody>
           {bikes.map((bike) => {
+            const licence = licenceFor(bike);
             const specs = withRange(bike.specs);
             return (
               <tr key={bike.id}>
@@ -100,7 +106,7 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                 <td>
                   <CompareButton bike={bike} />
                 </td>
-                <td>{licenceFor(bike)}</td>
+                <td>{licence && choiceOf('carnet').name(licence)}</td>
                 {COLUMNS.map((key) => {
                   const figure = figureOf(FIGURES[key], { specs });
                   return (

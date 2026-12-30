@@ -731,7 +731,7 @@ describe('recomendar', () => {
       'cual es mas vendida la nmax o la pcx',
       catalog,
     );
-    expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
+    expect(summary[0]).toMatch(/encaja mejor la Honda PCX125/);
   });
 
   it('de un modelo, la generación más vendida', () => {
@@ -759,7 +759,7 @@ describe('recomendar', () => {
     ];
     expect(
       compare('yamaha r1 1998 vs yamaha r1 2015 cual es mas vendida', catalog)
-        .summary[1],
+        .summary[0],
     ).toMatch(/encaja mejor la Yamaha YZF-R1 de 2015/);
   });
 

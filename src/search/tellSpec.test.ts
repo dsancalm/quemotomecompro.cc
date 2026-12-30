@@ -71,7 +71,7 @@ describe('cuando se pregunta un dato de una moto', () => {
       }),
     ]);
     expect(summary[0]).toBe(
-      'Carnet mínimo de la Honda PCX125 (2021-2026): A1. También vale el B con tres años de antigüedad.',
+      'Carnet mínimo de la Honda PCX125 (2021-2026): A1. También vale el B con tres años de carnet.',
     );
   });
 
