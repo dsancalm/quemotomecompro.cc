@@ -597,6 +597,10 @@
   .credit summary,
   .foot,
   .versus .space,
+  .views,
+  .order,
+  .switch,
+  .judgement summary,
   button {
     /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */
     display: none !important;

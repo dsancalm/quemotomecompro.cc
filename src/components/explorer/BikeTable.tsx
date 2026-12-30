@@ -99,7 +99,8 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                       loading="lazy"
                     />
                     <span>
-                      {fullName(bike)} <small>{yearRange(bike)}</small>
+                      {fullName(bike).replaceAll('-', '-\u2060')}{' '}
+                      <small>{yearRange(bike)}</small>
                     </span>
                   </a>
                 </th>

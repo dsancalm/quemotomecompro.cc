@@ -340,6 +340,12 @@
       .value {
         font-size: 1rem;
       }
+
+      /* Partido en una sola columna, su barra quedaba más baja que las de al lado. */
+      .aside {
+        display: block;
+        white-space: nowrap;
+      }
     }
   }
 

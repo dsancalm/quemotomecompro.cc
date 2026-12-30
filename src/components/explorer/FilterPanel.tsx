@@ -35,6 +35,9 @@ const GROUPS: (ChoiceKey | RangeKey)[] = [
 ];
 const OPEN = 3;
 
+const isEmpty = ({ ranges, choices }: Facets, key: ChoiceKey | RangeKey) =>
+  !Object.values(isRange(key) ? ranges[key] : choices[key]).some(Boolean);
+
 interface Props {
   filters: Filters;
   facets: Facets;
@@ -51,7 +54,13 @@ export default function FilterPanel({ filters, facets, onChange }: Props) {
     const { [key]: _, ...others } = filters;
     onChange(value ? { ...others, [key]: value } : others);
   };
-  return GROUPS.map((key) => (
+  // En las eléctricas no consta la potencia ni el carnet. El grupo que se vacía al filtrar se queda,
+  // para que los demás no se muevan.
+  const [first] = useState(facets);
+  const shown = GROUPS.filter(
+    (key) => filters[key] || !isEmpty(first, key) || !isEmpty(facets, key),
+  );
+  return shown.map((key) => (
     <details key={key} className="group" open={open.has(key)}>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: ya es un control de `details`. */}
       <summary onClick={() => setDrawn(new Set(drawn).add(key))}>

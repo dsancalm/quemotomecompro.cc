@@ -33,7 +33,22 @@ const catalog = Array.from(
     category: TYPES[index % 3] as (typeof TYPES)[number],
     fuel: 'gasoline',
     // La de 0 no tiene peso.
-    specs: { powerKw: 30 + index, ...(index && { weightKg: 150 + index }) },
+    specs: {
+      powerKw: 30 + index,
+      ...(index && { weightKg: 150 + index }),
+      // Solo la última, una trail, tiene todos los datos.
+      ...(index === 59 && {
+        displacementCc: 700,
+        cylinders: 2,
+        engineLayout: 'inline',
+        finalDrive: 'chain',
+        seatHeightMm: 850,
+        consumptionL100Km: 4,
+        tankL: 16,
+        topSpeedKmh: 190,
+        priceEur: 9000,
+      }),
+    },
     registrations: 1000 - index,
   }),
 );
@@ -146,6 +161,23 @@ it('el panel tiene todos los filtros', async () => {
   expect(shown.map(({ textContent }) => textContent).sort()).toEqual(
     all.map(({ label }) => label).sort(),
   );
+});
+
+// En las eléctricas, «Carnet mínimo» y «Potencia» se abrían vacíos: al tocarlos quedaban 0 motos.
+it('no se ofrece un filtro sin ningún dato, y el que se vacía al filtrar se queda', async () => {
+  const labels = (container: HTMLElement) =>
+    [...container.querySelectorAll('.group > summary')].map(
+      ({ textContent }) => textContent,
+    );
+  const naked = await open('', { tipo: ['naked'] });
+  expect(labels(naked)).toContain('Potencia');
+  expect(labels(naked)).not.toContain('Consumo');
+  cleanup();
+  const container = await open();
+  await ready(container);
+  fireEvent.click(screen.getByRole('checkbox', { name: /^Naked/ }));
+  expect(total()).toBe('20 motos');
+  expect(labels(container)).toContain('Consumo');
 });
 
 it('cada filtro activo se quita por separado', async () => {

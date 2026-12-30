@@ -137,8 +137,8 @@ const others = {
         <p class="trail">
           <a href={`${base}catalogo/`} class="link">Catálogo</a>{bike.category && <>{' / '}<a href={`${base}catalogo/?tipo=${bike.category}`} class="link first-letter:uppercase">{CATEGORY_PLURALS[bike.category]}</a></>}
         </p>
-        {/* En «Thunderbird 900 / Adventurer», la barra no empieza línea. */}
-        <h1 class="wrap-anywhere"><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a>{' '}{bike.model.replaceAll(' /', '\u00a0/')}</h1>
+        {/* En «Thunderbird 900 / Adventurer», la barra no empieza línea, y «CBR1000RR-R» no se parte. */}
+        <h1 class="wrap-anywhere"><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a>{' '}{bike.model.replaceAll(' /', '\u00a0/').replaceAll('-', '-\u2060')}</h1>
         {
           versions.length > 1 ? (
             <ul class="versions" aria-label="Generaciones">

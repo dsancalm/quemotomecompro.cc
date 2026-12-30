@@ -20,7 +20,7 @@ describe('erratas', () => {
     // Sin corregirlo, los 200 se tomaban por centímetros cúbicos.
     [
       'moto de menos de 200 quilos',
-      'Peso: hasta 200 kg',
+      'Peso en orden de marcha: menos de 200 kg',
       '«quilos» como «kilos»',
     ],
     ['trayl', 'Tipo: trail', '«trayl» como «trail»'],

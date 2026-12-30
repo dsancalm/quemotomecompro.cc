@@ -198,6 +198,7 @@
 
     li a {
       display: flex;
+      align-items: baseline;
       gap: 0.5rem;
       padding-block: 0.3125rem;
       color: var(--color-muted-foreground);
@@ -223,6 +224,24 @@
   #menu-listas .btn {
     grid-column: span 2;
     align-self: end;
+  }
+
+  /* Caben cinco columnas y hay seis grupos: el último va debajo del más corto. */
+  @media (min-width: 67.5rem) and (max-width: 82.99rem) {
+    #menu-listas .wrap > div:nth-child(5),
+    #menu-listas .wrap > div:nth-child(6) {
+      grid-area: 1 / 5;
+    }
+
+    #menu-listas .wrap > div:nth-child(6) {
+      align-self: end;
+    }
+  }
+
+  @media (min-width: 83rem) {
+    #menu-catalogo .wrap > div:nth-child(2) {
+      grid-column: span 2;
+    }
   }
 
   .seek-button {
