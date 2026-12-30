@@ -79,7 +79,7 @@ interface Range {
   label: string;
   unit: string;
   of: (bike: IndexedBike) => number | undefined;
-  /** Límites y salto del control. En el límite, el filtro no descarta ninguna moto. */
+  /** Topes y salto del control. Con el control en el tope, el filtro no descarta ninguna moto. */
   min: number;
   max: number;
   step: number;
@@ -264,8 +264,11 @@ export function select(catalog: IndexedBike[], filters: Filters): Selection {
       if (only && only !== key) continue;
       const value = rangeOf(key).of(bike);
       if (value === undefined) continue;
-      const bin = binOf(rangeOf(key), value);
-      facets.ranges[key][bin] = (facets.ranges[key][bin] ?? 0) + 1;
+      const range = rangeOf(key);
+      // Una moto cuenta en todos los años en los que estuvo a la venta, igual que al filtrar.
+      const last = binOf(range, key === 'anos' ? bike.yearTo : value);
+      for (let bin = binOf(range, value); bin <= last; bin += 1)
+        facets.ranges[key][bin] = (facets.ranges[key][bin] ?? 0) + 1;
     }
   }
   return { bikes, facets, unknown };

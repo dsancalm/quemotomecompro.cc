@@ -90,6 +90,19 @@ test('Atrás deshace el último filtro', async ({ page }) => {
   await expect(total(page)).toHaveText(both ?? '');
 });
 
+test('Atrás y Adelante conservan las motos cargadas', async ({ page }) => {
+  await page.goto('./catalogo/?tipo=naked,sport');
+  await ready(page);
+  await page.getByRole('button', { name: 'Quitar Naked' }).click();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Ver más motos' }).click();
+  await expect(page.locator('.card')).toHaveCount(96);
+  await page.goForward();
+  await expect(page.locator('.card')).toHaveCount(48);
+  await page.goBack();
+  await expect(page.locator('.card')).toHaveCount(96);
+});
+
 test('la autoría de cada foto se abre en su «i»', async ({ page }) => {
   await page.goto('./catalogo/?foto=si');
   await ready(page);
@@ -109,6 +122,21 @@ test('si el catálogo tarda, ya se ven las primeras motos', async ({ page }) => 
   await expect(page.locator('.card h3').first()).toBeVisible();
   await expect(total(page)).toHaveText(/^\d+ motos$/);
 });
+
+// Sin reintento, la página se quedaba en blanco.
+for (const path of ['./catalogo/?q=naked', './comparar/?q=z900 vs cb650r'])
+  test(`si el buscador no se descarga, ${path} se puede reintentar`, async ({
+    page,
+  }) => {
+    await page.route('**/answer.*.js', (route) => route.abort());
+    await page.goto(path);
+    await expect(
+      page.getByText('No se ha podido cargar el buscador'),
+    ).toBeVisible();
+    await page.unroute('**/answer.*.js');
+    await page.getByRole('button', { name: 'Reintentar' }).click();
+    await expect(page.locator('.card').first()).toBeVisible();
+  });
 
 test('si el catálogo falla, una búsqueda se puede reintentar', async ({
   page,

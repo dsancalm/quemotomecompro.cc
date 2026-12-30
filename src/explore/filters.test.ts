@@ -3,6 +3,7 @@ import type { IndexedBike } from '~/catalog/schema';
 import {
   describeLimits,
   type Filters,
+  RANGES,
   readFilters,
   select,
   writeFilters,
@@ -63,6 +64,22 @@ describe('seleccionar motos', () => {
     for (const [type, count] of Object.entries(facets.choices.tipo))
       expect(ids(catalog, { ...filters, tipo: [type] })).toHaveLength(count);
     expect(facets.choices.tipo).toEqual({ naked: 1, adventure: 1 });
+  });
+
+  // Si solo contase el primer año, al elegir 2017 saldrían motos que el dibujo no enseña.
+  it('una moto se dibuja en todos los años en que estuvo a la venta', () => {
+    const { min, max } = RANGES.anos;
+    const { facets } = select([bike('mt-07')], {});
+    const bars = facets.ranges.anos;
+    const width = (max - min + 1) / bars.length;
+    const drawn = bars.flatMap((count, index) =>
+      count ? Math.floor(min + index * width) : [],
+    );
+    expect(drawn[0]).toBeGreaterThanOrEqual(2013);
+    expect(drawn).toContain(2017);
+    expect(drawn.at(-1)).toBeLessThanOrEqual(2020);
+    expect(drawn.length).toBeGreaterThan(4);
+    expect(new Set(bars)).toEqual(new Set([0, 1]));
   });
 
   it('lo que pasa del límite del control se dibuja en el último tramo', () => {

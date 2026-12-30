@@ -1,5 +1,5 @@
 import { Slider } from '@base-ui/react/slider';
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 import { formatNumber } from '~/catalog/specs';
 import {
   NumberField,
@@ -7,6 +7,9 @@ import {
   NumberFieldInput,
 } from '~/components/reui/number-field';
 import { type Limits, type RangeKey, rangeOf } from '~/explore/filters';
+
+/** Espera entre pulsaciones, para que varias flechas seguidas cuenten como un solo cambio. */
+const KEYS_PAUSE = 400;
 
 interface Props {
   name: RangeKey;
@@ -24,38 +27,52 @@ export default function RangeFilter({
   onChange,
 }: Props) {
   const { label, unit, min, max, step, note } = rangeOf(name);
-  const [from = min, to = max] = limits;
+  // Un límite escrito puede quedar fuera del control, que se dibuja entonces en su tope.
+  const clip = (value: number) => Math.min(max, Math.max(min, value));
+  const from = clip(limits[0] ?? min);
+  const to = clip(limits[1] ?? max);
   // Mientras se arrastra solo cambia el control. La lista se calcula al soltar.
   const [drag, setDrag] = useState<number[]>([from, to]);
   useEffect(() => setDrag([from, to]), [from, to]);
   const [low = min, high = max] = drag;
+  const [keyed, setKeyed] = useState<Limits>();
+  const written = keyed ?? limits;
   const write = (value: number) =>
     name === 'anos' ? String(value) : formatNumber(value);
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
-  const commit = (typedLow: number | null, typedHigh: number | null) => {
+  const commit = ([least, most]: Limits) => {
+    setKeyed(undefined);
     // Si se escriben al revés, se entiende el intervalo entre los dos.
-    const isSwapped =
-      typedLow !== null && typedHigh !== null && typedLow > typedHigh;
-    const nextLow = isSwapped ? typedHigh : typedLow;
-    const nextHigh = isSwapped ? typedLow : typedHigh;
-    const next: Limits = [
-      nextLow === null || nextLow <= min ? undefined : nextLow,
-      nextHigh === null || nextHigh >= max ? undefined : nextHigh,
-    ];
+    const next: Limits =
+      least !== undefined && most !== undefined && least > most
+        ? [most, least]
+        : [least, most];
     onChange(next.some((limit) => limit !== undefined) ? next : undefined);
   };
+  /** El lado que no se mueve conserva su límite. El que se lleva hasta el tope se queda sin él. */
+  const toLimits = ([nextLow = min, nextHigh = max]: number[]): Limits => [
+    nextLow === from ? limits[0] : nextLow === min ? undefined : nextLow,
+    nextHigh === to ? limits[1] : nextHigh === max ? undefined : nextHigh,
+  ];
+  const commitKeyed = useEffectEvent(commit);
+  useEffect(() => {
+    if (!keyed) return;
+    const timer = setTimeout(() => commitKeyed(keyed), KEYS_PAUSE);
+    return () => clearTimeout(timer);
+  }, [keyed]);
 
   return (
     <div className="range">
       <Slider.Root
         value={drag}
         onValueChange={(value) => setDrag(value as number[])}
-        onValueCommitted={(value) => {
-          const [nextLow = min, nextHigh = max] = value as number[];
-          commit(nextLow, nextHigh);
-        }}
+        onValueCommitted={(value, { reason }) =>
+          (reason === 'keyboard' ? setKeyed : commit)(
+            toLimits(value as number[]),
+          )
+        }
         min={min}
         max={max}
         step={step}
@@ -103,9 +120,13 @@ export default function RangeFilter({
         {(['Desde', 'Hasta'] as const).map((side, index) => (
           <NumberField
             key={side}
-            value={limits[index] ?? null}
-            onValueCommitted={(value) =>
-              index ? commit(from, value) : commit(value, to)
+            value={written[index] ?? null}
+            onValueCommitted={(value, { reason }) =>
+              (reason === 'keyboard' ? setKeyed : commit)(
+                index
+                  ? [written[0], value ?? undefined]
+                  : [value ?? undefined, written[1]],
+              )
             }
             min={0}
             step={step}

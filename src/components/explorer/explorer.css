@@ -640,8 +640,8 @@
 }
 
 /*
- * Los componentes de ReUI y shadcn/ui no se modifican. Sus clases están en la capa de utilidades, por
- * lo que aquí se adaptan desde la misma capa.
+ * De los componentes de ReUI y shadcn/ui solo se quitan las piezas que no se usan. Sus clases están en
+ * la capa de utilidades, por lo que aquí se adaptan desde la misma capa.
  */
 @layer utilities {
   .limits .limit {

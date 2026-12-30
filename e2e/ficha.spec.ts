@@ -47,7 +47,10 @@ test('se llega a cualquier ficha desde las marcas', async ({ page }) => {
   const brands = page.locator('.letters').getByRole('link');
   await expect(brands.filter({ visible: true })).toHaveText(/^Harley-Davidson/);
   await box.fill('');
-  await brands.filter({ hasText: older?.brand }).first().click();
+  await brands
+    .filter({ hasText: `${older?.brand}` })
+    .first()
+    .click();
   await page.waitForURL('**/marcas/*/');
   await page.getByText(/^Índice de modelos/).click();
   await page.locator(`.index a[href$="/motos/${older?.id}/"]`).click();

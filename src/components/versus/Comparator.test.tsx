@@ -57,6 +57,15 @@ it('entiende una comparación escrita', async () => {
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
 });
 
+// Los enlaces antiguos llevan las dos cosas, y «z900» a secas puede ser otra generación.
+it('los identificadores mandan sobre el texto, salvo que falte alguno', async () => {
+  open(`?q=z900 2025 vs cb650r&id=${CB650R}&id=kawasaki-z900-2017`);
+  expect(await compared()).toEqual(['Honda CB650R', 'Kawasaki Z900']);
+  cleanup();
+  open(`?q=z900 2025 vs cb650r&id=${CB650R}&id=no-existe`);
+  expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
+});
+
 it('sin motos en la dirección, empieza con las que se han apartado', async () => {
   localStorage.setItem('garage', JSON.stringify([{ id: CB650R, name: 'x' }]));
   open();

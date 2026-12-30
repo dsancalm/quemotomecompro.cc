@@ -240,22 +240,29 @@ export function recommend(
   const total = distinct.filter(({ distance }) => !distance).length;
   const isEnough = total >= ENOUGH;
   const tolerated = isEnough ? 0 : Math.max(1, distinct[0]?.distance ?? 0);
-  const candidates = distinct
+  const chosen = distinct
     .filter(({ distance }) => distance <= tolerated)
-    .slice(0, isEnough ? undefined : total ? ENOUGH : SUMMARIZED)
-    .map(({ bike, misses }) => ({
-      bike,
-      facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
-      misses,
-    }));
+    .slice(0, isEnough ? undefined : total ? ENOUGH : SUMMARIZED);
+  // Primero va una generación de cada modelo. Las demás que también cumplen van detrás de ellas.
+  const isShown = new Set(distinct);
+  const others = ranked.filter((item) => !item.distance && !isShown.has(item));
+  const explain = ({ bike, misses }: Ranked) => ({
+    bike,
+    facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
+    misses,
+  });
   return {
     kind: 'recommendation',
     criteria: labels,
     total,
-    candidates,
+    candidates: [
+      ...chosen.slice(0, total),
+      ...others,
+      ...chosen.slice(total),
+    ].map(explain),
     summary: summarize(
       request,
-      candidates.slice(0, SUMMARIZED),
+      chosen.slice(0, SUMMARIZED).map(explain),
       total,
       // Es posible que cumplan los requisitos, pero falta el dato que lo confirma.
       distinct.filter(

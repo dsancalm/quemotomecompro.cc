@@ -63,7 +63,7 @@ interface Props {
   initial: { bikes: IndexedBike[]; total: number; facets: Facets };
   /** Filtros de la lista, escritos como en la dirección. */
   presetQuery?: string;
-  weights?: Weights;
+  weights?: Weights | undefined;
 }
 
 type Found = Recommendation & { query: string };
@@ -90,13 +90,13 @@ export default function Explorer({
   const [shown, setShown] = useState(PAGE);
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [found, setFound] = useState<Found>();
-  const [hasFailed, setHasFailed] = useState(false);
+  const [failed, setFailed] = useState<'catalog' | 'search'>();
   const top = useRef<HTMLDivElement>(null);
   const { query, filters, order, isTable } = view;
 
   const load = () => {
-    setHasFailed(false);
-    loadCatalog(indexUrl).then(setCatalog, () => setHasFailed(true));
+    setFailed(undefined);
+    loadCatalog(indexUrl).then(setCatalog, () => setFailed('catalog'));
   };
 
   // La dirección manda: al abrir la página, al volver atrás y al avanzar.
@@ -116,13 +116,18 @@ export default function Explorer({
     if (!catalog || !query) return;
     let isCurrent = true;
     // El buscador solo se descarga cuando se escribe una búsqueda.
-    import('~/search/answer').then(({ answer }) => {
-      const result = answer(query, catalog);
-      if (!isCurrent) return;
-      if (result.kind === 'comparison')
-        location.replace(`${baseUrl}comparar/?q=${encodeURIComponent(query)}`);
-      else setFound({ ...result, query });
-    });
+    import('~/search/answer').then(
+      ({ answer }) => {
+        const result = answer(query, catalog);
+        if (!isCurrent) return;
+        if (result.kind === 'comparison')
+          location.replace(
+            `${baseUrl}comparar/?q=${encodeURIComponent(query)}`,
+          );
+        else setFound({ ...result, query });
+      },
+      () => isCurrent && setFailed('search'),
+    );
     return () => {
       isCurrent = false;
     };
@@ -158,7 +163,8 @@ export default function Explorer({
   // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
   useEffect(() => markButtons(), [list, shown, isTable]);
 
-  const isReady = Boolean(list);
+  const hasFailed = Boolean(failed && !list);
+  const isReady = Boolean(list) || hasFailed;
   useEffect(() => {
     if (!isReady) return;
     document.documentElement.removeAttribute('data-pending');
@@ -183,6 +189,11 @@ export default function Explorer({
       top.current?.scrollIntoView();
   };
   const filter = (next: Filters) => go({ filters: next });
+  const showMore = () => {
+    // Se guarda al momento, porque Atrás y Adelante no avisan antes de cambiar de dirección.
+    history.replaceState({ shown: shown + PAGE }, '');
+    setShown(shown + PAGE);
+  };
 
   const card = (bike: IndexedBike, index: number, isRanked: boolean) => (
     <BikeCard
@@ -206,12 +217,20 @@ export default function Explorer({
   );
 
   let results: ReactNode;
-  if (hasFailed && !list)
+  if (hasFailed)
     results = (
       <div className="empty">
-        <h2>No se ha podido cargar el catálogo</h2>
+        <h2>
+          No se ha podido cargar el{' '}
+          {failed === 'catalog' ? 'catálogo' : 'buscador'}
+        </h2>
         <p>Comprueba la conexión y vuelve a intentarlo.</p>
-        <button type="button" className="btn" onClick={load}>
+        <button
+          type="button"
+          className="btn"
+          // El navegador puede recordar el fallo del buscador hasta que se recarga la página.
+          onClick={failed === 'catalog' ? load : () => location.reload()}
+        >
           Reintentar
         </button>
       </div>
@@ -319,7 +338,7 @@ export default function Explorer({
         <div className="toolbar">
           <p role="status">
             {total === undefined ? (
-              'Buscando…'
+              !hasFailed && 'Buscando…'
             ) : (
               <>
                 <b>{formatNumber(total)}</b> {total === 1 ? 'moto' : 'motos'}
@@ -331,11 +350,7 @@ export default function Explorer({
               <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
               {active.length > 0 && <b className="count">{active.length}</b>}
             </SheetTrigger>
-            <SheetContent
-              side="left"
-              showCloseButton={false}
-              className="filter-sheet"
-            >
+            <SheetContent side="left" className="filter-sheet">
               <header>
                 <SheetTitle>Filtros</SheetTitle>
                 <SheetClose aria-label="Cerrar los filtros">
@@ -444,14 +459,19 @@ export default function Explorer({
               Se muestran {formatNumber(Math.min(shown, list.length))} de{' '}
               {formatNumber(total)}
             </p>
-            {total > shown && (
-              <button
-                type="button"
-                className="btn"
-                onClick={() => setShown(shown + PAGE)}
-              >
-                Ver más motos
-              </button>
+            {failed === 'catalog' && total > list.length ? (
+              <>
+                <p>No se ha podido cargar el resto. Comprueba la conexión.</p>
+                <button type="button" className="btn" onClick={load}>
+                  Reintentar
+                </button>
+              </>
+            ) : (
+              total > shown && (
+                <button type="button" className="btn" onClick={showMore}>
+                  Ver más motos
+                </button>
+              )
             )}
           </div>
         )}

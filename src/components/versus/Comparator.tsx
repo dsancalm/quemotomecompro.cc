@@ -30,33 +30,35 @@ const joinNames = (bikes: IndexedBike[]) =>
 
 const TITLE = 'Comparador de motos';
 
-/** Busca las motos de la dirección, por sus identificadores o por el texto escrito. */
+/**
+ * Busca las motos de la dirección. Los identificadores van antes que el texto, porque los enlaces
+ * antiguos llevan los dos y el texto no distingue las generaciones.
+ */
 async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
   const params = new URLSearchParams(location.search);
   const query = params.get('q');
-  if (query) {
+  const asked = params.getAll('id');
+  const ids = [...new Set(asked.length || query ? asked : parkedIds())];
+  const bikes = ids.flatMap(
+    (id) => catalog.find((bike) => bike.id === id) ?? [],
+  );
+  if (query && (!ids.length || bikes.length < ids.length)) {
     const { answer } = await import('~/search/answer');
     const found = answer(query, catalog);
     return found.kind === 'comparison' ? found : undefined;
   }
-  const ids = params.getAll('id');
-  const bikes = [...new Set(ids.length ? ids : parkedIds())]
-    .flatMap((id) => catalog.find((bike) => bike.id === id) ?? [])
-    .slice(0, MAX_COMPARED);
-  return bikes.length ? compare(bikes) : undefined;
+  return bikes.length ? compare(bikes.slice(0, MAX_COMPARED)) : undefined;
 }
 
 export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [result, setResult] = useState<Comparison>();
-  const [status, setStatus] = useState<'loading' | 'ready' | 'failed'>(
-    'loading',
-  );
+  const [failed, setFailed] = useState<'catalog' | 'search'>();
 
   const load = () => {
-    setStatus('loading');
+    setFailed(undefined);
     loadCatalog(indexUrl).then(setCatalog, () => {
-      setStatus('failed');
+      setFailed('catalog');
       document.documentElement.removeAttribute('data-pending');
     });
   };
@@ -67,10 +69,14 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     if (!catalog) return;
     let isCurrent = true;
     const show = async () => {
-      const found = await read(catalog);
+      let hasFailed = false;
+      const found = await read(catalog).catch(() => {
+        hasFailed = true;
+        return undefined;
+      });
       if (!isCurrent) return;
       setResult(found);
-      setStatus('ready');
+      setFailed(hasFailed ? 'search' : undefined);
       document.title =
         found && found.bikes.length > 1 ? joinNames(found.bikes) : TITLE;
       document.documentElement.removeAttribute('data-pending');
@@ -122,10 +128,19 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
       <p role="status" className="sr-only">
         {bikes.length > 1 && `Comparativa de ${joinNames(bikes)}`}
       </p>
-      {status === 'failed' && (
+      {failed && (
         <div className="wrap">
-          <p>No se ha podido cargar el catálogo. Comprueba la conexión.</p>
-          <button type="button" className="btn" onClick={load}>
+          <p>
+            No se ha podido cargar el{' '}
+            {failed === 'catalog' ? 'catálogo' : 'buscador'}. Comprueba la
+            conexión.
+          </p>
+          <button
+            type="button"
+            className="btn"
+            // El navegador puede recordar el fallo del buscador hasta que se recarga la página.
+            onClick={failed === 'catalog' ? load : () => location.reload()}
+          >
             Reintentar
           </button>
         </div>

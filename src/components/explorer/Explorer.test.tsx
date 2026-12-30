@@ -1,12 +1,13 @@
 // @vitest-environment happy-dom
 import {
+  act,
   cleanup,
   fireEvent,
   render,
   screen,
   within,
 } from '@testing-library/react';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { toColumns } from '~/columns';
 import { type Filters, select, writeFilters } from '~/explore/filters';
@@ -77,6 +78,12 @@ async function open(
 const ready = (container: HTMLElement) =>
   vi.waitFor(() => expect(container.querySelector('[data-live]')).toBeTruthy());
 const total = () => screen.getByRole('status').textContent;
+const type = (name: string, value: string) => {
+  const field = screen.getByRole('textbox', { name, hidden: true });
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value } });
+  fireEvent.blur(field);
+};
 const cards = () => screen.queryAllByRole('heading', { level: 3 });
 
 it('enseña las 12 mejores numeradas y deja llegar hasta la última', async () => {
@@ -131,16 +138,78 @@ it('una lista empieza con sus filtros, y al quitarlos se ve todo', async () => {
 
 it('escribir un límite filtra, y escrito al revés se entiende igual', async () => {
   await ready(await open());
-  const type = (name: string, value: string) => {
-    const field = screen.getByRole('textbox', { name });
-    fireEvent.focus(field);
-    fireEvent.change(field, { target: { value } });
-    fireEvent.blur(field);
-  };
   type('Potencia: desde', '100');
   expect(location.search).toBe('?potencia=100-');
   type('Potencia: hasta', '60');
   expect(location.search).toBe('?potencia=60-100');
+});
+
+// Antes, el tope del control se tomaba como si alguien lo hubiera escrito.
+it('un límite escrito fuera del control filtra tal cual', async () => {
+  await ready(await open());
+  type('Precio de nueva: desde', '40000');
+  expect(location.search).toBe('?precio=40000-');
+  expect(total()).toBe('0 motos');
+  type('Precio de nueva: desde', '');
+  expect(location.search).toBe('');
+  type('Precio de nueva: hasta', '35000');
+  expect(location.search).toBe('?precio=-35000');
+  type('Precio de nueva: hasta', '');
+  type('Peso: hasta', '50');
+  expect(location.search).toBe('?peso=-50');
+});
+
+describe('con las flechas del teclado', () => {
+  const press = (name: string, key: string) =>
+    fireEvent.keyDown(screen.getByLabelText(name), { key });
+  afterEach(() => void vi.useRealTimers());
+
+  it('varias pulsaciones seguidas cuentan como un solo cambio', async () => {
+    await ready(await open());
+    const push = vi.spyOn(history, 'pushState');
+    vi.useFakeTimers();
+    for (let step = 0; step < 4; step += 1)
+      press('Potencia, mínimo', 'ArrowRight');
+    expect(push).not.toHaveBeenCalled();
+    act(() => void vi.runAllTimers());
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(location.search).toBe('?potencia=20-');
+    push.mockRestore();
+  });
+
+  it('también en el campo donde se escribe el límite', async () => {
+    await ready(await open('?potencia=50-'));
+    const push = vi.spyOn(history, 'pushState');
+    vi.useFakeTimers();
+    for (let step = 0; step < 3; step += 1) press('Potencia: desde', 'ArrowUp');
+    act(() => void vi.runAllTimers());
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(location.search).toBe('?potencia=65-');
+    push.mockRestore();
+  });
+
+  it('un filtro marcado durante la espera no se pierde', async () => {
+    await ready(await open());
+    vi.useFakeTimers();
+    press('Potencia, mínimo', 'ArrowRight');
+    fireEvent.click(screen.getByText('Naked'));
+    act(() => void vi.runAllTimers());
+    expect(location.search).toBe('?tipo=naked&potencia=5-');
+  });
+
+  it('mover un lado no quita el límite escrito en el otro', async () => {
+    await ready(await open('?precio=-35000'));
+    vi.useFakeTimers();
+    press('Precio de nueva, mínimo', 'ArrowRight');
+    act(() => void vi.runAllTimers());
+    expect(location.search).toBe('?precio=500-35000');
+    // En cambio, llevar el control hasta su tope significa que no hay límite.
+    press('Precio de nueva, mínimo', 'ArrowLeft');
+    press('Precio de nueva, máximo', 'ArrowLeft');
+    press('Precio de nueva, máximo', 'ArrowRight');
+    act(() => void vi.runAllTimers());
+    expect(location.search).toBe('?precio=-35000');
+  });
 });
 
 it('avisa de las que no tienen el dato que se pide', async () => {
@@ -211,6 +280,29 @@ it('si el catálogo no carga, se puede reintentar', async () => {
   await open('?tipo=naked', {}, fetch);
   fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }));
   await vi.waitFor(() => expect(total()).toBe('20 motos'));
+});
+
+it('si el resto del catálogo no carga, se dice y se puede reintentar', async () => {
+  const fetch = vi
+    .fn<() => Promise<Response>>()
+    .mockResolvedValueOnce(new Response(null, { status: 503 }))
+    .mockResolvedValue(Response.json(toColumns(catalog)));
+  await open('', {}, fetch);
+  const retry = await screen.findByRole('button', { name: 'Reintentar' });
+  expect(screen.getByText(/No se ha podido cargar el resto/)).toBeTruthy();
+  expect(cards()).toHaveLength(24);
+  // El botón de siempre no haría nada, porque no hay más motos que enseñar.
+  expect(screen.queryByRole('button', { name: 'Ver más motos' })).toBeNull();
+  fireEvent.click(retry);
+  await vi.waitFor(() => expect(cards()).toHaveLength(48));
+});
+
+// Las 12 primeras ya se ven debajo, así que estas frases solo se leen en voz alta. Se reconocen por su
+// principio: si cambia en `recommend.ts`, hay que cambiarlo también en el explorador.
+it('las frases que repiten las primeras motos no se ven', async () => {
+  await ready(await open('?q=naked'));
+  for (const start of [/^La que mejor encaja/, /^Después, /])
+    expect((await screen.findByText(start)).className).toBe('sr-only');
 });
 
 it('en pantallas estrechas, los filtros se abren en un panel', async () => {

@@ -4,11 +4,12 @@ import { select } from './filters';
 import { LISTS, type List } from './lists';
 import { rankByWeights } from './ranking';
 
+const NAMED = 4;
 const used = new Set<string>();
 
 /**
- * Moto que representa a cada lista: la mejor situada que tenga foto recortada y no represente ya a
- * otra.
+ * Primeras motos de cada lista y la que la representa: la mejor situada que tenga foto recortada y no
+ * represente ya a otra.
  */
 const faces = new Map(
   LISTS.map((list) => {
@@ -18,9 +19,12 @@ const faces = new Map(
       ({ photo }) => photo?.cutout && !used.has(photo.file),
     ) ?? ranked[0]) as IndexedBike;
     if (bike.photo) used.add(bike.photo.file);
-    return [list.slug, { bike, total: bikes.length }];
+    return [
+      list.slug,
+      { bike, best: ranked.slice(0, NAMED), total: bikes.length },
+    ];
   }),
 );
 
 export const faceOf = ({ slug }: List) =>
-  faces.get(slug) as { bike: IndexedBike; total: number };
+  faces.get(slug) as { bike: IndexedBike; best: IndexedBike[]; total: number };

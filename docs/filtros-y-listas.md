@@ -6,14 +6,14 @@ El catálogo, las listas y las páginas de marca comparten un mismo explorador, 
 
 Todo lo que se elige queda escrito en la dirección, por ejemplo `catalogo/?tipo=naked&potencia=70-120&orden=peso`:
 
-| Parámetro            | Qué indica                                                                          |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| `tipo`, `marca`…     | Opciones elegidas, separadas por comas. Las claves son las de `CHOICES`             |
-| `potencia`, `peso`…  | Mínimo y máximo, como `70-120`, `70-` o `-120`. Las claves son las de `RANGES`      |
-| `q`                  | Búsqueda escrita, que resuelve el [buscador](buscador.md)                           |
-| `orden`              | Dato por el que se ordena. Sin él se usa el orden de la lista                       |
-| `vista=tabla`        | Muestra la tabla en lugar de las fotos                                              |
-| `todo`               | Se han quitado todos los filtros de una lista                                       |
+| Parámetro           | Qué indica                                                                     |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `tipo`, `marca`…    | Opciones elegidas, separadas por comas. Las claves son las de `CHOICES`        |
+| `potencia`, `peso`… | Mínimo y máximo, como `70-120`, `70-` o `-120`. Las claves son las de `RANGES` |
+| `q`                 | Búsqueda escrita, que resuelve el [buscador](buscador.md)                      |
+| `orden`             | Dato por el que se ordena. Sin él se usa el orden de la lista                  |
+| `vista=tabla`       | Muestra la tabla en lugar de las fotos                                         |
+| `todo`              | Se han quitado todos los filtros de una lista                                  |
 
 ## Añadir una lista
 

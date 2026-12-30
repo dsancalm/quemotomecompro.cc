@@ -85,8 +85,11 @@ describe('recomendar', () => {
 
   it('«la más potente» ordena por la cifra, no por popularidad', () => {
     const { candidates } = recommend('cual es la naked mas potente');
-    const powers = candidates.flatMap(({ bike }) => bike.specs.powerKw ?? []);
-    expect(powers).toEqual([...powers].sort((a, b) => b - a));
+    // Las demás generaciones de cada modelo van detrás.
+    const models = new Set(candidates.map(({ bike }) => bike.model)).size;
+    const first = candidates.slice(0, models).map(({ bike }) => bike.specs);
+    const figures = first.flatMap(({ powerKw }) => powerKw ?? []);
+    expect(figures).toEqual(figures.toSorted((a, b) => b - a));
     expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
       'Primavera 50',
     );
@@ -579,11 +582,18 @@ describe('recomendar', () => {
     ]);
   });
 
-  it('muestra una sola generación de cada modelo', () => {
-    const models = recommend('naked de 900 cc').candidates.map(
-      ({ bike }) => bike.model,
+  // Sin las demás generaciones, el buscador escondería motos que los filtros sí encuentran.
+  it('primero va una generación de cada modelo, y detrás las demás que cumplen', () => {
+    const { candidates, summary } = recommend('naked');
+    const models = candidates.map(({ bike }) => bike.model);
+    const isRepeated = models.map(
+      (model, index) => models.indexOf(model) < index,
     );
-    expect(models.filter((model) => model === 'Z900')).toHaveLength(1);
+    expect(models.filter((model) => model === 'Z900')).toHaveLength(2);
+    expect(isRepeated.lastIndexOf(false)).toBeLessThan(
+      isRepeated.indexOf(true),
+    );
+    expect(summary.join(' ').match(/Z900/g)?.length ?? 0).toBeLessThan(2);
   });
 
   it('una moto difícil de encontrar no va por delante aunque encaje algo mejor', () => {

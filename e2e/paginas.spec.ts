@@ -113,6 +113,23 @@ for (const [old, now] of [
     await expect(page).toHaveURL(now);
   });
 
+// Solo con el texto saldría la MT-09 de 2021.
+test('un enlace antiguo abre la misma generación que se guardó', async ({
+  page,
+}) => {
+  const ids = ['yamaha-mt-09-2017', 'kawasaki-z900-2017'];
+  await page.goto(
+    `./?q=Yamaha MT-09 vs Kawasaki Z900&${ids.map((id) => `id=${id}`).join('&')}`,
+  );
+  const links = page.locator('.versus .card h3 a');
+  await expect(links).toHaveCount(2);
+  for (const [index, id] of ids.entries())
+    await expect(links.nth(index)).toHaveAttribute(
+      'href',
+      new RegExp(`/motos/${id}/$`),
+    );
+});
+
 test('el mando de la portada cambia de moto y lleva a su tramo', async ({
   page,
 }) => {
