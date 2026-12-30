@@ -761,7 +761,7 @@ SOFTWARE.
 
 # Código copiado
 
-Componentes copiados en el repositorio y adaptados. Este apartado se mantiene a mano.
+Componentes y foto copiados en el repositorio y adaptados. Este apartado se mantiene a mano.
 
 ## shadcn/ui (`src/components/ui`)
 
