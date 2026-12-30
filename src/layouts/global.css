@@ -581,6 +581,12 @@
     /* biome-ignore lint/complexity/noImportantStyles: quien pide menos movimiento no debe ver ninguno. */
     transition: none !important;
   }
+
+  a,
+  :is(.btn, .go, .seek button) svg {
+    /* biome-ignore lint/complexity/noImportantStyles: sin transición, el desplazamiento es un salto. */
+    translate: none !important;
+  }
 }
 
 @media print {

@@ -158,6 +158,11 @@ const stops = dialStops(indexed);
   .who {
     font-size: 1.125rem;
 
+    /* Con un nombre largo las cifras bajaban de línea, y el mando se movía bajo el dedo. */
+    @media (max-width: 30rem) {
+      flex-basis: 100%;
+    }
+
     a {
       display: block;
       padding-block: 0.375rem;

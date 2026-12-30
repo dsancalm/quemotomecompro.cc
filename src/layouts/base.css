@@ -525,9 +525,14 @@
 
   /*
    * El fondo de un menú no recoge los toques, y cerrarlo pulsaría lo que hay debajo. Se nombran las
-   * piezas que siempre los recogen, porque `main *` recalcula la página entera con cada tarjeta nueva.
+   * piezas que siempre los recogen y dónde están los menús, porque con `main *` o con un `:has` sin
+   * acotar se recalcula la página entera con cada tarjeta nueva.
    */
-  body:has(:is(.panel, .drawer, .seek):popover-open)
+  body:has(
+      > .masthead > :popover-open,
+      > .masthead > .main-nav > :popover-open,
+      > .dock > :popover-open
+    )
     :is(main, .credit summary, .credit p, .thumb, .foot, .home-link, .tray) {
     pointer-events: none;
   }
