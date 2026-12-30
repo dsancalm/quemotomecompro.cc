@@ -299,6 +299,16 @@ describe('lo que se entiende de una descripción', () => {
     ]);
   });
 
+  // Dos expresiones tardaban el doble con cada repetición, y la página se quedaba bloqueada.
+  it.each([
+    ['puntos seguidos', `que corra ${'.'.repeat(190)}`],
+    ['palabras repetidas', `nada${' moto otra'.repeat(19)}`],
+  ])('responde enseguida con %s', (_, query) => {
+    const start = performance.now();
+    recommend(query);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it('lo que pasa de 200 caracteres no cuenta', () => {
     expect(recommend(`${'moto '.repeat(39)}naked`).criteria).toEqual([
       'Tipo: naked',

@@ -2026,7 +2026,7 @@ const PLAIN: Rewrite[] = [
   ],
   // "Nada que no sea una honda" pide una Honda.
   [
-    /\b(?:no (?:quiero|busco|me (?:gustan?|vale))|nada|ningun[oa]?)(?: (?:nada|otra(?: cosa| moto| marca)?|ningun[oa]?(?: marca| moto)?|una? (?:moto|marca)|motos?|marcas?))*,? (?:que no sean?|mas que)\b/g,
+    /\b(?:no (?:quiero|busco|me (?:gustan?|vale))|nada|ningun[oa]?)(?: (?:nada|otra|cosa|ningun[oa]?|una?(?= (?:moto|marca))|motos?|marcas?))*,? (?:que no sean?|mas que)\b/g,
     'solo',
   ],
 
@@ -2272,7 +2272,7 @@ const PLAIN: Rewrite[] = [
   [/\b(deposito|asiento|consumo)(?: de)?, +(?=(?:hasta|desde) \d)/g, '$1 '],
   // "Que corra como mucho 160 km/h" es solo un límite y no pide que corra.
   [
-    /\b(?<!\bno (?:que )?)(?:(?:que )?corra,?|(?:con )?(?:una? )?(?:potencia|velocidad(?: maxima| punta)?),?)(?= +(?:(?:que|de|al?|por|no|nunca|sin|lo|mas|menos|sea|como|sumo|maximo|minimo|max|min|mucho|tope|hasta|desde|encima|debajo|superior|inferior|mayor|menor|partir|unos|[.<>=]+) *)*\d+ ?(?:km ?\/ ?h|kmh|k(?:m|ilometros) por hora|cv|caballos|kw)(?![a-z]))/g,
+    /\b(?<!\bno (?:que )?)(?:(?:que )?corra,?|(?:con )?(?:una? )?(?:potencia|velocidad(?: maxima| punta)?),?)(?= +(?:(?:que|de|al?|por|no|nunca|sin|lo|mas|menos|sea|como|sumo|maximo|minimo|max|min|mucho|tope|hasta|desde|encima|debajo|superior|inferior|mayor|menor|partir|unos|[.<>=]) *)*\d+ ?(?:km ?\/ ?h|kmh|k(?:m|ilometros) por hora|cv|caballos|kw)(?![a-z]))/g,
     '',
   ],
 ];
