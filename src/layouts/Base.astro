@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import { ArrowRight, ChartNoAxesColumn, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
 import { MAX_COMPARED } from '~/bike/versus';
 import { catalogVersion } from '~/pages/indice.json';
+import { MAX_QUERY_LENGTH } from '~/search/answer';
 import banner from '../../.github/assets/banner-oscuro.webp';
 import './global.css';
 import './base.css';
@@ -130,7 +131,7 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         <form action={`${base}catalogo/`}>
           <label for="buscar" class="sr-only">Describe la moto que buscas</label>
           <Search size={18} aria-hidden="true" />
-          <input id="buscar" name="q" type="search" required maxlength="200" enterkeyhint="search" autocomplete="off" placeholder="Naked que gaste poco">
+          <input id="buscar" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked que gaste poco">
           <button type="submit" aria-label="Buscar"><ArrowRight size={18} aria-hidden="true" /></button>
         </form>
       </search>

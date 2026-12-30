@@ -295,9 +295,12 @@ describe('comparar', () => {
   });
 
   it('responde primero a lo que se pregunta y a cuál elegir, y luego da las cifras', () => {
-    const { summary } = compare('z900 vs cb650r cual es mas bajita');
-    expect(summary[1]).toContain('encaja mejor la Honda CB650R');
-    expect(summary[2]).toMatch(/^Elige /);
+    const { summary, verdict } = compare('z900 vs cb650r cual es mas bajita');
+    expect(verdict).toContain('encaja mejor la Honda CB650R');
+    expect(summary[1]).toBe(verdict);
+    expect(summary.findIndex((one) => one.startsWith('Elige '))).toBeLessThan(
+      summary.findIndex((one) => one.includes('frente a')),
+    );
   });
 
   it('de la que no es de A2 dice que se puede limitar', () => {
@@ -1059,9 +1062,17 @@ describe('comparar', () => {
     ).toContain('La Wottan GT2 de 125 cc es la más ligera');
   });
 
+  // El comparador lo enseña en grande. Decir que «no destaca ninguna» no ayuda a elegir.
+  it('destaca la respuesta y, si la pregunta no se puede contestar, cuál elegir', () => {
+    expect(compare('z900 2018 vs cb650r cual pesa mas').verdict).toMatch(
+      /^La que más pesa es /,
+    );
+    expect(compare('mt07 vs cb650r para el a2').verdict).toMatch(/^Elige /);
+  });
+
   it('contesta a las dos preguntas', () => {
     expect(
-      compare('mt07 vs z900 cual gasta menos y corre mas').summary[1],
+      compare('mt07 vs z900 cual gasta menos y corre mas').summary.join(' '),
     ).toMatch(/La más rápida.*La que menos gasta/);
   });
 

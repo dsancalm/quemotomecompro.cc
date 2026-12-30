@@ -331,23 +331,30 @@ function tryCompare(
         words,
       ),
   );
-  if (criteria.length && compared.length > 1)
+  if (criteria.length && compared.length > 1) {
     // La pregunta se contesta antes de mostrar las cifras.
+    const { verdict, details } = chooseFor(
+      criteria,
+      // Entre dos generaciones del mismo modelo, cada una se valora con sus propias
+      // matriculaciones.
+      criteria.includes(popular) &&
+        !period &&
+        new Set(compared.map(modelKey)).size === compared.length
+        ? withAllSales(compared, catalog)
+        : compared,
+    );
+    comparison.verdict = verdict ?? comparison.verdict;
     comparison.summary.splice(
       1,
       0,
-      chooseFor(
-        criteria,
-        // Entre dos generaciones del mismo modelo, cada una se valora con sus propias
-        // matriculaciones.
-        criteria.includes(popular) &&
-          !period &&
-          new Set(compared.map(modelKey)).size === compared.length
-          ? withAllSales(compared, catalog)
-          : compared,
-      ),
+      ...[verdict ?? '', details].filter(Boolean),
     );
-  comparison.summary.splice(1, 0, ...answerMost(text, compared));
+  }
+  const [most] = answerMost(text, compared);
+  if (most) {
+    comparison.verdict = most;
+    comparison.summary.splice(1, 0, most);
+  }
   comparison.summary.splice(1, 0, ...explainDoubts(request));
   const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
   if (unwanted.length)

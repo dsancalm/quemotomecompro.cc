@@ -10,7 +10,7 @@ import { pictureOf } from '~/catalog/drawings';
 import { datedName, fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { loadCatalog } from '~/explore/load';
-import { park, parkAll, parkedIds, unpark } from '~/garage';
+import { follow, parkedIds } from '~/garage';
 import { type Comparison, compare } from '~/search/compare';
 import BikePicker from './BikePicker';
 import Versus from './Versus';
@@ -84,21 +84,22 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
 
   useEffect(() => {
     if (!catalog) return;
-    let isCurrent = true;
     const show = async () => {
+      const { search } = location;
       let hasFailed = false;
       const found = await read(catalog).catch(() => {
         hasFailed = true;
         return undefined;
       });
-      if (!isCurrent) return;
+      // Mientras se cargaba el buscador, se ha podido pasar a otra comparativa.
+      if (search !== location.search) return;
       // Un enlace de fuera no modifica la barra, pero desde la propia web se espera poder seguir.
       if (
         found &&
         found.bikes.length > 1 &&
         document.referrer.startsWith(location.origin + baseUrl)
       )
-        parkAll(found.bikes.map(parkedFrom));
+        follow([], found.bikes.map(parkedFrom));
       setResult(found);
       setFailed(hasFailed ? 'search' : undefined);
       document.title =
@@ -107,10 +108,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     };
     show();
     addEventListener('popstate', show);
-    return () => {
-      isCurrent = false;
-      removeEventListener('popstate', show);
-    };
+    return () => removeEventListener('popstate', show);
   }, [catalog, baseUrl]);
 
   // El control que se ha usado ya no existe, y sin esto el teclado volvería al principio.
@@ -124,7 +122,9 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
 
   const bikes = result?.bikes ?? [];
   const ids = bikes.map(({ id }) => id);
-  const open = (chosen: IndexedBike[]) => {
+  const open = (chosen: IndexedBike[], focus: string[]) => {
+    follow(ids, chosen.map(parkedFrom));
+    next.current = focus;
     history.pushState(
       null,
       '',
@@ -137,23 +137,12 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     );
     dispatchEvent(new PopStateEvent('popstate'));
   };
-  const add = (bike: IndexedBike) => {
-    park(parkedFrom(bike), ids);
-    next.current = [SEEKER, REMOVER];
-    open([...bikes, bike]);
-  };
-  const remove = (bike: IndexedBike) => {
-    unpark(bike.id, ids);
-    next.current = [REMOVER, SEEKER];
-    open(bikes.filter((one) => one !== bike));
-  };
-
   const picker = (
     <BikePicker
       label={bikes.length ? 'Añadir otra moto' : 'Elige la primera moto'}
       baseUrl={baseUrl}
       catalog={catalog?.filter((bike) => !bikes.includes(bike))}
-      onPick={add}
+      onPick={(bike) => open([...bikes, bike], [SEEKER, REMOVER])}
       key={ids.join()}
     />
   );
@@ -186,7 +175,12 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
         <Versus
           result={result}
           baseUrl={baseUrl}
-          onRemove={remove}
+          onRemove={(bike) =>
+            open(
+              bikes.filter((one) => one !== bike),
+              [REMOVER, SEEKER],
+            )
+          }
           picker={bikes.length < MAX_COMPARED && picker}
         />
       ) : (

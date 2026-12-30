@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { openGarage, park, unpark } from './garage';
+import { follow, openGarage } from './garage';
 
 const NAMES = ['MT-07', 'Z650', 'SV650', 'CB650R', 'Trident 660'];
 const button = (name: string) =>
@@ -92,9 +92,15 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
   const added = { id: 'SV650', name: 'SV650', photo: 'photos/sv650.webp' };
   for (const name of NAMES.slice(0, 2)) button(name).click();
   // Una comparativa escrita a mano no modifica las motos guardadas en la barra.
-  park(added, ['CB650R', 'Trident 660']);
+  follow(
+    ['CB650R', 'Trident 660'],
+    [...['CB650R', 'Trident 660'].map((id) => ({ id, name: id })), added],
+  );
   expect(go().textContent).toBe('Comparar 2');
-  park(added, NAMES.slice(0, 2));
+  follow(NAMES.slice(0, 2), [
+    ...NAMES.slice(0, 2).map((id) => ({ id, name: id })),
+    added,
+  ]);
   expect(go().textContent).toBe('Comparar 3');
   expect(button('SV650').ariaPressed).toBe('true');
 });
@@ -102,9 +108,19 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
 it('la que se quita de una comparativa sale también de la barra', () => {
   for (const name of NAMES.slice(0, 3)) button(name).click();
   // Al quitar una moto de una comparativa abierta desde un enlace, la barra no cambia.
-  unpark('Z650', ['Z650', 'CB650R', 'Trident 660']);
+  follow(
+    ['Z650', 'CB650R', 'Trident 660'],
+    ['Z650', 'CB650R', 'Trident 660']
+      .filter((id) => id !== 'Z650')
+      .map((id) => ({ id, name: id })),
+  );
   expect(go().textContent).toBe('Comparar 3');
-  unpark('Z650', NAMES.slice(0, 3));
+  follow(
+    NAMES.slice(0, 3),
+    NAMES.slice(0, 3)
+      .filter((id) => id !== 'Z650')
+      .map((id) => ({ id, name: id })),
+  );
   expect(go().textContent).toBe('Comparar 2');
   expect(button('Z650').ariaPressed).toBe('false');
 });

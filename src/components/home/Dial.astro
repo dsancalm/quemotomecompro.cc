@@ -28,11 +28,11 @@ const stops = dialStops(indexed);
               <a href={`${base}motos/${bike.id}/`}>{bike.brand} <b>{bike.model}</b></a>
             </p>
             <dl>
-              {figuresOf(bike, ['powerKw', 'weightKg', 'seatHeightMm', 'consumptionL100Km']).slice(0, 4).map(({ label: name, value, unit }) => (
+              {figuresOf(bike, ['powerKw', 'weightKg', 'seatHeightMm', 'consumptionL100Km']).map(({ label: name, value, unit }) => (
                 <div><dt>{name}</dt><dd>{value} <small>{unit}</small></dd></div>
               ))}
             </dl>
-            <a href={`${base}catalogo/${search}`} class="go">Ver las {formatNumber(count)} motos {label.charAt(0).toLowerCase() + label.slice(1)} <ArrowRight size={18} aria-hidden="true" /></a>
+            <a href={`${base}catalogo/${search}`} class="go">Ver las {formatNumber(count)} motos {label} <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
         </div>
       ))
@@ -42,7 +42,6 @@ const stops = dialStops(indexed);
     {/* El mando ya dice la potencia y la moto. */}
     <label for="power">Potencia <output for="power" aria-live="off">{stops[START]?.label}</output></label>
     <input type="range" id="power" min="0" max={stops.length - 1} value={START} autocomplete="off">
-    <div class="ends" aria-hidden="true"><span>Menos</span><span>Más</span></div>
   </div>
 </section>
 
@@ -71,7 +70,6 @@ const stops = dialStops(indexed);
     };
     input.addEventListener('pointerenter', warm, { once: true });
     input.addEventListener('focus', warm, { once: true });
-    input.addEventListener('touchstart', warm, { once: true, passive: true });
     input.addEventListener('input', () => {
       const next = input.valueAsNumber;
       const [old, fresh] = [stops[current], stops[next]];
@@ -217,14 +215,11 @@ const stops = dialStops(indexed);
     output {
       font-size: 1.25rem;
       font-stretch: 112%;
-    }
-  }
 
-  .ends {
-    display: flex;
-    justify-content: space-between;
-    color: var(--color-muted-foreground);
-    font-size: 0.8125rem;
+      &::first-letter {
+        text-transform: uppercase;
+      }
+    }
   }
 
   input {

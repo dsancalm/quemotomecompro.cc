@@ -1,5 +1,10 @@
 import type { IndexedBike } from '~/catalog/schema';
-import { type Filters, select, writeFilters } from '~/explore/filters';
+import {
+  describeLimits,
+  type Limits,
+  select,
+  writeFilters,
+} from '~/explore/filters';
 import { rankByWeights } from '~/explore/ranking';
 
 /** Potencia en la que empieza cada tramo, en CV. El de 45 a 48 acaba en el tope del carnet A2. */
@@ -19,8 +24,8 @@ export function dialStops(bikes: IndexedBike[]): Stop[] {
   return CUTS.map((from, index) => {
     const next = CUTS[index + 1];
     const to = next && next - 1;
-    const filters: Filters = { potencia: [from || undefined, to] };
-    const found = select(bikes, filters).bikes;
+    const potencia: Limits = [from || undefined, to];
+    const found = select(bikes, { potencia }).bikes;
     const recent = found.filter(
       ({ yearTo, photo, category }) =>
         yearTo >= SINCE && photo?.cutout && category && !used.has(photo.file),
@@ -28,15 +33,10 @@ export function dialStops(bikes: IndexedBike[]): Stop[] {
     const bike = rankByWeights(recent, { ventas: 100 })[0] as IndexedBike;
     if (bike.photo) used.add(bike.photo.file);
     return {
-      label:
-        to === undefined
-          ? `${from} CV o más`
-          : from
-            ? `De ${from} a ${to} CV`
-            : `Hasta ${to} CV`,
+      label: describeLimits('potencia', potencia),
       bike,
       count: found.length,
-      search: `?${writeFilters(filters)}`,
+      search: `?${writeFilters({ potencia })}`,
     };
   });
 }

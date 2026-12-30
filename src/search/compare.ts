@@ -28,6 +28,10 @@ export interface Comparison {
   bikes: IndexedBike[];
   rows: Row[];
   summary: string[];
+  /** Frase del resumen que se destaca: qué moto elegir. */
+  verdict?: string | undefined;
+  /** Frase del resumen que repite las cifras de la tabla. */
+  prose?: string | undefined;
 }
 
 type Figure = NonNullable<Criterion['metric']>;
@@ -325,14 +329,14 @@ export function compare(cited: IndexedBike[]): Comparison {
   const bikes = cited.map(withEstimates);
   const names = shortNames(bikes);
   const summary: string[] = [];
+  const choice = verdict(bikes, names);
+  const prose = METRICS.map((metric) => describeMetric(metric, bikes, names))
+    .filter(Boolean)
+    .join(' ');
   if (bikes.length > 1) {
-    const paragraph = METRICS.map((metric) =>
-      describeMetric(metric, bikes, names),
-    ).filter(Boolean);
     summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
-    const choice = verdict(bikes, names);
     if (choice) summary.push(choice);
-    if (paragraph.length) summary.push(paragraph.join(' '));
+    if (prose) summary.push(prose);
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
         'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
@@ -344,5 +348,7 @@ export function compare(cited: IndexedBike[]): Comparison {
     bikes: cited,
     rows: buildRows(bikes),
     summary,
+    verdict: choice,
+    prose,
   };
 }

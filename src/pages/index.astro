@@ -87,7 +87,7 @@ const pictured = types.flatMap((one) => {
       <h2>Por marca</h2>
       <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
-    <ul class="brands">
+    <ul class="brands links">
       {brands.slice(0, BRANDS_SHOWN).map(({ name, slug, count }) => <li><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></li>)}
     </ul>
   </section>
@@ -228,21 +228,6 @@ const pictured = types.flatMap((one) => {
       justify-content: space-between;
       gap: 0.5rem;
       padding-block: 0.625rem;
-      transition:
-        color 0.2s,
-        translate 0.3s var(--ease-out);
-
-      &:active {
-        color: var(--color-primary);
-        translate: 0.25rem;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--color-primary);
-          translate: 0.25rem;
-        }
-      }
     }
 
     small {

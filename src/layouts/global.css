@@ -14,10 +14,7 @@
   --color-primary: #1557e0;
   --color-primary-foreground: #ffffff;
   --color-primary-strong: #0c3fae;
-  --color-secondary: var(--color-muted);
-  --color-secondary-foreground: var(--color-foreground);
   --color-accent: #e8ecef;
-  --color-accent-foreground: var(--color-foreground);
   --color-popover: var(--color-background);
   --color-popover-foreground: var(--color-foreground);
   /* Barras de un gráfico que no son la que se señala. */
@@ -30,11 +27,9 @@
   --color-night-muted: #a9b4bf;
 
   /* Todo es recto. Solo son redondos los tiradores y la «i» de las fotos. */
-  --radius-xs: 0;
   --radius-sm: 0;
   --radius-md: 0;
   --radius-lg: 0;
-  --radius-xl: 0;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: linear(
@@ -243,7 +238,26 @@
 
     @media (hover: hover) {
       &:hover {
+        color: var(--color-ring);
+      }
+    }
+  }
+
+  /* Enlaces que forman una lista, como los de los menús. */
+  :is(.panel li, .drawer, .links) a {
+    transition:
+      color 0.2s,
+      translate 0.3s var(--ease-out);
+
+    &:active {
+      color: var(--color-primary);
+      translate: 0.25rem;
+    }
+
+    @media (hover: hover) {
+      &:hover {
         color: var(--color-primary);
+        translate: 0.25rem;
       }
     }
   }

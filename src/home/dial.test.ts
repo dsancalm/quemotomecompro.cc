@@ -22,6 +22,6 @@ it('las paradas cubren todas las potencias sin repetir ninguna moto', () => {
   expect(stops.reduce((sum, { count }) => sum + count, 0)).toBe(
     withPower.length,
   );
-  expect(stops[0]?.label).toMatch(/^Hasta/);
-  expect(stops.at(-1)?.label).toMatch(/o más$/);
+  expect(stops[0]?.label).toMatch(/^hasta/);
+  expect(stops.at(-1)?.label).toMatch(/^desde/);
 });

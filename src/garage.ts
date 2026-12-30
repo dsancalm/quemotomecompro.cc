@@ -44,31 +44,18 @@ function write(parked: Parked[]) {
 /** Motos de la barra. El comparador empieza con ellas si la dirección no indica otras. */
 export const parkedIds = () => read().map(({ id }) => id);
 
-/** Una comparativa que se abre desde un enlace no modifica las motos de la barra. */
-const isParked = (compared: string[], parked: Parked[]) =>
-  parked.length === compared.length &&
-  parked.every(({ id }) => compared.includes(id));
-
-/** Si se quita una moto de la comparativa abierta desde la barra, también se quita de la barra. */
-export function unpark(gone: string, compared: string[]) {
+/**
+ * La barra sigue los cambios de la comparativa que se ha abierto con sus motos. Una comparativa que
+ * se abre desde un enlace no la modifica.
+ */
+export function follow(compared: string[], next: Parked[]) {
   const parked = read();
-  if (!isParked(compared, parked)) return;
-  write(parked.filter(({ id }) => id !== gone));
-  dispatchEvent(new Event('storage'));
-}
-
-/** Si se añade una moto a la comparativa abierta desde la barra, también se añade a la barra. */
-export function park(bike: Parked, compared: string[]) {
-  const parked = read();
-  if (!isParked(compared, parked)) return;
-  write([...parked, bike]);
-  dispatchEvent(new Event('storage'));
-}
-
-/** Guarda en la barra vacía una comparativa abierta desde la propia web. */
-export function parkAll(bikes: Parked[]) {
-  if (read().length) return;
-  write(bikes);
+  if (
+    parked.length !== compared.length ||
+    !parked.every(({ id }) => compared.includes(id))
+  )
+    return;
+  write(next);
   dispatchEvent(new Event('storage'));
 }
 

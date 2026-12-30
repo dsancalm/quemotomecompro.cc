@@ -12,7 +12,7 @@ import { leadingFigure } from '~/explore/view';
 const FEATURED = [
   'para-ciudad',
   'primera-moto-a2',
-  'con-carnet-de-coche',
+  'deportivas-de-los-90',
   'para-viajar',
   'asiento-bajo',
   'nuevas-baratas',
@@ -34,7 +34,7 @@ const lists = FEATURED.map((slug) => {
           <h3><a href={`${base}listas/${slug}/`}>{title}</a></h3>
           <Credit {bike} />
         </div>
-        <ol>
+        <ol class="links">
           {best.map((one) => {
             const figure = figureOf(leadingFigure('mejores', weights) ?? 'powerKw', one);
             return (
@@ -112,27 +112,12 @@ const lists = FEATURED.map((slug) => {
       gap: 0.75rem;
       padding-block: 0.625rem;
       line-height: 1.3;
-      transition:
-        color 0.2s,
-        translate 0.3s var(--ease-out);
 
       &::before {
         flex: none;
         width: 0.75rem;
         color: var(--color-muted-foreground);
         content: counter(place);
-      }
-
-      &:active {
-        color: var(--color-primary);
-        translate: 0.25rem;
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          color: var(--color-primary);
-          translate: 0.25rem;
-        }
       }
     }
 

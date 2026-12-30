@@ -53,6 +53,17 @@ it('compara las motos de la dirección y destaca cuál elegir', async () => {
   expect(screen.getByRole('table')).toBeTruthy();
 });
 
+// Quien pregunta espera la respuesta en grande, y una sola vez.
+it('contesta en grande a lo que se pregunta', async () => {
+  open('?q=z900 2025 vs cb650r cual pesa mas');
+  await compared();
+  const said = document.querySelector('.verdict')?.textContent ?? '';
+  expect(said).toMatch(/^La que más pesa es la Z900/);
+  const notices = document.querySelector('.notices')?.textContent;
+  expect(notices).toContain('Elige ');
+  expect(notices).not.toContain('La que más pesa');
+});
+
 it('entiende una comparación escrita', async () => {
   open('?q=z900 2025 vs cb650r');
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);

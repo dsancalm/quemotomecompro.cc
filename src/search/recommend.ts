@@ -305,7 +305,10 @@ function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
  * Indica cuál de las motos comparadas responde mejor a los demás criterios, solo con los datos que
  * se conocen de todas.
  */
-export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
+export function chooseFor(
+  criteria: Criterion[],
+  cited: IndexedBike[],
+): { verdict?: string | undefined; details: string } {
   const bikes = cited.map(withEstimates);
   const outdated = bikes.every(isOnSale)
     ? []
@@ -399,11 +402,13 @@ export function chooseFor(criteria: Criterion[], cited: IndexedBike[]): string {
     return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'}${isClose ? ', por poco,' : ''} ${joinList(names)}.`;
   });
   if (first && !isTie && winning.filter(Boolean).length > 1)
-    verdicts.push(
-      `En conjunto, ${first.misses.length ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
-    );
-  sentences.unshift(...verdicts);
-  return sentences.join(' ');
+    return {
+      verdict: `En conjunto, ${first.misses.length ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
+      details: [...verdicts, ...sentences].join(' '),
+    };
+  if (!winning.some(Boolean))
+    return { details: [...verdicts, ...sentences].join(' ') };
+  return { verdict: verdicts.join(' '), details: sentences.join(' ') };
 }
 
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [

@@ -1,5 +1,3 @@
-'use client';
-
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
 import { cn } from 'cn';
 
@@ -20,25 +18,6 @@ function AutocompleteInput({
         {...props}
       />
     </div>
-  );
-}
-
-function AutocompletePortal({ ...props }: AutocompletePrimitive.Portal.Props) {
-  return (
-    <AutocompletePrimitive.Portal data-slot="autocomplete-portal" {...props} />
-  );
-}
-
-function AutocompletePositioner({
-  className,
-  ...props
-}: AutocompletePrimitive.Positioner.Props) {
-  return (
-    <AutocompletePrimitive.Positioner
-      data-slot="autocomplete-positioner"
-      className={cn('z-50 outline-none', className)}
-      {...props}
-    />
   );
 }
 
@@ -80,33 +59,17 @@ function AutocompleteItem({
   );
 }
 
-export interface AutocompleteContentProps
-  extends React.ComponentProps<typeof AutocompletePrimitive.Popup> {
-  align?: AutocompletePrimitive.Positioner.Props['align'];
-  sideOffset?: AutocompletePrimitive.Positioner.Props['sideOffset'];
-  alignOffset?: AutocompletePrimitive.Positioner.Props['alignOffset'];
-  side?: AutocompletePrimitive.Positioner.Props['side'];
-  anchor?: AutocompletePrimitive.Positioner.Props['anchor'];
-}
-
 function AutocompleteContent({
   className,
-  children,
-  align = 'start',
-  sideOffset = 4,
-  alignOffset = 0,
-  side = 'bottom',
-  anchor,
   ...props
-}: AutocompleteContentProps) {
+}: AutocompletePrimitive.Popup.Props) {
   return (
-    <AutocompletePortal>
-      <AutocompletePositioner
-        align={align}
-        sideOffset={sideOffset}
-        alignOffset={alignOffset}
-        side={side}
-        anchor={anchor}
+    <AutocompletePrimitive.Portal data-slot="autocomplete-portal">
+      <AutocompletePrimitive.Positioner
+        data-slot="autocomplete-positioner"
+        className="z-50 outline-none"
+        align="start"
+        sideOffset={4}
       >
         <div className="relative flex max-h-full">
           <AutocompletePrimitive.Popup
@@ -116,12 +79,10 @@ function AutocompleteContent({
               className,
             )}
             {...props}
-          >
-            {children}
-          </AutocompletePrimitive.Popup>
+          />
         </div>
-      </AutocompletePositioner>
-    </AutocompletePortal>
+      </AutocompletePrimitive.Positioner>
+    </AutocompletePrimitive.Portal>
   );
 }
 
