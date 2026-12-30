@@ -75,7 +75,8 @@ describe('recomendar', () => {
     expect(recommend(query).candidates[0]?.bike.model).toBe(model);
   });
 
-  // Solo una de cada siete fichas dice el depósito, y con ese dato ganaba una custom de 125.
+  // Solo una de cada siete fichas incluye el depósito. Si ese dato puntuara, la primera sería una
+  // custom de 125.
   it('para viajar cuenta la potencia, no que la ficha diga el depósito', () => {
     const catalog = [
       like('QJMotor', 'SRV 125', {
@@ -544,9 +545,7 @@ describe('recomendar', () => {
   it('no ofrece otro tipo de moto en lugar del pedido', () => {
     expect(recommend('moto de trial')).toMatchObject({
       candidates: [],
-      summary: [
-        'Ninguna moto del catálogo cumple estos criterios: Tipo: trial.',
-      ],
+      summary: ['Ninguna moto del catálogo cumple «Tipo: trial».'],
     });
   });
 
@@ -591,7 +590,7 @@ describe('recomendar', () => {
     );
   });
 
-  // «La más barata» la ganaba una Skyteam de 2007 por los 896 € que costaba entonces.
+  // Una Skyteam de 2007 costaba 896 €, pero esa tarifa no indica cuánto cuesta ahora.
   it('la más barata es una que sigue a la venta', () => {
     const old = like('Skyteam', 'Skymini', {
       specs: { priceEur: 896 },
@@ -685,7 +684,7 @@ describe('recomendar', () => {
 
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
-      'Ninguna moto del catálogo cumple estos criterios: Tipo: naked.',
+      'Ninguna moto del catálogo cumple «Tipo: naked».',
     ]);
   });
 
@@ -774,7 +773,7 @@ describe('recomendar', () => {
     );
   });
 
-  // Decía que ninguna cumplía, y de esas motos solo falta la potencia.
+  // Si solo falta la potencia, la moto podría cumplir el requisito.
   it('si a las que podrían cumplir les falta un dato, no dice que ninguna cumple', () => {
     const volta = like('Volta', 'BCN', { fuel: 'electric', specs: {} });
     const said = (query: string, catalog?: IndexedBike[]) =>

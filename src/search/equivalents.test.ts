@@ -898,7 +898,7 @@ describe('lo que se pide no se lee al revés', () => {
 
   it('si se excluye la marca del modelo citado, dice las dos cosas', () => {
     expect(recommend('una mt07 que no sea yamaha').summary[0]).toBe(
-      'Ninguna moto del catálogo cumple estos criterios: «mt07» y que no sea Yamaha.',
+      'Ninguna moto del catálogo cumple «Modelo: mt07» y «Que no sea Yamaha».',
     );
   });
 });

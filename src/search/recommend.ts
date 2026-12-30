@@ -351,8 +351,11 @@ export function chooseFor(
   const unknown = criteria.filter(
     (criterion) => !known.includes(criterion) && !outdated.includes(criterion),
   );
-  const list = (items: Criterion[]) =>
-    joinList(items.map(({ label }) => `«${label}»`));
+  const list = (items: Criterion[], link?: 'ni') =>
+    joinList(
+      items.map(({ label }) => `«${label}»`),
+      link,
+    );
   const nameOf = (bike: IndexedBike) =>
     bikes.filter((other) => fullName(other) === fullName(bike)).length > 1
       ? `${fullName(bike)} de ${yearRange(bike)}`
@@ -385,11 +388,13 @@ export function chooseFor(
     );
     if (!missed.length) return [];
     const others = missed.filter(({ need }) => !need?.(bike));
-    return `${nameOf(bike)}: ${[
+    const facts = joinList(factsFor(bike, others));
+    return `La ${nameOf(bike)} ${[
       ...missed.flatMap(({ need }) => need?.(bike) ?? []),
-      ...rank(bike, others).misses,
-      ...factsFor(bike, others),
-    ].join('; ')}.`;
+      ...(others.length
+        ? [`no cumple ${list(others, 'ni')}${facts && `, con ${facts}`}`]
+        : []),
+    ].join(', y ')}.`;
   });
   if (outdated.length)
     sentences.push(
@@ -475,7 +480,7 @@ const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
     const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
     if (isExtreme && count && metric?.spec === 'priceEur')
       return count === ranked.length
-        ? `«${label}» no se puede decidir: ninguna sigue a la venta con su precio, y la tarifa de hace años no dice cuánto cuesta ahora.`
+        ? `«${label}» no se puede decidir porque no consta el precio de ninguna que siga a la venta, y la tarifa de hace años no dice cuánto cuesta ahora.`
         : `«${label}» se decide por la tarifa de nueva en Países Bajos, solo entre las motos que siguen a la venta y tienen el dato: ${formatNumber(ranked.length - count)} de ${formatNumber(ranked.length)}.`;
     return isExtreme && count
       ? `«${label}» se decide entre las motos que tienen el dato, que falta en ${formatNumber(count)} de ${formatNumber(ranked.length)}.`
@@ -566,12 +571,16 @@ function summarize(
   const ofOrder: string[] = [];
   if (!first) {
     const summary = [
-      `Ninguna moto del catálogo cumple estos criterios: ${joinList([
-        ...request.brands,
-        ...(named && request.name ? [`«${request.name}»`] : []),
-        ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
-        ...request.excludedBrands.map((brand) => `que no sea ${brand}`),
-      ])}.`,
+      `Ninguna moto del catálogo cumple ${joinList(
+        [
+          ...(request.brands.length
+            ? [`Marca: ${request.brands.join(' o ')}`]
+            : []),
+          ...(named && request.name ? [`Modelo: ${request.name}`] : []),
+          ...criteria.flatMap(({ isFilter, label }) => (isFilter ? label : [])),
+          ...request.excludedBrands.map((brand) => `Que no sea ${brand}`),
+        ].map((label) => `«${label}»`),
+      )}.`,
       ...explainLimits(request),
     ];
     return { summary, ofWhole, ofOrder };

@@ -16,8 +16,8 @@ export const THIS_YEAR = new Date().getFullYear();
 export const DATA_YEAR = import.meta.env.BUILD_YEAR ?? THIS_YEAR;
 
 /**
- * Indica si la moto se ha matriculado nueva en el último año de los datos o en el anterior. El precio de tarifa de las demás
- * es de hace años, por lo que no permite saber cuál es más barata.
+ * Indica si la moto se ha matriculado nueva en el último año de los datos o en el anterior. El
+ * precio de tarifa de las demás es de hace años, por lo que no permite saber cuál es más barata.
  */
 export const isOnSale = ({ yearTo }: IndexedBike) => yearTo >= DATA_YEAR - 1;
 

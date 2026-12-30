@@ -306,21 +306,21 @@ describe('comparar', () => {
 
   it('de la que no es de A2 dice que se puede limitar', () => {
     expect(compare('mt07 o cb650r para el a2').summary.join(' ')).toContain(
-      'Yamaha MT-07: Necesita el carnet A, aunque por potencia se podría limitar para el A2.',
+      'La Yamaha MT-07 necesita el carnet A, aunque por potencia se podría limitar para el A2.',
     );
   });
 
-  // Es lo primero que limita a quien empieza, y la tabla lo dejaba en la última fila.
+  // El carnet es el primer límite de quien empieza, y en la tabla solo es una fila más.
   it('dice cuáles se pueden llevar con el carnet más bajo', () => {
     const ride = (...models: string[]) =>
       compare(models.join(' vs ')).summary.find((one) =>
         one.startsWith('Con el '),
       );
     expect(ride('cb500f', 'mt07')).toBe(
-      'Con el A2 solo puedes llevar la CB500F; la MT-07, limitada.',
+      'Con el A2 solo puedes llevar la CB500F. La MT-07 se puede llevar si se limita.',
     );
     expect(ride('mt07', 'cb650r', 'z900')).toBe(
-      'Con el A2 solo puedes llevar la MT-07 y la CB650R, y limitadas.',
+      'Con el A2 solo puedes llevar la MT-07 y la CB650R, si se limitan.',
     );
     expect(ride('yzf-r125', 'cb500f', 'mt07')).toBe(
       'Con el A1 o el B solo puedes llevar la YZF-R125.',
@@ -344,10 +344,10 @@ describe('comparar', () => {
       }),
     );
     const gaps = compare('a100 vs b200 vs c300', catalog).summary.filter(
-      (text) => text.startsWith('Sin datos'),
+      (text) => text.includes('consta'),
     );
     expect(gaps).toEqual([
-      expect.stringMatching(/^Sin datos de la B200 y la C300: /),
+      expect.stringMatching(/^De la B200 y la C300 no constan /),
     ]);
   });
 
@@ -465,7 +465,7 @@ describe('comparar', () => {
     const { bikes, summary } = compare('z900 vs sv650');
     expect(bikes).toHaveLength(1);
     expect(summary.join(' ')).toContain(
-      'No se ha encontrado en el catálogo: «sv650»',
+      'No se ha encontrado «sv650» en el catálogo',
     );
     expect(compare('foo vs bar').bikes).toEqual([]);
   });
@@ -770,7 +770,7 @@ describe('comparar', () => {
       'Has escrito la misma moto más de una vez',
     );
     expect(compare('harley vs honda').summary.join(' ')).toContain(
-      'hay que indicar el modelo además de la marca',
+      'solo se ha indicado la marca',
     );
   });
 
@@ -799,8 +799,8 @@ describe('comparar', () => {
 
   it('no niega que exista una marca del catálogo', () => {
     expect(compare('honda vs xk999').summary).toEqual([
-      'Para comparar hay que indicar el modelo además de la marca: Honda.',
-      'No se ha encontrado en el catálogo: «xk999». Revisa el nombre o escribe también la marca.',
+      'De Honda solo se ha indicado la marca. Para comparar hace falta también el modelo.',
+      'No se ha encontrado «xk999» en el catálogo. Revisa el nombre o escribe también la marca.',
     ]);
   });
 
@@ -827,7 +827,9 @@ describe('comparar', () => {
   it('dice cuál encaja mejor con lo que además se pide', () => {
     const { summary } = compare('z900 vs cb500f para el a2');
     expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');
-    expect(summary.join(' ')).toContain('Kawasaki Z900: Necesita el carnet A.');
+    expect(summary.join(' ')).toContain(
+      'La Kawasaki Z900 necesita el carnet A.',
+    );
     expect(
       compare('cb650r vs z900 la mas potente').summary.join(' '),
     ).toContain('encaja mejor la Kawasaki Z900');
@@ -1090,7 +1092,7 @@ describe('comparar', () => {
     ).toContain('La Wottan GT2 de 125 cc es la más ligera');
   });
 
-  // El comparador lo enseña en grande. Decir que «no destaca ninguna» no ayuda a elegir.
+  // El comparador muestra el veredicto en grande, y «no destaca ninguna» no ayuda a elegir.
   it('destaca la respuesta y, si la pregunta no se puede contestar, cuál elegir', () => {
     const { verdict } = compare('z900 2018 vs cb650r cual pesa mas');
     expect(verdict[0]).toMatch(/^La que más pesa es /);
@@ -1125,7 +1127,7 @@ describe('comparar', () => {
 
   it('reconoce el que falta: ni lo compara ni lo da por perdedor', () => {
     const { summary, rows } = compare('z900 vs cb650r');
-    expect(summary.join(' ')).toContain('Sin datos de la Z900:');
+    expect(summary.join(' ')).toContain('De la Z900 no consta');
     expect(summary.join(' ')).not.toContain('es la que menos gasta');
     const consumption = rows.find(({ label }) => label === 'Consumo');
     expect(consumption).toEqual({
@@ -1214,7 +1216,7 @@ describe('comparar', () => {
       })),
     ).verdict;
 
-  // De cada cuatro motos, solían quedar una o dos sin nombrar, y parecía un fallo.
+  // Si el veredicto no nombra alguna de las motos comparadas, parece un fallo.
   it('nombra también las motos que no son las mejores en nada', () => {
     const [light, strong, neither] = [
       { powerKw: 50, weightKg: 180 },
@@ -1224,7 +1226,7 @@ describe('comparar', () => {
     expect(verdictsOf([light, strong, neither])[1]).toBe(
       'La Prueba 3 no es la mejor en ninguno de los datos que se conocen de todas.',
     );
-    // El precio de una que ya no se vende no decide, pero la tabla la señala.
+    // El precio no se usa para elegir si alguna ya no se vende, pero la tabla marca la más barata.
     const prices = [9000, 9500, 5000];
     expect(
       verdictsOf(
@@ -1235,7 +1237,7 @@ describe('comparar', () => {
         2010,
       )[1],
     ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
-    // La tabla marca los empates, y con «solo es la mejor en…» se contradecían.
+    // La tabla marca los empates. Si no se mencionan, el veredicto la contradice.
     const nearly = [light, strong, { ...neither, weightKg: 181 }];
     expect(
       verdictsOf(
@@ -1247,8 +1249,7 @@ describe('comparar', () => {
     );
   });
 
-  // Sin esto, el veredicto callaba que las dos BMW dan más potencia y no nombraba ninguna.
-  // La NMAX se elegía por el peso con 131 kg, y la PCX, justo debajo en la tabla, pesa 130.
+  // La NMAX pesa 131 kg y la PCX, 130, por lo que no se debe elegir la NMAX por el peso.
   it('no elige por un dato a la que tiene una cifra peor que otra', () => {
     const verdict = verdictsOf([
       { powerKw: 9, weightKg: 131 },
@@ -1261,7 +1262,8 @@ describe('comparar', () => {
     ]);
   });
 
-  it('dos que empatan en cabeza se recomiendan las dos por esa ventaja', () => {
+  // Si solo contaran las ventajas exclusivas, no se diría que las dos primeras dan más potencia.
+  it('si dos motos empatan en cabeza, se recomiendan ambas por esa ventaja', () => {
     const verdictOf = (...specs: IndexedBike['specs'][]) =>
       verdictsOf(specs)[0];
     const light = { powerKw: 70, weightKg: 210 };
@@ -1343,7 +1345,7 @@ describe('comparar', () => {
     const { summary: sentences, bikes } = compare('z900 2018 vs ce 04');
     const summary = sentences.join(' ');
     expect(bikes.map(({ model }) => model)).toContain('CE 04');
-    expect(summary).not.toMatch(/Sin datos de la CE 04:[^.]*consumo/);
+    expect(summary).not.toMatch(/De la CE 04 no consta[^.]*consumo/);
   });
 
   it('no da por perdidos los datos que una eléctrica no tiene', () => {

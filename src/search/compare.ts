@@ -254,7 +254,7 @@ function describeMetric(
   const sentence =
     won.length === 1 && only
       ? `${only.name} es la ${metric.best}, con ${only.text}${rest}.`
-      : `en ${topic} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}${rest}.`;
+      : `en ${topic} las mejores son ${joinList(won.map(({ name, text }) => `${name} (${text})`))}${rest}.`;
   return capitalize(scope + sentence);
 }
 
@@ -273,8 +273,8 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
         !(metric.spec === 'priceEur' && !bikes.every(isOnSale)) &&
         winners(metric, bikes).includes(index),
     );
-    // Un motivo que comparte con otra solo se da si no gana en ninguno ella sola, y con su cifra tiene
-    // que ser la primera: con 1 kg más que la otra no se elige por el peso.
+    // Un motivo compartido con otra moto solo se menciona si no hay ninguno propio. Además, la
+    // cifra debe ser la mejor, porque no se elige por el peso una moto que pesa 1 kg más que la otra.
     const own = won.filter((metric) => winners(metric, bikes).length === 1);
     const first = won.filter((metric) =>
       winners(metric, bikes, 0).includes(index),
@@ -287,9 +287,10 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
         joinList(METRICS.filter(isIn).map(({ name }) => name));
       const isFirst = (metric: Metric) =>
         winners(metric, bikes, 0).includes(index);
-      // Puede ser la mejor en un dato que no decide, como el precio de una que ya no se vende.
+      // La moto puede ser la mejor en un dato que no se usa para elegir, como el precio cuando
+      // alguna ya no se vende.
       const best = namesOf(isFirst);
-      // La tabla también marca los empates, y con «solo es la mejor en…» se contradecían.
+      // La tabla también marca los empates. Si no se mencionan, el veredicto la contradice.
       const near = namesOf(
         (metric) => winners(metric, bikes).includes(index) && !isFirst(metric),
       );
@@ -323,7 +324,7 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
   ];
 }
 
-/** Qué motos se pueden llevar con el carnet más bajo, si no se llevan todas con el mismo. */
+/** Indica qué motos se pueden llevar con el carnet más bajo, salvo que todas exijan el mismo. */
 function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
   const described = bikes.map(describeLicence);
   if (described.includes(undefined) || new Set(described).size < 2) return [];
@@ -332,13 +333,13 @@ function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
   const limited = names.filter(
     (_, index) => described[index] === 'A o A2 limitada',
   );
-  const isMany = limited.length > 1 ? 's' : '';
+  const isMany = limited.length > 1 ? 'n' : '';
   if (lowest === 'A')
     return [
-      `Con el A2 solo puedes llevar ${joinList(limited)}, y limitada${isMany}.`,
+      `Con el A2 solo puedes llevar ${joinList(limited)}, si se limita${isMany}.`,
     ];
   return [
-    `Con el ${lowest === 'A1' ? 'A1 o el B' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `; ${joinList(limited)}, limitada${isMany}` : ''}.`,
+    `Con el ${lowest === 'A1' ? 'A1 o el B' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `. ${capitalize(joinList(limited))} se puede${isMany} llevar si se limita${isMany}` : ''}.`,
   ];
 }
 
@@ -361,8 +362,9 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
     bikes.every((bike) => lacks(bike, metric));
   const owners = new Map<string, string[]>();
   const add = (owner: string, metrics: Metric[]) => {
-    const gap = joinList(metrics.map(({ name }) => name));
-    if (gap) owners.set(gap, [...(owners.get(gap) ?? []), owner]);
+    const missing = metrics.map(({ name }) => name);
+    const gap = `consta${missing.length > 1 ? 'n' : ''} ${joinList(missing, 'ni')}`;
+    if (missing.length) owners.set(gap, [...(owners.get(gap) ?? []), owner]);
   };
   add('ninguna', METRICS.filter(isMissingInAll));
   bikes.forEach((bike, index) => {
@@ -375,8 +377,7 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   });
   return [...owners].map(
     ([gap, whose]) =>
-      // El nombre "EM1 e:" ya termina en dos puntos.
-      `Sin datos de ${joinList(whose).replace(/:$/, '')}: ${gap}.`,
+      `De ${joinList(whose)} ${whose.includes('ninguna') ? '' : 'no '}${gap}.`,
   );
 }
 

@@ -17,7 +17,7 @@ describe('erratas', () => {
       'Potencia: de 63 a 77 CV',
       '«cavallos» como «caballos»',
     ],
-    // Sin corregirlo, los 200 se tomaban por centímetros cúbicos.
+    // Si no se corrige, los 200 se toman por centímetros cúbicos.
     [
       'moto de menos de 200 quilos',
       'Peso en orden de marcha: menos de 200 kg',

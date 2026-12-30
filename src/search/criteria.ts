@@ -48,9 +48,9 @@ export interface Criterion {
   guess?: { basis: string; score: Criterion['score'] };
   /** Dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
-  /** Qué hace falta con una moto que no lo cumple. Sustituye a «No cumple» y al dato. */
+  /** Qué hace falta para llevar una moto que no cumple el criterio. Sustituye al motivo general. */
   need?: ((bike: IndexedBike) => string | undefined) | undefined;
-  /** Condición que no depende de la moto y que se avisa en la respuesta. */
+  /** Condición que no depende de la moto y que se indica en la respuesta. */
   note?: string;
 }
 
@@ -282,14 +282,14 @@ export const ridableWith = (
     if (!needed) return undefined;
     return licence === 'A2' && canBeRestricted(bike)
       ? 'carnet A (por potencia se podría limitar a A2)'
-      : // Quien solo puede llevar ciclomotores puede tener el B, pero aún no le vale.
+      : // Quien solo puede llevar ciclomotores puede tener el B, pero todavía no le permite más.
         `carnet ${licence === 'AM' ? needed : describeLicence(bike)}`;
   },
   need: (bike) => {
     const needed = licenceFor(bike);
     return (
       needed &&
-      `Necesita el carnet ${needed}${licence === 'A2' && canBeRestricted(bike) ? ', aunque por potencia se podría limitar para el A2' : ''}`
+      `necesita el carnet ${needed}${licence === 'A2' && canBeRestricted(bike) ? ', aunque por potencia se podría limitar para el A2' : ''}`
     );
   },
 });

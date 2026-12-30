@@ -54,7 +54,7 @@ describe('lo que se pierde por el camino', () => {
     ).toContain('Lo que no quieres se ha entendido así: «Que no sea trail».');
   });
 
-  // Con «mido 1,58» se descartaban motos por un tope de asiento que no se enseñaba.
+  // La estatura descarta motos por la altura del asiento, un límite que no se ha escrito.
   it.each([
     ['mido 1,58', '«Estatura de 1,58 m: asiento hasta 775 mm»'],
     ['moto de gran cilindrada', '«Gran cilindrada: desde 750 cc»'],

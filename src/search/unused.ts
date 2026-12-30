@@ -140,7 +140,7 @@ export function findUnused(
       : []),
     ...(several && model
       ? [
-          `Solo se ha buscado el ${model.replace(': ', ' ')}. Para ver también otras marcas, haz otra búsqueda.`,
+          `Solo se ha buscado el ${model.replace('Modelo:', 'modelo')}. Para ver también otras marcas, haz otra búsqueda.`,
         ]
       : []),
     ...(isRefusal && !LIMITS.test(told)
