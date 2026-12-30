@@ -24,6 +24,7 @@ describe('erratas', () => {
       '«quilos» como «kilos»',
     ],
     ['trayl', 'Tipo: trail', '«trayl» como «trail»'],
+    ['traill', 'Tipo: trail', '«traill» como «trail»'],
     ['consumo mui vajo', 'Consumo muy bajo', '«vajo» como «bajo»'],
   ])('entiende «%s» y dice cómo lo ha leído', (query, criterion, read) => {
     const { criteria, summary } = recommend(query);
@@ -45,6 +46,11 @@ describe('erratas', () => {
     'z905',
     'un vaso',
     'buenos faros',
+    'que no sea más vieja que yo',
+    'asiento trasero',
+    'para bajar al pueblo',
+    'para mi nuera',
+    'nieva',
   ])('no toma «%s» por una errata', (query) => {
     expect(answer(query, testBikes).summary.join(' ')).not.toContain(
       'Se ha leído',

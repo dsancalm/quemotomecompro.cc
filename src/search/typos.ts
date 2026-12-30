@@ -11,6 +11,10 @@ const KEYWORDS =
     /\s+/,
   );
 
+/** Palabras bien escritas que solo se diferencian en una letra de otra que se corrige. */
+const RIGHT =
+  'bajar nieva nuera nueve trasera trasero vendi vieja viejas'.split(' ');
+
 /**
  * Matriculaciones mínimas para corregir hacia una palabra. Sin este mínimo, "tanto" se convertiría
  * en Tango.
@@ -21,7 +25,7 @@ const WELL_KNOWN = 2000;
 const bySound = (word: string) =>
   word
     .replaceAll('qu', 'k')
-    .replaceAll('ll', 'y')
+    .replace(/ll(?=[aeiou])/g, 'y')
     .replaceAll('y', 'i')
     .replaceAll('z', 's')
     .replaceAll('v', 'b')
@@ -108,7 +112,11 @@ export function fixTypos(
 ): { text: string; notices: string[] } {
   const unread = new Set(ignored.join(' ').split(' '));
   const doubtful = (text.match(/\b[a-z]{4,}\b/g) ?? []).filter(
-    (word) => unread.has(word) && !KEYWORDS.includes(word) && !isFiller(word),
+    (word) =>
+      unread.has(word) &&
+      !KEYWORDS.includes(word) &&
+      !RIGHT.includes(word) &&
+      !isFiller(word),
   );
   // Reunir las palabras del catálogo es costoso, y casi todas las búsquedas están bien escritas.
   if (!doubtful.length) return { text, notices: [] };
