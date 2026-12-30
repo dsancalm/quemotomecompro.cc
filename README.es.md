@@ -21,7 +21,10 @@ Web que ayuda a elegir moto entre los modelos vendidos desde 1990 y permite comp
 El usuario describe con sus palabras la moto que necesita y la web le propone las que mejor encajan. No tiene ánimo de lucro, publicidad ni servicios externos: la búsqueda se realiza en el propio navegador.
 
 - **Buscador:** interpreta el tipo de moto, el uso, el carnet, la estatura y las cifras que se escriban, y corrige las erratas.
+- **Catálogo con filtros:** todas las motos por tipo, marca, carnet, potencia, peso, asiento, precio y otros diez datos, en fotos o en tabla.
+- **Listas:** 30 selecciones, como «Primera moto grande con el A2». Las 12 primeras son las mejores según un criterio que se indica, y detrás va el resto.
 - **Comparativa:** enfrenta hasta cuatro motos en una tabla con un resumen.
+- **Estadísticas:** cómo han cambiado las motos desde 1990 y qué se puede esperar de cada tipo.
 - **Fichas:** reúnen los datos de cada generación, con la fuente de la que proceden.
 
 ## Requisitos e instalación
@@ -54,6 +57,7 @@ A continuación se indican los comandos disponibles:
 
 - [Actualizar el catálogo](docs/catalogo.md): datos, fotos y actualización mensual.
 - [Fuentes de los datos](docs/fuentes.md): qué aporta cada una y con qué licencia.
+- [Filtros y listas](docs/filtros-y-listas.md): cómo se añaden y qué significa cada parte de la dirección.
 - [Buscador](docs/buscador.md): qué hace cada fichero y dónde se añade vocabulario.
 - [Publicación](docs/publicacion.md): GitHub Pages, versiones y Cloudflare Workers.
 

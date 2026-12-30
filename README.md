@@ -21,7 +21,10 @@ A website that helps you choose a motorcycle among the models sold since 1990 an
 Users describe the motorcycle they need in their own words and the website suggests the closest matches. It is non-profit and has no advertising or external services: the search runs in the browser itself.
 
 - **Search:** reads the type of motorcycle, its use, the driving licence, the rider's height and any figures in the text, and corrects typos.
+- **Catalogue with filters:** every motorcycle by type, make, licence, power, weight, seat height, price and ten other figures, as photos or as a table.
+- **Lists:** 30 selections, such as "First big bike on an A2 licence". The first 12 are the best by a stated criterion, and the rest follow.
 - **Comparison:** sets up to four motorcycles side by side in a table with a summary.
+- **Statistics:** how motorcycles have changed since 1990 and what to expect from each type.
 - **Model pages:** gather the data of each generation, with the source it comes from.
 
 ## Requirements and installation
@@ -56,6 +59,7 @@ The documentation is written in Spanish.
 
 - [Updating the catalogue](docs/catalogo.md): data, photos and the monthly update.
 - [Data sources](docs/fuentes.md): what each one provides and under which licence.
+- [Filters and lists](docs/filtros-y-listas.md): how to add them and what each part of the address means.
 - [Search](docs/buscador.md): what each file does and where to add vocabulary.
 - [Publishing](docs/publicacion.md): GitHub Pages, versions and Cloudflare Workers.
 
