@@ -58,6 +58,35 @@ export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
     : points;
 }
 
+/** Tope del carnet A2, en CV. */
+const A2_POWER = 48;
+
+/**
+ * Motos del A2, en porcentaje, y potencia central de las demás en dos años. Sirve para explicar que
+ * la potencia de la moto del medio no suba: no se devuelve nada si no han crecido las dos cifras.
+ */
+export function splitByA2(bikes: IndexedBike[], from: number, to: number) {
+  const all = medianByYear(bikes, 'potencia');
+  const strong = medianByYear(
+    bikes.filter((bike) => (rangeOf('potencia').of(bike) ?? 0) > A2_POWER),
+    'potencia',
+  );
+  const [before, now] = [from, to].map((year) => {
+    const others = strong.find((point) => point.year === year);
+    const count = all.find((point) => point.year === year)?.count;
+    return (
+      others &&
+      count && {
+        small: Math.round((1 - others.count / count) * 100),
+        others: others.value,
+      }
+    );
+  });
+  return before && now && now.small > before.small && now.others > before.others
+    ? { before, now }
+    : undefined;
+}
+
 export interface Spread {
   value: string;
   name: string;

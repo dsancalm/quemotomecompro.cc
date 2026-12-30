@@ -25,4 +25,4 @@ Cada dato puntúa según el puesto que ocupa la moto entre las de la lista. Las 
 
 ## Añadir un filtro
 
-Se añade una entrada a `CHOICES` o a `RANGES`, en `src/explore/filters.ts`, y su clave a `GROUPS`, en `src/components/explorer/FilterPanel.tsx`, que decide el orden en que aparecen.
+Se añade una entrada a `CHOICES` o a `RANGES`, en `src/explore/filters.ts`, y su clave a `GROUPS`, en `src/components/explorer/FilterPanel.tsx`, que decide el orden en que aparecen. `Explorer.test.tsx` falla si falta alguna.

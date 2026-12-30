@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { indexed } from '~/catalog';
+import { DUELS } from '~/home/picks';
+import { isTrike } from '~/search/licence';
 import { faceOf } from './faces';
 import {
   type RangeKey,
@@ -9,7 +11,8 @@ import {
   writeFilters,
 } from './filters';
 import { initialFor } from './initial';
-import { LISTS } from './lists';
+import { LISTS, type List } from './lists';
+import { rankByWeights } from './ranking';
 
 // Las páginas se generan con el catálogo de cada mes. Estas comprobaciones evitan que una
 // actualización deje una lista vacía o con los filtros rotos.
@@ -49,9 +52,34 @@ describe.each(LISTS)('$title', (list) => {
   });
 });
 
+const bikesOf = (slug: string) => {
+  const { filters, weights } = LISTS.find((list) => list.slug === slug) as List;
+  return rankByWeights(select(indexed, filters).bikes, weights);
+};
+
+it('ninguna moto de tres ruedas se recomienda por llegar bien al suelo', () => {
+  expect(bikesOf('asiento-bajo').filter(isTrike)).toEqual([]);
+});
+
+// Tienen 346 o 349 cc, y son las monocilíndricas más conocidas.
+it('las 350 entran en la lista de monocilíndricas de 350 o más', () => {
+  const sizes = bikesOf('monocilindricas').map((bike) => bike.specs);
+  expect(sizes.map((specs) => specs.displacementCc)).toContain(349);
+});
+
+it('«Lo más nuevo» empieza por las últimas que han salido', () => {
+  const years = bikesOf('lo-mas-nuevo').map(({ yearFrom }) => yearFrom);
+  expect(years.slice(0, 12)).toEqual(
+    years.toSorted((a, b) => b - a).slice(0, 12),
+  );
+});
+
 it('hay 20 listas o más, cada una con su dirección y su moto', () => {
   expect(LISTS.length).toBeGreaterThanOrEqual(20);
   expect(new Set(LISTS.map(({ slug }) => slug)).size).toBe(LISTS.length);
   const photos = LISTS.map((list) => faceOf(list).bike.photo?.file);
   expect(new Set(photos).size).toBe(LISTS.length);
+  // La portada enseña las listas y, más abajo, las comparativas.
+  const inDuels = indexed.filter(({ id }) => DUELS.flat().includes(id));
+  for (const { photo } of inDuels) expect(photos).not.toContain(photo?.file);
 });

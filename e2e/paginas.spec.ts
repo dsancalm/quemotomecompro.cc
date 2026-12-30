@@ -251,6 +251,18 @@ test('en el móvil, el dato de la gráfica se lee al levantar el dedo', async ({
   await expect(page.locator('.line-chart .tip').first()).toBeVisible();
 });
 
+// Cada pestaña se enseña con su propia regla de CSS, y sin ella quedaría vacía.
+test('cada pestaña de las estadísticas enseña su gráfica', async ({ page }) => {
+  await page.goto('./estadisticas/');
+  for (const tab of await page.locator('.tabs label').all()) {
+    await tab.click();
+    const value = await tab.locator('input').inputValue();
+    await expect(page.locator('.tab:visible')).toHaveClass(
+      new RegExp(`tab-${value}\\b`),
+    );
+  }
+});
+
 test('con menos movimiento no se anima nada', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');

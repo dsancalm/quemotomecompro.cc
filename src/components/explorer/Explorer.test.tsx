@@ -10,7 +10,13 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { toColumns } from '~/columns';
-import { type Filters, select, writeFilters } from '~/explore/filters';
+import {
+  CHOICES,
+  type Filters,
+  RANGES,
+  select,
+  writeFilters,
+} from '~/explore/filters';
 import { rankByWeights } from '~/explore/ranking';
 import type Explorer from './Explorer';
 
@@ -130,6 +136,16 @@ it('filtra al marcar, lo escribe en la dirección y vuelve atrás', async () => 
   history.replaceState(null, '', '/catalogo/?tipo=naked');
   fireEvent.popState(window);
   expect(total()).toBe('20 motos');
+});
+
+// El panel lleva su propio orden, y un filtro nuevo que falte en él no se podría usar.
+it('el panel tiene todos los filtros', async () => {
+  const container = await open();
+  const shown = [...container.querySelectorAll('.group > summary')];
+  const all = [...Object.values(CHOICES), ...Object.values(RANGES)];
+  expect(shown.map(({ textContent }) => textContent).sort()).toEqual(
+    all.map(({ label }) => label).sort(),
+  );
 });
 
 it('cada filtro activo se quita por separado', async () => {

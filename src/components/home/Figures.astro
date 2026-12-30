@@ -14,7 +14,7 @@ const thirst = spreadBy(indexed, 'tipo', 'consumo');
 const weights = spreadBy(indexed, 'tipo', 'peso');
 const facts = [
   { value: thirst.find(({ value }) => value === 'scooter')?.middle, unit: 'l/100 km', type: 'Scooter', text: 'La mitad gasta esto o menos', path: 'catalogo/?tipo=scooter&orden=consumo' },
-  { value: weights.find(({ value }) => value === 'touring')?.middle, unit: 'kg', type: 'Touring', text: 'La mitad pesa esto o más', path: 'catalogo/?tipo=touring' },
+  { value: weights.find(({ value }) => value === 'adventure')?.middle, unit: 'kg', type: 'Trail', text: 'La mitad pesa esto o menos', path: 'catalogo/?tipo=adventure&orden=peso' },
   { value: seats.find(({ value }) => value === 'custom')?.middle, unit: 'mm', type: 'Custom', text: 'La mitad tiene el asiento a esta altura o más bajo', path: 'catalogo/?tipo=custom&orden=asiento' },
 ];
 ---

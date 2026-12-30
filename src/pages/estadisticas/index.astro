@@ -12,7 +12,7 @@ import { type Filters, type RangeKey, rangeOf, select, writeFilters } from '~/ex
 import { sortBy } from '~/explore/ranking';
 import Base from '~/layouts/Base.astro';
 import { isTrike } from '~/search/licence';
-import { crossCount, medianByYear, spreadBy, topBrands } from '~/stats/stats';
+import { crossCount, medianByYear, splitByA2, spreadBy, topBrands } from '~/stats/stats';
 
 const base = import.meta.env.BASE_URL;
 const power = medianByYear(indexed, 'potencia');
@@ -23,6 +23,7 @@ const gain = Math.round(((last?.value ?? 0) / (first?.value ?? 1) - 1) * 100);
 const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
 /** Primer año en el que la moto central ya daba la potencia de la actual. */
 const caught = power.find(({ value }) => value >= (last?.value ?? 0));
+const split = splitByA2(indexed, caught?.year ?? 0, last?.year ?? 0);
 /** Las que se han vendido en los dos últimos años de datos, que todavía se pueden comprar. */
 const lastYear = last?.year ?? 0;
 const TODAY: Filters = { anos: [lastYear - 1, undefined] };
@@ -88,13 +89,21 @@ const records = RECORDS.map((record) => {
 >
   <header class="page-head wrap">
     <h1>Las motos en cifras</h1>
-    <p>Calculado con las {formatNumber(indexed.length)} fichas del catálogo.</p>
+    <p>Calculado con las {formatNumber(indexed.length)} fichas del catálogo. Cada versión cuenta una vez, se haya vendido mucho o poco.</p>
   </header>
 
   <section class="wrap chapter">
-    <h2>{caught === last ? `La moto de hoy es la más potente desde ${first?.year}` : `La moto de ${caught?.year} ya tenía la potencia de la de hoy`}</h2>
+    <h2>{split ? 'Hay más motos de A2, y las demás son más potentes' : caught === last ? `La moto de hoy es la más potente desde ${first?.year}` : `La moto de ${caught?.year} ya tenía la potencia de la de hoy`}</h2>
+    {
+      split && (
+        <ul class="two split">
+          <li><b>{split.now.small} %</b> de las motos de más de 125 cc a la venta en {last?.year} tiene 48 CV o menos, el tope del A2. En {caught?.year} era el {split.before.small} %.</li>
+          <li><b>{split.now.others} CV</b> tiene la que queda justo en el medio entre las demás. En {caught?.year} tenía {split.before.others} CV.</li>
+        </ul>
+      )
+    }
     <p class="intro">
-      Son las cifras de la moto que queda justo en el medio, entre las de más de 125 cc a la venta cada año. La de {last?.year} tiene {gain > 0 ? `un ${gain} % más de potencia` : 'la misma potencia o menos'} que la de {first?.year} y pesa {Math.abs(lighter) < 5 ? 'prácticamente lo mismo' : `${formatNumber(Math.abs(lighter))} kg ${lighter < 0 ? 'menos' : 'más'}`}.
+      Las gráficas siguen a la moto que queda justo en el medio entre todas las de más de 125 cc a la venta cada año. La de {last?.year} tiene {gain > 0 ? `un ${gain} % más de potencia` : 'la misma potencia o menos'} que la de {first?.year} y pesa {Math.abs(lighter) < 5 ? 'prácticamente lo mismo' : `${formatNumber(Math.abs(lighter))} kg ${lighter < 0 ? 'menos' : 'más'}`}.{split && ` La de ${caught?.year} ya tenía esa potencia, porque entonces había menos motos de A2.`}
     </p>
     <div class="two">
       <LineChart points={power} title="Potencia" unit="CV" min={40} max={100} every={20} />
@@ -225,6 +234,22 @@ const records = RECORDS.map((record) => {
 
     @media (min-width: 56rem) {
       grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .split {
+    margin-block: 1.5rem 2rem;
+
+    li {
+      max-width: 30rem;
+    }
+
+    b {
+      display: block;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-stretch: 112%;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
   }
 

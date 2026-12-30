@@ -136,6 +136,18 @@ const byAir: Criterion = {
   score: ({ specs: { cooling } }) => cooling && Number(cooling !== 'liquid'),
 };
 
+const onRoad = suits('Carretera', {
+  'sport-touring': 1,
+  naked: 0.9,
+  touring: 0.9,
+  sport: 0.9,
+  adventure: 0.8,
+  classic: 0.7,
+  custom: 0.7,
+  supermoto: 0.4,
+  scooter: 0.3,
+});
+
 export const RULES: Rule[] = [
   [
     `${THE_MOST}potentes?${NOT_THAN}|\\bmas (?:potencia|caballos)${NOT_THAN}`,
@@ -343,7 +355,7 @@ export const RULES: Rule[] = [
         classic: 0.2,
         scooter: 0.1,
       }),
-      prefer('tankL', 25, 10, 'Depósito grande', 1),
+      prefer('powerKw', 75, 20, 'Potencia para viajar', 1),
     ],
   ],
   [
@@ -387,21 +399,11 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bcarreteras?\\b|(?<!\\b(?:del|salir de|poco|acabe el) )\\basfalto\\b|\\bpase(?:ar|os?)\\b',
-    [
-      suits('Carretera', {
-        'sport-touring': 1,
-        naked: 0.9,
-        touring: 0.9,
-        sport: 0.9,
-        adventure: 0.8,
-        classic: 0.7,
-        custom: 0.7,
-        supermoto: 0.4,
-        scooter: 0.3,
-      }),
-    ],
+    '\\bcarreteras?\\b|(?<!\\b(?:del|salir de|poco|acabe el) )\\basfalto\\b',
+    [onRoad, prefer('powerKw', 45, 11, 'Potencia para carretera')],
   ],
+  // Para pasear no hace falta potencia.
+  ['\\bpase(?:ar|os?)\\b', [onRoad]],
   [
     '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bllevar a l[ao]s (?:hij|nin)[oa]s\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
     [

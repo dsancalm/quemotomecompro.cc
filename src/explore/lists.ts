@@ -72,7 +72,7 @@ export const LISTS: List[] = [
       peso: [undefined, 220],
       cilindrada: [250, undefined],
     },
-    weights: { ventas: 50, peso: 50 },
+    weights: { ventas: 40, peso: 30, asiento: -30 },
   },
   {
     slug: 'para-el-monte',
@@ -86,7 +86,7 @@ export const LISTS: List[] = [
     slug: 'para-pasear',
     group: 'Por uso',
     title: 'Para pasear sin prisa',
-    about: 'Custom y clásicas de asiento bajo para ir tranquilo.',
+    about: 'Custom y clásicas para ir tranquilo.',
     filters: {
       tipo: ['custom', 'classic'],
       cilindrada: [250, undefined],
@@ -121,9 +121,13 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Con el asiento bajo',
     about:
-      'Asiento a 780\u00a0mm o menos y 45\u00a0CV o más, para llegar bien al suelo.',
-    filters: { asiento: [undefined, 780], potencia: [45, undefined] },
-    weights: { asiento: 50, ventas: 50 },
+      'Asiento a 790\u00a0mm o menos, 45\u00a0CV o más y hasta 230\u00a0kg, para llegar bien al suelo.',
+    filters: {
+      asiento: [undefined, 790],
+      potencia: [45, undefined],
+      peso: [undefined, 230],
+    },
+    weights: { ventas: 70, asiento: 30 },
   },
   {
     slug: 'para-gente-alta',
@@ -147,7 +151,7 @@ export const LISTS: List[] = [
       peso: [undefined, 170],
       tipo: ['naked', 'sport', 'classic', 'custom', 'scooter'],
     },
-    weights: { peso: 50, ventas: 50 },
+    weights: { ventas: 70, peso: 30 },
   },
   {
     slug: 'gastan-poco',
@@ -162,7 +166,11 @@ export const LISTS: List[] = [
     group: 'Por gasto',
     title: '400\u00a0km o más sin repostar',
     about: 'La autonomía sale del depósito y del consumo homologado.',
-    filters: { autonomia: [400, undefined], energia: ['gasoline'] },
+    filters: {
+      autonomia: [400, undefined],
+      energia: ['gasoline'],
+      cilindrada: [250, undefined],
+    },
     weights: { autonomia: 60, ventas: 40 },
   },
   {
@@ -198,7 +206,7 @@ export const LISTS: List[] = [
     about:
       'Motos y scooters eléctricas, desde las de 45\u00a0km/h hasta las que valen para autopista.',
     filters: { energia: ['electric'] },
-    weights: { ventas: 60, velocidad: 40 },
+    weights: { ventas: 80, velocidad: 20 },
   },
   {
     slug: 'monocilindricas',
@@ -207,7 +215,8 @@ export const LISTS: List[] = [
     about: 'Un solo cilindro: sencillas y con mucho empuje abajo.',
     filters: {
       cilindros: ['1'],
-      cilindrada: [350, undefined],
+      // Las de 350 tienen 346 o 349 cc.
+      cilindrada: [340, undefined],
       tipo: ['naked', 'classic', 'adventure', 'supermoto', 'custom'],
     },
     weights: { ventas: 80, peso: 20 },
@@ -264,13 +273,13 @@ export const LISTS: List[] = [
     weights: { ventas: 70, peso: 30 },
   },
   {
-    slug: 'novedades',
+    slug: 'lo-mas-nuevo',
     group: 'Por época',
-    title: 'Novedades desde 2024',
+    title: 'Lo más nuevo',
     about:
-      'Todas las que se han vendido desde 2024, empezando por las más nuevas.',
+      'De 300\u00a0cc o más. Primero, las que empezaron a matricularse más tarde.',
     filters: { anos: [2024, undefined], cilindrada: [300, undefined] },
-    weights: { anos: 70, ventas: 30 },
+    weights: { anos: 90, ventas: 10 },
   },
   {
     slug: 'deportivas-de-los-90',
@@ -278,15 +287,15 @@ export const LISTS: List[] = [
     title: 'Deportivas de los noventa',
     about: 'Las de los pósteres de la época, con 60\u00a0CV o más.',
     filters: { tipo: ['sport'], anos: [1990, 1999], potencia: [60, undefined] },
-    weights: { potencia: 60, ventas: 40 },
+    weights: { ventas: 70, potencia: 30 },
   },
   {
     slug: 'los-2000',
     group: 'Por época',
     title: 'Las naked de los 2000',
     about:
-      'Las que llenaron la calle entre 2000 y 2009, ahora de segunda mano.',
-    filters: { tipo: ['naked'], anos: [2000, 2009], potencia: [60, undefined] },
+      'Las que llenaron la calle entre 2000 y 2006, ahora de segunda mano.',
+    filters: { tipo: ['naked'], anos: [2000, 2006], potencia: [60, undefined] },
     weights: { ventas: 80, potencia: 20 },
   },
   {

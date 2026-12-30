@@ -75,6 +75,67 @@ describe('recomendar', () => {
     expect(recommend(query).candidates[0]?.bike.model).toBe(model);
   });
 
+  // Solo una de cada siete fichas dice el depósito, y con ese dato ganaba una custom de 125.
+  it('para viajar cuenta la potencia, no que la ficha diga el depósito', () => {
+    const catalog = [
+      like('QJMotor', 'SRV 125', {
+        category: 'custom',
+        specs: { powerKw: 11, tankL: 16 },
+      }),
+      like('Honda', 'CMX1100 Rebel', {
+        category: 'custom',
+        specs: { powerKw: 64 },
+      }),
+    ];
+    expect(modelsFor('custom para viajar', catalog)[0]).toBe('CMX1100 Rebel');
+  });
+
+  it('para carretera, la más ligera no es una 125, pero para pasear sí vale', () => {
+    const catalog = [
+      like('Honda', 'MSX125 Grom', {
+        category: 'naked',
+        specs: { powerKw: 7, weightKg: 104 },
+      }),
+      like('Yamaha', 'MT-07', {
+        category: 'naked',
+        specs: { powerKw: 54, weightKg: 183 },
+      }),
+    ];
+    expect(modelsFor('que pese poco y para carretera', catalog)[0]).toBe(
+      'MT-07',
+    );
+    expect(modelsFor('que pese poco y para pasear', catalog)[0]).toBe(
+      'MSX125 Grom',
+    );
+  });
+
+  describe('con el A2', () => {
+    const specs = { displacementCc: 500, powerKw: 35, weightKg: 200 };
+    const catalog = [
+      like('Yamaha', 'TMAX 560', {
+        category: 'scooter',
+        registrations: 9000,
+        specs,
+      }),
+      like('Honda', 'CB500F', {
+        category: 'naked',
+        registrations: 8000,
+        specs,
+      }),
+    ];
+
+    it('un scooter no va el primero si no se pide', () => {
+      expect(modelsFor('moto a2', catalog)[0]).toBe('CB500F');
+    });
+
+    it.each(['scooter a2', 'naked o scooter a2', 'automatica a2'])(
+      '«%s» no lo retrasa',
+      (query) => {
+        expect(modelsFor(query, catalog)[0]).toBe('TMAX 560');
+      },
+    );
+  });
+
   it('entiende la refrigeración', () => {
     const catalog = (['air', 'liquid'] as const).map((cooling) =>
       like('Honda', cooling, { specs: { cooling } }),

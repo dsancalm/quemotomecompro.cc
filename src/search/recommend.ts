@@ -3,7 +3,7 @@ import type { Category, IndexedBike } from '~/catalog/schema';
 import { formatNumber, withRange } from '~/catalog/specs';
 import { demandFor, isOnSale, withEstimates } from './bikes';
 import { winners } from './compare';
-import { type Criterion, factOf, popular } from './criteria';
+import { type Criterion, factOf, popular, usesA2 } from './criteria';
 import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
@@ -138,6 +138,28 @@ const byFit = (a: Ranked, b: Ranked) =>
   b.demand - a.demand ||
   b.bike.yearTo - a.bike.yearTo;
 
+/**
+ * "Moto A2" no pide un scooter, aunque alguno llegue a la potencia del carnet. En las comparativas no
+ * se aplica, porque ahí se dice cuál aprovecha mejor el A2.
+ */
+function demoteScooters(criteria: Criterion[]): Criterion[] {
+  const isAsked = criteria.some(
+    ({ label, isRejection }) => !isRejection && label.includes('scooter'),
+  );
+  if (isAsked) return criteria;
+  return criteria.map((criterion) =>
+    criterion === usesA2
+      ? {
+          ...usesA2,
+          score: (bike) => {
+            const score = usesA2.score(bike);
+            return score && bike.category === 'scooter' ? score / 2 : score;
+          },
+        }
+      : criterion,
+  );
+}
+
 /** Motos entre las que se elige: las citadas o las de la marca, y solo las del tipo solicitado. */
 function choosePool(
   { criteria, brands, excludedBrands, named }: Request,
@@ -207,7 +229,8 @@ export function recommend(
   catalog: IndexedBike[],
 ): Recommendation {
   const request = withoutMisfit(asked, catalog);
-  const { criteria, brands, excludedBrands, named, name } = request;
+  const { brands, excludedBrands, named, name } = request;
+  const criteria = demoteScooters(request.criteria);
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
     // Sin este aviso no se sabría que solo se ha consultado ese modelo.

@@ -5,6 +5,7 @@ import {
   crossCount,
   medianByYear,
   quantile,
+  splitByA2,
   spreadBy,
   topBrands,
 } from './stats';
@@ -55,6 +56,24 @@ it('un año recién empezado no cuenta hasta que tiene motos suficientes', () =>
     medianByYear(make(lasting), 'potencia').at(-1)?.year;
   expect(lastYear(30)).toBe(2026);
   expect(lastYear(60)).toBe(2027);
+});
+
+// La moto del medio tiene la misma potencia en los dos años, y parecería que nada ha cambiado.
+it('distingue que haya más motos del A2 de que las demás no ganen potencia', () => {
+  const make = (year: number, small: number, kw: number) =>
+    bikes(100, (index) => ({
+      yearFrom: year,
+      yearTo: year,
+      specs: { displacementCc: 600, powerKw: index < small ? 35 : kw },
+    }));
+  const all = [...make(2010, 20, 60), ...make(2020, 40, 80)];
+  expect(splitByA2(all, 2010, 2020)).toEqual({
+    before: { small: 20, others: 82 },
+    now: { small: 40, others: 109 },
+  });
+  // Si las demás no fueran más potentes, la frase sería falsa.
+  const flat = [...make(2010, 20, 60), ...make(2020, 40, 60)];
+  expect(splitByA2(flat, 2010, 2020)).toBeUndefined();
 });
 
 it('el reparto por tipo va del menos al más, sin los tipos con pocas motos', () => {

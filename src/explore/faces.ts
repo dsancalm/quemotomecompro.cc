@@ -1,11 +1,17 @@
 import { indexed } from '~/catalog';
 import type { IndexedBike } from '~/catalog/schema';
+import { DUELS } from '~/home/picks';
 import { select } from './filters';
 import { LISTS, type List } from './lists';
 import { rankByWeights } from './ranking';
 
 const NAMED = 4;
-const used = new Set<string>();
+/** En la portada, las comparativas ya enseñan estas motos debajo de las listas. */
+const used = new Set(
+  indexed.flatMap(({ id, photo }) =>
+    DUELS.flat().includes(id) ? (photo?.file ?? []) : [],
+  ),
+);
 
 /**
  * Primeras motos de cada lista y la que la representa: la mejor situada que tenga foto recortada y no
