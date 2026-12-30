@@ -271,6 +271,52 @@ for (const { control, change } of [
       await expect(total(page)).not.toHaveText(all ?? '');
     });
 
+// Sin animación, el panel desaparece antes de que se retire su paso del historial.
+test('con menos movimiento, Escape también aplica lo que se acaba de escribir', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador los filtros no se abren.');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./listas/');
+  await page.goto('./catalogo/');
+  const panel = await filters(page, isMobile);
+  await panel.getByRole('textbox', { name: 'Potencia: desde' }).fill('70');
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/catalogo\/\?potencia=70-$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/catalogo\/$/);
+});
+
+// Al salir del campo se aplica el límite y la lista de filtros se mueve. El clic debe llegar a la casilla.
+for (const [from, limit, option, key] of [
+  [3000, '70', 'Naked', 'naked'],
+  [0, '100', 'Trail', 'adventure'],
+] as const)
+  test(`se puede marcar «${option}» justo después de escribir un límite`, async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto('./catalogo/');
+    const panel = await filters(page, isMobile);
+    if (!isMobile) await page.evaluate((y) => scrollTo(0, y), from);
+    await panel.getByRole('textbox', { name: 'Potencia: desde' }).fill(limit);
+    const name = panel.getByText(option, { exact: true });
+    await name.scrollIntoViewIfNeeded();
+    const box = await name.boundingBox();
+    if (!box) throw new Error(`No se ve ${option}`);
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    if (isMobile) await page.touchscreen.tap(x, y);
+    else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      // Más que la pausa del teclado, para que no se aplique mientras se pulsa.
+      await page.waitForTimeout(600);
+      await page.mouse.up();
+    }
+    await expect(page).toHaveURL(new RegExp(`tipo=${key}&potencia=${limit}-$`));
+  });
+
 test('en el móvil, los filtros y el orden siguen a mano al bajar', async ({
   page,
   isMobile,

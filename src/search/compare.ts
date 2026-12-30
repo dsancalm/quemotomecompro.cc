@@ -285,15 +285,15 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
     else {
       const namesOf = (isIn: (metric: Metric) => boolean) =>
         joinList(METRICS.filter(isIn).map(({ name }) => name));
+      // Las cifras casi iguales no cuentan, porque el resumen dice que están a la par.
+      const isNear = (metric: Metric) => winners(metric, bikes).includes(index);
       const isFirst = (metric: Metric) =>
-        winners(metric, bikes, 0).includes(index);
+        isNear(metric) && winners(metric, bikes, 0).includes(index);
       // La moto puede ser la mejor en un dato que no se usa para elegir, como el precio cuando
       // alguna ya no se vende.
       const best = namesOf(isFirst);
       // La tabla también marca los empates. Si no se mencionan, el veredicto la contradice.
-      const near = namesOf(
-        (metric) => winners(metric, bikes).includes(index) && !isFirst(metric),
-      );
+      const near = namesOf((metric) => isNear(metric) && !isFirst(metric));
       const key = `${best}|${near}`;
       const alike = others.get(key)?.owners ?? [];
       others.set(key, { best, near, owners: [...alike, name] });

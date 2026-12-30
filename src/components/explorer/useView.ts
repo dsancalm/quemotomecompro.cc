@@ -4,6 +4,7 @@ import {
   useEffect,
   useEffectEvent,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react';
 import type { Filters } from '~/explore/filters';
@@ -22,6 +23,8 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
   const [shown, setShown] = useState(PAGE);
   // Búsqueda que había en la dirección al abrir el panel de filtros. Sin ella, está cerrado.
   const [opened, setOpened] = useState<string>();
+  /** El paso del panel se está retirando del historial, que no es inmediato. */
+  const isReturning = useRef(false);
   const written = writeView(view, preset);
 
   // El estado se lee de la dirección al abrir la página, al volver atrás y al avanzar.
@@ -40,6 +43,7 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
   const showStart = () => top.current?.scrollIntoView();
 
   const travel = useEffectEvent(() => {
+    isReturning.current = false;
     if (opened === undefined) return read();
     // Con el panel abierto, Atrás lo cierra y conserva los filtros elegidos.
     setOpened(undefined);
@@ -64,6 +68,10 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
   }, []);
 
   const go = (change: Partial<View>) => {
+    // Un límite a medio escribir se aplica al cerrar el panel. Si no se esperase, se retiraría este
+    // cambio en lugar del paso del panel.
+    if (isReturning.current)
+      return addEventListener('popstate', () => go(change), { once: true });
     const next = { ...view, ...change };
     const search = writeView(next, preset);
     // Con el panel abierto, todos los filtros que se marcan cuentan como un solo paso.
@@ -95,7 +103,10 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     if (isOpen) {
       leave();
       push(written);
-    } else if (written === opened) history.back();
+    } else if (written === opened) {
+      isReturning.current = true;
+      history.back();
+    }
     // Debajo de la cabecera de la página, en un móvil no se vería ninguna moto.
     else requestAnimationFrame(showStart);
     setOpened(isOpen ? written : undefined);

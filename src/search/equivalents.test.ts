@@ -202,6 +202,9 @@ const GROUPS = [
   // Con el artículo, la A-2 es la autovía.
   ['voy por la carretera', 'voy por la carretera a2'],
   ['naked para autovia', 'naked autovia a2'],
+  // Con guion también. El carnet no se escribe así.
+  ['naked, mucha carretera y ciudad', 'naked, mucha carretera A-1 y ciudad'],
+  ['carretera madrid zaragoza naked', 'carretera a-2 madrid zaragoza naked'],
   [
     'naked, tengo el carnet a2',
     'naked, llevo un año con el a2',

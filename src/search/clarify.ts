@@ -1928,9 +1928,9 @@ const PLAIN: Rewrite[] = [
     ' limitable',
   ],
   // Los nombres de las carreteras no son cilindradas ni carnets. «Moto de carretera A2», sin
-  // artículo, sí indica el carnet.
+  // artículo ni guion, sí indica el carnet.
   [
-    /\b(nacional|(?:carretera(?! a-?[12]\b)|(?<=\bla )carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
+    /\b(nacional|(?:carretera(?! a[12]\b)|(?<=\bla )carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
   ],
   // La M-30 rodea el centro de Madrid.

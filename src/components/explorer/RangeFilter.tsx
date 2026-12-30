@@ -16,6 +16,8 @@ import {
 /** Espera entre pulsaciones, para que varias flechas seguidas cuenten como un solo cambio. */
 const KEYS_PAUSE = 400;
 
+const isPressed = () => document.querySelector(':active') !== null;
+
 interface Props {
   name: RangeKey;
   limits?: Limits | undefined;
@@ -44,6 +46,8 @@ export default function RangeFilter({
   // Lo que se está escribiendo no es un límite hasta que se sale del campo.
   const typed = useRef<Limits>(undefined);
   const written = keyed ?? limits;
+  // Si el dato no llega al millar, un punto no puede separar los miles: «4.5» es «4,5».
+  const isDotDecimal = max < 1000;
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
@@ -55,15 +59,28 @@ export default function RangeFilter({
     );
   };
   /** El lado que no se mueve conserva su límite. El que se lleva hasta el tope se queda sin él. */
-  const toLimits = ([nextLow = min, nextHigh = max]: number[]): Limits => [
-    nextLow === from ? limits[0] : nextLow === min ? undefined : nextLow,
-    nextHigh === to ? limits[1] : nextHigh === max ? undefined : nextHigh,
-  ];
+  const toLimits = ([nextLow = min, nextHigh = max]: number[]): Limits => {
+    const [lower, upper] = typed.current ?? limits;
+    return [
+      nextLow === from ? lower : nextLow === min ? undefined : nextLow,
+      nextHigh === to ? upper : nextHigh === max ? undefined : nextHigh,
+    ];
+  };
   const commitKeyed = useEffectEvent(commit);
   useEffect(() => {
     if (!keyed) return;
-    const timer = setTimeout(() => commitKeyed(keyed), KEYS_PAUSE);
-    return () => clearTimeout(timer);
+    // Al aplicar un límite se mueve la lista de filtros. Si se hiciera con el botón del ratón
+    // pulsado, el clic caería en otro sitio, por lo que se espera a que se suelte.
+    const release = () => {
+      clearInterval(timer);
+      commitKeyed(keyed);
+    };
+    const timer = setInterval(() => isPressed() || release(), KEYS_PAUSE);
+    addEventListener('mouseup', release);
+    return () => {
+      clearInterval(timer);
+      removeEventListener('mouseup', release);
+    };
   }, [keyed]);
 
   // Al cerrar el panel con Atrás o con Escape, el campo desaparece sin llegar a perder el foco.
@@ -80,7 +97,7 @@ export default function RangeFilter({
   return (
     <div className="range">
       <Slider.Root
-        onBlur={() => keyed && commit(keyed)}
+        onBlur={() => keyed && !isPressed() && commit(keyed)}
         value={drag}
         onValueChange={(value) => setDrag(value as number[])}
         onValueCommitted={(value, { reason }) =>
@@ -142,7 +159,9 @@ export default function RangeFilter({
               typed.current = replace(index, value);
             }}
             onValueCommitted={(value, { reason }) =>
-              (reason === 'keyboard' ? setKeyed : commit)(replace(index, value))
+              (reason === 'keyboard' || isPressed() ? setKeyed : commit)(
+                replace(index, value),
+              )
             }
             min={0}
             step={step}
@@ -155,6 +174,20 @@ export default function RangeFilter({
                 aria-label={`${label}: ${side.toLowerCase()}`}
                 aria-roledescription={undefined}
                 placeholder={writeLimit(name, index ? max : min)}
+                onChange={({ currentTarget }) => {
+                  if (!isDotDecimal) return;
+                  const caret = currentTarget.selectionStart;
+                  currentTarget.value = currentTarget.value.replace('.', ',');
+                  currentTarget.setSelectionRange(caret, caret);
+                }}
+                onPaste={(event) => {
+                  // El navegador pega el texto tal cual y `onChange` cambia el punto.
+                  if (
+                    isDotDecimal &&
+                    event.clipboardData.getData('text').includes('.')
+                  )
+                    event.preventBaseUIHandler();
+                }}
                 onKeyDown={({ key, currentTarget }) => {
                   // Al salir del campo se aplica el límite y se cierra el teclado del móvil.
                   if (key === 'Enter') currentTarget.blur();

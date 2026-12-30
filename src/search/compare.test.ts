@@ -1249,6 +1249,18 @@ describe('comparar', () => {
     );
   });
 
+  // El resumen dice que 99 y 98 km/h están a la par, y la tabla no marca ninguna.
+  it('no dice que una moto es la mejor en un dato en el que están a la par', () => {
+    const verdict = verdictsOf([
+      { powerKw: 9, weightKg: 131, topSpeedKmh: 99 },
+      { powerKw: 9, weightKg: 110, topSpeedKmh: 98 },
+    ]);
+    expect(verdict.join(' ')).not.toContain('velocidad');
+    expect(verdict[1]).toBe(
+      'La Prueba 1 no es la mejor en ninguno de los datos que se conocen de todas.',
+    );
+  });
+
   // La NMAX pesa 131 kg y la PCX, 130, por lo que no se debe elegir la NMAX por el peso.
   it('no elige por un dato a la que tiene una cifra peor que otra', () => {
     const verdict = verdictsOf([

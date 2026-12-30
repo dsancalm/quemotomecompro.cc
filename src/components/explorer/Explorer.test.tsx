@@ -260,6 +260,18 @@ it('Intro aplica el límite escrito', async () => {
   expect(location.search).toBe('?potencia=70-');
 });
 
+// En muchos teclados numéricos, el separador decimal es un punto.
+it('un punto se lee como coma, salvo donde separa los miles', async () => {
+  await ready(await open());
+  fireEvent.click(screen.getByText('Consumo', { selector: 'summary' }));
+  type('Consumo: hasta', '4.5');
+  expect(location.search).toBe('?consumo=-4.5');
+  type('Consumo: hasta', '');
+  fireEvent.click(screen.getByText('Cilindrada', { selector: 'summary' }));
+  type('Cilindrada: desde', '1.000');
+  expect(location.search).toBe('?cilindrada=1000-');
+});
+
 // El control se dibuja en su tope, y ese tope no debe sustituir al límite escrito.
 it('un límite escrito fuera del control filtra tal cual', async () => {
   await ready(await open());
