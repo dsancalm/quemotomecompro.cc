@@ -128,6 +128,48 @@ it('cada filtro activo se quita por separado', async () => {
   expect(total()).toBe('60 motos');
 });
 
+// El botón pulsado desaparece. Sin esto, quien usa el teclado volvería al principio de la página.
+it('al quitar un filtro, el foco pasa al recuento', async () => {
+  await ready(await open('?tipo=naked&velocidad=200-'));
+  expect(document.activeElement).toBe(document.body);
+  for (const name of [/^Quitar «Velocidad/, 'Quitar Naked']) {
+    const button = screen.getByRole('button', { name });
+    button.focus();
+    fireEvent.click(button);
+    await vi.waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('status')),
+    );
+  }
+  // Una casilla sigue en su sitio y conserva el foco.
+  const box = screen.getByRole('checkbox', { name: /^Naked/ });
+  box.focus();
+  fireEvent.click(box);
+  await new Promise(requestAnimationFrame);
+  expect(document.activeElement).toBe(box);
+});
+
+it.each(['', '?vista=tabla'])(
+  '«Ver más motos» lleva el foco a la primera nueva, con %j',
+  async (search) => {
+    await ready(await open(search));
+    fireEvent.click(screen.getByRole('button', { name: 'Ver más motos' }));
+    await vi.waitFor(() =>
+      expect(document.activeElement?.closest('a')?.textContent).toContain(
+        'Modelo 48',
+      ),
+    );
+  },
+);
+
+it('explica el orden por matriculaciones solo cuando se usa', async () => {
+  await ready(await open());
+  expect(screen.getByText(/Las recientes cuentan más/)).toBeTruthy();
+  fireEvent.change(screen.getByRole('combobox', { name: 'Ordenar por' }), {
+    target: { value: 'peso' },
+  });
+  expect(screen.queryByText(/Las recientes cuentan más/)).toBeNull();
+});
+
 it('una lista empieza con sus filtros, y al quitarlos se ve todo', async () => {
   await ready(await open('', { tipo: ['sport'] }));
   expect(total()).toBe('20 motos');
@@ -289,7 +331,8 @@ it('si el catálogo no carga, se puede reintentar', async () => {
     .mockResolvedValueOnce(new Response(null, { status: 503 }))
     .mockResolvedValue(Response.json(toColumns(catalog)));
   await open('?tipo=naked', {}, fetch);
-  fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('catálogo');
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
   await vi.waitFor(() => expect(total()).toBe('20 motos'));
 });
 
@@ -300,7 +343,7 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
     .mockResolvedValue(Response.json(toColumns(catalog)));
   await open('', {}, fetch);
   const retry = await screen.findByRole('button', { name: 'Reintentar' });
-  expect(screen.getByText(/No se ha podido cargar el resto/)).toBeTruthy();
+  expect(screen.getByRole('alert').textContent).toMatch(/cargar el resto/);
   expect(cards()).toHaveLength(24);
   // El botón de siempre no haría nada, porque no hay más motos que enseñar.
   expect(screen.queryByRole('button', { name: 'Ver más motos' })).toBeNull();

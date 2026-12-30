@@ -1,7 +1,13 @@
-import { type ReactNode, useEffect, useLayoutEffect, useState } from 'react';
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
-import { fullName, yearRange } from '~/catalog/names';
+import { datedName, fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { loadCatalog } from '~/explore/load';
 import { park, parkedIds, unpark } from '~/garage';
@@ -29,6 +35,8 @@ const joinNames = (bikes: IndexedBike[]) =>
     .replace(/, (?=[^,]*$)/, ' o ');
 
 const TITLE = 'Comparador de motos';
+const SEEKER = '.picker input';
+const REMOVER = '.versus .compare';
 
 /**
  * Busca las motos de la dirección. Los identificadores van antes que el texto, porque los enlaces
@@ -54,6 +62,9 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [result, setResult] = useState<Comparison>();
   const [failed, setFailed] = useState<'catalog' | 'search'>();
+  const root = useRef<HTMLDivElement>(null);
+  /** Dónde continúa el foco tras añadir o quitar una moto, por orden de preferencia. */
+  const next = useRef<string[]>([]);
 
   const load = () => {
     setFailed(undefined);
@@ -89,27 +100,38 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     };
   }, [catalog]);
 
+  // El control que se ha usado ya no existe, y sin esto el teclado volvería al principio.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: los controles cambian con las motos.
+  useEffect(() => {
+    for (const control of next.current.splice(0)) {
+      const found = root.current?.querySelector<HTMLElement>(control);
+      if (found) return found.focus();
+    }
+  }, [result]);
+
   const bikes = result?.bikes ?? [];
   const ids = bikes.map(({ id }) => id);
-  const open = (next: IndexedBike[]) => {
+  const open = (chosen: IndexedBike[]) => {
     history.pushState(
       null,
       '',
-      next.length
+      chosen.length
         ? versusUrl(
             baseUrl,
-            next.map(({ id }) => id),
+            chosen.map(({ id }) => id),
           )
         : `${baseUrl}comparar/`,
     );
     dispatchEvent(new PopStateEvent('popstate'));
   };
   const add = (bike: IndexedBike) => {
-    park({ id: bike.id, name: fullName(bike), photo: pictureOf(bike) }, ids);
+    park({ id: bike.id, name: datedName(bike), photo: pictureOf(bike) }, ids);
+    next.current = [SEEKER, REMOVER];
     open([...bikes, bike]);
   };
   const remove = (bike: IndexedBike) => {
     unpark(bike.id, ids);
+    next.current = [REMOVER, SEEKER];
     open(bikes.filter((one) => one !== bike));
   };
 
@@ -124,12 +146,14 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   );
 
   return (
-    <div className="comparator">
+    <div className="comparator" ref={root}>
       <p role="status" className="sr-only">
-        {bikes.length > 1 && `Comparativa: ${joinNames(bikes)}`}
+        {bikes.length > 1
+          ? `Comparativa: ${joinNames(bikes)}`
+          : bikes[0] && `${bikes[0].model} elegida. Añade otra para comparar`}
       </p>
       {failed && (
-        <div className="wrap">
+        <div className="wrap" role="alert">
           <p>
             No se ha podido cargar el{' '}
             {failed === 'catalog' ? 'catálogo' : 'buscador'}. Comprueba la

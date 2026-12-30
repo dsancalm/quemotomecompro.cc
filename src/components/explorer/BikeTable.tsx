@@ -98,7 +98,7 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                   </a>
                 </th>
                 <td>
-                  <CompareButton bike={bike} name={fullName(bike)} />
+                  <CompareButton bike={bike} />
                 </td>
                 <td>{licenceFor(bike)}</td>
                 {COLUMNS.map((key) => (

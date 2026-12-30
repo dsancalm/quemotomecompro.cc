@@ -18,6 +18,11 @@ export const yearRange = ({
 }: Pick<Bike, 'yearFrom' | 'yearTo'>) =>
   yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
 
+/** Nombre con los años, que distinguen las generaciones de un mismo modelo. */
+export const datedName = (
+  bike: Pick<Bike, 'brand' | 'model' | 'yearFrom' | 'yearTo'>,
+) => `${fullName(bike)}, ${yearRange(bike)}`;
+
 /** Años y cilindrada, que permiten distinguir dos fichas del mismo modelo. */
 export const versionOf = (bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>) =>
   [yearRange(bike), formatSpec('displacementCc', bike.specs)]

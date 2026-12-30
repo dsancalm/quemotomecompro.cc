@@ -75,6 +75,41 @@ test('los menús se abren, se recorren y se cierran con el teclado', async ({
   ).toBeVisible();
 });
 
+// Un menú que se queda abierto tapa lo que se enfoca después.
+test('al salir de un menú con el tabulador, se cierra', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./');
+  const [name, menu] = isMobile
+    ? (['Menú', '#menu'] as const)
+    : (['Listas', '#menu-listas'] as const);
+  await page.getByRole('button', { name, exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator(menu)).toBeVisible();
+  if (isMobile)
+    await expect(
+      page.getByRole('button', { name: 'Cerrar el menú' }),
+    ).toBeFocused();
+  await page.locator(`${menu} a`).last().focus();
+  await expect(page.locator(menu)).toBeVisible();
+  // El de móvil está al final de la página, y el primer paso sale de ella.
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await expect(page.locator(menu)).toBeHidden();
+  await expect(page.locator(':focus')).toHaveCount(1);
+});
+
+test('en el móvil, la lupa deja el cursor en el buscador', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador el buscador siempre se ve.');
+  await page.goto('./listas/');
+  await page.locator('.seek-button').click();
+  await expect(page.locator('#buscar')).toBeFocused();
+});
+
 test('en el móvil, el menú llega a las marcas y a cada tipo', async ({
   page,
   isMobile,
@@ -140,6 +175,12 @@ test('el mando de la portada cambia de moto y lleva a su tramo', async ({
   await dial.focus();
   await page.keyboard.press('ArrowRight');
   await expect(shown).not.toHaveText(before ?? '');
+  // El valor es lo único que se anuncia, así que dice también qué moto ha salido.
+  const bike = await page.locator('.dial .who:visible').textContent();
+  await expect(dial).toHaveAttribute(
+    'aria-valuetext',
+    new RegExp(`CV: ${bike?.trim()}$`),
+  );
   await shown.click();
   await expect(page).toHaveURL(/catalogo\/\?potencia=/);
 });

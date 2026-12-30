@@ -2,6 +2,7 @@
 import { ArrowRight } from 'lucide-react';
 import { figuresOf } from '~/bike/figures';
 import { indexed } from '~/catalog';
+import { fullName } from '~/catalog/names';
 import { formatNumber } from '~/catalog/specs';
 import BikeShot from '~/components/BikeShot';
 import Credit from '~/components/Credit';
@@ -14,10 +15,10 @@ const stops = dialStops(indexed);
 ---
 
 <section class="dial" aria-label="Motos por potencia">
-  <div class="stage" aria-live="polite">
+  <div class="stage">
     {
       stops.map(({ bike, label, count, search }, index) => (
-        <div class="stop" hidden={index !== START} data-label={label}>
+        <div class="stop" hidden={index !== START} data-label={label} data-bike={fullName(bike)}>
           <div class="card">
             <BikeShot {bike} baseUrl={base} isEager={index === START} />
             <Credit {bike} />
@@ -38,8 +39,9 @@ const stops = dialStops(indexed);
     }
   </div>
   <div class="control" hidden>
-    <label for="power">Potencia <output for="power">{stops[START]?.label}</output></label>
-    <input type="range" id="power" min="0" max={stops.length - 1} value={START} aria-valuetext={stops[START]?.label} autocomplete="off">
+    {/* El mando ya dice la potencia y la moto. */}
+    <label for="power">Potencia <output for="power" aria-live="off">{stops[START]?.label}</output></label>
+    <input type="range" id="power" min="0" max={stops.length - 1} value={START} autocomplete="off">
     <div class="ends" aria-hidden="true"><span>Menos</span><span>Más</span></div>
   </div>
 </section>
@@ -53,7 +55,11 @@ const stops = dialStops(indexed);
   if (input && output && control) {
     control.hidden = false;
     let current = input.valueAsNumber;
-    const paint = () => input.style.setProperty('--at', `${(input.valueAsNumber / (stops.length - 1)) * 100}%`);
+    const paint = () => {
+      input.style.setProperty('--at', `${(input.valueAsNumber / (stops.length - 1)) * 100}%`);
+      const { label, bike } = stops[input.valueAsNumber]?.dataset ?? {};
+      input.ariaValueText = `${label}: ${bike}`;
+    };
     paint();
     // Las demás fotos se piden cuando se va a usar el mando, para no retrasar la portada.
     const warm = () => {
@@ -72,7 +78,7 @@ const stops = dialStops(indexed);
       old.hidden = true;
       fresh.hidden = false;
       current = next;
-      output.textContent = input.ariaValueText = fresh.dataset.label ?? '';
+      output.textContent = fresh.dataset.label ?? '';
     });
   }
 </script>
@@ -273,6 +279,16 @@ const stops = dialStops(indexed);
 
     &:active::-webkit-slider-thumb {
       scale: 1.2;
+    }
+
+    @media (forced-colors: active) {
+      &::-webkit-slider-runnable-track {
+        background: CanvasText;
+      }
+
+      &::-moz-range-track {
+        background: CanvasText;
+      }
     }
   }
 </style>

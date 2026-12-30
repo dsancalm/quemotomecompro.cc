@@ -1,9 +1,9 @@
 import { pictureOf } from '~/catalog/drawings';
+import { datedName } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 
 interface Props {
-  bike: Pick<IndexedBike, 'id' | 'photo' | 'category' | 'fuel'>;
-  name: string;
+  bike: IndexedBike;
   /** Muestra el texto además del signo. */
   isWide?: boolean;
 }
@@ -12,7 +12,8 @@ interface Props {
  * Añade la moto a las que se van a comparar. El clic se gestiona en `src/garage.ts` para toda la
  * web.
  */
-export default function CompareButton({ bike, name, isWide = false }: Props) {
+export default function CompareButton({ bike, isWide = false }: Props) {
+  const name = datedName(bike);
   return (
     <button
       type="button"

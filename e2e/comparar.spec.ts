@@ -4,7 +4,7 @@ import { violations } from './axe';
 test('aparta dos motos de sitios distintos y las compara', async ({ page }) => {
   await page.goto('./motos/kawasaki-z900-2017/');
   await page
-    .getByRole('button', { name: 'Comparar Kawasaki Z900', exact: true })
+    .getByRole('button', { name: 'Comparar Kawasaki Z900, 2017' })
     .click();
   await page.goto('./listas/mas-vendidas/');
   await page.locator('.explorer[data-live]').waitFor();
@@ -29,6 +29,10 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
     await page.getByRole('combobox').pressSequentially(name);
     await page.getByRole('option').first().click();
     await expect(page.locator('.versus h3', { hasText: model })).toBeVisible();
+    // Se puede seguir con el teclado desde donde se estaba.
+    await expect(page.locator(':focus')).toHaveAccessibleName(
+      model === 'CB650R' ? /^Quitar Yamaha MT-07/ : 'Añadir otra moto',
+    );
   }
   await expect(page.getByRole('combobox')).toHaveCount(0);
   await expect(page.locator('.verdict')).toBeVisible();
@@ -76,9 +80,20 @@ test('con la página muy ampliada, la barra de comparar no la tapa', async ({
   await page.setViewportSize({ width: 320, height: 200 });
   await page.goto('./motos/kawasaki-z900-2017/');
   await page
-    .getByRole('button', { name: 'Comparar Kawasaki Z900', exact: true })
+    .getByRole('button', { name: 'Comparar Kawasaki Z900, 2017' })
     .click();
   const tray = page.getByRole('complementary', { name: 'Motos para comparar' });
   await expect(tray).toBeVisible();
   await expect(tray).not.toBeInViewport();
+});
+
+// Hay modelos con cinco generaciones, que salen seguidas en las listas.
+test('cada botón de comparar dice de qué generación es', async ({ page }) => {
+  await page.goto('./catalogo/?q=honda cbr600rr');
+  await page.locator('.card h3').first().waitFor();
+  const names = await page
+    .locator('.card .compare')
+    .evaluateAll((all) => all.map(({ ariaLabel }) => ariaLabel));
+  expect(names.length).toBeGreaterThan(1);
+  expect(new Set(names).size).toBe(names.length);
 });

@@ -1,7 +1,8 @@
 ---
+import { figureOf } from '~/bike/figures';
 import type { standingsOf } from '~/bike/standing';
 import type { Specs } from '~/catalog/schema';
-import { formatSpec, specLabel } from '~/catalog/specs';
+import { formatSpec } from '~/catalog/specs';
 
 interface Props {
   standings: ReturnType<typeof standingsOf>;
@@ -23,7 +24,7 @@ const barsPath = (bars: number[]) =>
   {
     standings.map(({ key, text, bars, own }) => (
       <div>
-        <dt>{specLabel(key)}</dt>
+        <dt>{figureOf(key, { specs })?.label}</dt>
         <dd><b>{formatSpec(key, specs)}</b></dd>
         <dd>
           <svg viewBox={`-1 0 ${bars.length + 1} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">

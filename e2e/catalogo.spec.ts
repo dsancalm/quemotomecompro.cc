@@ -208,3 +208,72 @@ test('si el catálogo falla, una búsqueda se puede reintentar', async ({
   await page.getByRole('button', { name: 'Reintentar' }).click();
   await expect(page.locator('.card').first()).toBeVisible();
 });
+
+test('con los filtros abiertos se sigue anunciando cuántas motos quedan', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador los filtros están al lado.');
+  await page.goto('./catalogo/');
+  await filters(page, isMobile);
+  const isHidden = (part: string) =>
+    page
+      .locator(part)
+      .evaluate((node) => Boolean(node.closest('[aria-hidden=true]')));
+  await expect.poll(() => isHidden('.results')).toBe(true);
+  expect(await isHidden('.toolbar [role=status]')).toBe(false);
+});
+
+test('se puede saltar de los filtros a las motos', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'En el móvil los filtros están en un panel.');
+  await page.goto('./catalogo/');
+  await ready(page);
+  const skip = page.getByRole('link', { name: 'Saltar a las motos' });
+  await skip.focus();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await expect(
+    page.getByRole('combobox', { name: 'Ordenar por' }),
+  ).toBeFocused();
+});
+
+test('Escape cierra la autoría y devuelve el foco a su «i»', async ({
+  page,
+}) => {
+  await page.goto('./catalogo/?foto=si');
+  await ready(page);
+  const credit = page.locator('.card .credit').first();
+  await credit.locator('summary').click();
+  await credit.locator('a').focus();
+  await page.keyboard.press('Escape');
+  await expect(credit.getByText('Foto:')).toBeHidden();
+  await expect(credit.locator('summary')).toBeFocused();
+});
+
+// Los botones van en una fila propia, y la «i», debajo de la foto.
+test('en una tarjeta estrecha nada tapa la moto', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador las tarjetas son anchas.');
+  await page.goto('./catalogo/?tipo=scooter&foto=si');
+  await ready(page);
+  const card = page.locator('.card:has(.tile:not(.tone-photo))').first();
+  const boxOf = async (part: string) => {
+    const box = await card.locator(part).boundingBox();
+    if (!box) throw new Error(`No se ve ${part}`);
+    return box;
+  };
+  const shot = await boxOf('.shot');
+  for (const part of ['.compare', '.place']) {
+    const { y, height } = await boxOf(part);
+    expect(y + height).toBeLessThanOrEqual(shot.y + 0.5);
+  }
+  expect((await boxOf('.credit summary')).y).toBeGreaterThanOrEqual(
+    shot.y + shot.height,
+  );
+});

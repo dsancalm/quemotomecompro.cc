@@ -51,7 +51,7 @@
 
   .shot {
     position: absolute;
-    inset: 14% 8% 9%;
+    inset: max(14%, var(--row, 0px)) 8% 9%;
     display: grid;
     place-items: end center;
     container-type: size;
@@ -88,7 +88,7 @@
     }
 
     .tone-photo > & {
-      inset: 0;
+      inset: var(--row, 0) 0 0;
 
       img {
         width: 100%;
@@ -99,7 +99,7 @@
     }
 
     .tone-drawing > & {
-      inset: 20% 18% 12%;
+      inset: max(20%, var(--row, 0px)) 18% 12%;
 
       img {
         opacity: 0.4;
@@ -129,7 +129,18 @@
     position: relative;
     display: flex;
     flex-direction: column;
+    container-type: inline-size;
     min-width: 0;
+
+    /* La moto empieza por debajo de la fila del número y del botón. */
+    &:has(> .compare) {
+      --row: 2.75rem;
+    }
+
+    /* En algunos navegadores cada tarjeta es una capa, y la siguiente taparía el crédito. */
+    &:has(> .credit[open]) {
+      z-index: 2;
+    }
 
     &:has(h3 a:active) .tile {
       scale: 0.98;
@@ -224,7 +235,7 @@
       right: 0;
     }
 
-    /* El botón se apoya en la esquina inferior de la foto, que mide siempre 4:3. */
+    /* El botón se apoya en la esquina inferior de la foto, que mide 4:3. */
     > .credit {
       position: absolute;
       inset: 0 0 auto;
@@ -288,9 +299,11 @@
       right: 0;
       bottom: 0;
       display: grid;
-      place-items: center;
+      /* Cuanto más cerca de la esquina, más lejos de la rueda. */
+      place-items: end;
       width: 2.75rem;
       height: 2.75rem;
+      padding: 0.25rem;
       list-style: none;
       cursor: pointer;
       pointer-events: auto;
@@ -348,6 +361,7 @@
       line-height: 1.4;
       overflow-wrap: anywhere;
       pointer-events: auto;
+      --color-ring: #8fb4ff;
 
       @media (prefers-reduced-motion: no-preference) {
         animation: rise 0.25s var(--ease-out);
@@ -357,6 +371,45 @@
     a {
       text-decoration-line: underline;
       text-underline-offset: 0.15em;
+    }
+  }
+
+  /*
+   * En una tarjeta estrecha, los botones taparían media moto. La foto es más alta, para que quepa
+   * debajo de ellos sin encoger, y la «i» sale de la foto y se pone a la derecha de la primera línea.
+   */
+  @container (max-width: 16rem) {
+    .card:has(> .compare) {
+      .tile,
+      h3 a::after,
+      > .credit {
+        aspect-ratio: 10 / 9;
+      }
+    }
+
+    .card > .credit {
+      summary {
+        inset: 100% 0 auto auto;
+        align-items: center;
+        width: 2.25rem;
+        height: 2.5rem;
+        padding: 0;
+
+        &::before {
+          border: 1px solid var(--color-input);
+        }
+      }
+
+      p {
+        inset: auto 0 0;
+      }
+    }
+
+    .card h3::before {
+      float: right;
+      width: 1.75rem;
+      height: 1.25rem;
+      content: "";
     }
   }
 }

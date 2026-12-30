@@ -62,9 +62,18 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     z-index: 1;
   }
 
-  /* La «i» de cada foto tiene que poder pulsarse por encima del enlace. */
-  .side :global(.credit) {
+  /* La «i» de cada foto tiene que poder pulsarse por encima del enlace, que sigue debajo de la foto. */
+  .side > .card {
     z-index: 2;
+    pointer-events: none;
+  }
+
+  /* Hueco para la «i», que en una foto estrecha se coloca debajo de ella. */
+  .side p:first-of-type::before {
+    float: right;
+    width: 1.75rem;
+    height: 1.25rem;
+    content: "";
   }
 
   .side p {
@@ -87,12 +96,14 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     position: absolute;
     top: 0;
     left: 50%;
+    z-index: 3;
     display: grid;
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
     background: var(--color-background);
     font-weight: 700;
+    pointer-events: none;
     translate: -50% 0;
     transition:
       background-color 0.25s,

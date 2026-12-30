@@ -102,6 +102,7 @@ export default function Explorer({
   // Búsqueda que había en la dirección al abrir el panel de filtros. Sin ella, está cerrado.
   const [opened, setOpened] = useState<string>();
   const top = useRef<HTMLDivElement>(null);
+  const count = useRef<HTMLParagraphElement>(null);
   const { query, filters, order, isTable } = view;
 
   const load = () => {
@@ -223,6 +224,12 @@ export default function Explorer({
     setView(next);
     setShown(PAGE);
     showStart();
+    // La etiqueta pulsada ya no existe, y sin esto el teclado volvería al principio.
+    if (opened === undefined)
+      requestAnimationFrame(() => {
+        if (document.activeElement === document.body)
+          count.current?.focus({ preventScroll: true });
+      });
   };
   const filter = (next: Filters) => go({ filters: next });
   // El panel ocupa un paso del historial, para que Atrás lo cierre. Al cerrarlo de otra forma, ese
@@ -238,6 +245,12 @@ export default function Explorer({
     // Se guarda al momento, porque Atrás y Adelante no avisan antes de cambiar de dirección.
     history.replaceState({ shown: shown + PAGE }, '');
     setShown(shown + PAGE);
+    // El botón se aleja o desaparece. El foco pasa a la primera moto nueva.
+    requestAnimationFrame(() =>
+      top.current
+        ?.querySelectorAll<HTMLElement>('.results h3 a, .results tbody th a')
+        [shown]?.focus(),
+    );
   };
 
   const card = (bike: IndexedBike, index: number, isRanked: boolean) => (
@@ -264,7 +277,7 @@ export default function Explorer({
   let results: ReactNode;
   if (hasFailed)
     results = (
-      <div className="empty">
+      <div className="empty" role="alert">
         <h2>
           No se ha podido cargar el{' '}
           {failed === 'catalog' ? 'catálogo' : 'buscador'}
@@ -375,13 +388,17 @@ export default function Explorer({
       data-live={Boolean(catalog) || undefined}
     >
       <aside aria-label="Filtros">
+        <a className="skip" href="#motos">
+          Saltar a las motos
+        </a>
         {isWide && (
           <FilterPanel filters={filters} facets={facets} onChange={filter} />
         )}
       </aside>
-      <div className="found">
+      <div className="found" id="motos" tabIndex={-1}>
         <div className="toolbar">
-          <p role="status">
+          {/* Con el panel de filtros abierto, solo se anuncia lo que lleva escrito `aria-live`. */}
+          <p role="status" aria-live="polite" tabIndex={-1} ref={count}>
             {total === undefined ? (
               !hasFailed && 'Buscando…'
             ) : (
@@ -471,6 +488,15 @@ export default function Explorer({
             ))}
           </fieldset>
         </div>
+        {Boolean(total) &&
+          weights === POPULAR &&
+          !query &&
+          order === 'mejores' && (
+            <p className="ranking">
+              Las recientes cuentan más y primero va una generación de cada
+              modelo.
+            </p>
+          )}
         <ActiveFilters
           query={query}
           active={active}
@@ -520,7 +546,9 @@ export default function Explorer({
             </p>
             {failed === 'catalog' && total > list.length ? (
               <>
-                <p>No se ha podido cargar el resto. Comprueba la conexión.</p>
+                <p role="alert">
+                  No se ha podido cargar el resto. Comprueba la conexión.
+                </p>
                 <button type="button" className="btn" onClick={load}>
                   Reintentar
                 </button>

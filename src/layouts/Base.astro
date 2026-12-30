@@ -170,7 +170,7 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
       <a href={`${base}comparar/`} aria-current={currentIn('comparar')}><Scale size={22} aria-hidden="true" /><b class="count" data-parked-count aria-hidden="true"></b>Comparar</a>
       <button type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" />Menú</button>
       <div id="menu" popover class="drawer">
-        <button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Cerrar el menú"><X size={22} aria-hidden="true" /></button>
+        <button type="button" popovertarget="menu" popovertargetaction="hide" autofocus aria-label="Cerrar el menú"><X size={22} aria-hidden="true" /></button>
         <ul class="main">
           <li><a href={`${base}marcas/`}>Marcas <small>{brands.length}</small></a></li>
           <li><a href={`${base}estadisticas/`}><ChartNoAxesColumn size={22} aria-hidden="true" />Estadísticas</a></li>
@@ -207,13 +207,25 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         closeCredits((target as Element).closest('.credit')),
       );
       document.addEventListener('keydown', ({ key }) => {
-        if (key === 'Escape') closeCredits();
+        if (key !== 'Escape') return;
+        // El enlace a la licencia se oculta, y el foco vuelve a la «i» que lo ha abierto.
+        document.activeElement?.closest('.credit[open]')?.querySelector('summary')?.focus();
+        closeCredits();
       });
       // Un enlace a otra parte de la misma página no cierra el menú por sí solo.
       for (const menu of document.querySelectorAll<HTMLElement>('[popover]'))
         menu.addEventListener('click', ({ target }) => {
           if ((target as Element).closest('a')) menu.hidePopover();
         });
+      // Al salir con el tabulador, el menú abierto taparía el foco. El botón que lo abre ya lo cierra.
+      document.addEventListener('focusin', ({ target }) => {
+        const menu = document.querySelector<HTMLElement>(':is(.panel, .drawer):popover-open');
+        const to = target as HTMLButtonElement;
+        if (menu && !menu.contains(to) && to.popoverTargetElement !== menu) menu.hidePopover();
+      });
+      document.querySelector('#buscador')?.addEventListener('toggle', (event) => {
+        if ((event as ToggleEvent).newState === 'open') field?.focus();
+      });
     </script>
   </body>
 </html>

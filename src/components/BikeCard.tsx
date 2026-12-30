@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cardFigures, type FigureSpec } from '~/bike/figures';
-import { fullName, yearRange } from '~/catalog/names';
+import { yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import BikeShot from './BikeShot';
 import CompareButton from './CompareButton';
@@ -44,7 +44,7 @@ export default function BikeCard({
           <span>{bike.brand}</span> {bike.model}
         </a>
       </h3>
-      {action ?? <CompareButton bike={bike} name={fullName(bike)} />}
+      {action ?? <CompareButton bike={bike} />}
       <Credit bike={bike} />
       <p className="years">{yearRange(bike)}</p>
       <dl className="figures">

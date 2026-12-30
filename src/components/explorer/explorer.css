@@ -42,6 +42,10 @@
 
   .found {
     min-width: 0;
+
+    &:focus-visible {
+      outline: none;
+    }
   }
 
   /* Filtros */
@@ -238,7 +242,8 @@
     @media (max-width: 63.99rem) and (min-height: 30.01rem) {
       position: sticky;
       top: var(--masthead);
-      z-index: 1;
+      /* Por encima de una tarjeta con el crédito abierto. */
+      z-index: 3;
       margin: 0 calc(var(--gutter) * -1) 0.75rem;
       padding: 0.5rem var(--gutter);
       border-bottom: 1px solid var(--color-border);
@@ -488,7 +493,8 @@
     }
   }
 
-  .unknown {
+  .unknown,
+  .ranking {
     margin-bottom: 1.25rem;
     color: var(--color-muted-foreground);
     font-size: 0.9375rem;
@@ -552,7 +558,7 @@
   }
 
   /* La página se compiló sin los filtros de la dirección. Hasta aplicarlos no se enseña otra cosa. */
-  [data-pending] :is(.explorer .results, .toolbar p, .more) {
+  [data-pending] :is(.explorer .results, .toolbar p, .ranking, .more) {
     visibility: hidden;
   }
 
@@ -718,6 +724,23 @@
       background: none;
     }
   }
+
+  /* Con colores forzados desaparecen los fondos, y con ellos lo que está elegido. */
+  @media (forced-colors: active) {
+    .views :checked + span {
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+
+    .range .track {
+      background: CanvasText;
+    }
+
+    .range .filled {
+      background: Highlight;
+    }
+  }
 }
 
 /*
@@ -817,6 +840,13 @@
 
     &:active {
       scale: 0.8;
+    }
+
+    /* La sombra de la pieza original no se distingue sobre blanco ni con colores forzados. */
+    &:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 2px;
+      box-shadow: none;
     }
   }
 }

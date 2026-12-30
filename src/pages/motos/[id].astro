@@ -137,7 +137,7 @@ const price = formatSpec('priceEur', bike.specs);
           }
           {licence && <div><dt>Carnet</dt><dd>{licence}</dd></div>}
         </dl>
-        <CompareButton bike={indexedBike} {name} isWide />
+        <CompareButton bike={indexedBike} isWide />
       </div>
     </div>
 
@@ -355,6 +355,14 @@ const price = formatSpec('priceEur', bike.specs);
       &:active {
         scale: 0.95;
       }
+    }
+  }
+
+  @media (forced-colors: active) {
+    .versions [aria-current] {
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
     }
   }
 

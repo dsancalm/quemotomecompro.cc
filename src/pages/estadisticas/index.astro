@@ -272,6 +272,8 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
   .scroller {
     position: relative;
     overflow-x: auto;
+    /* La casilla enfocada no queda detrás de la columna de los pesos. */
+    scroll-padding-left: 8rem;
   }
 
   .heat {
@@ -291,6 +293,14 @@ const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
 
     thead th {
       padding-inline: 0.75rem;
+    }
+
+    /* Al desplazar la tabla, los pesos no se mueven. */
+    tr > :first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: var(--color-background);
     }
 
     td {

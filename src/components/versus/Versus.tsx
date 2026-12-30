@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { fullName } from '~/catalog/names';
+import { datedName } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import BikeCard from '~/components/BikeCard';
 import { type Comparison, compare } from '~/search/compare';
@@ -62,7 +62,7 @@ export default function Versus({ result, baseUrl, picker, onRemove }: Props) {
               <button
                 type="button"
                 className="compare"
-                aria-label={`Quitar ${fullName(bike)}`}
+                aria-label={`Quitar ${datedName(bike)}`}
                 onClick={() => onRemove(bike)}
               >
                 <X aria-hidden="true" />

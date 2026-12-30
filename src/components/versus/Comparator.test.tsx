@@ -84,9 +84,63 @@ it('se añade una moto por su nombre y se quita con su botón', async () => {
   fireEvent.click(option as HTMLElement);
   await vi.waitFor(async () => expect(await compared()).toHaveLength(2));
   expect(new URLSearchParams(location.search).getAll('id')).toHaveLength(2);
-  fireEvent.click(screen.getByRole('button', { name: 'Quitar Honda CB650R' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Quitar Honda CB650R/ }));
   await vi.waitFor(async () =>
     expect(await compared()).toEqual(['Kawasaki Z900']),
+  );
+});
+
+// Los controles se dibujan de nuevo con cada moto. Sin esto, quien usa el teclado volvería al principio
+// de la página después de cada una.
+it('al añadir o quitar motos, el foco pasa al siguiente control', async () => {
+  const pick = async (name: string) => {
+    const field = screen.getByRole('combobox');
+    fireEvent.focus(field);
+    fireEvent.change(field, { target: { value: name } });
+    fireEvent.keyDown(field, { key: 'ArrowDown' });
+    const [option] = await screen.findAllByRole('option');
+    fireEvent.click(option as HTMLElement);
+  };
+  const remove = () => {
+    const [button] = screen.getAllByRole('button', { name: /^Quitar/ });
+    fireEvent.click(button as HTMLElement);
+  };
+  const isOnRemove = () =>
+    vi.waitFor(() =>
+      expect(document.activeElement?.getAttribute('aria-label')).toMatch(
+        /^Quitar/,
+      ),
+    );
+  const isOnField = () =>
+    vi.waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('combobox')),
+    );
+  const ids = testBikes.slice(0, 3).map(({ id }) => `id=${id}`);
+  open(`?${ids.join('&')}`);
+  await compared();
+  expect(document.activeElement).toBe(document.body);
+
+  await pick('a');
+  await vi.waitFor(async () => expect(await compared()).toHaveLength(4));
+  await isOnRemove();
+  for (const left of [3, 2, 1]) {
+    remove();
+    await vi.waitFor(async () => expect(await compared()).toHaveLength(left));
+    await isOnRemove();
+  }
+  remove();
+  await screen.findByText('Las dudas de siempre');
+  await isOnField();
+  await pick('z900');
+  await compared();
+  await isOnField();
+});
+
+it('con una sola moto, el lector de pantalla dice cuál y qué falta', async () => {
+  open(`?id=${CB650R}`);
+  await compared();
+  expect(screen.getByRole('status').textContent).toBe(
+    'CB650R elegida. Añade otra para comparar',
   );
 });
 
@@ -101,7 +155,7 @@ it('sin ninguna moto propone comparativas, y al quitar la última también', asy
   open(`?id=${CB650R}`);
   await compared();
   expect(screen.queryByText('Las dudas de siempre')).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Quitar Honda CB650R' }));
+  fireEvent.click(screen.getByRole('button', { name: /^Quitar Honda CB650R/ }));
   expect(await screen.findByText('Las dudas de siempre')).toBeTruthy();
   expect(document.title).toBe('Comparador de motos');
 });
@@ -114,6 +168,7 @@ it('si el catálogo no carga, se puede reintentar', async () => {
       .mockResolvedValueOnce(new Response(null, { status: 503 }))
       .mockResolvedValue(Response.json(toColumns(testBikes))),
   );
-  fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }));
+  expect((await screen.findByRole('alert')).textContent).toContain('catálogo');
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
   expect(await compared()).toEqual(['Honda CB650R']);
 });
