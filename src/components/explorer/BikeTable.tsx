@@ -35,10 +35,14 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
   // En el móvil, la columna que ordena la tabla puede quedar fuera.
   // biome-ignore lint/correctness/useExhaustiveDependencies: cambia de columna con el orden.
   useEffect(() => {
-    const active = box.current?.querySelector<HTMLElement>('[aria-sort]');
-    if (box.current && active)
-      box.current.scrollLeft =
-        active.offsetLeft - (box.current.clientWidth - active.offsetWidth) / 2;
+    const { current } = box;
+    const active = current?.querySelector<HTMLElement>('[aria-sort]');
+    const names = current?.querySelector<HTMLElement>('tbody th');
+    // Se centra en el hueco que deja la columna fija. Debajo de ella, 2458 cc se leía como 458.
+    if (current && active && names)
+      current.scrollLeft =
+        active.offsetLeft -
+        (current.clientWidth + names.offsetWidth - active.offsetWidth) / 2;
   }, [order]);
   return (
     <section

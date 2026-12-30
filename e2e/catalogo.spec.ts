@@ -535,3 +535,32 @@ test('con la página muy ampliada, los filtros se pueden usar', async ({
   await panel.getByRole('button', { name: /^Ver \d+/ }).click();
   await expect(panel).toBeHidden();
 });
+
+// La cabecera dejaba de ser fija, y el navegador llevaba la página al principio.
+test('al girar el móvil, la página no vuelve arriba', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./catalogo/');
+  await ready(page);
+  await page.evaluate(() => scrollTo(0, 2000));
+  await page.waitForFunction(() => scrollY > 1900);
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator('.masthead')).not.toBeInViewport();
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1500);
+});
+
+// Debajo de la columna fija de los nombres, 2458 cc se leía como 458.
+test('en la tabla, la columna que ordena se ve entera', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./catalogo/?vista=tabla&orden=cilindrada');
+  await ready(page);
+  const edges = () =>
+    page.evaluate(() => {
+      const names = document.querySelector('.listing tbody th');
+      const active = document.querySelector('.listing [aria-sort]');
+      return (
+        (active?.getBoundingClientRect().left ?? 0) -
+        (names?.getBoundingClientRect().right ?? 0)
+      );
+    });
+  await expect.poll(edges).toBeGreaterThanOrEqual(0);
+});

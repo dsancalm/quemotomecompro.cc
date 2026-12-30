@@ -322,7 +322,11 @@
         th {
           position: static;
           padding-right: 0.5rem;
-          font-size: 0.875rem;
+          font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+        }
+
+        small {
+          display: block;
         }
       }
 
@@ -340,11 +344,21 @@
       .value {
         font-size: 1rem;
       }
+    }
 
-      /* Partido en una sola columna, su barra quedaba más baja que las de al lado. */
+    /* Partido en una sola columna, su barra quedaba más baja que las de al lado. */
+    @media (max-width: 63.99rem) {
       .aside {
         display: block;
         white-space: nowrap;
+      }
+    }
+
+    /* En un móvil apaisado, la cabecera de la web no se queda fija. */
+    @media (max-height: 30rem) {
+      thead,
+      thead :is(th, td) {
+        top: 0;
       }
     }
   }

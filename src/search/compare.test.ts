@@ -1235,6 +1235,16 @@ describe('comparar', () => {
         2010,
       )[1],
     ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
+    // La tabla marca los empates, y con «solo es la mejor en…» se contradecían.
+    const nearly = [light, strong, { ...neither, weightKg: 181 }];
+    expect(
+      verdictsOf(
+        nearly.map((specs, i) => ({ ...specs, priceEur: prices[i] })),
+        2010,
+      )[1],
+    ).toBe(
+      'La Prueba 3 es la mejor en el precio de tarifa y se acerca a la mejor en el peso en orden de marcha.',
+    );
   });
 
   // Sin esto, el veredicto callaba que las dos BMW dan más potencia y no nombraba ninguna.

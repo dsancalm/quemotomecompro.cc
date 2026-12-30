@@ -651,6 +651,15 @@
       1.25rem 100% no-repeat scroll;
 
     /* Caben todas las columnas. Sin desplazamiento propio, los títulos se quedan debajo de la cabecera. */
+    @media (max-width: 79.99rem) {
+      thead th:first-child {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: var(--color-background);
+      }
+    }
+
     @media (min-width: 80rem) {
       overflow-x: visible;
 

@@ -499,10 +499,33 @@
     transform-origin: 0 0;
   }
 
-  /* Sin JavaScript no se puede buscar ni añadir motos para comparar. */
+  /* Sin JavaScript no se puede buscar, filtrar ni añadir motos para comparar. */
   @media (scripting: none) {
-    .compare {
+    .compare,
+    .order,
+    .views,
+    .open-filters,
+    .chips .clear,
+    .chips svg,
+    .start .waiting {
       display: none;
+    }
+
+    .chips button {
+      pointer-events: none;
+    }
+  }
+
+  /* Los fondos desaparecen, y los botones parecían texto suelto. */
+  @media (forced-colors: active) {
+    .btn,
+    .compare,
+    .chips button:not(.clear) {
+      border: 1px solid;
+    }
+
+    .tray {
+      border-top: 1px solid;
     }
   }
 }
@@ -614,8 +637,23 @@
     color: var(--color-foreground) !important;
   }
 
+  /* Los títulos de la tabla son botones, y las once columnas no caben en una hoja. */
+  .listing thead button {
+    /* biome-ignore lint/complexity/noImportantStyles: la regla que oculta los botones lo lleva. */
+    display: flex !important;
+  }
+
+  .listing table {
+    zoom: 0.75;
+  }
+
   .card,
   tr {
     break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
   }
 }

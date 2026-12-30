@@ -283,15 +283,16 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
     else {
-      const winsIn = (tie?: number) =>
-        joinList(
-          METRICS.filter((metric) =>
-            winners(metric, bikes, tie).includes(index),
-          ).map((metric) => metric.name),
-        );
+      const namesOf = (isIn: (metric: Metric) => boolean) =>
+        joinList(METRICS.filter(isIn).map(({ name }) => name));
+      const isFirst = (metric: Metric) =>
+        winners(metric, bikes, 0).includes(index);
       // Puede ser la mejor en un dato que no decide, como el precio de una que ya no se vende.
-      const best = winsIn(0);
-      const near = best ? '' : winsIn();
+      const best = namesOf(isFirst);
+      // La tabla también marca los empates, y con «solo es la mejor en…» se contradecían.
+      const near = namesOf(
+        (metric) => winners(metric, bikes).includes(index) && !isFirst(metric),
+      );
       const key = `${best}|${near}`;
       const alike = others.get(key)?.owners ?? [];
       others.set(key, { best, near, owners: [...alike, name] });
@@ -309,11 +310,14 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
     ...[...others.values()].map(({ best, near, owners }) => {
       const isMany = owners.length > 1;
       const are = isMany ? 'son las mejores' : 'es la mejor';
-      const verdict = best
-        ? `solo ${are} en ${best}`
-        : near
-          ? `se acerca${isMany ? 'n' : ''} a la mejor en ${near}`
-          : `no ${are} en ninguno de los datos que se conocen de todas`;
+      const verdict =
+        [
+          best && `${near ? '' : 'solo '}${are} en ${best}`,
+          near && `se acerca${isMany ? 'n' : ''} a la mejor en ${near}`,
+        ]
+          .filter(Boolean)
+          .join(' y ') ||
+        `no ${are} en ninguno de los datos que se conocen de todas`;
       return `${capitalize(joinList(owners))} ${verdict}.`;
     }),
   ];

@@ -17,9 +17,14 @@
     background: var(--color-background);
     view-transition-name: masthead;
 
-    /* En un móvil apaisado, la barra inferior ya basta. */
+    /* En un móvil apaisado, la barra inferior ya basta. Con `static`, al girarlo la página volvía arriba. */
     @media (max-height: 30rem) {
-      position: static;
+      top: calc(-1 * var(--masthead) - 1px);
+
+      /* Quien llega con el teclado tiene que verla. */
+      &:has(:focus-visible) {
+        top: 0;
+      }
     }
   }
 
@@ -63,6 +68,11 @@
 
     @media (min-width: 64rem) {
       display: flex;
+    }
+
+    /* Ocupan todo el alto de la cabecera, y el contorno se salía por arriba. */
+    > :is(a, button):focus-visible {
+      outline-offset: -3px;
     }
 
     > :is(a, button) {

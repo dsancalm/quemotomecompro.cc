@@ -38,7 +38,7 @@ const stops = dialStops(indexed);
       ))
     }
   </div>
-  <div class="control" hidden>
+  <div class="control">
     {/* El mando ya dice la potencia y la moto. */}
     <label for="power">Potencia <output for="power" aria-live="off">{stops[START]?.label}</output></label>
     <input type="range" id="power" min="0" max={stops.length - 1} value={START} autocomplete="off">
@@ -49,10 +49,8 @@ const stops = dialStops(indexed);
   const dial = document.querySelector<HTMLElement>('.dial');
   const input = dial?.querySelector<HTMLInputElement>('input');
   const output = dial?.querySelector('output');
-  const control = dial?.querySelector<HTMLElement>('.control');
   const stops = [...(dial?.querySelectorAll<HTMLElement>('.stop') ?? [])];
-  if (input && output && control) {
-    control.hidden = false;
+  if (input && output) {
     let current = input.valueAsNumber;
     const paint = () => {
       input.style.setProperty('--at', `${(input.valueAsNumber / (stops.length - 1)) * 100}%`);
@@ -210,6 +208,10 @@ const stops = dialStops(indexed);
   }
 
   .control {
+    @media (scripting: none) {
+      display: none;
+    }
+
     label {
       display: flex;
       align-items: baseline;
