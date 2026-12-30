@@ -270,9 +270,13 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
         !(metric.spec === 'priceEur' && !bikes.every(isOnSale)) &&
         winners(metric, bikes).includes(index),
     );
-    // Un motivo que comparte con otra solo se da si no gana en ninguno ella sola.
+    // Un motivo que comparte con otra solo se da si no gana en ninguno ella sola, y con su cifra tiene
+    // que ser la primera: con 1 kg más que la otra no se elige por el peso.
     const own = won.filter((metric) => winners(metric, bikes).length === 1);
-    const reasons = (own.length ? own : won).map(({ reason }) => reason);
+    const first = won.filter((metric) =>
+      winners(metric, bikes, 0).includes(index),
+    );
+    const reasons = (own.length ? own : first).map(({ reason }) => reason);
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
     else {
@@ -295,8 +299,9 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
         ]
       : []),
     ...[...others].map(([best, owners]) => {
-      const are = owners.length > 1 ? 'son las mejores' : 'es la mejor';
-      return `${capitalize(joinList(owners))} ${best ? `solo ${are} en ${best}` : `no ${are} en ninguno de los datos que se conocen de todas`}.`;
+      const isMany = owners.length > 1;
+      const are = isMany ? 'son las mejores' : 'es la mejor';
+      return `${capitalize(joinList(owners))} ${best ? `solo destaca${isMany ? 'n' : ''} en ${best}` : `no ${are} en ninguno de los datos que se conocen de todas`}.`;
     }),
   ];
 }

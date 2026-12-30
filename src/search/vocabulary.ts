@@ -237,7 +237,7 @@ export const RULES: Rule[] = [
     [calm],
   ],
   [
-    '\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b(?! *(?:minima|maxima|superior|inferior|mayor|menor|entre|de|desde|hasta|mas|menos|\\|))|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b|\\bmas (?:motor|chicha|caballos|cv|fuerza|empuje|nervio|garra|brio|punch|gas|alegria|prestaciones|brut[ao]|burr[ao]|caner[ao])\\b|\\b(?:ande|responda) mas\\b',
+    '(?<!\\bcarg[a-z]* (?:muy |mas )?)\\b(?:muy |mas )?(?:potentes?|rapid[ao]s?|veloz|veloces)\\b|\\b(?:mucha|buena|bastante|con|tenga|quiero|busco) (?:potencia|velocidad(?: punta)?)\\b(?! *(?:minima|maxima|superior|inferior|mayor|menor|entre|de|desde|hasta|mas|menos|\\|))|\\bcorra mucho\\b|\\bque (?:corra|empuje)\\b|\\bmas (?:motor|chicha|caballos|cv|fuerza|empuje|nervio|garra|brio|punch|gas|alegria|prestaciones|brut[ao]|burr[ao]|caner[ao])\\b|\\b(?:ande|responda) mas\\b',
     [prefer('powerKw', 150, 10, 'Potente')],
   ],
   [
@@ -499,6 +499,7 @@ export const UNSUPPORTED: [string, string][] = [
     'el equipamiento',
   ],
   ['\\babs\\b', 'el ABS'],
+  ['\\bcarg[a-z]* (?:muy |mas )?rapid[ao]s?\\b', 'el tiempo de carga'],
   [
     '\\bsegunda mano\\b|\\busad[ao]s?\\b|\\bocasion\\b',
     'el precio de segunda mano',

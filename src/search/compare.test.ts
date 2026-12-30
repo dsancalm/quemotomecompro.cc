@@ -1234,10 +1234,23 @@ describe('comparar', () => {
         })),
         2010,
       )[1],
-    ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
+    ).toBe('La Prueba 3 solo destaca en el precio de tarifa.');
   });
 
   // Sin esto, el veredicto callaba que las dos BMW dan más potencia y no nombraba ninguna.
+  // La NMAX se elegía por el peso con 131 kg, y la PCX, justo debajo en la tabla, pesa 130.
+  it('no elige por un dato a la que tiene una cifra peor que otra', () => {
+    const verdict = verdictsOf([
+      { powerKw: 9, weightKg: 131 },
+      { powerKw: 9, weightKg: 130 },
+      { powerKw: 11, weightKg: 162 },
+    ]);
+    expect(verdict).toEqual([
+      'Elige la Prueba 2 si buscas menos peso; la Prueba 3 si buscas más potencia.',
+      'La Prueba 1 solo destaca en el peso en orden de marcha.',
+    ]);
+  });
+
   it('dos que empatan en cabeza se recomiendan las dos por esa ventaja', () => {
     const verdictOf = (...specs: IndexedBike['specs'][]) =>
       verdictsOf(specs)[0];

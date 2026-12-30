@@ -5,8 +5,11 @@ import { joinList, normalize } from './text';
 
 /** Palabras de `vocabulary.ts` que también se corrigen. */
 const KEYWORDS =
-  `asiento autonomia bajo barata barato carretera ciudad consumo custom deportiva electrica
-  electrico enduro ligera naked pasajero potente scooter`.split(/\s+/);
+  `asiento autonomia autovia bajo barata barato caballos carretera cilindrada cilindros ciudad consumo
+  custom deportiva electrica electrico empezar enduro facil kilos ligera naked noventa nueva pasajero
+  potente principiante principiantes scooter trabajo trail viajar viaje`.split(
+    /\s+/,
+  );
 
 /**
  * Matriculaciones mínimas para corregir hacia una palabra. Sin este mínimo, "tanto" se convertiría
@@ -18,9 +21,12 @@ const WELL_KNOWN = 2000;
 const bySound = (word: string) =>
   word
     .replaceAll('qu', 'k')
+    .replaceAll('ll', 'y')
     .replaceAll('y', 'i')
     .replaceAll('z', 's')
     .replaceAll('v', 'b')
+    // Al principio de la palabra se mantiene, para no confundir las que empiezan por «c» y por «s».
+    .replace(/\Bc(?=[ei])/g, 's')
     .replace(/(.)\1/g, '$1');
 
 /** Dos letras intercambiadas: "yahama", "cuidad". */

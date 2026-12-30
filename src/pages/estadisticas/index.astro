@@ -181,7 +181,7 @@ const records = RECORDS.map((record) => {
 
   <section class="wrap chapter">
     <h2>Los récords de las que se venden hoy</h2>
-    <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más.</p>
+    <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más, sin contar las de tres ruedas.</p>
     <ul class="cards records">
       {
         records.map(({ title, bike, ties, value, unit, key }) => (

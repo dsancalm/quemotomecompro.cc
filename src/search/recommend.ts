@@ -300,7 +300,9 @@ export function recommend(
           distinct.filter(({ distance }) => !distance),
         ),
         ...(isSummed
-          ? ['Las matriculaciones suman todas las generaciones de cada modelo.']
+          ? [
+              'Las matriculaciones suman las de España y Países Bajos y todas las generaciones de cada modelo.',
+            ]
           : []),
       ],
     ),

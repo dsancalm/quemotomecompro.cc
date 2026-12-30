@@ -12,6 +12,18 @@ describe('erratas', () => {
     ['kawaski', 'Marca: Kawasaki', '«kawaski» como «kawasaki»'],
     ['las yamahas', 'Marca: Yamaha', '«yamahas» como «yamaha»'],
     ['moto para la cuidad', 'Ciudad', '«cuidad» como «ciudad»'],
+    [
+      'naked de 70 cavallos',
+      'Potencia: de 63 a 77 CV',
+      '«cavallos» como «caballos»',
+    ],
+    // Sin corregirlo, los 200 se tomaban por centímetros cúbicos.
+    [
+      'moto de menos de 200 quilos',
+      'Peso: hasta 200 kg',
+      '«quilos» como «kilos»',
+    ],
+    ['trayl', 'Tipo: trail', '«trayl» como «trail»'],
     ['consumo mui vajo', 'Consumo muy bajo', '«vajo» como «bajo»'],
   ])('entiende «%s» y dice cómo lo ha leído', (query, criterion, read) => {
     const { criteria, summary } = recommend(query);

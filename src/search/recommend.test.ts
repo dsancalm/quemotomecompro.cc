@@ -654,6 +654,9 @@ describe('recomendar', () => {
     expect(recommend('naked con abs').summary.join(' ')).toContain(
       'El catálogo no permite valorar el ABS, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
     );
+    const charging = recommend('naked que cargue muy rápido');
+    expect(charging.summary.join(' ')).toContain('valorar el tiempo de carga');
+    expect(charging.criteria).not.toContain('Potente');
     // La frase debe ser correcta también con un dato en plural o en femenino.
     expect(recommend('custom que no vibre').summary.join(' ')).toContain(
       'El catálogo no permite valorar las vibraciones, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
