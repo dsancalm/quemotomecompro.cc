@@ -19,6 +19,11 @@ test('aparta dos motos de sitios distintos y las compara', async ({ page }) => {
 });
 
 test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
+  // La lista se abre sin estilos que bloquee la política de contenido.
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
   await page.goto('./comparar/');
   for (const [name, model] of [
     ['mt07', 'MT-07'],
@@ -35,6 +40,7 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
     );
   }
   await expect(page.getByRole('combobox')).toHaveCount(0);
+  expect(errors).toEqual([]);
   await expect(page.locator('.verdict')).toBeVisible();
   expect(await violations(page)).toEqual([]);
   await page.goBack();

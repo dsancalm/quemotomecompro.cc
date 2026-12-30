@@ -66,6 +66,8 @@ export default function RangeFilter({
   return (
     <div className="range">
       <Slider.Root
+        // Si se cierra el panel durante la pausa, el cambio se aplica igualmente.
+        onBlur={() => keyed && commit(keyed)}
         value={drag}
         onValueChange={(value) => setDrag(value as number[])}
         onValueCommitted={(value, { reason }) =>

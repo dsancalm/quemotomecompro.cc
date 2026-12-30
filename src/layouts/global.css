@@ -336,11 +336,6 @@
         }
       }
     }
-
-    .btn-quiet {
-      border-color: var(--color-night-muted);
-      color: #ffffff;
-    }
   }
 
   .skip {

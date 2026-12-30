@@ -23,6 +23,10 @@ const ids = (catalog: IndexedBike[], filters: Filters) =>
   select(catalog, filters).bikes.map(({ id }) => id);
 const read = (search: string) => readFilters(new URLSearchParams(search));
 
+it('descarta lo que no es un filtro, aunque sea un nombre propio de los objetos', () => {
+  expect(read('constructor=1&valueOf=5-6&toString=1&nada=2')).toEqual({});
+});
+
 describe('seleccionar motos', () => {
   const catalog = [
     bike('naked-73', { category: 'naked', specs: { powerKw: 54 } }),

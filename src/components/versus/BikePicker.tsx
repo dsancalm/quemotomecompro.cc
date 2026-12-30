@@ -83,7 +83,6 @@ export default function BikePicker({ label, baseUrl, catalog, onPick }: Props) {
         <Search size={18} aria-hidden="true" />
         <AutocompleteInput
           id={id}
-          size="lg"
           placeholder="Marca y modelo"
           autoComplete="off"
         />

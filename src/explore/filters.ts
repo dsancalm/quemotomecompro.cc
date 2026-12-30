@@ -189,8 +189,8 @@ export type Filters = Partial<
  */
 export type Order = 'mejores' | RangeKey;
 
-const isRange = (key: string): key is RangeKey => key in RANGES;
-const isChoice = (key: string): key is ChoiceKey => key in CHOICES;
+const isRange = (key: string): key is RangeKey => Object.hasOwn(RANGES, key);
+const isChoice = (key: string): key is ChoiceKey => Object.hasOwn(CHOICES, key);
 
 /** Indica si la moto cumple el filtro. Devuelve `undefined` si le falta el dato. */
 function meets(

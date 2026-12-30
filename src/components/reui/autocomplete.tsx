@@ -1,41 +1,22 @@
 'use client';
 
 import { Autocomplete as AutocompletePrimitive } from '@base-ui/react/autocomplete';
-import { cva, type VariantProps } from 'class-variance-authority';
-
 import { cn } from 'cn';
-import { ScrollArea } from '~/components/ui/scroll-area';
-
-const inputVariants = cva(
-  'outline-none flex w-full text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [[readonly]]:bg-muted/80 [[readonly]]:cursor-not-allowed border border-input focus-visible:border-ring aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg bg-transparent dark:bg-input/30 text-sm transition-colors focus-visible:ring-ring/50 focus-visible:ring-3 aria-invalid:ring-3',
-  {
-    variants: {
-      size: {
-        sm: 'h-7 px-2',
-        default: 'h-8 px-2.5',
-        lg: 'h-9 px-2.5',
-      },
-    },
-    defaultVariants: {
-      size: 'default',
-    },
-  },
-);
 
 const Autocomplete = AutocompletePrimitive.Root;
 
 function AutocompleteInput({
   className,
-  size = 'default',
   ...props
-}: Omit<AutocompletePrimitive.Input.Props, 'size'> &
-  VariantProps<typeof inputVariants>) {
+}: AutocompletePrimitive.Input.Props) {
   return (
     <div className="relative w-full">
       <AutocompletePrimitive.Input
         data-slot="autocomplete-input"
-        data-size={size}
-        className={cn(inputVariants({ size }), className)}
+        className={cn(
+          'outline-none flex h-8 w-full px-2.5 text-foreground placeholder:text-muted-foreground border border-input focus-visible:border-ring rounded-lg bg-transparent text-sm transition-colors focus-visible:ring-ring/50 focus-visible:ring-3',
+          className,
+        )}
         {...props}
       />
     </div>
@@ -63,33 +44,17 @@ function AutocompletePositioner({
 
 function AutocompleteList({
   className,
-  scrollAreaClassName,
   ...props
-}: AutocompletePrimitive.List.Props & {
-  scrollAreaClassName?: string;
-  scrollFade?: boolean;
-  scrollbarGutter?: boolean;
-}) {
-  // Out of the layout while the list renders nothing. Base UI's scroll area
-  // skips measuring 0px tall content, so a list that overflowed and then
-  // filtered to empty kept its old thumb, hanging below the popup. Keyed on
-  // :empty, not data-empty, which a list without `items` always carries.
+}: AutocompletePrimitive.List.Props) {
   return (
-    <ScrollArea
+    <AutocompletePrimitive.List
+      data-slot="autocomplete-list"
       className={cn(
-        'size-full min-h-0 has-[[data-slot=autocomplete-list]:empty]:hidden **:data-[slot=scroll-area-viewport]:h-full **:data-[slot=scroll-area-viewport]:overscroll-contain',
-        scrollAreaClassName,
+        'min-h-0 overflow-y-auto overscroll-contain not-empty:px-1 not-empty:py-1 not-empty:scroll-py-1',
+        className,
       )}
-    >
-      <AutocompletePrimitive.List
-        data-slot="autocomplete-list"
-        className={cn(
-          'not-empty:px-1 not-empty:py-1 not-empty:scroll-py-1 in-data-has-overflow-y:me-3',
-          className,
-        )}
-        {...props}
-      />
-    </ScrollArea>
+      {...props}
+    />
   );
 }
 
