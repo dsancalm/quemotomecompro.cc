@@ -76,8 +76,13 @@ test('muestra solo las filas en las que se diferencian', async ({ page }) => {
   const rows = page.locator('.facts tbody tr:visible');
   await expect(rows.first()).toBeVisible();
   const all = await rows.count();
-  await page.getByLabel('Mostrar solo las diferencias').check();
+  const box = page.getByRole('checkbox', {
+    name: 'Mostrar solo las diferencias',
+  });
+  await box.check();
   expect(await rows.count()).toBeLessThan(all);
+  await box.uncheck();
+  expect(await rows.count()).toBe(all);
 });
 
 test('con la página muy ampliada, la barra de comparar no la tapa', async ({

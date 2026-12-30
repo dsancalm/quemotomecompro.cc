@@ -108,6 +108,12 @@
         rotate: 180deg;
       }
     }
+
+    /* Con un menú abierto, la raya solo señala ese menú. */
+    &:has(:popover-open)
+      > [aria-current]:not(:hover, :has(+ :popover-open))::after {
+      transform: scaleX(0);
+    }
   }
 
   @media (forced-colors: active) {

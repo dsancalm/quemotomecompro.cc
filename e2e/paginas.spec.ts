@@ -311,6 +311,22 @@ test('en un portátil se ve una moto entera al abrir el catálogo', async ({
   });
 });
 
+// Por debajo del pliegue, el mando no se descubre y la portada parece una foto fija.
+test('en un portátil bajo, el mando de la portada se ve entero', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'En el móvil, el mando está debajo de la foto.');
+  for (const [width, height] of [
+    [1280, 720],
+    [1366, 650],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./');
+    await expect(page.locator('.dial .control')).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('en una tableta apaisada, el nombre de la web se lee entero', async ({
   page,
 }) => {

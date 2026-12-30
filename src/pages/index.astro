@@ -44,7 +44,7 @@ const pictured = types.flatMap((one) => {
       <p>Cuéntalo con tus palabras o filtra entre {formatNumber(indexed.length)} motos de {brands.length} marcas.</p>
       <search><form action={`${base}catalogo/`}>
         <label for="query" class="sr-only">Describe la moto que buscas</label>
-        <input id="query" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Para ciudad, que gaste poco">
+        <input id="query" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked para el A2">
         <button type="submit" class="btn"><Search size={20} aria-hidden="true" /> Buscar</button>
       </form></search>
       <ul class="examples" aria-label="Ejemplos">
@@ -74,7 +74,7 @@ const pictured = types.flatMap((one) => {
   <section class="wrap section">
     <div class="heading">
       <h2>Listas ya hechas</h2>
-      <a href={`${base}listas/`} class="link">Ver las {LISTS.length} listas</a>
+      <a href={`${base}listas/`} class="go">Ver las {LISTS.length} listas <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
     <FeaturedLists />
   </section>
@@ -85,10 +85,10 @@ const pictured = types.flatMap((one) => {
   <section class="wrap section">
     <div class="heading">
       <h2>Por marca</h2>
-      <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
+      <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
-    <ul class="jump brands">
-      {brands.slice(0, BRANDS_SHOWN).map(({ name, slug }) => <li><a href={`${base}marcas/${slug}/`}>{name}</a></li>)}
+    <ul class="brands">
+      {brands.slice(0, BRANDS_SHOWN).map(({ name, slug, count }) => <li><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></li>)}
     </ul>
   </section>
 
@@ -112,7 +112,7 @@ const pictured = types.flatMap((one) => {
     align-self: center;
 
     h1 {
-      font-size: clamp(2.375rem, 1.2rem + 4.4vw, 5rem);
+      font-size: clamp(2.375rem, 1.2rem + 4.1vw, 5rem);
       line-height: 0.98;
     }
 
@@ -120,6 +120,7 @@ const pictured = types.flatMap((one) => {
       max-width: 32rem;
       margin-top: 1rem;
       font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      text-wrap: balance;
     }
 
     form {
@@ -172,7 +173,7 @@ const pictured = types.flatMap((one) => {
   }
 
   .section {
-    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    padding-top: var(--section);
   }
 
   .heading {
@@ -180,13 +181,8 @@ const pictured = types.flatMap((one) => {
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.25rem 2rem;
+    gap: 0.25rem 0.5rem;
     margin-bottom: 1.5rem;
-
-    .link {
-      padding-block: 0.625rem;
-      font-weight: 700;
-    }
   }
 
   .types {
@@ -201,6 +197,52 @@ const pictured = types.flatMap((one) => {
 
     h3 {
       margin-top: 0.5rem;
+    }
+  }
+
+  /* La misma lista que en `/marcas/`, por filas para que las primeras sean las que tienen más fichas. */
+  .brands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (min-width: 75rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    li {
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    a {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block: 0.625rem;
+      transition:
+        color 0.2s,
+        translate 0.3s var(--ease-out);
+
+      &:active {
+        color: var(--color-primary);
+        translate: 0.25rem;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-primary);
+          translate: 0.25rem;
+        }
+      }
+    }
+
+    small {
+      color: var(--color-muted-foreground);
     }
   }
 

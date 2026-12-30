@@ -1,4 +1,5 @@
 ---
+import { ArrowRight } from 'lucide-react';
 import { indexed } from '~/catalog';
 import { brandSlug, fullName } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
@@ -181,7 +182,7 @@ const records = RECORDS.map((record) => {
             <h3><a href={`${base}motos/${bike.id}/`}><span>{title}</span> {fullName(bike)}</a></h3>
             <Credit {bike} />
             {ties > 0 && <p class="years">Empata con {ties === 1 ? 'otra' : `otras ${ties}`}</p>}
-            <p class="years"><a href={`${base}catalogo/?${writeFilters(TODAY)}&orden=${key}`} class="link">Ver el catálogo por {rangeOf(key).label.toLowerCase()}</a></p>
+            <a href={`${base}catalogo/?${writeFilters(TODAY)}&orden=${key}`} class="go">Ver por {key} <ArrowRight size={18} aria-hidden="true" /></a>
           </li>
         ))
       }
@@ -191,7 +192,7 @@ const records = RECORDS.map((record) => {
 
 <style>
   .chapter {
-    padding-block: clamp(2.5rem, 6vw, 5rem);
+    margin-top: var(--section);
 
     > h2,
     .wrap > h2 {
@@ -200,7 +201,12 @@ const records = RECORDS.map((record) => {
   }
 
   .page-head + .chapter {
+    margin-top: 0;
     padding-top: 1.5rem;
+  }
+
+  .chapter.on-night {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
   }
 
   .intro {
@@ -382,7 +388,7 @@ const records = RECORDS.map((record) => {
       color: #ffffff;
     }
     [data-level="5"] {
-      background: #0c3fae;
+      background: var(--color-primary-strong);
       color: #ffffff;
     }
   }
@@ -417,7 +423,7 @@ const records = RECORDS.map((record) => {
     }
 
     path {
-      fill: #6f9df5;
+      fill: var(--color-ring);
       transition: fill 0.2s;
     }
   }
@@ -446,11 +452,6 @@ const records = RECORDS.map((record) => {
       > :first-child {
         grid-column: 1 / -1;
       }
-    }
-
-    .link {
-      display: inline-block;
-      padding-block: 0.625rem;
     }
 
     .figure {

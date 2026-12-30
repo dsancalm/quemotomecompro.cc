@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
+import { Checkbox } from '~/components/ui/checkbox';
 import type { Comparison } from '~/search/compare';
 
 // En el móvil, la tabla se presenta como una rejilla y Safari deja de anunciarla como tabla. Los
@@ -18,8 +19,9 @@ export default function ComparisonTable({
       <div className="heading">
         <h2>Todos los datos</h2>
         {bikes.length > 1 && (
+          // biome-ignore lint/a11y/noLabelWithoutControl: la casilla está dentro.
           <label className="switch">
-            <input type="checkbox" />
+            <Checkbox />
             Mostrar solo las diferencias
           </label>
         )}

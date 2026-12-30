@@ -20,6 +20,8 @@
   --color-accent-foreground: var(--color-foreground);
   --color-popover: var(--color-background);
   --color-popover-foreground: var(--color-foreground);
+  /* Barras de un gráfico que no son la que se señala. */
+  --color-bar: #aeb7c0;
   --color-destructive: #c42121;
   --color-ring: var(--color-primary);
   /* Bandas oscuras: la barra de comparar, las cifras de la portada y el pie. */
@@ -54,6 +56,8 @@
       env(safe-area-inset-left),
       env(safe-area-inset-right)
     );
+    /* Separación entre las secciones de una página. */
+    --section: clamp(3.5rem, 7vw, 6.5rem);
     --masthead: 4rem;
     /* Altura del menú inferior de móviles y tabletas, y de la barra de comparar. */
     --dock: calc(3.75rem + env(safe-area-inset-bottom));
@@ -244,7 +248,7 @@
     }
   }
 
-  /* Enlace que lleva a una lista de motos. */
+  /* Enlace que lleva a ver más. */
   .go {
     display: flex;
     align-items: center;
@@ -486,6 +490,39 @@
   @media (scripting: none) {
     .compare {
       display: none;
+    }
+  }
+}
+
+/* Las casillas de shadcn/ui, con el aspecto del resto de la web. */
+@layer utilities {
+  label:active [data-slot="checkbox"] {
+    scale: 0.8;
+  }
+
+  [data-slot="checkbox"] {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0;
+    transition:
+      background-color 0.2s,
+      scale 0.3s var(--ease-spring);
+
+    /* La marca se dibuja al elegir la opción. Las que ya lo estaban no se mueven. */
+    path {
+      stroke-dasharray: 23;
+      transition: stroke-dashoffset 0.25s var(--ease-out);
+    }
+
+    [data-starting-style] path {
+      stroke-dashoffset: 23;
+    }
+
+    /* La sombra de la pieza original no se distingue sobre blanco ni con colores forzados. */
+    &:focus-visible {
+      outline: 3px solid var(--color-ring);
+      outline-offset: 2px;
+      box-shadow: none;
     }
   }
 }

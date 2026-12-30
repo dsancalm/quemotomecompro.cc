@@ -72,23 +72,27 @@ export default function Versus({ result, baseUrl, picker, onRemove }: Props) {
         ))}
         {picker && <li className="space">{picker}</li>}
       </ol>
-      {bikes.length > 1 && (
-        <div className="judgement">
+      {(verdict || prose) && bikes.length > 1 && (
+        <div className="judgement on-night">
           {/* El carácter invisible evita que «MT-07» se divida por el guion. */}
           {verdict && (
             <p key={verdict} className="verdict">
               {verdict.replaceAll('-', '-\u2060')}
             </p>
           )}
-          {notices.map((notice) => (
-            <p key={notice}>{notice}</p>
-          ))}
           {prose && (
             <details>
               <summary>Leer el resumen con todas las cifras</summary>
               <p>{prose}</p>
             </details>
           )}
+        </div>
+      )}
+      {bikes.length > 1 && notices.length > 0 && (
+        <div className="notices">
+          {notices.map((notice) => (
+            <p key={notice}>{notice}</p>
+          ))}
         </div>
       )}
       <ComparisonTable bikes={bikes} rows={rows} />

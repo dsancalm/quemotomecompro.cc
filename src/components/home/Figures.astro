@@ -13,9 +13,9 @@ const seats = spreadBy(indexed, 'tipo', 'asiento');
 const thirst = spreadBy(indexed, 'tipo', 'consumo');
 const weights = spreadBy(indexed, 'tipo', 'peso');
 const facts = [
-  { value: thirst.find(({ value }) => value === 'scooter')?.middle, unit: 'l/100 km', text: 'La mitad de las scooters gasta esto o menos.', path: 'catalogo/?tipo=scooter&orden=consumo' },
-  { value: weights.find(({ value }) => value === 'touring')?.middle, unit: 'kg', text: 'La mitad de las touring pesa esto o más.', path: 'catalogo/?tipo=touring' },
-  { value: seats.find(({ value }) => value === 'custom')?.middle, unit: 'mm', text: 'La mitad de las custom tiene el asiento a esta altura o más bajo.', path: 'catalogo/?tipo=custom&orden=asiento' },
+  { value: thirst.find(({ value }) => value === 'scooter')?.middle, unit: 'l/100 km', type: 'Scooter', text: 'La mitad gasta esto o menos', path: 'catalogo/?tipo=scooter&orden=consumo' },
+  { value: weights.find(({ value }) => value === 'touring')?.middle, unit: 'kg', type: 'Touring', text: 'La mitad pesa esto o más', path: 'catalogo/?tipo=touring' },
+  { value: seats.find(({ value }) => value === 'custom')?.middle, unit: 'mm', type: 'Custom', text: 'La mitad tiene el asiento a esta altura o más bajo', path: 'catalogo/?tipo=custom&orden=asiento' },
 ];
 ---
 
@@ -27,13 +27,13 @@ const facts = [
       <svg viewBox={`0 0 ${power.length} 40`} preserveAspectRatio="none" aria-hidden="true">
         {bars.map((bar) => <path d={bar} />)}
       </svg>
-      <p class="ends" aria-hidden="true"><span>{power[0]?.year}</span> <span>{power[last]?.year}</span></p>
+      <p class="ends" aria-hidden="true"><span>{power[0]?.year}: {formatNumber(power[0]?.value ?? 0)} CV</span> <span>{power[last]?.year}: {formatNumber(power[last]?.value ?? 0)} CV</span></p>
       <a href={`${base}estadisticas/`} class="btn">Ver las estadísticas <ArrowRight size={18} aria-hidden="true" /></a>
     </div>
     <ul>
       {
-        facts.map(({ value, unit, text, path }) => (
-          <li><a href={base + path}><b>{formatNumber(value ?? 0)} <small>{unit}</small></b>{text}</a></li>
+        facts.map(({ value, unit, type, text, path }) => (
+          <li><a href={base + path}><b>{type}</b> <span>{text}</span> <strong>{formatNumber(value ?? 0)} <small>{unit}</small></strong></a></li>
         ))
       }
     </ul>
@@ -42,7 +42,7 @@ const facts = [
 
 <style>
   .figures-band {
-    margin-top: clamp(3.5rem, 7vw, 6.5rem);
+    margin-top: var(--section);
     padding-block: clamp(2.5rem, 6vw, 5rem);
 
     .wrap {
@@ -76,7 +76,7 @@ const facts = [
   }
 
   .power > svg path {
-    stroke: #6f9df5;
+    stroke: var(--color-ring);
     stroke-width: 0.72;
   }
 
@@ -84,39 +84,55 @@ const facts = [
     align-self: center;
   }
 
-  li a {
-    display: block;
-    padding-block: 1.125rem;
+  li + li {
     border-top: 1px solid var(--color-night-raised);
-    color: var(--color-night-muted);
-    transition:
-      color 0.2s,
-      padding 0.35s var(--ease-out);
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 1.5rem;
+    padding-block: 1.125rem;
+    transition: translate 0.3s var(--ease-out);
+
+    &:active {
+      translate: 0.25rem;
+    }
 
     @media (hover: hover) {
       &:hover {
-        padding-left: 0.5rem;
-        color: #ffffff;
+        translate: 0.25rem;
+
+        span {
+          color: #ffffff;
+        }
       }
     }
   }
 
-  li:first-child a {
-    border: 0;
+  b {
+    font-size: 1.125rem;
   }
 
-  b {
-    display: block;
-    color: #ffffff;
-    font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem);
-    font-stretch: 118%;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+  span {
+    grid-row: 2;
+    color: var(--color-night-muted);
+    transition: color 0.2s;
+  }
+
+  strong {
+    grid-row: span 2;
+    font-size: 1.75rem;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
 
   small {
-    font-size: 0.45em;
+    font-size: 0.9375rem;
     font-weight: 400;
+    font-stretch: 100%;
     letter-spacing: 0;
   }
 </style>

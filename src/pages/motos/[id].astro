@@ -450,7 +450,7 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .standings {
-    margin-top: clamp(2.5rem, 5vw, 4rem);
+    margin-top: var(--section);
     padding-block: clamp(2rem, 4vw, 3.5rem);
     background: var(--color-muted);
   }
@@ -458,7 +458,9 @@ const price = formatSpec('priceEur', bike.specs);
   .papers {
     columns: 3 21rem;
     column-gap: clamp(2rem, 4vw, 4rem);
-    padding-top: clamp(2.5rem, 5vw, 4rem);
+    /* El hueco que deja debajo el último apartado no se suma al de la sección siguiente. */
+    margin-bottom: -3rem;
+    padding-top: var(--section);
 
     section {
       padding-bottom: 3rem;
@@ -505,7 +507,7 @@ const price = formatSpec('priceEur', bike.specs);
   }
 
   .rivals {
-    padding-top: clamp(3.5rem, 7vw, 6rem);
+    padding-top: var(--section);
 
     .cards {
       grid-template-columns: repeat(2, minmax(0, 1fr));
