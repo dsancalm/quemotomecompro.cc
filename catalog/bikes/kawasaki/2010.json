@@ -275,7 +275,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 113,
-   "priceEur": 5599
+   "priceEur": 6055
   },
   "registrations": 1183,
   "photo": {
@@ -421,10 +421,10 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1370,
    "tankL": 14,
-   "co2GKm": 100,
-   "consumptionL100Km": 4.3,
-   "topSpeedKmh": 188,
-   "priceEur": 6599
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 183,
+   "priceEur": 7449
   },
   "registrations": 1132,
   "photo": {
@@ -477,7 +477,7 @@
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 193,
-   "priceEur": 8499
+   "priceEur": 8599
   },
   "registrations": 6171,
   "photo": {
@@ -527,7 +527,6 @@
    "cylinders": 4,
    "engineLayout": "inline",
    "cooling": "liquid",
-   "powerKw": 147.2,
    "weightKg": 238,
    "seatHeightMm": 826,
    "wheelbaseMm": 1460,
@@ -535,7 +534,7 @@
    "co2GKm": 198,
    "consumptionL100Km": 8.6,
    "topSpeedKmh": 299,
-   "priceEur": 30500
+   "priceEur": 28000
   },
   "registrations": 50,
   "photo": {
@@ -582,10 +581,10 @@
    "weightKg": 260,
    "seatHeightMm": 835,
    "wheelbaseMm": 1480,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
+   "co2GKm": 128,
+   "consumptionL100Km": 5.6,
    "topSpeedKmh": 299,
-   "priceEur": 24399
+   "priceEur": 31992
   },
   "registrations": 399,
   "photo": {
@@ -693,7 +692,7 @@
    "co2GKm": 146,
    "consumptionL100Km": 6.3,
    "topSpeedKmh": 298,
-   "priceEur": 21599
+   "priceEur": 23349
   },
   "registrations": 1062,
   "photo": {
@@ -749,10 +748,10 @@
    "powerKw": 147.1,
    "weightKg": 206,
    "wheelbaseMm": 1440,
-   "co2GKm": 162,
-   "consumptionL100Km": 7,
+   "co2GKm": 143,
+   "consumptionL100Km": 6.2,
    "topSpeedKmh": 298,
-   "priceEur": 22599
+   "priceEur": 32599
   },
   "registrations": 75,
   "photo": {
@@ -933,7 +932,7 @@
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 217,
-   "priceEur": 16599
+   "priceEur": 18099
   },
   "registrations": 3410,
   "photo": {
@@ -995,8 +994,8 @@
    "wheelbaseMm": 1415,
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
-   "topSpeedKmh": 185,
-   "priceEur": 8449
+   "topSpeedKmh": 186,
+   "priceEur": 8849
   },
   "registrations": 10693,
   "photo": {
@@ -1055,7 +1054,7 @@
    "co2GKm": 103,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 155,
-   "priceEur": 6299
+   "priceEur": 6399
   },
   "registrations": 648,
   "photo": {
@@ -1255,7 +1254,7 @@
    "co2GKm": 104,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 176,
-   "priceEur": 8849
+   "priceEur": 9499
   },
   "registrations": 8640,
   "sources": [
@@ -1332,7 +1331,7 @@
    "tankL": 14,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 170,
+   "topSpeedKmh": 166,
    "priceEur": 9999
   },
   "registrations": 869,
@@ -1455,7 +1454,7 @@
    "wheelbaseMm": 1440,
    "co2GKm": 159,
    "consumptionL100Km": 6.9,
-   "topSpeedKmh": 245,
+   "topSpeedKmh": 249,
    "priceEur": 14699
   },
   "registrations": 2270,
@@ -1510,7 +1509,7 @@
    "co2GKm": 61,
    "consumptionL100Km": 2.6,
    "topSpeedKmh": 113,
-   "priceEur": 4999
+   "priceEur": 5499
   },
   "registrations": 2705,
   "photo": {
@@ -1650,10 +1649,10 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1370,
    "tankL": 14,
-   "co2GKm": 100,
-   "consumptionL100Km": 4.3,
-   "topSpeedKmh": 181,
-   "priceEur": 5898
+   "co2GKm": 91,
+   "consumptionL100Km": 3.9,
+   "topSpeedKmh": 175,
+   "priceEur": 6649
   },
   "registrations": 2328,
   "photo": {
@@ -1717,7 +1716,7 @@
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 191,
-   "priceEur": 7799
+   "priceEur": 7999
   },
   "registrations": 13825,
   "photo": {
@@ -1914,7 +1913,7 @@
   "brand": "Kawasaki",
   "model": "Z900",
   "yearFrom": 2017,
-  "yearTo": 2026,
+  "yearTo": 2024,
   "category": "naked",
   "fuel": "gasoline",
   "specs": {
@@ -1926,15 +1925,14 @@
    "powerKw": 92.2,
    "torqueNm": 98.6,
    "weightKg": 212,
-   "seatHeightMm": 795,
    "wheelbaseMm": 1455,
    "tankL": 17,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
+   "co2GKm": 137,
+   "consumptionL100Km": 5.9,
    "topSpeedKmh": 240,
-   "priceEur": 10599
+   "priceEur": 10899
   },
-  "registrations": 30483,
+  "registrations": 24696,
   "photo": {
    "file": "kawasaki-z900.webp",
    "author": "THEJECUTIVO",
@@ -1988,10 +1986,10 @@
    "seatHeightMm": 815,
    "wheelbaseMm": 1470,
    "tankL": 17,
-   "co2GKm": 124,
-   "consumptionL100Km": 5.4,
-   "topSpeedKmh": 230,
-   "priceEur": 13499
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 232,
+   "priceEur": 15749
   },
   "registrations": 1616,
   "photo": {

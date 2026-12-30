@@ -74,7 +74,7 @@
    "powerKw": 10.8,
    "weightKg": 160,
    "wheelbaseMm": 1373,
-   "co2GKm": 46,
+   "co2GKm": 47,
    "consumptionL100Km": 2
   },
   "registrations": 603,
@@ -344,8 +344,8 @@
    "weightKg": 160,
    "seatHeightMm": 748,
    "wheelbaseMm": 1390,
-   "co2GKm": 58,
-   "consumptionL100Km": 2.5,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "topSpeedKmh": 99,
    "priceEur": 4704
   },
@@ -739,7 +739,7 @@
    "weightKg": 195,
    "seatHeightMm": 750,
    "wheelbaseMm": 1430,
-   "co2GKm": 90,
+   "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
   "registrations": 323,
@@ -770,8 +770,8 @@
    "weightKg": 196,
    "seatHeightMm": 795,
    "wheelbaseMm": 1420,
-   "co2GKm": 85,
-   "consumptionL100Km": 3.7
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
   },
   "registrations": 450,
   "sources": [
@@ -800,7 +800,7 @@
    "powerKw": 29,
    "weightKg": 188,
    "wheelbaseMm": 1430,
-   "co2GKm": 90,
+   "co2GKm": 89,
    "consumptionL100Km": 3.9
   },
   "registrations": 61,

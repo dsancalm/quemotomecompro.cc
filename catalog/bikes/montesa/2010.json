@@ -12,8 +12,8 @@
    "cylinders": 1,
    "weightKg": 87,
    "wheelbaseMm": 1335,
-   "co2GKm": 64,
-   "consumptionL100Km": 2.8,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
    "topSpeedKmh": 80,
    "priceEur": 8241
   },
@@ -103,8 +103,8 @@
    "weightKg": 80,
    "seatHeightMm": 650,
    "wheelbaseMm": 1320,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9,
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
    "topSpeedKmh": 80,
    "priceEur": 7213
   },

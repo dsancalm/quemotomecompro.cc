@@ -73,7 +73,8 @@ export function dropRowTypos(row: Observation): Observation {
     delete clean.wheelbaseMm;
   // El carnet A1 limita las motos de 125 a 11 kW. El valor 15 corresponde a los caballos.
   if (is125 && year >= 2013 && (row.powerKw ?? 0) > 11.5) delete clean.powerKw;
-  if (hasUnreliablePrice(row)) delete clean.priceEur;
+  if (hasUnreliablePrice(row) || (row.priceEur ?? 0) < cc * MIN_EUR_PER_CC)
+    delete clean.priceEur;
   if (row.electric) {
     // La masa homologada no incluye las baterías y la potencia es la continua.
     delete clean.weightKg;

@@ -28,6 +28,16 @@ const CHANGE: Partial<Record<Measure, number>> = {
   wheelbaseMm: 0.02,
 };
 
+/**
+ * Rediseños que cambian la altura del asiento, un dato que los registros no anotan. La Z900 pasó de
+ * 820 a 830 mm: https://global.kawasaki.com/news_241031-2e.pdf. La Tracer 9 GT, de 820 a 845:
+ * https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09ATRDX/Factsheets/2025-MT09ATRDX_en.pdf
+ */
+export const RESTYLED: Record<string, number> = {
+  'Kawasaki Z900': 2025,
+  'Yamaha Tracer 9 GT': 2025,
+};
+
 /** Si dos cilindradas difieren menos de este valor, se trata de la misma moto o de su evolución. */
 const SAME_ENGINE = 0.08;
 const RESIDUAL = 0.02;
@@ -63,6 +73,45 @@ const measuresOf = (rows: Observation[]): Generation['measures'] => {
   );
   return { ...(displacementCc && { displacementCc }), ...summarize(rows) };
 };
+
+/** Medidas que cambian con el año, por la subida de las tarifas o por una norma nueva. */
+const DATED = ['priceEur', 'co2GKm', 'topSpeedKmh'] as const;
+/**
+ * La Niken se vendía a 17.298 € en 2021, pero de sus dos últimos años solo constan siete unidades,
+ * y cuatro figuran mucho más baratas.
+ */
+const LATEST = { years: 2, units: 10 };
+const SAME_SPEED = 0.02;
+
+/**
+ * Una moto pasa años a la venta con la misma ficha técnica, pero su precio y su CO2 son los de los
+ * dos últimos años en que constan. Si suman pocas unidades, se añaden años anteriores.
+ */
+const latestOf = (rows: Observation[]): Generation['measures'] =>
+  Object.assign(
+    {},
+    ...DATED.map((name) => {
+      const known = rows.filter((row) => row[name]);
+      const since = (year: number) => known.filter((row) => row.year >= year);
+      const years = [...new Set(known.map(({ year }) => year))].sort(
+        (a, b) => b - a,
+      );
+      const first = years.find(
+        (year, i) =>
+          i + 1 >= LATEST.years && totalUnits(since(year)) >= LATEST.units,
+      );
+      const value = summarize(first ? since(first) : [])[name];
+      // La velocidad no sube con los años como el precio. Si los dos últimos no coinciden, uno de
+      // ellos es una errata.
+      const isErratic =
+        name === 'topSpeedKmh' &&
+        years.slice(0, LATEST.years).some((year) => {
+          const own = summarize(known.filter((row) => row.year === year));
+          return differs(own[name] ?? 0, value ?? 0, SAME_SPEED);
+        });
+      return value && !isErratic && { [name]: value };
+    }),
+  );
 
 /**
  * Separa los motores distintos que se vendieron con el mismo nombre, como una scooter de 125 y otra
@@ -148,10 +197,12 @@ function isNewModel(
   current: Year[],
   next: Year[],
   category: Bike['category'],
+  restyledIn?: number,
 ): boolean {
   const [year] = next;
   const last = current.at(-1);
   if (!year || !last) return false;
+  if (year.year === restyledIn) return true;
   if (year.year - last.year > MAX_GAP) return true;
   if (totalUnits(year.rows) < RELIABLE_UNITS) return false;
   const all = current.map(({ rows }) => rows);
@@ -180,13 +231,14 @@ function isNewModel(
 export function toGenerations(
   rows: Row[],
   category?: Bike['category'],
+  restyledIn?: number,
 ): Generation[] {
   return splitByEngine(rows).flatMap((engine) => {
     const years = commonYears(engine);
     const segments: Year[][] = [];
     years.forEach((year, i) => {
       const current = segments.at(-1);
-      if (!current || isNewModel(current, years.slice(i), category))
+      if (!current || isNewModel(current, years.slice(i), category, restyledIn))
         segments.push([year]);
       else current.push(year);
     });
@@ -213,7 +265,7 @@ export function toGenerations(
         yearTo: segment.at(-1)?.year ?? 0,
         units: totalUnits(rows),
         electric: rows.some(({ electric }) => electric),
-        measures: measuresOf(rows),
+        measures: { ...measuresOf(rows), ...latestOf(rows) },
       };
     });
   });

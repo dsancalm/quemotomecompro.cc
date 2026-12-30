@@ -136,4 +136,56 @@ describe('toGenerations', () => {
     );
     expect(toGenerations(bigger, 'enduro')).toHaveLength(2);
   });
+
+  // La MT-07 costaba 6600 € en 2014 y 8898 en 2026, y su ficha enseñaba 7599.
+  it('enseña el precio, el CO2 y la velocidad de los dos últimos años en que constan', () => {
+    const rows = [2014, 2015, 2016, 2017].map((year) =>
+      row(year, { priceEur: 6600, co2GKm: 139, topSpeedKmh: 195 }),
+    );
+    const recent = { priceEur: 8898, co2GKm: 117, topSpeedKmh: 210 };
+    const [bike] = toGenerations([
+      ...rows,
+      row(2018, recent),
+      row(2019, { ...recent, units: 100 }),
+      // La DGT, que trae los datos más nuevos, no publica ni el precio ni la velocidad.
+      row(2020, { co2GKm: 117 }),
+    ]);
+    expect(bike?.measures).toMatchObject(recent);
+  });
+
+  // De la Road King, que cuesta 28.850 €, constan al final dos a 13.830.
+  it('no toma por precio actual el de unas pocas motos sueltas', () => {
+    const [bike] = toGenerations([
+      row(2017, { priceEur: 27200 }),
+      row(2018, { units: 60, priceEur: 28850 }),
+      row(2019, { units: 40 }),
+      row(2019, { units: 1, priceEur: 13830 }),
+      row(2020, { units: 40 }),
+      row(2020, { units: 2, priceEur: 13830 }),
+    ]);
+    expect(bike?.measures.priceEur).toBe(28850);
+  });
+
+  // La ZX-6R de 1996 figura con 147 km/h, que son millas por hora, y la de 1999, con 240.
+  it('no toma por velocidad nueva la que solo consta en uno de los dos últimos años', () => {
+    const speedOf = (...speeds: number[]) =>
+      toGenerations(
+        speeds.map((topSpeedKmh, i) => row(2017 + i, { topSpeedKmh })),
+      )[0]?.measures.topSpeedKmh;
+    expect(speedOf(240, 240, 240, 233, 233)).toBe(233);
+    expect(speedOf(240, 240, 147, 240)).toBe(240);
+    expect(speedOf(240, 240, 240, 147, 200)).toBe(240);
+  });
+
+  // La Z900 de 2025 tiene el asiento más alto y ningún registro anota ese dato.
+  it('abre una generación en el año del rediseño que se indica a mano', () => {
+    const rows = [2023, 2024, 2025, 2026].map((year) => row(year));
+    const spans = toGenerations(rows, 'naked', 2025).map(
+      ({ yearFrom, yearTo }) => [yearFrom, yearTo],
+    );
+    expect(spans).toEqual([
+      [2023, 2024],
+      [2025, 2026],
+    ]);
+  });
 });

@@ -1079,8 +1079,8 @@
    "weightKg": 240,
    "seatHeightMm": 825,
    "wheelbaseMm": 1505,
-   "co2GKm": 118,
-   "consumptionL100Km": 5.1,
+   "co2GKm": 112,
+   "consumptionL100Km": 4.9,
    "topSpeedKmh": 190,
    "priceEur": 9299
   },
@@ -1331,7 +1331,7 @@
    "seatHeightMm": 720,
    "wheelbaseMm": 1440,
    "tankL": 14.7,
-   "co2GKm": 58,
+   "co2GKm": 57,
    "consumptionL100Km": 2.5,
    "topSpeedKmh": 99,
    "priceEur": 3799
@@ -1522,8 +1522,8 @@
    "weightKg": 142,
    "seatHeightMm": 780,
    "wheelbaseMm": 1360,
-   "co2GKm": 48,
-   "consumptionL100Km": 2.1
+   "co2GKm": 45,
+   "consumptionL100Km": 2
   },
   "registrations": 379,
   "sources": [

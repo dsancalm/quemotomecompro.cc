@@ -90,10 +90,10 @@
    "weightKg": 131,
    "seatHeightMm": 790,
    "wheelbaseMm": 1340,
-   "co2GKm": 68,
-   "consumptionL100Km": 3,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 85,
-   "priceEur": 2299
+   "priceEur": 2598
   },
   "registrations": 32163,
   "sources": [
@@ -155,7 +155,7 @@
    "weightKg": 131,
    "wheelbaseMm": 1340,
    "topSpeedKmh": 95,
-   "priceEur": 2499
+   "priceEur": 3699
   },
   "registrations": 161,
   "sources": [
@@ -184,7 +184,7 @@
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 160,
-   "priceEur": 9999
+   "priceEur": 10999
   },
   "registrations": 3478,
   "photo": {
@@ -439,7 +439,7 @@
    "weightKg": 107,
    "wheelbaseMm": 1300,
    "topSpeedKmh": 90,
-   "priceEur": 1799
+   "priceEur": 1899
   },
   "registrations": 18,
   "sources": [
@@ -527,7 +527,7 @@
    "weightKg": 121,
    "wheelbaseMm": 1325,
    "topSpeedKmh": 85,
-   "priceEur": 2199
+   "priceEur": 2240
   },
   "registrations": 1610,
   "photo": {
@@ -685,8 +685,8 @@
    "weightKg": 124,
    "seatHeightMm": 800,
    "wheelbaseMm": 1345,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 85,
    "priceEur": 2653
   },
@@ -831,8 +831,8 @@
    "weightKg": 130,
    "seatHeightMm": 800,
    "wheelbaseMm": 1390,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "topSpeedKmh": 90,
    "priceEur": 3300
   },
@@ -975,8 +975,8 @@
    "weightKg": 176,
    "seatHeightMm": 810,
    "wheelbaseMm": 1553,
-   "co2GKm": 76,
-   "consumptionL100Km": 3.3,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
    "topSpeedKmh": 99,
    "priceEur": 4599
   },
@@ -1047,10 +1047,10 @@
    "weightKg": 192,
    "seatHeightMm": 810,
    "wheelbaseMm": 1553,
-   "co2GKm": 90,
+   "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 130,
-   "priceEur": 5999
+   "priceEur": 6798
   },
   "registrations": 5147,
   "sources": [
@@ -1134,7 +1134,7 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 140,
-   "priceEur": 7999
+   "priceEur": 7998
   },
   "registrations": 2607,
   "sources": [

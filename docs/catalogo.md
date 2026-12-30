@@ -22,6 +22,7 @@ Esta actualización no añade fotos: los modelos nuevos salen sin ella hasta que
 - Lo publicado se conserva aunque una fuente deje de darlo. Para retirar lo que ya no sale se utiliza `node pipeline/build.ts --allow-removals`. También hace falta para que una marca añadida a `UNRELIABLE_PRICES`, en `pipeline/plausible.ts`, pierda los precios que ya tenía.
 - Cada moto mantiene su dirección, salvo que los datos nuevos la unan a otra generación. Las que cita la portada la mantienen siempre.
 - Para volver a pedir un mes o un año, se borra su fichero de `catalog/observations/`.
+- Una generación nueva se abre sola cuando cambian la cilindrada, la potencia, el peso o la distancia entre ejes. Si un rediseño solo cambia lo que los registros no anotan, como la altura del asiento, su año se escribe en `RESTYLED`, en `pipeline/generations.ts`.
 - Los nombres comerciales («WW125A» es la «PCX125») salen de las reglas de `pipeline/names/`. El comando `node pipeline/names/report.ts <marca>` muestra cuáles se reconocen y cuáles no.
 
 ## Fotos nuevas

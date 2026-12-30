@@ -63,6 +63,14 @@ describe('dropRowTypos', () => {
     },
   );
 
+  // La R 1150 R de 2004 figura a 1784 €, y ese año decidía el precio de la moto.
+  it('quita el precio que no puede ser el de una moto de esa cilindrada', () => {
+    const priceOf = (priceEur: number) =>
+      dropRowTypos(row({ displacementCc: 1130, priceEur })).priceEur;
+    expect(priceOf(1784)).toBeUndefined();
+    expect(priceOf(12596)).toBe(12596);
+  });
+
   it('no publica como kW los 15 CV de una 125 con límite A1', () => {
     const clean = dropRowTypos(row({ displacementCc: 125, powerKw: 15 }));
     expect(clean).not.toHaveProperty('powerKw');

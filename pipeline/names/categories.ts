@@ -226,6 +226,7 @@ const MODELS: Partial<Record<Category, string[]>> = {
   ],
   enduro: [
     'Aprilia ETX 6.35',
+    'Beta RS series',
     'Brixton TR 125 X',
     'Cake KALK&',
     'Gas Gas ENDURO',

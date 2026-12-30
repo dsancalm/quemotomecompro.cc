@@ -75,8 +75,8 @@
    "powerKw": 11,
    "weightKg": 150,
    "wheelbaseMm": 1386,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4
+   "co2GKm": 64,
+   "consumptionL100Km": 2.8
   },
   "registrations": 449,
   "sources": [
@@ -441,8 +441,8 @@
    "powerKw": 40,
    "weightKg": 187,
    "wheelbaseMm": 1510,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
+   "co2GKm": 92,
+   "consumptionL100Km": 4,
    "topSpeedKmh": 170,
    "priceEur": 8441
   },
