@@ -39,6 +39,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'ducati-monster-1000-2003': ['powerKw', 'topSpeedKmh'],
   // La mitad de las matriculaciones son S4R registradas como «MONSTER».
   'ducati-monster-1000-2005': ['powerKw'],
+  // En las demás 1200 con la misma potencia figuran 250 km/h, y en esta misma hasta 2014, 245.
+  'ducati-multistrada-1200-pikes-peak-2013': ['topSpeedKmh'],
   'ducati-multistrada-950-2016': ['cooling'],
   // En las demás Panigale R figuran 299 km/h.
   'ducati-panigale-r-2015': ['topSpeedKmh'],
@@ -176,7 +178,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Afecta a las dos TMAX 500, porque la correa llegó en 2012.
   'yamaha-tmax-500-2001': ['finalDrive'],
   'yamaha-tmax-500-2004': ['finalDrive'],
-  // Desde 2027, la moto heredaría estos datos de la ficha de Wikipedia de la Tracer 9 de 2021.
+  // Desde 2027, estas motos heredarían los datos de la ficha de Wikipedia de la Tracer de 2021.
+  'yamaha-tracer-7-2025': ['seatHeightMm'],
   'yamaha-tracer-9-gt-2025': ['seatHeightMm', 'tankL', 'torqueNm'],
   // El propio artículo indica que lleva correa.
   'yamaha-vity-125-2014': ['finalDrive'],

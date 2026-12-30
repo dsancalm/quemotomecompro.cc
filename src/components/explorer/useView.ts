@@ -142,6 +142,18 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
  * todavía no hay motos y la página es más corta.
  */
 export function useSavedHeight(list: unknown) {
+  // Con una conexión lenta, la lista puede llegar cuando ya se ha empezado a mirar otra parte.
+  useEffect(() => {
+    const forget = () => {
+      if (history.state?.scrollY)
+        history.replaceState({ ...history.state, scrollY: undefined }, '');
+    };
+    const moves = ['wheel', 'touchmove', 'keydown', 'mousedown'];
+    for (const move of moves) addEventListener(move, forget, { passive: true });
+    return () => {
+      for (const move of moves) removeEventListener(move, forget);
+    };
+  }, []);
   useEffect(() => {
     if (list && history.state?.scrollY) scrollTo(0, history.state.scrollY);
   }, [list]);

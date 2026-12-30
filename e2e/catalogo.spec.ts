@@ -135,6 +135,33 @@ test('al recargar se sigue donde se estaba', async ({ page }) => {
     .toBeLessThan(20);
 });
 
+// Con una conexión lenta, la lista llega cuando ya se está mirando otra parte de la página.
+test('al recargar, la lista no mueve a quien ya se ha movido', async ({
+  page,
+}) => {
+  await page.goto('./catalogo/');
+  await ready(page);
+  await page.evaluate(() => scrollTo(0, 3000));
+  let arrive = () => {};
+  const late = new Promise<void>((resolve) => {
+    arrive = resolve;
+  });
+  await page.route('**/indice.json*', async (route) => {
+    await late;
+    await route.continue();
+  });
+  await page.reload();
+  await page.locator('.explorer .card').first().waitFor();
+  await page.evaluate(() => {
+    dispatchEvent(new WheelEvent('wheel'));
+    scrollTo(0, 200);
+  });
+  arrive();
+  await ready(page);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => scrollY)).toBeLessThan(400);
+});
+
 // Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
 for (const [path, name, own] of [
   ['marcas/yamaha', 'Volver a los filtros de la marca', 'Quitar Yamaha'],

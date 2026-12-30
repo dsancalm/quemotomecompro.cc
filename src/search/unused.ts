@@ -161,17 +161,19 @@ export function explainUntold(
     if (!required || note || (!isVague && label.startsWith('Cilindrada: ')))
       return false;
     const [, licence] = /^Carnet A(\w)/.exec(label) ?? [];
-    if (licence) return !new RegExp(`\\ba-?${licence}\\b`, 'i').test(written);
+    if (licence)
+      return !new RegExp(`\\ba[- ]?${licence}\\b`, 'i').test(written);
     // "Que no sea «z900»" repite el nombre, y el consumo es siempre a los 100 km.
     const numbers =
       normalize(label.replace(/«.*?»|\/100/g, '')).match(
         /(?<![a-z\d.])\d+(?:\.\d+)?/g,
       ) ?? [];
-    // "De los 90" ya indica de 1990 a 1999.
-    const [decade] = /(?<=Años: \d\d)\d0(?=-)/.exec(label) ?? [];
-    return !(decade ? [decade] : numbers).every((number) =>
-      isNumberTold(number, written),
-    );
+    const isTold = (number: string) => isNumberTold(number, written);
+    // "De los 90" y "los 2000" ya indican la década entera.
+    const [, start = '', decade = ''] =
+      /Años: ((?:19|20)(\d0))-\d{3}9/.exec(label) ?? [];
+    const isDecadeTold = Boolean(start) && [start, decade].some(isTold);
+    return !isDecadeTold && !numbers.every(isTold);
   });
   const limits = joinList(untold.map(({ label }) => `«${label}»`));
   return untold.length
