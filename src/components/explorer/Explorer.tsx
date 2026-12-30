@@ -386,10 +386,7 @@ export default function Explorer({
             ))}
           </div>
         )}
-        {selection && selection.unknown > 0 && list && list.length > 0 && (
-          <p className="unknown">{describeUnknown(selection)}</p>
-        )}
-        {list &&
+        {!hasFailed &&
           EXPLAINED.map(
             ([key, pattern]) =>
               (applied[key] ||
@@ -403,6 +400,10 @@ export default function Explorer({
         <div className="results" data-stale={filters !== applied || undefined}>
           {results}
         </div>
+        {/* Se sabe al llegar el catálogo. Encima de la lista, la empujaría hacia abajo. */}
+        {selection && selection.unknown > 0 && list && list.length > 0 && (
+          <p className="unknown">{describeUnknown(selection)}</p>
+        )}
         {list && total !== undefined && total > BEST && (
           <div className="more">
             <p>

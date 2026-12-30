@@ -50,6 +50,7 @@ beforeEach(async () => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  localStorage.clear();
 });
 
 async function open(
@@ -94,7 +95,10 @@ it('enseña las 12 mejores numeradas y deja llegar hasta la última', async () =
   await ready(container);
   expect(total()).toBe('60 motos');
   expect(screen.getByText('Las 12 más matriculadas')).toBeTruthy();
-  expect(container.querySelectorAll('.place')).toHaveLength(12);
+  const places = [...container.querySelectorAll('.place')];
+  expect(places.map(({ textContent }) => textContent)).toEqual(
+    Array.from({ length: 12 }, (_, index) => `Puesto ${index + 1}`),
+  );
   expect(cards()).toHaveLength(48);
   fireEvent.click(screen.getByRole('button', { name: 'Ver más motos' }));
   expect(cards()).toHaveLength(60);
@@ -296,6 +300,31 @@ it('sin resultados, ofrece quitar el filtro que los devuelve', async () => {
   expect(total()).toBe('20 motos');
 });
 
+// Prometer que basta con quitar uno, sin decir cuál, deja sin salida.
+it('si no basta con quitar un filtro, no lo propone', async () => {
+  const container = await open('?velocidad=200-&precio=-100');
+  await ready(container);
+  expect(
+    screen.getByText(
+      'Prueba a quitar varios filtros o a escribirlo de otra forma.',
+    ),
+  ).toBeTruthy();
+  expect(container.querySelector('.empty ul')).toBeNull();
+});
+
+// Un enlace mal escrito dejaba la página sin lista ni filtros.
+it.each(['tipo=constructor', 'energia=toString', 'carnet=valueOf'])(
+  'con ?%s no sale ninguna moto, pero se puede quitar',
+  async (search) => {
+    const container = await open(`?${search}`);
+    await ready(container);
+    expect(total()).toBe('0 motos');
+    expect(container.textContent).not.toMatch(/NaN|native code/);
+    fireEvent.click(screen.getByRole('button', { name: /^Quitar «/ }));
+    expect(total()).toBe('60 motos');
+  },
+);
+
 it('la tabla ordena por el título que se pulsa', async () => {
   await ready(await open());
   fireEvent.click(screen.getByRole('radio', { name: 'Tabla' }));
@@ -326,6 +355,12 @@ it('una búsqueda escrita usa el buscador y se combina con los filtros', async (
   fireEvent.click(screen.getByRole('button', { name: 'Quitar «naked»' }));
   expect(location.search).toBe('?marca=Honda');
   expect(total()).toBe('30 motos');
+});
+
+it('una búsqueda empieza por la que mejor encaja, no por la más matriculada', async () => {
+  await ready(await open('?q=la mas potente'));
+  await screen.findByText(/^La que mejor encaja/);
+  expect(cards()[0]?.textContent).toBe('Honda Modelo 59');
 });
 
 it('una comparación escrita en el buscador lleva al comparador', async () => {
@@ -538,4 +573,53 @@ it('al volver de una ficha recupera las motos que se veían y su altura', async 
   await ready(container);
   expect(cards()).toHaveLength(60);
   await vi.waitFor(() => expect(scrollTo).toHaveBeenCalledWith(0, 900));
+});
+
+it('Atrás recupera la altura y las motos cargadas que había antes de filtrar', async () => {
+  await ready(await open());
+  fireEvent.click(screen.getByRole('button', { name: 'Ver más motos' }));
+  vi.stubGlobal('scrollY', 900);
+  const { length } = history;
+  fireEvent.click(screen.getByText('Naked'));
+  expect(history.length).toBe(length + 1);
+  expect(cards()).toHaveLength(20);
+  history.back();
+  await vi.waitFor(() => expect(scrollTo).toHaveBeenLastCalledWith(0, 900));
+  expect(cards()).toHaveLength(60);
+});
+
+// La lista nueva es más corta, y sin esto se vería su final o el pie de la página.
+it('al filtrar desde abajo se vuelve al principio de la lista', async () => {
+  const container = await open();
+  await ready(container);
+  const top = container.querySelector('.explorer') as HTMLElement;
+  const jump = vi.spyOn(top, 'scrollIntoView');
+  fireEvent.click(screen.getByText('Naked'));
+  // Con el principio a la vista, la página no se mueve.
+  expect(jump).not.toHaveBeenCalled();
+  vi.spyOn(top, 'getBoundingClientRect').mockReturnValue(
+    new DOMRect(0, -3000, 0, 0),
+  );
+  fireEvent.click(screen.getByText('Deportiva'));
+  expect(jump).toHaveBeenCalledTimes(1);
+});
+
+// Sin marcar, parecería que la moto no está apartada, y al pulsar se quitaría.
+it.each([
+  ['filtrar', () => screen.getByText('Naked')],
+  ['cargar más', () => screen.getByRole('button', { name: 'Ver más motos' })],
+  ['pasar a la tabla', () => screen.getByRole('radio', { name: 'Tabla' })],
+])('al %s, las motos apartadas siguen marcadas', async (_, control) => {
+  localStorage.setItem(
+    'garage',
+    JSON.stringify(['m0', 'm57'].map((id) => ({ id, name: id }))),
+  );
+  const container = await open();
+  await ready(container);
+  fireEvent.click(control());
+  const parked = container.querySelectorAll<HTMLElement>(
+    '[data-compare=m0], [data-compare=m57]',
+  );
+  expect(parked.length).toBeGreaterThan(0);
+  for (const { ariaPressed } of parked) expect(ariaPressed).toBe('true');
 });

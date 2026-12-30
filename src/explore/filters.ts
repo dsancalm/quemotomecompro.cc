@@ -1,4 +1,4 @@
-import type { Category, IndexedBike } from '~/catalog/schema';
+import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   CV_PER_KW,
@@ -13,7 +13,7 @@ const capitalize = (text: string) =>
 const named =
   (names: Record<string, string>) =>
   (value: string): string =>
-    names[value] ?? value;
+    Object.hasOwn(names, value) ? (names[value] as string) : value;
 
 interface Choice {
   label: string;
@@ -30,7 +30,7 @@ export const CHOICES = {
   tipo: {
     label: 'Tipo',
     of: ({ category }) => category,
-    name: (value) => capitalize(CATEGORY_NAMES[value as Category] ?? value),
+    name: (value) => capitalize(named(CATEGORY_NAMES)(value)),
   },
   marca: {
     label: 'Marca',
@@ -47,8 +47,7 @@ export const CHOICES = {
   energia: {
     label: 'Energía',
     of: ({ fuel }) => fuel,
-    name: (value) =>
-      capitalize(FUEL_NAMES[value as keyof typeof FUEL_NAMES] ?? value),
+    name: (value) => capitalize(named(FUEL_NAMES)(value)),
   },
   cilindros: {
     label: 'Cilindros',

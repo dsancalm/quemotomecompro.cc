@@ -14,22 +14,20 @@ interface Props {
 /** Sin resultados se ofrece quitar solo los filtros que devuelven alguna moto. */
 export default function NoMatches({ pool, filters, onFilter, onClear }: Props) {
   const asked = listActive(filters);
+  const options = asked
+    .map((one) => ({ ...one, count: select(pool, one.without).bikes.length }))
+    .filter(({ count }) => count);
+  let advice = 'Prueba a escribirlo de otra forma o usa los filtros.';
+  if (options.length) advice = 'Prueba a quitar uno de los filtros:';
+  else if (asked.length)
+    advice = 'Prueba a quitar varios filtros o a escribirlo de otra forma.';
   return (
     <div className="empty">
       <h2>Ninguna moto cumple todo</h2>
-      <p>
-        {asked.length
-          ? 'Prueba a quitar uno de los filtros:'
-          : 'Prueba a escribirlo de otra forma o usa los filtros.'}
-      </p>
-      <ul>
-        {asked
-          .map((one) => ({
-            ...one,
-            count: select(pool, one.without).bikes.length,
-          }))
-          .filter(({ count }) => count)
-          .map(({ key, text, without, count }) => (
+      <p>{advice}</p>
+      {options.length > 0 && (
+        <ul>
+          {options.map(({ key, text, without, count }) => (
             <li key={key + text}>
               <button
                 type="button"
@@ -40,7 +38,8 @@ export default function NoMatches({ pool, filters, onFilter, onClear }: Props) {
               </button>
             </li>
           ))}
-      </ul>
+        </ul>
+      )}
       <button type="button" className="link" onClick={onClear}>
         Quitarlo todo y ver el catálogo entero
       </button>

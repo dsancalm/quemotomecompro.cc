@@ -226,6 +226,28 @@ test('la autoría de cada foto se abre en su «i»', async ({ page }) => {
   await expect(card.getByText('Foto:')).toBeHidden();
 });
 
+// Se conocen al llegar el catálogo, y la lista bajaba cuando ya se estaba mirando.
+test('la explicación del precio y el dato que falta no empujan la lista', async ({
+  page,
+}) => {
+  let arrive = () => {};
+  const arrival = new Promise<void>((resolve) => {
+    arrive = resolve;
+  });
+  await page.route('**/indice.json*', async (route) => {
+    await arrival;
+    await route.continue();
+  });
+  await page.goto('./catalogo/?precio=-6000&asiento=-800');
+  const note = page.getByText(/Tarifa en Países Bajos/).last();
+  await expect(note).toBeVisible();
+  const topOf = async () => (await page.locator('.results').boundingBox())?.y;
+  const before = await topOf();
+  arrive();
+  await expect(page.getByText(/^A otras \d+ les falta/)).toBeAttached();
+  expect(await topOf()).toBe(before);
+});
+
 test('si el catálogo tarda, ya se ven las primeras motos', async ({ page }) => {
   await page.route('**/indice.json*', () => {});
   await page.goto('./listas/para-curvas/');
@@ -246,6 +268,36 @@ for (const path of ['./catalogo/?q=naked', './comparar/?q=z900 vs cb650r'])
     await page.unroute('**/answer.*.js');
     await page.getByRole('button', { name: 'Reintentar' }).click();
     await expect(page.locator('.card').first()).toBeVisible();
+  });
+
+// Con un corte de cobertura o un HTML guardado de una versión anterior, la espera no acababa nunca.
+for (const [path, file] of [
+  ['./catalogo/', 'Explorer'],
+  ['./catalogo/?tipo=naked', 'Explorer'],
+  ['./listas/para-viajar/?orden=peso', 'client'],
+  ['./comparar/', 'Comparator'],
+  ['./comparar/?q=z900 vs cb650r', 'Comparator'],
+] as const)
+  test(`si ${file} no se descarga, ${path} se puede reintentar`, async ({
+    page,
+  }) => {
+    await page.route(`**/${file}.*.js*`, (route) => route.abort());
+    await page.goto(path);
+    await expect(page.getByRole('alert')).toContainText(
+      'No se ha podido cargar la página.',
+    );
+    await expect(page.locator('html')).not.toHaveAttribute('data-pending');
+    // Sin filtrar, la lista no sería la que pide la dirección.
+    await expect(page.locator('.results, .comparator')).toHaveCount(
+      path.includes('?') ? 0 : 1,
+    );
+    expect(await violations(page)).toEqual([]);
+    await page.unroute(`**/${file}.*.js*`);
+    await page.getByRole('button', { name: 'Reintentar' }).click();
+    await expect(
+      page.locator('.explorer[data-live], .comparator [role=combobox]').first(),
+    ).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
   });
 
 test('si el catálogo falla, una búsqueda se puede reintentar', async ({

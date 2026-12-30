@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import {
+  choiceOf,
   describeLimits,
   describeUnknown,
   type Filters,
@@ -26,6 +27,13 @@ const read = (search: string) => readFilters(new URLSearchParams(search));
 
 it('descarta lo que no es un filtro, aunque sea un nombre propio de los objetos', () => {
   expect(read('constructor=1&valueOf=5-6&toString=1&nada=2')).toEqual({});
+});
+
+// Con un enlace así, el nombre era una función y la página se quedaba en blanco.
+it('una opción que se llama como una propiedad de los objetos se escribe tal cual', () => {
+  expect(choiceOf('tipo').name('constructor')).toBe('Constructor');
+  expect(choiceOf('energia').name('toString')).toBe('ToString');
+  expect(choiceOf('carnet').name('valueOf')).toBe('valueOf');
 });
 
 describe('seleccionar motos', () => {
@@ -77,6 +85,22 @@ describe('seleccionar motos', () => {
     ).toBe(
       'A otras 3 les falta algún dato, sobre todo el de altura del asiento.',
     );
+  });
+
+  // Si se contase, el aviso prometería motos que no saldrían ni con el dato.
+  it('no cuenta entre las que les falta el dato la que ya incumple otro filtro', () => {
+    const bikes = [
+      bike('scooter-sin-dato', { category: 'scooter' }),
+      bike('naked-sin-dato', { category: 'naked' }),
+    ];
+    const filters: Filters = { tipo: ['naked'], potencia: [50, undefined] };
+    expect(select(bikes, filters).unknown).toBe(1);
+  });
+
+  // Sin ellas no se vería cuántas motos hay al otro lado del límite que se está moviendo.
+  it('el dibujo de un dato conserva las motos que descarta su propio filtro', () => {
+    const { facets } = select(catalog, { potencia: [100, undefined] });
+    expect(facets.ranges.potencia.reduce((sum, count) => sum + count)).toBe(3);
   });
 
   it('una moto a la venta de 2014 a 2020 aparece al buscar las de 2017', () => {

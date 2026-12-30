@@ -26,12 +26,15 @@ export default function ChoiceFilter({
   const [text, setText] = useState('');
   const [isWhole, setIsWhole] = useState(false);
   const { label, name: nameOf, values, note } = choiceOf(name);
+  // Sin `hasOwn`, `?tipo=constructor` daría por recuento una función.
+  const countOf = (of: Record<string, number>, value: string) =>
+    Object.hasOwn(of, value) ? (of[value] as number) : 0;
   // El orden no cambia mientras se ven, para que la opción que se marca no salte de sitio.
   const [first] = useState(counts);
   const known = [...new Set([...Object.keys(counts), ...chosen])];
   const options = values
     ? values.filter((value) => known.includes(value))
-    : known.sort((a, b) => (first[b] ?? 0) - (first[a] ?? 0));
+    : known.sort((a, b) => countOf(first, b) - countOf(first, a));
   const isLong = options.length > SHORT || Boolean(text) || isWhole;
   const asked = plain(text);
   const shown =
@@ -68,7 +71,7 @@ export default function ChoiceFilter({
                 }}
               />
               <span>{nameOf(value)}</span>
-              <small>{formatNumber(counts[value] ?? 0)}</small>
+              <small>{formatNumber(countOf(counts, value))}</small>
             </label>
           </li>
         ))}

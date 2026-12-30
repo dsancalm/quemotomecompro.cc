@@ -47,6 +47,28 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
   await expect(page.getByRole('columnheader')).toHaveCount(3);
 });
 
+// Se veían las comparativas propuestas y, al llegar el catálogo, la página cambiaba entera.
+test('con motos apartadas no se enseña antes el comparador vacío', async ({
+  page,
+}) => {
+  await page.route('**/indice.json*', () => {});
+  const duels = page.getByRole('heading', { name: 'Las dudas de siempre' });
+  await page.goto('./comparar/');
+  await expect(duels).toBeVisible();
+  await page.evaluate(() => {
+    localStorage.garage = JSON.stringify([
+      { id: 'yamaha-mt-07-2014', name: 'Yamaha MT-07' },
+    ]);
+  });
+  await page.reload();
+  await expect(duels).toBeHidden();
+  await page.unroute('**/indice.json*');
+  await page.reload();
+  await expect(
+    page.getByRole('columnheader', { name: /^Yamaha MT-07/ }),
+  ).toBeVisible();
+});
+
 test('se elige con el teclado', async ({ page, isMobile }) => {
   test.skip(isMobile, 'En el móvil no hay flechas.');
   await page.goto('./comparar/');
