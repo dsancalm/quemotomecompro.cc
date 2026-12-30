@@ -187,12 +187,16 @@ const pictured = types.flatMap((one) => {
 
   .types {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem 0.75rem;
 
-    /* Con cinco columnas, «Supermoto» no cabría en una línea. */
-    @media (max-width: 43.99rem) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Son doce tipos, y con estas columnas la última fila siempre queda completa. */
+    @media (min-width: 44rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
     h3 {

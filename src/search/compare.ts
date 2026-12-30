@@ -13,8 +13,6 @@ import type { Criterion } from './criteria';
 import { licenceFor } from './licence';
 import { joinList } from './text';
 
-export const MAX_COMPARED = 4;
-
 interface Row {
   label: string;
   /** Un valor por moto, en el mismo orden. Es `undefined` si falta el dato. */

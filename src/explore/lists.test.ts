@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { indexed } from '~/catalog';
 import { faceOf } from './faces';
-import { readFilters, select, writeFilters } from './filters';
+import {
+  type RangeKey,
+  rangeOf,
+  readFilters,
+  select,
+  writeFilters,
+} from './filters';
 import { initialFor } from './initial';
 import { LISTS } from './lists';
 
@@ -12,11 +18,20 @@ describe.each(LISTS)('$title', (list) => {
 
   it('tiene más de 12 motos, y las 12 primeras tienen los datos que las ordenan', () => {
     expect(bikes.length).toBeGreaterThan(12);
-    const first = initialFor(list.filters, list.weights);
-    expect(first.total).toBe(bikes.length);
-    expect(new Set(first.bikes.slice(0, 12).map(({ model }) => model)).size)
+    const { bikes: shown, total } = initialFor(list.filters, list.weights);
+    expect(total).toBe(bikes.length);
+    const first = shown.slice(0, 12);
+    expect(new Set(first.map(({ model }) => model)).size)
       // Dos marcas pueden usar el mismo nombre.
       .toBeGreaterThan(10);
+    // Las matriculaciones no se exigen: sin ellas, la moto cuenta como no vendida.
+    const keys = Object.keys(list.weights).filter((key) => key !== 'ventas');
+    for (const key of keys as RangeKey[]) {
+      const unknown = first.filter(
+        (bike) => rangeOf(key).of(bike) === undefined,
+      );
+      expect(unknown, key).toEqual([]);
+    }
   });
 
   it('sus filtros llegan enteros al navegador', () => {

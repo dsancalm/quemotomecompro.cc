@@ -123,7 +123,7 @@
     }
   }
 
-  /* Número de motos apartadas para comparar. */
+  /* Número de motos apartadas para comparar o de filtros activos. */
   .count {
     display: grid;
     place-items: center;
@@ -507,7 +507,7 @@
       clip-path: inset(0 0 100%);
     }
 
-    @media (max-width: 63.99rem) {
+    @media (max-width: 74.99rem) {
       .seek {
         clip-path: inset(0 0 100%);
       }

@@ -5,13 +5,13 @@ import {
   useRef,
   useState,
 } from 'react';
-import { versusUrl } from '~/bike/versus';
+import { MAX_COMPARED, versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
 import { datedName, fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { loadCatalog } from '~/explore/load';
 import { park, parkAll, parkedIds, unpark } from '~/garage';
-import { type Comparison, compare, MAX_COMPARED } from '~/search/compare';
+import { type Comparison, compare } from '~/search/compare';
 import BikePicker from './BikePicker';
 import Versus from './Versus';
 import './versus.css';

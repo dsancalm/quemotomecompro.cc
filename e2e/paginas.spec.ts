@@ -104,7 +104,7 @@ test('en el móvil, la lupa deja el cursor en el buscador', async ({
   page,
   isMobile,
 }) => {
-  test.skip(!isMobile, 'En el ordenador el buscador siempre se ve.');
+  test.skip(!isMobile, 'Desde 1200 px, el buscador siempre se ve.');
   await page.goto('./listas/');
   await page.locator('.seek-button').click();
   await expect(page.locator('#buscar')).toBeFocused();

@@ -1,7 +1,7 @@
+import { MAX_COMPARED } from '~/bike/versus';
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
-import { MAX_COMPARED } from './compare';
 import { isFiller } from './filler';
 import {
   brandPattern,

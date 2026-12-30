@@ -40,6 +40,18 @@ it('en ventas cuenta la cantidad y no solo el puesto', () => {
   );
 });
 
+// En proporción, la segunda más vendida puntuaría en ventas casi como una que no se vende.
+it('la más vendida no gana solo por sus ventas a otra popular y mucho más potente', () => {
+  const bikes = [
+    bike('lider', { powerKw: 40 }, { registrations: 100_000 }),
+    bike('equilibrada', { powerKw: 92 }, { registrations: 25_000 }),
+    bike('rara', { powerKw: 60 }, { registrations: 1 }),
+  ];
+  expect(ids(rankByWeights(bikes, { ventas: 60, potencia: 40 }))[0]).toBe(
+    'equilibrada-2020',
+  );
+});
+
 // La lista «Para gente alta» premia el asiento alto, al revés que las demás.
 it('un peso negativo premia lo contrario', () => {
   const bikes = [

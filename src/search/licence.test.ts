@@ -19,6 +19,12 @@ describe('licenceFor', () => {
     expect(licence({ topSpeedKmh: 45 }, 'electric')).toBe('AM');
   });
 
+  // Con el AM no se puede llevar un 50 que pase de 45 km/h.
+  it('un 50 que supera los 45 km/h ya necesita el A1', () => {
+    const bike = { displacementCc: 49, powerKw: 3, weightKg: 90 };
+    expect(licence({ ...bike, topSpeedKmh: 46 })).toBe('A1');
+  });
+
   it('A1: hasta 125 cc, 11 kW y 0,1 kW/kg', () => {
     const bike = { displacementCc: 125, powerKw: 11, weightKg: 140 };
     expect(licence(bike)).toBe('A1');
@@ -48,6 +54,16 @@ describe('licenceFor', () => {
       licenceFor({ ...bike, id, fuel: 'gasoline', specs });
     expect(of('piaggio-mp3-530-2022')).toBeUndefined();
     expect(of('yamaha-tmax-530-2022')).toBe('A2');
+  });
+
+  // Se homologan como motocicletas. Sin carnet, no saldrían al filtrar por el A1 o el del coche.
+  it('las Tricity pequeñas tienen carnet, aunque lleven tres ruedas', () => {
+    const bike = { brand: 'Yamaha', model: 'x', yearFrom: 2014, yearTo: 2026 };
+    const specs = { displacementCc: 125, powerKw: 9, weightKg: 164 };
+    const of = (id: string) =>
+      licenceFor({ ...bike, id, fuel: 'gasoline', specs });
+    expect(of('yamaha-tricity-125-2014')).toBe('A1');
+    expect(of('yamaha-tricity-300-2020')).toBeUndefined();
   });
 
   it('no lo deduce si falta el dato que decide', () => {

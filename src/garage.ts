@@ -1,5 +1,4 @@
-import { versusUrl } from './bike/versus';
-import { MAX_COMPARED } from './search/compare';
+import { MAX_COMPARED, versusUrl } from './bike/versus';
 
 /** Una moto elegida para comparar. Se guarda en el navegador y se conserva al cambiar de página. */
 interface Parked {

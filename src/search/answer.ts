@@ -1,7 +1,8 @@
+import { MAX_COMPARED } from '~/bike/versus';
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { clarify } from './clarify';
-import { answerMost, type Comparison, compare, MAX_COMPARED } from './compare';
+import { answerMost, type Comparison, compare } from './compare';
 import { anyLicence, type Criterion, popular } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';

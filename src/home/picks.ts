@@ -1,9 +1,6 @@
 /** Motos elegidas a mano para la portada y el índice de marcas. */
 
-/**
- * Moto que representa a cada tipo, fotografiada de lado para que se distinga. En los tipos que
- * faltan se usa la más matriculada.
- */
+/** Moto que representa a cada tipo, fotografiada de lado para que se distinga. */
 export const TYPE_FACES = [
   'kawasaki-z750-2004',
   'honda-sh125i-2013',
@@ -15,6 +12,8 @@ export const TYPE_FACES = [
   'ktm-250-exc-f-2008',
   'ktm-690-smc-r-2019',
   'montesa-cota-4rt-260-2014',
+  'triumph-bonneville-t100-2005',
+  'honda-cr250r-1990',
 ];
 
 /** Moto que representa a cada una de las marcas con más fichas. */
@@ -40,7 +39,7 @@ export const DUELS: [string, string][] = [
 ];
 
 /**
- * Direcciones que la actualización mensual no elimina. La de la Z900 se utiliza en los tests de
+ * Direcciones que la actualización mensual no elimina. Las dos últimas se utilizan en los tests de
  * navegador.
  */
 export const PINNED = [
@@ -48,4 +47,5 @@ export const PINNED = [
   ...BRAND_FACES,
   ...DUELS.flat(),
   'kawasaki-z900-2017',
+  'yamaha-mt-09-2017',
 ];

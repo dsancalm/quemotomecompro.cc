@@ -11,6 +11,7 @@ const voice = () => document.querySelector('[role="status"]')?.textContent;
 beforeAll(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   document.body.innerHTML = `
+    <b data-parked-count></b>
     ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}">Comparar</button>`).join('')}
     <aside class="tray" data-base="/base/">
       <ol>${'<li></li>'.repeat(4)}</ol><a></a><button data-empty>Vaciar</button>
@@ -32,6 +33,27 @@ it('con una moto lleva a elegir otra, y con dos a su comparativa', () => {
   const url = new URL(go().href, 'https://x.es');
   expect(url.pathname).toBe('/base/comparar/');
   expect(url.searchParams.getAll('id')).toEqual(['MT-07', 'Z650']);
+});
+
+it('el menú dice cuántas motos hay apartadas, y nada si no hay ninguna', () => {
+  const count = document.querySelector('[data-parked-count]');
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  expect(count?.textContent).toBe('2');
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  // Un cero se vería como un aviso, porque el recuadro solo se oculta si está vacío.
+  expect(count?.textContent).toBe('');
+});
+
+// Cada mes cambian las fotos, y las rutas guardadas en el navegador pueden dejar de existir.
+it('si la foto de una moto apartada ya no existe, en su hueco se lee el nombre', () => {
+  const parked = [{ id: 'R7', name: 'Yamaha R7', photo: 'photos/r7.webp' }];
+  localStorage.setItem('garage', JSON.stringify(parked));
+  dispatchEvent(new Event('storage'));
+  const space = document.querySelector('.tray li');
+  expect(space?.textContent).toBe('');
+  space?.querySelector('img')?.dispatchEvent(new Event('error'));
+  expect(space?.textContent).toBe('Yamaha R7');
+  expect(space?.querySelector('img')).toBeNull();
 });
 
 it('no aparta una quinta: el buscador compara cuatro como mucho', () => {
@@ -104,9 +126,12 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
 
 it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
   const saved = NAMES.map((name) => ({ id: name, name }));
-  localStorage.setItem('garage', JSON.stringify([null, {}, ...saved]));
+  // Sin el nombre, un lector de pantalla leería «Quitar undefined».
+  const others = [null, {}, { id: 'R7' }];
+  localStorage.setItem('garage', JSON.stringify([...others, ...saved]));
   dispatchEvent(new Event('storage'));
   expect(go().textContent).toBe('Comparar 4');
+  expect(document.querySelector('[data-remove="R7"]')).toBeNull();
 });
 
 it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () => {

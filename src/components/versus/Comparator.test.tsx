@@ -73,6 +73,13 @@ it('sin motos en la dirección, empieza con las que se han apartado', async () =
   expect(await compared()).toEqual(['Honda CB650R']);
 });
 
+it('una comparación escrita no se cambia por las motos que se han apartado', async () => {
+  const parked = [{ id: 'kawasaki-z900-2017', name: 'x' }];
+  localStorage.setItem('garage', JSON.stringify(parked));
+  open('?q=z900 2025 vs cb650r');
+  expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
+});
+
 // Al volver al catálogo a por una tercera, la barra estaba vacía y la comparativa se perdía.
 it('guarda en la barra la comparativa abierta desde la propia web', async () => {
   const from = (referrer: string) =>
