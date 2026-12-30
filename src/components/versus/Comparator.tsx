@@ -7,7 +7,7 @@ import {
 } from 'react';
 import { MAX_COMPARED, versusUrl } from '~/bike/versus';
 import { pictureOf } from '~/catalog/drawings';
-import { datedName, fullName, yearRange } from '~/catalog/names';
+import { fullName, named, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { loadCatalog } from '~/explore/load';
 import { follow, parkedIds } from '~/garage';
@@ -57,8 +57,10 @@ async function read(
     const found = answer(query, catalog);
     if (found.kind === 'comparison') return found;
     // El texto es una búsqueda, que se responde en el catálogo. Se espera a que se abra esa página.
-    location.replace(`${baseUrl}catalogo/?q=${encodeURIComponent(query)}`);
-    return new Promise(() => {});
+    if (!bikes.length) {
+      location.replace(`${baseUrl}catalogo/?q=${encodeURIComponent(query)}`);
+      return new Promise(() => {});
+    }
   }
   const comparison = compare(bikes.slice(0, MAX_COMPARED));
   if (bikes.length < ids.length)
@@ -69,8 +71,7 @@ async function read(
 }
 
 const parkedFrom = (bike: IndexedBike) => ({
-  id: bike.id,
-  name: datedName(bike),
+  ...named(bike),
   photo: pictureOf(bike),
 });
 
@@ -99,8 +100,11 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     // Las motos de la barra pasan a la dirección, para que «Atrás» vuelva a cada comparativa.
     if (!/[?&](?:id|q)=/.test(location.search)) {
       shown = parkedIds();
-      const ids = shown.filter((id) => catalog.some((bike) => bike.id === id));
-      if (ids.length) history.replaceState(null, '', versusUrl(baseUrl, ids));
+      const bikes = shown.flatMap(
+        (id) => catalog.find((bike) => bike.id === id) ?? [],
+      );
+      if (bikes.length)
+        history.replaceState(null, '', versusUrl(baseUrl, bikes.map(named)));
     }
     const show = async () => {
       const { search } = location;
@@ -151,10 +155,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
       null,
       '',
       chosen.length
-        ? versusUrl(
-            baseUrl,
-            chosen.map(({ id }) => id),
-          )
+        ? versusUrl(baseUrl, chosen.map(named))
         : `${baseUrl}comparar/`,
     );
     dispatchEvent(new PopStateEvent('popstate'));

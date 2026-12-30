@@ -121,6 +121,20 @@ test('al volver de una ficha se sigue donde se estaba', async ({ page }) => {
   await expect(page.locator('.card')).not.toHaveCount(48);
 });
 
+test('al recargar se sigue donde se estaba', async ({ page }) => {
+  await page.goto('./catalogo/');
+  await ready(page);
+  const more = page.getByRole('button', { name: 'Ver más motos' });
+  await more.click();
+  await more.click();
+  await page.locator('.card h3 a').nth(120).scrollIntoViewIfNeeded();
+  const scrolled = await page.evaluate(() => scrollY);
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate((y) => Math.abs(scrollY - y), scrolled))
+    .toBeLessThan(20);
+});
+
 // Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
 for (const [path, name, own] of [
   ['marcas/yamaha', 'Volver a los filtros de la marca', 'Quitar Yamaha'],

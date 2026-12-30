@@ -166,12 +166,7 @@ export function openGarage(tray: HTMLElement) {
     go?.toggleAttribute('data-waiting', !isReady);
     if (go) {
       go.textContent = isReady ? `Comparar ${parked.length}` : 'Elegir otra';
-      go.href = isReady
-        ? versusUrl(
-            base,
-            parked.map(({ id }) => id),
-          )
-        : `${base}comparar/`;
+      go.href = isReady ? versusUrl(base, parked) : `${base}comparar/`;
     }
     document.documentElement.toggleAttribute('data-parked', parked.length > 0);
     for (const count of document.querySelectorAll('[data-parked-count]'))

@@ -88,7 +88,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'kawasaki-vn900-classic-2016': ['co2GKm', 'consumptionL100Km'],
   // La normal figura con 98 g/km y la ABS, con 117.
   'kawasaki-z800-2012': ['co2GKm', 'consumptionL100Km'],
-  // El asiento pasó de 795 a 820 mm en 2020:
+  // El asiento pasó de 795 a 820 mm en 2020. Por eso tampoco se busca (`null` en seats.json):
   // https://www.motofichas.com/marcas/kawasaki/z900-a2-2020
   'kawasaki-z900-2017': ['seatHeightMm'],
   // El dato procede de una sola moto, limitada a 25 kW.

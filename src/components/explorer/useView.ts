@@ -54,9 +54,12 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     read();
     addEventListener('popstate', travel);
     addEventListener('pagehide', hide);
+    // Al recargar se pierde el valor guardado en `pagehide`.
+    addEventListener('beforeunload', hide);
     return () => {
       removeEventListener('popstate', travel);
       removeEventListener('pagehide', hide);
+      removeEventListener('beforeunload', hide);
     };
   }, []);
 

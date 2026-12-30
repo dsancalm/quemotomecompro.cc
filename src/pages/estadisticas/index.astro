@@ -71,7 +71,7 @@ const RECORDS: { key: RangeKey; title: string }[] = [
 ];
 /** Con menos matriculaciones cuesta encontrar una a la venta. */
 const MIN_REGISTRATIONS = 100;
-// Una moto de tres ruedas no compite en asiento bajo con las que hay que sujetar con los pies.
+// Una moto con más de dos ruedas no compite en asiento bajo con las que hay que sujetar con los pies.
 const sold = select(indexed, TODAY).bikes.filter(
   (bike) => (bike.registrations ?? 0) >= MIN_REGISTRATIONS && !isTrike(bike),
 );
@@ -181,7 +181,7 @@ const records = RECORDS.map((record) => {
 
   <section class="wrap chapter">
     <h2>Los récords de las motos que se venden hoy</h2>
-    <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más, sin contar las de tres ruedas.</p>
+    <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más, sin contar las que tienen más de dos ruedas.</p>
     <ul class="cards records">
       {
         records.map(({ title, bike, ties, value, unit, key }) => (

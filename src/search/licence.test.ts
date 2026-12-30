@@ -66,6 +66,10 @@ describe('licenceFor', () => {
     const of = (id: string) =>
       licenceFor({ ...bike, id, fuel: 'gasoline', specs });
     expect(of('piaggio-mp3-530-2022')).toBeUndefined();
+    expect(of('kymco-cv3-2025')).toBeUndefined();
+    // Las de cuatro ruedas tampoco son motocicletas.
+    expect(of('quadro-quadro4-2016')).toBeUndefined();
+    expect(of('quadro-qv4-2018')).toBeUndefined();
     expect(of('yamaha-tmax-530-2022')).toBe('A2');
   });
 

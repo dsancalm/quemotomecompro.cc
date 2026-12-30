@@ -786,6 +786,25 @@ describe('recomendar', () => {
     );
   });
 
+  // El total cuenta las generaciones. Si estos avisos contaran modelos, las cifras no cuadrarían ni entre
+  // ellas ni con las de los filtros.
+  it('las que no tienen el dato se cuentan igual que las que cumplen', () => {
+    const [z900] = testBikes as [IndexedBike];
+    const without = { displacementCc: 948 };
+    const catalog = [
+      z900,
+      { ...z900, id: 'z900-b', yearFrom: 2012 },
+      { ...z900, id: 'z1-a', model: 'Z1', specs: without },
+      { ...z900, id: 'z1-b', model: 'Z1', yearFrom: 2012, specs: without },
+    ];
+    expect(recommend('menos de 230 kg', catalog).summary.join(' ')).toContain(
+      'En 2 más no se puede comprobar porque falta algún dato.',
+    );
+    expect(recommend('la de más par', catalog).summary.join(' ')).toContain(
+      'que falta en 2 de 4.',
+    );
+  });
+
   it('un superlativo avisa de las que no tienen el dato', () => {
     const [z900] = testBikes as [IndexedBike];
     const { summary } = recommend('la de más par', [

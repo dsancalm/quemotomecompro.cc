@@ -33,6 +33,7 @@ it('con una moto lleva a elegir otra, y con dos a su comparativa', () => {
   const url = new URL(go().href, 'https://x.es');
   expect(url.pathname).toBe('/base/comparar/');
   expect(url.searchParams.getAll('id')).toEqual(['MT-07', 'Z650']);
+  expect(url.searchParams.get('q')).toBe('MT-07 vs Z650');
 });
 
 it('el menú dice cuántas motos hay apartadas, y nada si no hay ninguna', () => {

@@ -296,13 +296,13 @@ export function recommend(
       chosen.slice(0, SUMMARIZED).map(explain),
       total,
       // Es posible que cumplan los requisitos, pero falta el dato que lo confirma.
-      distinct.filter(
+      ranked.filter(
         ({ distance, misses }) =>
           distance && !misses.some((miss) => miss.startsWith('No cumple')),
       ).length,
       explainUnranked(
         criteria,
-        distinct.filter(({ distance }) => !distance),
+        ranked.filter(({ distance }) => !distance),
       ),
       isSummed,
     ),

@@ -2,7 +2,7 @@
 import { figuresOf } from '~/bike/figures';
 import { versusUrl } from '~/bike/versus';
 import { indexed } from '~/catalog';
-import { fullName, yearRange } from '~/catalog/names';
+import { fullName, named, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { DUELS } from '~/home/picks';
 import BikeShot from './BikeShot';
@@ -19,7 +19,7 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
     {
       duels.map((pair) => (
         <li>
-          <a href={versusUrl(base, pair.map(({ id }) => id))} class="cover"><span class="sr-only">Comparar la {pair.map(fullName).join(' y la ')}</span></a>
+          <a href={versusUrl(base, pair.map(named))} class="cover"><span class="sr-only">Comparar la {pair.map(fullName).join(' y la ')}</span></a>
           {pair.map((bike) => (
             <div class="side">
               <div class="card"><BikeShot {bike} baseUrl={base} /><Credit {bike} /></div>

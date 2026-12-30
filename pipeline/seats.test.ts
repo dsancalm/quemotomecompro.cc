@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Bike } from '../src/catalog/schema.ts';
 import { LAST_YEAR } from './observations.ts';
-import { findSeats, pagesFor, withSeat } from './seats.ts';
+import { findSeats, pagesFor, readSeats, withSeat } from './seats.ts';
 import type { SheetPage } from './sources/motofichas.ts';
 import { mockFetch } from './testing.ts';
 
@@ -160,6 +160,12 @@ describe('withSeat', () => {
   it('no sustituye el dato de una fuente abierta', () => {
     const known = { ...bike, specs: { seatHeightMm: 792 } };
     expect(withSeat(known, seats)).toBe(known);
+  });
+
+  // El asiento de la Z900 cambió en 2020, dentro de la misma generación. Sin esta marca, la actualización
+  // mensual publicaría la altura de una mitad como si fuera la de todas.
+  it('la altura de la Z900 de 2017, que varía según el año, no se busca', () => {
+    expect(readSeats()['kawasaki-z900-2017']).toBeNull();
   });
 
   it('deja vacío lo que se buscó y no se encontró', () => {

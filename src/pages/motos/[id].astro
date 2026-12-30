@@ -10,7 +10,7 @@ import {
 } from '~/bike/standing';
 import { versusUrl } from '~/bike/versus';
 import { catalog, indexBike, models, photoNotice } from '~/catalog';
-import { brandSlug, fullName, photoAuthor, photoTitle, versionOf, yearRange } from '~/catalog/names';
+import { brandSlug, fullName, named, photoAuthor, photoTitle, versionOf, yearRange } from '~/catalog/names';
 import type { Bike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
@@ -218,7 +218,7 @@ const others = {
             licence
               ? 'Se calcula con los datos de esta ficha. Compruébalo en los papeles de la moto que vayas a comprar.'
               : isTrike(bike)
-                ? 'Tiene tres ruedas y el carnet depende de cómo esté homologada. Consúltalo en los papeles de la moto que vayas a comprar.'
+                ? 'Tiene más de dos ruedas y el carnet depende de cómo esté homologada. Consúltalo en los papeles de la moto que vayas a comprar.'
                 : 'Faltan datos para calcularlo. Consúltalo en los papeles de la moto que vayas a comprar.'
           }
           {isLimitable && ' Por potencia se podría limitar para llevarla con el A2.'}
@@ -255,7 +255,7 @@ const others = {
         <ol class="cards">
           {rivals.map((rival) => (
             <BikeCard bike={indexBike(rival)} baseUrl={base}>
-              <a href={versusUrl(base, [bike.id, rival.id])} class="link">
+              <a href={versusUrl(base, [bike, rival].map(named))} class="link">
                 Compararlas<span class="sr-only">: {name} y {fullName(rival)}</span>
               </a>
             </BikeCard>

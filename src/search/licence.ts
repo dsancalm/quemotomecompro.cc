@@ -4,10 +4,10 @@ export const LICENCES = ['AM', 'A1', 'A2', 'A'] as const;
 export type Licence = (typeof LICENCES)[number];
 
 const TRIKES =
-  /^(can-am-(ryker|spyder|canyon)|gilera-fuoco|harley-davidson-(freewheeler|tri-glide|road-glide-3)|peugeot-metropolis|piaggio-mp3|quadro-qv3|yamaha-tricity-300)-/;
+  /^(can-am-(ryker|spyder|canyon)|gilera-fuoco|harley-davidson-(freewheeler|tri-glide|road-glide-3)|kymco-cv3|peugeot-metropolis|piaggio-mp3|quadro-(quadro|qv)[34]|yamaha-tricity-300)-/;
 
 /**
- * Motos de tres ruedas que pueden estar homologadas como triciclo. El catálogo no guarda ese dato.
+ * Motos de tres o cuatro ruedas que pueden no estar homologadas como motocicleta. El catálogo no guarda ese dato.
  * La Niken y las Tricity pequeñas no se incluyen, porque se homologan como motocicletas.
  */
 export const isTrike = ({ id }: Pick<IndexedBike, 'id'>) => TRIKES.test(id);

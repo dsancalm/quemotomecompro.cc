@@ -119,6 +119,18 @@ it('los identificadores tienen prioridad sobre el texto, salvo que falte alguno'
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
 });
 
+// Los nombres pueden ser de motos que el buscador ya no conoce. Se enseña lo que queda de la comparativa,
+// y no el catálogo.
+it('si los nombres no bastan, enseña las motos que siguen en el catálogo', async () => {
+  const replace = vi
+    .spyOn(location, 'replace')
+    .mockImplementation(() => undefined);
+  open(`?q=motoinventada&id=${CB650R}&id=no-existe`);
+  expect(await compared()).toEqual(['Honda CB650R']);
+  expect(screen.getByText(/ya no está en el catálogo/)).toBeTruthy();
+  expect(replace).not.toHaveBeenCalled();
+});
+
 it('sin motos en la dirección, empieza con las que se han apartado', async () => {
   localStorage.setItem('garage', JSON.stringify([{ id: CB650R, name: 'x' }]));
   open();

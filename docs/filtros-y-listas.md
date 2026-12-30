@@ -15,7 +15,7 @@ Todo lo que se elige queda escrito en la dirección, por ejemplo `catalogo/?tipo
 | `vista=tabla`       | Muestra la tabla en lugar de las fotos                                         |
 | `todo`              | Se han quitado todos los filtros de una lista o de una marca                   |
 
-El comparador lleva en la suya un `id` por moto, como `comparar/?id=yamaha-mt-07-2014&id=kawasaki-z650-2017`. También admite `q` si el texto es una comparación, como «MT-07 o Z650».
+El comparador lleva en la suya un `id` por moto y sus nombres en `q`, como `comparar/?q=Yamaha+MT-07+2014+vs+Kawasaki+Z650+2017&id=yamaha-mt-07-2014&id=kawasaki-z650-2017`. Los nombres solo se leen si alguno de los `id` ya no está en el catálogo. También admite solo `q` si el texto es una comparación, como «MT-07 o Z650».
 
 ## Añadir una lista
 

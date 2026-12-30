@@ -30,6 +30,14 @@ export const datedName = (
   bike: Pick<Bike, 'brand' | 'model' | 'yearFrom' | 'yearTo'>,
 ) => `${fullName(bike)}, ${yearRange(bike)}`;
 
+/** Identificador y nombre, que es lo que lleva la dirección de una comparativa. */
+export const named = (
+  bike: Pick<Bike, 'id'> & Parameters<typeof datedName>[0],
+) => ({
+  id: bike.id,
+  name: datedName(bike),
+});
+
 /** Años y cilindrada, que permiten distinguir dos fichas del mismo modelo. */
 export const versionOf = (bike: Pick<Bike, 'yearFrom' | 'yearTo' | 'specs'>) =>
   [yearRange(bike), formatSpec('displacementCc', bike.specs)]
