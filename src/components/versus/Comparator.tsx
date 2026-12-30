@@ -10,7 +10,7 @@ import { pictureOf } from '~/catalog/drawings';
 import { datedName, fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { loadCatalog } from '~/explore/load';
-import { park, parkedIds, unpark } from '~/garage';
+import { park, parkAll, parkedIds, unpark } from '~/garage';
 import { type Comparison, compare, MAX_COMPARED } from '~/search/compare';
 import BikePicker from './BikePicker';
 import Versus from './Versus';
@@ -58,6 +58,12 @@ async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
   return bikes.length ? compare(bikes.slice(0, MAX_COMPARED)) : undefined;
 }
 
+const parkedFrom = (bike: IndexedBike) => ({
+  id: bike.id,
+  name: datedName(bike),
+  photo: pictureOf(bike),
+});
+
 export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [result, setResult] = useState<Comparison>();
@@ -86,6 +92,13 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
         return undefined;
       });
       if (!isCurrent) return;
+      // Un enlace de fuera no modifica la barra, pero desde la propia web se espera poder seguir.
+      if (
+        found &&
+        found.bikes.length > 1 &&
+        document.referrer.startsWith(location.origin + baseUrl)
+      )
+        parkAll(found.bikes.map(parkedFrom));
       setResult(found);
       setFailed(hasFailed ? 'search' : undefined);
       document.title =
@@ -98,7 +111,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
       isCurrent = false;
       removeEventListener('popstate', show);
     };
-  }, [catalog]);
+  }, [catalog, baseUrl]);
 
   // El control que se ha usado ya no existe, y sin esto el teclado volvería al principio.
   // biome-ignore lint/correctness/useExhaustiveDependencies: los controles cambian con las motos.
@@ -125,7 +138,7 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
     dispatchEvent(new PopStateEvent('popstate'));
   };
   const add = (bike: IndexedBike) => {
-    park({ id: bike.id, name: datedName(bike), photo: pictureOf(bike) }, ids);
+    park(parkedFrom(bike), ids);
     next.current = [SEEKER, REMOVER];
     open([...bikes, bike]);
   };

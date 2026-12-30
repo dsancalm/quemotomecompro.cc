@@ -28,8 +28,9 @@ const barsPath = (bars: number[]) =>
         <dd><b>{formatSpec(key, specs)}</b></dd>
         <dd>
           <svg viewBox={`-1 0 ${bars.length + 1} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
-            <path d={barsPath(bars)} />
-            <path d={`M${own} ${HEIGHT}V0`} class="own" />
+            <path d={barsPath(bars.with(own, 0))} />
+            <path d={barsPath(bars.map((share, index) => (index === own ? share : 0)))} class="own" />
+            <path d={`M${own} ${HEIGHT}V0`} class="own mark" />
           </svg>
           {text}
         </dd>
@@ -83,6 +84,11 @@ const barsPath = (bars: number[]) =>
 
   .own {
     stroke: var(--color-primary);
-    stroke-width: 1;
+  }
+
+  /* Sin esta línea, una moto entre pocas de su tipo casi no se vería. */
+  .mark {
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
   }
 </style>

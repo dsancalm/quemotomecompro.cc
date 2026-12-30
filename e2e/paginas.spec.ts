@@ -185,6 +185,16 @@ test('el mando de la portada cambia de moto y lleva a su tramo', async ({
   await expect(page).toHaveURL(/catalogo\/\?potencia=/);
 });
 
+test('en el móvil, el dato de la gráfica se lee al levantar el dedo', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Con el ratón se oculta al salir de la gráfica.');
+  await page.goto('./estadisticas/');
+  await page.locator('.line-chart .area').first().tap();
+  await expect(page.locator('.line-chart .tip').first()).toBeVisible();
+});
+
 test('con menos movimiento no se anima nada', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./');

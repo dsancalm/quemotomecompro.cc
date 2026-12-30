@@ -12,10 +12,10 @@ import { leadingFigure } from '~/explore/view';
 const FEATURED = [
   'para-ciudad',
   'primera-moto-a2',
+  'con-carnet-de-coche',
   'para-viajar',
   'asiento-bajo',
   'nuevas-baratas',
-  'potentes-y-ligeras',
 ];
 
 const base = import.meta.env.BASE_URL;
@@ -68,6 +68,33 @@ const lists = FEATURED.map((slug) => {
       font-size: 1.375rem;
       font-stretch: 112%;
       letter-spacing: -0.02em;
+    }
+
+    /* En el móvil, tres motos por lista alargarían la portada varias pantallas. */
+    @media (max-width: 47.99rem) {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem 0.625rem;
+
+      > li {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .card {
+        margin-bottom: 0.75rem;
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+
+      ol {
+        display: none;
+      }
+
+      .go {
+        margin-top: auto;
+      }
     }
   }
 

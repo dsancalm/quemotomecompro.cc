@@ -71,9 +71,16 @@ const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
   /* Hueco para la «i», que en una foto estrecha se coloca debajo de ella. */
   .side p:first-of-type::before {
     float: right;
-    width: 1.75rem;
+    width: 2.25rem;
     height: 1.25rem;
     content: "";
+  }
+
+  /* Sin esta separación, parecería la «i» del nombre de la moto de al lado. */
+  @container (max-width: 16rem) {
+    .side > .card :global(.credit summary) {
+      right: 0.5rem;
+    }
   }
 
   .side p {

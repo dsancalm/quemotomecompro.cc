@@ -22,6 +22,7 @@ afterEach(() => {
   localStorage.clear();
   history.replaceState(null, '', '/');
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 function open(
@@ -70,6 +71,37 @@ it('sin motos en la dirección, empieza con las que se han apartado', async () =
   localStorage.setItem('garage', JSON.stringify([{ id: CB650R, name: 'x' }]));
   open();
   expect(await compared()).toEqual(['Honda CB650R']);
+});
+
+// Al volver al catálogo a por una tercera, la barra estaba vacía y la comparativa se perdía.
+it('guarda en la barra la comparativa abierta desde la propia web', async () => {
+  const from = (referrer: string) =>
+    vi.spyOn(document, 'referrer', 'get').mockReturnValue(referrer);
+  const parked = () =>
+    JSON.parse(localStorage.getItem('garage') ?? '[]').map(
+      ({ id }: { id: string }) => id,
+    );
+  const versus = `?id=${Z900}&id=${CB650R}`;
+  from('https://otra.web/');
+  open(versus);
+  await compared();
+  expect(parked()).toEqual([]);
+  cleanup();
+  from(`${location.origin}/motos/${Z900}/`);
+  open(`?id=${Z900}`);
+  await compared();
+  expect(parked()).toEqual([]);
+  cleanup();
+  open(versus);
+  await compared();
+  expect(parked()).toEqual([Z900, CB650R]);
+  cleanup();
+  // Las motos que ya se habían elegido no se pierden.
+  const own = [{ id: 'yamaha-mt-07-2021', name: 'x' }];
+  localStorage.setItem('garage', JSON.stringify(own));
+  open(versus);
+  await compared();
+  expect(parked()).toEqual(['yamaha-mt-07-2021']);
 });
 
 it('se añade una moto por su nombre y se quita con su botón', async () => {

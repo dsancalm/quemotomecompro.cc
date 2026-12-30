@@ -258,18 +258,20 @@ function describeMetric(
 
 function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
-  const choices = names.flatMap((name, index) => {
-    const reasons = METRICS.filter((metric) => {
-      // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
-      if (metric.spec === 'dryWeightKg' && isWeighed) return false;
-      const best = winners(metric, bikes);
-      return best.length === 1 && best[0] === index;
-    }).map(({ reason }) => reason);
-    return reasons.length
-      ? [`${name} si buscas ${joinList([...new Set(reasons)])}`]
-      : [];
+  const choices = new Map<string, string[]>();
+  names.forEach((name, index) => {
+    const reasons = METRICS.filter(
+      (metric) =>
+        // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
+        !(metric.spec === 'dryWeightKg' && isWeighed) &&
+        winners(metric, bikes).includes(index),
+    ).map(({ reason }) => reason);
+    const text = joinList([...new Set(reasons)]);
+    if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
   });
-  return choices.length ? `Elige ${choices.join('; ')}.` : undefined;
+  if (!choices.size) return undefined;
+  // Las motos con las mismas ventajas se nombran juntas.
+  return `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`;
 }
 
 /**

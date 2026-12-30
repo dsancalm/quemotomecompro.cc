@@ -87,7 +87,7 @@ const pictured = types.flatMap((one) => {
       <h2>Por marca</h2>
       <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
     </div>
-    <ul class="jump">
+    <ul class="jump brands">
       {brands.slice(0, BRANDS_SHOWN).map(({ name, slug }) => <li><a href={`${base}marcas/${slug}/`}>{name}</a></li>)}
     </ul>
   </section>
@@ -200,6 +200,14 @@ const pictured = types.flatMap((one) => {
 
     h3 {
       margin-top: 0.5rem;
+    }
+  }
+
+  /* En el móvil, la portada enseña solo lo primero. El resto está en `/comparar/` y `/marcas/`. */
+  @media (max-width: 47.99rem) {
+    .brands > :nth-child(n + 13),
+    :global(.duels li:nth-child(n + 4)) {
+      display: none;
     }
   }
 </style>

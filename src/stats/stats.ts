@@ -1,6 +1,7 @@
-import type { Category, IndexedBike } from '~/catalog/schema';
-import { CATEGORY_NAMES } from '~/catalog/specs';
+import type { IndexedBike } from '~/catalog/schema';
 import {
+  type ChoiceKey,
+  choiceOf,
   type Filters,
   type Limits,
   type RangeKey,
@@ -49,31 +50,39 @@ export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
     .filter((point): point is Point => point.count >= MIN_COUNT);
 }
 
-export interface TypeSpread {
-  type: Category;
+export interface Spread {
+  value: string;
   name: string;
   low: number;
   middle: number;
   high: number;
   count: number;
+  /** Filtros del catálogo que muestran esas mismas motos, ordenadas por el dato. */
+  search: string;
 }
 
-/** Entre qué valores está el 80 % central de cada tipo de moto, de menor a mayor. */
-export function spreadByType(
+/**
+ * Entre qué valores está el 80 % central de cada tipo de moto o de cada carnet, de menor a mayor.
+ */
+export function spreadBy(
   bikes: IndexedBike[],
+  group: ChoiceKey,
   key: RangeKey,
-): TypeSpread[] {
-  return [...Map.groupBy(bikes, ({ category }) => category)]
-    .flatMap(([type, own]) => {
+  filters: Filters = {},
+): Spread[] {
+  const { of, name } = choiceOf(group);
+  return [...Map.groupBy(select(bikes, filters).bikes, of)]
+    .flatMap(([value, own]) => {
       const values = known(own, key);
-      if (!type || values.length < MIN_COUNT) return [];
+      if (!value || values.length < MIN_COUNT) return [];
       return {
-        type,
-        name: CATEGORY_NAMES[type],
+        value,
+        name: name(value),
         low: quantile(values, 0.1) as number,
         middle: quantile(values, 0.5) as number,
         high: quantile(values, 0.9) as number,
         count: values.length,
+        search: `?${writeFilters({ ...filters, [group]: [value] })}&orden=${key}`,
       };
     })
     .sort((a, b) => a.middle - b.middle);

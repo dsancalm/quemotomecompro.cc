@@ -5,7 +5,7 @@ import {
   crossCount,
   medianByYear,
   quantile,
-  spreadByType,
+  spreadBy,
   topBrands,
 } from './stats';
 
@@ -45,7 +45,7 @@ it('cada año cuenta las motos que estaban a la venta, sin las de 125', () => {
 });
 
 it('el reparto por tipo va del menos al más, sin los tipos con pocas motos', () => {
-  const rows = spreadByType(
+  const rows = spreadBy(
     [
       ...bikes(20, (index) => ({
         category: 'sport',
@@ -57,10 +57,32 @@ it('el reparto por tipo va del menos al más, sin los tipos con pocas motos', ()
       })),
       ...bikes(3, () => ({ category: 'trial', specs: { weightKg: 70 } })),
     ],
+    'tipo',
     'peso',
   );
-  expect(rows.map(({ type }) => type)).toEqual(['scooter', 'sport']);
+  expect(rows.map(({ value }) => value)).toEqual(['scooter', 'sport']);
   expect(rows[0]).toMatchObject({ low: 102, middle: 110, high: 118 });
+});
+
+// El precio de una moto de 1995 no dice lo que cuesta hoy una de su carnet.
+it('con un filtro, cada carnet cuenta y enlaza solo las motos que lo cumplen', () => {
+  const small = { displacementCc: 125, powerKw: 8, weightKg: 120 };
+  const all = [
+    ...bikes(25, () => ({ specs: { ...small, priceEur: 4000 } })),
+    ...bikes(30, () => ({
+      yearFrom: 1995,
+      yearTo: 1999,
+      specs: { ...small, priceEur: 1000 },
+    })),
+  ];
+  const [row, ...others] = spreadBy(all, 'carnet', 'precio', {
+    anos: [2021, undefined],
+  });
+  expect(others).toEqual([]);
+  expect(row).toMatchObject({ name: 'A1 o B', middle: 4000, count: 25 });
+  const params = new URLSearchParams(row?.search);
+  expect(select(all, readFilters(params)).bikes).toHaveLength(25);
+  expect(params.get('orden')).toBe('precio');
 });
 
 // Cada casilla enlaza al catálogo. Si el número no coincidiera, el gráfico parecería falso.

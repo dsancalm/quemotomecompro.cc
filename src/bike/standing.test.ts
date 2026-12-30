@@ -26,7 +26,7 @@ describe('standingsOf', () => {
 
   it('señala la barra en la que cae la moto', () => {
     expect(standingOf(151)?.own).toBe(0);
-    expect(standingOf(250)?.own).toBe(39);
+    expect(standingOf(250)?.own).toBe(19);
     // La barra más alta ocupa toda la altura y ninguna la supera.
     expect(Math.max(...(standingOf(151)?.bars ?? []))).toBe(1);
   });

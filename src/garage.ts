@@ -66,6 +66,13 @@ export function park(bike: Parked, compared: string[]) {
   dispatchEvent(new Event('storage'));
 }
 
+/** Guarda en la barra vacía una comparativa abierta desde la propia web. */
+export function parkAll(bikes: Parked[]) {
+  if (read().length) return;
+  write(bikes);
+  dispatchEvent(new Event('storage'));
+}
+
 /**
  * Marca los botones de las motos que ya están en la barra. Se debe llamar cuando aparecen botones
  * nuevos.
@@ -169,13 +176,13 @@ export function openGarage(tray: HTMLElement) {
       fetch(tray.dataset.catalog, { priority: 'low' }).catch(() => {});
     go?.toggleAttribute('data-waiting', !isReady);
     if (go) {
-      go.textContent = isReady ? `Comparar ${parked.length}` : 'Falta otra';
-      if (isReady)
-        go.href = versusUrl(
-          base,
-          parked.map(({ id }) => id),
-        );
-      else go.removeAttribute('href');
+      go.textContent = isReady ? `Comparar ${parked.length}` : 'Elegir otra';
+      go.href = isReady
+        ? versusUrl(
+            base,
+            parked.map(({ id }) => id),
+          )
+        : `${base}comparar/`;
     }
     document.documentElement.toggleAttribute('data-parked', parked.length > 0);
     for (const count of document.querySelectorAll('[data-parked-count]'))

@@ -301,6 +301,11 @@
     }
   }
 
+  /* Junto a la letra en negrita, la flecha de serie parece más fina que el texto. */
+  :is(.btn, .go) .lucide-arrow-right {
+    stroke-width: 2.75;
+  }
+
   .btn-quiet {
     --fill: var(--color-foreground);
 

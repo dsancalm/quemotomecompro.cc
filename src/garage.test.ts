@@ -23,9 +23,11 @@ afterEach(() => {
   (document.querySelector('[data-empty]') as HTMLElement).click();
 });
 
-it('con dos motos apartadas enlaza su comparativa', () => {
+it('con una moto lleva a elegir otra, y con dos a su comparativa', () => {
   button('MT-07').click();
-  expect(go().hasAttribute('href')).toBe(false);
+  expect(go().textContent).toBe('Elegir otra');
+  // El comparador sin motos en la dirección empieza con las de la barra.
+  expect(go().getAttribute('href')).toBe('/base/comparar/');
   button('Z650').click();
   const url = new URL(go().href, 'https://x.es');
   expect(url.pathname).toBe('/base/comparar/');

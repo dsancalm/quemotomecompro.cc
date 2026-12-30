@@ -14,7 +14,7 @@ type RankedSpec = keyof typeof WORDS;
 const RANKED = Object.keys(WORDS) as RankedSpec[];
 /** Con menos motos, un porcentaje no es representativo. */
 const MIN_PEERS = 20;
-const BINS = 40;
+const BINS = 20;
 
 /** Cifras de un tipo de moto, ordenadas. */
 export type Distributions = Record<RankedSpec, number[]>;

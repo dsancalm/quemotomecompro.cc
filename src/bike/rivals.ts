@@ -11,6 +11,16 @@ const UNKNOWN = 0.3;
  */
 const MAX_RATIO = 1.6;
 
+/** Coincidieron a la venta al menos la mitad de los años de la que menos tiempo se vendió. */
+const areContemporary = (a: Bike, b: Bike) => {
+  const shared =
+    Math.min(a.yearTo, b.yearTo) - Math.max(a.yearFrom, b.yearFrom) + 1;
+  const shortest = Math.min(
+    ...[a, b].map(({ yearFrom, yearTo }) => yearTo - yearFrom + 1),
+  );
+  return shared >= shortest / 2;
+};
+
 const areComparable = (a: Bike, b: Bike) => {
   const ratios = COMPARED.flatMap((key) => {
     const [one, other] = [a.specs[key], b.specs[key]];
@@ -37,8 +47,7 @@ export function rivalsOf(bike: Bike, peers: Bike[]): Bike[] {
       (peer) =>
         peer.photo &&
         peer.brand !== bike.brand &&
-        peer.yearFrom <= bike.yearTo &&
-        peer.yearTo >= bike.yearFrom &&
+        areContemporary(bike, peer) &&
         areComparable(bike, peer),
     )
     .map((peer) => ({

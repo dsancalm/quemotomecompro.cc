@@ -1122,6 +1122,41 @@ describe('comparar', () => {
     ]);
   });
 
+  // Sin esto, el veredicto callaba que las dos BMW dan más potencia y no nombraba ninguna.
+  it('dos que empatan en cabeza se recomiendan las dos por esa ventaja', () => {
+    const verdictOf = (...specs: IndexedBike['specs'][]) =>
+      compare(
+        'prueba 1 vs prueba 2 vs prueba 3',
+        specs.map((own, index) => ({
+          ...(testBikes[0] as IndexedBike),
+          id: `${index}`,
+          model: `Prueba ${index + 1}`,
+          specs: own,
+        })),
+      ).summary.find((one) => one.startsWith('Elige '));
+    const light = { powerKw: 70, weightKg: 210 };
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268 },
+        { powerKw: 100, weightKg: 249 },
+        light,
+      ),
+    ).toBe(
+      'Elige la Prueba 1 o la Prueba 2 si buscas más potencia; la Prueba 3 si buscas menos peso.',
+    );
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268 },
+        { powerKw: 100, weightKg: 210 },
+        light,
+      ),
+    ).toBe(
+      'Elige la Prueba 1 si buscas más potencia; la Prueba 2 si buscas más potencia y menos peso; la Prueba 3 si buscas menos peso.',
+    );
+    // Lo que tienen las tres no ayuda a elegir.
+    expect(verdictOf(light, light, light)).toBeUndefined();
+  });
+
   it('no recomienda dos motos distintas por pesar menos', () => {
     const catalog = [
       { weightKg: 200, dryWeightKg: 190 },

@@ -45,6 +45,19 @@ describe('rivalsOf', () => {
     ).toEqual([]);
   });
 
+  // La primera parecida a la MT-07 de 2014 era una Monster que dejó de venderse ese mismo año.
+  it('no propone la que solo coincidió con ella al final de su vida', () => {
+    expect(
+      brandsFor([
+        bike('Ducati', { yearFrom: 2004, yearTo: 2010 }),
+        bike('BMW', { yearFrom: 2020, yearTo: 2026 }),
+        // De los seis años que se vendió, coincidieron tres.
+        bike('KTM', { yearFrom: 2018, yearTo: 2023 }),
+        bike('Honda', { yearFrom: 1990, yearTo: 2026 }),
+      ]),
+    ).toEqual(['KTM', 'Honda']);
+  });
+
   it('enseña una por marca, para que haya donde elegir', () => {
     expect(
       brandsFor([bike('Honda'), bike('Honda', { id: 'h2' }), bike('Suzuki')]),

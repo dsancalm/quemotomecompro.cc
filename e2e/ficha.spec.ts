@@ -61,3 +61,32 @@ test('se llega a cualquier ficha desde las marcas', async ({ page }) => {
   await page.locator(`.versions a[href$="/motos/${newer?.id}/"]`).click();
   await page.waitForURL(`**/motos/${newer?.id}/`);
 });
+
+// Dos fotos con el mismo nombre en una página anulan la transición, y el cambio se ve de golpe.
+test('de una ficha a otra parecida, y al volver, la moto viaja', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    addEventListener('pagereveal', ({ viewTransition }) => {
+      const arrival = viewTransition
+        ? viewTransition.ready.then(
+            () => 'viaja',
+            ({ message }) => message,
+          )
+        : 'sin transición';
+      Object.assign(window, { arrival });
+    });
+  });
+  const arrival = () =>
+    page.evaluate(() => (window as unknown as { arrival: unknown }).arrival);
+  await page.goto('./motos/kawasaki-z900-2017/');
+  await page.locator('.rivals .card h3 a').first().click();
+  await page.waitForURL((url) => !url.pathname.includes('z900'));
+  expect(await arrival()).toBe('viaja');
+  await page.goBack();
+  expect(await arrival()).toBe('viaja');
+  await expect(page.locator('.scene .shot img')).toHaveCSS(
+    'view-transition-name',
+    'bike',
+  );
+});

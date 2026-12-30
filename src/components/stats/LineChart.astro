@@ -1,4 +1,5 @@
 ---
+import { ChevronDown } from 'lucide-react';
 import { formatNumber } from '~/catalog/specs';
 import type { medianByYear } from '~/stats/stats';
 
@@ -38,7 +39,7 @@ const years = [0, 0.25, 0.5, 0.75, 1].map((share) => points[Math.round(share * l
     <div class="years" aria-hidden="true">{years.map((year) => <span>{year}</span>)}</div>
   </div>
   <details>
-    <summary>Ver los datos</summary>
+    <summary>Ver los datos <ChevronDown size={18} aria-hidden="true" /></summary>
     <table>
       <thead><tr><th scope="col">Año</th><th scope="col">{unit}</th><th scope="col">Motos</th></tr></thead>
       <tbody>
@@ -72,7 +73,9 @@ const years = [0, 0.25, 0.5, 0.75, 1].map((share) => points[Math.round(share * l
     };
     area.addEventListener('pointermove', show);
     area.addEventListener('pointerdown', show);
-    area.addEventListener('pointerleave', () => {
+    area.addEventListener('pointerleave', ({ pointerType }) => {
+      // El dedo tapa el gráfico mientras lo toca, por lo que el dato se lee al levantarlo.
+      if (pointerType === 'touch') return;
       cursor.hidden = tip.hidden = true;
     });
   }
@@ -118,7 +121,7 @@ const years = [0, 0.25, 0.5, 0.75, 1].map((share) => points[Math.round(share * l
     touch-action: pan-y;
   }
 
-  svg {
+  .area svg {
     width: 100%;
     height: 100%;
     overflow: visible;
@@ -180,5 +183,33 @@ const years = [0, 0.25, 0.5, 0.75, 1].map((share) => points[Math.round(share * l
 
   details {
     margin-top: 0.5rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    svg {
+      transition: rotate 0.35s var(--ease-spring);
+    }
+
+    [open] > & svg {
+      rotate: 180deg;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
   }
 </style>
