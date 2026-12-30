@@ -1,8 +1,9 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { indexed } from '~/catalog';
-import { toColumns, toRows } from './columns';
+import { toColumns } from './columns';
+import { loadCatalog } from './explore/load';
 
-it('el buscador recibe el mismo catálogo, sin huecos donde no hay dato', () => {
-  const sent = JSON.parse(JSON.stringify(toColumns(indexed)));
-  expect(toRows(sent)).toStrictEqual(indexed);
+it('el buscador recibe el mismo catálogo, sin huecos donde no hay dato', async () => {
+  vi.stubGlobal('fetch', async () => Response.json(toColumns(indexed)));
+  expect(await loadCatalog('/c.json')).toStrictEqual(indexed);
 });

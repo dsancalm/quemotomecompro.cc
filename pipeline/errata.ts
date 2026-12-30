@@ -60,6 +60,9 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'harley-davidson-street-750-2014': ['seatHeightMm'],
   'honda-crf450r-2002': ['seatHeightMm'],
   'honda-dn-01-2008': ['seatHeightMm'],
+  // El motor va en la rueda, y su par no se puede comparar con el de un motor con transmisión. La TVS
+  // iQube tiene el mismo problema.
+  'honda-em1-e-2023': ['torqueNm'],
   'honda-forza-300-2013': ['seatHeightMm'],
   // Unas matriculaciones indican 60 y 43 kW y otras, de la misma moto, 45 y 24.
   'honda-nt650-hawk-gt-1991': ['powerKw'],
@@ -163,6 +166,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'triumph-speed-four-2001': ['torqueNm'],
   // El dato mezcla la versión de 106 CV con la normal, de 99 kW.
   'triumph-speed-triple-r-2014': ['powerKw'],
+  'tvs-iqube-electric-2020': ['torqueNm'],
   // El peso corresponde a la versión de 2006 con ABS.
   'yamaha-fjr1300-2001': ['weightKg', 'dryWeightKg'],
   'yamaha-fjr1300-2003': ['weightKg', 'dryWeightKg'],

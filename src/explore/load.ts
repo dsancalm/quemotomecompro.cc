@@ -10,7 +10,13 @@ export function loadCatalog(url: string): Promise<IndexedBike[]> {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.json();
     })
-    .then(toRows<IndexedBike>)
+    // Una moto sin ningún dato técnico llega sin `specs`.
+    .then((columns) =>
+      toRows<IndexedBike>(columns).map((bike) => ({
+        ...bike,
+        specs: bike.specs ?? {},
+      })),
+    )
     .catch((error) => {
       catalog = undefined;
       throw error;
