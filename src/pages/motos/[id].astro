@@ -26,8 +26,7 @@ import Credit from '~/components/Credit';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
-import { canBeRestricted } from '~/search/criteria';
-import { isTrike, licenceFor } from '~/search/licence';
+import { canBeRestricted, describeLicence, isTrike, licenceFor } from '~/search/licence';
 
 export const getStaticPaths = () => {
   // Una moto eléctrica no se compara con las de gasolina.
@@ -142,7 +141,7 @@ const price = formatSpec('priceEur', bike.specs);
               </div>
             ))
           }
-          {licence && <div><dt>Carnet</dt><dd>{licence} {isLimitable && <small>o A2 limitada</small>}</dd></div>}
+          {licence && <div><dt>Carnet</dt><dd>{licence} <small>{describeLicence(indexedBike)?.slice(licence.length)}</small></dd></div>}
         </dl>
         <CompareButton bike={indexedBike} isWide />
       </div>

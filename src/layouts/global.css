@@ -589,9 +589,20 @@
   .tray,
   .compare,
   .credit summary,
+  .foot,
+  .versus .space,
   button {
     /* biome-ignore lint/complexity/noImportantStyles: cada componente pone la suya con más peso. */
     display: none !important;
+  }
+
+  /* El navegador no imprime los fondos, y el texto blanco no se leería. */
+  .on-night,
+  .on-night * {
+    /* biome-ignore lint/complexity/noImportantStyles: cada componente pone el suyo con más peso. */
+    background: none !important;
+    /* biome-ignore lint/complexity/noImportantStyles: cada componente pone el suyo con más peso. */
+    color: var(--color-foreground) !important;
   }
 
   .card,

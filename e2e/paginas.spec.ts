@@ -39,15 +39,21 @@ for (const path of PAGES) {
 
   test(`${path} cabe en un móvil de 320 px`, async ({ page, isMobile }) => {
     test.skip(!isMobile, 'La anchura es la misma en los dos proyectos.');
-    await page.setViewportSize({ width: 320, height: 640 });
-    await settle(page, path);
-    // Con `innerWidth` no se detectaría, porque el móvil aleja la página para que quepa.
-    const overflow = await page.evaluate(
-      () =>
-        document.documentElement.scrollWidth -
-        document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    // La segunda altura es la de una página ampliada al 400 %.
+    for (const height of [640, 256]) {
+      await page.setViewportSize({ width: 320, height });
+      await settle(page, path);
+      // Con `innerWidth` no se detectaría, porque el móvil aleja la página para que quepa.
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+      // El menú inferior es fijo, y lo que se sale de él no cuenta como página.
+      const menu = await page.locator('.dock > button').boundingBox();
+      expect((menu?.x ?? 0) + (menu?.width ?? 0)).toBeLessThanOrEqual(320);
+    }
   });
 }
 
@@ -197,6 +203,22 @@ test('un enlace antiguo abre la misma generación que se guardó', async ({
       'href',
       new RegExp(`/motos/${id}/$`),
     );
+});
+
+test('los enlaces antiguos a una parte de la portada llegan a ella', async ({
+  page,
+}) => {
+  for (const [id, title] of [
+    ['tipos', 'Empieza por el tipo'],
+    ['listas', 'Listas ya hechas'],
+    ['frente-a-frente', 'Las dudas de siempre'],
+    ['marcas', 'Por marca'],
+  ] as const) {
+    await page.goto(`./#${id}`);
+    await expect(
+      page.locator(`#${id}`).getByRole('heading', { name: title }),
+    ).toBeInViewport();
+  }
 });
 
 test('el mando de la portada cambia de moto y lleva a su tramo', async ({

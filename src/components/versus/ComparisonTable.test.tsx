@@ -64,7 +64,7 @@ it('marca las filas en las que ninguna moto se distingue', () => {
   render(
     <ComparisonTable
       {...compare([
-        bike('A', { powerKw: 70, tankL: 17 }),
+        bike('A', { powerKw: 70, tankL: 17, seatHeightMm: 800 }),
         bike('B', { powerKw: 90, tankL: 17 }),
       ])}
     />,
@@ -73,6 +73,8 @@ it('marca las filas en las que ninguna moto se distingue', () => {
     screen.getByRole('row', { name: new RegExp(`^${label}`) }).dataset.same;
   expect(isSame('Depósito')).toBe('true');
   expect(isSame('Potencia')).toBe('false');
+  // Que falte un dato no quiere decir que las motos sean distintas.
+  expect(isSame('Altura del asiento')).toBe('true');
 });
 
 // La cifra y su unidad se separan para que la señal no quede sola en otra línea. Al separarlas no

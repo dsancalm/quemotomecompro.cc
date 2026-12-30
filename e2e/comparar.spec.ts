@@ -67,6 +67,65 @@ test('con motos apartadas no se enseña antes el comparador vacío', async ({
   await expect(
     page.getByRole('columnheader', { name: /^Yamaha MT-07/ }),
   ).toBeVisible();
+
+// Al volver, se veía la moto recién quitada o las de la barra en lugar de la comparativa anterior.
+test('«Atrás» deshace cada cambio, también en la barra', async ({ page }) => {
+  const parked = () =>
+    page.evaluate(
+      () => JSON.parse(localStorage.getItem('garage') ?? '[]').length,
+    );
+  const shows = async (count: number) => {
+    await expect(page.locator('.versus h3')).toHaveCount(count);
+    await expect.poll(parked).toBe(count);
+  };
+  const pick = async (name: string) => {
+    await page.getByRole('combobox').pressSequentially(name);
+    await page.getByRole('option').first().click();
+  };
+  await page.goto('./comparar/');
+  await pick('mt07');
+  await shows(1);
+  await pick('z650');
+  await shows(2);
+  await page.goBack();
+  await shows(1);
+  await page.goBack();
+  await shows(0);
+  await page.goForward();
+  await shows(1);
+  // Las motos que venían de la barra también quedan en la dirección.
+  await page.goto('./comparar/');
+  await shows(1);
+  await page.getByRole('button', { name: /^Quitar/ }).click();
+  await shows(0);
+  await page.goBack();
+  await shows(1);
+});
+
+// Con doce opciones, tres de cada cuatro Vespa no aparecían y nada lo decía.
+test('ofrece todas las motos con ese nombre o dice que hay más', async ({
+  page,
+}) => {
+  await page.goto('./comparar/');
+  const field = page.getByRole('combobox');
+  const more = page.getByText('Hay más: escribe el año o la cilindrada.');
+  await field.pressSequentially('honda');
+  await expect(page.getByRole('option')).toHaveCount(50);
+  await expect(more).toBeVisible();
+  await field.fill('vespa');
+  await expect(more).toBeHidden();
+  expect(await page.getByRole('option').count()).toBeGreaterThan(12);
+});
+
+test('una comparativa impresa se lee sin los fondos', async ({ page }) => {
+  await page.goto('./comparar/?q=z900 vs cb650r');
+  const verdict = page.locator('.verdict').first();
+  await verdict.waitFor();
+  await page.emulateMedia({ media: 'print' });
+  await expect(verdict).toHaveCSS('color', 'rgb(20, 26, 33)');
+  await expect(page.locator('.foot')).toBeHidden();
+  await expect(page.locator('.versus .space')).toBeHidden();
+
 });
 
 test('se elige con el teclado', async ({ page, isMobile }) => {

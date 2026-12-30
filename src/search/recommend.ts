@@ -308,7 +308,7 @@ function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
 export function chooseFor(
   criteria: Criterion[],
   cited: IndexedBike[],
-): { verdict?: string | undefined; details: string } {
+): { verdict: string; details: string } {
   const bikes = cited.map(withEstimates);
   const outdated = bikes.every(isOnSale)
     ? []
@@ -354,12 +354,17 @@ export function chooseFor(
     first?.distance === second?.distance &&
     first?.place === second?.place &&
     first?.score === second?.score;
-  const sentences = ranked.flatMap(({ bike, misses }) => {
-    if (!misses.length) return [];
+  const sentences = ranked.flatMap(({ bike }) => {
     const missed = known.filter(
       ({ required, score }) => required && score(bike) !== 1,
     );
-    return `${nameOf(bike)}: ${[...misses, ...factsFor(bike, missed)].join('; ')}.`;
+    if (!missed.length) return [];
+    const others = missed.filter(({ need }) => !need?.(bike));
+    return `${nameOf(bike)}: ${[
+      ...missed.flatMap(({ need }) => need?.(bike) ?? []),
+      ...rank(bike, others).misses,
+      ...factsFor(bike, others),
+    ].join('; ')}.`;
   });
   if (outdated.length)
     sentences.push(
@@ -371,20 +376,23 @@ export function chooseFor(
     );
   const bests = known.map((criterion) => bestAt(criterion, bikes).join());
   const winning = [...new Set(bests)];
-  const verdicts = winning.map((best) => {
+  const verdicts: string[] = [];
+  // Lo que cumplen todas o no distingue a ninguna no ayuda a elegir.
+  const even: string[] = [];
+  for (const best of winning) {
     const items = known.filter((_, i) => bests[i] === best);
     if (!best) {
       const met = items.filter(
         ({ required, score }) =>
           required && bikes.every((bike) => score(bike) === 1),
       );
-      const even = items.filter((item) => !met.includes(item));
-      return [
-        ...(met.length
-          ? [`${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`]
-          : []),
-        ...(even.length ? [`Para ${list(even)} no destaca ninguna.`] : []),
-      ].join(' ');
+      const tied = items.filter((item) => !met.includes(item));
+      if (met.length)
+        even.push(
+          `${bikes.length > 2 ? 'Todas' : 'Las dos'} cumplen ${list(met)}.`,
+        );
+      if (tied.length) even.push(`Para ${list(tied)} no destaca ninguna.`);
+      continue;
     }
     const names = best
       .split(',')
@@ -399,16 +407,17 @@ export function chooseFor(
       ({ metric, isExtreme }) =>
         isExtreme && metric && winners(metric, bikes).join() !== best,
     );
-    return `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'}${isClose ? ', por poco,' : ''} ${joinList(names)}.`;
-  });
-  if (first && !isTie && winning.filter(Boolean).length > 1)
+    verdicts.push(
+      `Para ${list(items)} ${verb}${names.length > 1 ? 'n' : ''} ${isShort ? 'más' : 'mejor'}${isClose ? ', por poco,' : ''} ${joinList(names)}.`,
+    );
+  }
+  const details = [...even, ...sentences];
+  if (first && !isTie && verdicts.length > 1)
     return {
       verdict: `En conjunto, ${first.misses.length ? 'se acerca más' : 'encaja mejor'} la ${nameOf(first.bike)}.`,
-      details: [...verdicts, ...sentences].join(' '),
+      details: [...verdicts, ...details].join(' '),
     };
-  if (!winning.some(Boolean))
-    return { details: [...verdicts, ...sentences].join(' ') };
-  return { verdict: verdicts.join(' '), details: sentences.join(' ') };
+  return { verdict: verdicts.join(' '), details: details.join(' ') };
 }
 
 const factsFor = (bike: IndexedBike, criteria: Criterion[]) => [

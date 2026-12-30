@@ -57,11 +57,39 @@ it('compara las motos de la dirección y destaca cuál elegir', async () => {
 it('contesta en grande a lo que se pregunta', async () => {
   open('?q=z900 2025 vs cb650r cual pesa mas');
   await compared();
-  const said = document.querySelector('.verdict')?.textContent ?? '';
-  expect(said).toMatch(/^La que más pesa es la Z900/);
-  const notices = document.querySelector('.notices')?.textContent;
-  expect(notices).toContain('Elige ');
-  expect(notices).not.toContain('La que más pesa');
+  const said = [...document.querySelectorAll('.verdict')].map(
+    ({ textContent }) => textContent,
+  );
+  expect(said[0]).toMatch(/^La que más pesa es la Z900/);
+  expect(said[1]).toMatch(/^Elige /);
+  expect(document.querySelector('.notices')?.textContent).not.toMatch(
+    /La que más pesa|Elige/,
+  );
+});
+
+// Se veía una sola moto, sin ninguna explicación.
+it('dice por qué solo se ve una moto', async () => {
+  open('?q=z900 2025 vs motoinventada 500');
+  expect(await compared()).toEqual(['Kawasaki Z900']);
+  expect(screen.getByText(/«motoinventada 500»/)).toBeTruthy();
+  cleanup();
+  open('?q=cb650r vs cb650r');
+  await compared();
+  expect(screen.getByText(/la misma moto más de una vez/)).toBeTruthy();
+});
+
+it('avisa si una moto del enlace ya no está en el catálogo', async () => {
+  const gone = 'Alguna moto de este enlace ya no está en el catálogo.';
+  open(`?id=${CB650R}&id=no-existe`);
+  expect(await compared()).toEqual(['Honda CB650R']);
+  expect(screen.getByText(gone)).toBeTruthy();
+  cleanup();
+  open('?id=no-existe');
+  expect(await screen.findByText(gone)).toBeTruthy();
+  cleanup();
+  open(`?id=${CB650R}`);
+  await compared();
+  expect(screen.queryByText(gone)).toBeNull();
 });
 
 it('entiende una comparación escrita', async () => {
@@ -82,6 +110,16 @@ it('sin motos en la dirección, empieza con las que se han apartado', async () =
   localStorage.setItem('garage', JSON.stringify([{ id: CB650R, name: 'x' }]));
   open();
   expect(await compared()).toEqual(['Honda CB650R']);
+});
+
+// Cada mes salen motos del catálogo. Si la barra conservara una, dejaría de seguir a la comparativa.
+it('la barra olvida las motos que ya no están en el catálogo', async () => {
+  const parked = [CB650R, 'no-existe'].map((id) => ({ id, name: 'x' }));
+  localStorage.setItem('garage', JSON.stringify(parked));
+  open();
+  expect(await compared()).toEqual(['Honda CB650R']);
+  expect(location.search).toBe(`?id=${CB650R}`);
+  expect(JSON.parse(localStorage.getItem('garage') ?? '')).toHaveLength(1);
 });
 
 it('una comparación escrita no se cambia por las motos que se han apartado', async () => {
@@ -110,6 +148,12 @@ it('guarda en la barra la comparativa abierta desde la propia web', async () => 
   await compared();
   expect(parked()).toEqual([]);
   cleanup();
+  open(versus);
+  await compared();
+  expect(parked()).toEqual([Z900, CB650R]);
+  cleanup();
+  // «Compararlas» desde la ficha de una moto que ya estaba en la barra.
+  localStorage.setItem('garage', JSON.stringify([{ id: Z900, name: 'x' }]));
   open(versus);
   await compared();
   expect(parked()).toEqual([Z900, CB650R]);

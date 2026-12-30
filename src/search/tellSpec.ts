@@ -2,9 +2,8 @@ import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatSpec, type NumericSpec, specLabel } from '~/catalog/specs';
 import { withEstimates } from './bikes';
-import { canBeRestricted } from './criteria';
 import { interpret } from './interpret';
-import { licenceFor } from './licence';
+import { canBeRestricted, licenceFor } from './licence';
 import { joinExactName } from './names';
 import { type Recommendation, recommend } from './recommend';
 

@@ -343,18 +343,12 @@ function tryCompare(
         ? withAllSales(compared, catalog)
         : compared,
     );
-    comparison.verdict = verdict ?? comparison.verdict;
-    comparison.summary.splice(
-      1,
-      0,
-      ...[verdict ?? '', details].filter(Boolean),
-    );
+    if (verdict) comparison.verdict.unshift(verdict);
+    comparison.summary.splice(1, 0, ...[verdict, details].filter(Boolean));
   }
-  const [most] = answerMost(text, compared);
-  if (most) {
-    comparison.verdict = most;
-    comparison.summary.splice(1, 0, most);
-  }
+  const most = answerMost(text, compared);
+  comparison.verdict.unshift(...most);
+  comparison.summary.splice(1, 0, ...most);
   comparison.summary.splice(1, 0, ...explainDoubts(request));
   const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
   if (unwanted.length)

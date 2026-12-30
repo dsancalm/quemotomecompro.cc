@@ -45,8 +45,7 @@ const REMOVER = '.versus .compare';
 async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
   const params = new URLSearchParams(location.search);
   const query = params.get('q');
-  const asked = params.getAll('id');
-  const ids = [...new Set(asked.length || query ? asked : parkedIds())];
+  const ids = [...new Set(params.getAll('id'))];
   const bikes = ids.flatMap(
     (id) => catalog.find((bike) => bike.id === id) ?? [],
   );
@@ -55,7 +54,12 @@ async function read(catalog: IndexedBike[]): Promise<Comparison | undefined> {
     const found = answer(query, catalog);
     return found.kind === 'comparison' ? found : undefined;
   }
-  return bikes.length ? compare(bikes.slice(0, MAX_COMPARED)) : undefined;
+  const comparison = compare(bikes.slice(0, MAX_COMPARED));
+  if (bikes.length < ids.length)
+    comparison.summary.push(
+      'Alguna moto de este enlace ya no está en el catálogo.',
+    );
+  return comparison;
 }
 
 const parkedFrom = (bike: IndexedBike) => ({
@@ -84,6 +88,14 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
 
   useEffect(() => {
     if (!catalog) return;
+    /** Motos que se comparan. Es `undefined` hasta que se sabe cuáles son. */
+    let shown: string[] | undefined;
+    // Las motos de la barra pasan a la dirección, para que «Atrás» vuelva a cada comparativa.
+    if (!/[?&](?:id|q)=/.test(location.search)) {
+      shown = parkedIds();
+      const ids = shown.filter((id) => catalog.some((bike) => bike.id === id));
+      if (ids.length) history.replaceState(null, '', versusUrl(baseUrl, ids));
+    }
     const show = async () => {
       const { search } = location;
       let hasFailed = false;
@@ -93,13 +105,18 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
       });
       // Mientras se cargaba el buscador, se ha podido pasar a otra comparativa.
       if (search !== location.search) return;
-      // Un enlace de fuera no modifica la barra, pero desde la propia web se espera poder seguir.
-      if (
-        found &&
-        found.bikes.length > 1 &&
-        document.referrer.startsWith(location.origin + baseUrl)
-      )
-        follow([], found.bikes.map(parkedFrom));
+      if (!hasFailed) {
+        const next = (found?.bikes ?? []).map(parkedFrom);
+        const ids = next.map(({ id }) => id);
+        // Un enlace de fuera no modifica la barra, pero desde la propia web se espera poder seguir.
+        if (
+          shown ||
+          (ids.length > 1 &&
+            document.referrer.startsWith(location.origin + baseUrl))
+        )
+          follow(shown ?? ids, next);
+        shown = ids;
+      }
       setResult(found);
       setFailed(hasFailed ? 'search' : undefined);
       document.title =
@@ -123,7 +140,6 @@ export default function Comparator({ baseUrl, indexUrl, children }: Props) {
   const bikes = result?.bikes ?? [];
   const ids = bikes.map(({ id }) => id);
   const open = (chosen: IndexedBike[], focus: string[]) => {
-    follow(ids, chosen.map(parkedFrom));
     next.current = focus;
     history.pushState(
       null,

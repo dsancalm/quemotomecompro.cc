@@ -9,7 +9,7 @@ import {
 } from '~/catalog/specs';
 import { isOnSale } from './bikes';
 import { ESTIMATES } from './estimates';
-import { LICENCES, type Licence, licenceFor } from './licence';
+import { canBeRestricted, LICENCES, type Licence, licenceFor } from './licence';
 import { isOfBrands } from './names';
 import type { Range } from './reader';
 
@@ -42,6 +42,8 @@ export interface Criterion {
   guess?: { basis: string; score: Criterion['score'] };
   /** Dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
+  /** Qué hace falta con una moto que no lo cumple. Sustituye a «No cumple» y al dato. */
+  need?: ((bike: IndexedBike) => string | undefined) | undefined;
 }
 
 const FACTS: Partial<Record<NumericSpec, string>> = {
@@ -272,6 +274,13 @@ export const ridableWith = (
       ? 'carnet A (por potencia se podría limitar a A2)'
       : `carnet ${needed}`;
   },
+  need: (bike) => {
+    const needed = licenceFor(bike);
+    return (
+      needed &&
+      `Necesita el carnet ${needed}${licence === 'A2' && canBeRestricted(bike) ? ', aunque por potencia se podría limitar para el A2' : ''}`
+    );
+  },
 });
 
 /** Matriculaciones a partir de las cuales una moto se considera habitual. */
@@ -312,9 +321,6 @@ export const isMoped: Criterion = {
     ),
 };
 
-export const canBeRestricted = ({ specs }: IndexedBike) =>
-  specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
-
 /** Quien tiene el A2 no suele buscar una 125, aunque pueda llevarla. */
 export const usesA2: Criterion = {
   label: 'Potencia propia del A2',
@@ -325,6 +331,7 @@ export const usesA2: Criterion = {
 
 export const limitable: Criterion = {
   ...ridableWith('A2', 'Limitable a A2'),
+  need: undefined,
   score: (bike) =>
     licenceFor(bike) === undefined ? undefined : Number(canBeRestricted(bike)),
 };

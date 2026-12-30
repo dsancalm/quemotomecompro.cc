@@ -13,7 +13,7 @@ const byId = new Map(indexed.map((bike) => [bike.id, bike]));
 const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
 ---
 
-<section class="wrap duels">
+<section class="wrap duels" id="frente-a-frente">
   <h2>Las dudas de siempre</h2>
   <ul>
     {

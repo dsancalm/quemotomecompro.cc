@@ -13,7 +13,9 @@ export default function ComparisonTable({
   bikes,
   rows,
 }: Pick<Comparison, 'bikes' | 'rows'>) {
-  const isSame = (values: (string | undefined)[]) => new Set(values).size === 1;
+  // La falta de un dato no es una diferencia.
+  const isSame = (values: (string | undefined)[]) =>
+    new Set(values.filter((value) => value !== undefined)).size < 2;
   return (
     <div className="facts">
       <div className="heading">

@@ -55,7 +55,7 @@ const pictured = types.flatMap((one) => {
     <Dial />
   </div>
 
-  <section class="wrap section">
+  <section class="wrap section" id="tipos">
     <div class="heading"><h2>Empieza por el tipo</h2></div>
     <ul class="types">
       {
@@ -71,7 +71,7 @@ const pictured = types.flatMap((one) => {
     </ul>
   </section>
 
-  <section class="wrap section">
+  <section class="wrap section" id="listas">
     <div class="heading">
       <h2>Listas ya hechas</h2>
       <a href={`${base}listas/`} class="go">Ver las {LISTS.length} listas <ArrowRight size={18} aria-hidden="true" /></a>
@@ -82,7 +82,7 @@ const pictured = types.flatMap((one) => {
   <Figures />
   <Duels />
 
-  <section class="wrap section">
+  <section class="wrap section" id="marcas">
     <div class="heading">
       <h2>Por marca</h2>
       <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>

@@ -10,7 +10,7 @@ import {
 } from '~/catalog/specs';
 import { isOnSale, withEstimates } from './bikes';
 import type { Criterion } from './criteria';
-import { licenceFor } from './licence';
+import { describeLicence, LICENCES } from './licence';
 import { joinList } from './text';
 
 interface Row {
@@ -28,10 +28,10 @@ export interface Comparison {
   bikes: IndexedBike[];
   rows: Row[];
   summary: string[];
-  /** Frase del resumen que se destaca: qué moto elegir. */
-  verdict?: string | undefined;
+  /** Frases del resumen que se destacan: la respuesta a lo que se pregunta y qué moto elegir. */
+  verdict: string[];
   /** Frase del resumen que repite las cifras de la tabla. */
-  prose?: string | undefined;
+  prose: string;
 }
 
 type Figure = NonNullable<Criterion['metric']>;
@@ -193,6 +193,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       values: bikes.map(({ category }) => category && CATEGORY_NAMES[category]),
       best: [],
     },
+    { label: 'Carnet mínimo', values: bikes.map(describeLicence), best: [] },
     ...SPEC_KEYS.map((key) => {
       const metric = METRICS.find(({ spec }) => spec === key);
       return {
@@ -204,7 +205,6 @@ function buildRows(bikes: IndexedBike[]): Row[] {
         ...(metric && { shares: sharesOf(metric.spec, bikes) }),
       };
     }),
-    { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },
   ];
   return rows.filter(({ values }) =>
     values.some((value) => value && value !== NOT_APPLICABLE),
@@ -258,9 +258,10 @@ function describeMetric(
   return capitalize(scope + sentence);
 }
 
-function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
+function choose(bikes: IndexedBike[], names: string[]): string[] {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
   const choices = new Map<string, string[]>();
+  const others = new Map<string, string[]>();
   names.forEach((name, index) => {
     const reasons = METRICS.filter(
       (metric) =>
@@ -271,10 +272,48 @@ function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
     ).map(({ reason }) => reason);
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
+    else {
+      // Puede ser la mejor en un dato que no decide, como el precio de una que ya no se vende.
+      const best = joinList(
+        METRICS.filter((metric) => winners(metric, bikes).includes(index)).map(
+          (metric) => metric.name,
+        ),
+      );
+      others.set(best, [...(others.get(best) ?? []), name]);
+    }
   });
-  if (!choices.size) return undefined;
-  // Las motos con las mismas ventajas se nombran juntas.
-  return `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`;
+  if (others.get('')?.length === bikes.length)
+    return ['Ninguna destaca en los datos que se conocen de todas.'];
+  return [
+    // Las motos con las mismas ventajas se nombran juntas.
+    ...(choices.size
+      ? [
+          `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`,
+        ]
+      : []),
+    ...[...others].map(([best, owners]) => {
+      const are = owners.length > 1 ? 'son las mejores' : 'es la mejor';
+      return `${capitalize(joinList(owners))} ${best ? `solo ${are} en ${best}` : `no ${are} en ninguno de los datos que se conocen de todas`}.`;
+    }),
+  ];
+}
+
+/** Qué motos se pueden llevar con el carnet más bajo, si no se llevan todas con el mismo. */
+function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
+  const needed = bikes.map(describeLicence);
+  if (needed.includes(undefined) || new Set(needed).size < 2) return [];
+  const lowest = LICENCES.find((licence) => needed.includes(licence)) ?? 'A';
+  const namesOf = (licence: string) =>
+    names.filter((_, index) => needed[index] === licence);
+  const limited = namesOf('A o A2 limitada');
+  const isMany = limited.length > 1 ? 's' : '';
+  if (lowest === 'A')
+    return [
+      `Con el A2 solo puedes llevar ${joinList(limited)}, y limitada${isMany}.`,
+    ];
+  return [
+    `Con el ${lowest} solo puedes llevar ${joinList(namesOf(lowest))}${lowest === 'A2' && limited.length ? `; ${joinList(limited)}, limitada${isMany}` : ''}.`,
+  ];
 }
 
 /**
@@ -329,14 +368,16 @@ export function compare(cited: IndexedBike[]): Comparison {
   const bikes = cited.map(withEstimates);
   const names = shortNames(bikes);
   const summary: string[] = [];
-  const choice = verdict(bikes, names);
+  const verdict = bikes.length > 1 ? choose(bikes, names) : [];
   const prose = METRICS.map((metric) => describeMetric(metric, bikes, names))
     .filter(Boolean)
     .join(' ');
-  if (bikes.length > 1) {
+  if (bikes.length)
     summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
-    if (choice) summary.push(choice);
+  if (bikes.length > 1) {
+    summary.push(...verdict);
     if (prose) summary.push(prose);
+    summary.push(...describeLicences(bikes, names));
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
         'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
@@ -348,7 +389,7 @@ export function compare(cited: IndexedBike[]): Comparison {
     bikes: cited,
     rows: buildRows(bikes),
     summary,
-    verdict: choice,
+    verdict,
     prose,
   };
 }

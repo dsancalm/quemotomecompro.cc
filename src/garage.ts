@@ -45,16 +45,11 @@ function write(parked: Parked[]) {
 export const parkedIds = () => read().map(({ id }) => id);
 
 /**
- * La barra sigue los cambios de la comparativa que se ha abierto con sus motos. Una comparativa que
- * se abre desde un enlace no la modifica.
+ * La barra pasa a tener las motos de la comparativa. Solo se deja como está si contiene alguna que
+ * no se estaba comparando, porque se perdería.
  */
 export function follow(compared: string[], next: Parked[]) {
-  const parked = read();
-  if (
-    parked.length !== compared.length ||
-    !parked.every(({ id }) => compared.includes(id))
-  )
-    return;
+  if (!read().every(({ id }) => compared.includes(id))) return;
   write(next);
   dispatchEvent(new Event('storage'));
 }

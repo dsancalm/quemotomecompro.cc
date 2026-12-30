@@ -12,6 +12,9 @@ const TRIKES =
  */
 export const isTrike = ({ id }: Pick<IndexedBike, 'id'>) => TRIKES.test(id);
 
+export const canBeRestricted = ({ specs }: IndexedBike) =>
+  specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
+
 /**
  * Carnet mínimo en España. Devuelve `undefined` si falta el dato que lo determina.
  */
@@ -43,4 +46,10 @@ export function licenceFor(bike: IndexedBike): Licence | undefined {
   if (fuel === 'electric') return 'A1';
   if (displacementCc === undefined) return undefined;
   return displacementCc <= 125 ? 'A1' : 'A2';
+}
+
+/** Carnet mínimo, como se muestra en la ficha y en el comparador. */
+export function describeLicence(bike: IndexedBike): string | undefined {
+  const licence = licenceFor(bike);
+  return licence === 'A' && canBeRestricted(bike) ? 'A o A2 limitada' : licence;
 }

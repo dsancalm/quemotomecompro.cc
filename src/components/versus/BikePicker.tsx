@@ -10,6 +10,7 @@ import {
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
+  AutocompleteStatus,
 } from '~/components/reui/autocomplete';
 
 interface Props {
@@ -20,7 +21,7 @@ interface Props {
   onPick: (bike: IndexedBike) => void;
 }
 
-const OFFERED = 12;
+const OFFERED = 50;
 
 /** Permite encontrar la MT-07 y la V-Strom al escribir «mt07» y «vstrom». */
 const squash = (text: string) =>
@@ -45,7 +46,7 @@ export default function BikePicker({ label, baseUrl, catalog, onPick }: Props) {
         .map(squash);
       return { bike, name: parts.join(''), parts };
     });
-  const offered = words.length
+  const found = words.length
     ? (names.current ?? [])
         .filter(({ name }) => words.every((word) => name.includes(word)))
         .map(({ bike, parts }) => ({
@@ -59,9 +60,9 @@ export default function BikePicker({ label, baseUrl, catalog, onPick }: Props) {
             b.exact - a.exact ||
             (b.bike.registrations ?? 0) - (a.bike.registrations ?? 0),
         )
-        .slice(0, OFFERED)
         .map(({ bike }) => bike)
     : [];
+  const offered = found.slice(0, OFFERED);
 
   return (
     <div className="picker">
@@ -96,13 +97,21 @@ export default function BikePicker({ label, baseUrl, catalog, onPick }: Props) {
             <AutocompleteList>
               {(bike: IndexedBike) => (
                 <AutocompleteItem key={bike.id} value={bike}>
-                  <img src={`${baseUrl}${pictureOf(bike)}`} alt="" />
+                  <img
+                    src={`${baseUrl}${pictureOf(bike)}`}
+                    alt=""
+                    loading="lazy"
+                  />
                   <span>
                     {fullName(bike)} <small>{versionOf(bike)}</small>
                   </span>
                 </AutocompleteItem>
               )}
             </AutocompleteList>
+            <AutocompleteStatus>
+              {found.length > OFFERED &&
+                'Hay más: escribe el año o la cilindrada.'}
+            </AutocompleteStatus>
           </AutocompleteContent>
         )}
       </Autocomplete>

@@ -150,7 +150,18 @@
       }
     }
 
+    /* Después de la respuesta, cuál elegir por el resto de los datos. */
+    .verdict + .verdict {
+      margin-top: 0.75rem;
+      font-size: 1.125rem;
+      font-weight: 400;
+      font-stretch: 100%;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
     details {
+      margin-top: 0.5rem;
       color: var(--color-night-muted);
     }
 
