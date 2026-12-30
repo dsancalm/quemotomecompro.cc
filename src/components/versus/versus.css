@@ -314,5 +314,10 @@
 
   [data-pending] .comparator {
     visibility: hidden;
+
+    /* Lo que solo se oculta se descarga, y esas fotos no se van a ver. */
+    img {
+      display: none;
+    }
   }
 }

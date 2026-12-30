@@ -1,5 +1,6 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { isFiller } from './filler';
+import { brandsIn } from './names';
 import { joinList, normalize } from './text';
 
 /** Palabras de `vocabulary.ts` que también se corrigen. */
@@ -82,7 +83,7 @@ function wordsIn(catalog: IndexedBike[]): Words {
   const result: Words = {
     right,
     brands: new Set(
-      catalog.flatMap(({ brand }) => normalize(brand).split(/[ -]/)),
+      brandsIn(catalog).flatMap((brand) => normalize(brand).split(/[ -]/)),
     ),
     spellings: [...KEYWORDS, ...names].map((word) => [word, bySound(word)]),
   };
@@ -99,13 +100,16 @@ export function fixTypos(
   ignored: string[],
   catalog: IndexedBike[],
 ): { text: string; notices: string[] } {
+  const unread = new Set(ignored.join(' ').split(' '));
+  const doubtful = (text.match(/\b[a-z]{4,}\b/g) ?? []).filter(
+    (word) => unread.has(word) && !KEYWORDS.includes(word) && !isFiller(word),
+  );
+  // Reunir las palabras del catálogo es costoso, y casi todas las búsquedas están bien escritas.
+  if (!doubtful.length) return { text, notices: [] };
   const { right, brands, spellings } = wordsIn(catalog);
   const fixes = new Map<string, string>();
-  const unread = new Set(ignored.join(' ').split(' '));
-  for (const written of text.match(/\b[a-z]{4,}\b/g) ?? []) {
-    if (!unread.has(written)) continue;
-    if (right.has(written) || KEYWORDS.includes(written)) continue;
-    if (isFiller(written)) continue;
+  for (const written of doubtful) {
+    if (right.has(written)) continue;
     const heard = bySound(written);
     const fix = spellings.find(
       ([word, sound]) =>

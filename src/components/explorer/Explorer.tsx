@@ -1,6 +1,7 @@
 import { LayoutGrid, SlidersHorizontal, Table2, X } from 'lucide-react';
 import {
   type ReactNode,
+  startTransition,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
@@ -95,6 +96,8 @@ export default function Explorer({
     () => false,
   );
   const [view, setView] = useState<View>(() => readView('', preset));
+  // Filtros que ya cumple la lista. Rehacerla es lento, y primero se pinta el control pulsado.
+  const [applied, setApplied] = useState(view.filters);
   const [shown, setShown] = useState(PAGE);
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [found, setFound] = useState<Found>();
@@ -112,7 +115,10 @@ export default function Explorer({
 
   // La dirección manda: al abrir la página, al volver atrás y al avanzar.
   const read = () => {
-    setView(readView(location.search, preset));
+    const next = readView(location.search, preset);
+    setView(next);
+    // Sin esperar, para que el navegador pueda volver a la altura que tenía la lista.
+    setApplied(next.filters);
     setShown(history.state?.shown ?? PAGE);
   };
   const travel = useEffectEvent(() => {
@@ -140,20 +146,21 @@ export default function Explorer({
   }, [query]);
 
   useEffect(() => {
-    if (!catalog || !query) return;
+    if (!query) return;
     let isCurrent = true;
-    // El buscador solo se descarga cuando se escribe una búsqueda.
+    // El buscador solo se descarga cuando se escribe una búsqueda, y a la vez que el catálogo.
     import('~/search/answer').then(
       ({ answer }) => {
+        if (!catalog || !isCurrent) return;
         const result = answer(query, catalog);
-        if (!isCurrent) return;
         if (result.kind === 'comparison')
           location.replace(
             `${baseUrl}comparar/?q=${encodeURIComponent(query)}`,
           );
         else setFound({ ...result, query });
       },
-      () => isCurrent && setFailed('search'),
+      // Si falla antes de que llegue el catálogo, se vuelve a pedir con él.
+      () => catalog && isCurrent && setFailed('search'),
     );
     return () => {
       isCurrent = false;
@@ -166,8 +173,8 @@ export default function Explorer({
     [query, answered, catalog],
   );
   const selection = useMemo(
-    () => pool && select(pool, filters),
-    [pool, filters],
+    () => pool && select(pool, applied),
+    [pool, applied],
   );
   const bikes = useMemo(() => {
     if (!selection) return undefined;
@@ -183,7 +190,7 @@ export default function Explorer({
   const notes = new Map(
     answered?.candidates.map((candidate) => [candidate.bike, candidate]),
   );
-  const first = leadingFigure(order, query ? {} : weights, filters, preset);
+  const first = leadingFigure(order, query ? {} : weights, applied, preset);
   const active = listActive(filters);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
@@ -222,12 +229,17 @@ export default function Explorer({
       push(search);
     } else history.replaceState(null, '', location.pathname + search);
     setView(next);
+    const apply = () => setApplied(next.filters);
+    if (next.query === query) startTransition(apply);
+    else apply();
     setShown(PAGE);
     showStart();
-    // La etiqueta pulsada ya no existe, y sin esto el teclado volvería al principio.
+    // El botón pulsado ya no existe o va a desaparecer con la lista vacía, y sin esto el teclado
+    // volvería al principio.
     if (opened === undefined)
       requestAnimationFrame(() => {
-        if (document.activeElement === document.body)
+        const { activeElement } = document;
+        if (activeElement === document.body || activeElement?.closest('.empty'))
           count.current?.focus({ preventScroll: true });
       });
   };
@@ -304,18 +316,19 @@ export default function Explorer({
         ))}
       </ol>
     );
-  else if (!list.length)
+  else if (!list.length) {
+    const asked = listActive(applied);
     results = (
       <div className="empty">
         <h2>Ninguna moto cumple todo</h2>
         <p>
-          {active.length
+          {asked.length
             ? 'Prueba a quitar uno de los filtros:'
             : 'Prueba a escribirlo de otra forma o usa los filtros.'}
         </p>
         <ul>
           {pool &&
-            active
+            asked
               .map((one) => ({
                 ...one,
                 count: select(pool, one.without).bikes.length,
@@ -342,7 +355,7 @@ export default function Explorer({
         </button>
       </div>
     );
-  else if (isTable)
+  } else if (isTable)
     results = (
       <BikeTable
         bikes={list.slice(0, shown)}
@@ -391,7 +404,8 @@ export default function Explorer({
         <a className="skip" href="#motos">
           Saltar a las motos
         </a>
-        {isWide && (
+        {/* Con una búsqueda, las opciones y sus recuentos dependen de la respuesta. */}
+        {isWide && (!query || answered) && (
           <FilterPanel filters={filters} facets={facets} onChange={filter} />
         )}
       </aside>
@@ -488,7 +502,9 @@ export default function Explorer({
             ))}
           </fieldset>
         </div>
-        {Boolean(total) &&
+        {/* También mientras se filtra, para que la lista no salte después. */}
+        {total !== 0 &&
+          !hasFailed &&
           weights === POPULAR &&
           !query &&
           order === 'mejores' && (
@@ -503,9 +519,11 @@ export default function Explorer({
           onFilter={filter}
           onClearQuery={() => go({ query: '' })}
         />
-        {answered && answered.summary.length > 0 && (
+        {query && !hasFailed && (
           <div className="summary">
-            {answered.summary.map((one) => (
+            {/* Guarda el sitio de la respuesta, para que la lista no salte al llegar. */}
+            {!answered && <p>Buscando las que mejor encajan…</p>}
+            {answered?.summary.map((one) => (
               <p
                 key={one}
                 // Las primeras motos ya se ven justo debajo.
@@ -529,7 +547,7 @@ export default function Explorer({
         {list &&
           EXPLAINED.map(
             ([key, pattern]) =>
-              (filters[key] ||
+              (applied[key] ||
                 order === key ||
                 answered?.criteria.some((one) => pattern.test(one))) && (
                 <p key={key} className="unknown">

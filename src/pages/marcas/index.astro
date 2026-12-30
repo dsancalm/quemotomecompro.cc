@@ -26,7 +26,7 @@ const letters = [
   <header class="page-head wrap">
     <h1>{brands.length} marcas</h1>
     <p>Entra en una para ver todos sus modelos y filtrarlos.</p>
-    <div class="filter" hidden>
+    <div class="filter">
       <label for="filter">Buscar una marca</label>
       <input id="filter" type="search" autocomplete="off" placeholder="Yamaha">
     </div>
@@ -70,8 +70,6 @@ const letters = [
   const brands = [...document.querySelectorAll<HTMLElement>('.letters dd')];
   const letters = document.querySelectorAll<HTMLElement>('.letters > div');
   const none = document.querySelector('.none');
-  const panel = document.querySelector<HTMLElement>('.filter');
-  if (panel) panel.hidden = false;
 
   function filter() {
     const asked = plain(input?.value);
@@ -93,6 +91,10 @@ const letters = [
   .filter {
     max-width: 24rem;
     margin-top: 1.25rem;
+
+    @media (scripting: none) {
+      display: none;
+    }
 
     label {
       display: block;

@@ -90,6 +90,17 @@ test('Atrás deshace el último filtro', async ({ page }) => {
   await expect(total(page)).toHaveText(both ?? '');
 });
 
+// La lista se rehace después de pintar, y el botón pulsado desaparece con ella.
+test('al quitar un filtro sin resultados, el foco pasa al recuento', async ({
+  page,
+}) => {
+  await page.goto('./catalogo/?tipo=trial&velocidad=250-');
+  await ready(page);
+  await page.getByRole('button', { name: /^Quitar «Velocidad/ }).press('Enter');
+  await expect(page.locator('.card').first()).toBeVisible();
+  await expect(total(page)).toBeFocused();
+});
+
 test('en el móvil, Atrás cierra los filtros y conserva lo elegido', async ({
   page,
   isMobile,

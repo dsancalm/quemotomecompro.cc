@@ -480,9 +480,12 @@
   }
 
   .summary {
-    margin-bottom: 1.25rem;
-    padding: 1rem 1.25rem;
-    background: var(--color-muted);
+    /* Con todas sus frases ocultas quedaría una franja vacía. */
+    &:has(> :not(.sr-only)) {
+      margin-bottom: 1.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--color-muted);
+    }
 
     p {
       max-width: 50rem;
@@ -560,6 +563,11 @@
   /* La página se compiló sin los filtros de la dirección. Hasta aplicarlos no se enseña otra cosa. */
   [data-pending] :is(.explorer .results, .toolbar p, .ranking, .more) {
     visibility: hidden;
+  }
+
+  /* Lo que solo se oculta se descarga, y esas fotos no se van a ver. */
+  [data-pending] .explorer .results img {
+    display: none;
   }
 
   /* Tabla */

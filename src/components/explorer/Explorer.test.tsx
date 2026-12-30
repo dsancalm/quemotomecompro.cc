@@ -200,6 +200,7 @@ it('Intro aplica el límite escrito', async () => {
 // Antes, el tope del control se tomaba como si alguien lo hubiera escrito.
 it('un límite escrito fuera del control filtra tal cual', async () => {
   await ready(await open());
+  fireEvent.click(screen.getByText('Precio de nueva'));
   type('Precio de nueva: desde', '40000');
   expect(location.search).toBe('?precio=40000-');
   expect(total()).toBe('0 motos');
@@ -208,6 +209,7 @@ it('un límite escrito fuera del control filtra tal cual', async () => {
   type('Precio de nueva: hasta', '35000');
   expect(location.search).toBe('?precio=-35000');
   type('Precio de nueva: hasta', '');
+  fireEvent.click(screen.getByText('Peso', { selector: 'summary' }));
   type('Peso: hasta', '50');
   expect(location.search).toBe('?peso=-50');
 });
@@ -252,6 +254,7 @@ describe('con las flechas del teclado', () => {
 
   it('mover un lado no quita el límite escrito en el otro', async () => {
     await ready(await open('?precio=-35000'));
+    fireEvent.click(screen.getByText('Precio de nueva'));
     vi.useFakeTimers();
     press('Precio de nueva, mínimo', 'ArrowRight');
     act(() => void vi.runAllTimers());
@@ -357,6 +360,16 @@ it('las frases que repiten las primeras motos no se ven', async () => {
   await ready(await open('?q=naked'));
   for (const start of [/^La que mejor encaja/, /^Después, /])
     expect((await screen.findByText(start)).className).toBe('sr-only');
+});
+
+// Sin su sitio reservado, la respuesta empujaría la lista hacia abajo.
+it('mientras se busca, ya se ve dónde irá la respuesta', async () => {
+  const container = await open('?q=naked');
+  const place = container.querySelector('.summary');
+  expect(place?.textContent).toBe('Buscando las que mejor encajan…');
+  await screen.findByText(/^La que mejor encaja/);
+  expect(container.querySelector('.summary')).toBe(place);
+  expect(place?.textContent).not.toContain('Buscando');
 });
 
 it('en pantallas estrechas, los filtros se abren en un panel', async () => {

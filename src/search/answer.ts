@@ -430,3 +430,12 @@ export function answer(query: string, catalog: IndexedBike[]): Answer {
   result.summary.push(...notices);
   return result;
 }
+
+/**
+ * La primera respuesta es la más lenta, porque el navegador compila unas mil reglas. Chrome compila
+ * cada una dos veces, salvo si el primer texto tiene 1000 caracteres o más
+ * (`kTierUpForSubjectLengthValue`, en `js-regexp.h` de V8). Por eso, al cargar el módulo se responde
+ * a uno sin significado.
+ */
+const LONG = normalize('_'.repeat(1000));
+respond(clarify(withoutNicknames(LONG)), LONG, []);

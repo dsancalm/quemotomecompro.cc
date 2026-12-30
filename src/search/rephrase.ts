@@ -304,10 +304,17 @@ const spreadToNumbers = (text: string) =>
     '$1 ni ',
   );
 
-/** Aplica la negación a cada elemento: "no quiero scooter, custom ni enduro" rechaza los tres. */
+/**
+ * Aplica la negación a cada elemento: "no quiero scooter, custom ni enduro" rechaza los tres.
+ *
+ * Las reglas que repiten todos los tipos y las marcas tardan mucho la primera vez. Por eso, estas
+ * funciones buscan antes las palabras sin las que no cambiarían nada.
+ */
 function spreadNegation(text: string, names: string, last: string): string {
+  const no = '\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b';
+  if (!new RegExp(`${no}.* (?:${last}) `).test(text)) return text;
   const list = new RegExp(
-    `\\b(?:no|sin|ni|ningun[oa]?|salvo|menos)\\b(?:(?! (?:y|pero|mucho|muy)\\b)[^|,.;\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
+    `${no}(?:(?! (?:y|pero|mucho|muy)\\b)[^|,.;\\d])*?\\b(?:${names})(?:(?:, ?| (?:ni|y|o) )(?:de )?(?:las? |los |una? )?(?:${names}))+\\b`,
     'g',
   );
   // Sin una conjunción final no se trata de una lista: "no quiero scooter, custom".
@@ -319,13 +326,15 @@ function spreadNegation(text: string, names: string, last: string): string {
 
 /** "Honda y BMW no" rechaza las dos. */
 const rejectBoth = (text: string, names: string) =>
-  text.replace(
-    new RegExp(
-      `(?<=^|[,.;|] *)(?!(?:${names}) y l[ao]s? )((?:(?:las?|los|una?) )?(?:${names})) (?:y|o|ni) ((?:(?:las?|los|una?) )?(?:${names})) (?=${REJECTED_AFTER})`,
-      'g',
-    ),
-    '$1 no, $2 ',
-  );
+  / (?:y|o|ni) .* no/.test(text)
+    ? text.replace(
+        new RegExp(
+          `(?<=^|[,.;|] *)(?!(?:${names}) y l[ao]s? )((?:(?:las?|los|una?) )?(?:${names})) (?:y|o|ni) ((?:(?:las?|los|una?) )?(?:${names})) (?=${REJECTED_AFTER})`,
+          'g',
+        ),
+        '$1 no, $2 ',
+      )
+    : text;
 
 /** Características que se expresan con una palabra y sin medida. */
 const FEATURE =
@@ -345,6 +354,7 @@ function endNegation(
   brands: string,
   catalog: IndexedBike[],
 ): string {
+  if (!/\b(?:no|sin|ni|nada|salvo|menos) /.test(text)) return text;
   const names = [types, brands].filter(Boolean).join('|');
   const no =
     '\\b(?:no|sin|ni|nada|salvo|menos)(?: (?:una?|las?|los|el|sea|lleve|tenga|de|con|que|quiero|busco|me|gustan?|nada|marca)){0,4}';
@@ -382,6 +392,7 @@ function endNegation(
 
 /** "Prefiero una naked a una deportiva" rechaza la deportiva. */
 function rejectWorse(text: string, names: string): string {
+  if (!/\b(?:mejor|prefier[oea]|gustan?) .* (?:que|a) /.test(text)) return text;
   const name = `(?:(?:una?|las?|los|el) )?(?:${names}|(?:mono|bi|tri|tetra)cilindric[ao])`;
   const preference = new RegExp(
     `(\\b(?:(?<!\\bes )mejor|prefier[oea]|gustan?(?: mas)?) ${name}(?: [a-z\\d]+){0,2}?)(?: mas)? (?:que|a) (?=${name}\\b)`,

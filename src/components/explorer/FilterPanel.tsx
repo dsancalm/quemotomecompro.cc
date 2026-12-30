@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import {
   type ChoiceKey,
   choiceOf,
@@ -42,13 +43,16 @@ interface Props {
 const isRange = (key: ChoiceKey | RangeKey): key is RangeKey => key in RANGES;
 
 export default function FilterPanel({ filters, facets, onChange }: Props) {
+  // En un móvil es lento dibujar los 17 a la vez. Los plegados esperan a que se abran.
+  const [drawn, setDrawn] = useState(() => new Set(GROUPS.slice(0, OPEN)));
   const change = (key: ChoiceKey | RangeKey, value: Filters[typeof key]) => {
     const { [key]: _, ...others } = filters;
     onChange(value ? { ...others, [key]: value } : others);
   };
   return GROUPS.map((key, index) => (
     <details key={key} className="group" open={index < OPEN}>
-      <summary>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: ya es un control de `details`. */}
+      <summary onClick={() => setDrawn(new Set(drawn).add(key))}>
         {(isRange(key) ? rangeOf(key) : choiceOf(key)).label}
         {filters[key] && (
           <>
@@ -58,21 +62,22 @@ export default function FilterPanel({ filters, facets, onChange }: Props) {
         )}
         <ChevronDown size={18} aria-hidden="true" />
       </summary>
-      {isRange(key) ? (
-        <RangeFilter
-          name={key}
-          limits={filters[key]}
-          bars={facets.ranges[key]}
-          onChange={(limits) => change(key, limits)}
-        />
-      ) : (
-        <ChoiceFilter
-          name={key}
-          chosen={filters[key]}
-          counts={facets.choices[key]}
-          onChange={(values) => change(key, values)}
-        />
-      )}
+      {drawn.has(key) &&
+        (isRange(key) ? (
+          <RangeFilter
+            name={key}
+            limits={filters[key]}
+            bars={facets.ranges[key]}
+            onChange={(limits) => change(key, limits)}
+          />
+        ) : (
+          <ChoiceFilter
+            name={key}
+            chosen={filters[key]}
+            counts={facets.choices[key]}
+            onChange={(values) => change(key, values)}
+          />
+        ))}
     </details>
   ));
 }

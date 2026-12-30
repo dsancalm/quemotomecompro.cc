@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { memo, type ReactNode } from 'react';
 import { cardFigures, type FigureSpec } from '~/bike/figures';
 import { yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
@@ -21,7 +21,7 @@ interface Props {
 }
 
 /** Tarjeta con la moto entera, su nombre y sus cifras. */
-export default function BikeCard({
+export default memo(function BikeCard({
   bike,
   baseUrl,
   isEager = false,
@@ -60,4 +60,4 @@ export default function BikeCard({
       {children}
     </li>
   );
-}
+});
