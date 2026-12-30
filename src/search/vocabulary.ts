@@ -405,7 +405,7 @@ export const RULES: Rule[] = [
   // Para pasear no hace falta potencia.
   ['\\bpase(?:ar|os?)\\b', [onRoad]],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bllevar a l[ao]s (?:hij|nin)[oa]s\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! (?:\\d|cascos))|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bllevar a l[ao]s (?:hij|nin)[oa]s\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,

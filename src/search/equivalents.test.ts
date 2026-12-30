@@ -155,6 +155,9 @@ const GROUPS = [
     'tengo el b, me lo saqué hace un año',
     'con el b de menos de tres años',
     'llevo 8 meses con el b',
+    'llevo 30 meses con el b',
+    'llevo 35 meses con el b',
+    'llevo unos 32 meses con el b',
     'aún no hace tres años que tengo el b',
     'tengo carnet de coche desde marzo',
     'saqué el carnet de coche este verano',
@@ -164,6 +167,7 @@ const GROUPS = [
     'scooter, llevo 20 años con el b',
     'scooter, carnet de coche desde 2015',
     'scooter, carnet de coche desde marzo de 2015',
+    'scooter, llevo 36 meses con el b',
   ],
   ['scooter, carnet am', 'scooter para mi hija con el am'],
   // La edad corresponde a la moto y no a quien conduce.
@@ -186,8 +190,18 @@ const GROUPS = [
     'mi hijo tiene 9 y quiere una de cross',
   ],
   ['llevar pasajero, naked', 'naked para llevar a mi hijo de 8 años detras'],
+  ['naked, llevar pasajero', 'naked para dos'],
+  // Los dos cascos se guardan y no indican que vayan dos personas.
+  ['naked', 'naked con sitio para dos cascos'],
   ['naked', 'tengo una hija de 9 que quiere venir detras, naked'],
   // El carnet.
+  ['moto de carretera, carnet a2', 'moto de carretera a2'],
+  ['naked, carretera, carnet a2', 'naked carretera a2'],
+  ['trail para carretera, carnet a2', 'trail para carretera a2'],
+  ['moto turismo, carretera, carnet a2', 'moto turismo carretera a2'],
+  // Con el artículo, la A-2 es la autovía.
+  ['voy por la carretera', 'voy por la carretera a2'],
+  ['naked para autovia', 'naked autovia a2'],
   [
     'naked, tengo el carnet a2',
     'naked, llevo un año con el a2',
@@ -383,6 +397,11 @@ const GROUPS = [
     'que llegue al suelo',
     'apoyar bien los pies en el suelo',
     'con los pies planos en el suelo',
+    'llegar con los pies planos al suelo',
+    'llegar con los pies bien apoyados al suelo',
+    'que llegue con los dos pies al suelo',
+    'con los dos pies al suelo',
+    'no llego con los dos pies al suelo',
   ],
   ['naked', 'mi primera scooter fue una vespa y ahora quiero una naked'],
   ['ir con pasajero', 'ir acompañado', 'para mi pareja y para mi'],

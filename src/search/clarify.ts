@@ -834,7 +834,7 @@ const PLAIN: Rewrite[] = [
   // El carnet de coche no permite llevar una 125 hasta los tres años de antigüedad.
   [
     new RegExp(
-      `\\b(?:(?:(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos)|menos de 3) anos?(?: y (?:medio|pico))?|llevo (?:unos |[12]?\\d )?mes(?:es)?) (?:con |que (?:tengo|me saque) )${CAR_LICENCE}`,
+      `\\b(?:(?:(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos)|menos de 3) anos?(?: y (?:medio|pico))?|llevo (?:unos )?(?:(?:[12]?\\d|3[0-5]) )?mes(?:es)?) (?:con |que (?:tengo|me saque) )${CAR_LICENCE}`,
       'g',
     ),
     'carnet de cochenovel',
@@ -1927,9 +1927,10 @@ const PLAIN: Rewrite[] = [
     /\b(?:luego|despues|mas adelante|en el futuro)? ?(?:la |se )?(?:pueda |poder )?(?:deslimitar(?:la|se)?|quitar(?:le)? (?:la limitacion|el limitador))\b/g,
     ' limitable',
   ],
-  // Los nombres de las carreteras no son cilindradas ni carnets.
+  // Los nombres de las carreteras no son cilindradas ni carnets. «Moto de carretera A2», sin
+  // artículo, sí indica el carnet.
   [
-    /\b(nacional|(?:carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
+    /\b(nacional|(?:carretera(?! a-?[12]\b)|(?<=\bla )carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
   ],
   // La M-30 rodea el centro de Madrid.
@@ -2218,7 +2219,7 @@ const PLAIN: Rewrite[] = [
   ],
 
   [
-    /\bno (?:llego|alcanzo)(?: bien)?(?: con los pies(?: (?:al|el) suelo)?| (?:al|el) suelo)\b/g,
+    /\bno (?:llego|alcanzo)(?: bien)?(?: con los(?: dos)? pies(?: (?:al|el) suelo)?| (?:al|el) suelo)\b/g,
     'llegar al suelo',
   ],
   // "Que no pese 200 kilos".
