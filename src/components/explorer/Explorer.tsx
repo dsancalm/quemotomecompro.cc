@@ -330,7 +330,7 @@ export default function Explorer({
             onToggle={toggle}
             filters={filters}
             facets={facets}
-            total={total ?? 0}
+            total={total}
             missing={missing}
             onChange={filter}
           />

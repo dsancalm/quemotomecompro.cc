@@ -344,7 +344,7 @@ export function writeFilters(filters: Filters): string {
   return [
     ...CHOICE_KEYS.flatMap((key) =>
       filters[key]
-        ? `${key}=${filters[key].map(encodeURIComponent).join(',')}`
+        ? `${key}=${filters[key].toSorted().map(encodeURIComponent).join(',')}`
         : [],
     ),
     ...RANGE_KEYS.flatMap((key) =>

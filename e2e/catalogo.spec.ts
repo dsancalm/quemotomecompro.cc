@@ -288,6 +288,39 @@ test('con menos movimiento, Escape también aplica lo que se acaba de escribir',
   await expect(page).toHaveURL(/catalogo\/$/);
 });
 
+// En «A la venta desde 2025», los dos tiradores están casi juntos, y uno tapaba al otro.
+test('con los dos tiradores juntos se puede bajar el mínimo', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./catalogo/?anos=2025-');
+  const panel = await filters(page, isMobile);
+  const thumb = panel
+    .locator('details[open]', { hasText: 'Años a la venta' })
+    .locator('.thumb')
+    .first();
+  await thumb.scrollIntoViewIfNeeded();
+  const box = await thumb.boundingBox();
+  if (!box) throw new Error('No se ve el tirador');
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 80, y, { steps: 8 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\?anos=20[01]\d-$/);
+});
+
+test('«Saltar a las motos» no recoge la lista', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'En el móvil los filtros no están antes de la lista.');
+  await page.goto('./catalogo/?tipo=naked');
+  await ready(page);
+  await page.getByRole('button', { name: 'Ver más motos' }).click();
+  await expect(page.locator('.card')).toHaveCount(96);
+  await page.getByRole('link', { name: 'Saltar a las motos' }).press('Enter');
+  await expect(page).toHaveURL(/#motos$/);
+  await expect(page.locator('.card')).toHaveCount(96);
+});
+
 // Al salir del campo se aplica el límite y la lista de filtros se mueve. El clic debe llegar a la casilla.
 for (const [from, limit, option, key] of [
   [3000, '70', 'Naked', 'naked'],

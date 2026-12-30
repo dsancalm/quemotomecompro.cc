@@ -54,9 +54,12 @@ export default function RangeFilter({
   const commit = (next: Limits) => {
     setKeyed(undefined);
     typed.current = undefined;
-    onChange(
-      next.some((limit) => limit !== undefined) ? inOrder(next) : undefined,
-    );
+    const ordered = inOrder(next);
+    // Escribir algo y borrarlo no es un cambio. La lista volvería al principio.
+    if (String(ordered) !== String(limits))
+      onChange(
+        ordered.some((limit) => limit !== undefined) ? ordered : undefined,
+      );
   };
   /** El lado que no se mueve conserva su límite. El que se lleva hasta el tope se queda sin él. */
   const toLimits = ([nextLow = min, nextHigh = max]: number[]): Limits => {
@@ -108,7 +111,7 @@ export default function RangeFilter({
         min={min}
         max={max}
         step={step}
-        thumbCollisionBehavior="none"
+        thumbCollisionBehavior="swap"
         thumbAlignment="edge"
       >
         <svg
@@ -140,7 +143,8 @@ export default function RangeFilter({
               <Slider.Thumb
                 key={index}
                 index={index}
-                className="thumb"
+                // Cuando los dos están casi juntos, queda encima el que tiene más recorrido.
+                className={`thumb ${!index && low + high > min + max ? 'z-1' : ''}`}
                 getAriaLabel={() => `${label}, ${index ? 'máximo' : 'mínimo'}`}
                 getAriaValueText={(_, value) =>
                   `${writeLimit(name, value)} ${unit}`
@@ -188,7 +192,14 @@ export default function RangeFilter({
                   )
                     event.preventBaseUIHandler();
                 }}
-                onKeyDown={({ key, currentTarget }) => {
+                onKeyDown={(event) => {
+                  const { key, currentTarget } = event;
+                  // Con el campo vacío, las flechas empezarían en 0, y con Inicio se pondría un 0.
+                  if (
+                    key === 'Home' ||
+                    (!currentTarget.value && key.startsWith('Arrow'))
+                  )
+                    event.preventBaseUIHandler();
                   // Al salir del campo se aplica el límite y se cierra el teclado del móvil.
                   if (key === 'Enter') currentTarget.blur();
                 }}

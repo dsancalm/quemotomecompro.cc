@@ -16,8 +16,8 @@ interface Props {
   onToggle: (isOpen: boolean) => void;
   filters: Filters;
   facets: Facets;
-  /** Motos que quedan con los filtros puestos. */
-  total: number;
+  /** Motos que quedan con los filtros puestos. No se conoce hasta que llega el catálogo. */
+  total: number | undefined;
   /** Aviso de las motos que se descartan porque les falta un dato. */
   missing: string | undefined;
   onChange: (filters: Filters) => void;
@@ -58,7 +58,8 @@ export default function FilterSheet({
             </button>
           )}
           <SheetClose className="btn">
-            Ver {formatNumber(total)} {total === 1 ? 'moto' : 'motos'}
+            Ver {total !== undefined && formatNumber(total)}{' '}
+            {total === 1 ? 'moto' : 'motos'}
           </SheetClose>
         </footer>
       </SheetContent>

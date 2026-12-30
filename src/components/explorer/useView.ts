@@ -44,6 +44,9 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
 
   const travel = useEffectEvent(() => {
     isReturning.current = false;
+    // «Saltar a las motos» solo cambia el final de la dirección, y ese paso no guarda nada.
+    if (!history.state && location.search === written && opened === undefined)
+      return;
     if (opened === undefined) return read();
     // Con el panel abierto, Atrás lo cierra y conserva los filtros elegidos.
     setOpened(undefined);

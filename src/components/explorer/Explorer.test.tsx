@@ -260,6 +260,29 @@ it('Intro aplica el límite escrito', async () => {
   expect(location.search).toBe('?potencia=70-');
 });
 
+// Cada paso del historial de más es un «Atrás» que no hace nada.
+it('escribir un límite y borrarlo no es un cambio', async () => {
+  await ready(await open());
+  const push = vi.spyOn(history, 'pushState');
+  const field = screen.getByRole('textbox', { name: 'Potencia: desde' });
+  fireEvent.focus(field);
+  fireEvent.change(field, { target: { value: '5' } });
+  fireEvent.change(field, { target: { value: '' } });
+  fireEvent.blur(field);
+  expect(push).not.toHaveBeenCalled();
+  push.mockRestore();
+});
+
+// Base UI empieza en 0, y «hasta 0 CV» no deja ninguna moto.
+it('en un campo vacío las flechas no ponen un 0', async () => {
+  await ready(await open());
+  const field = screen.getByRole('textbox', { name: 'Potencia: hasta' });
+  for (const key of ['ArrowUp', 'ArrowDown', 'Home'])
+    fireEvent.keyDown(field, { key });
+  fireEvent.blur(field);
+  expect(location.search).toBe('');
+});
+
 // En muchos teclados numéricos, el separador decimal es un punto.
 it('un punto se lee como coma, salvo donde separa los miles', async () => {
   await ready(await open());
@@ -532,6 +555,24 @@ it('una búsqueda sin ninguna moto se explica en una sola caja', async () => {
   expect(container.textContent).not.toMatch(/cumple todo|usa los filtros/);
   // El recuento es lo que anuncian los lectores de pantalla.
   expect(total()).toBe('0 motos. No se ha entendido la búsqueda.');
+});
+
+// Un «0» haría creer que no hay ninguna, cuando todavía no se sabe.
+it('el panel no dice cuántas motos hay hasta que llega el catálogo', async () => {
+  isWide = false;
+  await open('', {}, () => new Promise(() => {}));
+  fireEvent.click(screen.getByRole('button', { name: 'Filtros' }));
+  const panel = within(await screen.findByRole('dialog', { name: 'Filtros' }));
+  fireEvent.click(panel.getByText('Naked'));
+  expect(panel.getByRole('button', { name: 'Ver motos' })).toBeTruthy();
+});
+
+it('desmarcar y volver a marcar una opción deja los filtros de la lista', async () => {
+  await ready(await open('', { tipo: ['sport', 'naked'] }));
+  fireEvent.click(screen.getByText('Deportiva', { selector: 'label span' }));
+  expect(location.search).toBe('?tipo=naked');
+  fireEvent.click(screen.getByText('Deportiva', { selector: 'label span' }));
+  expect(location.search).toBe('');
 });
 
 // Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
