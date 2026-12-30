@@ -176,7 +176,7 @@ it('no se ofrece un filtro sin ningún dato, y el que se vacía al filtrar se qu
   const container = await open();
   await ready(container);
   fireEvent.click(screen.getByRole('checkbox', { name: /^Naked/ }));
-  expect(total()).toBe('20 motos');
+  await vi.waitFor(() => expect(total()).toBe('20 motos'));
   expect(labels(container)).toContain('Consumo');
 });
 
