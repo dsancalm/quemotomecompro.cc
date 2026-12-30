@@ -34,7 +34,7 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
     <p class="trail"><a href={`${base}listas/`} class="link">Listas</a> / {list.group}</p>
     <h1>{list.title}</h1>
     <p>{list.about}</p>
-    <p class="basis">Orden según {new Intl.ListFormat('es').format(reasons)}. Las motos a las que les falta alguno de esos datos van al final.</p>
+    <p class="basis">Orden según {new Intl.ListFormat('es').format(reasons)}. Las motos sin alguno de esos datos van al final.</p>
   </header>
   <Listing preset={list.filters} weights={list.weights} />
   <nav class="wrap others" aria-label="Otras listas">

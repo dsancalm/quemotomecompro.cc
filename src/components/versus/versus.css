@@ -97,6 +97,17 @@
       }
     }
 
+    /* A la derecha de tres motos, el buscador quedaría demasiado estrecho. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+      .cards[data-bikes="3"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        .space {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
     .space {
       display: grid;
       align-self: stretch;
@@ -110,6 +121,10 @@
     @media (max-width: 47.99rem) {
       .space {
         grid-column: 1 / -1;
+      }
+
+      .cards[data-bikes="4"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .figures {

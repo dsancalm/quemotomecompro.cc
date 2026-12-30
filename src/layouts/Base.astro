@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets';
-import { ArrowRight, ChartNoAxesColumn, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, X } from 'lucide-react';
+import { ArrowRight, ChartNoAxesColumn, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
 import { catalogVersion } from '~/pages/indice.json';
 import { MAX_COMPARED } from '~/search/compare';
 import banner from '../../.github/assets/banner-oscuro.webp';
@@ -158,7 +158,7 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
     <aside class="tray on-night" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
       <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
       <a href={`${base}comparar/`} class="btn">Comparar</a>
-      <button type="button" data-empty>Vaciar</button>
+      <button type="button" data-empty><Trash2 size={20} className="sm:hidden" aria-hidden="true" /><span class="max-sm:sr-only">Vaciar</span></button>
     </aside>
     {/* El aviso está fuera de la barra. Si se ocultara con ella, no anunciaría la primera moto ni la última. */}
     <p role="status" class="notice"></p>

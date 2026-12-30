@@ -120,12 +120,21 @@
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2.25rem 1rem;
 
     @media (max-width: 40rem) {
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
       gap: 1.75rem 0.625rem;
+    }
+  }
+
+  /* Son ocho marcas, y así llenan todas las filas. */
+  .faces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -293,10 +302,6 @@
       font-size: 0.8125rem;
       font-weight: 400;
     }
-
-    @media (max-width: 40rem) {
-      grid-template-columns: 1fr;
-    }
   }
 
   /* Autor y licencia de la foto, a un toque de distancia. */
@@ -410,6 +415,10 @@
       p {
         inset: auto 0 0;
       }
+    }
+
+    .card .figures {
+      grid-template-columns: 1fr;
     }
 
     .card h3::before {

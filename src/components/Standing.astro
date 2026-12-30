@@ -60,6 +60,14 @@ const barsPath = (bars: number[]) =>
     gap: 0 1rem;
   }
 
+  /* La cifra pasa debajo del nombre, porque a su lado no cabe. */
+  @media (min-width: 64rem) and (max-width: 74.99rem) {
+    div {
+      grid-row: span 3;
+      grid-template-columns: 1fr;
+    }
+  }
+
   dt {
     color: var(--color-muted-foreground);
   }

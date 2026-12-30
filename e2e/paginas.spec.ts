@@ -282,3 +282,42 @@ test.describe('sin JavaScript', () => {
     await expect(page).toHaveURL(/marcas\/$/);
   });
 });
+
+test('en una pantalla más ancha nunca caben menos motos', async ({ page }) => {
+  await page.goto('./catalogo/');
+  let before = 0;
+  for (const width of [390, 640, 641, 768, 1023, 1024, 1366, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    // A partir de aquí, los filtros ocupan su propia columna.
+    if (width === 1024) before = 0;
+    const columns = await page
+      .locator('.best')
+      .evaluate(
+        (list) => getComputedStyle(list).gridTemplateColumns.split(' ').length,
+      );
+    expect(columns, `${width} px`).toBeGreaterThanOrEqual(before);
+    expect(12 % columns, `última fila a ${width} px`).toBe(0);
+    before = columns;
+  }
+});
+
+test('en un portátil se ve una moto entera al abrir el catálogo', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto('./catalogo/');
+  await expect(page.locator('.best .card').first()).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+test('en una tableta apaisada, el nombre de la web se lee entero', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('./catalogo/');
+  const cut = await page
+    .locator('.home-link span')
+    .evaluate((name) => name.scrollWidth - name.clientWidth);
+  expect(cut).toBe(0);
+});

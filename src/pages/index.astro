@@ -194,8 +194,9 @@ const pictured = types.flatMap((one) => {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.75rem 0.75rem;
 
-    @media (max-width: 47.99rem) {
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+    /* Con cinco columnas, «Supermoto» no cabría en una línea. */
+    @media (max-width: 43.99rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     h3 {
