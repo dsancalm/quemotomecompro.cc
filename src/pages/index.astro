@@ -1,259 +1,245 @@
 ---
+import { ArrowRight, Search } from 'lucide-react';
 import { indexed } from '~/catalog';
-import { pictureOf } from '~/catalog/drawings';
-import { fullName } from '~/catalog/names';
-import type { IndexedBike } from '~/catalog/schema';
-import { Credit } from '~/components/BikeCard';
+import { formatNumber } from '~/catalog/specs';
 import BikeShot from '~/components/BikeShot';
-import Brands from '~/components/Brands.astro';
-import Finder from '~/components/Finder';
-import Duels from '~/components/home/Duels.astro';
-import Leaders from '~/components/home/Leaders.astro';
-import Lists from '~/components/home/Lists.astro';
+import Credit from '~/components/Credit';
+import Duels from '~/components/Duels.astro';
+import Dial from '~/components/home/Dial.astro';
+import FeaturedLists from '~/components/home/FeaturedLists.astro';
+import Figures from '~/components/home/Figures.astro';
 import Sources from '~/components/home/Sources.astro';
-import Types from '~/components/home/Types.astro';
-import Walk from '~/components/home/Walk.astro';
-import { COVER, DUELS, TYPE_FACES, WALK } from '~/home/picks';
-import { listShortcuts, typeShortcuts } from '~/home/shortcuts';
+import { LISTS } from '~/explore/lists';
+import { TYPE_FACES } from '~/home/picks';
 import Base from '~/layouts/Base.astro';
-import { catalogVersion } from './indice.json';
+import { brands, types } from '~/layouts/menu';
+import { MAX_QUERY_LENGTH } from '~/search/answer';
 
 const BRANDS_SHOWN = 24;
+const EXAMPLES = ['Mido 1,60 m y quiero una naked', 'Trail para el A2 que gaste poco', 'Z900 vs MT-09'];
 
 const base = import.meta.env.BASE_URL;
-const indexUrl = `${base}indice.json?v=${catalogVersion}`;
-const byId = new Map(indexed.map((bike) => [bike.id, bike]));
-const pick = (ids: string[]) => ids.map((id) => byId.get(id) as IndexedBike);
-const cover = byId.get(COVER) as IndexedBike;
-const types = typeShortcuts(indexed);
-const brands = [...Map.groupBy(indexed, ({ brand }) => brand)].map(
-  ([brand, { length }]) => ({ brand, count: length }),
+const faces = new Map(
+  indexed.filter(({ id }) => TYPE_FACES.includes(id)).map((bike) => [bike.category, bike]),
 );
-const biggest = brands
-  .toSorted((a, b) => b.count - a.count)
-  .slice(0, BRANDS_SHOWN);
+const pictured = types.flatMap((one) => {
+  const bike = faces.get(one.type);
+  return bike ? { ...one, bike } : [];
+});
 ---
 
 <Base
   title="¿Qué moto me compro?"
-  description="Buscador y comparador de motos vendidas desde 1990. Describe la que necesitas o compara hasta cuatro."
+  description={`Buscador y comparador de ${formatNumber(indexed.length)} motos vendidas desde 1990. Fíltralas por carnet, potencia, precio o asiento, y compara hasta cuatro.`}
 >
-  <link slot="head" id="portada" as="image" fetchpriority="high" href={`${base}${pictureOf(cover)}`}>
-  <link slot="head" id="catalogo" as="fetch" crossorigin="anonymous" href={indexUrl}>
   <script slot="head" is:inline>
-    // Se ejecuta antes de pintar para que no se vea la portada cuando la URL incluye una búsqueda.
-    if (new URLSearchParams(location.search).get('q')?.trim()) {
-      document.documentElement.dataset.searching = '';
-      // El catálogo se solicita ya, sin esperar a que arranque el buscador.
-      document.getElementById('catalogo').rel = 'preload';
-    } else document.getElementById('portada').rel = 'preload';
+    // Antes el buscador estaba en la portada, y hay enlaces guardados que apuntan aquí.
+    const asked = new URLSearchParams(location.search);
+    if (asked.has('q') || asked.has('id'))
+      location.replace((asked.has('id') ? 'comparar/' : 'catalogo/') + location.search);
   </script>
-  <div class={`entry tone-${cover.photo?.cutout?.[6]}`}>
-    <h1 class="tour">¿Qué moto me compro?</h1>
-    <noscript>
-      <p class="off">El buscador y el comparador necesitan JavaScript. Si lo tienes desactivado, puedes abrir las fichas desde la <a href={`${base}marcas/`} class="underline">lista de marcas</a>.</p>
-    </noscript>
-    <Finder client:load {indexUrl} baseUrl={base} />
-    <div class="tour cover">
-      <BikeShot bike={cover} baseUrl={base} isEager isLit />
-      <div>
-        <a href={`${base}motos/${cover.id}/`} class="link">{fullName(cover)}, de {cover.yearFrom}</a>
-        <Credit bike={cover} />
-      </div>
+  <div class="hero wrap">
+    <div class="pitch">
+      <h1>¿Qué moto me compro?</h1>
+      <p>Cuéntalo con tus palabras o filtra entre {formatNumber(indexed.length)} motos de {brands.length} marcas.</p>
+      <search><form action={`${base}catalogo/`}>
+        <label for="query" class="sr-only">Describe la moto que buscas</label>
+        <input id="query" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked para el A2">
+        <button type="submit" class="btn"><Search size={20} aria-hidden="true" /> Buscar</button>
+      </form></search>
+      <ul class="examples" aria-label="Ejemplos">
+        {EXAMPLES.map((example) => <li><a href={`${base}catalogo/?q=${encodeURIComponent(example)}`} class="link">{example}</a></li>)}
+      </ul>
+      <p class="all"><a href={`${base}catalogo/`} class="btn btn-quiet">Ver el catálogo con filtros <ArrowRight size={18} aria-hidden="true" /></a></p>
     </div>
+    <Dial />
   </div>
-  <div class="tour rest">
-    <Types {types} faces={pick(TYPE_FACES)} />
-    <Walk bikes={pick(WALK)} />
-    <Leaders {types} />
-    <Duels duels={DUELS.map(pick)} />
-    <Lists lists={listShortcuts(indexed)} />
-    <section id="marcas">
-      <div class="heading">
-        <h2>Marcas</h2>
-        <p>Las {BRANDS_SHOWN} marcas con más fichas</p>
-        <a href={`${base}marcas/`} class="link">Ver las {brands.length} marcas</a>
-      </div>
-      <Brands brands={biggest} />
-    </section>
-    <Sources bikes={indexed} />
-  </div>
+
+  <section class="wrap section" id="tipos">
+    <div class="heading"><h2>Empieza por el tipo</h2></div>
+    <ul class="types">
+      {
+        pictured.map(({ type, name, count, bike }) => (
+          <li class="card">
+            <BikeShot {bike} baseUrl={base} />
+            <h3><a href={`${base}catalogo/?tipo=${type}`}>{name}</a></h3>
+            <Credit {bike} />
+            <p class="years">{formatNumber(count)} motos</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap section" id="listas">
+    <div class="heading">
+      <h2>Listas ya hechas</h2>
+      <a href={`${base}listas/`} class="go">Ver las {LISTS.length} listas <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+    <FeaturedLists />
+  </section>
+
+  <Figures />
+  <Duels />
+
+  <section class="wrap section" id="marcas">
+    <div class="heading">
+      <h2>Por marca</h2>
+      <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>
+    </div>
+    <ul class="brands links">
+      {brands.slice(0, BRANDS_SHOWN).map(({ name, slug, count }) => <li><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></li>)}
+    </ul>
+  </section>
+
+  <Sources bikes={indexed} />
 </Base>
 
 <style>
-  :global([data-searching]) .tour {
-    display: none;
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      min-height: min(44rem, calc(100svh - var(--masthead)));
+    }
   }
 
-  /* El color de la moto ocupa todo el ancho, por detrás de la cabecera. */
-  :root:not([data-searching]) .entry {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-    grid-template-rows: 1.6fr auto 1fr;
-    column-gap: clamp(1.5rem, 4vw, 4rem);
-    min-height: min(46rem, 88svh);
-    margin-top: -4rem;
-    padding-top: 4rem;
-    overflow: clip;
-    background: radial-gradient(
-      60% 55% at 72% 78%,
-      color-mix(in oklab, var(--tone) 60%, #fff),
-      var(--tone)
-    );
+  .pitch {
+    align-self: center;
 
-    > h1 {
-      align-self: end;
-      padding: 1rem 0 1.25rem var(--gutter);
-      font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+    h1 {
+      font-size: clamp(2.375rem, 1.2rem + 4.1vw, 5rem);
       line-height: 0.98;
     }
 
-    noscript,
-    :global(.ask) {
-      grid-column: 1;
-      padding-left: var(--gutter);
+    > p {
+      max-width: 32rem;
+      margin-top: 1rem;
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      text-wrap: balance;
     }
 
-    .cover {
-      grid-area: 1 / 2 / -1;
+    form {
+      display: flex;
+      max-width: 36rem;
+      margin-top: 1.5rem;
+      border: 1px solid var(--color-input);
+      transition: border-color 0.2s;
+
+      &:focus-within {
+        border-color: var(--color-primary);
+        outline: 2px solid var(--color-primary);
+      }
     }
 
-    @media (max-width: 64rem) {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: none;
-      min-height: 0;
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 3.5rem;
+      padding-inline: 1rem;
+      font-size: 1.0625rem;
+      outline: none;
+    }
 
-      > h1 {
-        padding: 1.25rem var(--gutter) 0.875rem;
-      }
+    button {
+      min-height: 3.5rem;
 
-      noscript,
-      :global(.ask) {
-        padding-right: var(--gutter);
-      }
-
-      .cover {
-        grid-area: auto;
+      @media (max-width: 30rem) {
+        padding-inline: 1rem;
       }
     }
   }
 
-  .cover {
+  .examples {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.5rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.9375rem;
 
-    :global(.tile) {
-      flex: 1;
-      min-height: 15.5rem;
-      aspect-ratio: auto;
-      overflow: visible;
-      background: none;
+    .link {
+      display: block;
+      padding-block: 0.625rem;
+    }
+  }
+
+  .pitch .all {
+    margin-top: 1.25rem;
+  }
+
+  .section {
+    padding-top: var(--section);
+  }
+
+  .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .types {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.75rem;
+
+    /* Son doce tipos, y con estas columnas la última fila siempre queda completa. */
+    @media (min-width: 44rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    :global(.shot) {
-      --inset: 6% 4% 5% 0;
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    > div {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0 1rem;
-      padding: 0 var(--gutter) 0.75rem;
+    h3 {
+      margin-top: 0.5rem;
+    }
+  }
+
+  /* La misma lista que en `/marcas/`, por filas para que las primeras sean las que tienen más fichas. */
+  .brands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 2.5vw, 2rem);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (min-width: 75rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    li {
+      border-bottom: 1px solid var(--color-border);
     }
 
     a {
-      font-weight: 600;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block: 0.625rem;
     }
 
-    :global(.credit) {
-      margin: 0;
-      color: inherit;
-    }
-
-    @media (max-width: 64rem) {
-      :global(.tile) {
-        flex: none;
-        height: clamp(15.5rem, 58vw, 26rem);
-      }
-
-      :global(.shot) {
-        --inset: 4% var(--gutter) 5%;
-      }
-
-      > div {
-        justify-content: space-between;
-      }
+    small {
+      color: var(--color-muted-foreground);
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    /*
-     * La moto entra rodando y frena. Al bajar por la página, se queda atrás y el contenido la tapa.
-     */
-    :global(:root:not([data-toured])) .cover :global(.shot) {
-      transform-origin: 14% 100%;
-      animation: drive-in 1.25s backwards;
-    }
-
-    /* La sombra no aparece antes que la moto. */
-    @media (scripting: enabled) {
-      :global(:root:not([data-toured])) .cover :global(.shot:not([data-loaded])) {
-        animation-play-state: paused;
-      }
-    }
-
-    @supports (animation-timeline: scroll()) {
-      .cover {
-        animation-name: lag;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root);
-        animation-range: 0 90svh;
-
-        /* Si la moto se quedara atrás, la página taparía el enlace enfocado. */
-        &:has(:focus-visible) {
-          animation: none;
-        }
-      }
-    }
-  }
-
-  /* Al frenar, la horquilla se hunde y se recupera. */
-  @keyframes drive-in {
-    from {
-      transform: translateX(70vw);
-      animation-timing-function: cubic-bezier(0.2, 0.75, 0.3, 1);
-    }
-    66% {
-      transform: rotate(-1.6deg);
-      animation-timing-function: ease-in-out;
-    }
-    86% {
-      transform: rotate(0.4deg);
-      animation-timing-function: ease-in-out;
-    }
-  }
-
-  @keyframes lag {
-    to {
-      transform: translateY(22svh);
-    }
-  }
-
-  .off {
-    padding-block: 0.5rem;
-  }
-
-  .rest {
-    position: relative;
-    padding-top: 2px;
-    background: var(--color-background);
-    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
-
-    > :global(:not(:first-child)) {
-      padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  /* En el móvil, la portada enseña solo lo primero. El resto está en `/comparar/` y `/marcas/`. */
+  @media (max-width: 47.99rem) {
+    .brands > :nth-child(n + 13),
+    :global(.duels li:nth-child(n + 4)) {
+      display: none;
     }
   }
 </style>

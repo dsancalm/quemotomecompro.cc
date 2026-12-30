@@ -4,15 +4,14 @@ import {
   CATEGORY_NAMES,
   formatSpec,
   isInapplicable,
+  type NumericSpec,
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
-import { withEstimates } from './bikes';
+import { isOnSale, withEstimates } from './bikes';
 import type { Criterion } from './criteria';
-import { licenceFor } from './licence';
+import { describeLicence, LICENCES, licenceFor } from './licence';
 import { joinList } from './text';
-
-export const MAX_COMPARED = 4;
 
 interface Row {
   label: string;
@@ -20,6 +19,8 @@ interface Row {
   values: (string | undefined)[];
   /** Posiciones de las motos que destacan en este dato. */
   best: number[];
+  /** Tamaño de cada cifra respecto a la mayor, de 0 a 1, para dibujarla. */
+  shares?: (number | undefined)[];
 }
 
 export interface Comparison {
@@ -27,6 +28,10 @@ export interface Comparison {
   bikes: IndexedBike[];
   rows: Row[];
   summary: string[];
+  /** Frases del resumen que se destacan: la respuesta a lo que se pregunta y qué moto elegir. */
+  verdict: string[];
+  /** Frase del resumen que repite las cifras de la tabla. */
+  prose: string;
 }
 
 type Figure = NonNullable<Criterion['metric']>;
@@ -175,6 +180,12 @@ export function answerMost(text: string, bikes: IndexedBike[]): string[] {
 
 const NOT_APPLICABLE = 'No aplica';
 
+function sharesOf(spec: NumericSpec, bikes: IndexedBike[]) {
+  const values = bikes.map(({ specs }) => specs[spec]);
+  const highest = Math.max(...values.map((value) => value ?? 0));
+  return values.map((value) => value && value / highest);
+}
+
 function buildRows(bikes: IndexedBike[]): Row[] {
   const rows: Row[] = [
     {
@@ -182,6 +193,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
       values: bikes.map(({ category }) => category && CATEGORY_NAMES[category]),
       best: [],
     },
+    { label: 'Carnet mínimo', values: bikes.map(describeLicence), best: [] },
     ...SPEC_KEYS.map((key) => {
       const metric = METRICS.find(({ spec }) => spec === key);
       return {
@@ -190,9 +202,9 @@ function buildRows(bikes: IndexedBike[]): Row[] {
           isInapplicable(key, fuel) ? NOT_APPLICABLE : formatSpec(key, specs),
         ),
         best: metric ? winners(metric, bikes) : [],
+        ...(metric && { shares: sharesOf(metric.spec, bikes) }),
       };
     }),
-    { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },
   ];
   return rows.filter(({ values }) =>
     values.some((value) => value && value !== NOT_APPLICABLE),
@@ -242,24 +254,93 @@ function describeMetric(
   const sentence =
     won.length === 1 && only
       ? `${only.name} es la ${metric.best}, con ${only.text}${rest}.`
-      : `en ${topic} destacan ${joinList(won.map(({ name, text }) => `${name} (${text})`))}${rest}.`;
+      : `en ${topic} las mejores son ${joinList(won.map(({ name, text }) => `${name} (${text})`))}${rest}.`;
   return capitalize(scope + sentence);
 }
 
-function verdict(bikes: IndexedBike[], names: string[]): string | undefined {
+function choose(bikes: IndexedBike[], names: string[]): string[] {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
-  const choices = names.flatMap((name, index) => {
-    const reasons = METRICS.filter((metric) => {
-      // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
-      if (metric.spec === 'dryWeightKg' && isWeighed) return false;
-      const best = winners(metric, bikes);
-      return best.length === 1 && best[0] === index;
-    }).map(({ reason }) => reason);
-    return reasons.length
-      ? [`${name} si buscas ${joinList([...new Set(reasons)])}`]
-      : [];
+  const choices = new Map<string, string[]>();
+  const others = new Map<
+    string,
+    { best: string; near: string; owners: string[] }
+  >();
+  names.forEach((name, index) => {
+    const won = METRICS.filter(
+      (metric) =>
+        // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
+        !(metric.spec === 'dryWeightKg' && isWeighed) &&
+        !(metric.spec === 'priceEur' && !bikes.every(isOnSale)) &&
+        winners(metric, bikes).includes(index),
+    );
+    // Un motivo compartido con otra moto solo se menciona si no hay ninguno propio. Además, la
+    // cifra debe ser la mejor, porque no se elige por el peso una moto que pesa 1 kg más que la otra.
+    const own = won.filter((metric) => winners(metric, bikes).length === 1);
+    const first = won.filter((metric) =>
+      winners(metric, bikes, 0).includes(index),
+    );
+    const reasons = (own.length ? own : first).map(({ reason }) => reason);
+    const text = joinList([...new Set(reasons)]);
+    if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
+    else {
+      const namesOf = (isIn: (metric: Metric) => boolean) =>
+        joinList(METRICS.filter(isIn).map(({ name }) => name));
+      // Las cifras casi iguales no cuentan, porque el resumen dice que están a la par.
+      const isNear = (metric: Metric) => winners(metric, bikes).includes(index);
+      const isFirst = (metric: Metric) =>
+        isNear(metric) && winners(metric, bikes, 0).includes(index);
+      // La moto puede ser la mejor en un dato que no se usa para elegir, como el precio cuando
+      // alguna ya no se vende.
+      const best = namesOf(isFirst);
+      // La tabla también marca los empates. Si no se mencionan, el veredicto la contradice.
+      const near = namesOf((metric) => isNear(metric) && !isFirst(metric));
+      const key = `${best}|${near}`;
+      const alike = others.get(key)?.owners ?? [];
+      others.set(key, { best, near, owners: [...alike, name] });
+    }
   });
-  return choices.length ? `Elige ${choices.join('; ')}.` : undefined;
+  if (others.get('|')?.owners.length === bikes.length)
+    return ['Ninguna destaca en los datos que se conocen de todas.'];
+  return [
+    // Las motos con las mismas ventajas se nombran juntas.
+    ...(choices.size
+      ? [
+          `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`,
+        ]
+      : []),
+    ...[...others.values()].map(({ best, near, owners }) => {
+      const isMany = owners.length > 1;
+      const are = isMany ? 'son las mejores' : 'es la mejor';
+      const verdict =
+        [
+          best && `${near ? '' : 'solo '}${are} en ${best}`,
+          near && `se acerca${isMany ? 'n' : ''} a la mejor en ${near}`,
+        ]
+          .filter(Boolean)
+          .join(' y ') ||
+        `no ${are} en ninguno de los datos que se conocen de todas`;
+      return `${capitalize(joinList(owners))} ${verdict}.`;
+    }),
+  ];
+}
+
+/** Indica qué motos se pueden llevar con el carnet más bajo, salvo que todas exijan el mismo. */
+function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
+  const described = bikes.map(describeLicence);
+  if (described.includes(undefined) || new Set(described).size < 2) return [];
+  const needed = bikes.map(licenceFor);
+  const lowest = LICENCES.find((licence) => needed.includes(licence)) ?? 'A';
+  const limited = names.filter(
+    (_, index) => described[index] === 'A o A2 limitada',
+  );
+  const isMany = limited.length > 1 ? 'n' : '';
+  if (lowest === 'A')
+    return [
+      `Con el A2 solo puedes llevar ${joinList(limited)}, si se limita${isMany}.`,
+    ];
+  return [
+    `Con el ${lowest === 'A1' ? 'A1, o con el B desde hace tres años,' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `. ${capitalize(joinList(limited))} se puede${isMany} llevar si se limita${isMany}` : ''}.`,
+  ];
 }
 
 /**
@@ -281,8 +362,9 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
     bikes.every((bike) => lacks(bike, metric));
   const owners = new Map<string, string[]>();
   const add = (owner: string, metrics: Metric[]) => {
-    const gap = joinList(metrics.map(({ name }) => name));
-    if (gap) owners.set(gap, [...(owners.get(gap) ?? []), owner]);
+    const missing = metrics.map(({ name }) => name);
+    const gap = `consta${missing.length > 1 ? 'n' : ''} ${joinList(missing, 'ni')}`;
+    if (missing.length) owners.set(gap, [...(owners.get(gap) ?? []), owner]);
   };
   add('ninguna', METRICS.filter(isMissingInAll));
   bikes.forEach((bike, index) => {
@@ -295,33 +377,22 @@ function describeGaps(bikes: IndexedBike[], names: string[]): string[] {
   });
   return [...owners].map(
     ([gap, whose]) =>
-      // El nombre "EM1 e:" ya termina en dos puntos.
-      `Sin datos de ${joinList(whose).replace(/:$/, '')}: ${gap}.`,
+      `De ${joinList(whose)} ${whose.includes('ninguna') ? '' : 'no '}${gap}.`,
   );
-}
-
-function introduce(bike: IndexedBike): string {
-  const details = [
-    bike.category && CATEGORY_NAMES[bike.category],
-    bike.fuel === 'electric' && 'eléctrica',
-    formatSpec('displacementCc', bike.specs),
-    yearRange(bike),
-  ].filter(Boolean);
-  return `la ${fullName(bike)} (${details.join(', ')})`;
 }
 
 export function compare(cited: IndexedBike[]): Comparison {
   const bikes = cited.map(withEstimates);
   const names = shortNames(bikes);
   const summary: string[] = [];
+  const verdict = bikes.length > 1 ? choose(bikes, names) : [];
+  const prose = METRICS.map((metric) => describeMetric(metric, bikes, names))
+    .filter(Boolean)
+    .join(' ');
   if (bikes.length > 1) {
-    const paragraph = METRICS.map((metric) =>
-      describeMetric(metric, bikes, names),
-    ).filter(Boolean);
-    summary.push(`Comparativa de ${joinList(bikes.map(introduce))}.`);
-    const choice = verdict(bikes, names);
-    if (choice) summary.push(choice);
-    if (paragraph.length) summary.push(paragraph.join(' '));
+    summary.push(...verdict);
+    if (prose) summary.push(prose);
+    summary.push(...describeLicences(bikes, names));
     if (bikes.some(({ specs }, i) => specs.rangeKm !== cited[i]?.specs.rangeKm))
       summary.push(
         'La autonomía de las motos de gasolina es una estimación que se obtiene al dividir el depósito entre el consumo.',
@@ -333,5 +404,7 @@ export function compare(cited: IndexedBike[]): Comparison {
     bikes: cited,
     rows: buildRows(bikes),
     summary,
+    verdict,
+    prose,
   };
 }

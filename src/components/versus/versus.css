@@ -1,0 +1,383 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .comparator {
+    min-height: 60svh;
+  }
+
+  .picker {
+    position: relative;
+
+    label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-weight: 700;
+    }
+
+    > svg {
+      position: absolute;
+      bottom: 0.9375rem;
+      left: 0.875rem;
+      z-index: 1;
+      pointer-events: none;
+    }
+  }
+}
+
+@layer utilities {
+  .picker input {
+    height: 3rem;
+    padding-left: 2.625rem;
+    background: var(--color-background);
+    font-size: 1rem;
+  }
+
+  .picker-list {
+    [data-slot="autocomplete-item"] {
+      gap: 0.75rem;
+      min-height: 3.5rem;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    img {
+      width: 4rem;
+      height: 2.75rem;
+      object-fit: contain;
+    }
+
+    small {
+      display: block;
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+  }
+}
+
+@layer components {
+  .start {
+    /* El buscador de motos aparece al cargar el catálogo. */
+    .waiting {
+      height: 5.125rem;
+    }
+
+    > .wrap:first-child {
+      display: grid;
+      gap: 0.75rem;
+
+      .picker {
+        max-width: 36rem;
+      }
+    }
+  }
+
+  .versus {
+    .cards {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+      align-items: start;
+    }
+
+    @media (min-width: 48rem) {
+      .cards[data-bikes="1"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cards[data-bikes="2"] {
+        grid-template-columns: 1fr 1fr minmax(15rem, 0.6fr);
+      }
+    }
+
+    /* Con las fotos más pequeñas, el veredicto se ve sin bajar. */
+    @media (min-width: 64rem) {
+      .cards[data-bikes="2"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        .space {
+          grid-column: span 2;
+        }
+      }
+    }
+
+    /* A la derecha de tres motos, el buscador quedaría demasiado estrecho. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+      .cards[data-bikes="3"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        .space {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+
+    .space {
+      display: grid;
+      align-self: stretch;
+      align-content: center;
+      min-width: 0;
+      padding: clamp(0.75rem, 2vw, 1.5rem);
+      border: 1px dashed var(--color-input);
+    }
+
+    /* En el móvil, el buscador ocupa todo el ancho y las cifras solo están en la tabla. */
+    @media (max-width: 47.99rem) {
+      .space {
+        grid-column: 1 / -1;
+      }
+
+      .cards[data-bikes="4"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .figures {
+        display: none;
+      }
+    }
+  }
+
+  .judgement {
+    margin-block: 2.5rem 1rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+
+    p {
+      max-width: 60rem;
+    }
+
+    .verdict {
+      font-size: clamp(1.25rem, 0.9rem + 1.4vw, 2rem);
+      font-weight: 700;
+      font-stretch: 110%;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      transition:
+        opacity 0.3s,
+        translate 0.35s var(--ease-out);
+
+      /* Al cambiar de motos, la recomendación nueva entra en lugar de aparecer de golpe. */
+      @starting-style {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
+    }
+
+    /* Debajo de la respuesta a lo que se ha preguntado va la moto que conviene por el resto de los datos. */
+    .verdict + .verdict {
+      margin-top: 0.75rem;
+      font-size: 1.125rem;
+      font-weight: 400;
+      font-stretch: 100%;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+
+    details {
+      margin-top: 0.5rem;
+      color: var(--color-night-muted);
+    }
+
+    summary {
+      display: inline-block;
+      padding-block: 0.75rem;
+      color: #ffffff;
+      text-decoration-line: underline;
+      text-underline-offset: 0.2em;
+      cursor: pointer;
+    }
+  }
+
+  .notices p {
+    max-width: 60rem;
+    margin-top: 0.375rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.9375rem;
+  }
+
+  .facts {
+    margin-top: 2.5rem;
+
+    .heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .switch {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+    }
+
+    &:has(.switch [data-checked]) tr[data-same="true"] {
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    thead :is(th, td) {
+      position: sticky;
+      top: var(--masthead);
+      z-index: 2;
+      padding: 0.875rem 1rem 0.875rem 0;
+      border-bottom: 2px solid var(--color-foreground);
+      background: var(--color-background);
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: left;
+      vertical-align: bottom;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    tbody :is(th, td) {
+      padding: 0.75rem 1rem 0.75rem 0;
+      border-bottom: 1px solid var(--color-border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    tbody th {
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    .value {
+      font-size: 1.125rem;
+      white-space: nowrap;
+    }
+
+    [data-best="true"] .value {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    [data-missing="true"] {
+      color: var(--color-muted-foreground);
+    }
+
+    td svg {
+      display: inline-block;
+      width: 1rem;
+      height: 1rem;
+      margin-left: 0.25rem;
+      fill: none;
+      stroke: var(--color-primary);
+      stroke-width: 3;
+    }
+
+    /* La barra permite ver la diferencia de un vistazo. */
+    i {
+      display: block;
+      height: 4px;
+      margin-top: 0.5rem;
+      background:
+        linear-gradient(var(--color-bar), var(--color-bar)) no-repeat 0 0 /
+        calc(var(--share) * 100%) 100% var(--color-accent);
+    }
+
+    [data-best="true"] i {
+      background-image: linear-gradient(
+        var(--color-primary),
+        var(--color-primary)
+      );
+    }
+
+    /* En el móvil, el nombre del dato ocupa una línea completa y las motos se reparten el ancho. */
+    @media (max-width: 47.99rem) {
+      table,
+      thead,
+      tbody {
+        display: block;
+      }
+
+      tr {
+        display: grid;
+        grid-template-columns: repeat(var(--bikes), minmax(0, 1fr));
+      }
+
+      thead {
+        position: sticky;
+        top: var(--masthead);
+        z-index: 2;
+
+        /* Con `display: none`, un lector de pantalla asociaría cada cifra a la moto de al lado. */
+        td {
+          @apply sr-only;
+        }
+
+        th {
+          position: static;
+          padding-right: 0.5rem;
+          font-size: clamp(0.75rem, 3.6vw, 0.875rem);
+        }
+
+        small {
+          display: block;
+        }
+      }
+
+      tbody th {
+        grid-column: 1 / -1;
+        padding-block: 0.75rem 0;
+        border: 0;
+        font-size: 0.875rem;
+      }
+
+      tbody td {
+        padding: 0.125rem 0.5rem 0.75rem 0;
+      }
+
+      .value {
+        font-size: 1rem;
+      }
+    }
+
+    /* Si el paréntesis bajara de línea solo en una columna, su barra quedaría más baja que las demás. */
+    @media (max-width: 63.99rem) {
+      .aside {
+        display: block;
+        white-space: nowrap;
+      }
+    }
+
+    /* En un móvil apaisado, la cabecera de la web no se queda fija. */
+    @media (max-height: 30rem) {
+      thead,
+      thead :is(th, td) {
+        top: 0;
+      }
+    }
+  }
+
+  [data-pending] .comparator {
+    visibility: hidden;
+
+    /* Con `visibility: hidden`, el navegador descargaría unas fotos que no se van a ver. */
+    img {
+      display: none;
+    }
+
+    &::before {
+      display: block;
+      padding-inline: var(--gutter);
+      color: var(--color-muted-foreground);
+      text-align: center;
+      visibility: visible;
+      content: "Cargando la comparativa…";
+    }
+  }
+}

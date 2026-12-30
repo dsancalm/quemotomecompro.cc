@@ -50,10 +50,9 @@
    "seatHeightMm": 675,
    "wheelbaseMm": 1670,
    "tankL": 16,
-   "co2GKm": 106,
-   "consumptionL100Km": 4.6,
-   "topSpeedKmh": 195,
-   "priceEur": 7499
+   "co2GKm": 111,
+   "consumptionL100Km": 4.8,
+   "topSpeedKmh": 195
   },
   "registrations": 200,
   "photo": {

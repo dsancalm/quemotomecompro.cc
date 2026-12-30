@@ -2,7 +2,7 @@ import type { Bike } from '../src/catalog/schema.ts';
 import { canonicalBrand } from './names/brands.ts';
 import { familyName, modelKey, resolveModel } from './names/models.ts';
 import { type Observation, totalUnits } from './observations.ts';
-import { dropRowTypos } from './plausible.ts';
+import { dropNetPrices, dropRowTypos } from './plausible.ts';
 import { weightedMedian } from './stats.ts';
 
 /** Textos que escriben los registros cuando no consta el modelo. */
@@ -76,10 +76,12 @@ export function groupModels(
   // Este paso va después porque el peso sin baterías, que no se publica, también permite saber de
   // qué modelo se trata.
   for (const model of models.values())
-    model.rows = model.rows.map((row) => ({
-      ...dropRowTypos(row),
-      registry: row.registry,
-    }));
+    model.rows = dropNetPrices(
+      model.rows.map((row) => ({
+        ...dropRowTypos(row),
+        registry: row.registry,
+      })),
+    );
   return [...models.values()];
 }
 

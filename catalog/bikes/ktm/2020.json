@@ -80,7 +80,7 @@
    "co2GKm": 125,
    "consumptionL100Km": 5.4,
    "topSpeedKmh": 270,
-   "priceEur": 28200
+   "priceEur": 30450
   },
   "registrations": 74,
   "photo": {
@@ -349,7 +349,7 @@
    "weightKg": 114,
    "seatHeightMm": 963,
    "wheelbaseMm": 1488,
-   "co2GKm": 62,
+   "co2GKm": 63,
    "consumptionL100Km": 2.7,
    "topSpeedKmh": 100,
    "priceEur": 13999
@@ -396,7 +396,7 @@
    "co2GKm": 78,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 160,
-   "priceEur": 7347
+   "priceEur": 6599
   },
   "registrations": 2729,
   "sources": [
@@ -509,7 +509,7 @@
    "co2GKm": 79,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 160,
-   "priceEur": 6900
+   "priceEur": 6450
   },
   "registrations": 767,
   "photo": {
@@ -772,10 +772,10 @@
    "weightKg": 188,
    "seatHeightMm": 825,
    "wheelbaseMm": 1482,
-   "co2GKm": 108,
-   "consumptionL100Km": 4.7,
+   "co2GKm": 106,
+   "consumptionL100Km": 4.6,
    "topSpeedKmh": 205,
-   "priceEur": 10390
+   "priceEur": 9999
   },
   "registrations": 1071,
   "photo": {
@@ -824,10 +824,10 @@
    "weightKg": 215,
    "wheelbaseMm": 1509,
    "tankL": 20,
-   "co2GKm": 105,
-   "consumptionL100Km": 4.6,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
    "topSpeedKmh": 200,
-   "priceEur": 15900
+   "priceEur": 16720
   },
   "registrations": 1665,
   "photo": {
@@ -874,8 +874,8 @@
    "powerKw": 77,
    "weightKg": 215,
    "wheelbaseMm": 1528,
-   "co2GKm": 105,
-   "consumptionL100Km": 4.6,
+   "co2GKm": 103,
+   "consumptionL100Km": 4.5,
    "topSpeedKmh": 200,
    "priceEur": 17240
   },
@@ -921,7 +921,7 @@
    "co2GKm": 114,
    "consumptionL100Km": 4.9,
    "topSpeedKmh": 237,
-   "priceEur": 13200
+   "priceEur": 13750
   },
   "registrations": 848,
   "photo": {
@@ -966,7 +966,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 239,
-   "priceEur": 13900
+   "priceEur": 15090
   },
   "registrations": 632,
   "sources": [
@@ -1005,7 +1005,7 @@
    "co2GKm": 103,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 200,
-   "priceEur": 16700
+   "priceEur": 14099
   },
   "registrations": 547,
   "sources": [
@@ -1044,7 +1044,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 238,
-   "priceEur": 15598
+   "priceEur": 14890
   },
   "registrations": 404,
   "sources": [

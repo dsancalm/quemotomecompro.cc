@@ -51,6 +51,12 @@
    "priceEur": 3049
   },
   "registrations": 12187,
+  "photo": {
+   "file": "kymco-agilitycity125-2023.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_16%2B_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -145,9 +151,9 @@
   "registrations": 4549,
   "photo": {
    "file": "kymco-agilitys125.webp",
-   "author": "AVMOTO",
+   "author": "MotorideSA",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_2026.jpg"
   },
   "sources": [
    {
@@ -180,9 +186,9 @@
   "registrations": 7594,
   "photo": {
    "file": "kymco-agilitys125.webp",
-   "author": "AVMOTO",
+   "author": "MotorideSA",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_2026.jpg"
   },
   "sources": [
    {
@@ -218,8 +224,7 @@
    "wheelbaseMm": 1580,
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
-   "topSpeedKmh": 160,
-   "priceEur": 13999
+   "topSpeedKmh": 160
   },
   "registrations": 251,
   "photo": {
@@ -295,11 +300,17 @@
    "weightKg": 179,
    "seatHeightMm": 800,
    "wheelbaseMm": 1545,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9,
+   "co2GKm": 65,
+   "consumptionL100Km": 2.8,
    "topSpeedKmh": 93
   },
   "registrations": 8189,
+  "photo": {
+   "file": "kymco-dtx350.webp",
+   "author": "JINAN45",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_DTX360_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -333,12 +344,17 @@
    "weightKg": 194,
    "seatHeightMm": 800,
    "wheelbaseMm": 1550,
-   "co2GKm": 87,
+   "co2GKm": 88,
    "consumptionL100Km": 3.8,
-   "topSpeedKmh": 130,
-   "priceEur": 6999
+   "topSpeedKmh": 130
   },
   "registrations": 4299,
+  "photo": {
+   "file": "kymco-dtx350.webp",
+   "author": "JINAN45",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_DTX360_2024.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -820,8 +836,8 @@
    "weightKg": 213,
    "seatHeightMm": 805,
    "wheelbaseMm": 1570,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
    "topSpeedKmh": 140,
    "priceEur": 8999
   },

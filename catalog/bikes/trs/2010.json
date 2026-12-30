@@ -35,8 +35,8 @@
    "displacementCc": 248,
    "weightKg": 71,
    "wheelbaseMm": 1335,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5
   },
   "registrations": 275,
   "sources": [
@@ -93,8 +93,7 @@
    "wheelbaseMm": 1335,
    "co2GKm": 66,
    "consumptionL100Km": 2.9,
-   "topSpeedKmh": 75,
-   "priceEur": 3845
+   "topSpeedKmh": 75
   },
   "registrations": 1661,
   "sources": [

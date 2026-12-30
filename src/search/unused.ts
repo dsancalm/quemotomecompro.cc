@@ -35,7 +35,7 @@ const TOLERANCE =
   /\b(?:importa|importaria|molesta|igual|disgusta|desagrada|descarto|problema|aunque|tampoco|excepto|salvo)\b/;
 /** Expresiones con "no" o "sin" que no rechazan nada: "no sé", "no me importa", "sin prisa". */
 const EMPTY_NEGATION =
-  /\b(?:no se nada|no me (?:dan? miedo|asustan?|imponen?|acojonan?|preocupan?|importa que no)|no (?:quiero|busco|me gusta)(?: [a-z]+){0,3} que no sean?|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|no (?:encuentro|hay|teneis|conozco|esta|(?:me )?(?:estaria|vendria|iria))|nunca he|sin (?:dud[a-z]*|pensarlo|lugar|descartar|limitar|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:(?:un )?problema|(?:algo )?(?:imprescindible|obligatorio|necesario|indispensable|fundamental|excluyente))|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
+  /\b(?:no se nada|no me (?:dan? miedo|asustan?|imponen?|acojonan?|preocupan?|importa que no)|no (?:quiero|busco|me gusta)(?: [a-z]+){0,3} que no sean?|no (?:lo )?(?:se|tengo|estoy|soy|llego|importa|me (?:importa|decido)|hace falta|necesito|obstante)|no (?:encuentro|hay|teneis|conozco|esta|(?:me )?(?:estaria|vendria|iria))|nunca he|no entiendo|sin (?:ir ahogad[ao]s?|dud[a-z]*|pensarlo|lugar|descartar|limitar|prisas?|pasajero|paquete|acompanante|importar[a-z]*|problemas?|montar|coger|repostar|parar)|que no (?:monto|cojo)|no es (?:(?:un )?problema|(?:algo )?(?:imprescindible|obligatorio|necesario|indispensable|fundamental|excluyente))|sin limites?|(?:sin|nada de|no sea) carenad[ao]s?|nada mas|no sea (?:muy )?lenta|(?:quiero|busco) [a-z ]*que no corra|ni idea|cuando no|si no|o no|por que no)\b/g;
 /** Criterios que pueden resultar de un "no": "que no pese mucho" se convierte en "ligera". */
 const LIMITS =
   /\b(?:no|hasta|desde|menos|mas de|a \d+|ligera|autonomia|baj[oa]|tranquila|facil|contenido|cilindrada media|cilindros? o|solo|anos)\b/;
@@ -140,7 +140,7 @@ export function findUnused(
       : []),
     ...(several && model
       ? [
-          `Solo se ha buscado el ${model.replace(': ', ' ')}. Para ver también otras marcas, haz otra búsqueda.`,
+          `Solo se ha buscado el ${model.replace('Modelo:', 'modelo')}. Para ver también otras marcas, haz otra búsqueda.`,
         ]
       : []),
     ...(isRefusal && !LIMITS.test(told)
@@ -149,4 +149,36 @@ export function findUnused(
         ]
       : []),
   ];
+}
+
+/** Límites que descartan motos con una cifra o un carnet que no se han escrito. */
+export function explainUntold(
+  written: string,
+  { criteria }: Request,
+): string[] {
+  const untold = criteria.filter(({ label, required, isVague, note }) => {
+    // El carnet de coche ya lleva su propia nota, y al pedir una de 125 se espera una de 124.
+    if (!required || note || (!isVague && label.startsWith('Cilindrada: ')))
+      return false;
+    const [, licence] = /^Carnet A(\w)/.exec(label) ?? [];
+    if (licence)
+      return !new RegExp(`\\ba[- ]?${licence}\\b`, 'i').test(written);
+    // "Que no sea «z900»" repite el nombre, y el consumo es siempre a los 100 km.
+    const numbers =
+      normalize(label.replace(/«.*?»|\/100/g, '')).match(
+        /(?<![a-z\d.])\d+(?:\.\d+)?/g,
+      ) ?? [];
+    const isTold = (number: string) => isNumberTold(number, written);
+    // "De los 90" y "los 2000" ya indican la década entera.
+    const [, start = '', decade = ''] =
+      /Años: ((?:19|20)(\d0))-\d{3}9/.exec(label) ?? [];
+    const isDecadeTold = Boolean(start) && [start, decade].some(isTold);
+    return !isDecadeTold && !numbers.every(isTold);
+  });
+  const limits = joinList(untold.map(({ label }) => `«${label}»`));
+  return untold.length
+    ? [
+        `Se ha buscado con ${untold.length > 1 ? 'estos límites' : 'este límite'}: ${limits}.`,
+      ]
+    : [];
 }

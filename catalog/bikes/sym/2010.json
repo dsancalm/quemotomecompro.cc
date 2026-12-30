@@ -39,8 +39,7 @@
    "powerKw": 6.5,
    "weightKg": 109,
    "wheelbaseMm": 1310,
-   "topSpeedKmh": 85,
-   "priceEur": 1998
+   "topSpeedKmh": 85
   },
   "registrations": 140,
   "sources": [
@@ -206,8 +205,7 @@
    "wheelbaseMm": 1550,
    "co2GKm": 65,
    "consumptionL100Km": 2.8,
-   "topSpeedKmh": 99,
-   "priceEur": 4920
+   "topSpeedKmh": 99
   },
   "registrations": 6032,
   "photo": {
@@ -248,10 +246,9 @@
    "powerKw": 20.1,
    "weightKg": 196,
    "wheelbaseMm": 1550,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 129,
-   "priceEur": 5351
+   "co2GKm": 79,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 129
   },
   "registrations": 1346,
   "sources": [
@@ -281,8 +278,7 @@
    "powerKw": 6.5,
    "weightKg": 111,
    "wheelbaseMm": 1320,
-   "topSpeedKmh": 95,
-   "priceEur": 2130
+   "topSpeedKmh": 95
   },
   "registrations": 41,
   "photo": {
@@ -317,8 +313,7 @@
    "cylinders": 1,
    "powerKw": 7.3,
    "weightKg": 117,
-   "wheelbaseMm": 1330,
-   "priceEur": 1837
+   "wheelbaseMm": 1330
   },
   "registrations": 17,
   "photo": {
@@ -356,8 +351,7 @@
    "wheelbaseMm": 1330,
    "co2GKm": 62,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 95,
-   "priceEur": 2223
+   "topSpeedKmh": 95
   },
   "registrations": 1165,
   "photo": {
@@ -418,8 +412,7 @@
    "powerKw": 9,
    "weightKg": 167,
    "wheelbaseMm": 1495,
-   "topSpeedKmh": 105,
-   "priceEur": 3300
+   "topSpeedKmh": 105
   },
   "registrations": 133,
   "sources": [
@@ -512,8 +505,7 @@
    "wheelbaseMm": 1505,
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
-   "topSpeedKmh": 129,
-   "priceEur": 4489
+   "topSpeedKmh": 129
   },
   "registrations": 346,
   "photo": {
@@ -578,7 +570,7 @@
    "weightKg": 145,
    "wheelbaseMm": 1385,
    "topSpeedKmh": 109,
-   "priceEur": 3159
+   "priceEur": 4599
   },
   "registrations": 42,
   "sources": [
@@ -610,16 +602,9 @@
    "wheelbaseMm": 1350,
    "co2GKm": 57,
    "consumptionL100Km": 2.5,
-   "topSpeedKmh": 95,
-   "priceEur": 2593
+   "topSpeedKmh": 95
   },
   "registrations": 3134,
-  "photo": {
-   "file": "sym-jet14125.webp",
-   "author": "AVMOTO",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_Evo_125_2025.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -723,10 +708,15 @@
    "weightKg": 177,
    "seatHeightMm": 760,
    "wheelbaseMm": 1550,
-   "topSpeedKmh": 110,
-   "priceEur": 3964
+   "topSpeedKmh": 110
   },
   "registrations": 980,
+  "photo": {
+   "file": "sym-joymaxgts300.webp",
+   "author": "vincent564",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sym_Joymax_GTS300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -762,10 +752,15 @@
    "wheelbaseMm": 1550,
    "co2GKm": 64,
    "consumptionL100Km": 2.8,
-   "topSpeedKmh": 99,
-   "priceEur": 6386
+   "topSpeedKmh": 99
   },
   "registrations": 3794,
+  "photo": {
+   "file": "sym-joymaxgts300.webp",
+   "author": "vincent564",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sym_Joymax_GTS300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -800,7 +795,7 @@
    "seatHeightMm": 760,
    "wheelbaseMm": 1550,
    "topSpeedKmh": 135,
-   "priceEur": 5335
+   "priceEur": 5499
   },
   "registrations": 1019,
   "photo": {
@@ -844,8 +839,7 @@
    "wheelbaseMm": 1550,
    "co2GKm": 81,
    "consumptionL100Km": 3.5,
-   "topSpeedKmh": 129,
-   "priceEur": 4920
+   "topSpeedKmh": 129
   },
   "registrations": 681,
   "photo": {
@@ -887,8 +881,7 @@
    "weightKg": 184,
    "wheelbaseMm": 1550,
    "consumptionL100Km": 3.4,
-   "topSpeedKmh": 129,
-   "priceEur": 4317
+   "topSpeedKmh": 129
   },
   "registrations": 18,
   "sources": [
@@ -1057,8 +1050,7 @@
    "wheelbaseMm": 1555,
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
-   "topSpeedKmh": 165,
-   "priceEur": 7075
+   "topSpeedKmh": 165
   },
   "registrations": 1064,
   "sources": [
@@ -1095,8 +1087,7 @@
    "wheelbaseMm": 1249,
    "co2GKm": 48,
    "consumptionL100Km": 2.1,
-   "topSpeedKmh": 90,
-   "priceEur": 2501
+   "topSpeedKmh": 90
   },
   "registrations": 190,
   "sources": [
@@ -1151,10 +1142,10 @@
   },
   "registrations": 122,
   "photo": {
-   "file": "sym-symphony125.webp",
-   "author": "AVMOTO",
+   "file": "sym-symphonysr125.webp",
+   "author": "Jeanhousen",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
   },
   "sources": [
    {
@@ -1180,15 +1171,14 @@
    "wheelbaseMm": 1330,
    "co2GKm": 62,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 95,
-   "priceEur": 2501
+   "topSpeedKmh": 95
   },
   "registrations": 5817,
   "photo": {
-   "file": "sym-symphony125.webp",
-   "author": "AVMOTO",
+   "file": "sym-symphonysr125.webp",
+   "author": "Jeanhousen",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
   },
   "sources": [
    {
@@ -1265,8 +1255,7 @@
    "powerKw": 7.3,
    "weightKg": 109,
    "wheelbaseMm": 1330,
-   "topSpeedKmh": 85,
-   "priceEur": 2299
+   "topSpeedKmh": 85
   },
   "registrations": 912,
   "sources": [
@@ -1296,8 +1285,7 @@
    "powerKw": 6.5,
    "weightKg": 109,
    "wheelbaseMm": 1330,
-   "topSpeedKmh": 85,
-   "priceEur": 1710
+   "topSpeedKmh": 85
   },
   "registrations": 1514,
   "sources": [
@@ -1414,8 +1402,7 @@
    "seatHeightMm": 792,
    "wheelbaseMm": 1350,
    "co2GKm": 62,
-   "consumptionL100Km": 2.7,
-   "priceEur": 2299
+   "consumptionL100Km": 2.7
   },
   "registrations": 2372,
   "photo": {
@@ -1457,10 +1444,9 @@
    "weightKg": 120,
    "seatHeightMm": 792,
    "wheelbaseMm": 1350,
-   "co2GKm": 62,
+   "co2GKm": 63,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 95,
-   "priceEur": 2501
+   "topSpeedKmh": 95
   },
   "registrations": 829,
   "photo": {
@@ -1688,8 +1674,7 @@
    "wheelbaseMm": 1325,
    "co2GKm": 62,
    "consumptionL100Km": 2.7,
-   "topSpeedKmh": 95,
-   "priceEur": 2047
+   "topSpeedKmh": 95
   },
   "registrations": 95,
   "sources": [

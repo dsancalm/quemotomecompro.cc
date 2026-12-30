@@ -2,11 +2,12 @@
 
 La función `answer()`, en `src/search/answer.ts`, recibe el texto y el catálogo y decide qué responder:
 
+- **Dato de una moto:** `tellSpec.ts` contesta a preguntas como «¿cuánto pesa la MT-07?».
 - **Comparativa:** `mentions.ts` localiza las motos citadas con `names.ts`, y `compare.ts` monta la tabla y el resumen.
-- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. `unused.ts` avisa de lo escrito que no se ha usado.
-- **Erratas:** `typos.ts` corrige las marcas, los modelos conocidos y las palabras clave mal escritas, y la respuesta indica cómo los ha leído.
+- **Recomendación:** `interpret.ts` traduce el texto a criterios y `recommend.ts` puntúa y ordena las motos. `unused.ts` avisa de lo escrito que no se ha usado y de los límites que se han aplicado sin estar escritos.
+- **Erratas:** `typos.ts` corrige las marcas, los modelos conocidos y las palabras clave mal escritas, y la respuesta indica cómo se han leído.
 
-Para que entienda algo nuevo, se modifica el fichero que lo reconoce:
+Para que el buscador entienda algo nuevo, se debe modificar el fichero que lo reconoce:
 
 | Fichero                  | Qué reconoce                                                    |
 | ------------------------ | --------------------------------------------------------------- |

@@ -20,9 +20,15 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 169,
-   "priceEur": 7699
+   "priceEur": 7349
   },
   "registrations": 1623,
+  "photo": {
+   "file": "kawasaki-eliminator.webp",
+   "author": "Ohgud.kibn7ewyu2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Eliminator_at_50th_Tokyo_Motorcycle_Show_(2023).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -135,7 +141,7 @@
    "co2GKm": 135,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 249,
-   "priceEur": 15799
+   "priceEur": 16649
   },
   "registrations": 1554,
   "photo": {
@@ -280,12 +286,6 @@
    "priceEur": 7449
   },
   "registrations": 1125,
-  "photo": {
-   "file": "kawasaki-ninja500.webp",
-   "author": "Nathan Bittinger from Rochester, NY, USA",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kawasaki_Ninja_500R_front-right.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -431,7 +431,7 @@
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 228,
-   "priceEur": 10399
+   "priceEur": 10299
   },
   "registrations": 1104,
   "photo": {
@@ -697,10 +697,10 @@
    "weightKg": 239,
    "seatHeightMm": 830,
    "wheelbaseMm": 1460,
-   "co2GKm": 139,
-   "consumptionL100Km": 6,
+   "co2GKm": 134,
+   "consumptionL100Km": 5.8,
    "topSpeedKmh": 267,
-   "priceEur": 20248
+   "priceEur": 21699
   },
   "registrations": 452,
   "photo": {
@@ -882,7 +882,7 @@
    "co2GKm": 107,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 191,
-   "priceEur": 8947
+   "priceEur": 8049
   },
   "registrations": 1719,
   "photo": {
@@ -939,6 +939,69 @@
     "name": "RDW Open Data",
     "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
     "license": "PDM-1.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-z900-2025",
+  "brand": "Kawasaki",
+  "model": "Z900",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "naked",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 948,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "finalDrive": "chain",
+   "powerKw": 91,
+   "weightKg": 213,
+   "seatHeightMm": 830,
+   "wheelbaseMm": 1450,
+   "co2GKm": 117,
+   "consumptionL100Km": 5.1,
+   "topSpeedKmh": 234,
+   "priceEur": 10999
+  },
+  "registrations": 5787,
+  "photo": {
+   "file": "kawasaki-z900.webp",
+   "author": "THEJECUTIVO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Z9002020.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Z900",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Z900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Z 900",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Z_900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (ja): カワサキ・Z900",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AF%E3%82%B5%E3%82%AD%E3%83%BBZ900",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/kawasaki/z900-2026",
+    "license": "Cita con enlace"
    }
   ]
  }

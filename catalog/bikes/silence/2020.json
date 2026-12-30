@@ -17,9 +17,9 @@
   "registrations": 5911,
   "photo": {
    "file": "silence-s02.webp",
-   "author": "Matti Blume",
+   "author": "Herodotptlomeu",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02,_Barcelona_(P1170638).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02_-_Acciona.jpg"
   },
   "sources": [
    {
@@ -54,9 +54,9 @@
   "registrations": 621,
   "photo": {
    "file": "silence-s02.webp",
-   "author": "Matti Blume",
+   "author": "Herodotptlomeu",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02,_Barcelona_(P1170638).jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S02_-_Acciona.jpg"
   },
   "sources": [
    {
@@ -79,6 +79,12 @@
    "rangeKm": 133
   },
   "registrations": 2903,
+  "photo": {
+   "file": "silence-s01.webp",
+   "author": "Zafer",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silence_S01_Scooter_20220822_(1).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

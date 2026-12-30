@@ -5,6 +5,7 @@ import {
   formatNumber,
   formatSpec,
   specLabel,
+  withRange,
 } from '~/catalog/specs';
 
 /** Datos de la ficha, repartidos en apartados. */
@@ -35,12 +36,12 @@ export const GROUPS: {
   },
 ];
 
-/** Apartados que tienen algún dato. */
+/** Apartados que tienen algún dato. La autonomía de las de gasolina es una estimación. */
 export const groupsOf = (bike: Bike) =>
   GROUPS.map(({ title, keys }) => ({
     title,
     rows: keys.flatMap((key) => {
-      const value = formatSpec(key, bike.specs);
+      const value = formatSpec(key, withRange(bike.specs));
       return value ? { label: specLabel(key), value } : [];
     }),
   })).filter(({ rows }) => rows.length > 0);

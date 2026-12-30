@@ -2434,7 +2434,7 @@
    "powerKw": 33,
    "weightKg": 175,
    "wheelbaseMm": 1450,
-   "topSpeedKmh": 141
+   "topSpeedKmh": 155
   },
   "registrations": 399,
   "photo": {
@@ -2566,7 +2566,7 @@
    "seatHeightMm": 865,
    "wheelbaseMm": 1500,
    "tankL": 20,
-   "topSpeedKmh": 160
+   "topSpeedKmh": 153
   },
   "registrations": 202,
   "photo": {
@@ -3524,7 +3524,6 @@
    "powerKw": 110,
    "weightKg": 203,
    "dryWeightKg": 179,
-   "seatHeightMm": 856,
    "wheelbaseMm": 1400,
    "tankL": 17,
    "topSpeedKmh": 271

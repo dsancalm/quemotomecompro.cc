@@ -35,8 +35,8 @@
    "powerKw": 6.2,
    "weightKg": 84,
    "wheelbaseMm": 1060,
-   "co2GKm": 49,
-   "consumptionL100Km": 2.1
+   "co2GKm": 46,
+   "consumptionL100Km": 2
   },
   "registrations": 252,
   "sources": [
@@ -82,8 +82,8 @@
    "powerKw": 5.8,
    "weightKg": 81,
    "wheelbaseMm": 970,
-   "co2GKm": 48,
-   "consumptionL100Km": 2.1
+   "co2GKm": 45,
+   "consumptionL100Km": 2
   },
   "registrations": 20,
   "sources": [
@@ -128,8 +128,8 @@
    "powerKw": 5.7,
    "weightKg": 102,
    "wheelbaseMm": 1225,
-   "co2GKm": 44,
-   "consumptionL100Km": 1.9
+   "co2GKm": 52,
+   "consumptionL100Km": 2.3
   },
   "registrations": 22,
   "sources": [

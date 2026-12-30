@@ -1,7 +1,7 @@
+import { MAX_COMPARED } from '~/bike/versus';
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { THIS_YEAR } from './bikes';
-import { MAX_COMPARED } from './compare';
 import { isFiller } from './filler';
 import {
   brandPattern,
@@ -424,12 +424,12 @@ function explainUnknown(unknown: string[], catalog: IndexedBike[]): string[] {
   return [
     ...(brands.length
       ? [
-          `Para comparar hay que indicar el modelo además de la marca: ${joinList(brands)}.`,
+          `De ${joinList(brands)} solo se ha indicado la marca. Para comparar hace falta también el modelo.`,
         ]
       : []),
     ...(names.length
       ? [
-          `No se ha encontrado en el catálogo: ${names.join(', ')}. Revisa el nombre o escribe también la marca.`,
+          `No se ha encontrado ${joinList(names, 'ni')} en el catálogo. Revisa el nombre o escribe también la marca.`,
         ]
       : []),
   ];

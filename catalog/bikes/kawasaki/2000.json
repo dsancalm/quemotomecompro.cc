@@ -71,7 +71,8 @@
    "tankL": 22,
    "co2GKm": 143,
    "consumptionL100Km": 6.2,
-   "topSpeedKmh": 246
+   "topSpeedKmh": 246,
+   "priceEur": 18999
   },
   "registrations": 696,
   "photo": {
@@ -260,7 +261,8 @@
    "tankL": 16,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 205
+   "topSpeedKmh": 205,
+   "priceEur": 7499
   },
   "registrations": 1672,
   "photo": {
@@ -1112,7 +1114,8 @@
    "powerKw": 96,
    "weightKg": 192,
    "wheelbaseMm": 1390,
-   "topSpeedKmh": 268
+   "topSpeedKmh": 268,
+   "priceEur": 11898
   },
   "registrations": 430,
   "photo": {
@@ -1900,9 +1903,7 @@
    "dryWeightKg": 253,
    "seatHeightMm": 681,
    "wheelbaseMm": 1645,
-   "tankL": 20,
-   "co2GKm": 79,
-   "consumptionL100Km": 3.4
+   "tankL": 20
   },
   "registrations": 25,
   "photo": {
@@ -2497,7 +2498,7 @@
    "seatHeightMm": 800,
    "wheelbaseMm": 1460,
    "tankL": 22,
-   "topSpeedKmh": 298,
+   "topSpeedKmh": 297,
    "priceEur": 16248
   },
   "registrations": 324,

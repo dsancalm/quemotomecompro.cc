@@ -35,6 +35,52 @@ describe('cuando se pregunta un dato de una moto', () => {
     );
   });
 
+  it.each([
+    [
+      'qué carnet necesito para la mt07',
+      54,
+      'A. Por potencia se podría limitar para llevarla con el A2.',
+    ],
+    [
+      '¿Con qué permiso se lleva la MT-07?',
+      54,
+      'A. Por potencia se podría limitar para llevarla con el A2.',
+    ],
+    // El A2 no admite una moto limitada que tenga más de 70 kW de origen.
+    ['carnet para la mt07', 92, 'A.'],
+    ['mt07 carnet', 30, 'A2.'],
+  ])('«%s» con %d kW: %s', (query, powerKw, licence) => {
+    const { summary } = answer(query, [
+      like('Yamaha', 'MT-07', {
+        yearFrom: 2014,
+        yearTo: 2026,
+        specs: { displacementCc: 689, weightKg: 184, powerKw },
+      }),
+    ]);
+    expect(summary[0]).toBe(
+      `Carnet mínimo de la Yamaha MT-07 (2014-2026): ${licence}`,
+    );
+  });
+
+  it('de una 125 dice que también vale el carnet de coche', () => {
+    const { summary } = answer('qué carnet necesito para la pcx125', [
+      like('Honda', 'PCX125', {
+        yearFrom: 2021,
+        yearTo: 2026,
+        specs: { displacementCc: 125, weightKg: 130, powerKw: 9.2 },
+      }),
+    ]);
+    expect(summary[0]).toBe(
+      'Carnet mínimo de la Honda PCX125 (2021-2026): A1. También vale el B con tres años de carnet.',
+    );
+  });
+
+  it('el carnet que se tiene sigue siendo un requisito', () => {
+    expect(ask('tengo el carnet a2, z900').summary[0]).not.toContain(
+      'Carnet mínimo',
+    );
+  });
+
   it('un requisito con el nombre del dato sigue siendo un requisito', () => {
     expect(ask('naked de bajo consumo')).toMatchObject({
       criteria: ['Tipo: naked', 'Consumo bajo'],

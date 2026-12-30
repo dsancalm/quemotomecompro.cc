@@ -565,7 +565,8 @@
    "powerKw": 49,
    "weightKg": 379,
    "wheelbaseMm": 1600,
-   "topSpeedKmh": 155
+   "topSpeedKmh": 155,
+   "priceEur": 24906
   },
   "registrations": 269,
   "sources": [
@@ -816,7 +817,7 @@
    "powerKw": 47,
    "weightKg": 329,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 158
+   "topSpeedKmh": 160
   },
   "registrations": 1561,
   "photo": {

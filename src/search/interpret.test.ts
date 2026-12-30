@@ -299,6 +299,16 @@ describe('lo que se entiende de una descripción', () => {
     ]);
   });
 
+  // Dos expresiones tardaban el doble con cada repetición, y la página se quedaba bloqueada.
+  it.each([
+    ['puntos seguidos', `que corra ${'.'.repeat(190)}`],
+    ['palabras repetidas', `nada${' moto otra'.repeat(19)}`],
+  ])('responde enseguida con %s', (_, query) => {
+    const start = performance.now();
+    recommend(query);
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+
   it('lo que pasa de 200 caracteres no cuenta', () => {
     expect(recommend(`${'moto '.repeat(39)}naked`).criteria).toEqual([
       'Tipo: naked',
@@ -349,7 +359,7 @@ describe('lo que se entiende de una descripción', () => {
     ],
     ['naked que no sea de 2010', ['No: Año 2010', 'Tipo: naked']],
     ['que no sea anterior a 2010', ['Desde 2010']],
-    ['moto para carretera', ['Carretera']],
+    ['moto para carretera', ['Carretera', 'Potencia para carretera']],
     ['sin gastar mas de 3000', [`${PRICE}: hasta 3000 €`]],
     ['sin gastar mucho dinero', ['Precio bajo']],
     ['no me hace falta mucha potencia', ['Potencia tranquila']],
@@ -575,12 +585,12 @@ describe('lo que se entiende de una descripción', () => {
     ['q no pase d 400cc', ['Cilindrada: hasta 400 cc']],
     [
       'moto pa viajar cn mi novia',
-      ['Viajes', 'Depósito grande', 'Llevar pasajero'],
+      ['Viajes', 'Potencia para viajar', 'Llevar pasajero'],
     ],
     ['carnet a1 desde 2022', ['Carnet A1']],
     ['llevo montando desde 1995 y quiero una naked', ['Tipo: naked']],
-    ['viajar en agosto de 2027', ['Viajes', 'Depósito grande']],
-    ['la ruta 66', ['Viajes', 'Depósito grande']],
+    ['viajar en agosto de 2027', ['Viajes', 'Potencia para viajar']],
+    ['la ruta 66', ['Viajes', 'Potencia para viajar']],
     ['naked para ir por la A2', ['Tipo: naked', 'Potencia para autovía']],
     ['2000 y pico euros', ['Precio de tarifa en Países Bajos: hasta 2400 €']],
     ['de los 90 o los 2000', ['Años: 1990-2009']],

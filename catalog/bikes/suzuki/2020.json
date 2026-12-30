@@ -14,10 +14,10 @@
    "weightKg": 105,
    "seatHeightMm": 770,
    "wheelbaseMm": 1265,
-   "co2GKm": 44,
-   "consumptionL100Km": 1.9,
+   "co2GKm": 45,
+   "consumptionL100Km": 2,
    "topSpeedKmh": 88,
-   "priceEur": 2699
+   "priceEur": 2899
   },
   "registrations": 1068,
   "sources": [
@@ -88,7 +88,7 @@
    "co2GKm": 94,
    "consumptionL100Km": 4.1,
    "topSpeedKmh": 132,
-   "priceEur": 8699
+   "priceEur": 8200
   },
   "registrations": 821,
   "photo": {
@@ -366,7 +366,7 @@
    "co2GKm": 144,
    "consumptionL100Km": 6.2,
    "topSpeedKmh": 215,
-   "priceEur": 18100
+   "priceEur": 18099
   },
   "registrations": 673,
   "photo": {
@@ -536,17 +536,17 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1555,
    "tankL": 20,
-   "co2GKm": 115,
-   "consumptionL100Km": 5,
+   "co2GKm": 120,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 205,
    "priceEur": 15900
   },
   "registrations": 2639,
   "photo": {
    "file": "suzuki-vstrom1050.webp",
-   "author": "ShunyaIshiwatari",
+   "author": "Maaj01",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1050.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_DL1050_V-Strom_XT.jpg"
   },
   "sources": [
    {
@@ -597,6 +597,12 @@
    "priceEur": 11699
   },
   "registrations": 2420,
+  "photo": {
+   "file": "suzuki-vstrom800de.webp",
+   "author": "GIM - Giri in Moto",
+   "license": "CC-BY-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_800DE_(1).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

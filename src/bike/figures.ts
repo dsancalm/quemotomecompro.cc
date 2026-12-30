@@ -1,5 +1,10 @@
 import type { Bike } from '~/catalog/schema';
-import { CV_PER_KW, formatNumber, type NumericSpec } from '~/catalog/specs';
+import {
+  CV_PER_KW,
+  formatNumber,
+  type NumericSpec,
+  withRange,
+} from '~/catalog/specs';
 
 /** Cifras de las tarjetas, con un nombre corto y la unidad aparte, que se muestra en pequeño. */
 const FIGURES = {
@@ -10,7 +15,7 @@ const FIGURES = {
   seatHeightMm: ['Asiento', 'mm'],
   topSpeedKmh: ['Velocidad', 'km/h'],
   rangeKm: ['Autonomía', 'km'],
-  priceEur: ['Nueva', '€'],
+  priceEur: ['De nueva', '€'],
 } satisfies Partial<Record<NumericSpec, [label: string, unit: string]>>;
 
 export type FigureSpec = keyof typeof FIGURES;
@@ -46,6 +51,6 @@ export const figuresOf = (bike: Pick<Bike, 'specs'>, keys: FigureSpec[]) =>
 /** Las cuatro cifras que caben en una tarjeta. */
 export const cardFigures = (bike: Pick<Bike, 'specs'>, first?: FigureSpec) =>
   figuresOf(
-    bike,
+    first === 'rangeKm' ? { specs: withRange(bike.specs) } : bike,
     first ? [first, ...CARD_SPECS.filter((key) => key !== first)] : CARD_SPECS,
   ).slice(0, 4);

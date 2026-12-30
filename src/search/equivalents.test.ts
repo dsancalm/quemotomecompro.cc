@@ -150,11 +150,27 @@ const GROUPS = [
     'tengo carnet de coche desde 2025',
     'saque el b el año pasado',
     'tengo 18 años y el b',
+    'con el b recién sacado',
+    'carnet b reciente',
+    'tengo el b, me lo saqué hace un año',
+    'con el b de menos de tres años',
+    'llevo 8 meses con el b',
+    'llevo 30 meses con el b',
+    'llevo 35 meses con el b',
+    'llevo unos 32 meses con el b',
+    'aún no hace tres años que tengo el b',
+    'tengo carnet de coche desde marzo',
+    'tengo carnet de coche desde marzo, hace 8 meses',
+    'saqué el carnet de coche este verano',
   ],
   [
     'scooter, carnet de coche',
     'scooter, llevo 20 años con el b',
     'scooter, carnet de coche desde 2015',
+    'scooter, carnet de coche desde marzo de 2015',
+    'scooter, llevo 36 meses con el b',
+    'scooter, carnet de coche desde marzo de hace 3 años',
+    'scooter, carnet de coche desde marzo, hace 10 años',
   ],
   ['scooter, carnet am', 'scooter para mi hija con el am'],
   // La edad corresponde a la moto y no a quien conduce.
@@ -177,8 +193,34 @@ const GROUPS = [
     'mi hijo tiene 9 y quiere una de cross',
   ],
   ['llevar pasajero, naked', 'naked para llevar a mi hijo de 8 años detras'],
+  ['naked, llevar pasajero', 'naked para dos'],
+  // Los dos cascos se guardan y no indican que vayan dos personas.
+  ['naked', 'naked con sitio para dos cascos'],
   ['naked', 'tengo una hija de 9 que quiere venir detras, naked'],
   // El carnet.
+  ['moto de carretera, carnet a2', 'moto de carretera a2'],
+  ['naked, carretera, carnet a2', 'naked carretera a2'],
+  ['trail para carretera, carnet a2', 'trail para carretera a2'],
+  ['moto turismo, carretera, carnet a2', 'moto turismo carretera a2'],
+  // Con el artículo, la A-2 es la autovía.
+  ['voy por la carretera', 'voy por la carretera a2'],
+  ['voy por carretera', 'voy por carretera a2'],
+  ['naked, hago mucha carretera', 'naked, hago mucha carretera a2'],
+  ['naked, carretera madrid burgos', 'naked, carretera a1 madrid burgos'],
+  ['naked para autovia', 'naked autovia a2'],
+  // Quien trabaja en el campo no circula entre el tráfico.
+  ['trail, campo', 'trail para trabajar en el campo'],
+  ['trail', 'trail para trabajar en la finca'],
+  ['potencia tranquila, asfalto', 'asfalto pero sin mucha potencia'],
+  // Quien ya llega al suelo no pide un asiento bajo.
+  ['trail', 'trail, pongo los pies en el suelo sin problema'],
+  ['trail', 'trail, no me importa no llegar con los dos pies al suelo'],
+  // Solo la primera moto propia es de principiante.
+  ['naked 125', 'la primera 125 que tuve me gusto, naked'],
+  ['quiero una honda', 'mi primera eleccion seria una honda'],
+  // Con guion también. El carnet no se escribe así.
+  ['naked, mucha carretera y ciudad', 'naked, mucha carretera A-1 y ciudad'],
+  ['carretera madrid zaragoza naked', 'carretera a-2 madrid zaragoza naked'],
   [
     'naked, tengo el carnet a2',
     'naked, llevo un año con el a2',
@@ -355,6 +397,32 @@ const GROUPS = [
   ['naked no muy antigua', 'naked relativamente nueva'],
   ['naked anterior a 2005', 'naked vieja'],
   ['primera moto', 'tengo poca experiencia', 'me acabo de sacar el carnet'],
+  // Quien empieza dice «mi primera scooter» y no «principiante». El tipo se sigue pidiendo.
+  ['scooter, principiante', 'mi primera scooter', 'primer scooter'],
+  ['125, principiante', 'primera 125', 'mi primera moto de 125'],
+  ['naked, principiante, a2', 'primera naked con el a2'],
+  ['custom, principiante', 'primera custom'],
+  ['vespa, principiante', 'mi primera vespa'],
+  [
+    'ir al trabajo',
+    'moto pa currar',
+    'moto para trabajar',
+    'moto para ir de compras',
+  ],
+  ['ligera', 'facil de aparcar'],
+  ['llevar a mi hijo al cole', 'llevar a los niños al cole'],
+  [
+    'asiento bajo',
+    'que llegue al suelo',
+    'apoyar bien los pies en el suelo',
+    'con los pies planos en el suelo',
+    'llegar con los pies planos al suelo',
+    'llegar con los pies bien apoyados al suelo',
+    'que llegue con los dos pies al suelo',
+    'con los dos pies al suelo',
+    'no llego con los dos pies al suelo',
+  ],
+  ['naked', 'mi primera scooter fue una vespa y ahora quiero una naked'],
   ['ir con pasajero', 'ir acompañado', 'para mi pareja y para mi'],
   ['para circuito', 'para un track day'],
   ['bicilindrica', 'moto twin', 'moto con un par de cilindros'],
@@ -742,7 +810,7 @@ describe('lo que se pide no se lee al revés', () => {
     ],
     [
       'carnet de coche desde el año pasado',
-      ['Carnet de coche con menos de 3 años: solo ciclomotores'],
+      ['Carnet de coche con menos de 3 años: solo ciclomotores y triciclos'],
     ],
     [
       'trail a2, la honda 500 me queda pequeña',
@@ -849,7 +917,7 @@ describe('lo que se pide no se lee al revés', () => {
 
   it('si se excluye la marca del modelo citado, dice las dos cosas', () => {
     expect(recommend('una mt07 que no sea yamaha').summary[0]).toBe(
-      'Ninguna moto del catálogo cumple estos criterios: «mt07» y que no sea Yamaha.',
+      'Ninguna moto del catálogo cumple «Modelo: mt07» y «Que no sea Yamaha».',
     );
   });
 });

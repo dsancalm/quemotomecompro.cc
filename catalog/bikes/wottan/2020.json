@@ -249,15 +249,15 @@
    "weightKg": 146,
    "seatHeightMm": 760,
    "wheelbaseMm": 1560,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
   },
   "registrations": 2182,
   "photo": {
    "file": "wottan-storm125.webp",
-   "author": "AVMOTO",
+   "author": "Herodotptlomeu",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wottan_Tato_Storm-X_125.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wottan_Storm.jpg"
   },
   "sources": [
    {
@@ -333,8 +333,8 @@
    "powerKw": 6.5,
    "weightKg": 146,
    "wheelbaseMm": 1560,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
   },
   "registrations": 2471,
   "sources": [

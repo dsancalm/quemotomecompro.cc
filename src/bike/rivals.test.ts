@@ -45,13 +45,26 @@ describe('rivalsOf', () => {
     ).toEqual([]);
   });
 
+  // Sin este límite, la más parecida a la MT-07 de 2014 sería una Monster que dejó de venderse ese año.
+  it('no propone la que solo coincidió con ella al final de su vida', () => {
+    expect(
+      brandsFor([
+        bike('Ducati', { yearFrom: 2004, yearTo: 2010 }),
+        bike('BMW', { yearFrom: 2020, yearTo: 2026 }),
+        // De los seis años que se vendió, coincidieron tres.
+        bike('KTM', { yearFrom: 2018, yearTo: 2023 }),
+        bike('Honda', { yearFrom: 1990, yearTo: 2026 }),
+      ]),
+    ).toEqual(['KTM', 'Honda']);
+  });
+
   it('enseña una por marca, para que haya donde elegir', () => {
     expect(
       brandsFor([bike('Honda'), bike('Honda', { id: 'h2' }), bike('Suzuki')]),
     ).toEqual(['Honda', 'Suzuki']);
   });
 
-  it('enseña cuatro como mucho: las que caben en una fila', () => {
+  it('enseña cuatro como mucho, que son las que caben en una fila', () => {
     const peers = ['Honda', 'Suzuki', 'KTM', 'BMW', 'Ducati'];
     expect(brandsFor(peers.map((brand) => bike(brand)))).toEqual(
       peers.slice(0, 4),
@@ -88,5 +101,23 @@ describe('rivalsOf', () => {
       }),
     );
     expect(brandsFor(larger)).toEqual(['De 900']);
+  });
+
+  // Casi ninguna eléctrica tiene la potencia o el peso, y con esos datos no habría motos parecidas.
+  it('compara las eléctricas por velocidad y autonomía', () => {
+    const electric = (brand: string, specs: Bike['specs']) =>
+      bike(brand, { fuel: 'electric', specs });
+    const sizeOf = (wheelbaseMm: number) => ({ wheelbaseMm });
+    const scooter = { topSpeedKmh: 90, rangeKm: 100, ...sizeOf(1350) };
+    const names = (specs: Bike['specs'], peers: Bike[]) =>
+      rivalsOf(electric('Zero', specs), peers).map(({ brand }) => brand);
+    const similar = electric('Silence', { ...scooter, topSpeedKmh: 95 });
+    const fast = electric('Energica', { ...scooter, topSpeedKmh: 200 });
+    // Con la misma autonomía hay motos de 70 km/h y de 200, por lo que se debe saber la velocidad.
+    const unknown = electric('Volta', { rangeKm: 100, ...sizeOf(1350) });
+    expect(names(scooter, [fast, unknown, similar])).toEqual(['Silence']);
+    // Si la velocidad que falta es la de la propia moto, basta con la autonomía y el tamaño.
+    expect(names(unknown.specs, [similar])).toEqual(['Silence']);
+    expect(names(sizeOf(1350), [similar])).toEqual([]);
   });
 });

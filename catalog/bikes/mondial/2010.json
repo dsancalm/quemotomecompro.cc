@@ -14,8 +14,8 @@
    "weightKg": 133,
    "seatHeightMm": 790,
    "wheelbaseMm": 1360,
-   "co2GKm": 70,
-   "consumptionL100Km": 3,
+   "co2GKm": 56,
+   "consumptionL100Km": 2.4,
    "topSpeedKmh": 99,
    "priceEur": 4430
   },
@@ -121,8 +121,8 @@
    "powerKw": 11,
    "weightKg": 124,
    "wheelbaseMm": 1425,
-   "co2GKm": 57,
-   "consumptionL100Km": 2.5
+   "co2GKm": 54,
+   "consumptionL100Km": 2.3
   },
   "registrations": 84,
   "photo": {

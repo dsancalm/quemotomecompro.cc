@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
 import { answer } from './answer';
+import { THIS_YEAR } from './bikes';
 import { testBikes } from './testBikes';
 import { compare, like, modelsFor, recommend } from './testSearch';
 
@@ -294,15 +295,71 @@ describe('comparar', () => {
   });
 
   it('responde primero a lo que se pregunta y a cuál elegir, y luego da las cifras', () => {
-    const { summary } = compare('z900 vs cb650r cual es mas bajita');
-    expect(summary[1]).toContain('encaja mejor la Honda CB650R');
-    expect(summary[2]).toMatch(/^Elige /);
+    const { summary, verdict } = compare('z900 vs cb650r cual es mas bajita');
+    expect(verdict[0]).toContain('encaja mejor la Honda CB650R');
+    expect(verdict[1]).toMatch(/^Elige /);
+    expect(summary[0]).toBe(verdict[0]);
+    expect(summary.findIndex((one) => one.startsWith('Elige '))).toBeLessThan(
+      summary.findIndex((one) => one.includes('frente a')),
+    );
   });
 
   it('de la que no es de A2 dice que se puede limitar', () => {
     expect(compare('mt07 o cb650r para el a2').summary.join(' ')).toContain(
-      'se podría limitar a A2',
+      'La Yamaha MT-07 necesita el carnet A, aunque por potencia se podría limitar para el A2.',
     );
+  });
+
+  // No se puede decir a la vez que no cumple y que no se puede calcular.
+  it('de una moto de tres ruedas no dice que no cumple el carnet', () => {
+    const [z900] = testBikes as [IndexedBike];
+    const trike = {
+      ...z900,
+      id: 'piaggio-mp3-500-2019',
+      brand: 'Piaggio',
+      model: 'MP3 500',
+      category: 'scooter',
+    } as const;
+    const { summary } = compare('mp3 500 vs cb650r, con el a2', [
+      ...testBikes,
+      trike,
+    ]);
+    expect(summary.join(' ')).not.toMatch(/MP3 500 (?:no cumple|necesita)/);
+    expect(summary.join(' ')).toContain(
+      'Para «Carnet A2» no se puede elegir porque falta el dato de alguna.',
+    );
+  });
+
+  it('a partir de cierta potencia, para la carretera no destaca la más potente', () => {
+    const { summary } = compare('mt07 vs z900 para carretera');
+    expect(summary[0]).toContain('«Potencia para carretera» no destaca');
+  });
+
+  // El carnet es el primer límite de quien empieza, y en la tabla solo es una fila más.
+  it('dice cuáles se pueden llevar con el carnet más bajo', () => {
+    const ride = (...models: string[]) =>
+      compare(models.join(' vs ')).summary.find((one) =>
+        one.startsWith('Con el '),
+      );
+    expect(ride('cb500f', 'mt07')).toBe(
+      'Con el A2 solo puedes llevar la CB500F. La MT-07 se puede llevar si se limita.',
+    );
+    expect(ride('mt07', 'cb650r', 'z900')).toBe(
+      'Con el A2 solo puedes llevar la MT-07 y la CB650R, si se limitan.',
+    );
+    expect(ride('yzf-r125', 'cb500f', 'mt07')).toBe(
+      'Con el A1, o con el B desde hace tres años, solo puedes llevar la YZF-R125.',
+    );
+    expect(compare('yzf-r125 vs cb500f').rows[1]?.values).toEqual([
+      'A1 o B',
+      'A2',
+    ]);
+    expect(ride('mt07', 'cb650r')).toBeUndefined();
+    const { rows } = compare('cb500f vs mt07');
+    expect(rows[1]).toMatchObject({
+      label: 'Carnet mínimo',
+      values: ['A2', 'A o A2 limitada'],
+    });
   });
 
   it('a las que les falta lo mismo las nombra juntas', () => {
@@ -312,10 +369,10 @@ describe('comparar', () => {
       }),
     );
     const gaps = compare('a100 vs b200 vs c300', catalog).summary.filter(
-      (text) => text.startsWith('Sin datos'),
+      (text) => text.includes('consta'),
     );
     expect(gaps).toEqual([
-      expect.stringMatching(/^Sin datos de la B200 y la C300: /),
+      expect.stringMatching(/^De la B200 y la C300 no constan /),
     ]);
   });
 
@@ -433,7 +490,7 @@ describe('comparar', () => {
     const { bikes, summary } = compare('z900 vs sv650');
     expect(bikes).toHaveLength(1);
     expect(summary.join(' ')).toContain(
-      'No se ha encontrado en el catálogo: «sv650»',
+      'No se ha encontrado «sv650» en el catálogo',
     );
     expect(compare('foo vs bar').bikes).toEqual([]);
   });
@@ -664,11 +721,11 @@ describe('comparar', () => {
   });
 
   it('responde cuál pesa más, aunque las cifras destaquen a la ligera', () => {
-    expect(compare('z900 vs mt07 cual pesa mas').summary[1]).toMatch(
+    expect(compare('z900 vs mt07 cual pesa mas').summary[0]).toMatch(
       /^La que más pesa es la Z900, con \d+ kg\.$/,
     );
     expect(
-      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[1],
+      compare('¿cuál es la más pesada, la z900 o la mt07?').summary[0],
     ).toMatch(/^La que más pesa es la Z900/);
   });
 
@@ -678,7 +735,7 @@ describe('comparar', () => {
       like('Kawasaki', 'BBB', { specs: { weightKg: 188 } }),
     ];
     expect(
-      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[1],
+      compare('yamaha aaa vs kawasaki bbb cual pesa mas', catalog).summary[0],
     ).toBe('Pesan casi lo mismo: 183 kg la AAA y 188 kg la BBB.');
   });
 
@@ -711,7 +768,7 @@ describe('comparar', () => {
   it('no aplica el A2 a quien dice que no lo tiene', () => {
     expect(
       compare('z900 vs cb650r, no tengo el a2').summary.join(' '),
-    ).not.toContain('A2');
+    ).not.toContain('Carnet A2');
     // Una moto limitable no es de A2 de serie. Pedir las dos cosas la descartaría.
     expect(
       compare('z900 vs cb650r limitable a a2').summary.join(' '),
@@ -738,7 +795,7 @@ describe('comparar', () => {
       'Has escrito la misma moto más de una vez',
     );
     expect(compare('harley vs honda').summary.join(' ')).toContain(
-      'hay que indicar el modelo además de la marca',
+      'solo se ha indicado la marca',
     );
   });
 
@@ -767,8 +824,8 @@ describe('comparar', () => {
 
   it('no niega que exista una marca del catálogo', () => {
     expect(compare('honda vs xk999').summary).toEqual([
-      'Para comparar hay que indicar el modelo además de la marca: Honda.',
-      'No se ha encontrado en el catálogo: «xk999». Revisa el nombre o escribe también la marca.',
+      'De Honda solo se ha indicado la marca. Para comparar hace falta también el modelo.',
+      'No se ha encontrado «xk999» en el catálogo. Revisa el nombre o escribe también la marca.',
     ]);
   });
 
@@ -786,7 +843,7 @@ describe('comparar', () => {
   });
 
   it('un dato suelto pregunta cuál gana en él', () => {
-    const asked = (query: string) => compare(query).summary[1];
+    const asked = (query: string) => compare(query).summary[0];
     expect(asked('z900 vs mt07, consumo')).toBe(
       asked('z900 vs mt07 cual gasta menos'),
     );
@@ -795,7 +852,9 @@ describe('comparar', () => {
   it('dice cuál encaja mejor con lo que además se pide', () => {
     const { summary } = compare('z900 vs cb500f para el a2');
     expect(summary.join(' ')).toContain('encaja mejor la Honda CB500F');
-    expect(summary.join(' ')).toContain('Kawasaki Z900: No cumple: Carnet A2');
+    expect(summary.join(' ')).toContain(
+      'La Kawasaki Z900 necesita el carnet A.',
+    );
     expect(
       compare('cb650r vs z900 la mas potente').summary.join(' '),
     ).toContain('encaja mejor la Kawasaki Z900');
@@ -834,12 +893,47 @@ describe('comparar', () => {
     ['que gaste poco', { consumptionL100Km: 9 }, { consumptionL100Km: 7.5 }],
   ])('entre dos que no son «%s» elige la que más se acerca', (wish, a, b) => {
     const catalog = [
-      like('Honda', 'AAA300', { specs: a }),
-      like('Honda', 'BBB300', { specs: b }),
+      like('Honda', 'AAA300', { specs: a, yearTo: THIS_YEAR }),
+      like('Honda', 'BBB300', { specs: b, yearTo: THIS_YEAR }),
     ];
     expect(
       compare(`aaa300 vs bbb300, ${wish}`, catalog).summary.join(' '),
     ).toContain('encaja mejor la Honda BBB300.');
+  });
+
+  // La tarifa de hace años no dice cuánto cuesta ahora la moto usada.
+  describe('si una ya no se vende nueva', () => {
+    const versus = (yearTo: number, wish = '') => {
+      const { summary, rows } = compare(`aaa300 vs bbb300${wish}`, [
+        like('Honda', 'AAA300', {
+          specs: { priceEur: 3000, weightKg: 200 },
+          yearFrom: 1996,
+          yearTo,
+        }),
+        like('Honda', 'BBB300', {
+          specs: { priceEur: 9000, weightKg: 180 },
+          yearTo: THIS_YEAR,
+        }),
+      ]);
+      return { text: summary.join(' '), rows };
+    };
+
+    it('no la recomienda por su tarifa, que se queda en la tabla', () => {
+      expect(versus(THIS_YEAR - 1).text).toContain('tarifa más baja');
+      const { text, rows } = versus(THIS_YEAR - 2);
+      expect(text).not.toContain('tarifa más baja');
+      expect(text).toContain('BBB300');
+      expect(JSON.stringify(rows)).toContain('3000');
+    });
+
+    it('no elige la más barata', () => {
+      expect(versus(THIS_YEAR - 1, ', la más barata').text).toContain(
+        'encaja mejor la Honda AAA300',
+      );
+      expect(versus(THIS_YEAR - 2, ', la más barata').text).toContain(
+        'no se puede elegir porque alguna ya no se vende nueva.',
+      );
+    });
   });
 
   // La web usa esta frase como titular, sin los requisitos incumplidos al lado.
@@ -958,11 +1052,11 @@ describe('comparar', () => {
   });
 
   it('avisa si compara una moto de la marca que no se quiere', () => {
-    expect(compare('z900 vs mt07 que no sea yamaha').summary[1]).toBe(
+    expect(compare('z900 vs mt07 que no sea yamaha').summary[0]).toBe(
       'Has escrito que no sea Yamaha, pero la comparativa incluye la Yamaha MT-07 porque aparece en tu búsqueda.',
     );
     expect(
-      compare('z900 vs mt-07 vs yzf-r1 que no sea yamaha').summary[1],
+      compare('z900 vs mt-07 vs yzf-r1 que no sea yamaha').summary[0],
     ).toMatch(/Yamaha MT-07 y la Yamaha YZF-R1 porque aparecen en tu búsqueda/);
   });
 
@@ -1023,9 +1117,22 @@ describe('comparar', () => {
     ).toContain('La Wottan GT2 de 125 cc es la más ligera');
   });
 
+  // El comparador muestra el veredicto en grande, y «no destaca ninguna» no ayuda a elegir.
+  it('destaca la respuesta y, si la pregunta no se puede contestar, cuál elegir', () => {
+    const { verdict } = compare('z900 2018 vs cb650r cual pesa mas');
+    expect(verdict[0]).toMatch(/^La que más pesa es /);
+    expect(verdict[1]).toMatch(/^Elige /);
+    const tied = compare('mt07 vs cb650r para el a2');
+    expect(tied.verdict[0]).toMatch(/^Elige /);
+    expect(tied.summary.join(' ')).toContain('no destaca ninguna');
+    expect(compare('mt07 vs cb650r para el a2 y ligera').verdict[0]).toBe(
+      'Para «Ligera» encaja mejor la Yamaha MT-07.',
+    );
+  });
+
   it('contesta a las dos preguntas', () => {
     expect(
-      compare('mt07 vs z900 cual gasta menos y corre mas').summary[1],
+      compare('mt07 vs z900 cual gasta menos y corre mas').summary.join(' '),
     ).toMatch(/La más rápida.*La que menos gasta/);
   });
 
@@ -1045,13 +1152,14 @@ describe('comparar', () => {
 
   it('reconoce el que falta: ni lo compara ni lo da por perdedor', () => {
     const { summary, rows } = compare('z900 vs cb650r');
-    expect(summary.join(' ')).toContain('Sin datos de la Z900:');
+    expect(summary.join(' ')).toContain('De la Z900 no consta');
     expect(summary.join(' ')).not.toContain('es la que menos gasta');
     const consumption = rows.find(({ label }) => label === 'Consumo');
     expect(consumption).toEqual({
       label: 'Consumo',
       values: [undefined, '4,9 l/100 km'],
       best: [],
+      shares: [undefined, 1],
     });
   });
 
@@ -1121,6 +1229,115 @@ describe('comparar', () => {
     ]);
   });
 
+  const verdictsOf = (specs: IndexedBike['specs'][], yearTo = 2026) =>
+    compare(
+      'prueba 1 vs prueba 2 vs prueba 3',
+      specs.map((own, index) => ({
+        ...(testBikes[0] as IndexedBike),
+        id: `${index}`,
+        model: `Prueba ${index + 1}`,
+        yearTo,
+        specs: own,
+      })),
+    ).verdict;
+
+  // Si el veredicto no nombra alguna de las motos comparadas, parece un fallo.
+  it('nombra también las motos que no son las mejores en nada', () => {
+    const [light, strong, neither] = [
+      { powerKw: 50, weightKg: 180 },
+      { powerKw: 100, weightKg: 250 },
+      { powerKw: 70, weightKg: 210 },
+    ];
+    expect(verdictsOf([light, strong, neither])[1]).toBe(
+      'La Prueba 3 no es la mejor en ninguno de los datos que se conocen de todas.',
+    );
+    // El precio no se usa para elegir si alguna ya no se vende, pero la tabla marca la más barata.
+    const prices = [9000, 9500, 5000];
+    expect(
+      verdictsOf(
+        [light, strong, neither].map((specs, i) => ({
+          ...specs,
+          priceEur: prices[i],
+        })),
+        2010,
+      )[1],
+    ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
+    // La tabla marca los empates. Si no se mencionan, el veredicto la contradice.
+    const nearly = [light, strong, { ...neither, weightKg: 181 }];
+    expect(
+      verdictsOf(
+        nearly.map((specs, i) => ({ ...specs, priceEur: prices[i] })),
+        2010,
+      )[1],
+    ).toBe(
+      'La Prueba 3 es la mejor en el precio de tarifa y se acerca a la mejor en el peso en orden de marcha.',
+    );
+  });
+
+  // El resumen dice que 99 y 98 km/h están a la par, y la tabla no marca ninguna.
+  it('no dice que una moto es la mejor en un dato en el que están a la par', () => {
+    const verdict = verdictsOf([
+      { powerKw: 9, weightKg: 131, topSpeedKmh: 99 },
+      { powerKw: 9, weightKg: 110, topSpeedKmh: 98 },
+    ]);
+    expect(verdict.join(' ')).not.toContain('velocidad');
+    expect(verdict[1]).toBe(
+      'La Prueba 1 no es la mejor en ninguno de los datos que se conocen de todas.',
+    );
+  });
+
+  // La NMAX pesa 131 kg y la PCX, 130, por lo que no se debe elegir la NMAX por el peso.
+  it('no elige por un dato a la que tiene una cifra peor que otra', () => {
+    const verdict = verdictsOf([
+      { powerKw: 9, weightKg: 131 },
+      { powerKw: 9, weightKg: 130 },
+      { powerKw: 11, weightKg: 162 },
+    ]);
+    expect(verdict).toEqual([
+      'Elige la Prueba 2 si buscas menos peso; la Prueba 3 si buscas más potencia.',
+      'La Prueba 1 se acerca a la mejor en el peso en orden de marcha.',
+    ]);
+  });
+
+  // Si solo contaran las ventajas exclusivas, no se diría que las dos primeras dan más potencia.
+  it('si dos motos empatan en cabeza, se recomiendan ambas por esa ventaja', () => {
+    const verdictOf = (...specs: IndexedBike['specs'][]) =>
+      verdictsOf(specs)[0];
+    const light = { powerKw: 70, weightKg: 210 };
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268 },
+        { powerKw: 100, weightKg: 249 },
+        light,
+      ),
+    ).toBe(
+      'Elige la Prueba 1 o la Prueba 2 si buscas más potencia; la Prueba 3 si buscas menos peso.',
+    );
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268 },
+        { powerKw: 100, weightKg: 210 },
+        light,
+      ),
+    ).toBe(
+      'Elige la Prueba 1 si buscas más potencia; la Prueba 2 si buscas más potencia y menos peso; la Prueba 3 si buscas menos peso.',
+    );
+    // Si alguna gana sola en algo, repetir lo que comparte con otra no ayudaría a decidir.
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268, consumptionL100Km: 5 },
+        { powerKw: 100, weightKg: 249, consumptionL100Km: 6 },
+        { ...light, consumptionL100Km: 7 },
+      ),
+    ).toBe(
+      'Elige la Prueba 1 si buscas gastar menos gasolina; la Prueba 2 si buscas más potencia; la Prueba 3 si buscas menos peso.',
+    );
+    // Lo que tienen las tres no ayuda a elegir.
+    expect(verdictsOf([light, light, light])).toEqual([
+      'Ninguna destaca en los datos que se conocen de todas.',
+    ]);
+  });
+
   it('no recomienda dos motos distintas por pesar menos', () => {
     const catalog = [
       { weightKg: 200, dryWeightKg: 190 },
@@ -1156,13 +1373,16 @@ describe('comparar', () => {
       label: 'Autonomía',
       values: ['489 km', '326 km'],
       best: [0],
+      // La barra de la segunda mide dos tercios de la primera, como su autonomía.
+      shares: [1, expect.closeTo(2 / 3)],
     });
   });
 
   it('no echa en falta el consumo de gasolina de una eléctrica', () => {
-    const summary = compare('z900 2018 vs ce 04').summary.join(' ');
-    expect(summary).toContain('BMW CE 04 (scooter, eléctrica');
-    expect(summary).not.toMatch(/Sin datos de la CE 04:[^.]*consumo/);
+    const { summary: sentences, bikes } = compare('z900 2018 vs ce 04');
+    const summary = sentences.join(' ');
+    expect(bikes.map(({ model }) => model)).toContain('CE 04');
+    expect(summary).not.toMatch(/De la CE 04 no consta[^.]*consumo/);
   });
 
   it('no da por perdidos los datos que una eléctrica no tiene', () => {

@@ -1910,7 +1910,7 @@
    "seatHeightMm": 735,
    "wheelbaseMm": 1690,
    "tankL": 20,
-   "topSpeedKmh": 180
+   "topSpeedKmh": 200
   },
   "registrations": 455,
   "sources": [
@@ -2671,7 +2671,7 @@
    "seatHeightMm": 871,
    "wheelbaseMm": 1440,
    "tankL": 12.9,
-   "topSpeedKmh": 158
+   "topSpeedKmh": 155
   },
   "registrations": 466,
   "photo": {
@@ -3511,8 +3511,8 @@
    "wheelbaseMm": 1460,
    "co2GKm": 121,
    "consumptionL100Km": 5.3,
-   "topSpeedKmh": 244,
-   "priceEur": 13304
+   "topSpeedKmh": 242,
+   "priceEur": 14499
   },
   "registrations": 4196,
   "photo": {
@@ -4059,7 +4059,8 @@
    "seatHeightMm": 810,
    "wheelbaseMm": 1430,
    "tankL": 16,
-   "topSpeedKmh": 248
+   "topSpeedKmh": 248,
+   "priceEur": 10917
   },
   "registrations": 1219,
   "photo": {
@@ -4377,7 +4378,7 @@
    "seatHeightMm": 838,
    "wheelbaseMm": 1560,
    "topSpeedKmh": 200,
-   "priceEur": 12642
+   "priceEur": 12751
   },
   "registrations": 2313,
   "photo": {

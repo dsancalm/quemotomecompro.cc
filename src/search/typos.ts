@@ -1,11 +1,20 @@
 import type { IndexedBike } from '~/catalog/schema';
 import { isFiller } from './filler';
+import { brandsIn } from './names';
 import { joinList, normalize } from './text';
 
 /** Palabras de `vocabulary.ts` que también se corrigen. */
 const KEYWORDS =
-  `asiento autonomia bajo barata barato carretera ciudad consumo custom deportiva electrica
-  electrico enduro ligera naked pasajero potente scooter`.split(/\s+/);
+  `asiento autonomia autovia bajo barata barato caballos carretera cilindrada cilindros ciudad consumo
+  custom deportiva electrica electrico empezar enduro facil kilos ligera naked noventa nueva pasajero
+  potente principiante principiantes scooter trabajo trail viajar viaje`.split(
+    /\s+/,
+  );
+
+/** Palabras bien escritas que solo se diferencian en una letra de otra que se corrige. */
+const RIGHT =
+  `acento acierto bajar llamaba llamada llamara nieva nuera nueve trabaja trabaje traia trasera trasero
+  trazar vendi vieja viejas`.split(/\s+/);
 
 /**
  * Matriculaciones mínimas para corregir hacia una palabra. Sin este mínimo, "tanto" se convertiría
@@ -17,9 +26,12 @@ const WELL_KNOWN = 2000;
 const bySound = (word: string) =>
   word
     .replaceAll('qu', 'k')
+    .replace(/ll(?=[aeiou])/g, 'y')
     .replaceAll('y', 'i')
     .replaceAll('z', 's')
     .replaceAll('v', 'b')
+    // Al principio de la palabra se mantiene, para no confundir las que empiezan por «c» y por «s».
+    .replace(/\Bc(?=[ei])/g, 's')
     .replace(/(.)\1/g, '$1');
 
 /** Dos letras intercambiadas: "yahama", "cuidad". */
@@ -82,7 +94,7 @@ function wordsIn(catalog: IndexedBike[]): Words {
   const result: Words = {
     right,
     brands: new Set(
-      catalog.flatMap(({ brand }) => normalize(brand).split(/[ -]/)),
+      brandsIn(catalog).flatMap((brand) => normalize(brand).split(/[ -]/)),
     ),
     spellings: [...KEYWORDS, ...names].map((word) => [word, bySound(word)]),
   };
@@ -99,13 +111,20 @@ export function fixTypos(
   ignored: string[],
   catalog: IndexedBike[],
 ): { text: string; notices: string[] } {
+  const unread = new Set(ignored.join(' ').split(' '));
+  const doubtful = (text.match(/\b[a-z]{4,}\b/g) ?? []).filter(
+    (word) =>
+      unread.has(word) &&
+      !KEYWORDS.includes(word) &&
+      !RIGHT.includes(word) &&
+      !isFiller(word),
+  );
+  // Reunir las palabras del catálogo es costoso, y casi todas las búsquedas están bien escritas.
+  if (!doubtful.length) return { text, notices: [] };
   const { right, brands, spellings } = wordsIn(catalog);
   const fixes = new Map<string, string>();
-  const unread = new Set(ignored.join(' ').split(' '));
-  for (const written of text.match(/\b[a-z]{4,}\b/g) ?? []) {
-    if (!unread.has(written)) continue;
-    if (right.has(written) || KEYWORDS.includes(written)) continue;
-    if (isFiller(written)) continue;
+  for (const written of doubtful) {
+    if (right.has(written)) continue;
     const heard = bySound(written);
     const fix = spellings.find(
       ([word, sound]) =>

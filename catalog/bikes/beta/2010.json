@@ -137,8 +137,7 @@
    "wheelbaseMm": 1300,
    "co2GKm": 68,
    "consumptionL100Km": 3,
-   "topSpeedKmh": 80,
-   "priceEur": 8703
+   "topSpeedKmh": 80
   },
   "registrations": 12,
   "sources": [
@@ -212,8 +211,8 @@
    "displacementCc": 296,
    "weightKg": 77,
    "wheelbaseMm": 1300,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9
+   "co2GKm": 88,
+   "consumptionL100Km": 3.8
   },
   "registrations": 779,
   "sources": [
@@ -266,8 +265,7 @@
    "displacementCc": 283,
    "cylinders": 1,
    "weightKg": 80,
-   "wheelbaseMm": 1300,
-   "priceEur": 5725
+   "wheelbaseMm": 1300
   },
   "registrations": 19,
   "sources": [
@@ -366,8 +364,7 @@
    "powerKw": 7.6,
    "weightKg": 106,
    "wheelbaseMm": 1400,
-   "topSpeedKmh": 100,
-   "priceEur": 4423
+   "topSpeedKmh": 100
   },
   "registrations": 55,
   "photo": {
@@ -403,8 +400,7 @@
    "powerKw": 11,
    "weightKg": 121,
    "wheelbaseMm": 1450,
-   "topSpeedKmh": 105,
-   "priceEur": 4948
+   "topSpeedKmh": 105
   },
   "registrations": 38,
   "sources": [
@@ -457,8 +453,7 @@
    "cylinders": 1,
    "powerKw": 11,
    "weightKg": 121,
-   "wheelbaseMm": 1450,
-   "priceEur": 2500
+   "wheelbaseMm": 1450
   },
   "registrations": 10,
   "sources": [
@@ -486,8 +481,8 @@
    "displacementCc": 124,
    "powerKw": 9.6,
    "wheelbaseMm": 1420,
-   "co2GKm": 48,
-   "consumptionL100Km": 2.1
+   "co2GKm": 46,
+   "consumptionL100Km": 2
   },
   "registrations": 22,
   "sources": [
@@ -652,10 +647,10 @@
    "weightKg": 119,
    "seatHeightMm": 930,
    "wheelbaseMm": 1490,
-   "co2GKm": 65,
-   "consumptionL100Km": 2.8,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "topSpeedKmh": 104,
-   "priceEur": 6986
+   "priceEur": 8499
   },
   "registrations": 1159,
   "sources": [
@@ -720,7 +715,7 @@
    "weightKg": 119,
    "wheelbaseMm": 1490,
    "topSpeedKmh": 101,
-   "priceEur": 6987
+   "priceEur": 8790
   },
   "registrations": 129,
   "sources": [
@@ -749,10 +744,9 @@
    "cylinders": 1,
    "weightKg": 129,
    "wheelbaseMm": 1491,
-   "co2GKm": 88,
-   "consumptionL100Km": 3.8,
-   "topSpeedKmh": 112,
-   "priceEur": 7753
+   "co2GKm": 84,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 112
   },
   "registrations": 235,
   "sources": [
@@ -805,8 +799,7 @@
    "cylinders": 1,
    "weightKg": 119,
    "wheelbaseMm": 1490,
-   "topSpeedKmh": 112,
-   "priceEur": 7176
+   "topSpeedKmh": 112
   },
   "registrations": 46,
   "sources": [
@@ -834,8 +827,8 @@
    "displacementCc": 386,
    "weightKg": 129,
    "wheelbaseMm": 1491,
-   "co2GKm": 94,
-   "consumptionL100Km": 4.1
+   "co2GKm": 77,
+   "consumptionL100Km": 3.3
   },
   "registrations": 81,
   "sources": [
@@ -882,8 +875,7 @@
    "displacementCc": 431,
    "cylinders": 1,
    "weightKg": 119,
-   "wheelbaseMm": 1490,
-   "priceEur": 7165
+   "wheelbaseMm": 1490
   },
   "registrations": 54,
   "sources": [
@@ -997,8 +989,7 @@
    "displacementCc": 478,
    "cylinders": 1,
    "weightKg": 119,
-   "wheelbaseMm": 1490,
-   "priceEur": 7282
+   "wheelbaseMm": 1490
   },
   "registrations": 13,
   "sources": [
@@ -1027,10 +1018,10 @@
    "cylinders": 1,
    "weightKg": 129,
    "wheelbaseMm": 1490,
-   "co2GKm": 100,
-   "consumptionL100Km": 4.3,
+   "co2GKm": 96,
+   "consumptionL100Km": 4.2,
    "topSpeedKmh": 114,
-   "priceEur": 7859
+   "priceEur": 10310
   },
   "registrations": 46,
   "sources": [
@@ -1101,7 +1092,7 @@
   "model": "RS series",
   "yearFrom": 2015,
   "yearTo": 2026,
-  "category": "adventure",
+  "category": "enduro",
   "fuel": "gasoline",
   "specs": {
    "displacementCc": 349,
@@ -1133,8 +1124,7 @@
    "weightKg": 115,
    "wheelbaseMm": 1490,
    "co2GKm": 69,
-   "consumptionL100Km": 3,
-   "priceEur": 7049
+   "consumptionL100Km": 3
   },
   "registrations": 7,
   "sources": [

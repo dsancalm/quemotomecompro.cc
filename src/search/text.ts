@@ -177,9 +177,9 @@ export function atoms(text: string): string[] {
   return parts.map((part) => part.replace(/^0+(?=\d)/, ''));
 }
 
-export function joinList(items: string[]): string {
+export function joinList(items: string[], link?: 'ni'): string {
   const last = items.at(-1) ?? '';
   if (items.length < 2) return last;
-  const and = /^h?i(?!e)/i.test(last) ? 'e' : 'y';
+  const and = link ?? (/^h?i(?!e)/i.test(last) ? 'e' : 'y');
   return `${items.slice(0, -1).join(', ')} ${and} ${last}`;
 }

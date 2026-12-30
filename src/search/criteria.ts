@@ -7,8 +7,16 @@ import {
   type NumericSpec,
   withRange,
 } from '~/catalog/specs';
+import { isOnSale } from './bikes';
 import { ESTIMATES } from './estimates';
-import { LICENCES, type Licence, licenceFor } from './licence';
+import {
+  canBeRestricted,
+  describeLicence,
+  isTrike,
+  LICENCES,
+  type Licence,
+  licenceFor,
+} from './licence';
 import { isOfBrands } from './names';
 import type { Range } from './reader';
 
@@ -41,6 +49,10 @@ export interface Criterion {
   guess?: { basis: string; score: Criterion['score'] };
   /** Dato de la moto que responde al criterio. */
   fact?: (bike: IndexedBike) => string | undefined;
+  /** Qué hace falta para llevar una moto que no cumple el criterio. Sustituye al motivo general. */
+  need?: ((bike: IndexedBike) => string | undefined) | undefined;
+  /** Condición que no depende de la moto y que se indica en la respuesta. */
+  note?: string;
 }
 
 const FACTS: Partial<Record<NumericSpec, string>> = {
@@ -138,7 +150,11 @@ export const most = (
   weight: 0,
   metric: { spec, higherIsBetter: direction === 'max' },
   isExtreme: true,
-  score: ({ specs }) => (withRange(specs)[spec] === undefined ? undefined : 1),
+  score: (bike) =>
+    withRange(bike.specs)[spec] === undefined ||
+    (spec === 'priceEur' && !isOnSale(bike))
+      ? undefined
+      : 1,
   fact: factOf(spec),
 });
 
@@ -244,13 +260,17 @@ const exceeds = (
 export const ridableWith = (
   licence: Exclude<Licence, 'A'>,
   label: string,
+  note?: string,
 ): Criterion => ({
   label,
+  ...(note && { note }),
   required: true,
   weight: 2,
   score: (bike) => {
     const needed = licenceFor(bike);
     if (!needed) {
+      // Los triciclos no se rigen por esos límites. Con el B se pueden llevar desde el primer día.
+      if (isTrike(bike)) return undefined;
       if (exceeds(bike.specs, licence)) return 0;
       // Aunque falte la potencia, ninguna scooter de 50 supera los 11 kW del A1.
       const isSmall =
@@ -265,7 +285,15 @@ export const ridableWith = (
     if (!needed) return undefined;
     return licence === 'A2' && canBeRestricted(bike)
       ? 'carnet A (por potencia se podría limitar a A2)'
-      : `carnet ${needed}`;
+      : // Quien solo puede llevar ciclomotores puede tener el B, pero todavía no le permite más.
+        `carnet ${licence === 'AM' ? needed : describeLicence(bike)}`;
+  },
+  need: (bike) => {
+    const needed = licenceFor(bike);
+    return (
+      needed &&
+      `necesita el carnet ${needed}${licence === 'A2' && canBeRestricted(bike) ? ', aunque por potencia se podría limitar para el A2' : ''}`
+    );
   },
 });
 
@@ -307,9 +335,6 @@ export const isMoped: Criterion = {
     ),
 };
 
-const canBeRestricted = ({ specs }: IndexedBike) =>
-  specs.powerKw !== undefined && specs.powerKw > 35 && specs.powerKw <= 70;
-
 /** Quien tiene el A2 no suele buscar una 125, aunque pueda llevarla. */
 export const usesA2: Criterion = {
   label: 'Potencia propia del A2',
@@ -320,6 +345,7 @@ export const usesA2: Criterion = {
 
 export const limitable: Criterion = {
   ...ridableWith('A2', 'Limitable a A2'),
+  need: undefined,
   score: (bike) =>
     licenceFor(bike) === undefined ? undefined : Number(canBeRestricted(bike)),
 };

@@ -1,26 +1,6 @@
 /** Motos elegidas a mano para la portada y el índice de marcas. */
 
-/** Moto principal de la portada. */
-export const COVER = 'suzuki-sv650-1999';
-
-/** Una moto por época, para el recorrido desde 1990 hasta hoy. */
-export const WALK = [
-  'honda-xl600v-transalp-1990',
-  'honda-cb-seven-fifty-1992',
-  'kawasaki-ninja-zx-6r-1995',
-  'yamaha-yzf-r1-1998',
-  'triumph-speed-triple-2002',
-  'ducati-desmosedici-rr-2008',
-  'ktm-390-duke-2013',
-  'royal-enfield-interceptor-650-2019',
-  'bmw-r-1300-gs-2023',
-  'yamaha-yzf-r9-2025',
-];
-
-/**
- * Moto que representa a cada tipo, fotografiada de lado para que se distinga. En los tipos que
- * faltan se usa la más matriculada.
- */
+/** Moto que representa a cada tipo, fotografiada de lado para que se distinga. */
 export const TYPE_FACES = [
   'kawasaki-z750-2004',
   'honda-sh125i-2013',
@@ -32,6 +12,8 @@ export const TYPE_FACES = [
   'ktm-250-exc-f-2008',
   'ktm-690-smc-r-2019',
   'montesa-cota-4rt-260-2014',
+  'triumph-bonneville-t100-2005',
+  'honda-cr250r-1990',
 ];
 
 /** Moto que representa a cada una de las marcas con más fichas. */
@@ -51,20 +33,19 @@ export const DUELS: [string, string][] = [
   ['yamaha-mt-07-2014', 'kawasaki-z650-2017'],
   ['yamaha-tenere-700-2019', 'honda-xl750-transalp-2023'],
   ['honda-forza-350-2021', 'yamaha-xmax-300-2017'],
-  ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1992'],
+  ['yamaha-yzf-r1-1998', 'honda-cbr900rr-fireblade-1996'],
   ['piaggio-liberty-125-2016', 'sym-symphony-sr-125-2021'],
   ['ducati-monster-900-1993', 'suzuki-sv650-1999'],
 ];
 
 /**
- * Direcciones que la actualización mensual no elimina. La de la Z900 se utiliza en los tests de
+ * Direcciones que la actualización mensual no elimina. Las dos últimas se utilizan en los tests de
  * navegador.
  */
 export const PINNED = [
-  COVER,
-  ...WALK,
   ...TYPE_FACES,
   ...BRAND_FACES,
   ...DUELS.flat(),
   'kawasaki-z900-2017',
+  'yamaha-mt-09-2017',
 ];

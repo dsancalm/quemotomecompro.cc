@@ -4,6 +4,8 @@ import { isFiller } from './filler';
 import { atoms, normalize } from './text';
 
 interface Name {
+  /** Fragmentos de letras o de cifras del nombre. */
+  parts: string[];
   text: string;
   /** Posiciones de `text` en las que empieza o termina un átomo. */
   edges: Set<number>;
@@ -16,11 +18,12 @@ function nameOf(bike: IndexedBike): Name {
   if (cached) return cached;
   let text = '';
   const edges = new Set([0]);
-  for (const atom of atoms(bike.model)) {
-    text += atom;
+  const parts = atoms(bike.model);
+  for (const part of parts) {
+    text += part;
     edges.add(text.length);
   }
-  const name = { text, edges };
+  const name = { parts, text, edges };
   nameCache.set(bike, name);
   return name;
 }
@@ -145,7 +148,7 @@ function namesIn(catalog: IndexedBike[]): CatalogNames {
   const result: CatalogNames = {
     brands: brands.map((brand) => [brand, new RegExp(brandPattern(brand))]),
     brandWords: new Set(brands.map((brand) => atoms(brand).join(''))),
-    words: new Set(catalog.flatMap(({ model }) => atoms(model))),
+    words: new Set(catalog.flatMap((bike) => nameOf(bike).parts)),
     models: [...models].join(' '),
   };
   catalogNames.set(catalog, result);

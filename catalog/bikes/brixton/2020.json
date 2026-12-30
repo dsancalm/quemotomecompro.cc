@@ -324,8 +324,8 @@
    "powerKw": 8.3,
    "weightKg": 134,
    "wheelbaseMm": 1320,
-   "co2GKm": 63,
-   "consumptionL100Km": 2.7
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
   },
   "registrations": 92,
   "sources": [
@@ -424,8 +424,8 @@
    "powerKw": 8.2,
    "weightKg": 134,
    "wheelbaseMm": 1320,
-   "co2GKm": 53,
-   "consumptionL100Km": 2.3
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
   },
   "registrations": 121,
   "sources": [

@@ -1,0 +1,739 @@
+/* Cabecera, menús, barra de comparar, menú inferior y pie. */
+@layer components {
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 1.5rem;
+    height: var(--masthead);
+    /* Los mismos márgenes que `.wrap`. */
+    padding-inline: max(
+      var(--gutter),
+      calc((100% - 100rem) / 2 + var(--gutter))
+    );
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-background);
+    view-transition-name: masthead;
+
+    /* En un móvil apaisado basta con la barra inferior. Con `static`, la página volvería arriba al girarlo. */
+    @media (max-height: 30rem) {
+      top: calc(-1 * var(--masthead) - 1px);
+
+      /* La cabecera se muestra cuando el teclado llega a ella. */
+      &:has(:focus-visible) {
+        top: 0;
+      }
+    }
+  }
+
+  .home-link {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin-right: auto;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    transition: scale 0.35s var(--ease-spring);
+
+    &:active {
+      scale: 0.97;
+    }
+
+    img {
+      flex: none;
+      width: 2.75rem;
+      height: auto;
+    }
+
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 64rem) {
+      margin-right: 0;
+    }
+  }
+
+  .main-nav {
+    display: none;
+    flex: 1;
+    align-self: stretch;
+
+    @media (min-width: 64rem) {
+      display: flex;
+    }
+
+    /* Los enlaces ocupan todo el alto de la cabecera, y el contorno se saldría por arriba. */
+    > :is(a, button):focus-visible {
+      outline-offset: -3px;
+    }
+
+    > :is(a, button) {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding-inline: 0.75rem;
+      font-weight: 500;
+      transition: scale 0.35s var(--ease-spring);
+
+      &:active {
+        scale: 0.97;
+      }
+
+      /* La raya crece desde el centro. */
+      &::after {
+        position: absolute;
+        inset: auto 0.75rem -1px;
+        height: 3px;
+        background: var(--color-primary);
+        transform: scaleX(0);
+        transition: transform 0.35s var(--ease-out);
+        content: "";
+      }
+
+      &[aria-current]::after,
+      &:has(+ :popover-open)::after {
+        transform: none;
+      }
+
+      @media (hover: hover) {
+        &:hover::after {
+          transform: none;
+        }
+      }
+
+      svg {
+        transition: rotate 0.35s var(--ease-spring);
+      }
+
+      &:has(+ :popover-open) svg {
+        rotate: 180deg;
+      }
+    }
+
+    /* Fuera de la línea, para que el enlace siguiente no se mueva al apartar la primera moto. */
+    .count {
+      position: absolute;
+      top: 0.1875rem;
+      right: 0;
+    }
+
+    /* Con un menú abierto, la raya solo señala ese menú. */
+    &:has(:popover-open)
+      > [aria-current]:not(:hover, :has(+ :popover-open))::after {
+      transform: scaleX(0);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .main-nav [aria-current]::after,
+    .dock [aria-current]::before {
+      background: CanvasText;
+    }
+  }
+
+  /* Número de motos apartadas para comparar o de filtros activos. */
+  .count {
+    display: grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding-inline: 0.25rem;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 0.75rem;
+    line-height: 1;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .panel {
+    position: fixed;
+    inset: var(--masthead) 0 auto;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - var(--masthead));
+    padding-block: 2rem 2.25rem;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: inherit;
+    overscroll-behavior: contain;
+
+    &::backdrop {
+      inset: var(--masthead) 0 0;
+      background: rgb(20 26 33 / 0.45);
+    }
+
+    .wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+      gap: 2rem 1.75rem;
+    }
+
+    .wide {
+      grid-column: span 3;
+
+      ul {
+        columns: 3;
+        column-gap: 1.75rem;
+      }
+    }
+
+    .full {
+      grid-column: 1 / -1;
+
+      ul {
+        columns: 6;
+        column-gap: 1.75rem;
+      }
+    }
+
+    h2 {
+      margin-bottom: 0.5rem;
+      font-size: 0.9375rem;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+
+    li a {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      padding-block: 0.3125rem;
+      color: var(--color-muted-foreground);
+      line-height: 1.35;
+      break-inside: avoid;
+
+      @media (pointer: coarse) {
+        padding-block: 0.75rem;
+      }
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+    }
+
+    .btn {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+
+  /* El botón aprovecha el hueco de la última fila, para que el menú quepa en una tableta. */
+  #menu-listas .btn {
+    grid-column: span 2;
+    align-self: end;
+  }
+
+  /* Caben cinco columnas y hay seis grupos: el último va debajo del más corto. */
+  @media (min-width: 67.5rem) and (max-width: 82.99rem) {
+    #menu-listas .wrap > div:nth-child(5),
+    #menu-listas .wrap > div:nth-child(6) {
+      grid-area: 1 / 5;
+    }
+
+    #menu-listas .wrap > div:nth-child(6) {
+      align-self: end;
+    }
+  }
+
+  @media (min-width: 83rem) {
+    #menu-catalogo .wrap > div:nth-child(2) {
+      grid-column: span 2;
+    }
+  }
+
+  .seek-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.625rem;
+
+    @media (min-width: 75rem) {
+      display: none;
+    }
+  }
+
+  /* El icono se encoge al pulsar, como en el menú inferior. */
+  .seek-button,
+  .seek button,
+  .drawer > button {
+    svg {
+      transition:
+        scale 0.35s var(--ease-spring),
+        translate 0.3s var(--ease-spring);
+    }
+
+    &:active svg {
+      scale: 0.8;
+    }
+  }
+
+  .seek {
+    padding: 0;
+    background: var(--color-background);
+    color: inherit;
+
+    form {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      border: 1px solid var(--color-input);
+      transition: border-color 0.2s;
+
+      &:focus-within {
+        border-color: var(--color-primary);
+        outline: 1px solid var(--color-primary);
+      }
+
+      > svg {
+        flex: none;
+        margin-left: 0.75rem;
+      }
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 2.75rem;
+      padding-inline: 0.625rem;
+      outline: none;
+    }
+
+    button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+
+      @media (hover: hover) {
+        &:hover svg {
+          translate: 0.2rem;
+        }
+      }
+    }
+
+    @media (min-width: 75rem) {
+      position: static;
+      display: block;
+      width: clamp(13rem, 24vw, 22rem);
+      margin: 0;
+      overflow: visible;
+    }
+
+    @media (max-width: 74.99rem) {
+      position: fixed;
+      inset: var(--masthead) 0 auto;
+      width: 100%;
+      max-width: none;
+      padding: 1rem var(--gutter);
+      border-bottom: 1px solid var(--color-border);
+
+      &::backdrop {
+        inset: var(--masthead) 0 0;
+        background: rgb(20 26 33 / 0.45);
+      }
+    }
+  }
+
+  /* La portada ya tiene su propio buscador. */
+  body:has(.hero) :is(.seek, .seek-button) {
+    display: none;
+  }
+
+  .dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: var(--dock);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-background);
+    view-transition-name: dock;
+
+    @media (max-height: 20rem) {
+      position: static;
+      height: 3.75rem;
+    }
+
+    @media (min-width: 64rem) {
+      display: none;
+    }
+
+    > :is(a, button) {
+      position: relative;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: 0.1875rem;
+      color: var(--color-muted-foreground);
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.1;
+
+      svg {
+        transition: scale 0.35s var(--ease-spring);
+      }
+
+      &:active svg {
+        scale: 0.8;
+      }
+
+      &::before {
+        position: absolute;
+        inset: -1px 22% auto;
+        height: 3px;
+        background: var(--color-primary);
+        transform: scaleX(0);
+        transition: transform 0.35s var(--ease-out);
+        content: "";
+      }
+
+      &[aria-current] {
+        color: var(--color-primary);
+
+        &::before {
+          transform: none;
+        }
+      }
+
+      @media (max-height: 30rem) and (min-width: 30rem) {
+        grid-auto-flow: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+    }
+
+    .count {
+      position: absolute;
+      top: 0.375rem;
+      left: calc(50% + 0.375rem);
+
+      @media (max-height: 30rem) and (min-width: 30rem) {
+        position: static;
+      }
+    }
+  }
+
+  .drawer {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 88dvh;
+    padding: 1rem var(--gutter) calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    overscroll-behavior: contain;
+
+    &::backdrop {
+      background: rgb(20 26 33 / 0.55);
+    }
+
+    > button {
+      position: absolute;
+      top: 0.5rem;
+      right: calc(var(--gutter) - 0.625rem);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    h2 {
+      margin-block: 1.5rem 0.25rem;
+      font-size: 1rem;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .main a {
+      min-height: 3.25rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .pairs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.25rem;
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.panel, .drawer, .seek) {
+      transition:
+        translate 0.35s var(--ease-out),
+        clip-path 0.35s var(--ease-out),
+        overlay 0.35s allow-discrete,
+        display 0.35s allow-discrete;
+
+      &::backdrop {
+        opacity: 0;
+        transition:
+          opacity 0.25s,
+          overlay 0.35s allow-discrete,
+          display 0.35s allow-discrete;
+      }
+
+      &:popover-open::backdrop {
+        opacity: 1;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+
+    /* Los menús se despliegan desde la cabecera, siempre opacos, para que la página no se vea a través. */
+    .panel {
+      clip-path: inset(0 0 100%);
+    }
+
+    @media (max-width: 74.99rem) {
+      .seek {
+        clip-path: inset(0 0 100%);
+      }
+    }
+
+    :is(.panel, .seek):popover-open {
+      clip-path: inset(0);
+
+      @starting-style {
+        clip-path: inset(0 0 100%);
+      }
+    }
+
+    /* Al cambiar de menú, el anterior no se recoge hasta que el nuevo lo ha tapado. */
+    .main-nav:has(:popover-open) .panel:not(:popover-open) {
+      transition-delay: 0.2s;
+    }
+
+    .drawer {
+      translate: 0 100%;
+
+      &:popover-open {
+        translate: 0;
+
+        @starting-style {
+          translate: 0 100%;
+        }
+      }
+    }
+  }
+
+  /*
+   * El fondo de un menú no recoge los toques, y cerrarlo pulsaría lo que hay debajo. Se nombran las
+   * piezas que siempre los recogen y dónde están los menús, porque con `main *` o con un `:has` sin
+   * acotar se recalcula la página entera con cada tarjeta nueva.
+   */
+  body:has(
+      > .masthead > :popover-open,
+      > .masthead > .main-nav > :popover-open,
+      > .dock > :popover-open
+    )
+    :is(main, .credit summary, .credit p, .thumb, .foot, .home-link, .tray) {
+    pointer-events: none;
+  }
+
+  .foot {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding-block: 3rem;
+
+    .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.5rem 4rem;
+    }
+
+    p {
+      max-width: 34rem;
+      color: var(--color-night-muted);
+    }
+
+    ul {
+      columns: 2;
+      column-gap: 2.5rem;
+    }
+
+    .link {
+      display: inline-block;
+      padding-block: 0.375rem;
+    }
+  }
+
+  .tray {
+    position: fixed;
+    inset: auto 0 var(--dock);
+    z-index: 34;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    height: 4.75rem;
+    padding-inline: var(--gutter);
+    view-transition-name: tray;
+
+    @media (max-height: 20rem) {
+      position: static;
+    }
+
+    [data-parked] & {
+      display: flex;
+    }
+
+    /* La comparativa ya enseña las motos. */
+    body:has(.versus) & {
+      display: none;
+    }
+
+    ol {
+      display: grid;
+      flex: 0 1 34rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.375rem;
+    }
+
+    li {
+      position: relative;
+      height: 3.5rem;
+      border: 1px dashed var(--color-night-muted);
+
+      &:has(button) {
+        border: 0;
+        background: var(--color-muted);
+        color: var(--color-foreground);
+      }
+    }
+
+    li button {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 0.25rem;
+      overflow: hidden;
+      font-size: 0.75rem;
+      line-height: 1.1;
+
+      svg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 1.25rem;
+        height: 1.25rem;
+        padding: 0.3125rem;
+        background: var(--color-foreground);
+        color: var(--color-background);
+        stroke: currentColor;
+        stroke-width: 3.5;
+        transition: rotate 0.35s var(--ease-spring);
+      }
+
+      @media (hover: hover) {
+        &:hover svg {
+          background: var(--color-primary);
+          rotate: 90deg;
+        }
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 3rem;
+      object-fit: contain;
+      object-position: 50% 100%;
+    }
+
+    > .btn {
+      flex: none;
+    }
+
+    > .btn[data-waiting] {
+      border: 1px solid var(--color-night-muted);
+      background: none;
+      font-weight: 400;
+    }
+
+    > button {
+      min-height: 2.75rem;
+      padding-inline: 0.5rem;
+      text-decoration-line: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    @media (max-height: 30rem) and (max-width: 63.99rem) {
+      height: 3.5rem;
+
+      li {
+        height: 2.75rem;
+      }
+
+      img {
+        height: 2.25rem;
+      }
+    }
+
+    @media (max-width: 40rem) {
+      gap: 0.375rem;
+      padding-inline: 0.625rem;
+
+      ol {
+        flex: 1;
+      }
+
+      li button {
+        padding-inline: 0;
+      }
+
+      > .btn {
+        padding-inline: 0.75rem;
+      }
+
+      > button {
+        display: grid;
+        place-items: center;
+        min-width: 2.75rem;
+        padding: 0;
+      }
+    }
+  }
+}
+
+/* Al cambiar de página, la cabecera y las barras permanecen quietas y por encima de la moto. */
+::view-transition-group(masthead),
+::view-transition-group(tray),
+::view-transition-group(dock) {
+  z-index: 1;
+}

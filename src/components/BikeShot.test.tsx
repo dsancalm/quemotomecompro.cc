@@ -22,7 +22,7 @@ const show = (cutout?: Cutout) => {
       ...(cutout && { cutout }),
     },
   };
-  return render(<BikeShot bike={bike} baseUrl="/" isLit />).container;
+  return render(<BikeShot bike={bike} baseUrl="/" />).container;
 };
 
 it('la sombra cae donde apoya cada rueda, con la misma inclinación', () => {

@@ -57,6 +57,12 @@
    "priceEur": 2199
   },
   "registrations": 13093,
+  "photo": {
+   "file": "kymco-agilitycity125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_125_R16%2B.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -90,12 +96,18 @@
    "weightKg": 131,
    "seatHeightMm": 790,
    "wheelbaseMm": 1340,
-   "co2GKm": 68,
-   "consumptionL100Km": 3,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 85,
-   "priceEur": 2299
+   "priceEur": 2598
   },
   "registrations": 32163,
+  "photo": {
+   "file": "kymco-agilitycity125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_125_R16%2B.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -155,7 +167,7 @@
    "weightKg": 131,
    "wheelbaseMm": 1340,
    "topSpeedKmh": 95,
-   "priceEur": 2499
+   "priceEur": 3699
   },
   "registrations": 161,
   "sources": [
@@ -184,7 +196,7 @@
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 160,
-   "priceEur": 9999
+   "priceEur": 10999
   },
   "registrations": 3478,
   "photo": {
@@ -400,6 +412,12 @@
    "priceEur": 4999
   },
   "registrations": 5662,
+  "photo": {
+   "file": "kymco-granddink125.webp",
+   "author": "Javier Perez Montes",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Grand_Dink_125_-_Plaza_del_Emperador_Carlos_V_-_Madrid_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -433,7 +451,7 @@
    "weightKg": 107,
    "wheelbaseMm": 1300,
    "topSpeedKmh": 90,
-   "priceEur": 1799
+   "priceEur": 1899
   },
   "registrations": 18,
   "sources": [
@@ -460,6 +478,12 @@
    "wheelbaseMm": 1450
   },
   "registrations": 5015,
+  "photo": {
+   "file": "kymco-kxct300.webp",
+   "author": "王 厭厭",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_K-XCT_scooter.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -493,6 +517,12 @@
    "priceEur": 6810
   },
   "registrations": 1740,
+  "photo": {
+   "file": "kymco-kxct300.webp",
+   "author": "王 厭厭",
+   "license": "PDM-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_K-XCT_scooter.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -521,7 +551,7 @@
    "weightKg": 121,
    "wheelbaseMm": 1325,
    "topSpeedKmh": 85,
-   "priceEur": 2199
+   "priceEur": 2240
   },
   "registrations": 1610,
   "photo": {
@@ -679,8 +709,8 @@
    "weightKg": 124,
    "seatHeightMm": 800,
    "wheelbaseMm": 1345,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6,
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 85,
    "priceEur": 2653
   },
@@ -825,8 +855,8 @@
    "weightKg": 130,
    "seatHeightMm": 800,
    "wheelbaseMm": 1390,
-   "co2GKm": 67,
-   "consumptionL100Km": 2.9,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "topSpeedKmh": 90,
    "priceEur": 3300
   },
@@ -936,6 +966,12 @@
    "priceEur": 4099
   },
   "registrations": 10290,
+  "photo": {
+   "file": "kymco-superdink125-2014.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -969,12 +1005,18 @@
    "weightKg": 176,
    "seatHeightMm": 810,
    "wheelbaseMm": 1553,
-   "co2GKm": 76,
-   "consumptionL100Km": 3.3,
+   "co2GKm": 68,
+   "consumptionL100Km": 3,
    "topSpeedKmh": 99,
    "priceEur": 4599
   },
   "registrations": 12613,
+  "photo": {
+   "file": "kymco-superdink350.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown_350_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1041,12 +1083,18 @@
    "weightKg": 192,
    "seatHeightMm": 810,
    "wheelbaseMm": 1553,
-   "co2GKm": 90,
+   "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 130,
-   "priceEur": 5999
+   "priceEur": 6798
   },
   "registrations": 5147,
+  "photo": {
+   "file": "kymco-superdink350.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown_350_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1128,7 +1176,7 @@
    "co2GKm": 97,
    "consumptionL100Km": 4.2,
    "topSpeedKmh": 140,
-   "priceEur": 7999
+   "priceEur": 7998
   },
   "registrations": 2607,
   "sources": [

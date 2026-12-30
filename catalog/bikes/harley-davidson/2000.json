@@ -146,7 +146,7 @@
    "weightKg": 380,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 195,
-   "priceEur": 36695
+   "priceEur": 40095
   },
   "registrations": 55,
   "photo": {
@@ -308,7 +308,7 @@
    "weightKg": 389,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 185,
-   "priceEur": 38595
+   "priceEur": 44500
   },
   "registrations": 218,
   "sources": [
@@ -363,8 +363,8 @@
    "powerKw": 72,
    "weightKg": 413,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 175,
-   "priceEur": 42795
+   "topSpeedKmh": 185,
+   "priceEur": 45695
   },
   "registrations": 139,
   "sources": [
@@ -610,7 +610,7 @@
    "seatHeightMm": 710,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 190,
-   "priceEur": 16894
+   "priceEur": 17698
   },
   "registrations": 340,
   "photo": {
@@ -1224,7 +1224,7 @@
    "powerKw": 52,
    "weightKg": 379,
    "wheelbaseMm": 1610,
-   "topSpeedKmh": 180,
+   "topSpeedKmh": 160,
    "priceEur": 28466
   },
   "registrations": 177,
@@ -1326,7 +1326,8 @@
    "powerKw": 54,
    "weightKg": 330,
    "wheelbaseMm": 1640,
-   "topSpeedKmh": 185
+   "topSpeedKmh": 185,
+   "priceEur": 23175
   },
   "registrations": 685,
   "photo": {
@@ -1433,7 +1434,7 @@
    "weightKg": 341,
    "wheelbaseMm": 1640,
    "topSpeedKmh": 165,
-   "priceEur": 23494
+   "priceEur": 24075
   },
   "registrations": 527,
   "photo": {
@@ -1468,7 +1469,7 @@
    "co2GKm": 111,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 160,
-   "priceEur": 10880
+   "priceEur": 12410
   },
   "registrations": 3892,
   "photo": {
@@ -1678,9 +1679,15 @@
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 225,
-   "priceEur": 20550
+   "priceEur": 21450
   },
   "registrations": 751,
+  "photo": {
+   "file": "harleydavidson-nightrod.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_Night_Rod_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1739,7 +1746,7 @@
    "weightKg": 260,
    "wheelbaseMm": 1510,
    "topSpeedKmh": 190,
-   "priceEur": 11505
+   "priceEur": 11295
   },
   "registrations": 298,
   "photo": {
@@ -2609,7 +2616,7 @@
    "weightKg": 260,
    "wheelbaseMm": 1520,
    "topSpeedKmh": 190,
-   "priceEur": 13399
+   "priceEur": 13999
   },
   "registrations": 122,
   "sources": [
@@ -2667,8 +2674,8 @@
    "wheelbaseMm": 1520,
    "co2GKm": 120,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 190,
-   "priceEur": 13400
+   "topSpeedKmh": 180,
+   "priceEur": 14810
   },
   "registrations": 1061,
   "sources": [
@@ -2949,8 +2956,8 @@
    "wheelbaseMm": 1520,
    "co2GKm": 109,
    "consumptionL100Km": 4.7,
-   "topSpeedKmh": 170,
-   "priceEur": 9995
+   "topSpeedKmh": 160,
+   "priceEur": 10799
   },
   "registrations": 264,
   "sources": [
@@ -3079,7 +3086,8 @@
    "powerKw": 54,
    "weightKg": 305,
    "wheelbaseMm": 1630,
-   "topSpeedKmh": 190
+   "topSpeedKmh": 190,
+   "priceEur": 15445
   },
   "registrations": 337,
   "photo": {
@@ -3112,7 +3120,7 @@
    "seatHeightMm": 680,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 190,
-   "priceEur": 15295
+   "priceEur": 16045
   },
   "registrations": 1124,
   "photo": {
@@ -3180,7 +3188,8 @@
    "powerKw": 60,
    "weightKg": 349,
    "wheelbaseMm": 1620,
-   "topSpeedKmh": 170
+   "topSpeedKmh": 170,
+   "priceEur": 25763
   },
   "registrations": 258,
   "photo": {
@@ -3330,7 +3339,7 @@
    "seatHeightMm": 740,
    "wheelbaseMm": 1630,
    "topSpeedKmh": 175,
-   "priceEur": 32999
+   "priceEur": 33600
   },
   "registrations": 594,
   "photo": {
@@ -3374,7 +3383,7 @@
    "powerKw": 86,
    "weightKg": 282,
    "wheelbaseMm": 1710,
-   "topSpeedKmh": 220
+   "topSpeedKmh": 240
   },
   "registrations": 601,
   "photo": {
@@ -3525,7 +3534,7 @@
    "co2GKm": 139,
    "consumptionL100Km": 6,
    "topSpeedKmh": 230,
-   "priceEur": 21300
+   "priceEur": 22698
   },
   "registrations": 353,
   "photo": {

@@ -12,8 +12,7 @@
    "cylinders": 2,
    "powerKw": 9.88,
    "weightKg": 172,
-   "wheelbaseMm": 1515,
-   "priceEur": 3300
+   "wheelbaseMm": 1515
   },
   "registrations": 350,
   "photo": {
@@ -89,8 +88,7 @@
    "weightKg": 176,
    "wheelbaseMm": 1515,
    "co2GKm": 82,
-   "consumptionL100Km": 3.6,
-   "priceEur": 4347
+   "consumptionL100Km": 3.6
   },
   "registrations": 137,
   "sources": [
@@ -122,8 +120,7 @@
    "finalDrive": "chain",
    "powerKw": 10.92,
    "weightKg": 167,
-   "wheelbaseMm": 1435,
-   "priceEur": 2286
+   "wheelbaseMm": 1435
   },
   "registrations": 229,
   "sources": [
@@ -187,8 +184,7 @@
    "cylinders": 2,
    "powerKw": 19.6,
    "weightKg": 170,
-   "wheelbaseMm": 1435,
-   "priceEur": 3255
+   "wheelbaseMm": 1435
   },
   "registrations": 7,
   "sources": [
@@ -220,8 +216,7 @@
    "wheelbaseMm": 1435,
    "co2GKm": 106,
    "consumptionL100Km": 4.6,
-   "topSpeedKmh": 210,
-   "priceEur": 5898
+   "topSpeedKmh": 210
   },
   "registrations": 39,
   "photo": {
@@ -375,8 +370,7 @@
    "cylinders": 1,
    "powerKw": 10.06,
    "weightKg": 135,
-   "wheelbaseMm": 1350,
-   "priceEur": 2999
+   "wheelbaseMm": 1350
   },
   "registrations": 213,
   "sources": [
@@ -407,8 +401,7 @@
    "weightKg": 244,
    "wheelbaseMm": 1690,
    "co2GKm": 106,
-   "consumptionL100Km": 4.6,
-   "priceEur": 5802
+   "consumptionL100Km": 4.6
   },
   "registrations": 139,
   "photo": {

@@ -18,6 +18,12 @@
    "priceEur": 2700
   },
   "registrations": 2126,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -52,9 +58,15 @@
    "seatHeightMm": 790,
    "wheelbaseMm": 1535,
    "topSpeedKmh": 125,
-   "priceEur": 4659
+   "priceEur": 4739
   },
   "registrations": 1601,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -91,9 +103,15 @@
    "co2GKm": 78,
    "consumptionL100Km": 3.4,
    "topSpeedKmh": 125,
-   "priceEur": 5379
+   "priceEur": 5357
   },
   "registrations": 3465,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -128,7 +146,7 @@
    "seatHeightMm": 795,
    "wheelbaseMm": 1560,
    "topSpeedKmh": 138,
-   "priceEur": 5799
+   "priceEur": 5890
   },
   "registrations": 1446,
   "sources": [
@@ -170,6 +188,12 @@
    "priceEur": 6279
   },
   "registrations": 3080,
+  "photo": {
+   "file": "piaggio-beverly.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Piaggio_-_Beverly_Sport_Touring_350_-_004.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -300,10 +324,10 @@
    "weightKg": 124,
    "seatHeightMm": 787,
    "wheelbaseMm": 1340,
-   "co2GKm": 60,
-   "consumptionL100Km": 2.6,
+   "co2GKm": 58,
+   "consumptionL100Km": 2.5,
    "topSpeedKmh": 91,
-   "priceEur": 3099
+   "priceEur": 3350
   },
   "registrations": 40325,
   "photo": {
@@ -370,12 +394,18 @@
    "weightKg": 140,
    "seatHeightMm": 787,
    "wheelbaseMm": 1390,
-   "co2GKm": 53,
-   "consumptionL100Km": 2.3,
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4,
    "topSpeedKmh": 95,
    "priceEur": 3479
   },
   "registrations": 8877,
+  "photo": {
+   "file": "piaggio-medley125-2016.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

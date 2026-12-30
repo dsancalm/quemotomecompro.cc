@@ -1,0 +1,33 @@
+{/* Antes de pintar, para que no se vea la lista sin los filtros que lleva la dirección, la cabecera que
+    se oculta al buscar ni el comparador vacío cuando ya hay motos apartadas. */}
+<script is:inline>
+  {
+    const root = document.documentElement;
+    if (location.search || (root.hasAttribute('data-parked') && location.pathname.endsWith('/comparar/')))
+      root.dataset.pending = '';
+    if (new URLSearchParams(location.search).get('q')?.trim()) root.dataset.searching = '';
+
+    // Lo lanza Astro si no se descarga el programa de la página. No está documentado: está en
+    // `@astrojs/runtime/dist/internal/server/astro-island.js`.
+    addEventListener('astro:hydration-error', ({ target }) => {
+      const notice = document.createElement('div');
+      notice.className = 'wrap load-error';
+      notice.role = 'alert';
+      notice.innerHTML = '<p>No se ha podido cargar la página.</p><button type="button" class="btn">Reintentar</button>';
+      notice.lastChild.onclick = () => location.reload();
+      // Lo que estaba en espera no es lo que pide la dirección. Lo demás se puede seguir usando.
+      if ('pending' in root.dataset) target.replaceWith(notice);
+      else target.before(notice);
+      root.removeAttribute('data-pending');
+    });
+  }
+</script>
+
+<style is:global>
+  .load-error {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding-block: 1.5rem;
+  }
+</style>

@@ -14,10 +14,10 @@
    "weightKg": 214,
    "seatHeightMm": 775,
    "wheelbaseMm": 1565,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 139,
-   "priceEur": 10955
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 129,
+   "priceEur": 11292
   },
   "registrations": 7137,
   "photo": {
@@ -59,17 +59,17 @@
    "weightKg": 206,
    "seatHeightMm": 775,
    "wheelbaseMm": 1560,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 139,
-   "priceEur": 9894
+   "co2GKm": 83,
+   "consumptionL100Km": 3.6,
+   "topSpeedKmh": 129,
+   "priceEur": 10298
   },
   "registrations": 4863,
   "photo": {
    "file": "bmw-c400x.webp",
-   "author": "AVMOTO",
+   "author": "Corvettec6r",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X_2025.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X.jpg"
   },
   "sources": [
    {
@@ -167,7 +167,7 @@
    "co2GKm": 106,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 175,
-   "priceEur": 13442
+   "priceEur": 14577
   },
   "registrations": 3298,
   "photo": {
@@ -212,7 +212,7 @@
    "co2GKm": 106,
    "consumptionL100Km": 4.6,
    "topSpeedKmh": 177,
-   "priceEur": 13497
+   "priceEur": 14013
   },
   "registrations": 4810,
   "photo": {
@@ -253,7 +253,7 @@
    "wheelbaseMm": 1610,
    "rangeKm": 160,
    "topSpeedKmh": 129,
-   "priceEur": 16054
+   "priceEur": 17073
   },
   "registrations": 953,
   "photo": {
@@ -306,7 +306,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 192,
-   "priceEur": 10977
+   "priceEur": 10987
   },
   "registrations": 3370,
   "photo": {
@@ -361,7 +361,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 190,
-   "priceEur": 13151
+   "priceEur": 14747
   },
   "registrations": 6583,
   "photo": {
@@ -413,7 +413,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 193,
-   "priceEur": 15837
+   "priceEur": 16308
   },
   "registrations": 1538,
   "photo": {
@@ -462,8 +462,8 @@
    "tankL": 15,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 224,
-   "priceEur": 13451
+   "topSpeedKmh": 219,
+   "priceEur": 14485
   },
   "registrations": 1975,
   "photo": {
@@ -518,7 +518,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 210,
-   "priceEur": 16525
+   "priceEur": 19019
   },
   "registrations": 4907,
   "photo": {
@@ -580,8 +580,8 @@
    "wheelbaseMm": 1593,
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 197,
-   "priceEur": 18151
+   "topSpeedKmh": 201,
+   "priceEur": 20051
   },
   "registrations": 2396,
   "photo": {
@@ -645,7 +645,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 216,
-   "priceEur": 11834
+   "priceEur": 11964
   },
   "registrations": 7409,
   "photo": {
@@ -705,7 +705,7 @@
    "co2GKm": 99,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 216,
-   "priceEur": 16255
+   "priceEur": 16204
   },
   "registrations": 6099,
   "photo": {
@@ -754,7 +754,7 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 143,
-   "priceEur": 6705
+   "priceEur": 7528
   },
   "registrations": 2595,
   "photo": {
@@ -805,10 +805,10 @@
    "seatHeightMm": 785,
    "wheelbaseMm": 1380,
    "tankL": 11,
-   "co2GKm": 77,
-   "consumptionL100Km": 3.3,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
    "topSpeedKmh": 143,
-   "priceEur": 5649
+   "priceEur": 6344
   },
   "registrations": 2323,
   "photo": {
@@ -916,7 +916,7 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1430,
    "topSpeedKmh": 299,
-   "priceEur": 27498
+   "priceEur": 24184
   },
   "registrations": 83,
   "photo": {
@@ -968,7 +968,7 @@
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 200,
-   "priceEur": 31715
+   "priceEur": 37543
   },
   "registrations": 490,
   "photo": {
@@ -1022,8 +1022,8 @@
    "tankL": 24,
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
-   "topSpeedKmh": 250,
-   "priceEur": 28761
+   "topSpeedKmh": 240,
+   "priceEur": 35612
   },
   "registrations": 2330,
   "photo": {
@@ -1080,7 +1080,7 @@
    "co2GKm": 137,
    "consumptionL100Km": 5.9,
    "topSpeedKmh": 220,
-   "priceEur": 28960
+   "priceEur": 40897
   },
   "registrations": 1445,
   "photo": {
@@ -1131,7 +1131,7 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1520,
    "topSpeedKmh": 215,
-   "priceEur": 18148
+   "priceEur": 18792
   },
   "registrations": 1729,
   "photo": {
@@ -1192,7 +1192,7 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1550,
    "topSpeedKmh": 219,
-   "priceEur": 20168
+   "priceEur": 21786
   },
   "registrations": 5616,
   "photo": {
@@ -1255,7 +1255,7 @@
    "co2GKm": 115,
    "consumptionL100Km": 5,
    "topSpeedKmh": 219,
-   "priceEur": 22081
+   "priceEur": 23532
   },
   "registrations": 4364,
   "photo": {
@@ -1359,14 +1359,14 @@
    "co2GKm": 115,
    "consumptionL100Km": 5,
    "topSpeedKmh": 213,
-   "priceEur": 24154
+   "priceEur": 25911
   },
   "registrations": 7915,
   "photo": {
-   "file": "bmw-r1200gsadventure.webp",
-   "author": "Thesupermat",
+   "file": "bmw-r1200gsadventure-2014.webp",
+   "author": "D-Platoon",
    "license": "CC-BY-SA-3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_BMW_-_R_1200_GS_Adventure_-_001.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_1200_GS_Adventure_racing_blue.jpg"
   },
   "sources": [
    {
@@ -1406,7 +1406,7 @@
    "co2GKm": 115,
    "consumptionL100Km": 5,
    "topSpeedKmh": 230,
-   "priceEur": 17364
+   "priceEur": 17709
   },
   "registrations": 1492,
   "photo": {
@@ -1470,7 +1470,7 @@
    "co2GKm": 115,
    "consumptionL100Km": 5,
    "topSpeedKmh": 228,
-   "priceEur": 18791
+   "priceEur": 19586
   },
   "registrations": 1605,
   "photo": {
@@ -1530,7 +1530,7 @@
    "co2GKm": 115,
    "consumptionL100Km": 5,
    "topSpeedKmh": 225,
-   "priceEur": 23900
+   "priceEur": 25035
   },
   "registrations": 3972,
   "photo": {
@@ -1595,7 +1595,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 219,
-   "priceEur": 26315
+   "priceEur": 28266
   },
   "registrations": 11879,
   "photo": {
@@ -1648,9 +1648,15 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 213,
-   "priceEur": 27661
+   "priceEur": 29913
   },
   "registrations": 12013,
+  "photo": {
+   "file": "bmw-r1250gsadventure.webp",
+   "author": "Bayahusa",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:ADV_im_bayrischen_Wald_(resized).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1700,7 +1706,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 230,
-   "priceEur": 20939
+   "priceEur": 22934
   },
   "registrations": 1166,
   "photo": {
@@ -1755,7 +1761,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 228,
-   "priceEur": 21492
+   "priceEur": 23549
   },
   "registrations": 1844,
   "photo": {
@@ -1808,7 +1814,7 @@
    "co2GKm": 110,
    "consumptionL100Km": 4.8,
    "topSpeedKmh": 225,
-   "priceEur": 27389
+   "priceEur": 30942
   },
   "registrations": 5584,
   "photo": {
@@ -1858,10 +1864,10 @@
    "weightKg": 222,
    "seatHeightMm": 785,
    "wheelbaseMm": 1490,
-   "co2GKm": 123,
-   "consumptionL100Km": 5.3,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 217,
-   "priceEur": 17304
+   "priceEur": 25692
   },
   "registrations": 2209,
   "photo": {
@@ -1913,9 +1919,15 @@
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
    "topSpeedKmh": 217,
-   "priceEur": 16241
+   "priceEur": 17973
   },
   "registrations": 920,
+  "photo": {
+   "file": "bmw-rninet.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_nineT_(2014).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2007,10 +2019,10 @@
    "weightKg": 220,
    "seatHeightMm": 820,
    "wheelbaseMm": 1530,
-   "co2GKm": 123,
-   "consumptionL100Km": 5.3,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 217,
-   "priceEur": 16278
+   "priceEur": 19233
   },
   "registrations": 1850,
   "sources": [
@@ -2049,10 +2061,10 @@
    "weightKg": 221,
    "seatHeightMm": 850,
    "wheelbaseMm": 1530,
-   "co2GKm": 123,
-   "consumptionL100Km": 5.3,
+   "co2GKm": 119,
+   "consumptionL100Km": 5.2,
    "topSpeedKmh": 217,
-   "priceEur": 16700
+   "priceEur": 19255
   },
   "registrations": 864,
   "photo": {
@@ -2096,10 +2108,10 @@
    "torqueNm": 112,
    "weightKg": 205,
    "wheelbaseMm": 1450,
-   "co2GKm": 154,
-   "consumptionL100Km": 6.7,
+   "co2GKm": 144,
+   "consumptionL100Km": 6.2,
    "topSpeedKmh": 255,
-   "priceEur": 17718
+   "priceEur": 22034
   },
   "registrations": 2088,
   "photo": {
@@ -2156,8 +2168,8 @@
    "wheelbaseMm": 1457,
    "co2GKm": 149,
    "consumptionL100Km": 6.5,
-   "topSpeedKmh": 306,
-   "priceEur": 23725
+   "topSpeedKmh": 303,
+   "priceEur": 28218
   },
   "registrations": 2328,
   "photo": {
@@ -2219,8 +2231,8 @@
    "wheelbaseMm": 1555,
    "co2GKm": 144,
    "consumptionL100Km": 6.2,
-   "topSpeedKmh": 250,
-   "priceEur": 21379
+   "topSpeedKmh": 255,
+   "priceEur": 24814
   },
   "registrations": 5791,
   "photo": {

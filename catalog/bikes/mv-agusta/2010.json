@@ -79,7 +79,7 @@
    "weightKg": 184,
    "wheelbaseMm": 1380,
    "topSpeedKmh": 228,
-   "priceEur": 10489
+   "priceEur": 11988
   },
   "registrations": 134,
   "sources": [
@@ -194,8 +194,8 @@
    "powerKw": 81,
    "weightKg": 199,
    "wheelbaseMm": 1400,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
+   "co2GKm": 126,
+   "consumptionL100Km": 5.5,
    "topSpeedKmh": 237,
    "priceEur": 14790
   },
@@ -252,6 +252,12 @@
    "priceEur": 15390
   },
   "registrations": 53,
+  "photo": {
+   "file": "mvagusta-brutale800.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mv_Agusta_Brutale_800_(2019).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -290,7 +296,7 @@
    "co2GKm": 138,
    "consumptionL100Km": 6,
    "topSpeedKmh": 244,
-   "priceEur": 17990
+   "priceEur": 20500
   },
   "registrations": 165,
   "sources": [
@@ -328,7 +334,7 @@
    "co2GKm": 182,
    "consumptionL100Km": 7.9,
    "topSpeedKmh": 265,
-   "priceEur": 13750
+   "priceEur": 13749
   },
   "registrations": 33,
   "sources": [
@@ -508,10 +514,10 @@
    "powerKw": 103,
    "weightKg": 199,
    "wheelbaseMm": 1400,
-   "co2GKm": 139,
+   "co2GKm": 138,
    "consumptionL100Km": 6,
    "topSpeedKmh": 244,
-   "priceEur": 21890
+   "priceEur": 24000
   },
   "registrations": 234,
   "photo": {
@@ -552,8 +558,10 @@
    "dryWeightKg": 173,
    "seatHeightMm": 805,
    "wheelbaseMm": 1380,
+   "co2GKm": 131,
+   "consumptionL100Km": 5.7,
    "topSpeedKmh": 260,
-   "priceEur": 13989
+   "priceEur": 15590
   },
   "registrations": 210,
   "sources": [
@@ -600,10 +608,9 @@
    "powerKw": 108.8,
    "weightKg": 190,
    "wheelbaseMm": 1380,
-   "co2GKm": 216,
-   "consumptionL100Km": 9.4,
-   "topSpeedKmh": 269,
-   "priceEur": 17089
+   "co2GKm": 157,
+   "consumptionL100Km": 6.8,
+   "priceEur": 19689
   },
   "registrations": 90,
   "photo": {
@@ -943,10 +950,10 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1450,
    "tankL": 22,
-   "co2GKm": 128,
+   "co2GKm": 129,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 230,
-   "priceEur": 17690
+   "priceEur": 16990
   },
   "registrations": 84,
   "photo": {
@@ -997,8 +1004,7 @@
    "wheelbaseMm": 1445,
    "co2GKm": 128,
    "consumptionL100Km": 5.6,
-   "topSpeedKmh": 230,
-   "priceEur": 20188
+   "topSpeedKmh": 230
   },
   "registrations": 105,
   "photo": {

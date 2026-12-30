@@ -1,7 +1,8 @@
+import { MAX_COMPARED } from '~/bike/versus';
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { clarify } from './clarify';
-import { answerMost, type Comparison, compare, MAX_COMPARED } from './compare';
+import { answerMost, type Comparison, compare } from './compare';
 import { anyLicence, type Criterion, popular } from './criteria';
 import { interpret } from './interpret';
 import { findMentions } from './mentions';
@@ -26,7 +27,7 @@ import { dismissStory } from './story';
 import { tellSpec } from './tellSpec';
 import { joinList, normalize } from './text';
 import { fixTypos } from './typos';
-import { findUnused } from './unused';
+import { explainUntold, findUnused } from './unused';
 import { TYPE } from './vocabulary';
 
 export const MAX_QUERY_LENGTH = 200;
@@ -51,7 +52,7 @@ const withoutNicknames = (text: string) =>
     .replace(/\bnakd\b/g, 'naked')
     .replace(/\btrai\b/g, 'trail')
     .replace(
-      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|cual)\b)/g,
+      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|q|cual)\b)/g,
       'no se ',
     )
     // "80 carretera 20 campo" y "50 50 ciudad y carretera".
@@ -75,7 +76,7 @@ const withoutNicknames = (text: string) =>
       ' vs ',
     )
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')
-    .replace(/\bvusc/g, 'busc')
+    .replace(/\b(?:vu|b)sc/g, 'busc')
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     // El "VS" de estos modelos no indica una comparativa.
     .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')
@@ -330,29 +331,28 @@ function tryCompare(
         words,
       ),
   );
-  if (criteria.length && compared.length > 1)
+  if (criteria.length && compared.length > 1) {
     // La pregunta se contesta antes de mostrar las cifras.
-    comparison.summary.splice(
-      1,
-      0,
-      chooseFor(
-        criteria,
-        // Entre dos generaciones del mismo modelo, cada una se valora con sus propias
-        // matriculaciones.
-        criteria.includes(popular) &&
-          !period &&
-          new Set(compared.map(modelKey)).size === compared.length
-          ? withAllSales(compared, catalog)
-          : compared,
-      ),
+    const { verdict, details } = chooseFor(
+      criteria,
+      // Entre dos generaciones del mismo modelo, cada una se valora con sus propias
+      // matriculaciones.
+      criteria.includes(popular) &&
+        !period &&
+        new Set(compared.map(modelKey)).size === compared.length
+        ? withAllSales(compared, catalog)
+        : compared,
     );
-  comparison.summary.splice(1, 0, ...answerMost(text, compared));
-  comparison.summary.splice(1, 0, ...explainDoubts(request));
+    if (verdict) comparison.verdict.unshift(verdict);
+    comparison.summary.unshift(...[verdict, details].filter(Boolean));
+  }
+  const most = answerMost(text, compared);
+  comparison.verdict.unshift(...most);
+  comparison.summary.unshift(...most);
+  comparison.summary.unshift(...explainDoubts(request));
   const unwanted = compared.filter(({ brand }) => rejected.includes(brand));
   if (unwanted.length)
-    comparison.summary.splice(
-      1,
-      0,
+    comparison.summary.unshift(
       `Has escrito que no sea ${joinList(rejected)}, pero la comparativa incluye ${joinList(unwanted.map((bike) => `la ${fullName(bike)}`))} porque ${unwanted.length > 1 ? 'aparecen' : 'aparece'} en tu búsqueda.`,
     );
   comparison.summary.push(
@@ -409,6 +409,7 @@ function respond(
     recommendation.summary.push(
       `Se ha tomado como referencia la ${request.assumed}. Si es de otros años, escribe el año.`,
     );
+  recommendation.summary.push(...explainUntold(query, request));
   if (recommendation.candidates.length)
     recommendation.summary.unshift(
       ...findUnused(query, request, recommendation.criteria, catalog),
@@ -430,3 +431,12 @@ export function answer(query: string, catalog: IndexedBike[]): Answer {
   result.summary.push(...notices);
   return result;
 }
+
+/**
+ * La primera respuesta es la más lenta, porque el navegador compila unas mil reglas. Chrome compila
+ * cada una dos veces, salvo si el primer texto tiene 1000 caracteres o más
+ * (`kTierUpForSubjectLengthValue`, en `js-regexp.h` de V8). Por eso, al cargar el módulo se responde
+ * a uno sin significado.
+ */
+const LONG = normalize('_'.repeat(1000));
+respond(clarify(withoutNicknames(LONG)), LONG, []);

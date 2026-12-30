@@ -1202,7 +1202,8 @@
    "dryWeightKg": 181,
    "seatHeightMm": 850,
    "wheelbaseMm": 1510,
-   "tankL": 15
+   "tankL": 15,
+   "topSpeedKmh": 168
   },
   "registrations": 263,
   "photo": {
@@ -2736,7 +2737,7 @@
    "powerKw": 68,
    "weightKg": 253,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 215
+   "topSpeedKmh": 219
   },
   "registrations": 144,
   "photo": {
@@ -2828,7 +2829,7 @@
    "powerKw": 51,
    "weightKg": 224,
    "wheelbaseMm": 1460,
-   "topSpeedKmh": 203
+   "topSpeedKmh": 205
   },
   "registrations": 194,
   "photo": {
@@ -2865,7 +2866,7 @@
    "wheelbaseMm": 1460,
    "tankL": 22,
    "topSpeedKmh": 211,
-   "priceEur": 7296
+   "priceEur": 7967
   },
   "registrations": 261,
   "sources": [

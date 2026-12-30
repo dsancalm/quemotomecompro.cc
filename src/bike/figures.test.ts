@@ -22,3 +22,10 @@ it('delante va la cifra por la que se ordena, sin repetirla', () => {
   expect(shown('weightKg')).toEqual(['184 kg', '689 cc', '73 CV', '4,2 l/100']);
   expect(shown('priceEur')[0]).toBe('7599 €');
 });
+
+// La mayoría de las motos no tienen la autonomía publicada. Sin calcularla, la tarjeta no enseñaría
+// el dato por el que se ha ordenado.
+it('al ordenar por autonomía, la enseña aunque haya que calcularla', () => {
+  const [first] = cardFigures({ specs: { ...specs, tankL: 14 } }, 'rangeKm');
+  expect(first).toEqual({ label: 'Autonomía', value: '333', unit: 'km' });
+});

@@ -27,23 +27,24 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.local(),
-      name: 'Overpass',
-      cssVariable: '--font-overpass',
-      // La fuente de reserva que calcula Astro no incluye negrita. Sin esta, al cargarse Overpass
-      // las líneas se partirían en otro sitio.
-      fallbacks: ['Overpass de reserva', 'sans-serif'],
-      optimizedFallbacks: false,
+      name: 'Mona Sans',
+      cssVariable: '--font-mona-sans',
+      fallbacks: ['sans-serif'],
       options: {
         variants: [
           {
-            weight: '100 900',
+            weight: '200 900',
+            stretch: '75% 125%',
             src: [
-              './node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2',
+              './node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2',
             ],
           },
         ],
       },
     },
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    define: { 'import.meta.env.BUILD_YEAR': new Date().getFullYear() },
+  },
 });

@@ -1,4 +1,4 @@
-<!-- «scheme:dark» va sin espacio a propósito: con él, GitHub mostraría la imagen fija a quien fuerza el tema oscuro. -->
+<!-- «scheme:dark» se escribe sin espacio a propósito. Con el espacio, GitHub mostraría la imagen fija a quien fuerza el tema oscuro. -->
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme:dark)" srcset=".github/assets/banner-oscuro.webp">
   <source media="(prefers-reduced-motion: reduce)" srcset=".github/assets/banner-claro.webp">
@@ -18,11 +18,14 @@ Web que ayuda a elegir moto entre los modelos vendidos desde 1990 y permite comp
 
 ## Qué ofrece
 
-El usuario describe con sus palabras la moto que necesita y la web le propone las que mejor encajan. No tiene ánimo de lucro, publicidad ni servicios externos: la búsqueda se realiza en el propio navegador.
+El usuario describe con sus palabras la moto que necesita y la web le propone las que mejor encajan. No tiene ánimo de lucro, publicidad ni servicios externos. La búsqueda se realiza en el navegador.
 
-- **Buscador:** interpreta el tipo de moto, el uso, el carnet, la estatura y las cifras que se escriban, y corrige las erratas.
+- **Buscador:** interpreta el tipo de moto, el uso, el carnet, la estatura y las cifras que se escriban, y corrige las erratas. La respuesta indica también los límites que el usuario no ha escrito.
+- **Catálogo con filtros:** todas las motos por tipo, marca, carnet, potencia, peso, asiento, precio y otros diez datos, con fotos o en una tabla.
+- **Listas:** 30 selecciones, como «Primera moto grande con el A2». Las 12 primeras son las mejores según un criterio que se indica, y detrás va el resto.
 - **Comparativa:** enfrenta hasta cuatro motos en una tabla con un resumen.
-- **Fichas:** reúnen los datos de cada generación, con la fuente de la que proceden.
+- **Estadísticas:** cómo han cambiado las motos desde 1990 y qué se puede esperar de cada tipo y de cada carnet.
+- **Fichas:** reúnen los datos de cada generación con sus fuentes y muestran en qué lugar quedan sus cifras entre las motos de su tipo.
 
 ## Requisitos e instalación
 
@@ -39,23 +42,25 @@ La web se abre en local con `npm run dev`. En el buscador se puede escribir, por
 
 A continuación se indican los comandos disponibles:
 
-| Comando             | Qué hace                                              |
-| ------------------- | ----------------------------------------------------- |
-| `npm run dev`       | Abre la web en local                                  |
-| `npm run build`     | Genera la web en `dist/`                              |
-| `npm run lint`      | Revisa formato y estilo (`npm run format` lo corrige) |
-| `npm run typecheck` | Comprueba los tipos                                   |
-| `npm test`          | Tests unitarios, con un 90 % de cobertura mínima      |
-| `npm run test:e2e`  | Compila y prueba la web en Chromium                   |
-| `npm run catalog`   | Actualiza el catálogo y las fotos                     |
-| `npm run notices`   | Regenera `THIRD-PARTY-NOTICES.md`                     |
+| Comando             | Qué hace                                                |
+| ------------------- | ------------------------------------------------------- |
+| `npm run dev`       | Abre la web en local                                    |
+| `npm run build`     | Genera la web en `dist/`                                |
+| `npm run lint`      | Revisa formato y estilo (`npm run format` lo corrige)   |
+| `npm run typecheck` | Comprueba los tipos                                     |
+| `npm test`          | Ejecuta los tests unitarios (cobertura mínima del 90 %) |
+| `npm run test:e2e`  | Compila y prueba la web en Chromium                     |
+| `npm run catalog`   | Actualiza el catálogo y las fotos                       |
+| `npm run notices`   | Regenera `THIRD-PARTY-NOTICES.md`                       |
 
 ## Documentación
 
 - [Actualizar el catálogo](docs/catalogo.md): datos, fotos y actualización mensual.
 - [Fuentes de los datos](docs/fuentes.md): qué aporta cada una y con qué licencia.
+- [Filtros y listas](docs/filtros-y-listas.md): cómo se añaden y qué significa cada parte de la dirección.
 - [Buscador](docs/buscador.md): qué hace cada fichero y dónde se añade vocabulario.
 - [Publicación](docs/publicacion.md): GitHub Pages, versiones y Cloudflare Workers.
+- [Decisiones automatizadas](docs/DECISIONES_AUTOMATIZADAS.md): qué se decidió durante el rediseño, por qué y qué alternativas hay.
 
 ## Ayuda
 
@@ -67,4 +72,4 @@ El proyecto no acepta contribuciones.
 
 ## Licencia
 
-Código cerrado: todos los derechos reservados. El código y el tipo de letra de terceros se recogen en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos y las fotos conservan la licencia de su fuente, como se explica en [Fuentes de los datos](docs/fuentes.md).
+El código es cerrado y todos los derechos están reservados. El código y el tipo de letra de terceros se recogen en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Los datos y las fotos conservan la licencia de su fuente, como se explica en [Fuentes de los datos](docs/fuentes.md).

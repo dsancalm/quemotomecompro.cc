@@ -1,0 +1,500 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { indexed } from '~/catalog';
+import { brandSlug, fullName } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import Credit from '~/components/Credit';
+import LineChart from '~/components/stats/LineChart.astro';
+import SpreadChart from '~/components/stats/SpreadChart.astro';
+import { type Filters, type RangeKey, rangeOf, select, writeFilters } from '~/explore/filters';
+import { sortBy } from '~/explore/ranking';
+import Base from '~/layouts/Base.astro';
+import { isTrike } from '~/search/licence';
+import { crossCount, medianByYear, splitByA2, spreadBy, topBrands } from '~/stats/stats';
+
+const base = import.meta.env.BASE_URL;
+const power = medianByYear(indexed, 'potencia');
+const weight = medianByYear(indexed, 'peso');
+const first = power[0];
+const last = power.at(-1);
+const gain = Math.round(((last?.value ?? 0) / (first?.value ?? 1) - 1) * 100);
+const lighter = (weight.at(-1)?.value ?? 0) - (weight[0]?.value ?? 0);
+/** Primer año en el que la moto central ya daba la potencia de la actual. */
+const caught = power.find(({ value }) => value >= (last?.value ?? 0));
+const split = splitByA2(indexed, caught?.year ?? 0, last?.year ?? 0);
+/** Motos vendidas en los dos últimos años de datos, que todavía se pueden comprar. */
+const lastYear = last?.year ?? 0;
+const TODAY: Filters = { anos: [lastYear - 1, undefined] };
+const TYPE_MEASURES: RangeKey[] = ['potencia', 'peso', 'asiento', 'consumo', 'precio'];
+const measures = TYPE_MEASURES.map((key) => {
+  // La tarifa de una moto de los noventa no dice cuánto cuesta una nueva.
+  const filters = key === 'precio' ? TODAY : {};
+  const { label, note } = rangeOf(key);
+  return {
+    key,
+    label,
+    note: note && `${note} Solo cuentan las motos a la venta en ${lastYear - 1} o ${lastYear}.`,
+    groups: [
+      { title: 'Por tipo', rows: spreadBy(indexed, 'tipo', key, filters) },
+      { title: 'Por carnet', rows: spreadBy(indexed, 'carnet', key, filters) },
+    ],
+  };
+});
+const WEIGHTS = [120, 160, 200, 240, 300];
+/** 48 CV es el tope del carnet A2. */
+const POWERS = [15, 49, 75, 100, 150];
+const crossed = crossCount(
+  indexed,
+  { key: 'peso', cuts: WEIGHTS },
+  { key: 'potencia', cuts: POWERS },
+);
+const bands = (cuts: number[], unit: string) =>
+  [undefined, ...cuts].map((from, index) => {
+    const to = cuts[index];
+    // En el móvil solo cabe el rótulo corto.
+    return from === undefined
+      ? { full: `Menos de ${to} ${unit}`, short: `<${to}` }
+      : to === undefined
+        ? { full: `${from} ${unit} o más`, short: `${from}+` }
+        : { full: `${from} a ${to - 1} ${unit}`, short: `${from}–${to - 1}` };
+  });
+const brands = topBrands(indexed, 12);
+const mostSold = brands[0]?.total ?? 1;
+const RECORDS: { key: RangeKey; title: string }[] = [
+  { key: 'potencia', title: 'La más potente' },
+  { key: 'velocidad', title: 'La más rápida' },
+  { key: 'peso', title: 'La más ligera' },
+  { key: 'consumo', title: 'La que menos gasta' },
+  { key: 'asiento', title: 'El asiento más bajo' },
+];
+/** Con menos matriculaciones cuesta encontrar una a la venta. */
+const MIN_REGISTRATIONS = 100;
+// Una moto con más de dos ruedas no compite en asiento bajo con las que hay que sujetar con los pies.
+const sold = select(indexed, TODAY).bikes.filter(
+  (bike) => (bike.registrations ?? 0) >= MIN_REGISTRATIONS && !isTrike(bike),
+);
+const records = RECORDS.map((record) => {
+  const { of, unit } = rangeOf(record.key);
+  const [bike, ...others] = sortBy(sold, record.key) as [IndexedBike];
+  const ties = others.filter((other) => of(other) === of(bike)).length;
+  return { ...record, bike, ties, value: formatNumber(of(bike) ?? 0), unit };
+});
+---
+
+<Base
+  title="Estadísticas de motos: potencia, peso y consumo"
+  description="Cómo han cambiado las motos desde 1990, cuánto pesa y gasta cada tipo, qué marcas se matriculan más y cuáles tienen los récords."
+>
+  <header class="page-head wrap">
+    <h1>Las motos en cifras</h1>
+    <p>Calculado con las {formatNumber(indexed.length)} fichas del catálogo. Cada versión cuenta una vez, se haya vendido mucho o poco.</p>
+  </header>
+
+  <section class="wrap chapter">
+    <h2>{split ? 'Hay más motos de A2, y las demás son más potentes' : caught === last ? `La moto de hoy es la más potente desde ${first?.year}` : `La moto de ${caught?.year} ya tenía la potencia de la de hoy`}</h2>
+    {
+      split && (
+        <ul class="two split">
+          <li><b>{split.now.small} %</b> de las motos de más de 125 cc a la venta en {last?.year} tiene 48 CV o menos, el tope del A2. En {caught?.year} era el {split.before.small} %.</li>
+          <li><b>{split.now.others} CV</b> tiene la moto que queda justo en el medio entre las demás. En {caught?.year} tenía {split.before.others} CV.</li>
+        </ul>
+      )
+    }
+    <p class="intro">
+      Las gráficas siguen a la moto que queda justo en el medio entre todas las de más de 125 cc a la venta cada año. La de {last?.year} tiene {gain > 0 ? `un ${gain} % más de potencia` : 'la misma potencia o menos'} que la de {first?.year} y pesa {Math.abs(lighter) < 5 ? 'prácticamente lo mismo' : `${formatNumber(Math.abs(lighter))} kg ${lighter < 0 ? 'menos' : 'más'}`}.{split && ` La de ${caught?.year} ya tenía esa potencia, porque entonces había menos motos de A2.`}
+    </p>
+    <div class="two">
+      <LineChart points={power} title="Potencia" unit="CV" min={40} max={100} every={20} />
+      <LineChart points={weight} title="Peso" unit="kg" min={180} max={240} every={20} />
+    </div>
+  </section>
+
+  <section class="wrap chapter">
+    <h2>Qué puedes esperar según el tipo y el carnet</h2>
+    <p class="intro">La barra abarca ocho de cada diez motos de cada grupo. La marca oscura señala la moto que queda justo en el medio.</p>
+    <div class="tabs">
+      <fieldset>
+        <legend class="sr-only">Dato</legend>
+        {
+          measures.map(({ key, label }, index) => (
+            <label><input type="radio" name="measure" value={key} checked={!index} /><span>{label}</span></label>
+          ))
+        }
+      </fieldset>
+      {
+        measures.map(({ key, groups, note }) => (
+          <div class={`tab tab-${key}`}>
+            <SpreadChart name={key} {groups} />
+            {note && <p class="note">{note}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap chapter">
+    <h2>Elige por peso y potencia</h2>
+    <p class="intro">Cada casilla indica cuántas motos hay con ese peso y esa potencia. Púlsala para verlas.</p>
+    <table class="heat">
+      <thead>
+        <tr>
+          <td><span class="sm:hidden" aria-hidden="true">kg / CV</span></td>
+          {bands(POWERS, 'CV').map(({ full, short }) => <th scope="col"><span class="max-sm:sr-only">{full}</span><span class="sm:hidden" aria-hidden="true">{short}</span></th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          crossed.map((line, index) => (
+            <tr>
+              <th scope="row"><span class="max-sm:sr-only">{bands(WEIGHTS, 'kg')[index]?.full}</span><span class="sm:hidden" aria-hidden="true">{bands(WEIGHTS, 'kg')[index]?.short}</span></th>
+              {line.map(({ count, level, search }) => (
+                <td>{count ? <a href={`${base}catalogo/${search}`} data-level={level}>{formatNumber(count)}</a> : <span>0</span>}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter on-night brands">
+    <div class="wrap">
+      <h2>{brands[0]?.brand}, la marca más matriculada</h2>
+      <p class="intro">Matriculaciones de los modelos del catálogo, en España desde diciembre de 2014 y en Países Bajos desde 1990.</p>
+      <ol>
+        {
+          brands.map(({ brand, total }) => (
+            <li>
+              <a href={`${base}marcas/${brandSlug(brand)}/`}>
+                <span>{brand}</span>
+                <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d={`M0 0H${((total / mostSold) * 100).toFixed(2)}V10H0z`} /></svg>
+                <b>{formatNumber(total)}</b>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap chapter">
+    <h2>Los récords de las motos que se venden hoy</h2>
+    <p class="intro">Entre las motos a la venta en {lastYear - 1} o {lastYear} con {MIN_REGISTRATIONS} matriculaciones o más, sin contar las que tienen más de dos ruedas.</p>
+    <ul class="cards records">
+      {
+        records.map(({ title, bike, ties, value, unit, key }) => (
+          <li class="card">
+            <BikeShot {bike} baseUrl={base} />
+            <p class="figure"><b>{value}</b> {unit}</p>
+            <h3><a href={`${base}motos/${bike.id}/`}><span>{title}</span> {fullName(bike)}</a></h3>
+            <Credit {bike} />
+            {ties > 0 && <p class="years">Empata con {ties === 1 ? 'otra' : `otras ${ties}`}</p>}
+            <a href={`${base}catalogo/?${writeFilters(TODAY)}&orden=${key}`} class="go">Ver por {key} <ArrowRight size={18} aria-hidden="true" /></a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .chapter {
+    margin-top: var(--section);
+
+    > h2,
+    .wrap > h2 {
+      max-width: 48rem;
+    }
+  }
+
+  .page-head + .chapter {
+    margin-top: 0;
+    padding-top: 1.5rem;
+  }
+
+  .chapter.on-night {
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .intro {
+    max-width: 44rem;
+    margin-block: 0.75rem 2rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .on-night .intro {
+    color: var(--color-night-muted);
+  }
+
+  .two {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 4rem);
+
+    @media (min-width: 56rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .split {
+    margin-block: 1.5rem 2rem;
+
+    li {
+      max-width: 30rem;
+    }
+
+    b {
+      display: block;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-stretch: 112%;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+  }
+
+  .tabs {
+    fieldset {
+      display: flex;
+      min-width: 0;
+      margin-bottom: 0.75rem;
+
+      /* Una sola fila que llega al borde de la pantalla. La pestaña cortada indica que sigue. */
+      @media (max-width: 47.99rem) {
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        overflow-x: auto;
+      }
+    }
+
+    label {
+      position: relative;
+      flex: none;
+      cursor: pointer;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    label > span {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding-inline: 1rem;
+      border-bottom: 3px solid var(--color-border);
+      transition:
+        border-color 0.25s,
+        color 0.2s,
+        scale 0.35s var(--ease-spring);
+    }
+
+    label:active > span {
+      scale: 0.96;
+    }
+
+    :checked + span {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    :focus-visible + span {
+      outline: 3px solid var(--color-ring);
+      outline-offset: -3px;
+    }
+
+    @media (hover: hover) {
+      label:hover > span {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  .tab {
+    display: none;
+  }
+
+  .tabs:has([value="potencia"]:checked) .tab-potencia,
+  .tabs:has([value="peso"]:checked) .tab-peso,
+  .tabs:has([value="asiento"]:checked) .tab-asiento,
+  .tabs:has([value="consumo"]:checked) .tab-consumo,
+  .tabs:has([value="precio"]:checked) .tab-precio {
+    display: block;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .heat {
+    position: relative;
+    /* Las casillas llegan hasta los márgenes de la página. */
+    width: calc(100% + 4px);
+    margin-inline: -2px;
+    border-collapse: separate;
+    border-spacing: 2px;
+    table-layout: fixed;
+
+    :is(thead td, th) {
+      padding-block: 0.5rem;
+      color: var(--color-muted-foreground);
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    thead th {
+      text-align: center;
+      vertical-align: bottom;
+    }
+
+    tr > :first-child {
+      width: 9rem;
+    }
+
+    @media (max-width: 39.99rem) {
+      :is(thead td, th) {
+        font-size: 0.75rem;
+      }
+
+      tr > :first-child {
+        width: 3.75rem;
+      }
+    }
+
+    tbody td {
+      padding: 0;
+    }
+
+    tbody td > :is(a, span) {
+      display: grid;
+      place-items: center;
+      min-height: 3.5rem;
+      font-weight: 700;
+    }
+
+    tbody td > span {
+      color: var(--color-muted-foreground);
+      font-weight: 400;
+    }
+
+    a {
+      transition: scale 0.3s var(--ease-spring);
+
+      @media (hover: hover) {
+        &:hover {
+          position: relative;
+          scale: 1.06;
+          outline: 2px solid var(--color-foreground);
+        }
+      }
+
+      &:active {
+        scale: 0.97;
+      }
+    }
+
+    [data-level="1"] {
+      background: #e3ebfc;
+    }
+    [data-level="2"] {
+      background: #bccffa;
+    }
+    [data-level="3"] {
+      background: #8fb0f5;
+    }
+    [data-level="4"] {
+      background: #2f6be6;
+      color: #ffffff;
+    }
+    [data-level="5"] {
+      background: var(--color-primary-strong);
+      color: #ffffff;
+    }
+  }
+
+  .brands {
+    a {
+      display: grid;
+      grid-template-columns: 9.5rem minmax(0, 1fr) 5rem;
+      gap: 1rem;
+      align-items: center;
+      min-height: 2.75rem;
+
+      @media (hover: hover) {
+        &:hover path {
+          fill: #ffffff;
+        }
+      }
+
+      @media (max-width: 40rem) {
+        grid-template-columns: 7.5rem minmax(0, 1fr) 4.25rem;
+        gap: 0.625rem;
+      }
+    }
+
+    b {
+      text-align: right;
+    }
+
+    svg {
+      width: 100%;
+      height: 0.875rem;
+    }
+
+    path {
+      fill: var(--color-ring);
+      transition: fill 0.2s;
+    }
+  }
+
+  /* Cinco en una fila; dos arriba y tres debajo; o una arriba y las demás de dos en dos. */
+  .records {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    @media (max-width: 63.99rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+
+      > li {
+        grid-column: span 2;
+      }
+
+      > :nth-child(-n + 2) {
+        grid-column: span 3;
+      }
+    }
+
+    .go {
+      margin-top: auto;
+    }
+
+    @media (max-width: 40rem) {
+      > li {
+        grid-column: span 3;
+      }
+
+      > :first-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .figure {
+      margin-top: 0.75rem;
+
+      b {
+        font-size: 1.75rem;
+        font-stretch: 112%;
+        letter-spacing: -0.02em;
+      }
+
+      + h3 {
+        margin-top: 0;
+      }
+    }
+  }
+</style>

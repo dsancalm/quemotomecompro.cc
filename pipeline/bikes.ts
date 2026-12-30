@@ -7,7 +7,12 @@ import {
   dataFor,
   indexArticles,
 } from './articles.ts';
-import { type Generation, sameEngine, toGenerations } from './generations.ts';
+import {
+  type Generation,
+  RESTYLED,
+  sameEngine,
+  toGenerations,
+} from './generations.ts';
 import {
   groupModels,
   isNominal,
@@ -143,7 +148,12 @@ function agreed(descriptions: Specs[]): Specs {
 function fromRegistries(model: Model, index: ArticleIndex): Bike[] {
   const minimum = model.known ? MIN_UNITS.known : MIN_UNITS.unknown;
   const articles = articlesFor(index, model);
-  return withoutOddities(model.name, toGenerations(model.rows, model.category))
+  const generations = toGenerations(
+    model.rows,
+    model.category,
+    RESTYLED[`${model.brand} ${model.name}`],
+  );
+  return withoutOddities(model.name, generations)
     .filter(({ units }) => units >= minimum)
     .map(({ yearFrom, yearTo, units, electric, measures }) => {
       const matching = dataFor({ yearFrom, yearTo, specs: measures }, articles);

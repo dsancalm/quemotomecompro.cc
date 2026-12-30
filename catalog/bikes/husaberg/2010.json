@@ -12,8 +12,7 @@
    "cylinders": 1,
    "weightKg": 115,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 110,
-   "priceEur": 10522
+   "topSpeedKmh": 110
   },
   "registrations": 17,
   "sources": [
@@ -36,8 +35,7 @@
    "displacementCc": 510,
    "cylinders": 1,
    "weightKg": 120,
-   "wheelbaseMm": 1500,
-   "priceEur": 10817
+   "wheelbaseMm": 1500
   },
   "registrations": 22,
   "sources": [
@@ -66,8 +64,7 @@
    "cylinders": 1,
    "weightKg": 107,
    "wheelbaseMm": 1480,
-   "topSpeedKmh": 80,
-   "priceEur": 7949
+   "topSpeedKmh": 80
   },
   "registrations": 3,
   "sources": [
@@ -91,8 +88,7 @@
    "cylinders": 1,
    "weightKg": 99,
    "wheelbaseMm": 1500,
-   "topSpeedKmh": 80,
-   "priceEur": 8555
+   "topSpeedKmh": 80
   },
   "registrations": 9,
   "sources": [
@@ -152,7 +148,7 @@
    "weightKg": 107,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 95,
-   "priceEur": 9660
+   "priceEur": 9800
   },
   "registrations": 49,
   "sources": [

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IndexedBike } from '~/catalog/schema';
+import { THIS_YEAR } from './bikes';
 import { testBikes } from './testBikes';
 import { compare, like, matching, modelsFor, recommend } from './testSearch';
 
@@ -74,6 +75,68 @@ describe('recomendar', () => {
     expect(recommend(query).candidates[0]?.bike.model).toBe(model);
   });
 
+  // Solo una de cada siete fichas incluye el depósito. Si ese dato puntuara, la primera sería una
+  // custom de 125.
+  it('para viajar cuenta la potencia, no que la ficha diga el depósito', () => {
+    const catalog = [
+      like('QJMotor', 'SRV 125', {
+        category: 'custom',
+        specs: { powerKw: 11, tankL: 16 },
+      }),
+      like('Honda', 'CMX1100 Rebel', {
+        category: 'custom',
+        specs: { powerKw: 64 },
+      }),
+    ];
+    expect(modelsFor('custom para viajar', catalog)[0]).toBe('CMX1100 Rebel');
+  });
+
+  it('para carretera, la más ligera no es una 125, pero para pasear sí vale', () => {
+    const catalog = [
+      like('Honda', 'MSX125 Grom', {
+        category: 'naked',
+        specs: { powerKw: 7, weightKg: 104 },
+      }),
+      like('Yamaha', 'MT-07', {
+        category: 'naked',
+        specs: { powerKw: 54, weightKg: 183 },
+      }),
+    ];
+    expect(modelsFor('que pese poco y para carretera', catalog)[0]).toBe(
+      'MT-07',
+    );
+    expect(modelsFor('que pese poco y para pasear', catalog)[0]).toBe(
+      'MSX125 Grom',
+    );
+  });
+
+  describe('con el A2', () => {
+    const specs = { displacementCc: 500, powerKw: 35, weightKg: 200 };
+    const catalog = [
+      like('Yamaha', 'TMAX 560', {
+        category: 'scooter',
+        registrations: 9000,
+        specs,
+      }),
+      like('Honda', 'CB500F', {
+        category: 'naked',
+        registrations: 8000,
+        specs,
+      }),
+    ];
+
+    it('un scooter no va el primero si no se pide', () => {
+      expect(modelsFor('moto a2', catalog)[0]).toBe('CB500F');
+    });
+
+    it.each(['scooter a2', 'naked o scooter a2', 'automatica a2'])(
+      '«%s» no lo retrasa',
+      (query) => {
+        expect(modelsFor(query, catalog)[0]).toBe('TMAX 560');
+      },
+    );
+  });
+
   it('entiende la refrigeración', () => {
     const catalog = (['air', 'liquid'] as const).map((cooling) =>
       like('Honda', cooling, { specs: { cooling } }),
@@ -85,8 +148,11 @@ describe('recomendar', () => {
 
   it('«la más potente» ordena por la cifra, no por popularidad', () => {
     const { candidates } = recommend('cual es la naked mas potente');
-    const powers = candidates.flatMap(({ bike }) => bike.specs.powerKw ?? []);
-    expect(powers).toEqual([...powers].sort((a, b) => b - a));
+    // Las demás generaciones de cada modelo van detrás.
+    const models = new Set(candidates.map(({ bike }) => bike.model)).size;
+    const first = candidates.slice(0, models).map(({ bike }) => bike.specs);
+    const figures = first.flatMap(({ powerKw }) => powerKw ?? []);
+    expect(figures).toEqual(figures.toSorted((a, b) => b - a));
     expect(recommend('la moto mas ligera').candidates[0]?.bike.model).toBe(
       'Primavera 50',
     );
@@ -234,6 +300,46 @@ describe('recomendar', () => {
       { bike: { model: 'SR 50' }, misses: [] },
       { bike: { model: 'Senda' }, misses: [expect.stringMatching('Carnet')] },
     ]);
+  });
+
+  // «Carnet A1» a secas hace pensar a quien solo tiene el B que no puede llevarla.
+  it('con el carnet de coche dice que también vale el B y desde cuándo', () => {
+    const { candidates, summary } = recommend('scooter para carnet de coche');
+    expect(candidates[0]?.facts).toContain('carnet A1 o B');
+    expect(summary).toContain('Con el B hacen falta tres años de carnet.');
+  });
+
+  it('con el carnet de coche de hace un año dice que todavía no', () => {
+    const { criteria, candidates, summary } = recommend(
+      'scooter 125 para carnet de coche desde hace un año',
+    );
+    expect(criteria).toContain(
+      'Carnet de coche con menos de 3 años: solo ciclomotores y triciclos',
+    );
+    expect(summary[0]).toBe(
+      'Con el B desde hace menos de tres años todavía no puedes llevar una moto de 125, solo ciclomotores y vehículos homologados como triciclo. Hasta los 21 años, el triciclo no puede pasar de 15 kW.',
+    );
+    // A quien aún no puede usar el B no se le dice que le vale.
+    expect(candidates.flatMap(({ facts }) => facts)).not.toContain(
+      'carnet A1 o B',
+    );
+  });
+
+  // El B permite llevar triciclos desde el primer día (artículo 4.2 del Reglamento General de
+  // Conductores), pero el catálogo no guarda si la moto está homologada como tal.
+  it('con el B de hace un año, una de tres ruedas ni se descarta ni se da por buena', () => {
+    const trike = like('Piaggio', 'MP3 300', {
+      id: 'piaggio-mp3-300-2019',
+      category: 'scooter',
+    });
+    const big = like('Honda', 'SH300', { category: 'scooter' });
+    const { total, candidates } = recommend(
+      'scooter, saque el carnet de coche hace un año',
+      [big, trike],
+    );
+    expect(total).toBe(0);
+    expect(candidates[0]?.bike.model).toBe('MP3 300');
+    expect(candidates[0]?.misses[0]).toMatch(/^Sin dato: Carnet de coche/);
   });
 
   it('entre barata y potente, una ficha sin el dato no gana a una que cumple a medias', () => {
@@ -456,9 +562,7 @@ describe('recomendar', () => {
   it('no ofrece otro tipo de moto en lugar del pedido', () => {
     expect(recommend('moto de trial')).toMatchObject({
       candidates: [],
-      summary: [
-        'Ninguna moto del catálogo cumple estos criterios: Tipo: trial.',
-      ],
+      summary: ['Ninguna moto del catálogo cumple «Tipo: trial».'],
     });
   });
 
@@ -503,6 +607,25 @@ describe('recomendar', () => {
     );
   });
 
+  // Una Skyteam de 2007 costaba 896 €, pero esa tarifa no indica cuánto cuesta ahora.
+  it('la más barata es una que sigue a la venta', () => {
+    const old = like('Skyteam', 'Skymini', {
+      specs: { priceEur: 896 },
+      yearFrom: 2007,
+      yearTo: THIS_YEAR - 2,
+    });
+    const current = like('Honda', 'Vision 110', {
+      specs: { priceEur: 2499 },
+      yearTo: THIS_YEAR,
+    });
+    const found = recommend('la moto más barata', [old, current]);
+    expect(found.candidates[0]?.bike.model).toBe('Vision 110');
+    expect(found.summary.join(' ')).toContain('siguen a la venta');
+    expect(recommend('la moto más barata', [old]).summary.join(' ')).toContain(
+      'no se puede decidir',
+    );
+  });
+
   it('no repite el mismo dato que falta', () => {
     const [candidate] = recommend('para principiante de 1,60', [
       like('Bajaj', 'Pulsar N250', {
@@ -528,7 +651,7 @@ describe('recomendar', () => {
       const { candidates, summary } = recommend(query, catalog);
       expect(candidates[0]?.bike.model).toBe(model);
       expect(summary.join(' ')).toContain(
-        `en 3 de 3 (se estima por ${basis}). En esos casos, el orden es orientativo`,
+        `en 4 de 4 (se estima por ${basis}). En esos casos, el orden es orientativo`,
       );
       expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
     },
@@ -547,6 +670,9 @@ describe('recomendar', () => {
     expect(recommend('naked con abs').summary.join(' ')).toContain(
       'El catálogo no permite valorar el ABS, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
     );
+    const charging = recommend('naked que cargue muy rápido');
+    expect(charging.summary.join(' ')).toContain('valorar el tiempo de carga');
+    expect(charging.criteria).not.toContain('Potente');
     // La frase debe ser correcta también con un dato en plural o en femenino.
     expect(recommend('custom que no vibre').summary.join(' ')).toContain(
       'El catálogo no permite valorar las vibraciones, por lo que la respuesta no tiene en cuenta esa parte de la búsqueda.',
@@ -575,15 +701,22 @@ describe('recomendar', () => {
 
   it('no falla con un catálogo vacío', () => {
     expect(recommend('naked', []).summary).toEqual([
-      'Ninguna moto del catálogo cumple estos criterios: Tipo: naked.',
+      'Ninguna moto del catálogo cumple «Tipo: naked».',
     ]);
   });
 
-  it('muestra una sola generación de cada modelo', () => {
-    const models = recommend('naked de 900 cc').candidates.map(
-      ({ bike }) => bike.model,
+  // Sin las demás generaciones, el buscador escondería motos que los filtros sí encuentran.
+  it('primero va una generación de cada modelo, y detrás las demás que cumplen', () => {
+    const { candidates, summary } = recommend('naked');
+    const models = candidates.map(({ bike }) => bike.model);
+    const isRepeated = models.map(
+      (model, index) => models.indexOf(model) < index,
     );
-    expect(models.filter((model) => model === 'Z900')).toHaveLength(1);
+    expect(models.filter((model) => model === 'Z900')).toHaveLength(2);
+    expect(isRepeated.lastIndexOf(false)).toBeLessThan(
+      isRepeated.indexOf(true),
+    );
+    expect(summary.join(' ').match(/Z900/g)?.length ?? 0).toBeLessThan(2);
   });
 
   it('una moto difícil de encontrar no va por delante aunque encaje algo mejor', () => {
@@ -657,6 +790,38 @@ describe('recomendar', () => {
     );
   });
 
+  // Si solo falta la potencia, la moto podría cumplir el requisito.
+  it('si a las que podrían cumplir les falta un dato, no dice que ninguna cumple', () => {
+    const volta = like('Volta', 'BCN', { fuel: 'electric', specs: {} });
+    const said = (query: string, catalog?: IndexedBike[]) =>
+      recommend(query, catalog).summary.join(' ');
+    expect(said('electrica a2', [volta])).toContain(
+      'No se puede saber si alguna moto cumple todo lo que pides. En 1 falta algún dato. Estas son las que más se acercan.',
+    );
+    expect(said('naked de mas de 900 cv')).toContain(
+      'Con los datos disponibles, ninguna moto cumple todo lo que pides.',
+    );
+  });
+
+  // El total cuenta las generaciones. Si estos avisos contaran modelos, las cifras no cuadrarían ni entre
+  // ellas ni con las de los filtros.
+  it('las que no tienen el dato se cuentan igual que las que cumplen', () => {
+    const [z900] = testBikes as [IndexedBike];
+    const without = { displacementCc: 948 };
+    const catalog = [
+      z900,
+      { ...z900, id: 'z900-b', yearFrom: 2012 },
+      { ...z900, id: 'z1-a', model: 'Z1', specs: without },
+      { ...z900, id: 'z1-b', model: 'Z1', yearFrom: 2012, specs: without },
+    ];
+    expect(recommend('menos de 230 kg', catalog).summary.join(' ')).toContain(
+      'En 2 más no se puede comprobar porque falta algún dato.',
+    );
+    expect(recommend('la de más par', catalog).summary.join(' ')).toContain(
+      'que falta en 2 de 4.',
+    );
+  });
+
   it('un superlativo avisa de las que no tienen el dato', () => {
     const [z900] = testBikes as [IndexedBike];
     const { summary } = recommend('la de más par', [
@@ -667,6 +832,53 @@ describe('recomendar', () => {
       '«La de más par» se decide entre las motos que tienen el dato, que falta en 1 de 2.',
     );
   });
+
+  // De otra forma saldrían antes las caras que se siguen vendiendo.
+  it('la más barata de una época puede haberse dejado de vender', () => {
+    const years = { yearFrom: 2009, category: 'naked' } as const;
+    const catalog = [
+      like('Honda', 'Cara', {
+        ...years,
+        yearTo: 2026,
+        specs: { priceEur: 14_000 },
+      }),
+      like('Honda', 'Barata', {
+        ...years,
+        yearTo: 2012,
+        specs: { priceEur: 900 },
+      }),
+    ];
+    expect(modelsFor('la mas barata de 2010', catalog)[0]).toBe('Barata');
+    expect(modelsFor('la mas barata', catalog)[0]).toBe('Cara');
+  });
+
+  it('cuenta los datos que faltan en las motos que se ven, con todas sus generaciones', () => {
+    const touring = { category: 'touring' } as const;
+    const catalog = [
+      like('Honda', 'Uno', { ...touring, specs: { consumptionL100Km: 5 } }),
+      like('Honda', 'Uno', {
+        ...touring,
+        yearFrom: 2001,
+        yearTo: 2005,
+        specs: {},
+      }),
+      like('Honda', 'Dos', {
+        ...touring,
+        yearFrom: 2001,
+        yearTo: 2005,
+        specs: {},
+      }),
+    ];
+    const { candidates, summary } = recommend(
+      'touring que gaste poco',
+      catalog,
+    );
+    expect(candidates).toHaveLength(3);
+    expect(summary.join(' ')).toMatch(/«Consumo bajo» en 2 de 3\b/);
+    // La otra generación de la primera no se cita como si fuera otra moto.
+    expect(summary.join(' ')).toContain('Después, la Honda Dos.');
+  });
+
   it('la más vendida cuenta todas las generaciones, como en la portada', () => {
     const catalog = [
       like('Yamaha', 'NMAX 125', { yearTo: 2026, registrations: 30_000 }),
@@ -678,7 +890,7 @@ describe('recomendar', () => {
       'cual es mas vendida la nmax o la pcx',
       catalog,
     );
-    expect(summary[1]).toMatch(/encaja mejor la Honda PCX125/);
+    expect(summary[0]).toMatch(/encaja mejor la Honda PCX125/);
   });
 
   it('de un modelo, la generación más vendida', () => {
@@ -706,7 +918,7 @@ describe('recomendar', () => {
     ];
     expect(
       compare('yamaha r1 1998 vs yamaha r1 2015 cual es mas vendida', catalog)
-        .summary[1],
+        .summary[0],
     ).toMatch(/encaja mejor la Yamaha YZF-R1 de 2015/);
   });
 
@@ -755,6 +967,47 @@ describe('recomendar', () => {
     expect(
       recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
     ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
+  });
+
+  // Son dudas de quien compra su primera moto. Si no hay dato, se dice en vez de «no se ha
+  // entendido».
+  it.each([
+    ['scooter con hueco para el casco', 'el hueco para el casco'],
+    ['scooter que quepa el casco', 'el hueco para el casco'],
+    ['scooter de rueda alta', 'el tamaño de las ruedas'],
+    ['scooter, la guardo en la calle', 'dónde la guardas'],
+    ['scooter que duerme en la calle', 'dónde la guardas'],
+    ['scooter 125 calidad precio', 'la relación calidad-precio'],
+    ['scooter chula', 'la estética'],
+    ['scooter con etiqueta eco', 'la etiqueta ambiental'],
+    ['moto segura para novato', 'la seguridad'],
+    ['scooter que haga poco ruido', 'el sonido'],
+    ['naked que sirva para todo', 'si una moto sirve para todo'],
+    ['naked polivalente', 'si una moto sirve para todo'],
+    ['naked que valga pa to', 'si una moto sirve para todo'],
+  ])('en «%s» avisa de que no tiene el dato', (query, name) => {
+    const { summary } = recommend(query);
+    expect(summary.join(' ')).toContain(
+      `El catálogo no permite valorar ${name},`,
+    );
+    expect(summary.join(' ')).not.toContain('No se ha entendido');
+  });
+
+  it('entiende las abreviaturas de WhatsApp', () => {
+    const { criteria, summary } = recommend(
+      'ns q moto pillar, bsco una de 4000 euros',
+      [like('Bajaj', 'Pulsar NS200', { specs: { priceEur: 3500 } })],
+    );
+    // «ns» es «no sé» y no la Pulsar NS.
+    expect(criteria.join()).not.toContain('Modelo');
+    expect(summary.join(' ')).not.toContain('No se ha entendido');
+  });
+
+  it.each([
+    'no entiendo de motos, busco una scooter',
+    'scooter que coja autovia sin ir ahogada',
+  ])('en «%s» el «no» no descarta nada y no avisa', (query) => {
+    expect(recommend(query).summary.join(' ')).not.toContain('incluye un «no»');
   });
 
   it.each([

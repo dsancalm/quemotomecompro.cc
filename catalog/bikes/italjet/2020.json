@@ -54,8 +54,7 @@
    "wheelbaseMm": 1350,
    "co2GKm": 72,
    "consumptionL100Km": 3.1,
-   "topSpeedKmh": 108,
-   "priceEur": 6250
+   "topSpeedKmh": 108
   },
   "registrations": 183,
   "sources": [

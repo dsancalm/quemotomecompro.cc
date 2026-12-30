@@ -434,7 +434,7 @@
    "co2GKm": 140,
    "consumptionL100Km": 6.1,
    "topSpeedKmh": 245,
-   "priceEur": 19998
+   "priceEur": 21998
   },
   "registrations": 3528,
   "photo": {
@@ -494,14 +494,14 @@
    "weightKg": 220,
    "wheelbaseMm": 1460,
    "topSpeedKmh": 252,
-   "priceEur": 11499
+   "priceEur": 13499
   },
   "registrations": 2015,
   "photo": {
    "file": "yamaha-fz1.webp",
-   "author": "Glen MacLarty",
-   "license": "CC-BY-2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2007_Yamaha_FZ1_blue.jpg"
+   "author": "This photo was taken by Arkadiusz Zarzecki Autorem zdjęcia jest Arkadiusz Zarzecki",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_FZ1.jpg"
   },
   "sources": [
    {
@@ -581,7 +581,7 @@
    "wheelbaseMm": 1440,
    "tankL": 19.4,
    "topSpeedKmh": 220,
-   "priceEur": 7937
+   "priceEur": 8998
   },
   "registrations": 4325,
   "photo": {
@@ -1050,7 +1050,7 @@
    "wheelbaseMm": 1530,
    "tankL": 15,
    "topSpeedKmh": 210,
-   "priceEur": 15861
+   "priceEur": 15999
   },
   "registrations": 431,
   "photo": {
@@ -1155,7 +1155,7 @@
    "wheelbaseMm": 1420,
    "tankL": 15,
    "topSpeedKmh": 160,
-   "priceEur": 6498
+   "priceEur": 7999
   },
   "registrations": 650,
   "photo": {
@@ -1344,7 +1344,7 @@
    "wheelbaseMm": 1490,
    "tankL": 20,
    "topSpeedKmh": 210,
-   "priceEur": 10998
+   "priceEur": 9498
   },
   "registrations": 606,
   "photo": {
@@ -1899,7 +1899,7 @@
    "seatHeightMm": 990,
    "wheelbaseMm": 1490,
    "topSpeedKmh": 140,
-   "priceEur": 9999
+   "priceEur": 10498
   },
   "registrations": 734,
   "photo": {
@@ -2012,8 +2012,8 @@
    "wheelbaseMm": 1440,
    "co2GKm": 119,
    "consumptionL100Km": 5.2,
-   "topSpeedKmh": 205,
-   "priceEur": 8198
+   "topSpeedKmh": 200,
+   "priceEur": 8499
   },
   "registrations": 1995,
   "photo": {
@@ -2144,7 +2144,7 @@
    "co2GKm": 158,
    "consumptionL100Km": 6.9,
    "topSpeedKmh": 213,
-   "priceEur": 10999
+   "priceEur": 11699
   },
   "registrations": 474,
   "photo": {
@@ -2192,7 +2192,7 @@
    "seatHeightMm": 792,
    "wheelbaseMm": 1525,
    "topSpeedKmh": 125,
-   "priceEur": 5398
+   "priceEur": 5498
   },
   "registrations": 3621,
   "sources": [
@@ -2322,7 +2322,8 @@
    "powerKw": 35.3,
    "weightKg": 189,
    "wheelbaseMm": 1490,
-   "topSpeedKmh": 160
+   "topSpeedKmh": 160,
+   "priceEur": 7798
   },
   "registrations": 1315,
   "photo": {
@@ -2449,7 +2450,7 @@
    "wheelbaseMm": 1500,
    "tankL": 23,
    "topSpeedKmh": 160,
-   "priceEur": 8499
+   "priceEur": 8999
   },
   "registrations": 896,
   "photo": {
@@ -2682,7 +2683,7 @@
    "wheelbaseMm": 1720,
    "tankL": 17,
    "topSpeedKmh": 190,
-   "priceEur": 16852
+   "priceEur": 18499
   },
   "registrations": 305,
   "sources": [
@@ -2792,7 +2793,7 @@
    "seatHeightMm": 673,
    "wheelbaseMm": 1690,
    "topSpeedKmh": 155,
-   "priceEur": 9498
+   "priceEur": 9298
   },
   "registrations": 228,
   "sources": [
@@ -3082,7 +3083,6 @@
    "powerKw": 112,
    "weightKg": 203,
    "dryWeightKg": 179,
-   "seatHeightMm": 856,
    "wheelbaseMm": 1400,
    "tankL": 17,
    "topSpeedKmh": 271,
@@ -3180,7 +3180,8 @@
    "weightKg": 206,
    "seatHeightMm": 835,
    "wheelbaseMm": 1420,
-   "topSpeedKmh": 285
+   "topSpeedKmh": 285,
+   "priceEur": 18499
   },
   "registrations": 1129,
   "photo": {
@@ -3240,7 +3241,7 @@
    "co2GKm": 49,
    "consumptionL100Km": 2.1,
    "topSpeedKmh": 120,
-   "priceEur": 4799
+   "priceEur": 5898
   },
   "registrations": 1201,
   "photo": {
@@ -3323,7 +3324,8 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1380,
    "tankL": 17,
-   "topSpeedKmh": 260
+   "topSpeedKmh": 260,
+   "priceEur": 9859
   },
   "registrations": 1260,
   "photo": {
@@ -3384,8 +3386,8 @@
    "seatHeightMm": 850,
    "wheelbaseMm": 1380,
    "tankL": 17.5,
-   "topSpeedKmh": 270,
-   "priceEur": 12998
+   "topSpeedKmh": 264,
+   "priceEur": 13698
   },
   "registrations": 1621,
   "photo": {

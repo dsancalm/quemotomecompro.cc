@@ -40,7 +40,7 @@ const SOURCES = [
 ];
 ---
 
-<section class="sources" id="datos">
+<section class="sources wrap" id="datos">
   <div>
     <h2>De dónde salen los datos</h2>
     <p>
@@ -67,7 +67,7 @@ const SOURCES = [
     display: grid;
     grid-template-columns: 1fr 1.25fr;
     gap: 1.5rem clamp(2rem, 5vw, 5.5rem);
-    padding-inline: var(--gutter);
+    padding-top: var(--section);
   }
 
   p {
@@ -104,7 +104,6 @@ const SOURCES = [
   @media (max-width: 48rem) {
     dl div {
       grid-template-columns: 6.5rem 1fr;
-      align-items: start;
     }
   }
 

@@ -1,0 +1,150 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import { type RangeKey, rangeOf } from '~/explore/filters';
+import type { Spread } from '~/stats/stats';
+
+interface Props {
+  name: RangeKey;
+  /** Los grupos comparten la escala, para poder compararlos entre sí. */
+  groups: { title: string; rows: Spread[] }[];
+}
+
+const { name, groups } = Astro.props;
+// El dato se lee en la posición, por lo que la escala puede no empezar en cero. Desde cero, todos los
+// asientos parecerían iguales.
+const { unit, min } = rangeOf(name);
+const highest = Math.max(...groups.flatMap(({ rows }) => rows.map(({ high }) => high)));
+const x = (value: number) => Number((((value - min) / (highest - min)) * 100).toFixed(2));
+---
+
+{
+  groups.map(({ title, rows }) => (
+    <div class="head">
+      <h3>{title}</h3>
+      <p class="scale" aria-hidden="true"><span>{formatNumber(min)} {unit}</span> <span>{formatNumber(highest)} {unit}</span></p>
+    </div>
+    <ul>
+      {rows.map(({ name: groupName, low, middle, high, count, search }) => (
+        <li>
+          <a href={`${import.meta.env.BASE_URL}catalogo/${search}`}>
+            <span class="name">{groupName}</span>
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 5H100" class="rail" />
+              <path d={`M${x(low)} 5H${x(high)}`} class="spread" />
+              <path d={`M${x(middle)} 0V10`} class="middle" />
+            </svg>
+            <span class="value"><b>{formatNumber(middle)}</b> {unit}</span>
+            <span class="detail">de {formatNumber(low)} a {formatNumber(high)} {unit}, entre {formatNumber(count)} motos</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))
+}
+
+<style>
+  .head,
+  a {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) 6.5rem;
+    gap: 0 1rem;
+    align-items: center;
+    padding-block: 0.625rem;
+    border-bottom: 1px solid var(--color-border);
+
+    @media (max-width: 40rem) {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .head {
+    align-items: baseline;
+
+    ul + & {
+      margin-top: 1.5rem;
+    }
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .scale {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+
+    @media (max-width: 40rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  a {
+    @media (hover: hover) {
+      &:hover {
+        .name {
+          color: var(--color-primary);
+        }
+
+        .spread {
+          stroke: color-mix(in oklab, var(--color-primary) 60%, #ffffff);
+        }
+      }
+    }
+
+    @media (max-width: 40rem) {
+      svg {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+  }
+
+  .name {
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+
+  .value {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .detail {
+    grid-column: 2 / -1;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+
+    @media (max-width: 40rem) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  svg {
+    width: 100%;
+    height: 1.125rem;
+    overflow: visible;
+  }
+
+  path {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rail {
+    stroke: var(--color-border);
+    stroke-width: 1;
+  }
+
+  .spread {
+    stroke: color-mix(in oklab, var(--color-primary) 35%, #ffffff);
+    stroke-width: 8;
+    transition: stroke 0.2s;
+  }
+
+  .middle {
+    stroke: var(--color-primary-strong);
+    stroke-width: 3;
+  }
+</style>

@@ -64,7 +64,7 @@
    "co2GKm": 131,
    "consumptionL100Km": 5.7,
    "topSpeedKmh": 228,
-   "priceEur": 15189
+   "priceEur": 15360
   },
   "registrations": 771,
   "sources": [
@@ -153,7 +153,7 @@
    "co2GKm": 117,
    "consumptionL100Km": 5.1,
    "topSpeedKmh": 250,
-   "priceEur": 17480
+   "priceEur": 17657
   },
   "registrations": 959,
   "photo": {
@@ -209,7 +209,7 @@
    "seatHeightMm": 890,
    "wheelbaseMm": 1580,
    "topSpeedKmh": 250,
-   "priceEur": 17598
+   "priceEur": 17774
   },
   "registrations": 311,
   "photo": {
@@ -264,8 +264,8 @@
    "seatHeightMm": 830,
    "wheelbaseMm": 1367,
    "tankL": 11,
-   "topSpeedKmh": 115,
-   "priceEur": 4449
+   "topSpeedKmh": 114,
+   "priceEur": 4499
   },
   "registrations": 1837,
   "photo": {
@@ -314,10 +314,10 @@
    "weightKg": 154,
    "seatHeightMm": 800,
    "wheelbaseMm": 1357,
-   "co2GKm": 55,
-   "consumptionL100Km": 2.4,
-   "topSpeedKmh": 114,
-   "priceEur": 5100
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5,
+   "topSpeedKmh": 105,
+   "priceEur": 5690
   },
   "registrations": 9720,
   "photo": {
@@ -415,11 +415,10 @@
    "weightKg": 245,
    "seatHeightMm": 860,
    "wheelbaseMm": 1557,
-   "tankL": 29.9,
-   "co2GKm": 128,
-   "consumptionL100Km": 5.6,
+   "co2GKm": 125,
+   "consumptionL100Km": 5.4,
    "topSpeedKmh": 250,
-   "priceEur": 20903
+   "priceEur": 20947
   },
   "registrations": 5149,
   "photo": {
@@ -477,15 +476,9 @@
    "co2GKm": 129,
    "consumptionL100Km": 5.6,
    "topSpeedKmh": 235,
-   "priceEur": 20947
+   "priceEur": 21599
   },
   "registrations": 439,
-  "photo": {
-   "file": "ktm-1290superadventurer.webp",
-   "author": "Cjp24",
-   "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Adventure,_right_view.jpg"
-  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -533,7 +526,7 @@
    "seatHeightMm": 849,
    "wheelbaseMm": 1560,
    "topSpeedKmh": 250,
-   "priceEur": 21400
+   "priceEur": 23331
   },
   "registrations": 2015,
   "sources": [
@@ -618,7 +611,7 @@
    "co2GKm": 133,
    "consumptionL100Km": 5.8,
    "topSpeedKmh": 260,
-   "priceEur": 21299
+   "priceEur": 22338
   },
   "registrations": 1908,
   "photo": {
@@ -672,15 +665,15 @@
    "tankL": 18.2,
    "co2GKm": 130,
    "consumptionL100Km": 5.6,
-   "topSpeedKmh": 280,
-   "priceEur": 19399
+   "topSpeedKmh": 270,
+   "priceEur": 21090
   },
   "registrations": 3264,
   "photo": {
    "file": "ktm-1290superduker.webp",
-   "author": "Nicholas Gemini",
+   "author": "Cjp24",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R@Motodays_2017.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R,_right_view.jpg"
   },
   "sources": [
    {
@@ -713,10 +706,10 @@
    "cylinders": 1,
    "weightKg": 108,
    "wheelbaseMm": 1471,
-   "co2GKm": 61,
-   "consumptionL100Km": 2.6,
+   "co2GKm": 62,
+   "consumptionL100Km": 2.7,
    "topSpeedKmh": 90,
-   "priceEur": 9550
+   "priceEur": 11020
   },
   "registrations": 265,
   "sources": [
@@ -750,7 +743,7 @@
    "weightKg": 132,
    "wheelbaseMm": 1370,
    "topSpeedKmh": 129,
-   "priceEur": 4654
+   "priceEur": 4947
   },
   "registrations": 53,
   "photo": {
@@ -843,9 +836,15 @@
    "co2GKm": 63,
    "consumptionL100Km": 2.7,
    "topSpeedKmh": 100,
-   "priceEur": 10858
+   "priceEur": 12230
   },
   "registrations": 3319,
+  "photo": {
+   "file": "ktm-300exctpi.webp",
+   "author": "MalyGary",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oskar-kaczmarczyk-sklep-ktm-ktmsklep.pl-team-enduro-ktm-300-exc-tpi_(5).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -883,7 +882,7 @@
    "co2GKm": 66,
    "consumptionL100Km": 2.9,
    "topSpeedKmh": 100,
-   "priceEur": 11890
+   "priceEur": 12776
   },
   "registrations": 5359,
   "photo": {
@@ -929,10 +928,10 @@
    "weightKg": 115,
    "seatHeightMm": 963,
    "wheelbaseMm": 1472,
-   "co2GKm": 87,
-   "consumptionL100Km": 3.8,
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
    "topSpeedKmh": 110,
-   "priceEur": 12000
+   "priceEur": 13699
   },
   "registrations": 5170,
   "photo": {
@@ -1038,7 +1037,7 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 160,
-   "priceEur": 6050
+   "priceEur": 6700
   },
   "registrations": 2870,
   "photo": {
@@ -1089,10 +1088,10 @@
    "weightKg": 120,
    "seatHeightMm": 963,
    "wheelbaseMm": 1471,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 112,
-   "priceEur": 12870
+   "co2GKm": 75,
+   "consumptionL100Km": 3.3,
+   "topSpeedKmh": 111,
+   "priceEur": 14249
   },
   "registrations": 2861,
   "sources": [
@@ -1129,7 +1128,7 @@
    "co2GKm": 83,
    "consumptionL100Km": 3.6,
    "topSpeedKmh": 100,
-   "priceEur": 36153
+   "priceEur": 36294
   },
   "registrations": 45,
   "sources": [
@@ -1162,7 +1161,7 @@
    "seatHeightMm": 970,
    "wheelbaseMm": 1480,
    "topSpeedKmh": 118,
-   "priceEur": 10689
+   "priceEur": 11020
   },
   "registrations": 339,
   "sources": [
@@ -1202,10 +1201,10 @@
    "weightKg": 120,
    "seatHeightMm": 963,
    "wheelbaseMm": 1471,
-   "co2GKm": 81,
-   "consumptionL100Km": 3.5,
-   "topSpeedKmh": 114,
-   "priceEur": 13140
+   "co2GKm": 78,
+   "consumptionL100Km": 3.4,
+   "topSpeedKmh": 113,
+   "priceEur": 14199
   },
   "registrations": 926,
   "sources": [
@@ -1245,7 +1244,7 @@
    "wheelbaseMm": 1450,
    "tankL": 14,
    "topSpeedKmh": 188,
-   "priceEur": 8847
+   "priceEur": 8950
   },
   "registrations": 407,
   "photo": {
@@ -1293,7 +1292,7 @@
    "co2GKm": 80,
    "consumptionL100Km": 3.5,
    "topSpeedKmh": 188,
-   "priceEur": 9500
+   "priceEur": 9720
   },
   "registrations": 360,
   "photo": {
@@ -1336,7 +1335,7 @@
    "weightKg": 160,
    "wheelbaseMm": 1450,
    "topSpeedKmh": 189,
-   "priceEur": 11199
+   "priceEur": 11299
   },
   "registrations": 108,
   "sources": [
@@ -1443,7 +1442,7 @@
    "co2GKm": 87,
    "consumptionL100Km": 3.8,
    "topSpeedKmh": 170,
-   "priceEur": 9950
+   "priceEur": 10050
   },
   "registrations": 391,
   "sources": [
@@ -1479,10 +1478,10 @@
    "weightKg": 160,
    "seatHeightMm": 910,
    "wheelbaseMm": 1506,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
+   "co2GKm": 102,
+   "consumptionL100Km": 4.4,
    "topSpeedKmh": 180,
-   "priceEur": 13500
+   "priceEur": 13750
   },
   "registrations": 859,
   "sources": [
@@ -1523,7 +1522,7 @@
    "co2GKm": 89,
    "consumptionL100Km": 3.9,
    "topSpeedKmh": 180,
-   "priceEur": 10052
+   "priceEur": 10260
   },
   "registrations": 493,
   "photo": {
@@ -1568,7 +1567,7 @@
    "co2GKm": 93,
    "consumptionL100Km": 4,
    "topSpeedKmh": 200,
-   "priceEur": 13199
+   "priceEur": 13750
   },
   "registrations": 1009,
   "photo": {
@@ -1611,10 +1610,10 @@
    "weightKg": 218,
    "seatHeightMm": 840,
    "wheelbaseMm": 1509,
-   "co2GKm": 99,
+   "co2GKm": 100,
    "consumptionL100Km": 4.3,
-   "topSpeedKmh": 200,
-   "priceEur": 14399
+   "topSpeedKmh": 192,
+   "priceEur": 13199
   },
   "registrations": 2635,
   "photo": {
@@ -1721,7 +1720,7 @@
    "co2GKm": 103,
    "consumptionL100Km": 4.5,
    "topSpeedKmh": 235,
-   "priceEur": 11599
+   "priceEur": 11900
   },
   "registrations": 2211,
   "photo": {
@@ -1766,7 +1765,7 @@
    "weightKg": 220,
    "wheelbaseMm": 1590,
    "topSpeedKmh": 220,
-   "priceEur": 15699
+   "priceEur": 15900
   },
   "registrations": 70,
   "photo": {
@@ -1924,7 +1923,7 @@
    "co2GKm": 93,
    "consumptionL100Km": 4,
    "topSpeedKmh": 110,
-   "priceEur": 7949
+   "priceEur": 8346
   },
   "registrations": 272,
   "photo": {
@@ -1979,7 +1978,7 @@
    "wheelbaseMm": 1420,
    "rangeKm": 77,
    "topSpeedKmh": 70,
-   "priceEur": 10560
+   "priceEur": 11390
   },
   "registrations": 218,
   "photo": {
@@ -2016,10 +2015,10 @@
    "weightKg": 152,
    "seatHeightMm": 820,
    "wheelbaseMm": 1344,
-   "co2GKm": 55,
-   "consumptionL100Km": 2.4,
-   "topSpeedKmh": 114,
-   "priceEur": 5031
+   "co2GKm": 50,
+   "consumptionL100Km": 2.2,
+   "topSpeedKmh": 110,
+   "priceEur": 6900
   },
   "registrations": 1172,
   "photo": {
@@ -2065,10 +2064,10 @@
    "seatHeightMm": 820,
    "wheelbaseMm": 1343,
    "tankL": 10,
-   "co2GKm": 82,
-   "consumptionL100Km": 3.6,
+   "co2GKm": 80,
+   "consumptionL100Km": 3.5,
    "topSpeedKmh": 160,
-   "priceEur": 6251
+   "priceEur": 7082
   },
   "registrations": 680,
   "photo": {

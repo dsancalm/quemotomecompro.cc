@@ -1,5 +1,4 @@
-import { versusUrl } from './bike/versus';
-import { MAX_COMPARED } from './search/compare';
+import { MAX_COMPARED, versusUrl } from './bike/versus';
 
 /** Una moto elegida para comparar. Se guarda en el navegador y se conserva al cambiar de página. */
 interface Parked {
@@ -42,24 +41,16 @@ function write(parked: Parked[]) {
   }
 }
 
-/** Una comparativa que se abre desde un enlace no modifica las motos de la barra. */
-const isParked = (compared: string[], parked: Parked[]) =>
-  parked.length === compared.length &&
-  parked.every(({ id }) => compared.includes(id));
+/** Motos de la barra. El comparador empieza con ellas si la dirección no indica otras. */
+export const parkedIds = () => read().map(({ id }) => id);
 
-/** Si se quita una moto de la comparativa abierta desde la barra, también se quita de la barra. */
-export function unpark(gone: string, compared: string[]) {
-  const parked = read();
-  if (!isParked(compared, parked)) return;
-  write(parked.filter(({ id }) => id !== gone));
-  dispatchEvent(new Event('storage'));
-}
-
-/** Si se añade una moto a la comparativa abierta desde la barra, también se añade a la barra. */
-export function park(bike: Parked, compared: string[]) {
-  const parked = read();
-  if (!isParked(compared, parked)) return;
-  write([...parked, bike]);
+/**
+ * La barra pasa a tener las motos de la comparativa. Solo se deja como está si contiene alguna que
+ * no se estaba comparando, porque se perdería.
+ */
+export function follow(compared: string[], next: Parked[]) {
+  if (!read().every(({ id }) => compared.includes(id))) return;
+  write(next);
   dispatchEvent(new Event('storage'));
 }
 
@@ -68,10 +59,13 @@ export function park(bike: Parked, compared: string[]) {
  * nuevos.
  */
 export function markButtons(parked = read()) {
-  for (const button of buttons())
-    button.ariaPressed = String(
-      parked.some(({ id }) => id === button.dataset.compare),
-    );
+  for (const button of buttons()) {
+    const isAdded = parked.some(({ id }) => id === button.dataset.compare);
+    button.toggleAttribute('data-added', isAdded);
+    // El botón ancho no lo lleva, porque lo dice con su texto.
+    if (button.hasAttribute('aria-pressed'))
+      button.ariaPressed = String(isAdded);
+  }
 }
 
 /** Anima la moto desde su posición hasta su hueco en la barra. */
@@ -80,8 +74,13 @@ function fly(from: HTMLImageElement, to: Element) {
   const start = from.getBoundingClientRect();
   const end = (photo ?? to).getBoundingClientRect();
   // Al añadir la primera moto, la barra todavía está subiendo.
-  const tray = to.closest('.tray')?.getBoundingClientRect().bottom ?? 0;
-  const rising = Math.max(0, tray - innerHeight);
+  const tray = to.closest('.tray');
+  // En el móvil se apoya en el menú inferior, no en el borde de la pantalla.
+  const rising = tray
+    ? tray.getBoundingClientRect().bottom +
+      Number.parseFloat(getComputedStyle(tray).bottom) -
+      innerHeight
+    : 0;
   // El hueco permanece vacío hasta que llega la moto.
   const parked = photo?.animate({ opacity: [0, 0] }, { duration: FLIGHT_MS });
   // La moto no ocupa toda su caja, por lo que se compara la parte visible en cada sitio.
@@ -166,11 +165,12 @@ export function openGarage(tray: HTMLElement) {
       fetch(tray.dataset.catalog, { priority: 'low' }).catch(() => {});
     go?.toggleAttribute('data-waiting', !isReady);
     if (go) {
-      go.textContent = isReady ? `Comparar ${parked.length}` : 'Falta otra';
-      if (isReady) go.href = versusUrl(base, parked);
-      else go.removeAttribute('href');
+      go.textContent = isReady ? `Comparar ${parked.length}` : 'Elegir otra';
+      go.href = isReady ? versusUrl(base, parked) : `${base}comparar/`;
     }
     document.documentElement.toggleAttribute('data-parked', parked.length > 0);
+    for (const count of document.querySelectorAll('[data-parked-count]'))
+      count.textContent = parked.length ? String(parked.length) : '';
     markButtons(parked);
   }
 
@@ -223,7 +223,7 @@ export function openGarage(tray: HTMLElement) {
       `Se ha añadido la ${name}. Motos para comparar: ${next.length} de ${spaces.length}`,
     );
     const shot = button
-      .closest('.card, .pinned')
+      .closest('.card, .top')
       ?.querySelector<HTMLImageElement>('.shot img');
     const space = spaces[parked.length];
     if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
@@ -232,14 +232,18 @@ export function openGarage(tray: HTMLElement) {
   /** La barra sube al añadir la primera moto y baja al quitar la última. */
   function slide(way: 'up' | 'down') {
     if (isCalm()) return;
-    return tray.animate(
-      { translate: ['0 100%', '0'] },
-      {
-        duration: 320,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        direction: way === 'up' ? 'normal' : 'reverse',
-      },
-    ).finished;
+    // El aviso está apoyado en la barra y se mueve con ella.
+    const [moving] = [tray, voice].map((bar) =>
+      bar?.animate(
+        { translate: [`0 ${tray.offsetHeight}px`, '0'] },
+        {
+          duration: 320,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          direction: way === 'up' ? 'normal' : 'reverse',
+        },
+      ),
+    );
+    return moving?.finished;
   }
 
   function empty() {
@@ -299,26 +303,6 @@ export function openGarage(tray: HTMLElement) {
       };
       voice?.append(' ', undo);
       undo.focus();
-    }
-  });
-  // En la portada, el buscador muestra la comparativa sin cambiar de página y las motos se
-  // desplazan desde la barra a su sitio.
-  go.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || !go.href) return;
-    const isTaken = !dispatchEvent(
-      new CustomEvent('versus', { detail: go.href, cancelable: true }),
-    );
-    if (!isTaken) return;
-    event.preventDefault();
-    say('');
-    for (const photo of tray.querySelectorAll('img')) {
-      const name = `bike-${photo.closest('button')?.dataset.remove}`;
-      // Un nombre repetido anula la transición de todas las motos, por lo que se conserva solo el
-      // de la barra.
-      for (const shot of document.querySelectorAll<HTMLElement>('.shot'))
-        if (shot.style.viewTransitionName === name)
-          shot.style.viewTransitionName = 'none';
-      photo.style.viewTransitionName = name;
     }
   });
   // La selección puede cambiar en otra pestaña o mientras el navegador tenía guardada la página.

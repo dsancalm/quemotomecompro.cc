@@ -73,8 +73,8 @@
    "tankL": 14,
    "co2GKm": 112,
    "consumptionL100Km": 4.9,
-   "topSpeedKmh": 215,
-   "priceEur": 11799
+   "topSpeedKmh": 233,
+   "priceEur": 12299
   },
   "registrations": 5971,
   "photo": {
@@ -136,8 +136,8 @@
    "wheelbaseMm": 1430,
    "co2GKm": 116,
    "consumptionL100Km": 5,
-   "topSpeedKmh": 215,
-   "priceEur": 13698
+   "topSpeedKmh": 233,
+   "priceEur": 14199
   },
   "registrations": 3371,
   "photo": {
@@ -323,9 +323,15 @@
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 186,
-   "priceEur": 14699
+   "priceEur": 14999
   },
   "registrations": 2347,
+  "photo": {
+   "file": "yamaha-tenere700worldraid.webp",
+   "author": "Efendi17",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YamT7WR2022bl.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -379,9 +385,15 @@
    "co2GKm": 100,
    "consumptionL100Km": 4.3,
    "topSpeedKmh": 200,
-   "priceEur": 10494
+   "priceEur": 10498
   },
   "registrations": 4871,
+  "photo": {
+   "file": "yamaha-tracer7-2021.webp",
+   "author": "Atirador",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_700.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -513,7 +525,7 @@
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 218,
-   "priceEur": 13499
+   "priceEur": 13698
   },
   "registrations": 2211,
   "photo": {
@@ -560,7 +572,7 @@
   "brand": "Yamaha",
   "model": "Tracer 9 GT",
   "yearFrom": 2021,
-  "yearTo": 2026,
+  "yearTo": 2024,
   "category": "sport-touring",
   "fuel": "gasoline",
   "specs": {
@@ -577,9 +589,9 @@
    "co2GKm": 116,
    "consumptionL100Km": 5,
    "topSpeedKmh": 218,
-   "priceEur": 17299
+   "priceEur": 16099
   },
-  "registrations": 7237,
+  "registrations": 4902,
   "photo": {
    "file": "yamaha-tracer9gt.webp",
    "author": "Babounet",
@@ -601,6 +613,58 @@
     "name": "Wikipedia (ja): ヤマハ・トレーサー9",
     "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
     "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "yamaha-tracer-9-gt-2025",
+  "brand": "Yamaha",
+  "model": "Tracer 9 GT",
+  "yearFrom": 2025,
+  "yearTo": 2026,
+  "category": "sport-touring",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 890,
+   "cylinders": 3,
+   "engineLayout": "inline",
+   "finalDrive": "chain",
+   "powerKw": 87.5,
+   "weightKg": 227,
+   "seatHeightMm": 845,
+   "wheelbaseMm": 1500,
+   "co2GKm": 116,
+   "consumptionL100Km": 5,
+   "topSpeedKmh": 218,
+   "priceEur": 18098
+  },
+  "registrations": 2335,
+  "photo": {
+   "file": "yamaha-tracer9gt.webp",
+   "author": "Babounet",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_9_GT_2024.jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (ja): ヤマハ・トレーサー9",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A4%E3%83%9E%E3%83%8F%E3%83%BB%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B5%E3%83%BC9",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Motofichas, altura del asiento",
+    "url": "https://www.motofichas.com/marcas/yamaha/tracer-9-gt",
+    "license": "Cita con enlace"
    }
   ]
  },
@@ -664,7 +728,7 @@
    "weightKg": 239,
    "seatHeightMm": 795,
    "wheelbaseMm": 1595,
-   "co2GKm": 77,
+   "co2GKm": 76,
    "consumptionL100Km": 3.3
   },
   "registrations": 6696,
@@ -742,10 +806,15 @@
    "wheelbaseMm": 1570,
    "co2GKm": 56,
    "consumptionL100Km": 2.4,
-   "topSpeedKmh": 99,
-   "priceEur": 5406
+   "topSpeedKmh": 99
   },
   "registrations": 23982,
+  "photo": {
+   "file": "yamaha-xmax300.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_XMAX_300_Connected.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -782,7 +851,7 @@
    "co2GKm": 47,
    "consumptionL100Km": 2,
    "topSpeedKmh": 116,
-   "priceEur": 4699
+   "priceEur": 5498
   },
   "registrations": 2877,
   "sources": [
@@ -825,8 +894,8 @@
    "tankL": 14,
    "co2GKm": 116,
    "consumptionL100Km": 5,
-   "topSpeedKmh": 215,
-   "priceEur": 12698
+   "topSpeedKmh": 234,
+   "priceEur": 12899
   },
   "registrations": 835,
   "photo": {
@@ -936,10 +1005,10 @@
    "seatHeightMm": 835,
    "wheelbaseMm": 1395,
    "tankL": 13,
-   "co2GKm": 99,
-   "consumptionL100Km": 4.3,
+   "co2GKm": 97,
+   "consumptionL100Km": 4.2,
    "topSpeedKmh": 211,
-   "priceEur": 10699
+   "priceEur": 11399
   },
   "registrations": 2579,
   "photo": {

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeAll, expect, it, vi } from 'vitest';
-import { openGarage, park, unpark } from './garage';
+import { follow, openGarage } from './garage';
 
 const NAMES = ['MT-07', 'Z650', 'SV650', 'CB650R', 'Trident 660'];
 const button = (name: string) =>
@@ -11,7 +11,8 @@ const voice = () => document.querySelector('[role="status"]')?.textContent;
 beforeAll(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
   document.body.innerHTML = `
-    ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}">Comparar</button>`).join('')}
+    <b data-parked-count></b>
+    ${NAMES.map((name) => `<button data-compare="${name}" data-name="${name}" aria-pressed="false">Comparar</button>`).join('')}
     <aside class="tray" data-base="/base/">
       <ol>${'<li></li>'.repeat(4)}</ol><a></a><button data-empty>Vaciar</button>
     </aside>
@@ -23,17 +24,40 @@ afterEach(() => {
   (document.querySelector('[data-empty]') as HTMLElement).click();
 });
 
-it('con dos motos apartadas enlaza su comparativa', () => {
+it('con una moto lleva a elegir otra, y con dos a su comparativa', () => {
   button('MT-07').click();
-  expect(go().hasAttribute('href')).toBe(false);
+  expect(go().textContent).toBe('Elegir otra');
+  // El comparador sin motos en la dirección empieza con las de la barra.
+  expect(go().getAttribute('href')).toBe('/base/comparar/');
   button('Z650').click();
   const url = new URL(go().href, 'https://x.es');
-  expect(url.pathname).toBe('/base/');
-  expect(url.searchParams.get('q')).toBe('MT-07 vs Z650');
+  expect(url.pathname).toBe('/base/comparar/');
   expect(url.searchParams.getAll('id')).toEqual(['MT-07', 'Z650']);
+  expect(url.searchParams.get('q')).toBe('MT-07 vs Z650');
 });
 
-it('no aparta una quinta: el buscador compara cuatro como mucho', () => {
+it('el menú dice cuántas motos hay apartadas, y nada si no hay ninguna', () => {
+  const count = document.querySelector('[data-parked-count]');
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  expect(count?.textContent).toBe('2');
+  for (const name of NAMES.slice(0, 2)) button(name).click();
+  // Un cero se vería como un aviso, porque el recuadro solo se oculta si está vacío.
+  expect(count?.textContent).toBe('');
+});
+
+// Cada mes cambian las fotos, y las rutas guardadas en el navegador pueden dejar de existir.
+it('si la foto de una moto apartada ya no existe, en su hueco se lee el nombre', () => {
+  const parked = [{ id: 'R7', name: 'Yamaha R7', photo: 'photos/r7.webp' }];
+  localStorage.setItem('garage', JSON.stringify(parked));
+  dispatchEvent(new Event('storage'));
+  const space = document.querySelector('.tray li');
+  expect(space?.textContent).toBe('');
+  space?.querySelector('img')?.dispatchEvent(new Event('error'));
+  expect(space?.textContent).toBe('Yamaha R7');
+  expect(space?.querySelector('img')).toBeNull();
+});
+
+it('no aparta una quinta, porque se comparan cuatro como mucho', () => {
   for (const name of NAMES) button(name).click();
   expect(button('Trident 660').ariaPressed).toBe('false');
   expect(voice()).toContain('Quita una');
@@ -69,9 +93,15 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
   const added = { id: 'SV650', name: 'SV650', photo: 'photos/sv650.webp' };
   for (const name of NAMES.slice(0, 2)) button(name).click();
   // Una comparativa escrita a mano no modifica las motos guardadas en la barra.
-  park(added, ['CB650R', 'Trident 660']);
+  follow(
+    ['CB650R', 'Trident 660'],
+    [...['CB650R', 'Trident 660'].map((id) => ({ id, name: id })), added],
+  );
   expect(go().textContent).toBe('Comparar 2');
-  park(added, NAMES.slice(0, 2));
+  follow(NAMES.slice(0, 2), [
+    ...NAMES.slice(0, 2).map((id) => ({ id, name: id })),
+    added,
+  ]);
   expect(go().textContent).toBe('Comparar 3');
   expect(button('SV650').ariaPressed).toBe('true');
 });
@@ -79,9 +109,19 @@ it('la que se añade a la comparativa de la barra no se pierde al salir', () => 
 it('la que se quita de una comparativa sale también de la barra', () => {
   for (const name of NAMES.slice(0, 3)) button(name).click();
   // Al quitar una moto de una comparativa abierta desde un enlace, la barra no cambia.
-  unpark('Z650', ['Z650', 'CB650R', 'Trident 660']);
+  follow(
+    ['Z650', 'CB650R', 'Trident 660'],
+    ['Z650', 'CB650R', 'Trident 660']
+      .filter((id) => id !== 'Z650')
+      .map((id) => ({ id, name: id })),
+  );
   expect(go().textContent).toBe('Comparar 3');
-  unpark('Z650', NAMES.slice(0, 3));
+  follow(
+    NAMES.slice(0, 3),
+    NAMES.slice(0, 3)
+      .filter((id) => id !== 'Z650')
+      .map((id) => ({ id, name: id })),
+  );
   expect(go().textContent).toBe('Comparar 2');
   expect(button('Z650').ariaPressed).toBe('false');
 });
@@ -103,9 +143,12 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
 
 it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
   const saved = NAMES.map((name) => ({ id: name, name }));
-  localStorage.setItem('garage', JSON.stringify([null, {}, ...saved]));
+  // Sin el nombre, un lector de pantalla leería «Quitar undefined».
+  const others = [null, {}, { id: 'R7' }];
+  localStorage.setItem('garage', JSON.stringify([...others, ...saved]));
   dispatchEvent(new Event('storage'));
   expect(go().textContent).toBe('Comparar 4');
+  expect(document.querySelector('[data-remove="R7"]')).toBeNull();
 });
 
 it('«Deshacer» devuelve las que se han vaciado y desaparece con el aviso', () => {
@@ -223,45 +266,6 @@ it('con el almacén lleno, lo ya guardado no pisa lo que se aparta o se vacía',
   expect(JSON.parse(storage.garage)).toHaveLength(1);
 });
 
-it('la comparativa se abre sin recargar solo si alguien la atiende', () => {
-  button('MT-07').click();
-  button('Z650').click();
-  const click = (ctrlKey = false) => {
-    const event = new MouseEvent('click', { cancelable: true, ctrlKey });
-    go().dispatchEvent(event);
-    return event.defaultPrevented;
-  };
-  // En una ficha no hay buscador, por lo que el enlace debe navegar.
-  expect(click()).toBe(false);
-  let detail: unknown;
-  const attend = (event: Event) => {
-    event.preventDefault();
-    detail = (event as CustomEvent).detail;
-  };
-  addEventListener('versus', attend, { once: true });
-  // Con Ctrl, el enlace se abre en otra pestaña.
-  expect(click(true)).toBe(false);
-  expect(click()).toBe(true);
-  expect(detail).toBe(go().href);
-});
-
-// Si dos elementos tienen el mismo nombre, el navegador no anima ninguno.
-it('al abrir la comparativa solo viaja la foto de la barra', () => {
-  document.body.insertAdjacentHTML(
-    'beforeend',
-    '<span class="shot" style="view-transition-name: bike-R7"><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button></span>',
-  );
-  button('R7').click();
-  button('Z650').click();
-  addEventListener('versus', (event) => event.preventDefault(), { once: true });
-  go().click();
-  const nameOf = (selector: string) =>
-    document.querySelector<HTMLElement>(selector)?.style.viewTransitionName;
-  expect(nameOf('.tray img')).toBe('bike-R7');
-  expect(nameOf('.shot')).toBe('none');
-  document.querySelector('.shot')?.remove();
-});
-
 it('la moto que vuela a la barra no se queda encima de la página', async () => {
   vi.stubGlobal('matchMedia', () => ({ matches: false }));
   const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel() {} }));
@@ -278,5 +282,25 @@ it('la moto que vuela a la barra no se queda encima de la página', async () => 
   expect(document.querySelector('.ghost')).toBeTruthy();
   await vi.waitFor(() => expect(document.querySelector('.ghost')).toBeNull());
   card.remove();
+  vi.stubGlobal('matchMedia', () => ({ matches: true }));
+});
+
+it('en la ficha, la moto también vuela a la barra', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false }));
+  const animate = vi.fn(() => ({ finished: Promise.resolve(), cancel() {} }));
+  Object.assign(Element.prototype, { animate });
+  // La foto y el botón están en columnas distintas.
+  const top = document.createElement('div');
+  top.className = 'top';
+  top.innerHTML =
+    '<div class="card"><span class="shot"><img alt="R7"></span></div><div><button data-compare="R7" data-name="R7" data-photo="r7.webp"></button></div>';
+  document.body.append(top);
+  Object.defineProperty(top.querySelector('img'), 'naturalWidth', {
+    value: 640,
+  });
+  button('R7').click();
+  expect(document.querySelector('.ghost')).toBeTruthy();
+  await vi.waitFor(() => expect(document.querySelector('.ghost')).toBeNull());
+  top.remove();
   vi.stubGlobal('matchMedia', () => ({ matches: true }));
 });

@@ -54,6 +54,44 @@ describe('lo que se pierde por el camino', () => {
     ).toContain('Lo que no quieres se ha entendido así: «Que no sea trail».');
   });
 
+  // La estatura descarta motos por la altura del asiento, un límite que no se ha escrito.
+  it.each([
+    ['mido 1,58', '«Estatura de 1,58 m: asiento hasta 775 mm»'],
+    ['moto de gran cilindrada', '«Gran cilindrada: desde 750 cc»'],
+    ['naked de 70 caballos', '«Potencia: de 63 a 77 CV»'],
+    ['naked para mi hijo de 16 años', '«Carnet A1, por la edad»'],
+    ['naked limitada', '«Carnet A2»'],
+    [
+      'moto grande de 70 cv',
+      '«Potencia: de 63 a 77 CV» y «Moto grande: desde 500 cc»',
+    ],
+  ])('«%s» enseña el límite que se ha puesto: %s', (query, limits) => {
+    expect(recommend(query).summary.join(' ')).toMatch(
+      new RegExp(`Se ha buscado con est(?:e|os) límites?: ${limits}\\.`),
+    );
+  });
+
+  it.each([
+    'asiento de menos de 800 mm',
+    'naked a2',
+    'naked, tengo el a-2',
+    'naked de menos de 6k',
+    'naked de los 90',
+    'naked, no quiero una de los 90',
+    'naked que consuma menos de 5 litros',
+    'scooter de 125',
+    'naked de 2015 a 2020',
+    'naked de 2010 a 2015',
+    'naked de los 2000',
+    'naked, carnet a 2',
+    'naked limitable',
+    'moto con el carnet de coche',
+    'naked que no sea de 600',
+    'naked que gaste poco',
+  ])('«%s» ya lo dice todo y no se repite', (query) => {
+    expect(recommend(query).summary.join(' ')).not.toContain('Se ha buscado');
+  });
+
   it('el aviso va delante de la recomendación', () => {
     expect(recommend('deposito de 18 o 20 litros').summary[0]).toContain(
       'No se ha tenido en cuenta',

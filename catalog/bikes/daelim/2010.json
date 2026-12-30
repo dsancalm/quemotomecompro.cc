@@ -82,8 +82,8 @@
    "weightKg": 115,
    "seatHeightMm": 790,
    "wheelbaseMm": 1400,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9
+   "co2GKm": 57,
+   "consumptionL100Km": 2.5
   },
   "registrations": 709,
   "sources": [
@@ -311,8 +311,8 @@
    "weightKg": 111,
    "seatHeightMm": 800,
    "wheelbaseMm": 1340,
-   "co2GKm": 66,
-   "consumptionL100Km": 2.9
+   "co2GKm": 55,
+   "consumptionL100Km": 2.4
   },
   "registrations": 564,
   "sources": [
@@ -476,8 +476,8 @@
    "powerKw": 17.4,
    "weightKg": 187,
    "wheelbaseMm": 1545,
-   "co2GKm": 62,
-   "consumptionL100Km": 2.7
+   "co2GKm": 81,
+   "consumptionL100Km": 3.5
   },
   "registrations": 264,
   "sources": [
