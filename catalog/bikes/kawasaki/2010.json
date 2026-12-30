@@ -519,6 +519,59 @@
   "brand": "Kawasaki",
   "model": "Ninja H2",
   "yearFrom": 2015,
+  "yearTo": 2018,
+  "category": "sport",
+  "fuel": "gasoline",
+  "specs": {
+   "displacementCc": 998,
+   "cylinders": 4,
+   "engineLayout": "inline",
+   "cooling": "liquid",
+   "powerKw": 147.2,
+   "weightKg": 238,
+   "seatHeightMm": 826,
+   "wheelbaseMm": 1460,
+   "tankL": 17,
+   "co2GKm": 198,
+   "consumptionL100Km": 8.6,
+   "topSpeedKmh": 299,
+   "priceEur": 30500
+  },
+  "registrations": 41,
+  "photo": {
+   "file": "kawasaki-ninjah2.webp",
+   "author": "Daniel Hartwig from San Mateo, CA, USA",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_Kawasaki_Ninja_H2_(17568166468).jpg"
+  },
+  "sources": [
+   {
+    "name": "DGT, microdatos de matriculaciones",
+    "url": "https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual",
+    "license": "CC-BY-4.0"
+   },
+   {
+    "name": "RDW Open Data",
+    "url": "https://opendata.rdw.nl/d/m9d7-ebf2",
+    "license": "PDM-1.0"
+   },
+   {
+    "name": "Wikipedia (en): Kawasaki Ninja H2",
+    "url": "https://en.wikipedia.org/wiki/Kawasaki_Ninja_H2",
+    "license": "CC-BY-SA-4.0"
+   },
+   {
+    "name": "Wikipedia (de): Kawasaki Ninja H2",
+    "url": "https://de.wikipedia.org/wiki/Kawasaki_Ninja_H2",
+    "license": "CC-BY-SA-4.0"
+   }
+  ]
+ },
+ {
+  "id": "kawasaki-ninja-h2-2019",
+  "brand": "Kawasaki",
+  "model": "Ninja H2",
+  "yearFrom": 2019,
   "yearTo": 2021,
   "category": "sport",
   "fuel": "gasoline",
@@ -534,9 +587,9 @@
    "co2GKm": 198,
    "consumptionL100Km": 8.6,
    "topSpeedKmh": 299,
-   "priceEur": 28000
+   "priceEur": 33499
   },
-  "registrations": 50,
+  "registrations": 9,
   "photo": {
    "file": "kawasaki-ninjah2.webp",
    "author": "Daniel Hartwig from San Mateo, CA, USA",

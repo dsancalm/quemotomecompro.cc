@@ -29,11 +29,15 @@ const CHANGE: Partial<Record<Measure, number>> = {
 };
 
 /**
- * Rediseños que cambian la altura del asiento, un dato que los registros no anotan. La Z900 pasó de
+ * Rediseños que los registros no permiten distinguir. La Ninja H2 pasó de 200 a 231 CV y más de la
+ * mitad se anotaron con la potencia anterior. Las otras dos cambian la altura del asiento. La Z900 pasó de
  * 820 a 830 mm: https://global.kawasaki.com/news_241031-2e.pdf. La Tracer 9 GT, de 820 a 845:
  * https://cdn2.yamaha-motor.eu/prod/product-assets/2025/MT09ATRDX/Factsheets/2025-MT09ATRDX_en.pdf
+ * Cada moto nueva necesita en `errata.ts` los datos que heredaría de la anterior. La Z900 no, porque
+ * es ocho años posterior a su ficha de Wikipedia (`MAX_YEARS_LATER`).
  */
 export const RESTYLED: Record<string, number> = {
+  'Kawasaki Ninja H2': 2019,
   'Kawasaki Z900': 2025,
   'Yamaha Tracer 9 GT': 2025,
 };

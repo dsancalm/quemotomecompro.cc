@@ -33,6 +33,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'bmw-r-850-rt-1996': ['tankL', 'dryWeightKg', 'cooling'],
   'ducati-1199-panigale-2012': ['torqueNm'],
   'ducati-998-2002': ['powerKw'],
+  // Con la misma potencia, hasta 2014 figuran 270 km/h.
+  'ducati-899-panigale-2013': ['topSpeedKmh'],
   // La velocidad corresponde a la S4R.
   'ducati-monster-1000-2003': ['powerKw', 'topSpeedKmh'],
   // La mitad de las matriculaciones son S4R registradas como «MONSTER».
@@ -76,7 +78,7 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'kawasaki-klx250-2009': ['priceEur'],
   // Hasta 2018 declaraba 200 CV y desde 2019, 231:
   // https://es.motor1.com/news/261934/kawasaki-h2-2019-231cv/
-  'kawasaki-ninja-h2-2015': ['powerKw'],
+  'kawasaki-ninja-h2-2019': ['powerKw'],
   // Según el año y el acabado, la misma moto figura con 62, 79 y 98 g/km.
   'kawasaki-vn900-2007': ['co2GKm', 'consumptionL100Km'],
   'kawasaki-vn900-classic-2016': ['co2GKm', 'consumptionL100Km'],
@@ -109,6 +111,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   'moto-morini-x-cape-1200-2026': ['priceEur'],
   // Desde 2011 solo constan unidades sueltas, de 14.574 a 20.990 €.
   'mv-agusta-brutale-1090-rr-2009': ['priceEur'],
+  // Con casi la misma potencia, hasta 2017 figuran 269 km/h.
+  'mv-agusta-f3-800-2013': ['topSpeedKmh'],
   // En la de 2009 figuran 301 km/h.
   'mv-agusta-f4-rr-2007': ['topSpeedKmh'],
   'mv-agusta-f4-r-2013': ['topSpeedKmh'],
@@ -166,6 +170,8 @@ const ERRATA: Record<string, (keyof Specs)[]> = {
   // Afecta a las dos TMAX 500, porque la correa llegó en 2012.
   'yamaha-tmax-500-2001': ['finalDrive'],
   'yamaha-tmax-500-2004': ['finalDrive'],
+  // Desde 2027 heredaría estos datos de la ficha de Wikipedia de la Tracer 9 de 2021.
+  'yamaha-tracer-9-gt-2025': ['seatHeightMm', 'tankL', 'torqueNm'],
   // El propio artículo indica que lleva correa.
   'yamaha-vity-125-2014': ['finalDrive'],
   'yamaha-xjr400-1993': ['tankL'],
