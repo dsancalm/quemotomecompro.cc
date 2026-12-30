@@ -17,7 +17,11 @@ Todo lo que se elige queda escrito en la dirección, por ejemplo `catalogo/?tipo
 
 ## Añadir una lista
 
-Se añade un elemento a `LISTS`, en `src/explore/lists.ts`, con su dirección, su grupo, su texto, sus filtros y el peso de cada dato en el orden. Los pesos suman 100, y un peso negativo premia lo contrario de lo habitual, como un asiento alto. La página, el menú y el mapa del sitio se generan solos. `lists.test.ts` comprueba que cada lista tenga más de 12 motos.
+Se añade un elemento a `LISTS`, en `src/explore/lists.ts`, con su dirección, su grupo, su texto, sus filtros y el peso de cada dato en el orden. Los pesos suman 100, y un peso negativo premia lo contrario de lo habitual, como un asiento alto. La página, el menú y el mapa del sitio se generan solos.
+
+Cada dato puntúa según el puesto que ocupa la moto entre las de la lista. Las ventas (`ventas`) son la excepción: puntúan con la raíz cuadrada de la parte que suponen respecto a la más vendida. Las motos a las que les falta alguno de los datos van al final.
+
+`lists.test.ts` comprueba que cada lista tenga más de 12 motos y que las 12 primeras tengan todos los datos que las ordenan.
 
 ## Añadir un filtro
 
