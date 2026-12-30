@@ -46,7 +46,7 @@ const letters = [
       }
     </ul>
     <h2>De la A a la Z</h2>
-    <dl class="letters">
+    <dl class="letters links">
       {
         letters.map(([letter, own]) => (
           <div>
@@ -146,21 +146,6 @@ const letters = [
       justify-content: space-between;
       gap: 0.5rem;
       padding-block: 0.625rem;
-      transition:
-        color 0.2s,
-        translate 0.3s var(--ease-out);
-
-      @media (hover: hover) {
-        &:hover {
-          translate: 0.25rem;
-          color: var(--color-primary);
-        }
-      }
-
-      &:active {
-        translate: 0.25rem;
-        color: var(--color-primary);
-      }
     }
 
     small {

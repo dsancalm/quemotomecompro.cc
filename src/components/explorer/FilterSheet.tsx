@@ -37,10 +37,7 @@ export default function FilterSheet({
         <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
         {count > 0 && <b className="count">{count}</b>}
       </SheetTrigger>
-      <SheetContent
-        side="left"
-        className="filter-sheet data-[side=left]:w-[min(100vw,25rem)] data-[side=left]:sm:max-w-none"
-      >
+      <SheetContent className="filter-sheet w-[min(100vw,25rem)] sm:max-w-none">
         <header>
           <SheetTitle>Filtros</SheetTitle>
           <SheetClose aria-label="Cerrar los filtros">

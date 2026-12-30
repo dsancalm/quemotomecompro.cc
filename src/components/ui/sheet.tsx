@@ -13,11 +13,7 @@ function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />;
 }
 
-function SheetContent({
-  className,
-  side = 'left',
-  ...props
-}: SheetPrimitive.Popup.Props & { side?: 'left' }) {
+function SheetContent({ className, ...props }: SheetPrimitive.Popup.Props) {
   return (
     <SheetPrimitive.Portal data-slot="sheet-portal">
       <SheetPrimitive.Backdrop
@@ -26,7 +22,6 @@ function SheetContent({
       />
       <SheetPrimitive.Popup
         data-slot="sheet-content"
-        data-side={side}
         className={cn(
           'fixed inset-y-0 left-0 z-50 flex h-full w-3/4 flex-col gap-4 border-r bg-popover bg-clip-padding text-sm text-popover-foreground shadow-lg transition-[translate] duration-350 ease-out data-ending-style:-translate-x-full data-starting-style:-translate-x-full sm:max-w-sm',
           className,

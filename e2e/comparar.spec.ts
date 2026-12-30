@@ -67,6 +67,7 @@ test('con motos apartadas no se enseña antes el comparador vacío', async ({
   await expect(
     page.getByRole('columnheader', { name: /^Yamaha MT-07/ }),
   ).toBeVisible();
+});
 
 // Al volver, se veía la moto recién quitada o las de la barra en lugar de la comparativa anterior.
 test('«Atrás» deshace cada cambio, también en la barra', async ({ page }) => {
@@ -125,7 +126,6 @@ test('una comparativa impresa se lee sin los fondos', async ({ page }) => {
   await expect(verdict).toHaveCSS('color', 'rgb(20, 26, 33)');
   await expect(page.locator('.foot')).toBeHidden();
   await expect(page.locator('.versus .space')).toBeHidden();
-
 });
 
 test('se elige con el teclado', async ({ page, isMobile }) => {
