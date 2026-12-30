@@ -10,7 +10,7 @@ import {
 } from '~/catalog/specs';
 import { isOnSale, withEstimates } from './bikes';
 import type { Criterion } from './criteria';
-import { describeLicence, LICENCES } from './licence';
+import { describeLicence, LICENCES, licenceFor } from './licence';
 import { joinList } from './text';
 
 interface Row {
@@ -303,19 +303,20 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
 
 /** Qué motos se pueden llevar con el carnet más bajo, si no se llevan todas con el mismo. */
 function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
-  const needed = bikes.map(describeLicence);
-  if (needed.includes(undefined) || new Set(needed).size < 2) return [];
+  const described = bikes.map(describeLicence);
+  if (described.includes(undefined) || new Set(described).size < 2) return [];
+  const needed = bikes.map(licenceFor);
   const lowest = LICENCES.find((licence) => needed.includes(licence)) ?? 'A';
-  const namesOf = (licence: string) =>
-    names.filter((_, index) => needed[index] === licence);
-  const limited = namesOf('A o A2 limitada');
+  const limited = names.filter(
+    (_, index) => described[index] === 'A o A2 limitada',
+  );
   const isMany = limited.length > 1 ? 's' : '';
   if (lowest === 'A')
     return [
       `Con el A2 solo puedes llevar ${joinList(limited)}, y limitada${isMany}.`,
     ];
   return [
-    `Con el ${lowest} solo puedes llevar ${joinList(namesOf(lowest))}${lowest === 'A2' && limited.length ? `; ${joinList(limited)}, limitada${isMany}` : ''}.`,
+    `Con el ${lowest === 'A1' ? 'A1 o el B' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `; ${joinList(limited)}, limitada${isMany}` : ''}.`,
   ];
 }
 

@@ -48,8 +48,13 @@ export function licenceFor(bike: IndexedBike): Licence | undefined {
   return displacementCc <= 125 ? 'A1' : 'A2';
 }
 
-/** Carnet mínimo, como se muestra en la ficha y en el comparador. */
+/**
+ * Carnet mínimo, como se muestra en la ficha, en el comparador y en las tarjetas. En España, el B con
+ * más de tres años permite llevar las motos del A1 (artículo 4.2 del Reglamento General de
+ * Conductores).
+ */
 export function describeLicence(bike: IndexedBike): string | undefined {
   const licence = licenceFor(bike);
+  if (licence === 'A1') return 'A1 o B';
   return licence === 'A' && canBeRestricted(bike) ? 'A o A2 limitada' : licence;
 }

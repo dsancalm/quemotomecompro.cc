@@ -52,7 +52,7 @@ const withoutNicknames = (text: string) =>
     .replace(/\bnakd\b/g, 'naked')
     .replace(/\btrai\b/g, 'trail')
     .replace(
-      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|cual)\b)/g,
+      /(?<=^|[,.;|] ?|\b(?:y|pero|aun|todavia) )ns (?=(?:si|que|q|cual)\b)/g,
       'no se ',
     )
     // "80 carretera 20 campo" y "50 50 ciudad y carretera".
@@ -76,7 +76,7 @@ const withoutNicknames = (text: string) =>
       ' vs ',
     )
     .replace(/(?<=[a-z]\d{3,4}r?)vs(?= )/g, ' vs')
-    .replace(/\bvusc/g, 'busc')
+    .replace(/\b(?:vu|b)sc/g, 'busc')
     .replace(/\b(?:honda )?scoopy(?: ?sh(?![a-z]))?/g, 'honda sh')
     // El "VS" de estos modelos no indica una comparativa.
     .replace(/\b(sym|xciting) vs (?=\d)/g, '$1 vs')

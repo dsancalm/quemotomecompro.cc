@@ -240,6 +240,29 @@ describe('recomendar', () => {
     ]);
   });
 
+  // «Carnet A1» a secas hace pensar a quien solo tiene el B que no puede llevarla.
+  it('con el carnet de coche dice que también vale el B y desde cuándo', () => {
+    const { candidates, summary } = recommend('scooter para carnet de coche');
+    expect(candidates[0]?.facts).toContain('carnet A1 o B');
+    expect(summary).toContain('Con el B hacen falta tres años de carnet.');
+  });
+
+  it('con el carnet de coche de hace un año dice que todavía no', () => {
+    const { criteria, candidates, summary } = recommend(
+      'scooter 125 para carnet de coche desde hace un año',
+    );
+    expect(criteria).toContain(
+      'Carnet de coche con menos de 3 años: solo ciclomotores',
+    );
+    expect(summary[0]).toBe(
+      'Con el B desde hace menos de tres años todavía no puedes llevar una 125, solo ciclomotores.',
+    );
+    // A quien aún no puede usar el B no se le dice que le vale.
+    expect(candidates.flatMap(({ facts }) => facts)).not.toContain(
+      'carnet A1 o B',
+    );
+  });
+
   it('entre barata y potente, una ficha sin el dato no gana a una que cumple a medias', () => {
     const catalog = [
       like('NIU', 'Sin par', { specs: { priceEur: 2000 } }),
@@ -785,6 +808,47 @@ describe('recomendar', () => {
     expect(
       recommend('no quiero gastar mucho quiero una naked de 5 años').criteria,
     ).toEqual(expect.arrayContaining(['Tipo: naked', 'Año 2021']));
+  });
+
+  // Son dudas de quien compra su primera moto. Si no hay dato, se dice en vez de «no se ha
+  // entendido».
+  it.each([
+    ['scooter con hueco para el casco', 'el hueco para el casco'],
+    ['scooter que quepa el casco', 'el hueco para el casco'],
+    ['scooter de rueda alta', 'el tamaño de las ruedas'],
+    ['scooter, la guardo en la calle', 'dónde la guardas'],
+    ['scooter que duerme en la calle', 'dónde la guardas'],
+    ['scooter 125 calidad precio', 'la relación calidad-precio'],
+    ['scooter chula', 'la estética'],
+    ['scooter con etiqueta eco', 'la etiqueta ambiental'],
+    ['moto segura para novato', 'la seguridad'],
+    ['scooter que haga poco ruido', 'el sonido'],
+    ['naked que sirva para todo', 'si una moto sirve para todo'],
+    ['naked polivalente', 'si una moto sirve para todo'],
+    ['naked que valga pa to', 'si una moto sirve para todo'],
+  ])('en «%s» avisa de que no tiene el dato', (query, name) => {
+    const { summary } = recommend(query);
+    expect(summary.join(' ')).toContain(
+      `El catálogo no permite valorar ${name},`,
+    );
+    expect(summary.join(' ')).not.toContain('No se ha entendido');
+  });
+
+  it('entiende las abreviaturas de WhatsApp', () => {
+    const { criteria, summary } = recommend(
+      'ns q moto pillar, bsco una de 4000 euros',
+      [like('Bajaj', 'Pulsar NS200', { specs: { priceEur: 3500 } })],
+    );
+    // «ns» es «no sé» y no la Pulsar NS.
+    expect(criteria.join()).not.toContain('Modelo');
+    expect(summary.join(' ')).not.toContain('No se ha entendido');
+  });
+
+  it.each([
+    'no entiendo de motos, busco una scooter',
+    'scooter que coja autovia sin ir ahogada',
+  ])('en «%s» el «no» no descarta nada y no avisa', (query) => {
+    expect(recommend(query).summary.join(' ')).not.toContain('incluye un «no»');
   });
 
   it.each([

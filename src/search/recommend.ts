@@ -546,7 +546,10 @@ function summarize(
       ])}.`,
       ...explainLimits(request),
     ];
-  const summary = explainDoubts(request);
+  const summary = [
+    ...explainDoubts(request),
+    ...criteria.flatMap(({ note }) => note ?? []),
+  ];
   if (request.misfit)
     summary.push(
       `La «${request.misfit}» no es del tipo que pides, así que se muestran otras que sí lo son.`,

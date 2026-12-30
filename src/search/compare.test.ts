@@ -323,8 +323,12 @@ describe('comparar', () => {
       'Con el A2 solo puedes llevar la MT-07 y la CB650R, y limitadas.',
     );
     expect(ride('yzf-r125', 'cb500f', 'mt07')).toBe(
-      'Con el A1 solo puedes llevar la YZF-R125.',
+      'Con el A1 o el B solo puedes llevar la YZF-R125.',
     );
+    expect(compare('yzf-r125 vs cb500f').rows[1]?.values).toEqual([
+      'A1 o B',
+      'A2',
+    ]);
     expect(ride('mt07', 'cb650r')).toBeUndefined();
     const { rows } = compare('cb500f vs mt07');
     expect(rows[1]).toMatchObject({

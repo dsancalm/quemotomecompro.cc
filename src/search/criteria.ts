@@ -9,7 +9,13 @@ import {
 } from '~/catalog/specs';
 import { isOnSale } from './bikes';
 import { ESTIMATES } from './estimates';
-import { canBeRestricted, LICENCES, type Licence, licenceFor } from './licence';
+import {
+  canBeRestricted,
+  describeLicence,
+  LICENCES,
+  type Licence,
+  licenceFor,
+} from './licence';
 import { isOfBrands } from './names';
 import type { Range } from './reader';
 
@@ -44,6 +50,8 @@ export interface Criterion {
   fact?: (bike: IndexedBike) => string | undefined;
   /** Qué hace falta con una moto que no lo cumple. Sustituye a «No cumple» y al dato. */
   need?: ((bike: IndexedBike) => string | undefined) | undefined;
+  /** Condición que no depende de la moto y que se avisa en la respuesta. */
+  note?: string;
 }
 
 const FACTS: Partial<Record<NumericSpec, string>> = {
@@ -251,8 +259,10 @@ const exceeds = (
 export const ridableWith = (
   licence: Exclude<Licence, 'A'>,
   label: string,
+  note?: string,
 ): Criterion => ({
   label,
+  ...(note && { note }),
   required: true,
   weight: 2,
   score: (bike) => {
@@ -272,7 +282,8 @@ export const ridableWith = (
     if (!needed) return undefined;
     return licence === 'A2' && canBeRestricted(bike)
       ? 'carnet A (por potencia se podría limitar a A2)'
-      : `carnet ${needed}`;
+      : // Quien solo puede llevar ciclomotores puede tener el B, pero aún no le vale.
+        `carnet ${licence === 'AM' ? needed : describeLicence(bike)}`;
   },
   need: (bike) => {
     const needed = licenceFor(bike);

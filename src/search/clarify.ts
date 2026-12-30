@@ -47,7 +47,7 @@ const CAR_LICENCE =
   '(?:(?:el |mi |su )?(?:carnet?|permiso|licencia) (?:del? )?(?:coche|b)|(?:el )?b(?![- ]?(?:king|\\d))|el del? coche)\\b';
 /** Carnet obtenido hace menos de tres años. */
 const LATELY =
-  '(?:(?:el |la )?(?:ano|mes|semana) pasad[oa]|est[ea] (?:ano|mes|semana)|hace (?:poco|nada|(?:unos |un |\\d+ )?(?:mes|meses|semanas|dias)|(?:un|1|dos|2) anos?(?: y medio)?|menos de 3 anos))';
+  '(?:(?:el |la )?(?:ano|mes|semana) pasad[oa]|est[ea] (?:ano|mes|semana|primavera|verano|otono|invierno)|hace (?:poco|nada|(?:unos |un |\\d+ )?(?:mes|meses|semanas|dias)|(?:un|1|dos|2) anos?(?: y medio)?|menos de 3 anos))';
 
 const WILL_GET_A2 =
   '(?:(?:me )?(?:voy a|quiero|pienso|estoy) (?:sacar(?:me)?|sacando(?:me)?)|me (?:saco|sacare)|voy a por|quiero|me apunto|(?<=\\bhasta que )me saque|estoy sacandome) (?:el |al |ya )*(?:carnet )?(?:de )?a-?2\\b(?: (?:(?:este|el proximo) (?:ano|mes|verano)|el (?:ano|mes) que viene|en (?:un ano|\\d+ (?:anos|meses)|[a-z]+)|pronto)\\b)?';
@@ -834,14 +834,14 @@ const PLAIN: Rewrite[] = [
   // El carnet de coche no permite llevar una 125 hasta los tres años de antigüedad.
   [
     new RegExp(
-      `\\b(?:(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos)|menos de 3) anos?(?: y (?:medio|pico))? (?:con |que (?:tengo|me saque) )${CAR_LICENCE}`,
+      `\\b(?:(?:(?:llevo|tengo desde hace|hace) (?:menos de 3|casi 3|un|1|2|dos)|menos de 3) anos?(?: y (?:medio|pico))?|llevo (?:unos |[12]?\\d )?mes(?:es)?) (?:con |que (?:tengo|me saque) )${CAR_LICENCE}`,
       'g',
     ),
     'carnet de cochenovel',
   ],
   [
     new RegExp(
-      `\\b(?:tengo desde hace (?:un|1|2|dos) anos? |desde hace (?:un|1|2|dos) anos? tengo |me faltan? [^,.;|]*? para los (?:3|tres) anos (?:de|con) |(?:aun |todavia )?no (?:llego a(?: los)?|tengo|llevo) (?:los )?(?:3|tres) anos (?:de|con) )${CAR_LICENCE}`,
+      `\\b(?:tengo desde hace (?:un|1|2|dos) anos? |desde hace (?:un|1|2|dos) anos? tengo |me faltan? [^,.;|]*? para los (?:3|tres) anos (?:de|con) |(?:aun |todavia )?no (?:(?:llego a(?: los)?|tengo|llevo) (?:los )?(?:3|tres) anos (?:de|con)|hace (?:3|tres) anos que tengo) )${CAR_LICENCE}`,
       'g',
     ),
     'carnet de cochenovel',
@@ -1030,7 +1030,7 @@ const PLAIN: Rewrite[] = [
   ],
   [
     new RegExp(
-      `\\b(?:me )?(?:(?:saque|he sacado|aprobe) ${CAR_LICENCE} ${LATELY}|acab[ao] de (?:sacar(?:me)?|aprobar) ${CAR_LICENCE}(?! hace))\\b|${CAR_LICENCE} nuevo\\b`,
+      `\\b(?:me )?(?:(?:saque|he sacado|aprobe) ${CAR_LICENCE} ${LATELY}|acab[ao] de (?:sacar(?:me)?|aprobar) ${CAR_LICENCE}(?! hace))\\b|${CAR_LICENCE}(?: (?:nuevo|reciente|recien sacado|de menos de 3 anos|desde (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?! (?:del? )?\\d))|,? (?:y )?me lo saque ${LATELY})\\b`,
       'g',
     ),
     'carnet de cochenovel',

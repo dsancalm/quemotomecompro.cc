@@ -69,7 +69,13 @@ export const LICENCE_RULES: Rule[] = [
   ['\\ba-?1\\b', [ridableWith('A1', 'Carnet A1')]],
   [
     '\\b(?:carnet|carne|permiso|licencia) (?:del? )?(?:coche|b)\\b|\\b(?:el|solo) (?:b|de coche)\\b',
-    [ridableWith('A1', 'Carnet de coche con más de 3 años')],
+    [
+      ridableWith(
+        'A1',
+        'Carnet de coche con más de 3 años',
+        'Con el B hacen falta tres años de carnet.',
+      ),
+    ],
   ],
   [
     '\\bcochenovel\\b',
@@ -77,6 +83,7 @@ export const LICENCE_RULES: Rule[] = [
       ridableWith(
         'AM',
         'Carnet de coche con menos de 3 años: solo ciclomotores',
+        'Con el B desde hace menos de tres años todavía no puedes llevar una 125, solo ciclomotores.',
       ),
     ],
   ],
@@ -210,7 +217,7 @@ export const RULES: Rule[] = [
     [prefer('consumptionL100Km', 2, 7, 'Consumo bajo', 3)],
   ],
   [
-    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bmenos (?:peso|kilos)\\b(?! de)|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|(?:\\||\\balgo) *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b',
+    '\\b(?:muy |mas )?(?:liger[ao]s?|ligerit[ao]|manejables?|agil(?:es)?)\\b|\\bpoco peso\\b|\\bmenos (?:peso|kilos)\\b(?! de)|\\bpes[ae]n? (?:poco|menos)\\b(?! de)|\\bmotos? pequen(?:it)?as?\\b|(?:\\||\\balgo) *(?:muy |mas )?pequen(?:it)?[ao]s?\\b|\\bno (?:pese mucho|muy pesad[ao]s?)\\b|\\bfacil(?:es)? (?:de|para) aparcar\\b',
     [prefer('weightKg', 110, 260, 'Ligera')],
   ],
   [
@@ -244,7 +251,8 @@ export const RULES: Rule[] = [
     [prefer('tankL', 22, 10, 'Depósito grande')],
   ],
   [
-    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimera moto\\b|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|motos?|muy|sea) facil(?:it[ao])?\\b|(?<!\\b(?:pistas?|caminos?) )\\bfacil(?:es)?\\b(?= *(?:$|[,.;|]))',
+    // El tipo ya se ha leído y en su lugar hay una barra: "primera scooter".
+    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimer[oa]? moto\\b|\\bmi primera\\b(?! (?:opcion|idea|ruta|hij[ao])\\b)|\\bprimer[oa]?\\b(?= *(?:\\||125\\b))|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|motos?|muy|sea) facil(?:it[ao])?\\b|(?<!\\b(?:pistas?|caminos?) )\\bfacil(?:es)?\\b(?= *(?:$|[,.;|]))',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -298,7 +306,7 @@ export const RULES: Rule[] = [
     [aboutSize({ max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|venir del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
+    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|venir del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\bpara (?:trabajar|currar)\\b${NO_MOTORWAY}|\\bde compras\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
     [
       suits('Ciudad', {
         scooter: 1,
@@ -395,7 +403,7 @@ export const RULES: Rule[] = [
     ],
   ],
   [
-    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
+    '\\bpasajer[oa]s?\\b|\\bacompanantes?\\b|\\b(?:dos|2) personas\\b|\\b(?:para|viajar|ir|irnos|vamos|viajes) (?:l[ao]s )?(?:dos|2)(?: personas)?\\b(?! \\d)|\\b(?:con|llevar a?|detras)(?: de)? (?:la |el |mi |mis )?(?:pareja|parienta|churri|mujer|marido|novi[oa]s?|hij[oa]s?|amig[oa]s?)\\b|\\bllevar a l[ao]s (?:hij|nin)[oa]s\\b|\\bpaquete\\b|[|] *l[ao]s (?:dos|2)\\b(?! \\d)|\\b(?:a|ir|vamos) (?:dos|2)\\b(?! \\d)|\\ben pareja\\b|\\ba duo\\b',
     [
       suits('Llevar pasajero', {
         touring: 1,
@@ -447,8 +455,29 @@ export const UNSUPPORTED: [string, string][] = [
   // `rephrase` lo introduce en lugar de "de 0 a 100".
   ['\\bacelera[a-z]*\\b', 'la aceleración'],
   ['\\bvibraciones\\b|\\bvibr[ae]n?\\b', 'las vibraciones'],
-  ['\\bsonido\\b|\\bsuene?\\b', 'el sonido'],
-  ['\\bbonit[ao]s?\\b|\\bguap[ao]s?\\b|\\bbell[ao]s?\\b', 'la estética'],
+  [
+    '\\b(?:(?:haga|meta) )?(?:(?:poco|mucho) )?ruido\\b|\\bruidos[ao]s?\\b|\\bsilencios[ao]s?\\b|\\bsonido\\b|\\bsuene?\\b',
+    'el sonido',
+  ],
+  ['\\b(?:bonit|guap|bell|chul)[ao]s?\\b|\\bque mole\\b', 'la estética'],
+  [
+    '(?<!\\b(?:estoy|estar)(?: [a-z]+)? )\\bseguras?\\b|\\bseguridad\\b',
+    'la seguridad',
+  ],
+  ['\\bcalidad ?-? ?precio\\b', 'la relación calidad-precio'],
+  [
+    '\\b(?:hueco|sitio|espacio) (?:para|bajo) (?:el |un |dos )?(?:cascos?|asiento)\\b|\\bquepan? (?:el |un |dos )?cascos?\\b',
+    'el hueco para el casco',
+  ],
+  ['\\bruedas? (?:grande|alta|pequena)s?\\b', 'el tamaño de las ruedas'],
+  [
+    '\\b(?:guard|duerm|aparc)[a-z]* (?:siempre )?en (?:la calle|(?:el |un )?garaje)\\b',
+    'dónde la guardas',
+  ],
+  [
+    '\\bpolivalentes?\\b|\\btodo uso\\b|\\b(?:para|sirva en) (?:un poco de )?to(?:do)?\\b(?! (?:el|lo|tipo|terreno)\\b)',
+    'si una moto sirve para todo',
+  ],
   [
     '\\bcolor(?:es)?\\b|\\b(?:roj|negr|blanc|amarill)[ao]s?\\b|\\b(?:azul|verde|gris|naranja)(?:es|s)?\\b',
     'el color',
@@ -457,6 +486,10 @@ export const UNSUPPORTED: [string, string][] = [
   ['\\brevoluciones\\b', 'las revoluciones del motor'],
   ['\\bmatriculables?\\b', 'si se puede matricular'],
   ['\\beuro ?[3-6]\\b', 'la norma de emisiones'],
+  [
+    '\\betiqueta(?: (?:(?:medio)?ambiental|eco|cero|[0bc]))?\\b',
+    'la etiqueta ambiental',
+  ],
   ['\\b(?:tres|3) ruedas\\b', 'el número de ruedas'],
   ['\\b(?:dos|2|cuatro|4) ?t(?:iempos)?\\b', 'los tiempos del motor'],
   [

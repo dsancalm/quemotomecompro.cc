@@ -62,6 +62,19 @@ describe('cuando se pregunta un dato de una moto', () => {
     );
   });
 
+  it('de una 125 dice que también vale el carnet de coche', () => {
+    const { summary } = answer('qué carnet necesito para la pcx125', [
+      like('Honda', 'PCX125', {
+        yearFrom: 2021,
+        yearTo: 2026,
+        specs: { displacementCc: 125, weightKg: 130, powerKw: 9.2 },
+      }),
+    ]);
+    expect(summary[0]).toBe(
+      'Carnet mínimo de la Honda PCX125 (2021-2026): A1. También vale el B con tres años de antigüedad.',
+    );
+  });
+
   it('el carnet que se tiene sigue siendo un requisito', () => {
     expect(ask('tengo el carnet a2, z900').summary[0]).not.toContain(
       'Carnet mínimo',
