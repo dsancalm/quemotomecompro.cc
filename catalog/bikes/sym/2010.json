@@ -711,6 +711,12 @@
    "topSpeedKmh": 110
   },
   "registrations": 980,
+  "photo": {
+   "file": "sym-joymaxgts300.webp",
+   "author": "vincent564",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sym_Joymax_GTS300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -749,6 +755,12 @@
    "topSpeedKmh": 99
   },
   "registrations": 3794,
+  "photo": {
+   "file": "sym-joymaxgts300.webp",
+   "author": "vincent564",
+   "license": "CC-BY-2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sym_Joymax_GTS300i.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1130,10 +1142,10 @@
   },
   "registrations": 122,
   "photo": {
-   "file": "sym-symphony125.webp",
-   "author": "AVMOTO",
+   "file": "sym-symphonysr125.webp",
+   "author": "Jeanhousen",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
   },
   "sources": [
    {
@@ -1163,10 +1175,10 @@
   },
   "registrations": 5817,
   "photo": {
-   "file": "sym-symphony125.webp",
-   "author": "AVMOTO",
+   "file": "sym-symphonysr125.webp",
+   "author": "Jeanhousen",
    "license": "CC-BY-SA-4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
   },
   "sources": [
    {

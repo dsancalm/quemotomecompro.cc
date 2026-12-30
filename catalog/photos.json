@@ -833,9 +833,9 @@
  },
  "BMW/C400X": {
   "file": "bmw-c400x.webp",
-  "author": "AVMOTO",
+  "author": "Corvettec6r",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X_2025.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_C400X.jpg"
  },
  "BMW/C600SPORT": {
   "file": "bmw-c600sport.webp",
@@ -3586,7 +3586,12 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_1997_CR250R_in_the_Honda_Collection_Hall.JPG"
  },
  "HONDA/CR500R": null,
- "HONDA/CRF1000LAFRICATWIN": null,
+ "HONDA/CRF1000LAFRICATWIN": {
+  "file": "honda-crf1000lafricatwin.webp",
+  "author": "Morio",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CRF1000L_front-left_2016_Auto_China.jpg"
+ },
  "HONDA/CRF1000LAFRICATWINADVENTURESPORTS": null,
  "HONDA/CRF1100LAFRICATWIN": {
   "file": "honda-crf1100lafricatwin.webp",
@@ -3737,9 +3742,9 @@
  },
  "HONDA/FORZA750": {
   "file": "honda-forza750.webp",
-  "author": "Chanokchon",
-  "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Honda_Forza_750.jpg"
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Honda_Forza_750_Special_Edition.jpg"
  },
  "HONDA/FTR223": null,
  "HONDA/FX650VIGOR": null,
@@ -5507,9 +5512,9 @@
  },
  "KTM/1290SUPERDUKER": {
   "file": "ktm-1290superduker.webp",
-  "author": "Nicholas Gemini",
+  "author": "Cjp24",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R@Motodays_2017.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:KTM_1290_Super_Duke_R,_right_view.jpg"
  },
  "KTM/1290SUPERDUKERR": {
   "file": "ktm-1290superdukerr.webp",
@@ -5771,16 +5776,21 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_RS-X_125_2025.jpg"
  },
  "KYMCO/AGILITYCARRY125": null,
- "KYMCO/AGILITYCITY125": null,
+ "KYMCO/AGILITYCITY125": {
+  "file": "kymco-agilitycity125.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_125_R16%2B.jpg"
+ },
  "KYMCO/AGILITYCITY150": null,
  "KYMCO/AGILITYCITY200": null,
  "KYMCO/AGILITYCITY300": null,
  "KYMCO/AGILITYNX125": null,
  "KYMCO/AGILITYS125": {
   "file": "kymco-agilitys125.webp",
-  "author": "AVMOTO",
+  "author": "MotorideSA",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_2026.jpg"
  },
  "KYMCO/AK550": {
   "file": "kymco-ak550.webp",
@@ -5813,8 +5823,18 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2000_Kymco_Dink_150_LX_front.jpg"
  },
  "KYMCO/DTX": null,
- "KYMCO/DTX125": null,
- "KYMCO/DTX350": null,
+ "KYMCO/DTX125": {
+  "file": "kymco-dtx350.webp",
+  "author": "JINAN45",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_DTX360_2024.jpg"
+ },
+ "KYMCO/DTX350": {
+  "file": "kymco-dtx350.webp",
+  "author": "JINAN45",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_DTX360_2024.jpg"
+ },
  "KYMCO/FILLY125": null,
  "KYMCO/GRANDDINK": {
   "file": "kymco-granddink.webp",
@@ -5830,8 +5850,18 @@
  },
  "KYMCO/GRANDDINK300": null,
  "KYMCO/KPIPE125": null,
- "KYMCO/KXCT125": null,
- "KYMCO/KXCT300": null,
+ "KYMCO/KXCT125": {
+  "file": "kymco-kxct300.webp",
+  "author": "王 厭厭",
+  "license": "PDM-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_K-XCT_scooter.jpg"
+ },
+ "KYMCO/KXCT300": {
+  "file": "kymco-kxct300.webp",
+  "author": "王 厭厭",
+  "license": "PDM-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_K-XCT_scooter.jpg"
+ },
  "KYMCO/LIKE125": {
   "file": "kymco-like125.webp",
   "author": "GT1976",
@@ -5892,7 +5922,12 @@
  "KYMCO/SUPERDINK": null,
  "KYMCO/SUPERDINK125": null,
  "KYMCO/SUPERDINK300": null,
- "KYMCO/SUPERDINK350": null,
+ "KYMCO/SUPERDINK350": {
+  "file": "kymco-superdink350.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown_350_2023.jpg"
+ },
  "KYMCO/SUPERDINKGT125": null,
  "KYMCO/SUPERDINKGT350": null,
  "KYMCO/XCITING": {
@@ -8435,9 +8470,9 @@
  },
  "SUZUKI/VSTROM1050": {
   "file": "suzuki-vstrom1050.webp",
-  "author": "ShunyaIshiwatari",
+  "author": "Maaj01",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_V-Strom_1050.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_DL1050_V-Strom_XT.jpg"
  },
  "SUZUKI/VSTROM250": {
   "file": "suzuki-vstrom250.webp",
@@ -8621,7 +8656,12 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_X_125_2026.jpg"
  },
- "SYM/JOYMAX125": null,
+ "SYM/JOYMAX125": {
+  "file": "sym-joymaxgts300.webp",
+  "author": "vincent564",
+  "license": "CC-BY-2.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sym_Joymax_GTS300i.jpg"
+ },
  "SYM/JOYMAX250": null,
  "SYM/JOYMAX300": {
   "file": "sym-joymax300.webp",
@@ -8667,10 +8707,10 @@
  "SYM/MIO115": null,
  "SYM/SPORTRIDER125I": null,
  "SYM/SYMPHONY125": {
-  "file": "sym-symphony125.webp",
-  "author": "AVMOTO",
+  "file": "sym-symphonysr125.webp",
+  "author": "Jeanhousen",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR_125.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_SR.jpg"
  },
  "SYM/SYMPHONY150": null,
  "SYM/SYMPHONYCARGO125": null,
@@ -9481,7 +9521,12 @@
  "VOGE/650DS": null,
  "VOGE/650DSX": null,
  "VOGE/AC350": null,
- "VOGE/DS525X": null,
+ "VOGE/DS525X": {
+  "file": "voge-ds525x.webp",
+  "author": "2022mmbcu",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_525_DSX_Valico_2023.jpg"
+ },
  "VOGE/DS625X": {
   "file": "voge-ds625x.webp",
   "author": "Motodyva1995",
@@ -9494,9 +9539,19 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_800DS_Rally.jpg"
  },
- "VOGE/DS900X": null,
+ "VOGE/DS900X": {
+  "file": "voge-ds900x.webp",
+  "author": "Retired electrician",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Voge_Valico_900,_July_2026_01.jpg"
+ },
  "VOGE/ER10": null,
- "VOGE/R125": null,
+ "VOGE/R125": {
+  "file": "voge-r125.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_Brivido_125R.jpg"
+ },
  "VOGE/R125S": {
   "file": "voge-r125s.webp",
   "author": "MotorideSA",
@@ -9579,9 +9634,9 @@
  },
  "WOTTAN/STORM125": {
   "file": "wottan-storm125.webp",
-  "author": "AVMOTO",
+  "author": "Herodotptlomeu",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wottan_Tato_Storm-X_125.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wottan_Storm.jpg"
  },
  "WOTTAN/STORMR": null,
  "WOTTAN/STORMS300": null,
@@ -9972,7 +10027,12 @@
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tenere_700.jpg"
  },
- "YAMAHA/TENERE700WORLDRAID": null,
+ "YAMAHA/TENERE700WORLDRAID": {
+  "file": "yamaha-tenere700worldraid.webp",
+  "author": "Efendi17",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:YamT7WR2022bl.jpg"
+ },
  "YAMAHA/TMAX500": null,
  "YAMAHA/TMAX530": {
   "file": "yamaha-tmax530.webp",
@@ -10557,7 +10617,12 @@
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125_C2.jpg"
  },
  "ZONTES/125D": null,
- "ZONTES/125E": null,
+ "ZONTES/125E": {
+  "file": "zontes-350e.webp",
+  "author": "Chanokchon",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Zontes_350E.jpg"
+ },
  "ZONTES/125G": null,
  "ZONTES/125G1": {
   "file": "zontes-125g1.webp",
@@ -10575,7 +10640,12 @@
  "ZONTES/125U": null,
  "ZONTES/125U1": null,
  "ZONTES/125V": null,
- "ZONTES/125X": null,
+ "ZONTES/125X": {
+  "file": "zontes-125x.webp",
+  "author": "Chanokchon",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Zontes_150X.jpg"
+ },
  "ZONTES/125Z2": {
   "file": "zontes-125z2.webp",
   "author": "802xr",
@@ -12075,12 +12145,18 @@
  "ktm-990-adventure-2006": null,
  "ktm-990-adventure-2009": null,
  "ktm-990-adventure-2012": null,
+ "kymco-agility-city-125-2023": {
+  "file": "kymco-agilitycity125-2023.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_16%2B_2023.jpg"
+ },
  "kymco-agility-s-125-2023": null,
  "kymco-agility-s-125-2025": {
   "file": "kymco-agilitys125.webp",
-  "author": "AVMOTO",
+  "author": "MotorideSA",
   "license": "CC-BY-SA-4.0",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_ABS_2025.jpg"
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Agility_S_125_2026.jpg"
  },
  "kymco-ak-550-2017": null,
  "kymco-ak-550-2023": null,
@@ -12122,6 +12198,18 @@
  },
  "kymco-people-s-2018": null,
  "kymco-people-s-2020": null,
+ "kymco-super-dink-125-2014": {
+  "file": "kymco-superdink125-2014.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown.jpg"
+ },
+ "kymco-super-dink-125-2017": {
+  "file": "kymco-superdink350.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Downtown_350_2023.jpg"
+ },
  "laverda-750-s-formula-1998": null,
  "laverda-750-s-formula-1999": null,
  "malaguti-dune-125-2019": null,
@@ -12412,6 +12500,18 @@
   "license": "CC-BY-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Piaggio_Liberty_S_125_ABS.jpg"
  },
+ "piaggio-medley-125-2016": {
+  "file": "piaggio-medley125-2016.webp",
+  "author": "Corvettec6r",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley.jpg"
+ },
+ "piaggio-medley-125-2020": {
+  "file": "piaggio-medley125-2020.webp",
+  "author": "NiloGlock",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley_S_2020_-_Meteor_black.jpg"
+ },
  "piaggio-mp3-300-2015": null,
  "piaggio-mp3-300-2017": null,
  "piaggio-mp3-300-2019": null,
@@ -12652,6 +12752,12 @@
  "sym-fiddle-125-2021": null,
  "sym-jet-14-125-2017": null,
  "sym-jet-14-125-2021": null,
+ "sym-jet-14-125-lc-2021": {
+  "file": "sym-jet14125lc.webp",
+  "author": "Corvettec6r",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_in_Avellino.jpg"
+ },
  "sym-joymax-300-2013": null,
  "sym-joymax-300-2017": null,
  "sym-maxsym-400-2012": null,
@@ -13058,6 +13164,12 @@
   "license": "CC-BY-SA-3.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YAMAHA_TDM900_ABS_2008_Yamaha_Communication_Plaza.jpg"
  },
+ "yamaha-tracer-7-2021": {
+  "file": "yamaha-tracer7-2021.webp",
+  "author": "Atirador",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_700.jpg"
+ },
  "yamaha-tracer-900-2017": null,
  "yamaha-tracer-900-2018": null,
  "yamaha-tracer-900-2019": null,
@@ -13093,11 +13205,23 @@
  "yamaha-xjr1300-1999": null,
  "yamaha-xjr1300-2002": null,
  "yamaha-xjr1300-2007": null,
+ "yamaha-xmax-125-2014": {
+  "file": "yamaha-xmax125-2020.webp",
+  "author": "Cjp24",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX,_2020.jpg"
+ },
  "yamaha-xmax-125-2021": {
   "file": "yamaha-xmax300.webp",
   "author": "Chanokchon",
   "license": "CC-BY-SA-4.0",
   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_XMAX_300_Connected.jpg"
+ },
+ "yamaha-xmax-400-2017": {
+  "file": "yamaha-xmax125-2020.webp",
+  "author": "Cjp24",
+  "license": "CC-BY-SA-4.0",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX,_2020.jpg"
  },
  "yamaha-xsr700-2016": null,
  "yamaha-xsr700-2017": {

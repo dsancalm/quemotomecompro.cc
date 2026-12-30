@@ -326,6 +326,12 @@
    "priceEur": 14999
   },
   "registrations": 2347,
+  "photo": {
+   "file": "yamaha-tenere700worldraid.webp",
+   "author": "Efendi17",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:YamT7WR2022bl.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -382,6 +388,12 @@
    "priceEur": 10498
   },
   "registrations": 4871,
+  "photo": {
+   "file": "yamaha-tracer7-2021.webp",
+   "author": "Atirador",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_Tracer_700.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

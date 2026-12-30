@@ -400,6 +400,12 @@
    "priceEur": 3479
   },
   "registrations": 8877,
+  "photo": {
+   "file": "piaggio-medley125-2016.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

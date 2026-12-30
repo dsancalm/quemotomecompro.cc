@@ -316,6 +316,12 @@
    "consumptionL100Km": 2.9
   },
   "registrations": 3720,
+  "photo": {
+   "file": "zontes-350e.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Zontes_350E.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -417,6 +423,12 @@
    "consumptionL100Km": 2.6
   },
   "registrations": 10419,
+  "photo": {
+   "file": "zontes-125x.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2026_Zontes_150X.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

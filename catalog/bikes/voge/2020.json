@@ -618,6 +618,12 @@
    "topSpeedKmh": 160
   },
   "registrations": 4806,
+  "photo": {
+   "file": "voge-ds525x.webp",
+   "author": "2022mmbcu",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_525_DSX_Valico_2023.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -738,6 +744,12 @@
    "priceEur": 12936
   },
   "registrations": 10906,
+  "photo": {
+   "file": "voge-ds900x.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Voge_Valico_900,_July_2026_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -791,6 +803,12 @@
    "topSpeedKmh": 110
   },
   "registrations": 4648,
+  "photo": {
+   "file": "voge-r125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voge_Brivido_125R.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

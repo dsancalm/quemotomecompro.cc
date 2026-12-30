@@ -1562,6 +1562,12 @@
    "priceEur": 15797
   },
   "registrations": 4598,
+  "photo": {
+   "file": "honda-crf1000lafricatwin.webp",
+   "author": "Morio",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CRF1000L_front-left_2016_Auto_China.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

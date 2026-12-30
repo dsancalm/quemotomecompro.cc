@@ -222,6 +222,12 @@
    "priceEur": 4099
   },
   "registrations": 13619,
+  "photo": {
+   "file": "piaggio-medley125-2020.webp",
+   "author": "NiloGlock",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Medley_S_2020_-_Meteor_black.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

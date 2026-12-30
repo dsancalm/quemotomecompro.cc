@@ -370,6 +370,12 @@
    "consumptionL100Km": 2.4
   },
   "registrations": 9271,
+  "photo": {
+   "file": "sym-jet14125lc.webp",
+   "author": "Corvettec6r",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Jet_14_in_Avellino.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

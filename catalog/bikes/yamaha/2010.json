@@ -2037,6 +2037,12 @@
    "priceEur": 5265
   },
   "registrations": 21200,
+  "photo": {
+   "file": "yamaha-xmax125-2020.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX,_2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2165,6 +2171,12 @@
    "priceEur": 7899
   },
   "registrations": 5118,
+  "photo": {
+   "file": "yamaha-xmax125-2020.webp",
+   "author": "Cjp24",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yamaha_XMAX,_2020.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
