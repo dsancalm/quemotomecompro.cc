@@ -234,7 +234,17 @@ export function recommend(
 ): Recommendation {
   const request = withoutMisfit(asked, catalog);
   const { brands, excludedBrands, named, name } = request;
-  const criteria = demoteScooters(request.criteria);
+  // Quien pide una época ya sabe que la moto será antigua.
+  const isDated = request.criteria.some(({ isPeriod }) => isPeriod);
+  const criteria = demoteScooters(request.criteria).map((criterion) =>
+    // «La más barata de 2010» no se sigue vendiendo, y se decide por la tarifa de entonces.
+    isDated && criterion.isExtreme && criterion.metric?.spec === 'priceEur'
+      ? {
+          ...criterion,
+          score: ({ specs }: IndexedBike) => specs.priceEur && 1,
+        }
+      : criterion,
+  );
   const labels = [
     ...(brands.length ? [`Marca: ${brands.join(' o ')}`] : []),
     // Sin este aviso no se sabría que solo se ha consultado ese modelo.
@@ -255,8 +265,6 @@ export function recommend(
       ofOrder: [],
     };
 
-  // Quien pide una época ya sabe que la moto será antigua.
-  const isDated = criteria.some(({ isPeriod }) => isPeriod);
   const pool = choosePool(request, catalog);
   const isSummed = criteria.includes(popular) && !isDated && !named;
   const ranked = (isSummed ? withAllSales(pool, catalog) : pool).map((bike) =>
@@ -277,6 +285,7 @@ export function recommend(
   const isShown = new Set(distinct);
   const others = ranked.filter((item) => !item.distance && !isShown.has(item));
   const total = fits + others.length;
+  const list = [...chosen.slice(0, fits), ...others, ...chosen.slice(fits)];
   const explain = ({ bike, misses }: Ranked) => ({
     bike,
     facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
@@ -286,14 +295,11 @@ export function recommend(
     kind: 'recommendation',
     criteria: labels,
     total,
-    candidates: [
-      ...chosen.slice(0, fits),
-      ...others,
-      ...chosen.slice(fits),
-    ].map(explain),
+    candidates: list.map(explain),
     ...summarize(
       request,
-      chosen.slice(0, SUMMARIZED).map(explain),
+      list.slice(0, SUMMARIZED).map(explain),
+      list.length > SUMMARIZED,
       total,
       // Es posible que cumplan los requisitos, pero falta el dato que lo confirma.
       ranked.filter(
@@ -303,6 +309,7 @@ export function recommend(
       explainUnranked(
         criteria,
         ranked.filter(({ distance }) => !distance),
+        isDated,
       ),
       isSummed,
     ),
@@ -315,6 +322,14 @@ export function recommend(
  */
 function bestAt(criterion: Criterion, bikes: IndexedBike[]): number[] {
   const { metric, required, isExtreme, score } = criterion;
+  // A partir de cierta potencia, para la carretera da igual tener más.
+  if (
+    metric?.spec === 'powerKw' &&
+    !required &&
+    !isExtreme &&
+    bikes.every((bike) => score(bike) === 1)
+  )
+    return [];
   // «¿Cuál pesa menos?» se contesta aunque la diferencia sea pequeña.
   if (metric) return winners(metric, bikes, isExtreme && 0);
   const scores = bikes.map((bike) =>
@@ -475,10 +490,14 @@ const explainNothingUnderstood = ({ unsupported }: Request) =>
     : 'No se ha entendido la búsqueda. Puedes indicar la cilindrada, el tipo de moto, el uso, tu estatura o el nombre de un modelo.';
 
 /** La "más ligera" se determina solo entre las motos que tienen el dato. */
-const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
+const explainUnranked = (
+  criteria: Criterion[],
+  ranked: Ranked[],
+  isDated: boolean,
+) =>
   criteria.flatMap(({ isExtreme, label, score, metric }) => {
     const count = ranked.filter(({ bike }) => score(bike) === undefined).length;
-    if (isExtreme && count && metric?.spec === 'priceEur')
+    if (isExtreme && count && metric?.spec === 'priceEur' && !isDated)
       return count === ranked.length
         ? `«${label}» no se puede decidir porque no consta el precio de ninguna que siga a la venta, y la tarifa de hace años no dice cuánto cuesta ahora.`
         : `«${label}» se decide por la tarifa de nueva en Países Bajos, solo entre las motos que siguen a la venta y tienen el dato: ${formatNumber(ranked.length - count)} de ${formatNumber(ranked.length)}.`;
@@ -560,6 +579,7 @@ export const explainLimits = ({
 function summarize(
   request: Request,
   candidates: Candidate[],
+  isCut: boolean,
   total: number,
   uncertain: number,
   unranked: string[],
@@ -647,19 +667,24 @@ function summarize(
     `La que mejor encaja es la ${fullName(first.bike)} (${yearRange(first.bike)})${facts}.`,
   );
   // Las motos que cumplen todos los requisitos van primero. Si las hay, solo se citan esas.
-  const next = others
-    .slice(0, total ? Math.min(2, total - 1) : 2)
-    .map(({ bike }) => `la ${fullName(bike)}`);
+  // Otra generación de una moto ya citada no añade nada, porque se escribiría igual.
+  const next = [
+    ...new Set(
+      others
+        .slice(0, total ? total - 1 : undefined)
+        .map(({ bike }) => fullName(bike)),
+    ),
+  ]
+    .filter((name) => name !== fullName(first.bike))
+    .slice(0, 2)
+    .map((name) => `la ${name}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
   if (isSummed)
     summary.push(
       'Las matriculaciones suman las de España y Países Bajos y todas las generaciones de cada modelo.',
     );
-  const gaps = [
-    ...unranked,
-    ...explainGaps(criteria, candidates, total > candidates.length),
-  ];
+  const gaps = [...unranked, ...explainGaps(criteria, candidates, isCut)];
   ofWhole.push(...gaps);
   ofOrder.push(...gaps);
   summary.push(...gaps, ...explainLimits(request));

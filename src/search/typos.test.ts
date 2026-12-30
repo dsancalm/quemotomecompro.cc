@@ -51,6 +51,12 @@ describe('erratas', () => {
     'para bajar al pueblo',
     'para mi nuera',
     'nieva',
+    // Se leían como «Yamaha», «Tracer», «trabajo» y «trail».
+    'una moto llamada africa twin',
+    'me llamaba la atencion la vespa',
+    'moto para trazar curvas',
+    'el trabaja de noche',
+    'que traia maletas',
   ])('no toma «%s» por una errata', (query) => {
     expect(answer(query, testBikes).summary.join(' ')).not.toContain(
       'Se ha leído',

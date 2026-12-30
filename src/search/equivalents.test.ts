@@ -160,6 +160,7 @@ const GROUPS = [
     'llevo unos 32 meses con el b',
     'aún no hace tres años que tengo el b',
     'tengo carnet de coche desde marzo',
+    'tengo carnet de coche desde marzo, hace 8 meses',
     'saqué el carnet de coche este verano',
   ],
   [
@@ -168,6 +169,8 @@ const GROUPS = [
     'scooter, carnet de coche desde 2015',
     'scooter, carnet de coche desde marzo de 2015',
     'scooter, llevo 36 meses con el b',
+    'scooter, carnet de coche desde marzo de hace 3 años',
+    'scooter, carnet de coche desde marzo, hace 10 años',
   ],
   ['scooter, carnet am', 'scooter para mi hija con el am'],
   // La edad corresponde a la moto y no a quien conduce.
@@ -201,7 +204,20 @@ const GROUPS = [
   ['moto turismo, carretera, carnet a2', 'moto turismo carretera a2'],
   // Con el artículo, la A-2 es la autovía.
   ['voy por la carretera', 'voy por la carretera a2'],
+  ['voy por carretera', 'voy por carretera a2'],
+  ['naked, hago mucha carretera', 'naked, hago mucha carretera a2'],
+  ['naked, carretera madrid burgos', 'naked, carretera a1 madrid burgos'],
   ['naked para autovia', 'naked autovia a2'],
+  // Quien trabaja en el campo no circula entre el tráfico.
+  ['trail, campo', 'trail para trabajar en el campo'],
+  ['trail', 'trail para trabajar en la finca'],
+  ['potencia tranquila, asfalto', 'asfalto pero sin mucha potencia'],
+  // Quien ya llega al suelo no pide un asiento bajo.
+  ['trail', 'trail, pongo los pies en el suelo sin problema'],
+  ['trail', 'trail, no me importa no llegar con los dos pies al suelo'],
+  // Solo la primera moto propia es de principiante.
+  ['naked 125', 'la primera 125 que tuve me gusto, naked'],
+  ['quiero una honda', 'mi primera eleccion seria una honda'],
   // Con guion también. El carnet no se escribe así.
   ['naked, mucha carretera y ciudad', 'naked, mucha carretera A-1 y ciudad'],
   ['carretera madrid zaragoza naked', 'carretera a-2 madrid zaragoza naked'],

@@ -53,6 +53,7 @@ export const automatic = suits('Automática (solo consta en los scooters)', {
 });
 
 export const calm = prefer('powerKw', 15, 90, 'Potencia tranquila');
+export const roadPower = prefer('powerKw', 45, 11, 'Potencia para carretera');
 
 type Rule = [pattern: string, criteria: Criterion[]];
 
@@ -264,7 +265,7 @@ export const RULES: Rule[] = [
   ],
   [
     // El tipo ya se ha leído y en su lugar hay una barra: "primera scooter".
-    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimer[oa]? moto\\b|\\bmi primera\\b(?! (?:opcion|idea|ruta|hij[ao])\\b)|\\bprimer[oa]?\\b(?= *(?:\\||125\\b))|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|motos?|muy|sea) facil(?:it[ao])?\\b|(?<!\\b(?:pistas?|caminos?) )\\bfacil(?:es)?\\b(?= *(?:$|[,.;|]))',
+    '\\bprincipiantes?\\b|\\bfacil(?:es)? de (?:llevar|manejar|conducir)\\b|\\bnovat[oa]s?\\b|\\bprimer[oa]? moto\\b|\\bmi primera\\b(?! (?:opcion|eleccion|idea|ruta|hij[ao])\\b)|(?<!\\bla )\\bprimer[oa]?\\b(?= *(?:\\||125\\b))|\\baprender\\b|\\bempiez[ao]\\b|\\bempezar\\b|\\bsin experiencia\\b|\\bsoy (?:muy )?nuev[oa]\\b|\\bnuev[oa] en (?:esto|las? motos?|el mundo)\\b|\\b(?:algo|motos?|muy|sea) facil(?:it[ao])?\\b|(?<!\\b(?:pistas?|caminos?) )\\bfacil(?:es)?\\b(?= *(?:$|[,.;|]))',
     [
       prefer('powerKw', 20, 75, 'Potencia fácil de llevar'),
       prefer('weightKg', 130, 240, 'Peso contenido', 1),
@@ -318,7 +319,7 @@ export const RULES: Rule[] = [
     [aboutSize({ max: 250 }, 'Poca cilindrada: hasta 250 cc')],
   ],
   [
-    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|venir del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\bpara (?:trabajar|currar)\\b${NO_MOTORWAY}|\\bde compras\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
+    `\\bciudad(?:es)?\\b|\\bcentro\\b|\\burban[oa]s?\\b|\\bcallejear\\b|\\btrafico\\b|\\batascos?\\b|\\b(?:ir )?(?:al?|volver del|venir del|el) (?:trabajo|trabajar|curro|currar|la oficina)\\b${NO_MOTORWAY}|\\bpara (?:trabajar|currar)\\b(?! (?:(?:en|por) (?:el |la |los )?(?:campo|finca|monte|huerta|pistas?|caminos)|con el ganado|de guardia)\\b)${NO_MOTORWAY}|\\bde compras\\b|\\btodos los dias\\b|\\bdia a dia\\b|\\brecados\\b|\\b(?:a|para) clase\\b|\\b(?:por|para|en) (?:madrid|barcelona|valencia|sevilla|zaragoza|malaga|murcia|bilbao|alicante)\\b|\\b(?:repart|mensajer)[a-z]*\\b|\\bglovo\\b|\\b(?:universidad|instituto|insti|colegio|cole)\\b|\\bdiario\\b${NO_MOTORWAY}`,
     [
       suits('Ciudad', {
         scooter: 1,
@@ -400,7 +401,7 @@ export const RULES: Rule[] = [
   ],
   [
     '\\bcarreteras?\\b|(?<!\\b(?:del|salir de|poco|acabe el) )\\basfalto\\b',
-    [onRoad, prefer('powerKw', 45, 11, 'Potencia para carretera')],
+    [onRoad, roadPower],
   ],
   // Para pasear no hace falta potencia.
   ['\\bpase(?:ar|os?)\\b', [onRoad]],

@@ -634,7 +634,7 @@ describe('recomendar', () => {
       const { candidates, summary } = recommend(query, catalog);
       expect(candidates[0]?.bike.model).toBe(model);
       expect(summary.join(' ')).toContain(
-        `en 3 de las 3 primeras (se estima por ${basis}). En esos casos, el orden es orientativo`,
+        `en 4 de 4 (se estima por ${basis}). En esos casos, el orden es orientativo`,
       );
       expect(candidates[0]?.facts.join(' ')).not.toMatch(/asiento|l\/100/);
     },
@@ -815,6 +815,53 @@ describe('recomendar', () => {
       '«La de más par» se decide entre las motos que tienen el dato, que falta en 1 de 2.',
     );
   });
+
+  // De otra forma saldrían antes las caras que se siguen vendiendo.
+  it('la más barata de una época puede haberse dejado de vender', () => {
+    const years = { yearFrom: 2009, category: 'naked' } as const;
+    const catalog = [
+      like('Honda', 'Cara', {
+        ...years,
+        yearTo: 2026,
+        specs: { priceEur: 14_000 },
+      }),
+      like('Honda', 'Barata', {
+        ...years,
+        yearTo: 2012,
+        specs: { priceEur: 900 },
+      }),
+    ];
+    expect(modelsFor('la mas barata de 2010', catalog)[0]).toBe('Barata');
+    expect(modelsFor('la mas barata', catalog)[0]).toBe('Cara');
+  });
+
+  it('cuenta los datos que faltan en las motos que se ven, con todas sus generaciones', () => {
+    const touring = { category: 'touring' } as const;
+    const catalog = [
+      like('Honda', 'Uno', { ...touring, specs: { consumptionL100Km: 5 } }),
+      like('Honda', 'Uno', {
+        ...touring,
+        yearFrom: 2001,
+        yearTo: 2005,
+        specs: {},
+      }),
+      like('Honda', 'Dos', {
+        ...touring,
+        yearFrom: 2001,
+        yearTo: 2005,
+        specs: {},
+      }),
+    ];
+    const { candidates, summary } = recommend(
+      'touring que gaste poco',
+      catalog,
+    );
+    expect(candidates).toHaveLength(3);
+    expect(summary.join(' ')).toMatch(/«Consumo bajo» en 2 de 3\b/);
+    // La otra generación de la primera no se cita como si fuera otra moto.
+    expect(summary.join(' ')).toContain('Después, la Honda Dos.');
+  });
+
   it('la más vendida cuenta todas las generaciones, como en la portada', () => {
     const catalog = [
       like('Yamaha', 'NMAX 125', { yearTo: 2026, registrations: 30_000 }),

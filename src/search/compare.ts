@@ -339,7 +339,7 @@ function describeLicences(bikes: IndexedBike[], names: string[]): string[] {
       `Con el A2 solo puedes llevar ${joinList(limited)}, si se limita${isMany}.`,
     ];
   return [
-    `Con el ${lowest === 'A1' ? 'A1 o el B' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `. ${capitalize(joinList(limited))} se puede${isMany} llevar si se limita${isMany}` : ''}.`,
+    `Con el ${lowest === 'A1' ? 'A1, o con el B desde hace tres años,' : lowest} solo puedes llevar ${joinList(names.filter((_, index) => needed[index] === lowest))}${lowest === 'A2' && limited.length ? `. ${capitalize(joinList(limited))} se puede${isMany} llevar si se limita${isMany}` : ''}.`,
   ];
 }
 

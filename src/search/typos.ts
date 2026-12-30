@@ -13,7 +13,8 @@ const KEYWORDS =
 
 /** Palabras bien escritas que solo se diferencian en una letra de otra que se corrige. */
 const RIGHT =
-  'bajar nieva nuera nueve trasera trasero vendi vieja viejas'.split(' ');
+  `acento acierto bajar llamaba llamada llamara nieva nuera nueve trabaja trabaje traia trasera trasero
+  trazar vendi vieja viejas`.split(/\s+/);
 
 /**
  * Matriculaciones mínimas para corregir hacia una palabra. Sin este mínimo, "tanto" se convertiría

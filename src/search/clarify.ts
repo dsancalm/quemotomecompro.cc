@@ -74,6 +74,10 @@ const withoutDoubts = (text: string) =>
       /\b(?:el|la) (?:cilindrada|precio|marca|peso|potencia|ano|tipo|consumo|altura|color) (?:no (?:me )?importa|(?:me )?da (?:igual|lo mismo))\b/g,
       '|',
     )
+    .replace(
+      /\bno me (?:importa|preocupa|molesta) no llegar(?: bien)?(?: con los(?: dos)? pies)? al suelo\b/g,
+      '',
+    )
     // "Más de 200 kilos no me importa".
     .replace(
       new RegExp(
@@ -1030,7 +1034,7 @@ const PLAIN: Rewrite[] = [
   ],
   [
     new RegExp(
-      `\\b(?:me )?(?:(?:saque|he sacado|aprobe) ${CAR_LICENCE} ${LATELY}|acab[ao] de (?:sacar(?:me)?|aprobar) ${CAR_LICENCE}(?! hace))\\b|${CAR_LICENCE}(?: (?:nuevo|reciente|recien sacado|de menos de 3 anos|desde (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?! (?:del? )?\\d))|,? (?:y )?me lo saque ${LATELY})\\b`,
+      `\\b(?:me )?(?:(?:saque|he sacado|aprobe) ${CAR_LICENCE} ${LATELY}|acab[ao] de (?:sacar(?:me)?|aprobar) ${CAR_LICENCE}(?! hace))\\b|${CAR_LICENCE}(?: (?:nuevo|reciente|recien sacado|de menos de 3 anos|desde (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)(?! (?:del? )?\\d|,? (?:(?:de )?hace (?:(?:[3-9]|\\d\\d) anos|muchos|bastantes|varios)|de los)\\b))|,? (?:y )?me lo saque ${LATELY})\\b`,
       'g',
     ),
     'carnet de cochenovel',
@@ -1927,10 +1931,10 @@ const PLAIN: Rewrite[] = [
     /\b(?:luego|despues|mas adelante|en el futuro)? ?(?:la |se )?(?:pueda |poder )?(?:deslimitar(?:la|se)?|quitar(?:le)? (?:la limitacion|el limitador))\b/g,
     ' limitable',
   ],
-  // Los nombres de las carreteras no son cilindradas ni carnets. «Moto de carretera A2», sin
-  // artículo ni guion, sí indica el carnet.
+  // Los nombres de las carreteras no son cilindradas ni carnets. «Moto de carretera A2» sí indica
+  // el carnet, pero no «por carretera A2» ni «carretera A2 Madrid».
   [
-    /\b(nacional|(?:carretera(?! a[12]\b)|(?<=\bla )carretera|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
+    /\b(nacional|(?:carretera(?! a[12]\b)|(?<=\b(?:la|por|mucha) )carretera|carretera(?= a[12] (?:(?:a|hacia|direccion) )?(?:madrid|barcelona|zaragoza|burgos|guadalajara|lleida|lerida|irun)\b)|autovia|autopista|ruta)(?= (?:[amn]|ap)-?\d)|ruta(?= \d\d\b)) (?:n|a|ap|m)?-?\d+\b(?! ?(?:km|kms|kilometros)\b)/g,
     '$1',
   ],
   // La M-30 rodea el centro de Madrid.

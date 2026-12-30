@@ -45,6 +45,7 @@ import {
   calm,
   LICENCE_RULES,
   RULES,
+  roadPower,
   TYPE,
   UNSUPPORTED,
 } from './vocabulary';
@@ -510,8 +511,8 @@ function readAll(
         !(isByAge(it) && isStated) &&
         !isLesser(it) &&
         !(it === isMoped && best > 0 && !/\bciclomotor/.test(text)) &&
-        // "Con el A2, pero que no corra mucho".
-        !(it === usesA2 && criteria.includes(calm)),
+        // "Con el A2, pero que no corra mucho" y "carretera, pero sin mucha potencia".
+        !((it === usesA2 || it === roadPower) && criteria.includes(calm)),
     ),
   );
   // Si no hay scooters entre las opciones, no se puede saber cuál es automática.

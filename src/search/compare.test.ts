@@ -310,6 +310,31 @@ describe('comparar', () => {
     );
   });
 
+  // No se puede decir a la vez que no cumple y que no se puede calcular.
+  it('de una moto de tres ruedas no dice que no cumple el carnet', () => {
+    const [z900] = testBikes as [IndexedBike];
+    const trike = {
+      ...z900,
+      id: 'piaggio-mp3-500-2019',
+      brand: 'Piaggio',
+      model: 'MP3 500',
+      category: 'scooter',
+    } as const;
+    const { summary } = compare('mp3 500 vs cb650r, con el a2', [
+      ...testBikes,
+      trike,
+    ]);
+    expect(summary.join(' ')).not.toMatch(/MP3 500 (?:no cumple|necesita)/);
+    expect(summary.join(' ')).toContain(
+      'Para «Carnet A2» no se puede elegir porque falta el dato de alguna.',
+    );
+  });
+
+  it('a partir de cierta potencia, para la carretera no destaca la más potente', () => {
+    const { summary } = compare('mt07 vs z900 para carretera');
+    expect(summary[0]).toContain('«Potencia para carretera» no destaca');
+  });
+
   // El carnet es el primer límite de quien empieza, y en la tabla solo es una fila más.
   it('dice cuáles se pueden llevar con el carnet más bajo', () => {
     const ride = (...models: string[]) =>
@@ -323,7 +348,7 @@ describe('comparar', () => {
       'Con el A2 solo puedes llevar la MT-07 y la CB650R, si se limitan.',
     );
     expect(ride('yzf-r125', 'cb500f', 'mt07')).toBe(
-      'Con el A1 o el B solo puedes llevar la YZF-R125.',
+      'Con el A1, o con el B desde hace tres años, solo puedes llevar la YZF-R125.',
     );
     expect(compare('yzf-r125 vs cb500f').rows[1]?.values).toEqual([
       'A1 o B',
