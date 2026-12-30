@@ -252,6 +252,12 @@
    "priceEur": 15390
   },
   "registrations": 53,
+  "photo": {
+   "file": "mvagusta-brutale800.webp",
+   "author": "Matthb1395",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mv_Agusta_Brutale_800_(2019).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

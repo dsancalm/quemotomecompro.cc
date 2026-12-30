@@ -975,6 +975,12 @@
    "priceEur": 3398
   },
   "registrations": 69316,
+  "photo": {
+   "file": "yamaha-nmax155.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_Yamaha_NMAX_155_ABS_(20200810)_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

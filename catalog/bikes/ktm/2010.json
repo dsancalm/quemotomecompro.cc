@@ -846,6 +846,12 @@
    "priceEur": 10858
   },
   "registrations": 3319,
+  "photo": {
+   "file": "ktm-300exctpi.webp",
+   "author": "MalyGary",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oskar-kaczmarczyk-sklep-ktm-ktmsklep.pl-team-enduro-ktm-300-exc-tpi_(5).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

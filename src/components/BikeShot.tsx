@@ -6,23 +6,15 @@ interface Props {
   baseUrl: string;
   /** La foto se ve al abrir la página, por lo que se carga sin esperar al desplazamiento. */
   isEager?: boolean;
-  /**
-   * La foto se desplaza a su nuevo sitio al reordenar. Solo se puede usar una vez por moto en la
-   * página.
-   */
-  isTravelling?: boolean;
-  /** Al bajar por la página, una luz de estudio recorre la carrocería. */
-  isLit?: boolean;
   /** Se deja vacío cuando el nombre de la moto ya está escrito al lado. */
   alt?: string;
 }
 
+/** Sombra ancha y suave bajo la moto y otra oscura donde apoya cada rueda. */
 function Shadow({ cutout }: { cutout: Cutout }) {
   const [width, height, x1, y1, x2, y2] = cutout;
   const slope = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
   const length = Math.hypot(x2 - x1, y2 - y1);
-  // La sombra se compone de una zona ancha y suave bajo la moto y otra oscura donde apoya cada
-  // rueda.
   const pools = [
     [(x1 + x2) / 2, (y1 + y2) / 2, length * 0.66, height * 0.07, 0.4],
     [x1, y1, length * 0.17, height * 0.025, 0.8],
@@ -50,47 +42,31 @@ function Shadow({ cutout }: { cutout: Cutout }) {
 }
 
 /**
- * Muestra la moto sin fondo sobre el color de su carrocería, con la sombra donde apoyan las ruedas.
- * Si no hay recorte, muestra la foto completa y, si no hay foto, el dibujo de su tipo.
+ * Muestra la moto sin fondo, con la sombra donde apoyan las ruedas. Si no hay recorte, muestra la
+ * foto completa y, si no hay foto, el dibujo de su tipo.
  */
 export default function BikeShot({
   bike,
   baseUrl,
   isEager = false,
-  isTravelling = false,
-  isLit = false,
   alt = '',
 }: Props) {
   const { photo } = bike;
-  const kind = photo ? (photo.cutout?.[6] ?? 'photo') : 'drawing';
+  const cutout = photo?.cutout;
+  const kind = photo ? (cutout?.[6] ?? 'photo') : 'drawing';
   return (
     <span className={`tile tone-${kind}`}>
-      <span
-        className="shot"
-        style={
-          isTravelling ? { viewTransitionName: `bike-${bike.id}` } : undefined
-        }
-      >
-        {photo?.cutout && <Shadow cutout={photo.cutout} />}
+      <span className="shot">
+        {cutout && <Shadow cutout={cutout} />}
         <img
           src={`${baseUrl}${pictureOf(bike)}`}
           alt={alt}
+          width={cutout?.[0]}
+          height={cutout?.[1]}
           loading={isEager ? undefined : 'lazy'}
           fetchPriority={isEager ? 'high' : undefined}
-          // La moto que llega de otra página debe estar pintada en el primer cuadro de la
-          // transición.
           decoding={isEager ? 'sync' : 'async'}
         />
-        {isLit && photo?.cutout && (
-          <span className="glint" aria-hidden="true">
-            <img
-              src={`${baseUrl}${pictureOf(bike)}`}
-              alt=""
-              loading={isEager ? undefined : 'lazy'}
-              decoding="async"
-            />
-          </span>
-        )}
       </span>
     </span>
   );

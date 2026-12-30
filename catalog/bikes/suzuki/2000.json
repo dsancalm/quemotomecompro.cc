@@ -2122,6 +2122,12 @@
    "priceEur": 9990
   },
   "registrations": 1690,
+  "photo": {
+   "file": "suzuki-vl800volusia.webp",
+   "author": "Addvisor",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Suzuki_VL_800_Volusia_DSCF4665.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -1,0 +1,57 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import Credit from '~/components/Credit';
+import { faceOf } from '~/explore/faces';
+import { LISTS } from '~/explore/lists';
+import Base from '~/layouts/Base.astro';
+import { groups } from '~/layouts/menu';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<Base
+  title="Listas de motos: las mejores para cada uso"
+  description={`${LISTS.length} listas de motos por uso, carnet, estatura, gasto, motor y época. Las 12 mejores de cada una y todas las demás, con filtros.`}
+>
+  <header class="page-head wrap">
+    <h1>{LISTS.length} listas para elegir</h1>
+    <p>Cada una empieza por sus 12 mejores motos y sigue con todas las demás. Dentro puedes añadir filtros.</p>
+    <nav aria-label="Tipos de lista">
+      <ul class="jump">
+        {groups.map(({ name }, index) => <li><a href={`#grupo-${index + 1}`}>{name}</a></li>)}
+      </ul>
+    </nav>
+  </header>
+  {
+    groups.map(({ name, lists }, group) => (
+      <section id={`grupo-${group + 1}`} class="wrap group-of-lists">
+        <h2>{name}</h2>
+        <ul class="cards">
+          {lists.map((list, index) => {
+            const { bike, total } = faceOf(list);
+            return (
+              <li class="card list-card">
+                <BikeShot {bike} baseUrl={base} isEager={!group && index < 2} />
+                <h3><a href={`${base}listas/${list.slug}/`}>{list.title}</a></h3>
+                <Credit {bike} />
+                <p>{list.about}</p>
+                <p class="years">{formatNumber(total)} motos</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .group-of-lists {
+    padding-top: 3rem;
+
+    h2 {
+      margin-bottom: 1.25rem;
+    }
+  }
+</style>

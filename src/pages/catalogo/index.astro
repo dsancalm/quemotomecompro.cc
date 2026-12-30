@@ -1,0 +1,21 @@
+---
+import { indexed } from '~/catalog';
+import { formatNumber } from '~/catalog/specs';
+import Listing from '~/components/explorer/Listing.astro';
+import Pending from '~/components/explorer/Pending.astro';
+import Base from '~/layouts/Base.astro';
+
+const total = formatNumber(indexed.length);
+---
+
+<Base
+  title="Catálogo de motos con filtros"
+  description={`Filtra ${total} motos a la venta desde 1990 por tipo, carnet, potencia, precio, altura del asiento, peso y consumo.`}
+>
+  <Pending slot="head" />
+  <header class="page-head wrap">
+    <h1>Todas las motos</h1>
+    <p>{total} fichas de motos vendidas desde 1990. Combina los filtros que quieras y ordénalas por lo que más te importe.</p>
+  </header>
+  <Listing />
+</Base>

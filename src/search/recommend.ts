@@ -8,7 +8,8 @@ import type { Request } from './interpret';
 import { isOfBrands, modelKey } from './names';
 import { joinList } from './text';
 
-const MAX_RESULTS = 12;
+/** Las motos que se tienen en cuenta para redactar el resumen. */
+const SUMMARIZED = 12;
 /** Si hay menos resultados exactos que este número, la lista se completa con los que se acercan. */
 const ENOUGH = 6;
 
@@ -241,7 +242,7 @@ export function recommend(
   const tolerated = isEnough ? 0 : Math.max(1, distinct[0]?.distance ?? 0);
   const candidates = distinct
     .filter(({ distance }) => distance <= tolerated)
-    .slice(0, isEnough || !total ? MAX_RESULTS : ENOUGH)
+    .slice(0, isEnough ? undefined : total ? ENOUGH : SUMMARIZED)
     .map(({ bike, misses }) => ({
       bike,
       facts: criteria.length ? factsFor(bike, criteria) : describe(bike),
@@ -254,7 +255,7 @@ export function recommend(
     candidates,
     summary: summarize(
       request,
-      candidates,
+      candidates.slice(0, SUMMARIZED),
       total,
       // Es posible que cumplan los requisitos, pero falta el dato que lo confirma.
       distinct.filter(
@@ -416,13 +417,17 @@ const explainUnranked = (criteria: Criterion[], ranked: Ranked[]) =>
   });
 
 /** Avisa de los datos que faltan y de cuáles se han sustituido por una estimación. */
-function explainGaps(criteria: Criterion[], candidates: Candidate[]): string[] {
+function explainGaps(
+  criteria: Criterion[],
+  candidates: Candidate[],
+  isCut: boolean,
+): string[] {
   const unknown: string[] = [];
   const guessed: string[] = [];
   for (const { label, required, isExtreme, score, guess } of criteria) {
     const missing = candidates.filter(({ bike }) => score(bike) === undefined);
     const gap = (count: number) =>
-      `«${label}» en ${count} de ${candidates.length}`;
+      `«${label}» en ${count} de ${isCut ? `las ${candidates.length} primeras` : candidates.length}`;
     const isGuessed = missing.filter(
       ({ bike }) => guess?.score(bike) !== undefined,
     ).length;
@@ -541,11 +546,6 @@ function summarize(
       `${formatNumber(total)} ${total === 1 ? 'moto coincide' : 'motos coinciden'} con ese nombre.`,
     );
 
-  if (total > candidates.length)
-    summary.push(
-      `Se muestran ${candidates.length} de ${formatNumber(total)}, empezando por las que mejor encajan y son más fáciles de encontrar.`,
-    );
-
   const facts = first.facts.length ? `: ${joinList(first.facts)}` : '';
   summary.push(
     `La que mejor encaja es la ${fullName(first.bike)} (${yearRange(first.bike)})${facts}.`,
@@ -556,7 +556,10 @@ function summarize(
     .map(({ bike }) => `la ${fullName(bike)}`);
   if (next.length && !named) summary.push(`Después, ${joinList(next)}.`);
 
-  summary.push(...unranked, ...explainGaps(criteria, candidates));
+  summary.push(
+    ...unranked,
+    ...explainGaps(criteria, candidates, total > candidates.length),
+  );
   summary.push(...explainLimits(request));
   return summary;
 }

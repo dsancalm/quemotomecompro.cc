@@ -1,0 +1,461 @@
+import { LayoutGrid, SlidersHorizontal, Table2, X } from 'lucide-react';
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
+import type { IndexedBike } from '~/catalog/schema';
+import { formatNumber } from '~/catalog/specs';
+import BikeCard from '~/components/BikeCard';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from '~/components/ui/sheet';
+import {
+  type Facets,
+  type Filters,
+  type Order,
+  RANGE_KEYS,
+  rangeOf,
+  readFilters,
+  select,
+} from '~/explore/filters';
+import { loadCatalog } from '~/explore/load';
+import { rankByWeights, sortBy, type Weights } from '~/explore/ranking';
+import { leadingFigure, readView, type View, writeView } from '~/explore/view';
+import { markButtons } from '~/garage';
+import type { Recommendation } from '~/search/recommend';
+import ActiveFilters, { listActive } from './ActiveFilters';
+import BikeTable from './BikeTable';
+import FilterPanel from './FilterPanel';
+import Reasons from './Reasons';
+import './explorer.css';
+
+export const BEST = 12;
+const PAGE = 48;
+/** Sin filtros ni lista, primero van las motos que más se matriculan. */
+export const POPULAR: Weights = { ventas: 100 };
+const NONE: Filters = {};
+const VIEWS = [
+  { name: 'Fotos', isTable: false, Icon: LayoutGrid },
+  { name: 'Tabla', isTable: true, Icon: Table2 },
+];
+
+/** Ancho a partir del cual los filtros caben al lado de la lista. */
+const WIDE = '(min-width: 64rem)';
+const watchWidth = (onChange: () => void) => {
+  const query = matchMedia(WIDE);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+
+interface Props {
+  baseUrl: string;
+  indexUrl: string;
+  /** Primeras motos y recuentos, calculados al compilar para que se vean sin esperar. */
+  initial: { bikes: IndexedBike[]; total: number; facets: Facets };
+  /** Filtros de la lista, escritos como en la dirección. */
+  presetQuery?: string;
+  weights?: Weights;
+}
+
+type Found = Recommendation & { query: string };
+
+export default function Explorer({
+  baseUrl,
+  indexUrl,
+  initial,
+  presetQuery = '',
+  weights = POPULAR,
+}: Props) {
+  const preset = useMemo(
+    () => readFilters(new URLSearchParams(presetQuery)),
+    [presetQuery],
+  );
+  // Los controles usan estilos en línea, que la política de seguridad bloquea en el HTML. Por eso los
+  // filtros se dibujan en el navegador, y solo donde se ven.
+  const isWide = useSyncExternalStore(
+    watchWidth,
+    () => matchMedia(WIDE).matches,
+    () => false,
+  );
+  const [view, setView] = useState<View>(() => readView('', preset));
+  const [shown, setShown] = useState(PAGE);
+  const [catalog, setCatalog] = useState<IndexedBike[]>();
+  const [found, setFound] = useState<Found>();
+  const [hasFailed, setHasFailed] = useState(false);
+  const top = useRef<HTMLDivElement>(null);
+  const { query, filters, order, isTable } = view;
+
+  const load = () => {
+    setHasFailed(false);
+    loadCatalog(indexUrl).then(setCatalog, () => setHasFailed(true));
+  };
+
+  // La dirección manda: al abrir la página, al volver atrás y al avanzar.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: solo depende de la página.
+  useLayoutEffect(() => {
+    const read = () => {
+      setView(readView(location.search, preset));
+      setShown(history.state?.shown ?? PAGE);
+    };
+    read();
+    load();
+    addEventListener('popstate', read);
+    return () => removeEventListener('popstate', read);
+  }, []);
+
+  useEffect(() => {
+    if (!catalog || !query) return;
+    let isCurrent = true;
+    // El buscador solo se descarga cuando se escribe una búsqueda.
+    import('~/search/answer').then(({ answer }) => {
+      const result = answer(query, catalog);
+      if (!isCurrent) return;
+      if (result.kind === 'comparison')
+        location.replace(`${baseUrl}comparar/?q=${encodeURIComponent(query)}`);
+      else setFound({ ...result, query });
+    });
+    return () => {
+      isCurrent = false;
+    };
+  }, [catalog, query, baseUrl]);
+
+  const answered = found?.query === query ? found : undefined;
+  const pool = useMemo(
+    () => (query ? answered?.candidates.map(({ bike }) => bike) : catalog),
+    [query, answered, catalog],
+  );
+  const selection = useMemo(
+    () => pool && select(pool, filters),
+    [pool, filters],
+  );
+  const bikes = useMemo(() => {
+    if (!selection) return undefined;
+    if (order !== 'mejores') return sortBy(selection.bikes, order);
+    return query ? selection.bikes : rankByWeights(selection.bikes, weights);
+  }, [selection, order, query, weights]);
+
+  // Hasta que llega el catálogo se enseña lo que se calculó al compilar, si es lo que se pide.
+  const isInitial = !query && filters === preset && order === 'mejores';
+  const list = bikes ?? (isInitial ? initial.bikes : undefined);
+  const total = bikes?.length ?? (isInitial ? initial.total : undefined);
+  const facets = selection?.facets ?? initial.facets;
+  const notes = new Map(
+    answered?.candidates.map((candidate) => [candidate.bike, candidate]),
+  );
+  const first =
+    query && order === 'mejores' ? undefined : leadingFigure(order, weights);
+  const active = listActive(filters);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
+  useEffect(() => markButtons(), [list, shown, isTable]);
+
+  const isReady = Boolean(list);
+  useEffect(() => {
+    if (!isReady) return;
+    document.documentElement.removeAttribute('data-pending');
+    // El navegador recupera el desplazamiento antes de que haya motos.
+    if (history.state?.scrollY && bikes) scrollTo(0, history.state.scrollY);
+  }, [isReady, bikes]);
+  useEffect(() => {
+    const save = () =>
+      history.replaceState({ ...history.state, shown, scrollY }, '');
+    addEventListener('pagehide', save);
+    return () => removeEventListener('pagehide', save);
+  }, [shown]);
+
+  const go = (change: Partial<View>) => {
+    const next = { ...view, ...change };
+    history.replaceState({ ...history.state, shown, scrollY }, '');
+    history.pushState(null, '', location.pathname + writeView(next, preset));
+    setView(next);
+    setShown(PAGE);
+    // Si la lista empieza más arriba, sus primeras motos no se verían.
+    if ((top.current?.getBoundingClientRect().top ?? 0) < 0)
+      top.current?.scrollIntoView();
+  };
+  const filter = (next: Filters) => go({ filters: next });
+
+  const card = (bike: IndexedBike, index: number, isRanked: boolean) => (
+    <BikeCard
+      key={bike.id}
+      bike={bike}
+      baseUrl={baseUrl}
+      isEager={index < 2}
+      place={isRanked ? index + 1 : undefined}
+      first={first}
+    >
+      {answered && (
+        <Reasons
+          bike={bike}
+          facts={notes.get(bike)?.facts ?? []}
+          misses={notes.get(bike)?.misses ?? []}
+          criteria={answered.criteria}
+          first={first}
+        />
+      )}
+    </BikeCard>
+  );
+
+  let results: ReactNode;
+  if (hasFailed && !list)
+    results = (
+      <div className="empty">
+        <h2>No se ha podido cargar el catálogo</h2>
+        <p>Comprueba la conexión y vuelve a intentarlo.</p>
+        <button type="button" className="btn" onClick={load}>
+          Reintentar
+        </button>
+      </div>
+    );
+  else if (!list)
+    results = (
+      <ol className="cards" aria-hidden="true">
+        {Array.from({ length: BEST }, (_, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: son huecos iguales.
+          <li key={index} className="card">
+            <span className="tile tone-drawing" />
+          </li>
+        ))}
+      </ol>
+    );
+  else if (!list.length)
+    results = (
+      <div className="empty">
+        <h2>Ninguna moto cumple todo</h2>
+        <p>
+          {active.length
+            ? 'Prueba a quitar uno de los filtros:'
+            : 'Prueba a escribirlo de otra forma o usa los filtros.'}
+        </p>
+        <ul>
+          {pool &&
+            active
+              .map((one) => ({
+                ...one,
+                count: select(pool, one.without).bikes.length,
+              }))
+              .filter(({ count }) => count)
+              .map(({ key, text, without, count }) => (
+                <li key={key + text}>
+                  <button
+                    type="button"
+                    className="btn btn-quiet"
+                    onClick={() => filter(without)}
+                  >
+                    Quitar «{text}» <small>({formatNumber(count)})</small>
+                  </button>
+                </li>
+              ))}
+        </ul>
+        <button
+          type="button"
+          className="link"
+          onClick={() => go({ filters: NONE, query: '' })}
+        >
+          Quitarlo todo y ver el catálogo entero
+        </button>
+      </div>
+    );
+  else if (isTable)
+    results = (
+      <BikeTable
+        bikes={list.slice(0, shown)}
+        baseUrl={baseUrl}
+        order={order}
+        onSort={(next) => go({ order: next })}
+      />
+    );
+  else if (order === 'mejores' && list.length > BEST)
+    results = (
+      <>
+        <h2>
+          {query
+            ? 'Las 12 que mejor encajan'
+            : weights === POPULAR
+              ? 'Las 12 más matriculadas'
+              : 'Las 12 mejores'}
+        </h2>
+        <ol className="cards best">
+          {list.slice(0, BEST).map((bike, index) => card(bike, index, true))}
+        </ol>
+        <h2>El resto de la lista</h2>
+        <ol className="cards" start={BEST + 1}>
+          {list
+            .slice(BEST, shown)
+            .map((bike, index) => card(bike, index + BEST, false))}
+        </ol>
+      </>
+    );
+  else
+    results = (
+      <ol className="cards">
+        {list
+          .slice(0, shown)
+          .map((bike, index) => card(bike, index, order === 'mejores'))}
+      </ol>
+    );
+
+  return (
+    <div
+      className="explorer wrap"
+      ref={top}
+      data-live={Boolean(catalog) || undefined}
+    >
+      <aside aria-label="Filtros">
+        {isWide && (
+          <FilterPanel filters={filters} facets={facets} onChange={filter} />
+        )}
+      </aside>
+      <div className="found">
+        <div className="toolbar">
+          <p role="status">
+            {total === undefined ? (
+              'Buscando…'
+            ) : (
+              <>
+                <b>{formatNumber(total)}</b> {total === 1 ? 'moto' : 'motos'}
+              </>
+            )}
+          </p>
+          <Sheet>
+            <SheetTrigger className="btn btn-quiet open-filters">
+              <SlidersHorizontal size={18} aria-hidden="true" /> Filtros
+              {active.length > 0 && <b className="count">{active.length}</b>}
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              showCloseButton={false}
+              className="filter-sheet"
+            >
+              <header>
+                <SheetTitle>Filtros</SheetTitle>
+                <SheetClose aria-label="Cerrar los filtros">
+                  <X size={22} aria-hidden="true" />
+                </SheetClose>
+              </header>
+              <div className="groups">
+                <FilterPanel
+                  filters={filters}
+                  facets={facets}
+                  onChange={filter}
+                />
+              </div>
+              <footer>
+                {active.length > 0 && (
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={() => filter(NONE)}
+                  >
+                    Quitar todos
+                  </button>
+                )}
+                <SheetClose className="btn">
+                  Ver {formatNumber(total ?? 0)}{' '}
+                  {total === 1 ? 'moto' : 'motos'}
+                </SheetClose>
+              </footer>
+            </SheetContent>
+          </Sheet>
+          <label className="order">
+            <span>Ordenar por</span>
+            <select
+              value={order}
+              onChange={({ target }) => go({ order: target.value as Order })}
+            >
+              <option value="mejores">
+                {query
+                  ? 'Las que mejor encajan'
+                  : weights === POPULAR
+                    ? 'Las más matriculadas'
+                    : 'Las mejores'}
+              </option>
+              {RANGE_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {rangeOf(key).label}
+                  {key === 'anos'
+                    ? ', de más nueva a más antigua'
+                    : rangeOf(key).isDescending
+                      ? ', de más a menos'
+                      : ', de menos a más'}
+                </option>
+              ))}
+            </select>
+          </label>
+          <fieldset className="views">
+            <legend className="sr-only">Vista</legend>
+            {VIEWS.map(({ name, isTable: value, Icon }) => (
+              <label key={name}>
+                <input
+                  type="radio"
+                  name="view"
+                  checked={isTable === value}
+                  onChange={() => go({ isTable: value })}
+                />
+                <span>
+                  <Icon size={18} aria-hidden="true" /> <b>{name}</b>
+                </span>
+              </label>
+            ))}
+          </fieldset>
+        </div>
+        <ActiveFilters
+          query={query}
+          active={active}
+          onFilter={filter}
+          onClearQuery={() => go({ query: '' })}
+        />
+        {answered && answered.summary.length > 0 && (
+          <div className="summary">
+            {answered.summary.map((one) => (
+              <p
+                key={one}
+                // Las primeras motos ya se ven justo debajo.
+                className={
+                  /^(La que mejor encaja|Después,)/.test(one)
+                    ? 'sr-only'
+                    : undefined
+                }
+              >
+                {one}
+              </p>
+            ))}
+          </div>
+        )}
+        {selection && selection.unknown > 0 && list && list.length > 0 && (
+          <p className="unknown">
+            Otras {formatNumber(selection.unknown)} podrían encajar, pero les
+            falta alguno de los datos que se piden.
+          </p>
+        )}
+        <div className="results">{results}</div>
+        {list && total !== undefined && total > BEST && (
+          <div className="more">
+            <p>
+              Se muestran {formatNumber(Math.min(shown, list.length))} de{' '}
+              {formatNumber(total)}
+            </p>
+            {total > shown && (
+              <button
+                type="button"
+                className="btn"
+                onClick={() => setShown(shown + PAGE)}
+              >
+                Ver más motos
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

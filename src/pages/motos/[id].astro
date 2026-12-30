@@ -22,6 +22,7 @@ import {
 import BikeCard from '~/components/BikeCard';
 import BikeShot from '~/components/BikeShot';
 import CompareButton from '~/components/CompareButton';
+import Credit from '~/components/Credit';
 import License from '~/components/License.astro';
 import Standing from '~/components/Standing.astro';
 import Base from '~/layouts/Base.astro';
@@ -99,57 +100,59 @@ const price = formatSpec('priceEur', bike.specs);
   image={photo && !indexedBike.photo?.cutout ? `${base}photos/${photo.file}` : undefined}
   description={`Ficha técnica de la ${name} (${version}): ${summary.join(', ')}.`}
 >
-  <article class={`pinned tone-${indexedBike.photo?.cutout?.[6] ?? 'grey'}`}>
-    <div class="scene">
-      <BikeShot bike={indexedBike} baseUrl={base} isEager isLit alt={photo ? name : ''} />
-      <p class="credit">
+  <article>
+    <div class="top wrap">
+      <div class="scene card sheet-top">
+        <BikeShot bike={indexedBike} baseUrl={base} isEager alt={photo ? name : ''} />
+        <Credit bike={indexedBike} />
+        {!photo && <p class="drawn">Dibujo orientativo: todavía no hay foto de este modelo</p>}
+      </div>
+      <div class="lead">
+        <p class="trail">
+          <a href={`${base}catalogo/`} class="link">Catálogo</a>{bike.category && <>{' / '}<a href={`${base}catalogo/?tipo=${bike.category}`} class="link first-letter:uppercase">{CATEGORY_PLURALS[bike.category]}</a></>}
+        </p>
+        <h1 class="wrap-anywhere"><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a>{' '}{bike.model}</h1>
         {
-          photo
-            ? <>
-                Foto: <a href={photo.sourceUrl}>{photoAuthor(photo.author)}</a>, <License license={photo.license} />{indexedBike.photo?.isShared && '. Puede ser de otra generación o versión'}
-              </>
-            : 'Dibujo orientativo: todavía no hay foto de este modelo'
+          versions.length > 1 ? (
+            <ul class="versions" aria-label="Generaciones">
+              {versions.map((one) => (
+                <li>
+                  <a href={`${base}motos/${one.id}/`} aria-current={one === bike ? 'page' : undefined}>{versionOf(one)}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="only">{version}</p>
+          )
         }
-      </p>
+        <p class="summary">{describeBike(bike)}</p>
+        <dl class="keys">
+          {
+            figures.map(({ label, value, unit }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value} <small>{unit}</small></dd>
+              </div>
+            ))
+          }
+          {licence && <div><dt>Carnet</dt><dd>{licence}</dd></div>}
+        </dl>
+        <CompareButton bike={indexedBike} {name} isWide />
+      </div>
     </div>
 
-    <div class="papers">
-      <h1 class="wrap-anywhere"><span>{bike.brand}</span>{' '}{bike.model}</h1>
-      {
-        versions.length > 1 ? (
-          <ul class="versions" aria-label="Generaciones">
-            {versions.map((one) => (
-              <li>
-                <a href={`${base}motos/${one.id}/`} aria-current={one === bike ? 'page' : undefined}>{versionOf(one)}</a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p class="only">{version}</p>
-        )
-      }
-      <p class="summary">{describeBike(bike)}</p>
-      <dl class="keys">
-        {
-          figures.map(({ label, value, unit }) => (
-            <div>
-              <dt>{label}</dt>
-              <dd>{value} <small>{unit}</small></dd>
-            </div>
-          ))
-        }
-        {licence && <div><dt>Carnet</dt><dd>{licence}</dd></div>}
-      </dl>
-      <CompareButton bike={indexedBike} {name} />
-      {
-        standings.length > 0 && (
-          <section class="standings">
-            <h2 class="sr-only">Comparación con las {peers} del catálogo</h2>
+    {
+      standings.length > 0 && (
+        <section class="standings">
+          <div class="wrap">
+            <h2>Frente a las demás {peers}</h2>
             <Standing {standings} specs={bike.specs} />
-          </section>
-        )
-      }
+          </div>
+        </section>
+      )
+    }
 
+    <div class="papers wrap">
       {
         groupsOf(bike).map(({ title, rows }) => (
           <section>
@@ -202,28 +205,23 @@ const price = formatSpec('priceEur', bike.specs);
         {
           photo && (
             <p class="note">
-              Foto: <a href={photo.sourceUrl} class="underline">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' Puede ser de otra generación o versión.'}
+              Foto: <a href={photo.sourceUrl} class="link">{photoTitle(photo.sourceUrl)}</a>, de {photoAuthor(photo.author)}, <License license={photo.license} />, adaptada ({indexedBike.photo?.cutout ? 'fondo, tamaño y matrículas' : 'tamaño y matrículas'}).{indexedBike.photo?.isShared && ' Puede ser de otra generación o versión.'}
             </p>
           )
         }
       </section>
-      <p class="more">
-        <a href={`${base}marcas/${brandSlug(bike.brand)}/`} class="link">Todas las {bike.brand}</a>
-      </p>
     </div>
   </article>
 
   {
     rivals.length > 0 && (
-      <section class="rivals">
-        <div class="heading">
-          <h2>Motos parecidas</h2>
-          <p>Motos de otras marcas y de los mismos años, con cilindrada, potencia y peso similares</p>
-        </div>
-        <ol class="cards four arriving">
+      <section class="rivals wrap">
+        <h2>Motos parecidas</h2>
+        <p>Motos de otras marcas y de los mismos años, con cilindrada, potencia y peso similares</p>
+        <ol class="cards">
           {rivals.map((rival) => (
             <BikeCard bike={indexBike(rival)} baseUrl={base}>
-              <a href={versusUrl(base, [bike, rival].map((one) => ({ id: one.id, name: `${fullName(one)} ${one.yearFrom}` })))} class="link">
+              <a href={versusUrl(base, [bike.id, rival.id])} class="link">
                 Compararlas<span class="sr-only">: {name} y {fullName(rival)}</span>
               </a>
             </BikeCard>
@@ -235,125 +233,93 @@ const price = formatSpec('priceEur', bike.specs);
 </Base>
 
 <style>
-  .pinned {
+  .top {
     display: grid;
-    /* El menú cabe completo sobre el blanco. */
-    grid-template-columns: minmax(0, 1.5fr) minmax(34rem, 1fr);
+    gap: 1.5rem clamp(2rem, 4vw, 4rem);
+    padding-top: clamp(0rem, 2vw, 1.5rem);
 
-    /* Firefox no divide correctamente una rejilla entre varias hojas. */
-    @media print {
-      display: block;
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     }
   }
 
-  /* La foto se extiende por detrás de la cabecera. */
   .scene {
-    position: sticky;
-    top: 0;
     align-self: start;
-    height: 100svh;
-    min-height: 32rem;
-    margin-top: -4rem;
 
     :global(.tile) {
-      height: 100%;
-      aspect-ratio: auto;
-      view-transition-name: field;
+      aspect-ratio: 3 / 2;
+      max-height: min(40rem, calc(100svh - var(--masthead) - 3rem));
+      width: 100%;
     }
 
-    :global(.shot) {
-      /*
-       * En pantallas muy altas, la moto deja de crecer porque la foto no tiene suficiente
-       * resolución.
-       */
-      --inset: max(16%, 50% - 25rem) 9% max(15%, 50% - 25rem);
+    :global(.tile::before) {
+      clip-path: circle(125% at 50% 92%);
+    }
 
+    /* Una foto más grande que el original se vería borrosa. */
+    :global(.shot) {
+      inset: 9% max(6%, 50% - 27rem) 8%;
+    }
+
+    :global(.tone-photo > .shot) {
+      inset: 0;
+    }
+
+    :global(.shot img) {
       view-transition-name: bike;
     }
-  }
 
-  .credit {
-    position: absolute;
-    inset: auto 0 0;
-    margin: 0;
-    padding: 0.375rem 1rem 0.625rem var(--gutter);
-    color: inherit;
-
-    :global(a) {
-      padding-block: 0.75rem;
-      text-decoration-line: underline;
-      text-underline-offset: 0.2em;
+    > :global(.credit) {
+      height: 100%;
+      aspect-ratio: auto;
     }
 
-    /* El texto no se leería encima de una foto con su propio fondo. */
-    :global(.tone-photo) + & {
-      background: rgb(255 255 255 / 0.88);
-    }
-  }
+    @media (max-width: 63.99rem) {
+      margin-inline: calc(var(--gutter) * -1);
 
-  /* Al aparecer la barra de comparar, el contenido no se mueve. */
-  @media (min-width: 64.01rem) {
-    .credit {
-      bottom: var(--tray);
-    }
-
-    /* Sobre una foto con su propio fondo, el logo no se leería. */
-    .scene:has(:global(.tone-photo)) {
-      height: calc(100svh - 4rem);
-      margin-top: 0;
-    }
-  }
-
-  .papers {
-    padding: 0.75rem var(--gutter) 4.5rem clamp(1.5rem, 3vw, 3rem);
-
-    h1 {
-      font-size: clamp(2.375rem, 3.8vw, 3.75rem);
-
-      span {
-        display: block;
-        font-size: 0.5em;
-        font-weight: 400;
-        line-height: 1.25;
-        letter-spacing: 0;
+      :global(.tile) {
+        aspect-ratio: 4 / 3;
+        max-height: 52svh;
       }
     }
+  }
 
-    section {
-      position: relative;
-      padding-top: 3.25rem;
+  .drawn {
+    padding-top: 0.5rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.875rem;
+  }
+
+  .lead {
+    align-self: center;
+  }
+
+  .trail {
+    color: var(--color-muted-foreground);
+
+    a {
+      display: inline-block;
+      padding-block: 0.5rem;
     }
+  }
 
-    .standings {
-      padding-top: 1.25rem;
-    }
+  h1 {
+    margin-top: 0.25rem;
+    font-size: clamp(2.25rem, 1.4rem + 2.8vw, 4rem);
 
-    h2 {
-      padding-bottom: 0.625rem;
-      border-bottom: 2px solid var(--color-foreground);
-      font-size: 1.625rem;
-    }
-
-    > :global(.compare) {
-      width: 100%;
-      min-height: 3.25rem;
-      border-radius: 4px;
-      font-size: 1.125rem;
-    }
-
-    > :global(.compare[aria-pressed="true"]) {
-      border: 2px solid;
-      background: var(--color-background);
-      color: var(--color-foreground);
-    }
-
-    > :global(.compare[aria-pressed="false"]) {
-      background: var(--color-foreground);
-      color: var(--color-background);
+    a {
+      display: block;
+      width: fit-content;
+      padding-block: 0.375rem;
+      font-size: 0.42em;
+      font-weight: 400;
+      font-stretch: 100%;
+      letter-spacing: 0;
+      transition: color 0.2s;
 
       @media (hover: hover) {
         &:hover {
-          background: var(--color-foreground-hover);
+          color: var(--color-primary);
         }
       }
     }
@@ -362,84 +328,111 @@ const price = formatSpec('priceEur', bike.specs);
   .versions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1.25rem;
-    margin-top: 0.375rem;
+    gap: 0.5rem;
+    margin-top: 1rem;
 
     a {
-      display: block;
-      padding-block: 0.625rem;
-      text-decoration-line: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.35em;
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem;
+      padding-inline: 0.75rem;
+      border: 1px solid var(--color-input);
+      font-size: 0.9375rem;
+      transition:
+        background-color 0.2s,
+        color 0.2s,
+        scale 0.35s var(--ease-spring);
 
-      &[aria-current] {
-        font-weight: 650;
-        text-decoration-thickness: 4px;
-        text-decoration-color: var(--deep);
+      &[aria-current],
+      &:hover {
+        border-color: var(--color-foreground);
+        background: var(--color-foreground);
+        color: var(--color-background);
       }
 
-      @media (hover: hover) {
-        &:hover {
-          text-decoration-thickness: 3px;
-        }
+      &:active {
+        scale: 0.95;
       }
     }
   }
 
   .only {
-    margin-top: 0.75rem;
-    font-weight: 650;
+    margin-top: 0.875rem;
+    font-weight: 700;
   }
 
   .summary {
-    margin-block: 0.75rem 1.25rem;
-    font-size: 1.1875rem;
+    margin-top: 1rem;
+    font-size: 1.125rem;
   }
 
   .keys {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0 1.25rem;
+    margin-block: 1.25rem 1.5rem;
+
+    > div {
+      padding-block: 0.75rem;
+      border-top: 1px solid var(--color-border);
+    }
 
     dt {
       color: var(--color-muted-foreground);
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
     }
 
     dd {
-      font-size: 1.875rem;
-      font-weight: 650;
-      line-height: 1.1;
+      font-size: 1.75rem;
+      font-weight: 700;
+      font-stretch: 112%;
+      line-height: 1.15;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     small {
-      font-size: 1rem;
+      font-size: 0.9375rem;
       font-weight: 400;
+      font-stretch: 100%;
       letter-spacing: 0;
     }
+  }
 
-    @media (min-width: 40rem) and (max-width: 64rem) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
+  .lead > :global(.compare) {
+    width: 100%;
+    min-height: 3.25rem;
+    background: var(--color-primary);
+    color: var(--color-primary-foreground);
+    font-size: 1.0625rem;
 
-    /*
-     * Las cifras se colocan de tres en tres mientras quepan. Con la letra ampliada se solaparían.
-     */
-    @media (max-width: 39.99rem) {
-      display: flex;
-      flex-wrap: wrap;
-
-      > div {
-        flex-basis: calc((100% - 2rem) / 3);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-primary-strong);
       }
     }
+  }
 
-    @media (max-width: 19.99rem) {
-      > div {
-        flex-basis: calc(50% - 0.5rem);
-      }
+  .lead > :global(.compare[aria-pressed="true"]) {
+    background: var(--color-foreground);
+  }
+
+  .standings {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    background: var(--color-muted);
+  }
+
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 3rem clamp(2rem, 4vw, 4rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+
+    h2 {
+      padding-bottom: 0.625rem;
+      border-bottom: 2px solid var(--color-foreground);
+      font-size: 1.375rem;
     }
   }
 
@@ -458,7 +451,7 @@ const price = formatSpec('priceEur', bike.specs);
       /* La unidad se mantiene junto a su cifra. */
       flex-shrink: 0;
       max-width: 60%;
-      font-weight: 600;
+      font-weight: 700;
       text-align: right;
     }
   }
@@ -466,92 +459,27 @@ const price = formatSpec('priceEur', bike.specs);
   .note {
     margin-top: 0.75rem;
     color: var(--color-muted-foreground);
+    font-size: 0.9375rem;
     overflow-wrap: anywhere;
   }
 
   .sources li {
-    padding-bottom: 0.375rem;
+    padding-block: 0.5rem;
     border-bottom: 1px solid var(--color-border);
   }
 
-  .more {
-    padding-top: 2rem;
-    font-size: 1.1875rem;
-    font-weight: 600;
-  }
-
   .rivals {
-    position: relative;
-    overflow-x: clip;
-    padding-block: 3rem 5rem;
-    background: var(--color-background);
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+
+    > p {
+      margin-block: 0.5rem 1.5rem;
+      color: var(--color-muted-foreground);
+    }
 
     .link {
-      font-weight: 600;
-    }
-  }
-
-  @media (max-width: 64rem) {
-    .pinned {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* La foto permanece fija y los datos la tapan al subir. */
-    .scene {
-      height: 54svh;
-      min-height: 19rem;
-      margin-top: 0;
-
-      /* Si los datos taparan la foto, el foco no se vería. */
-      &:has(:focus-visible) {
-        z-index: 1;
-      }
-
-      :global(.shot) {
-        --inset: 8% 6% 14%;
-      }
-
-      &:has(:global(.tone-drawing)) {
-        height: 34svh;
-        min-height: 15rem;
-      }
-
-      /* El color de la moto se extiende por detrás de la cabecera. */
-      &:not(:has(:global(.tone-photo), :global(.tone-drawing))) {
-        height: calc(50svh + 4rem);
-        margin-top: -4rem;
-
-        /* Debajo caben tres líneas de créditos sin tapar las ruedas. */
-        :global(.shot) {
-          --inset: 4.5rem 6% max(13%, 4rem);
-        }
-      }
-    }
-
-    .papers {
-      position: relative;
-      padding: 1.25rem var(--gutter) 2.5rem;
-      background: var(--color-background);
-    }
-
-    /* Al subir los datos, la moto se aleja completa en lugar de perder las ruedas. */
-    @media (prefers-reduced-motion: no-preference) {
-      @supports (animation-timeline: scroll()) {
-        .scene :global(.tile:not(.tone-photo) > .shot) {
-          transform-origin: 50% 100%;
-          animation-name: retreat;
-          animation-timing-function: linear;
-          animation-fill-mode: both;
-          animation-timeline: scroll(root);
-          animation-range: 0 50svh;
-        }
-      }
-    }
-  }
-
-  @keyframes retreat {
-    to {
-      transform: translateY(-46svh) scale(0.22);
+      display: block;
+      padding-block: 0.625rem;
+      font-weight: 700;
     }
   }
 </style>

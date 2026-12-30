@@ -1,0 +1,106 @@
+import { ArrowDown, ArrowUp } from 'lucide-react';
+import { figureOf } from '~/bike/figures';
+import { pictureOf } from '~/catalog/drawings';
+import { fullName, yearRange } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import { withRange } from '~/catalog/specs';
+import CompareButton from '~/components/CompareButton';
+import { type Order, type RangeKey, rangeOf } from '~/explore/filters';
+import { FIGURES } from '~/explore/view';
+import { licenceFor } from '~/search/licence';
+
+interface Props {
+  bikes: IndexedBike[];
+  baseUrl: string;
+  order: Order;
+  onSort: (order: Order) => void;
+}
+
+const COLUMNS = Object.keys(FIGURES) as (keyof typeof FIGURES)[];
+const SHORT: Partial<Record<RangeKey, string>> = {
+  asiento: 'Asiento',
+  precio: 'De nueva',
+  velocidad: 'Velocidad',
+};
+
+/** Las mismas motos con todas sus cifras en columnas. Al pulsar un título se ordenan por él. */
+export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
+  return (
+    <section className="listing" aria-label="Tabla de motos" tabIndex={-1}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Moto</th>
+            <th scope="col">Carnet</th>
+            {COLUMNS.map((key) => {
+              const { label, unit, isDescending } = rangeOf(key);
+              const isActive = order === key;
+              const Arrow = isDescending ? ArrowDown : ArrowUp;
+              return (
+                <th
+                  key={key}
+                  scope="col"
+                  aria-sort={
+                    isActive
+                      ? isDescending
+                        ? 'descending'
+                        : 'ascending'
+                      : undefined
+                  }
+                >
+                  <button
+                    type="button"
+                    onClick={() => onSort(isActive ? 'mejores' : key)}
+                  >
+                    <span>
+                      {SHORT[key] ?? label} <small>{unit}</small>
+                    </span>
+                    <Arrow size={14} aria-hidden="true" />
+                  </button>
+                </th>
+              );
+            })}
+            <th scope="col">
+              <span className="sr-only">Comparar</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {bikes.map((bike) => {
+            const specs = withRange(bike.specs);
+            return (
+              <tr key={bike.id}>
+                <th scope="row">
+                  <a href={`${baseUrl}motos/${bike.id}/`}>
+                    <img
+                      src={`${baseUrl}${pictureOf(bike)}`}
+                      alt=""
+                      loading="lazy"
+                    />
+                    <span>
+                      {fullName(bike)} <small>{yearRange(bike)}</small>
+                    </span>
+                  </a>
+                </th>
+                <td>{licenceFor(bike)}</td>
+                {COLUMNS.map((key) => (
+                  <td key={key} data-active={order === key || undefined}>
+                    {figureOf(FIGURES[key], { specs })?.value ?? (
+                      <span className="none">
+                        <span aria-hidden="true">–</span>
+                        <span className="sr-only">Sin dato</span>
+                      </span>
+                    )}
+                  </td>
+                ))}
+                <td>
+                  <CompareButton bike={bike} name={fullName(bike)} />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
+}

@@ -746,6 +746,12 @@
    "priceEur": 5406
   },
   "registrations": 23982,
+  "photo": {
+   "file": "yamaha-xmax300.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Yamaha_XMAX_300_Connected.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

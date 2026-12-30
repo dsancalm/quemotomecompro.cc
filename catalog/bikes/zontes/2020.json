@@ -211,6 +211,12 @@
    "consumptionL100Km": 2.1
   },
   "registrations": 2907,
+  "photo": {
+   "file": "zontes-125c2.webp",
+   "author": "802xr",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Zontes_125_C2.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

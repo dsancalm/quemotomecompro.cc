@@ -144,6 +144,12 @@
    "priceEur": 7199
   },
   "registrations": 2577,
+  "photo": {
+   "file": "piaggio-beverly310.webp",
+   "author": "802xr",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piaggio_Beverly_S_310_2027.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

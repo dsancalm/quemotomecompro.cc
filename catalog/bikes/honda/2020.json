@@ -493,6 +493,12 @@
    "priceEur": 25399
   },
   "registrations": 138,
+  "photo": {
+   "file": "honda-cbr1000rrrfirebladesp.webp",
+   "author": "オーバードライブ83",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Honda_CBR1000RR-R_Fireblade_SP_30th_Anniversary_Edition_(20240612).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

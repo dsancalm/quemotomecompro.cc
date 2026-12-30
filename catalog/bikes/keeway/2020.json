@@ -409,6 +409,12 @@
    "consumptionL100Km": 3.5
   },
   "registrations": 1412,
+  "photo": {
+   "file": "keeway-v302c.webp",
+   "author": "AVMOTO",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keeway-Benda_V302C_2025.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

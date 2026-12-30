@@ -499,6 +499,12 @@
    "priceEur": 27400
   },
   "registrations": 274,
+  "photo": {
+   "file": "triumph-rocket3r.webp",
+   "author": "Mr.choppers",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Triumph_Rocket_3_R_in_Matte_Silver_Ice,_front_right.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -2402,6 +2408,12 @@
    "priceEur": 13125
   },
   "registrations": 2378,
+  "photo": {
+   "file": "triumph-tiger800.webp",
+   "author": "H005",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Tiger_800_MY_2012.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

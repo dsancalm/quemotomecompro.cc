@@ -233,6 +233,12 @@
    "consumptionL100Km": 4.7
   },
   "registrations": 2130,
+  "photo": {
+   "file": "kove-800xgt.webp",
+   "author": "MotorideSA",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kove_800X_GT.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

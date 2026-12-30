@@ -4,6 +4,7 @@ import {
   CATEGORY_NAMES,
   formatSpec,
   isInapplicable,
+  type NumericSpec,
   SPEC_KEYS,
   specLabel,
 } from '~/catalog/specs';
@@ -20,6 +21,8 @@ interface Row {
   values: (string | undefined)[];
   /** Posiciones de las motos que destacan en este dato. */
   best: number[];
+  /** Tamaño de cada cifra respecto a la mayor, de 0 a 1, para dibujarla. */
+  shares?: (number | undefined)[];
 }
 
 export interface Comparison {
@@ -175,6 +178,12 @@ export function answerMost(text: string, bikes: IndexedBike[]): string[] {
 
 const NOT_APPLICABLE = 'No aplica';
 
+function sharesOf(spec: NumericSpec, bikes: IndexedBike[]) {
+  const values = bikes.map(({ specs }) => specs[spec]);
+  const highest = Math.max(...values.map((value) => value ?? 0));
+  return values.map((value) => value && value / highest);
+}
+
 function buildRows(bikes: IndexedBike[]): Row[] {
   const rows: Row[] = [
     {
@@ -190,6 +199,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
           isInapplicable(key, fuel) ? NOT_APPLICABLE : formatSpec(key, specs),
         ),
         best: metric ? winners(metric, bikes) : [],
+        ...(metric && { shares: sharesOf(metric.spec, bikes) }),
       };
     }),
     { label: 'Carnet mínimo', values: bikes.map(licenceFor), best: [] },

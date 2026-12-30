@@ -42,6 +42,9 @@ function write(parked: Parked[]) {
   }
 }
 
+/** Motos de la barra. El comparador empieza con ellas si la dirección no indica otras. */
+export const parkedIds = () => read().map(({ id }) => id);
+
 /** Una comparativa que se abre desde un enlace no modifica las motos de la barra. */
 const isParked = (compared: string[], parked: Parked[]) =>
   parked.length === compared.length &&
@@ -167,10 +170,16 @@ export function openGarage(tray: HTMLElement) {
     go?.toggleAttribute('data-waiting', !isReady);
     if (go) {
       go.textContent = isReady ? `Comparar ${parked.length}` : 'Falta otra';
-      if (isReady) go.href = versusUrl(base, parked);
+      if (isReady)
+        go.href = versusUrl(
+          base,
+          parked.map(({ id }) => id),
+        );
       else go.removeAttribute('href');
     }
     document.documentElement.toggleAttribute('data-parked', parked.length > 0);
+    for (const count of document.querySelectorAll('[data-parked-count]'))
+      count.textContent = parked.length ? String(parked.length) : '';
     markButtons(parked);
   }
 
@@ -223,7 +232,7 @@ export function openGarage(tray: HTMLElement) {
       `Se ha añadido la ${name}. Motos para comparar: ${next.length} de ${spaces.length}`,
     );
     const shot = button
-      .closest('.card, .pinned')
+      .closest('.card, .sheet-top')
       ?.querySelector<HTMLImageElement>('.shot img');
     const space = spaces[parked.length];
     if (shot?.naturalWidth && space && !isCalm()) fly(shot, space);
@@ -299,26 +308,6 @@ export function openGarage(tray: HTMLElement) {
       };
       voice?.append(' ', undo);
       undo.focus();
-    }
-  });
-  // En la portada, el buscador muestra la comparativa sin cambiar de página y las motos se
-  // desplazan desde la barra a su sitio.
-  go.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || !go.href) return;
-    const isTaken = !dispatchEvent(
-      new CustomEvent('versus', { detail: go.href, cancelable: true }),
-    );
-    if (!isTaken) return;
-    event.preventDefault();
-    say('');
-    for (const photo of tray.querySelectorAll('img')) {
-      const name = `bike-${photo.closest('button')?.dataset.remove}`;
-      // Un nombre repetido anula la transición de todas las motos, por lo que se conserva solo el
-      // de la barra.
-      for (const shot of document.querySelectorAll<HTMLElement>('.shot'))
-        if (shot.style.viewTransitionName === name)
-          shot.style.viewTransitionName = 'none';
-      photo.style.viewTransitionName = name;
     }
   });
   // La selección puede cambiar en otra pestaña o mientras el navegador tenía guardada la página.

@@ -682,6 +682,12 @@
    "priceEur": 10245
   },
   "registrations": 487,
+  "photo": {
+   "file": "motoguzzi-v7iii.webp",
+   "author": "Retired electrician",
+   "license": "CC0-1.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Moscow,_Moto_Guzzi_V7iii_Carbon,_June_2026_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

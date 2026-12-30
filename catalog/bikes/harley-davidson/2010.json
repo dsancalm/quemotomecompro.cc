@@ -1035,6 +1035,12 @@
    "priceEur": 28300
   },
   "registrations": 599,
+  "photo": {
+   "file": "harleydavidson-fatboy-2017.webp",
+   "author": "Nitot",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley_Davidson_Fat_Boy_2018_FLFBS.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -1561,6 +1567,12 @@
    "priceEur": 29900
   },
   "registrations": 275,
+  "photo": {
+   "file": "harleydavidson-heritageclassic.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Heritage_Classic_parked_at_Hogs_for_Hospice,_Leamington,_Ontario,_2025-08-02.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3461,6 +3473,12 @@
    "priceEur": 34290
   },
   "registrations": 947,
+  "photo": {
+   "file": "harleydavidson-streetglide.webp",
+   "author": "Chris Woodrich",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Harley-Davidson_Street_Glide,_Petrolia,_Ontario,_2026-05-17_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

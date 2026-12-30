@@ -2324,6 +2324,12 @@
    "priceEur": 5399
   },
   "registrations": 41122,
+  "photo": {
+   "file": "honda-forza350.webp",
+   "author": "Chanokchon",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_Honda_Forza_350_Roadsync_Type.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
@@ -3071,6 +3077,12 @@
    "priceEur": 10049
   },
   "registrations": 3090,
+  "photo": {
+   "file": "honda-nc700dintegra.webp",
+   "author": "FlyingOtter",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012_Honda_NC700D_Integra.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

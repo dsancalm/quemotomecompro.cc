@@ -963,6 +963,12 @@
    "consumptionL100Km": 2.4
   },
   "registrations": 3571,
+  "photo": {
+   "file": "sym-symphonyst125.webp",
+   "author": "Corvettec6r",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SYM_Symphony_ST_125.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

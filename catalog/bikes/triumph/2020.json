@@ -638,6 +638,12 @@
    "priceEur": 20350
   },
   "registrations": 402,
+  "photo": {
+   "file": "triumph-speedtriple1200rx.webp",
+   "author": "BRNO1991",
+   "license": "CC-BY-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triumph_Speed_Triple_1200_RX_Brno_2026.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

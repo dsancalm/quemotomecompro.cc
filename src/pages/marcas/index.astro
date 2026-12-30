@@ -1,54 +1,62 @@
 ---
-import { catalog, indexed } from '~/catalog';
-import { brandSlug } from '~/catalog/names';
-import { Credit } from '~/components/BikeCard';
+import { indexed } from '~/catalog';
 import BikeShot from '~/components/BikeShot';
-import Brands from '~/components/Brands.astro';
+import Credit from '~/components/Credit';
 import { BRAND_FACES } from '~/home/picks';
 import Base from '~/layouts/Base.astro';
-
-const brands = [...Map.groupBy(catalog, ({ brand }) => brand)]
-  .map(([brand, { length }]) => ({ brand, count: length }))
-  .sort((a, b) => a.brand.localeCompare(b.brand, 'es'));
+import { brands } from '~/layouts/menu';
 
 const base = import.meta.env.BASE_URL;
 const faces = indexed
   .filter(({ id }) => BRAND_FACES.includes(id))
-  .map((bike) => ({
-    bike,
-    count: brands.find(({ brand }) => brand === bike.brand)?.count ?? 0,
-  }))
-  .sort((a, b) => b.count - a.count);
+  .map((bike) => ({ bike, ...brands.find(({ name }) => name === bike.brand) }))
+  .sort((a, b) => (b.count ?? 0) - (a.count ?? 0));
+const letters = [
+  ...Map.groupBy(
+    brands.toSorted((a, b) => a.name.localeCompare(b.name, 'es')),
+    ({ name }) => name.charAt(0).toUpperCase(),
+  ),
+];
 ---
 
 <Base
   title="Todas las marcas de motos"
-  description={`Las ${brands.length} marcas de moto del catálogo, con sus modelos, años y cilindradas.`}
+  description={`Las ${brands.length} marcas de moto del catálogo, con todos sus modelos y fichas.`}
 >
-  <div class="page">
-    <header>
-      <h1>{brands.length} marcas</h1>
-      <div class="filter" hidden>
-        <label for="filter">Buscar una marca</label>
-        <input id="filter" type="search" placeholder="Yamaha">
-      </div>
-    </header>
-    <ul class="cards four arriving" aria-label="Las marcas con más fichas">
+  <header class="page-head wrap">
+    <h1>{brands.length} marcas</h1>
+    <p>Entra en una para ver todos sus modelos y filtrarlos.</p>
+    <div class="filter" hidden>
+      <label for="filter">Buscar una marca</label>
+      <input id="filter" type="search" autocomplete="off" placeholder="Yamaha">
+    </div>
+  </header>
+  <div class="wrap page">
+    <ul class="cards faces" aria-label="Las marcas con más fichas">
       {
-        faces.map(({ bike, count }, index) => (
+        faces.map(({ bike, slug, count }, index) => (
           <li class="card">
             <BikeShot {bike} baseUrl={base} isEager={index < 2} />
-            <div class="about">
-              <h2><a href={`${base}marcas/${brandSlug(bike.brand)}/`}>{bike.brand}</a></h2>
-              <p>{count} fichas</p>
-              <Credit {bike} />
-            </div>
+            <h3><a href={`${base}marcas/${slug}/`}>{bike.brand}</a></h3>
+            <Credit {bike} />
+            <p class="years">{count} fichas</p>
           </li>
         ))
       }
     </ul>
-    <div class="heading"><h2>De la A a la Z</h2></div>
-    <Brands {brands} />
+    <h2>De la A a la Z</h2>
+    <dl class="letters">
+      {
+        letters.map(([letter, own]) => (
+          <div>
+            <dt>{letter}</dt>
+            {own.map(({ name, slug, count }) => (
+              <dd><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></dd>
+            ))}
+          </div>
+        ))
+      }
+    </dl>
     <p class="none" role="status"></p>
   </div>
 </Base>
@@ -58,7 +66,8 @@ const faces = indexed
   const plain = (text: string | null | undefined) =>
     (text ?? '').normalize('NFD').replace(/[^\p{L}\d]/gu, '').toLowerCase();
   const input = document.querySelector<HTMLInputElement>('#filter');
-  const brands = [...document.querySelectorAll<HTMLElement>('.brands li')];
+  const brands = [...document.querySelectorAll<HTMLElement>('.letters dd')];
+  const letters = document.querySelectorAll<HTMLElement>('.letters > div');
   const none = document.querySelector('.none');
   const panel = document.querySelector<HTMLElement>('.filter');
   if (panel) panel.hidden = false;
@@ -66,7 +75,9 @@ const faces = indexed
   function filter() {
     const asked = plain(input?.value);
     for (const brand of brands)
-      brand.hidden = !plain(brand.querySelector('a')?.textContent).includes(asked);
+      brand.hidden = !plain(brand.querySelector('a')?.firstChild?.textContent).includes(asked);
+    for (const letter of letters)
+      letter.hidden = !letter.querySelector('dd:not([hidden])');
     if (none)
       none.textContent = brands.some(({ hidden }) => !hidden)
         ? ''
@@ -78,52 +89,65 @@ const faces = indexed
 </script>
 
 <style>
-  .page {
-    overflow-x: clip;
-    padding-block: 1rem 4rem;
-  }
-
-  .heading {
-    margin-top: 3.5rem;
-  }
-
-  header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding: 0 var(--gutter) 1.5rem;
-  }
-
   .filter {
-    flex: 0 1 22rem;
+    max-width: 24rem;
+    margin-top: 1.25rem;
 
     label {
       display: block;
-      color: var(--color-muted-foreground);
+      margin-bottom: 0.25rem;
+      font-weight: 700;
     }
 
     input {
       width: 100%;
       height: 3rem;
       padding-inline: 0.75rem;
-      border: 2px solid var(--color-foreground);
-      border-radius: 4px;
+      border: 1px solid var(--color-input);
+      font-size: 1rem;
     }
+  }
 
-    @media (max-width: 48rem) {
-      flex-basis: 100%;
-    }
+  h2 {
+    margin-block: 3.5rem 1.25rem;
   }
 
   /* Al escribir, la lista filtrada ocupa el sitio de las fotos. */
-  .page:has(#filter:not(:placeholder-shown)) :is(.cards, .heading) {
+  :global(main:has(#filter:not(:placeholder-shown))) :is(.faces, h2) {
     display: none;
   }
 
-  .none {
-    padding-inline: var(--gutter);
-    font-size: 1.1875rem;
+  .letters {
+    columns: 5 13rem;
+    column-gap: 2rem;
+
+    dt {
+      padding-block: 0.875rem 0.25rem;
+      border-bottom: 2px solid var(--color-foreground);
+      font-weight: 700;
+      break-after: avoid;
+    }
+
+    a {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--color-border);
+      transition:
+        color 0.2s,
+        padding 0.3s var(--ease-out);
+
+      @media (hover: hover) {
+        &:hover {
+          padding-left: 0.375rem;
+          color: var(--color-primary);
+        }
+      }
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+    }
   }
 </style>

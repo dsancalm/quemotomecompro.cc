@@ -23,6 +23,12 @@
    "priceEur": 7699
   },
   "registrations": 1623,
+  "photo": {
+   "file": "kawasaki-eliminator.webp",
+   "author": "Ohgud.kibn7ewyu2",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kawasaki_Eliminator_at_50th_Tokyo_Motorcycle_Show_(2023).jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

@@ -20,7 +20,11 @@
     "notices": "npx -y license-checker-rseidelsohn@5.0.1 --includePackages 'astro;@astrojs/react-renderer;react;react-dom;scheduler;tailwindcss;@fontsource-variable/overpass' --json | node scripts/notices.ts"
   },
   "dependencies": {
-    "@fontsource-variable/overpass": "^6.0.0",
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

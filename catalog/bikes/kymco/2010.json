@@ -400,6 +400,12 @@
    "priceEur": 4999
   },
   "registrations": 5662,
+  "photo": {
+   "file": "kymco-granddink125.webp",
+   "author": "Javier Perez Montes",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kymco_Grand_Dink_125_-_Plaza_del_Emperador_Carlos_V_-_Madrid_01.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

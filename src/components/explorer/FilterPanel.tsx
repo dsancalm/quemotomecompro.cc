@@ -1,0 +1,78 @@
+import { ChevronDown } from 'lucide-react';
+import {
+  type ChoiceKey,
+  choiceOf,
+  type Facets,
+  type Filters,
+  RANGES,
+  type RangeKey,
+  rangeOf,
+} from '~/explore/filters';
+import ChoiceFilter from './ChoiceFilter';
+import RangeFilter from './RangeFilter';
+
+/** Filtros en el orden en que se suelen decidir. Los primeros están desplegados. */
+const GROUPS: (ChoiceKey | RangeKey)[] = [
+  'tipo',
+  'carnet',
+  'potencia',
+  'marca',
+  'precio',
+  'asiento',
+  'peso',
+  'cilindrada',
+  'consumo',
+  'autonomia',
+  'velocidad',
+  'anos',
+  'energia',
+  'cilindros',
+  'disposicion',
+  'transmision',
+  'foto',
+];
+const OPEN = 4;
+
+interface Props {
+  filters: Filters;
+  facets: Facets;
+  onChange: (filters: Filters) => void;
+}
+
+const isRange = (key: ChoiceKey | RangeKey): key is RangeKey => key in RANGES;
+
+export default function FilterPanel({ filters, facets, onChange }: Props) {
+  const change = (key: ChoiceKey | RangeKey, value: Filters[typeof key]) => {
+    const { [key]: _, ...others } = filters;
+    onChange(value ? { ...others, [key]: value } : others);
+  };
+  return GROUPS.map((key, index) => (
+    <details key={key} className="group" open={index < OPEN}>
+      <summary>
+        {(isRange(key) ? rangeOf(key) : choiceOf(key)).label}
+        {filters[key] && (
+          <>
+            <i aria-hidden="true" />
+            <span className="sr-only"> (activo)</span>
+          </>
+        )}
+        <ChevronDown size={18} aria-hidden="true" />
+      </summary>
+      {isRange(key) ? (
+        <RangeFilter
+          name={key}
+          limits={filters[key]}
+          bars={facets.ranges[key]}
+          onChange={(limits) => change(key, limits)}
+        />
+      ) : (
+        <ChoiceFilter
+          name={key}
+          chosen={filters[key]}
+          counts={facets.choices[key]}
+          onChange={(values) => change(key, values)}
+        />
+      )}
+    </details>
+  ));
+}

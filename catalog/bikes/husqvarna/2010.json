@@ -261,6 +261,12 @@
    "priceEur": 12580
   },
   "registrations": 2203,
+  "photo": {
+   "file": "husqvarna-fe450.webp",
+   "author": "KTM AG",
+   "license": "CC-BY-SA-4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Husqvarna_FE_450.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

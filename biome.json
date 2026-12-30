@@ -7,7 +7,9 @@
       "!catalog",
       "!src/catalog/cutouts.json",
       "!.claude",
-      "!.github/assets"
+      "!.github/assets",
+      "!src/components/ui",
+      "!src/components/reui"
     ]
   },
   "formatter": { "indentStyle": "space" },

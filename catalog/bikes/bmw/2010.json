@@ -1916,6 +1916,12 @@
    "priceEur": 16241
   },
   "registrations": 920,
+  "photo": {
+   "file": "bmw-rninet.webp",
+   "author": "San Andreas",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:BMW_R_nineT_(2014).png"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",

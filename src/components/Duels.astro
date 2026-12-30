@@ -1,0 +1,118 @@
+---
+import { figuresOf } from '~/bike/figures';
+import { versusUrl } from '~/bike/versus';
+import { indexed } from '~/catalog';
+import { fullName, yearRange } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import { DUELS } from '~/home/picks';
+import BikeShot from './BikeShot';
+import Credit from './Credit';
+
+const base = import.meta.env.BASE_URL;
+const byId = new Map(indexed.map((bike) => [bike.id, bike]));
+const duels = DUELS.map((ids) => ids.map((id) => byId.get(id) as IndexedBike));
+---
+
+<section class="wrap duels">
+  <h2>Las dudas de siempre</h2>
+  <ul>
+    {
+      duels.map((pair) => (
+        <li>
+          <a href={versusUrl(base, pair.map(({ id }) => id))} class="go"><span class="sr-only">Comparar la {pair.map(fullName).join(' y la ')}</span></a>
+          {pair.map((bike) => (
+            <div class="side">
+              <div class="card"><BikeShot {bike} baseUrl={base} /><Credit {bike} /></div>
+              <p><b>{bike.brand} {bike.model}</b> {yearRange(bike)}</p>
+              <p class="numbers">{figuresOf(bike, ['powerKw', 'weightKg']).map(({ value, unit }) => `${value} ${unit}`).join(', ')}</p>
+            </div>
+          ))}
+          <span class="versus-sign" aria-hidden="true">o</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .duels {
+    padding-block: clamp(3rem, 6vw, 5.5rem) 0;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 2.25rem 1.5rem;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .go {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* La «i» de cada foto tiene que poder pulsarse por encima del enlace. */
+  .side :global(.credit) {
+    z-index: 2;
+  }
+
+  .side p {
+    padding: 0.625rem 0.5rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .side b {
+    display: block;
+    transition: color 0.2s;
+  }
+
+  .side .numbers {
+    padding-top: 0.125rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .versus-sign {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--color-background);
+    font-weight: 700;
+    translate: -50% 0;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+
+  @media (hover: hover) {
+    li:has(.go:hover) {
+      :global(.tile::before) {
+        clip-path: circle(125% at 50% 92%);
+      }
+
+      b {
+        color: var(--color-primary);
+      }
+
+      .versus-sign {
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
+      }
+    }
+  }
+</style>

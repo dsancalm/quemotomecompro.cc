@@ -1,0 +1,294 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { figuresOf } from '~/bike/figures';
+import { indexed } from '~/catalog';
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import Credit from '~/components/Credit';
+import { dialStops } from '~/home/dial';
+
+/** Tramo con el que se abre la portada. */
+const START = 6;
+const base = import.meta.env.BASE_URL;
+const stops = dialStops(indexed);
+---
+
+<section class="dial" aria-label="Motos por potencia">
+  <div class="stage" aria-live="polite">
+    {
+      stops.map(({ bike, label, count, search }, index) => (
+        <div class="stop" hidden={index !== START} data-label={label}>
+          <div class="card">
+            <BikeShot {bike} baseUrl={base} isEager={index === START} />
+            <Credit {bike} />
+          </div>
+          <div class="plate">
+            <p class="who">
+              <a href={`${base}motos/${bike.id}/`}>{bike.brand} <b>{bike.model}</b></a>
+            </p>
+            <dl>
+              {figuresOf(bike, ['powerKw', 'weightKg', 'seatHeightMm', 'consumptionL100Km']).slice(0, 4).map(({ label: name, value, unit }) => (
+                <div><dt>{name}</dt><dd>{value} <small>{unit}</small></dd></div>
+              ))}
+            </dl>
+            <a href={`${base}catalogo/${search}`} class="go">Ver las {formatNumber(count)} motos {label.charAt(0).toLowerCase() + label.slice(1)} <ArrowRight size={18} aria-hidden="true" /></a>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  <div class="control" hidden>
+    <label for="power">Potencia <output for="power">{stops[START]?.label}</output></label>
+    <input type="range" id="power" min="0" max={stops.length - 1} value={START} aria-valuetext={stops[START]?.label} autocomplete="off">
+    <div class="ends" aria-hidden="true"><span>Menos</span><span>Más</span></div>
+  </div>
+</section>
+
+<script>
+  const dial = document.querySelector<HTMLElement>('.dial');
+  const input = dial?.querySelector<HTMLInputElement>('input');
+  const output = dial?.querySelector('output');
+  const control = dial?.querySelector<HTMLElement>('.control');
+  const stops = [...(dial?.querySelectorAll<HTMLElement>('.stop') ?? [])];
+  if (input && output && control) {
+    control.hidden = false;
+    let current = input.valueAsNumber;
+    const paint = () => input.style.setProperty('--at', `${(input.valueAsNumber / (stops.length - 1)) * 100}%`);
+    paint();
+    // Las demás fotos se piden cuando se va a usar el mando, para no retrasar la portada.
+    const warm = () => {
+      for (const photo of dial?.querySelectorAll<HTMLImageElement>('.shot img') ?? []) photo.loading = 'eager';
+    };
+    input.addEventListener('pointerenter', warm, { once: true });
+    input.addEventListener('focus', warm, { once: true });
+    input.addEventListener('touchstart', warm, { once: true, passive: true });
+    input.addEventListener('input', () => {
+      const next = input.valueAsNumber;
+      const [old, fresh] = [stops[current], stops[next]];
+      paint();
+      if (!old || !fresh || old === fresh) return;
+      // La moto entra por el lado hacia el que se mueve el mando.
+      fresh.dataset.from = next > current ? 'right' : 'left';
+      old.hidden = true;
+      fresh.hidden = false;
+      current = next;
+      output.textContent = input.ariaValueText = fresh.dataset.label ?? '';
+    });
+  }
+</script>
+
+<style>
+  .dial {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .stage {
+    display: grid;
+    flex: 1;
+  }
+
+  .stop {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-rows: 1fr auto;
+
+    &[hidden] {
+      display: none;
+    }
+
+    :global(.tile) {
+      height: 100%;
+      min-height: clamp(14rem, 38vw, 27rem);
+      aspect-ratio: auto;
+    }
+
+    :global(.tile::before) {
+      clip-path: circle(125% at 50% 92%);
+    }
+
+    :global(.shot) {
+      inset: 10% 7% 8%;
+    }
+
+    .card > :global(.credit) {
+      inset: auto 0 0;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stop[data-from] {
+      :global(.shot) {
+        animation: ride-in 0.5s var(--ease-out);
+      }
+
+      :global(.tile::before) {
+        animation: flood 0.6s var(--ease-out);
+      }
+
+      &[data-from="left"] :global(.shot) {
+        --from: -5rem;
+      }
+    }
+  }
+
+  @keyframes ride-in {
+    from {
+      opacity: 0;
+      transform: translateX(var(--from, 5rem));
+    }
+  }
+
+  @keyframes flood {
+    from {
+      clip-path: circle(0 at 50% 92%);
+    }
+  }
+
+  .plate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+  }
+
+  .who {
+    font-size: 1.125rem;
+
+    a {
+      display: block;
+      padding-block: 0.375rem;
+
+      @media (hover: hover) {
+        &:hover {
+          color: var(--color-primary);
+        }
+      }
+    }
+  }
+
+  dl {
+    display: flex;
+    gap: 1.25rem;
+
+    dt {
+      color: var(--color-muted-foreground);
+      font-size: 0.8125rem;
+      line-height: 1.2;
+    }
+
+    dd {
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    small {
+      font-size: 0.8125rem;
+      font-weight: 400;
+    }
+
+    /* En pantallas estrechas caben tres. */
+    @media (max-width: 26rem) {
+      > :nth-child(4) {
+        display: none;
+      }
+    }
+  }
+
+  .go {
+    display: flex;
+    flex-basis: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--color-primary);
+    font-weight: 700;
+
+    :global(svg) {
+      transition: translate 0.35s var(--ease-spring);
+    }
+
+    @media (hover: hover) {
+      &:hover :global(svg) {
+        translate: 0.375rem;
+      }
+    }
+  }
+
+  .control {
+    label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    output {
+      font-size: 1.25rem;
+      font-stretch: 112%;
+    }
+  }
+
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted-foreground);
+    font-size: 0.8125rem;
+  }
+
+  input {
+    --thumb: 2rem;
+
+    width: 100%;
+    height: 2.75rem;
+    background: none;
+    appearance: none;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: 6px;
+      background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat 0 / var(--at, 50%) 100% var(--color-accent);
+    }
+
+    &::-moz-range-track {
+      height: 6px;
+      background: linear-gradient(var(--color-primary), var(--color-primary)) no-repeat 0 / var(--at, 50%) 100% var(--color-accent);
+    }
+
+    &::-webkit-slider-thumb {
+      width: var(--thumb);
+      height: var(--thumb);
+      margin-top: calc(3px - var(--thumb) / 2);
+      border: 6px solid var(--color-primary);
+      border-radius: 50%;
+      background: var(--color-background);
+      appearance: none;
+      transition: scale 0.3s var(--ease-spring);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: var(--thumb);
+      height: var(--thumb);
+      border: 6px solid var(--color-primary);
+      border-radius: 50%;
+      background: var(--color-background);
+    }
+
+    &:active::-webkit-slider-thumb {
+      scale: 1.2;
+    }
+  }
+</style>

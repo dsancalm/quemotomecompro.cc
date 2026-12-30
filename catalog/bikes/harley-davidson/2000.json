@@ -1681,6 +1681,12 @@
    "priceEur": 20550
   },
   "registrations": 751,
+  "photo": {
+   "file": "harleydavidson-nightrod.webp",
+   "author": "Thesupermat",
+   "license": "CC-BY-SA-3.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_-_Salon_de_la_moto_2011_-_Harley-Davidson_-_Night_Rod_-_001.jpg"
+  },
   "sources": [
    {
     "name": "DGT, microdatos de matriculaciones",
