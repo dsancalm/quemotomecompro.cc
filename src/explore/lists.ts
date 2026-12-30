@@ -319,7 +319,8 @@ export const LISTS: List[] = [
     slug: 'mas-potentes',
     group: 'Récords',
     title: 'Las más potentes',
-    about: 'Desde 150\u00a0CV, ordenadas de más a menos potencia.',
+    about:
+      'Desde 150\u00a0CV. Primero va una generación de cada modelo, de más a menos potencia.',
     filters: { potencia: [150, undefined] },
     weights: { potencia: 100 },
   },
