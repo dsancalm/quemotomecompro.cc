@@ -1256,6 +1256,16 @@ describe('comparar', () => {
     ).toBe(
       'Elige la Prueba 1 si buscas más potencia; la Prueba 2 si buscas más potencia y menos peso; la Prueba 3 si buscas menos peso.',
     );
+    // Si alguna gana sola en algo, repetir lo que comparte con otra no ayudaría a decidir.
+    expect(
+      verdictOf(
+        { powerKw: 100, weightKg: 268, consumptionL100Km: 5 },
+        { powerKw: 100, weightKg: 249, consumptionL100Km: 6 },
+        { ...light, consumptionL100Km: 7 },
+      ),
+    ).toBe(
+      'Elige la Prueba 1 si buscas gastar menos gasolina; la Prueba 2 si buscas más potencia; la Prueba 3 si buscas menos peso.',
+    );
     // Lo que tienen las tres no ayuda a elegir.
     expect(verdictsOf([light, light, light])).toEqual([
       'Ninguna destaca en los datos que se conocen de todas.',

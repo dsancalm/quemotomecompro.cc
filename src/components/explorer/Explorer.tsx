@@ -50,9 +50,9 @@ const EXPLAINED: [RangeKey, RegExp][] = [
   ['autonomia', /autonomía/i],
 ];
 
-/** Frases de la respuesta que repiten el recuento o las primeras motos, que ya se ven. */
-const REPEATED =
-  /^(La que mejor encaja|Después,|[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\.)/;
+/** Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. */
+const REPEATED = /^(La que mejor encaja|Después,)/;
+const COUNTED = /^[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\./;
 
 /** Ancho a partir del cual los filtros caben al lado de la lista. */
 const WIDE = '(min-width: 64rem)';
@@ -142,6 +142,8 @@ export default function Explorer({
   }, [catalog, query, baseUrl]);
 
   const answered = found?.query === query ? found : undefined;
+  // Si no, el recuento de arriba incluye motos que solo se acercan a lo que se pide.
+  const isExact = answered?.total === answered?.candidates.length;
   const pool = useMemo(
     () => (query ? answered?.candidates.map(({ bike }) => bike) : catalog),
     [query, answered, catalog],
@@ -161,6 +163,7 @@ export default function Explorer({
   const list = bikes ?? (isInitial ? initial.bikes : undefined);
   const total = bikes?.length ?? (isInitial ? initial.total : undefined);
   const facets = selection?.facets ?? initial.facets;
+  const missing = selection?.unknown ? describeUnknown(selection) : undefined;
   const notes = new Map(
     answered?.candidates.map((candidate) => [candidate.bike, candidate]),
   );
@@ -311,6 +314,7 @@ export default function Explorer({
             filters={filters}
             facets={facets}
             total={total ?? 0}
+            missing={missing}
             onChange={filter}
           />
           <label className="order">
@@ -321,19 +325,14 @@ export default function Explorer({
             >
               <option value="mejores">
                 {query
-                  ? 'Las que mejor encajan'
+                  ? 'Mejor encaje'
                   : weights === POPULAR
-                    ? 'Las más matriculadas'
+                    ? 'Más matriculadas'
                     : 'Las mejores'}
               </option>
               {RANGE_KEYS.map((key) => (
                 <option key={key} value={key}>
-                  {rangeOf(key).label}
-                  {key === 'anos'
-                    ? ', de más nueva a más antigua'
-                    : rangeOf(key).isDescending
-                      ? ', de más a menos'
-                      : ', de menos a más'}
+                  {rangeOf(key).order}
                 </option>
               ))}
             </select>
@@ -379,7 +378,11 @@ export default function Explorer({
             {answered?.summary.map((one) => (
               <p
                 key={one}
-                className={REPEATED.test(one) ? 'sr-only' : undefined}
+                className={
+                  REPEATED.test(one) || (isExact && COUNTED.test(one))
+                    ? 'sr-only'
+                    : undefined
+                }
               >
                 {one}
               </p>
@@ -401,8 +404,8 @@ export default function Explorer({
           {results}
         </div>
         {/* Se sabe al llegar el catálogo. Encima de la lista, la empujaría hacia abajo. */}
-        {selection && selection.unknown > 0 && list && list.length > 0 && (
-          <p className="unknown">{describeUnknown(selection)}</p>
+        {missing && list && list.length > 0 && (
+          <p className="unknown">{missing}</p>
         )}
         {list && total !== undefined && total > BEST && (
           <div className="more">

@@ -1,4 +1,4 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, type Locator, type Page, test } from '@playwright/test';
 import { violations } from './axe';
 
 const total = (page: Page) => page.locator('.toolbar [role=status]');
@@ -178,6 +178,59 @@ test('en el móvil, Atrás cierra los filtros y conserva lo elegido', async ({
   await expect(page.locator('.hero')).toBeVisible();
 });
 
+// La cabecera de la página ocupaba el sitio, y solo se veía cambiar el número.
+test('en un móvil pequeño, al cerrar los filtros se ve la primera moto', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador los filtros no se abren.');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto('./catalogo/');
+  const panel = await filters(page, isMobile);
+  await panel.getByRole('checkbox', { name: /^Naked/ }).check();
+  await panel.getByRole('button', { name: /^Ver \d+/ }).click();
+  const dock = await page.locator('.dock').boundingBox();
+  await expect
+    .poll(async () => {
+      const shot = await page.locator('.card .tile').first().boundingBox();
+      return (shot?.y ?? 0) + (shot?.height ?? 0) * 0.9;
+    })
+    .toBeLessThanOrEqual(dock?.y ?? 0);
+});
+
+// El panel se cerraba antes de aplicarlo, y el límite escrito se perdía sin avisar.
+for (const { control, change } of [
+  {
+    control: 'el campo',
+    change: (panel: Locator) =>
+      panel.getByRole('textbox', { name: 'Potencia: desde' }).fill('100'),
+  },
+  {
+    control: 'el control',
+    change: (panel: Locator) =>
+      panel.getByRole('slider', { name: 'Potencia, mínimo' }).press('ArrowUp'),
+  },
+])
+  for (const [way, close] of [
+    ['Atrás', (page: Page) => page.goBack()],
+    ['Escape', (page: Page) => page.keyboard.press('Escape')],
+  ] as const)
+    test(`en el móvil, ${way} aplica lo que se acaba de poner en ${control}`, async ({
+      page,
+      isMobile,
+    }) => {
+      test.skip(!isMobile, 'En el ordenador los filtros no se abren.');
+      await page.goto('./listas/');
+      await page.goto('./catalogo/');
+      const all = await total(page).textContent();
+      const panel = await filters(page, isMobile);
+      await change(panel);
+      await close(page);
+      await expect(panel).toBeHidden();
+      await expect(page).toHaveURL(/catalogo\/\?potencia=\d+-$/);
+      await expect(total(page)).not.toHaveText(all ?? '');
+    });
+
 test('en el móvil, los filtros y el orden siguen a mano al bajar', async ({
   page,
   isMobile,
@@ -196,8 +249,23 @@ test('la tabla enseña la columna que la ordena', async ({ page }) => {
   await page.goto('./catalogo/?vista=tabla&orden=autonomia');
   await ready(page);
   await expect(page.locator('.listing [aria-sort]')).toBeInViewport({
-    ratio: 1,
+    // Al ancho de las columnas le quedan décimas de píxel.
+    ratio: 0.99,
   });
+});
+
+// Lejos del principio no se sabía de qué dato era cada cifra.
+test('al bajar por la tabla se siguen viendo los títulos', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(isMobile, 'En el móvil, cada cifra lleva su unidad.');
+  await page.goto('./catalogo/?vista=tabla');
+  await ready(page);
+  await page.evaluate(() => scrollTo(0, 2000));
+  await expect(
+    page.getByRole('columnheader', { name: /^Potencia/ }),
+  ).toBeInViewport({ ratio: 1 });
 });
 
 test('Atrás y Adelante conservan las motos cargadas', async ({ page }) => {

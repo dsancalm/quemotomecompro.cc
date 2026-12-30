@@ -52,7 +52,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para carreteras de curvas',
     about:
-      'Naked, deportivas y supermoto de 65 a 130 CV que no pasan de 215 kg.',
+      'Naked, deportivas y supermoto de 65 a 130\u00a0CV que no pasan de 215\u00a0kg.',
     filters: {
       tipo: ['naked', 'sport', 'supermoto'],
       potencia: [65, 130],
@@ -66,7 +66,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para pistas y caminos',
     about:
-      'Trail de hasta 220 kg que no se atascan cuando se acaba el asfalto.',
+      'Trail de hasta 220\u00a0kg que no se atascan cuando se acaba el asfalto.',
     filters: {
       tipo: ['adventure'],
       peso: [undefined, 220],
@@ -98,7 +98,7 @@ export const LISTS: List[] = [
     slug: 'primera-moto-a2',
     group: 'Por carnet y estatura',
     title: 'Primera moto grande con el A2',
-    about: 'Motos de 300 cc o más que se llevan con el A2 sin limitarlas.',
+    about: 'Motos de 300\u00a0cc o más que se llevan con el A2 sin limitarlas.',
     filters: {
       carnet: ['A2'],
       tipo: ['naked', 'sport', 'adventure', 'custom', 'classic'],
@@ -112,7 +112,7 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Con el carnet de coche',
     about:
-      'Gasolina de hasta 125 cc y 15 CV. En España basta el B con tres años de antigüedad.',
+      'Gasolina de hasta 125\u00a0cc y 15\u00a0CV. En España basta el B con tres años de antigüedad.',
     filters: { carnet: ['A1'], energia: ['gasoline'], anos: [2015, undefined] },
     weights: { ventas: 60, consumo: 40 },
   },
@@ -120,7 +120,8 @@ export const LISTS: List[] = [
     slug: 'asiento-bajo',
     group: 'Por carnet y estatura',
     title: 'Con el asiento bajo',
-    about: 'Asiento a 780 mm o menos y 45 CV o más, para llegar bien al suelo.',
+    about:
+      'Asiento a 780\u00a0mm o menos y 45\u00a0CV o más, para llegar bien al suelo.',
     filters: { asiento: [undefined, 780], potencia: [45, undefined] },
     weights: { asiento: 50, ventas: 50 },
   },
@@ -140,7 +141,7 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Ligeras y fáciles de mover',
     about:
-      'De 250 cc o más y hasta 170 kg, para maniobrar sin esfuerzo en parado.',
+      'De 250\u00a0cc o más y hasta 170\u00a0kg, para maniobrar sin esfuerzo en parado.',
     filters: {
       cilindrada: [250, undefined],
       peso: [undefined, 170],
@@ -152,14 +153,14 @@ export const LISTS: List[] = [
     slug: 'gastan-poco',
     group: 'Por gasto',
     title: 'Las que menos gastan',
-    about: 'De 300 cc o más y hasta 4 litros a los 100.',
+    about: 'De 300\u00a0cc o más y hasta 4 litros a los 100.',
     filters: { cilindrada: [300, undefined], consumo: [undefined, 4] },
     weights: { consumo: 60, ventas: 40 },
   },
   {
     slug: 'mucha-autonomia',
     group: 'Por gasto',
-    title: '400 km o más sin repostar',
+    title: '400\u00a0km o más sin repostar',
     about: 'La autonomía sale del depósito y del consumo homologado.',
     filters: { autonomia: [400, undefined], energia: ['gasoline'] },
     weights: { autonomia: 60, ventas: 40 },
@@ -167,7 +168,7 @@ export const LISTS: List[] = [
   {
     slug: 'nuevas-baratas',
     group: 'Por gasto',
-    title: '300 cc o más por menos de 6500 €',
+    title: '300\u00a0cc o más por menos de 6500\u00a0€',
     about:
       'El precio es la tarifa de nueva en Países Bajos: sirve para comparar, no como oferta.',
     filters: {
@@ -180,8 +181,9 @@ export const LISTS: List[] = [
   {
     slug: 'mucha-moto-por-poco',
     group: 'Por gasto',
-    title: 'Mucha potencia por menos de 10.000 €',
-    about: 'Al menos 70 CV con una tarifa de nueva de hasta 10.000 €.',
+    title: 'Mucha potencia por menos de 10.000\u00a0€',
+    about:
+      'Al menos 70\u00a0CV con una tarifa de nueva de hasta 10.000\u00a0€.',
     filters: {
       potencia: [70, undefined],
       precio: [undefined, 10_000],
@@ -194,14 +196,14 @@ export const LISTS: List[] = [
     group: 'Por gasto',
     title: 'Eléctricas',
     about:
-      'Motos y scooters eléctricas, desde las de 45 km/h hasta las que valen para autopista.',
+      'Motos y scooters eléctricas, desde las de 45\u00a0km/h hasta las que valen para autopista.',
     filters: { energia: ['electric'] },
     weights: { ventas: 60, velocidad: 40 },
   },
   {
     slug: 'monocilindricas',
     group: 'Por motor',
-    title: 'Monocilíndricas de 350 cc o más',
+    title: 'Monocilíndricas de 350\u00a0cc o más',
     about: 'Un solo cilindro: sencillas y con mucho empuje abajo.',
     filters: {
       cilindros: ['1'],
@@ -215,7 +217,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Bicilíndricas de media cilindrada',
     about:
-      'Dos cilindros de 600 a 900 cc: el término medio que sirve para casi todo.',
+      'Dos cilindros de 600 a 900\u00a0cc: el término medio que sirve para casi todo.',
     filters: {
       cilindros: ['2'],
       cilindrada: [600, 900],
@@ -245,7 +247,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Con el motor en V',
     about:
-      'De las SV a las Ducati, con 60 CV o más. Las custom tienen su propia lista.',
+      'De las SV a las Ducati, con 60\u00a0CV o más. Las custom tienen su propia lista.',
     filters: {
       disposicion: ['v'],
       potencia: [60, undefined],
@@ -274,7 +276,7 @@ export const LISTS: List[] = [
     slug: 'deportivas-de-los-90',
     group: 'Por época',
     title: 'Deportivas de los noventa',
-    about: 'Las de los pósteres de la época, con 60 CV o más.',
+    about: 'Las de los pósteres de la época, con 60\u00a0CV o más.',
     filters: { tipo: ['sport'], anos: [1990, 1999], potencia: [60, undefined] },
     weights: { potencia: 60, ventas: 40 },
   },
@@ -290,7 +292,7 @@ export const LISTS: List[] = [
   {
     slug: 'custom-grandes',
     group: 'Por motor',
-    title: 'Custom de 1000 cc o más',
+    title: 'Custom de 1000\u00a0cc o más',
     about: 'Custom de gran cilindrada de todas las épocas.',
     filters: { tipo: ['custom'], cilindrada: [1000, undefined] },
     weights: { ventas: 60, cilindrada: 40 },
@@ -308,7 +310,7 @@ export const LISTS: List[] = [
     slug: 'mas-potentes',
     group: 'Récords',
     title: 'Las más potentes',
-    about: 'Desde 150 CV, ordenadas de más a menos potencia.',
+    about: 'Desde 150\u00a0CV, ordenadas de más a menos potencia.',
     filters: { potencia: [150, undefined] },
     weights: { potencia: 100 },
   },
@@ -316,14 +318,14 @@ export const LISTS: List[] = [
     slug: 'mas-rapidas',
     group: 'Récords',
     title: 'Las más rápidas',
-    about: 'Con 250 km/h o más de velocidad máxima declarada.',
+    about: 'Con 250\u00a0km/h o más de velocidad máxima declarada.',
     filters: { velocidad: [250, undefined] },
     weights: { velocidad: 100 },
   },
   {
     slug: 'potentes-y-ligeras',
     group: 'Récords',
-    title: '100 CV o más y hasta 200 kg',
+    title: '100\u00a0CV o más y hasta 200\u00a0kg',
     about: 'Las que mueven más potencia con menos peso.',
     filters: { potencia: [100, undefined], peso: [undefined, 200] },
     weights: { potencia: 50, peso: 50 },

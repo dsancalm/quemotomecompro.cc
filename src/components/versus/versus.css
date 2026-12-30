@@ -89,6 +89,17 @@
       }
     }
 
+    /* Con las fotos más pequeñas, el veredicto se ve sin bajar. */
+    @media (min-width: 64rem) {
+      .cards[data-bikes="2"] {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        .space {
+          grid-column: span 2;
+        }
+      }
+    }
+
     /* A la derecha de tres motos, el buscador quedaría demasiado estrecho. */
     @media (min-width: 48rem) and (max-width: 63.99rem) {
       .cards[data-bikes="3"] {

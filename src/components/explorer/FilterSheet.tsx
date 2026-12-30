@@ -18,6 +18,8 @@ interface Props {
   facets: Facets;
   /** Motos que quedan con los filtros puestos. */
   total: number;
+  /** Aviso de las motos que se descartan porque les falta un dato. */
+  missing: string | undefined;
   onChange: (filters: Filters) => void;
 }
 
@@ -28,6 +30,7 @@ export default function FilterSheet({
   filters,
   facets,
   total,
+  missing,
   onChange,
 }: Props) {
   const count = listActive(filters).length;
@@ -48,6 +51,7 @@ export default function FilterSheet({
           <FilterPanel filters={filters} facets={facets} onChange={onChange} />
         </div>
         <footer>
+          {missing && <p>{missing}</p>}
           {count > 0 && (
             <button type="button" className="link" onClick={() => onChange({})}>
               Quitar todos

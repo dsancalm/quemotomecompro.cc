@@ -1,6 +1,6 @@
 ---
 import { Font } from 'astro:assets';
-import { ArrowRight, ChartNoAxesColumn, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
 import { MAX_COMPARED } from '~/bike/versus';
 import { catalogVersion } from '~/pages/indice.json';
 import { MAX_QUERY_LENGTH } from '~/search/answer';
@@ -176,7 +176,7 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         <button type="button" popovertarget="menu" popovertargetaction="hide" autofocus aria-label="Cerrar el menú"><X size={22} aria-hidden="true" /></button>
         <ul class="main">
           <li><a href={`${base}marcas/`}>Marcas <small>{brands.length}</small></a></li>
-          <li><a href={`${base}estadisticas/`}><ChartNoAxesColumn size={22} aria-hidden="true" />Estadísticas</a></li>
+          <li><a href={`${base}estadisticas/`}>Estadísticas</a></li>
           <li><a href={`${base}#datos`}>De dónde salen los datos</a></li>
         </ul>
         <h2>Por tipo</h2>

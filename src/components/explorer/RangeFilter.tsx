@@ -1,5 +1,5 @@
 import { Slider } from '@base-ui/react/slider';
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import {
   NumberField,
   NumberFieldGroup,
@@ -40,12 +40,15 @@ export default function RangeFilter({
   useEffect(() => setDrag([from, to]), [from, to]);
   const [low = min, high = max] = drag;
   const [keyed, setKeyed] = useState<Limits>();
+  // Lo que se está escribiendo no es un límite hasta que se sale del campo.
+  const typed = useRef<Limits>(undefined);
   const written = keyed ?? limits;
   const highest = Math.max(1, ...bars);
   const width = (max - min) / bars.length;
 
   const commit = ([least, most]: Limits) => {
     setKeyed(undefined);
+    typed.current = undefined;
     // Si se escriben al revés, se entiende el intervalo entre los dos.
     const next: Limits =
       least !== undefined && most !== undefined && least > most
@@ -65,10 +68,20 @@ export default function RangeFilter({
     return () => clearTimeout(timer);
   }, [keyed]);
 
+  // Al cerrar el panel con Atrás o con Escape, el campo desaparece sin llegar a perder el foco.
+  const commitPending = useEffectEvent(() => {
+    const pending = typed.current ?? keyed;
+    if (pending) commit(pending);
+  });
+  useEffect(() => () => commitPending(), []);
+
+  /** Los dos límites, con el de un lado cambiado. */
+  const replace = (index: number, value: number | null): Limits =>
+    index ? [written[0], value ?? undefined] : [value ?? undefined, written[1]];
+
   return (
     <div className="range">
       <Slider.Root
-        // Si se cierra el panel durante la pausa, el cambio se aplica igualmente.
         onBlur={() => keyed && commit(keyed)}
         value={drag}
         onValueChange={(value) => setDrag(value as number[])}
@@ -127,12 +140,11 @@ export default function RangeFilter({
           <NumberField
             key={side}
             value={written[index] ?? null}
+            onValueChange={(value) => {
+              typed.current = replace(index, value);
+            }}
             onValueCommitted={(value, { reason }) =>
-              (reason === 'keyboard' ? setKeyed : commit)(
-                index
-                  ? [written[0], value ?? undefined]
-                  : [value ?? undefined, written[1]],
-              )
+              (reason === 'keyboard' ? setKeyed : commit)(replace(index, value))
             }
             min={0}
             step={step}

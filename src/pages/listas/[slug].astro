@@ -21,7 +21,7 @@ const others = LISTS.filter(
 const reasons = Object.entries(list.weights).map(([key, weight]) => {
   const name =
     key === 'ventas' ? 'matriculaciones' : rangeOf(key as RangeKey).label.toLowerCase();
-  return Object.keys(list.weights).length > 1 ? `${name} (${Math.abs(weight)} %)` : name;
+  return Object.keys(list.weights).length > 1 ? `${name} (${Math.abs(weight)}\u00a0%)` : name;
 });
 ---
 

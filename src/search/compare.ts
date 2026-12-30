@@ -263,13 +263,16 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
   const choices = new Map<string, string[]>();
   const others = new Map<string, string[]>();
   names.forEach((name, index) => {
-    const reasons = METRICS.filter(
+    const won = METRICS.filter(
       (metric) =>
         // El peso en seco solo se usa si falta el otro, porque ambos pueden contradecirse.
         !(metric.spec === 'dryWeightKg' && isWeighed) &&
         !(metric.spec === 'priceEur' && !bikes.every(isOnSale)) &&
         winners(metric, bikes).includes(index),
-    ).map(({ reason }) => reason);
+    );
+    // Un motivo que comparte con otra solo se da si no gana en ninguno ella sola.
+    const own = won.filter((metric) => winners(metric, bikes).length === 1);
+    const reasons = (own.length ? own : won).map(({ reason }) => reason);
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
     else {

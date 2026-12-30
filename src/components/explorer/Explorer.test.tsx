@@ -417,6 +417,15 @@ it('las frases que repiten el recuento o las primeras motos no se ven', async ()
   ).toBe('sr-only');
 });
 
+// Arriba se cuentan también las que solo se acercan, y parecía que todas servían.
+it('si alguna moto no cumple todo, se ve cuántas lo cumplen', async () => {
+  await ready(await open('?q=naked de mas de 115 cv'));
+  expect(
+    (await screen.findByText('1 moto cumple todo lo que pides.')).className,
+  ).toBe('');
+  expect(total()).not.toBe('1 moto');
+});
+
 // Esta frase avisa de que falta algo, y el recuento de arriba no lo dice.
 it('si no se ha entendido todo, se ve', async () => {
   await ready(await open('?q=naked zxqwv'));
@@ -455,6 +464,15 @@ it('en pantallas estrechas, los filtros se abren en un panel', async () => {
   const panel = within(await screen.findByRole('dialog', { name: 'Filtros' }));
   fireEvent.click(panel.getByText('Naked'));
   expect(panel.getByRole('button', { name: 'Ver 20 motos' })).toBeTruthy();
+});
+
+// Con el panel abierto no se ve la lista, y parecía que el catálogo tenía muy pocas motos.
+it('el panel de filtros avisa de las motos que se descartan sin conocer el dato', async () => {
+  isWide = false;
+  await ready(await open('?peso=-300'));
+  fireEvent.click(screen.getByRole('button', { name: /^Filtros/ }));
+  const panel = within(await screen.findByRole('dialog', { name: 'Filtros' }));
+  expect(panel.getByText('A otra le falta el dato de peso.')).toBeTruthy();
 });
 
 it('entre muchas marcas se puede buscar sin tildes', async () => {

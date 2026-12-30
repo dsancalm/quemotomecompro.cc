@@ -331,6 +331,13 @@ const others = {
         max-height: 52svh;
       }
     }
+
+    /* En la columna estrecha, la foto quedaría mucho más baja que el texto de al lado. */
+    @media (min-width: 48rem) and (max-width: 63.99rem) {
+      :global(.tile:not(.tone-photo)) {
+        aspect-ratio: 1;
+      }
+    }
   }
 
   .photo-notice {

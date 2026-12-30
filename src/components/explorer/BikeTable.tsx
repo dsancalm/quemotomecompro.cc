@@ -101,16 +101,23 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                   <CompareButton bike={bike} />
                 </td>
                 <td>{licenceFor(bike)}</td>
-                {COLUMNS.map((key) => (
-                  <td key={key} data-active={order === key || undefined}>
-                    {figureOf(FIGURES[key], { specs })?.value ?? (
-                      <span className="none">
-                        <span aria-hidden="true">–</span>
-                        <span className="sr-only">Sin dato</span>
-                      </span>
-                    )}
-                  </td>
-                ))}
+                {COLUMNS.map((key) => {
+                  const figure = figureOf(FIGURES[key], { specs });
+                  return (
+                    <td key={key} data-active={order === key || undefined}>
+                      {figure ? (
+                        <>
+                          {figure.value} <small>{figure.unit}</small>
+                        </>
+                      ) : (
+                        <span className="none">
+                          <span aria-hidden="true">–</span>
+                          <span className="sr-only">Sin dato</span>
+                        </span>
+                      )}
+                    </td>
+                  );
+                })}
               </tr>
             );
           })}

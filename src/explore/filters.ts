@@ -79,6 +79,8 @@ export const choiceOf = (key: ChoiceKey): Choice => CHOICES[key];
 
 interface Range {
   label: string;
+  /** Cómo se llama el orden por este dato. Más largo no cabe en un móvil. */
+  order: string;
   unit: string;
   of: (bike: IndexedBike) => number | undefined;
   /** Topes y salto del control. Con el control en el tope, el filtro no descarta ninguna moto. */
@@ -98,6 +100,7 @@ const LAST_YEAR = new Date().getFullYear();
 export const RANGES = {
   potencia: {
     label: 'Potencia',
+    order: 'Más potentes',
     unit: 'CV',
     of: ({ specs }) => specs.powerKw && Math.round(specs.powerKw * CV_PER_KW),
     min: 0,
@@ -107,6 +110,7 @@ export const RANGES = {
   },
   cilindrada: {
     label: 'Cilindrada',
+    order: 'Más cilindrada',
     unit: 'cc',
     of: ({ specs }) => specs.displacementCc,
     min: 0,
@@ -116,6 +120,7 @@ export const RANGES = {
   },
   peso: {
     label: 'Peso',
+    order: 'Más ligeras',
     unit: 'kg',
     of: ({ specs }) => specs.weightKg,
     min: 60,
@@ -124,6 +129,7 @@ export const RANGES = {
   },
   asiento: {
     label: 'Altura del asiento',
+    order: 'Asiento más bajo',
     unit: 'mm',
     of: ({ specs }) => specs.seatHeightMm,
     min: 600,
@@ -132,6 +138,7 @@ export const RANGES = {
   },
   consumo: {
     label: 'Consumo',
+    order: 'Menos consumo',
     unit: 'l/100',
     of: ({ specs }) => specs.consumptionL100Km,
     min: 1,
@@ -140,6 +147,7 @@ export const RANGES = {
   },
   precio: {
     label: 'Precio de nueva',
+    order: 'Más baratas',
     unit: '€',
     of: ({ specs }) => specs.priceEur,
     min: 0,
@@ -149,6 +157,7 @@ export const RANGES = {
   },
   velocidad: {
     label: 'Velocidad máxima',
+    order: 'Más rápidas',
     unit: 'km/h',
     of: ({ specs }) => specs.topSpeedKmh,
     min: 40,
@@ -158,6 +167,7 @@ export const RANGES = {
   },
   autonomia: {
     label: 'Autonomía',
+    order: 'Más autonomía',
     unit: 'km',
     of: ({ specs }) => withRange(specs).rangeKm,
     min: 0,
@@ -168,6 +178,7 @@ export const RANGES = {
   },
   anos: {
     label: 'Años a la venta',
+    order: 'Más recientes',
     unit: '',
     of: ({ yearFrom }) => yearFrom,
     min: FIRST_YEAR,

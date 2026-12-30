@@ -109,6 +109,13 @@
       }
     }
 
+    /* Fuera de la línea, para que el enlace siguiente no se mueva al apartar la primera moto. */
+    .count {
+      position: absolute;
+      top: 0.1875rem;
+      right: 0;
+    }
+
     /* Con un menú abierto, la raya solo señala ese menú. */
     &:has(:popover-open)
       > [aria-current]:not(:hover, :has(+ :popover-open))::after {

@@ -37,11 +37,7 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     history.replaceState({ ...history.state, shown, scrollY }, '');
   const push = (search: string) =>
     history.pushState(null, '', location.pathname + search);
-  /** Si la lista empieza más arriba, sus primeras motos no se verían. */
-  const showStart = () => {
-    if ((top.current?.getBoundingClientRect().top ?? 0) < 0)
-      top.current?.scrollIntoView();
-  };
+  const showStart = () => top.current?.scrollIntoView();
 
   const travel = useEffectEvent(() => {
     if (opened === undefined) return read();
@@ -49,7 +45,7 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     setOpened(undefined);
     if (written === opened) return;
     push(written);
-    // El navegador vuelve a la altura que tenía la lista anterior.
+    // Después de que el navegador vuelva a la altura que tenía la lista anterior.
     requestAnimationFrame(showStart);
   });
   const hide = useEffectEvent(leave);
@@ -77,7 +73,8 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     if (next.query === view.query) startTransition(apply);
     else apply();
     setShown(PAGE);
-    showStart();
+    // Si la lista empieza más arriba, sus primeras motos no se verían.
+    if ((top.current?.getBoundingClientRect().top ?? 0) < 0) showStart();
     // El botón pulsado ya no existe o va a desaparecer con la lista vacía, y sin esto el teclado
     // volvería al principio.
     if (opened === undefined)
@@ -96,6 +93,8 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
       leave();
       push(written);
     } else if (written === opened) history.back();
+    // Debajo de la cabecera de la página, en un móvil no se vería ninguna moto.
+    else requestAnimationFrame(showStart);
     setOpened(isOpen ? written : undefined);
   };
   const showMore = () => {
