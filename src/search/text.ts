@@ -1,3 +1,6 @@
+/** Letras que admite el buscador. Lo que pase de ahí, también en la dirección, no se lee. */
+export const MAX_QUERY_LENGTH = 200;
+
 /** "De 5 a 7 mil" son 5 mil y 7 mil, pero "125 y 3 mil" son dos datos distintos. */
 const THOUSANDS_RANGE =
   /(?<![a-z\d.-])(\d+(?:\.\d)?) ?(a|(?<=\bentre \S+ ?)y|o|-) ?(\d+) ?(?:mil|k)\b/g;
@@ -85,10 +88,20 @@ const toNumber = (words: string) =>
     );
 
 /**
+ * Todo lo que alguna regla de `normalize` puede cambiar. Casi ningún nombre de moto lo lleva, y así se
+ * leen los miles del catálogo sin pasar por ellas. Una regla nueva puede necesitar otra señal aquí.
+ */
+const CHANGEABLE = new RegExp(
+  `[^a-z\\d -]|  |^ | $|mil|cien|nient|metro|eur|000|\\d ?(?:m|k\\b)|\\b${anyOf(NUMBER_WORDS)}`,
+);
+
+/**
  * Convierte el texto a minúsculas, sin tildes y con los números en formato de código: "1,60" es
  * 1.60 y "5.000" es 5000.
  */
 export function normalize(text: string): string {
+  const lower = text.toLowerCase();
+  if (!CHANGEABLE.test(lower)) return lower;
   return (
     text
       // Los móviles escriben de esta forma el apóstrofo de "1'60".

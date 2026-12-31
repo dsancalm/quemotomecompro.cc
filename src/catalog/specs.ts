@@ -123,3 +123,16 @@ export function withRange(specs: Specs): Specs {
   if (rangeKm || !tankL || !consumptionL100Km) return specs;
   return { ...specs, rangeKm: Math.round((tankL / consumptionL100Km) * 100) };
 }
+
+export const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
+/** Evita que «MT-07» se divida por el guion, que una línea empiece por «/» y una cifra sin su unidad. */
+export const unbroken = (text: string) =>
+  text
+    .replaceAll('-', '-\u2060')
+    .replaceAll(' /', '\u00a0/')
+    .replace(
+      /(\d) (?=(?:CV|Nm|kg|km|mm|cm|m|€|litros)(?!\p{L}))/gu,
+      '$1\u00a0',
+    );

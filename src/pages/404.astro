@@ -1,62 +1,113 @@
 ---
-import { ArrowRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Base from '~/layouts/Base.astro';
+import { MAX_QUERY_LENGTH } from '~/search/text';
 
 const base = import.meta.env.BASE_URL;
 ---
 
 <Base title="Página no encontrada" description="Esta página no existe.">
   <section class="lost">
-    <div class="words wrap">
-      <h1>Aquí no hay ninguna moto</h1>
-      <p>
-        La página no existe. Es posible que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
-      </p>
-      <p>
-        <a href={`${base}catalogo/`} class="btn">Ver el catálogo</a>
-        <a href={base} class="go">Ir a la portada <ArrowRight size={18} aria-hidden="true" /></a>
-      </p>
-    </div>
-    <div class="tile tone-drawing">
-      <span class="shot"><img src={`${base}illustrations/covered.svg`} alt=""></span>
+    <div class="wrap">
+      <div class="words">
+        <h1>Aquí no hay ninguna moto</h1>
+        <p>
+          La página no existe. Es posible que la dirección esté mal escrita o que la ficha haya cambiado de sitio.
+        </p>
+        <search>
+          <form action={`${base}catalogo/`}>
+            <label for="wanted">Buscar en el catálogo</label>
+            <div class="field">
+              <input id="wanted" type="search" name="q" required maxlength={MAX_QUERY_LENGTH} autocomplete="off" enterkeyhint="search">
+              <button type="submit"><Search size={22} aria-hidden="true" /><span class="sr-only">Buscar</span></button>
+            </div>
+          </form>
+        </search>
+        <p class="links">
+          <a href={`${base}catalogo/`} class="link">Todo el catálogo</a>
+          <a href={`${base}marcas/`} class="link">Marcas</a>
+          <a href={base} class="link">Portada</a>
+        </p>
+      </div>
+      <img src={`${base}illustrations/covered.svg`} width="600" height="400" alt="">
     </div>
   </section>
 </Base>
 
+<script>
+  // De «/motos/yamaha-mt-07-2099/» se busca «yamaha mt 07»: el año que falla es el que sobra.
+  const input = document.querySelector<HTMLInputElement>('#wanted');
+  const last = location.pathname.split('/').filter(Boolean).at(-1) ?? '';
+  const words = last
+    .replace(/\.html?$/, '')
+    .replace(/-(19|20)\d\d$/, '')
+    .replace(/[^a-z0-9]+/gi, ' ')
+    .trim();
+  if (input && location.pathname !== import.meta.env.BASE_URL && words !== '404') input.value = words;
+</script>
+
 <style>
   .lost {
-    display: flex;
-    flex-direction: column;
-    min-height: min(100svh - 4rem, 48rem);
+    /* El color llega hasta el pie. */
+    margin-bottom: calc(-1 * var(--section));
     overflow: clip;
+    background: var(--color-plate);
+
+    > div {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: end;
+
+      @media (min-width: 64rem) {
+        min-height: min(100svh - var(--masthead), 52rem);
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 2rem;
+      }
+    }
+
+    /* Bajo las ruedas, el dibujo deja un hueco: la moto se apoya casi en el borde. */
+    img {
+      width: 100%;
+      height: auto;
+      margin-bottom: -4%;
+
+      @media (min-width: 64rem) {
+        width: 112%;
+        max-width: none;
+      }
+    }
   }
 
   .words {
-    padding-block: clamp(1.5rem, 6vh, 4rem);
+    align-self: center;
+    max-width: 36rem;
+    padding-block: clamp(2rem, 6vh, 4rem) 1rem;
 
-    p {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
-      max-width: 36em;
+    > p {
       margin-top: 1.25rem;
-      font-size: 1.125rem;
+      font-size: var(--text-lead);
     }
   }
 
-  .tile {
-    flex: 1;
-    min-height: 16rem;
-    aspect-ratio: auto;
+  form {
+    margin-top: 2rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.375rem;
+      font-weight: 600;
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+    }
   }
 
-  /* Sin un alto fijo, la fila mide lo que el dibujo y este se corta. */
-  .shot {
-    grid-template-rows: minmax(0, 1fr);
-
-    img {
-      height: 100%;
-    }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
   }
 </style>

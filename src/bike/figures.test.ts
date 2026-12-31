@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { cardFigures, type FigureSpec } from './figures';
+import { cardFigures, type FigureSpec, loadOf } from './figures';
 
 const specs = {
   displacementCc: 689,
@@ -28,4 +28,10 @@ it('delante va la cifra por la que se ordena, sin repetirla', () => {
 it('al ordenar por autonomía, la enseña aunque haya que calcularla', () => {
   const [first] = cardFigures({ specs: { ...specs, tankL: 14 } }, 'rangeKm');
   expect(first).toEqual({ label: 'Autonomía', value: '333', unit: 'km' });
+});
+
+// Se divide entre los CV que se ven al lado. Con los kW, la moto parecería una cuarta parte más lenta.
+it('los kilos por caballo salen de las dos cifras que se enseñan', () => {
+  expect(loadOf({ specs })?.value).toBe('2,5');
+  expect(loadOf({ specs: { powerKw: 54 } })).toBeUndefined();
 });

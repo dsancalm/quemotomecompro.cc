@@ -1,0 +1,441 @@
+---
+import { catalog, photoNotice } from '~/catalog';
+import { miniOf, pictureOf, toneOf } from '~/catalog/drawings';
+import { yearRange } from '~/catalog/names';
+import type { IndexedBike } from '~/catalog/schema';
+import BikeCard, { plateSize } from '~/components/BikeCard';
+import BikeShot from '~/components/BikeShot';
+import CompareButton from '~/components/CompareButton';
+import Credit from '~/components/Credit';
+import { isShowable, markOf, whyFirst } from '~/explore/podium';
+import type { Weights } from '~/explore/ranking';
+import { leadingFigure } from '~/explore/view';
+
+interface Props {
+  /** Motos de la lista, ya en orden. */
+  bikes: IndexedBike[];
+  weights: Weights;
+  /** Cuántas salen aquí. El resto las enseña la lista. */
+  count: number;
+}
+
+const { bikes, weights, count } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const [best, ...others] = bikes.slice(0, count) as [IndexedBike, ...IndexedBike[]];
+const figure = markOf(best, weights);
+const reason = whyFirst(best, bikes, weights);
+const lead = leadingFigure('mejores', weights);
+/** Sin una foto limpia, el nombre ocupa su sitio. */
+const isShown = isShowable(best);
+const full = catalog.find(({ id }) => id === best.id);
+const notice = isShown && full && photoNotice(full);
+/** La caja de la foto es apaisada, y a una moto vista de frente la limita el alto. */
+const [width = 1, height = 1] = best.photo?.cutout ?? [];
+const across = (most: number, tall: number) => `${Math.round(Math.min(most, (tall * width) / height))}vw`;
+/** Con tres puntos por píxel, a esa distancia no se nota que falte un tercio, y la foto pesa la mitad. */
+const sizes = `(min-width: 64rem) ${across(36, 34)}, (min-resolution: 2.5dppx) ${across(51, 31)}, ${across(76, 46)}`;
+/** Con fondo no se distingue bien qué moto es, y aquí solo hay tres. */
+const withoutScene = ({ photo, ...bike }: IndexedBike): IndexedBike =>
+  photo?.cutout ? { ...bike, photo } : bike;
+const href = (bike: IndexedBike) => `${base}motos/${bike.id}/`;
+---
+
+<ol class="podium wrap">
+  <li class:list={['card first has-compare painted', isShown ? `tone-${toneOf(best)}` : 'is-bare']}>
+    {isShown && <BikeShot bike={best} baseUrl={base} isEager {sizes} />}
+    <span class="place"><span class="sr-only">Puesto </span>1</span>
+    <h2 class={isShown ? undefined : `name-${plateSize(best.model)}`}><a href={href(best)}><span>{best.brand}</span> {best.model}</a></h2>
+    <CompareButton bike={best} />
+    {isShown && <Credit bike={best} />}
+    <div class="because">
+      {figure && (
+        <p class:list={['mark', { wide: figure.value.length > 5 }]}>
+          <span class="sr-only">{figure.label}: </span>
+          {figure.value} <small>{figure.unit}</small>
+        </p>
+      )}
+      {reason && <p>{reason}</p>}
+      <p class="when">{yearRange(best)}</p>
+      {notice && <p class="when">{notice}</p>}
+    </div>
+  </li>
+  {others.slice(0, 2).map((bike, index) => (
+    <BikeCard bike={withoutScene(bike)} baseUrl={base} place={index + 2} first={lead} mark={lead ? undefined : markOf(bike, weights)} />
+  ))}
+  {others.slice(2).map((bike, index) => {
+    // En una fila no cabe el aviso de que la foto es de otra versión.
+    const hasPhoto = bike.photo?.cutout && !bike.photo.of;
+    const own = markOf(bike, weights);
+    return (
+      <li class="card line">
+        <span class="place"><span class="sr-only">Puesto </span>{index + 4}</span>
+        <h3><a href={href(bike)}>{bike.brand} {bike.model.replaceAll('-', '-\u2060')}</a><small>{yearRange(bike)}</small></h3>
+        {/* Detrás del nombre, para que los nombres sigan alineados cuando no hay foto. Con fondo, en pequeño, no se ve la moto. */}
+        {hasPhoto && <img src={`${base}${miniOf(pictureOf(bike))}`} alt="" loading="lazy" width="240" height="180" />}
+        {own && (
+          <p class="mark">
+            <span class="sr-only">{own.label}: </span>
+            {own.value} <small class:list={{ 'sr-only': own.unit === 'matriculadas' }}>{own.unit}</small>
+          </p>
+        )}
+        <CompareButton {bike} />
+      </li>
+    );
+  })}
+</ol>
+
+<style is:global>
+  @layer components {
+    /* La primera a lo grande y con su color, dos medianas y las demás en líneas. */
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 0.625rem;
+
+      /* Con la letra del navegador muy grande, en medio móvil no cabe ni una cifra. */
+      @media (max-width: 19.99rem) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      @media (min-width: 48rem) {
+        column-gap: 1.25rem;
+      }
+
+      @media (min-width: 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 clamp(1.25rem, 3vw, 3rem);
+
+        > :nth-child(-n + 3) {
+          margin-bottom: 1.5rem;
+        }
+      }
+
+      > .first {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        background: var(--stage);
+
+        > .tile {
+          grid-area: 2 / 1 / auto / -1;
+          aspect-ratio: 3 / 2;
+        }
+
+        /* Su color no se conoce, y el primer puesto va en tinta. */
+        &.is-bare {
+          background: var(--color-foreground);
+          color: var(--color-background);
+
+          h2 {
+            grid-column: 1 / -1;
+            padding: 3.5rem 1rem 2rem;
+            font-size: calc(var(--name) * 0.9cqi);
+            line-height: 0.95;
+            letter-spacing: -0.045em;
+            overflow-wrap: normal;
+
+            span {
+              margin-bottom: 0.375rem;
+              line-height: 1.15;
+            }
+          }
+
+          > .compare:not([data-added], :hover) {
+            color: inherit;
+          }
+        }
+
+        &:has(h2 a:active) .tile {
+          scale: 1;
+        }
+
+        > .place {
+          position: static;
+          grid-area: 1 / 1;
+          padding: 1rem 0 0 1rem;
+          font-size: var(--text-figure);
+        }
+
+        h2 {
+          grid-area: 1 / 1;
+          padding: 1rem 0 0 3.25rem;
+          font-size: var(--text-subhead);
+          line-height: 1.05;
+          letter-spacing: -0.03em;
+          overflow-wrap: anywhere;
+
+          span {
+            display: block;
+            margin-bottom: 0.125rem;
+            font-size: var(--text-small);
+            font-weight: 400;
+            letter-spacing: 0;
+          }
+
+          a {
+            text-decoration: underline 2px transparent;
+            text-underline-offset: 0.12em;
+            transition: text-decoration-color var(--fast);
+          }
+
+          a::after {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            content: "";
+          }
+
+          a:focus-visible {
+            outline: none;
+            box-shadow: none;
+
+            &::after {
+              outline: 3px solid var(--color-ring);
+              outline-offset: 2px;
+              box-shadow: var(--halo);
+            }
+          }
+        }
+
+        > .compare {
+          z-index: 2;
+        }
+
+        > .credit {
+          grid-area: 2 / 1 / auto / -1;
+          position: relative;
+          z-index: 2;
+          aspect-ratio: auto;
+        }
+
+        @media (hover: hover) {
+          &:has(h2 a:hover) h2 a {
+            text-decoration-color: currentColor;
+          }
+        }
+      }
+
+      .because {
+        grid-column: 1 / -1;
+        padding: 0 1rem 1rem;
+        line-height: 1.4;
+
+        .when {
+          margin-top: 0.25rem;
+        }
+
+        .mark {
+          margin-bottom: 0.625rem;
+          font-size: clamp(4rem, 2rem + 6vw, 8.5rem);
+          line-height: 0.85;
+          letter-spacing: -0.06em;
+
+          small {
+            margin-left: -0.15em;
+            font-size: var(--text-name);
+          }
+
+          &.wide {
+            font-size: clamp(3.5rem, 2rem + 4.5vw, 6.5rem);
+
+            small {
+              display: block;
+              margin: 0.5rem 0 0;
+              line-height: 1.2;
+            }
+          }
+        }
+      }
+
+      .mark {
+        flex: none;
+        font-weight: 600;
+        font-stretch: 110%;
+        white-space: nowrap;
+
+        small {
+          font-weight: 400;
+          font-stretch: 100%;
+          letter-spacing: 0;
+        }
+      }
+
+      /* A la izquierda, quién es y por qué va la primera. La moto ocupa el resto. */
+      @media (min-width: 64rem) {
+        > .first {
+          grid-area: 1 / 1 / span 2 / span 2;
+          grid-template-rows: auto 1fr;
+          grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+          > :is(.tile, .credit) {
+            grid-area: 1 / 2 / -1 / -1;
+            aspect-ratio: auto;
+          }
+
+          > .tile .shot {
+            inset: 12% 5% 8% 0;
+          }
+
+          > .place {
+            padding: 1.5rem 0 0 1.75rem;
+            font-size: var(--text-heading);
+          }
+
+          h2 {
+            grid-row: 1;
+            padding: 5.5rem 0 0 1.75rem;
+            font-size: var(--text-heading);
+
+            span {
+              font-size: var(--text-lead);
+            }
+          }
+
+          &.is-bare h2 {
+            padding: 5.5rem 1.75rem 0;
+            font-size: calc(var(--name) * 0.7cqi);
+          }
+        }
+
+        .because {
+          grid-area: 2 / 1;
+          align-self: end;
+          padding: 1.5rem 0 1.75rem 1.75rem;
+
+          .mark {
+            margin-bottom: 1rem;
+          }
+        }
+
+        /* Las dos medianas suman la altura de la primera. */
+        > :is(:nth-child(2), :nth-child(3)) {
+          --tall: 50cqi;
+          /* En una placa tan baja, dos líneas a su tamaño taparían la cifra. */
+          --shrink: 0.66;
+
+          grid-column: 3;
+          align-self: end;
+
+          > :is(.tile, .credit),
+          h3 a::after {
+            aspect-ratio: 2;
+          }
+
+        }
+      }
+
+      > .line {
+        grid-column: 1 / -1;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 4.25rem;
+        margin-top: -1.75rem;
+
+        &:nth-child(4) {
+          margin-top: -0.75rem;
+        }
+        border-bottom: 1px solid var(--color-border);
+        container-type: normal;
+
+        @media (max-width: 19.99rem) {
+          flex-wrap: wrap;
+          padding-block: 0.75rem;
+
+          > h3 {
+            flex-basis: 60%;
+          }
+        }
+
+        > .place {
+          position: static;
+          flex: none;
+          width: 1.75rem;
+          font-size: var(--text-name);
+        }
+
+        > img {
+          flex: none;
+          width: 4rem;
+          height: 3rem;
+          object-fit: contain;
+
+          @media (max-width: 40rem) {
+            width: 3.25rem;
+          }
+
+          /* Con la foto, al nombre le quedarían cuatro letras por línea. */
+          @media (max-width: 22.49rem) {
+            display: none;
+          }
+        }
+
+        > h3 {
+          flex: 1 1 0;
+          margin: 0;
+          font-size: 1rem;
+          line-height: 1.2;
+          letter-spacing: -0.01em;
+
+          small {
+            display: block;
+            color: var(--color-muted-foreground);
+            font-size: var(--text-note);
+            font-weight: 400;
+          }
+
+          a::after {
+            aspect-ratio: auto;
+            inset: 0;
+          }
+        }
+
+        > .mark {
+          font-size: var(--text-subhead);
+          line-height: 1;
+          letter-spacing: -0.04em;
+
+          small {
+            font-size: var(--text-note);
+          }
+        }
+
+        > .compare {
+          position: relative;
+          z-index: 1;
+          flex: none;
+        }
+
+        @media (min-width: 64rem) {
+          &,
+          &:nth-child(4) {
+            margin-top: 0;
+          }
+
+          /* Los puestos del 4 al 12 se leen de arriba abajo, en tres columnas. */
+          grid-area: 3 / 1;
+
+          &:nth-child(3n + 5) {
+            grid-row: 4;
+          }
+
+          &:nth-child(3n + 6) {
+            grid-row: 5;
+          }
+
+          &:nth-child(n + 7) {
+            grid-column: 2;
+          }
+
+          &:nth-child(n + 10) {
+            grid-column: 3;
+          }
+        }
+      }
+    }
+
+    [data-searching] .podium {
+      display: none;
+    }
+  }
+</style>

@@ -11,20 +11,21 @@ interface Name {
   edges: Set<number>;
 }
 
-const nameCache = new WeakMap<IndexedBike, Name>();
+/** Por modelo y no por moto, porque muchas se llaman igual y al valorarlas se copian. */
+const nameCache = new Map<string, Name>();
 
-function nameOf(bike: IndexedBike): Name {
-  const cached = nameCache.get(bike);
+function nameOf({ model }: IndexedBike): Name {
+  const cached = nameCache.get(model);
   if (cached) return cached;
   let text = '';
   const edges = new Set([0]);
-  const parts = atoms(bike.model);
+  const parts = atoms(model);
   for (const part of parts) {
     text += part;
     edges.add(text.length);
   }
   const name = { parts, text, edges };
-  nameCache.set(bike, name);
+  nameCache.set(model, name);
   return name;
 }
 

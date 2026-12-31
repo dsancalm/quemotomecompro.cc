@@ -15,7 +15,7 @@ const FIGURES = {
   seatHeightMm: ['Asiento', 'mm'],
   topSpeedKmh: ['Velocidad', 'km/h'],
   rangeKm: ['Autonomía', 'km'],
-  priceEur: ['De nueva', '€'],
+  priceEur: ['Precio de nueva', '€'],
 } satisfies Partial<Record<NumericSpec, [label: string, unit: string]>>;
 
 export type FigureSpec = keyof typeof FIGURES;
@@ -27,21 +27,26 @@ const CARD_SPECS = (Object.keys(FIGURES) as FigureSpec[]).filter(
   (key) => key !== 'priceEur',
 );
 
-interface Figure {
+export interface Figure {
   label: string;
   value: string;
   unit: string;
 }
 
+/** La cifra tal como se enseña: la potencia se guarda en kW y se lee en CV. */
+export function shownOf(key: FigureSpec, { specs }: Pick<Bike, 'specs'>) {
+  const value = specs[key];
+  return key === 'powerKw' && value ? Math.round(value * CV_PER_KW) : value;
+}
+
 export function figureOf(
   key: FigureSpec,
-  { specs }: Pick<Bike, 'specs'>,
+  bike: Pick<Bike, 'specs'>,
 ): Figure | undefined {
-  const value = specs[key];
+  const value = shownOf(key, bike);
   if (value === undefined) return undefined;
   const [label, unit] = FIGURES[key];
-  const shown = key === 'powerKw' ? Math.round(value * CV_PER_KW) : value;
-  return { label, value: formatNumber(shown), unit };
+  return { label, value: formatNumber(value), unit };
 }
 
 /** Cifras que tiene la moto. */
@@ -54,3 +59,14 @@ export const cardFigures = (bike: Pick<Bike, 'specs'>, first?: FigureSpec) =>
     first === 'rangeKm' ? { specs: withRange(bike.specs) } : bike,
     first ? [first, ...CARD_SPECS.filter((key) => key !== first)] : CARD_SPECS,
   ).slice(0, 4);
+
+/** Kilos que mueve cada caballo. Cuantos menos, más empuja la moto. */
+export function loadOf(bike: Pick<Bike, 'specs'>): Figure | undefined {
+  const [weight, power] = [shownOf('weightKg', bike), shownOf('powerKw', bike)];
+  if (!weight || !power) return undefined;
+  return {
+    label: 'Por caballo',
+    value: formatNumber(weight / power),
+    unit: 'kg',
+  };
+}

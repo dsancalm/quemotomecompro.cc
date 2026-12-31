@@ -1,0 +1,254 @@
+---
+import { figureOf } from '~/bike/figures';
+import { atScale, roomOf } from '~/bike/scale';
+import { describeStature, INITIAL_STATURE, MAX_STATURE, MIN_STATURE } from '~/bike/stature';
+import { indexed } from '~/catalog';
+import { fullName } from '~/catalog/names';
+import { formatNumber } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import Credit from '~/components/Credit';
+import { FACES, types } from '~/layouts/menu';
+import { joinList } from '~/search/text';
+
+const base = import.meta.env.BASE_URL;
+const faces = new Map(
+  indexed.filter(({ id }) => FACES.includes(id)).map((bike) => [bike.category, bike]),
+);
+const shown = types.flatMap((one) => {
+  const bike = faces.get(one.type);
+  return bike ? [{ ...one, bike }] : [];
+});
+const bikes = shown.map(({ bike }) => bike);
+const scales = atScale(bikes);
+/** De estas no hay foto de lado. Se ven igual, pero sin la línea. */
+const loose = shown.filter((_, index) => !scales[index]).map(({ name }) => `la de ${name.toLowerCase()}`);
+/** Cuántas motos hay con cada altura de asiento. */
+const seats = Map.groupBy(
+  indexed.flatMap(({ specs }) => specs.seatHeightMm ?? []),
+  (seat) => seat,
+);
+const measured = [...seats].map(([seat, all]) => [seat, all.length]);
+---
+
+<section class="wrap types" id="tipos" data-span={Math.round(roomOf(bikes))} data-seats={JSON.stringify(measured)}>
+  <div class="intro">
+    <h2>Empieza por el tipo</h2>
+    <p>Están a la misma escala{loose.length > 0 && `, menos ${joinList(loose)}`}. <span>La línea marca hasta qué altura de asiento llegas bien.</span></p>
+  </div>
+  <div class="control">
+    <label for="stature">Tu estatura <output for="stature">{describeStature(INITIAL_STATURE)}</output></label>
+    <input type="range" id="stature" class="slider" min={MIN_STATURE} max={MAX_STATURE} value={INITIAL_STATURE} autocomplete="off">
+    <a href={`${base}catalogo/`} class="link" aria-live="polite">Ver las {formatNumber(indexed.length)} motos</a>
+  </div>
+  <ul>
+    {
+      shown.map(({ type, name, count, bike }, index) => (
+        <li class="card" data-seat={bike.specs.seatHeightMm}>
+          <BikeShot {bike} baseUrl={base} scale={scales[index]} />
+          <h3><a href={`${base}catalogo/?tipo=${type}`}>{name} <small>{formatNumber(count)}</small></a></h3>
+          <p>{fullName(bike)} <span class="seat">Asiento a {figureOf('seatHeightMm', bike)?.value} mm</span></p>
+          <Credit {bike} />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import { describeStature, onStature, placeOf, reachOf, readStature, saveStature } from '~/bike/stature';
+  import { formatNumber } from '~/catalog/specs';
+  import { reachableSeat } from '~/search/rider';
+
+  const types = document.querySelector<HTMLElement>('.types');
+  const input = types?.querySelector('input');
+  const output = types?.querySelector('output');
+  const link = types?.querySelector<HTMLAnchorElement>('.control a');
+  if (types && input && output && link) {
+    const span = Number(types.dataset.span);
+    const seats: [number, number][] = JSON.parse(types.dataset.seats ?? '[]');
+    const cards = [...types.querySelectorAll<HTMLElement>('[data-seat]')];
+    const catalog = link.pathname;
+    // Hasta que alguien dice cuánto mide no se juzga ninguna moto.
+    let isKnown = false;
+    const paint = () => {
+      const stature = input.valueAsNumber;
+      const limit = reachableSeat(stature);
+      const count = seats.reduce((sum, [seat, bikes]) => sum + (seat <= limit ? bikes : 0), 0);
+      input.style.setProperty('--at', String(placeOf(stature)));
+      input.ariaValueText = output.textContent = describeStature(stature);
+      types.style.setProperty('--reach', String(limit / span));
+      if (!isKnown) return;
+      for (const card of cards) {
+        const reach = reachOf(stature, Number(card.dataset.seat));
+        card.dataset.reach = reach;
+        const seat = card.querySelector('.seat');
+        if (seat) seat.textContent = `${reach}, a ${card.dataset.seat} mm`;
+      }
+      link.href = `${catalog}?asiento=-${limit}`;
+      link.textContent = `Ver las ${formatNumber(count)} motos a las que llegas`;
+    };
+    const show = (stature = readStature()) => {
+      if (stature) {
+        input.value = String(stature);
+        isKnown = true;
+      }
+      paint();
+    };
+    show();
+    input.addEventListener('input', () => {
+      isKnown = true;
+      paint();
+    });
+    input.addEventListener('change', () => saveStature(input.valueAsNumber));
+    onStature(show);
+  }
+</script>
+
+<style>
+  .types {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 4vw, 4rem);
+    padding-top: var(--section);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+    }
+  }
+
+  .intro p {
+    max-width: 32em;
+    margin-top: 0.75rem;
+    font-size: var(--text-lead);
+    line-height: 1.4;
+
+    @media (scripting: none) {
+      span {
+        display: none;
+      }
+    }
+  }
+
+  .control {
+    @media (scripting: none) {
+      display: none;
+    }
+
+    label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    output {
+      font-size: var(--text-name);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  /* Las cajas van pegadas, para que la línea cruce la fila entera. */
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    row-gap: 2.5rem;
+    margin-top: 1rem;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 4rem;
+    }
+  }
+
+  .card {
+    container-type: normal;
+
+    :global(.tile) {
+      aspect-ratio: 1.36;
+      background: none;
+    }
+
+    /* El suelo es el borde de la caja, y la sombra de las ruedas baja un poco más. */
+    :global(.at-scale) {
+      overflow: visible;
+      scale: none;
+    }
+
+    :global(.at-scale::before) {
+      inset: 0 0 -4%;
+    }
+
+    :global(.tile:not(.at-scale) .shot) {
+      inset: 10% 8% 0;
+    }
+
+    /* La línea pasa por detrás de la moto. */
+    :global(.at-scale::after) {
+      position: absolute;
+      inset: auto 0 calc(min(100cqw, 128cqh) * var(--reach, 0));
+      border-top: 1px solid var(--color-foreground);
+      content: "";
+
+      @media (scripting: none) {
+        content: none;
+      }
+    }
+
+    :global(.shot) {
+      z-index: 1;
+      transition: opacity var(--base);
+    }
+
+    h3 {
+      margin-top: 1.5rem;
+      font-size: var(--text-name);
+    }
+
+    small {
+      margin-left: 0.25em;
+      font-size: var(--text-small);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    p {
+      min-width: 0;
+      padding-right: 2.5rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      line-height: 1.35;
+
+      span {
+        display: block;
+      }
+    }
+
+    h3 a::after {
+      aspect-ratio: 1.36;
+    }
+
+    /* La «i» va junto al nombre de la moto, para que no la cruce la línea. */
+    > :global(.credit) {
+      inset: auto 0 0;
+      aspect-ratio: auto;
+      height: 2.75rem;
+    }
+
+    > :global(.credit summary) {
+      place-items: center end;
+      inset: auto 0 0 auto;
+      padding: 0 0.75rem 0 0;
+    }
+  }
+
+  /* Las que quedan altas se apagan, y su enlace sigue igual. */
+  .card[data-reach='Te queda alto']:not(:has(a:is(:hover, :focus-visible))) :global(.shot) {
+    opacity: 0.32;
+  }
+
+</style>

@@ -2,29 +2,48 @@
 import { type Filters, writeFilters } from '~/explore/filters';
 import { initialFor } from '~/explore/initial';
 import type { Weights } from '~/explore/ranking';
+import { types } from '~/layouts/menu';
 import { catalogVersion } from '~/pages/indice.json';
 import Explorer, { POPULAR } from './Explorer';
 
 interface Props {
   preset?: Filters;
   weights?: Weights;
+  /** Titular de la página, si va junto a los filtros. */
+  title?: string;
+  /** Motos que la página ya enseña antes de la lista. */
+  skip?: number;
+  /** Si la lista va debajo de la primera pantalla. */
+  isBelow?: boolean;
 }
 
-const { preset = {}, weights } = Astro.props;
+const { preset = {}, weights, title, skip, isBelow = Boolean(skip) } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const faces = Object.fromEntries(
+  types.flatMap(({ type, face }) => (face ? [[type, `${base}${face.src}`]] : [])),
+);
+const props = {
+  baseUrl: base,
+  indexUrl: `${base}indice.json?v=${catalogVersion}`,
+  initial: initialFor(preset, weights ?? POPULAR, skip),
+  presetQuery: writeFilters(preset),
+  weights,
+  title,
+  skip,
+  isBelow,
+  faces,
+};
 ---
 
 <noscript>
   <p class="wrap no-script">Los filtros y el buscador necesitan JavaScript. Si lo tienes desactivado, puedes abrir todas las fichas desde la <a href={`${base}marcas/`} class="link">lista de marcas</a>.</p>
 </noscript>
-<Explorer
-  client:load
-  baseUrl={base}
-  indexUrl={`${base}indice.json?v=${catalogVersion}`}
-  initial={initialFor(preset, weights ?? POPULAR)}
-  presetQuery={writeFilters(preset)}
-  {weights}
-/>
+{/* Si no se ve al abrir la página, su programa le quitaría la conexión a las fotos que sí se ven. */}
+{isBelow ? <Explorer client:visible={{ rootMargin: '600px' }} {...props} /> : <Explorer client:load {...props} />}
+{/* El buscador tarda en llegar más que el resto de la página, y así no espera a que se dibuje la lista. */}
+<script>
+  if (new URLSearchParams(location.search).get('q')?.trim()) import('~/search/answer').catch(() => {});
+</script>
 
 <style>
   .no-script {

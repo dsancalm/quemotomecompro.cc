@@ -1,11 +1,51 @@
+---
+import { MEDIUM } from '~/catalog/drawings';
+import { catalogVersion } from '~/pages/indice.json';
+import { MAX_QUERY_LENGTH } from '~/search/text';
+
+const base = import.meta.env.BASE_URL;
+const index = `${base}indice.json?v=${catalogVersion}`;
+---
+
 {/* Antes de pintar, para que no se vea la lista sin los filtros que lleva la dirección, la cabecera que
     se oculta al buscar ni el comparador vacío cuando ya hay motos apartadas. */}
-<script is:inline>
+<script is:inline define:vars={{ base, index, medium: MEDIUM, MAX_QUERY_LENGTH }}>
   {
     const root = document.documentElement;
     if (location.search || (root.hasAttribute('data-parked') && location.pathname.endsWith('/comparar/')))
       root.dataset.pending = '';
-    if (new URLSearchParams(location.search).get('q')?.trim()) root.dataset.searching = '';
+    const params = new URLSearchParams(location.search);
+    const query = params.get('q')?.trim().slice(0, MAX_QUERY_LENGTH);
+    if (query) {
+      root.dataset.searching = '';
+      // La frase escrita es el titular, y se ve sin esperar al programa que la responde.
+      root.style.setProperty('--query', `"${query.replace(/["\\\s]+/g, ' ')}"`);
+    }
+    // Lo que pide la dirección se descarga lo primero: las motos de una comparativa, con sus fotos, o, si
+    // no se sabe cuáles son, el catálogo y el buscador.
+    const preload = (link) => document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', ...link }));
+    const ids = params.getAll('id');
+    if (ids.length > 1)
+      for (const id of ids)
+        fetch(`${base}motos/${encodeURIComponent(id)}.json`)
+          .then((response) => response.json())
+          .then(({ photo }) => {
+            if (!photo) return;
+            const href = `${base}photos/${photo.file}`;
+            preload({
+              as: 'image',
+              href,
+              // Como en `Wall` y `BikeShot`. Si no coinciden, se descargan dos fotos.
+              ...(photo.cutout && photo.large && {
+                imageSrcset: `${base}mediana/${photo.file} ${medium}w, ${base}photos/grande/${photo.file} ${photo.large}w`,
+                imageSizes: `(min-width: 64rem) ${100 / ids.length}vw, 50vw`,
+              }),
+            });
+          }, () => {});
+    else if (location.search) {
+      preload({ as: 'fetch', crossOrigin: 'anonymous', href: index });
+      for (const href of root.dataset.answer?.split(' ') ?? []) preload({ rel: 'modulepreload', href });
+    }
 
     // Lo lanza Astro si no se descarga el programa de la página. No está documentado: está en
     // `@astrojs/runtime/dist/internal/server/astro-island.js`.
@@ -15,9 +55,11 @@
       notice.role = 'alert';
       notice.innerHTML = '<p>No se ha podido cargar la página.</p><button type="button" class="btn">Reintentar</button>';
       notice.lastChild.onclick = () => location.reload();
-      // Lo que estaba en espera no es lo que pide la dirección. Lo demás se puede seguir usando.
-      if ('pending' in root.dataset) target.replaceWith(notice);
-      else target.before(notice);
+      // Lo que estaba en espera no es lo que pide la dirección, salvo el título. Lo demás se puede seguir usando.
+      if ('pending' in root.dataset) {
+        notice.prepend(...target.querySelectorAll('h1'));
+        target.replaceWith(notice);
+      } else target.before(notice);
       root.removeAttribute('data-pending');
     });
   }

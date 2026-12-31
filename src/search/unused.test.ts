@@ -30,7 +30,7 @@ describe('lo que se pierde por el camino', () => {
   it.each([
     ['naked de 600', ['Tipo: naked', 'Cilindrada: de 540 a 660 cc']],
     ['antes de 2000', ['Hasta 1999']],
-    ['de los 90', ['Años: 1990-1999']],
+    ['de los 90', ['Años: 1990–1999']],
     ["mido 1'60 y peso 80", ['Estatura de 1,60 m: asiento hasta 780 mm']],
     ['que no pese mucho', ['Ligera']],
     ['no se que comprar, una naked', ['Tipo: naked']],

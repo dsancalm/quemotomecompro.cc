@@ -11,3 +11,9 @@
 
 /photos/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mini/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/mediana/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

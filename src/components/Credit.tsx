@@ -1,4 +1,4 @@
-import { describeLicense } from '~/catalog/licenses';
+import { describeLicense, photoNotes } from '~/catalog/licenses';
 import { photoAuthor } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 
@@ -19,8 +19,7 @@ export default function Credit({ bike: { photo } }: { bike: IndexedBike }) {
         ) : (
           name
         )}
-        . Adaptada: tamaño, matrículas{photo.cutout && ' y fondo'}.
-        {photo.isShared && ' Puede ser de otra generación o versión.'}
+        . {photoNotes(photo)}
       </p>
     </details>
   );

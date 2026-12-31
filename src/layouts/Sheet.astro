@@ -1,0 +1,48 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import { totals } from './menu';
+
+const SOURCES = [
+  {
+    name: 'DGT',
+    url: 'https://datos.gob.es/es/catalogo/e00003801-microdatos-de-matriculaciones-de-vehiculos-mensual',
+    gives: 'Matriculaciones, potencia, peso y CO₂ de España',
+  },
+  {
+    name: 'RDW',
+    url: 'https://opendata.rdw.nl/',
+    gives: 'Matriculaciones, pesos, potencias y tarifas de Países Bajos',
+  },
+  {
+    name: 'Wikipedia',
+    url: 'https://www.wikipedia.org/',
+    gives:
+      'Asiento, depósito, par motor, refrigeración y tipo, de sus artículos en cinco idiomas',
+  },
+  {
+    name: 'Wikimedia Commons',
+    url: 'https://commons.wikimedia.org/',
+    gives: 'Las fotos, con su autor y su licencia',
+  },
+  {
+    name: 'Motofichas',
+    url: 'https://www.motofichas.com/',
+    gives:
+      'Solo la altura del asiento de algunas motos, con cita y enlace en su página',
+  },
+];
+---
+
+{/* Pie de la portada. Las demás páginas llevan una línea y enlazan aquí. */}
+<div id="datos">
+  <h2>Ficha técnica de esta web</h2>
+  <p>Cuando falta un dato, se deja vacío. El consumo se calcula a partir del CO₂ homologado. Las fichas no incluyen opiniones ni indican si la moto lleva ABS.</p>
+</div>
+<dl>
+  <div><dt>Motos</dt><dd>{formatNumber(totals.bikes)}, vendidas desde 1990</dd></div>
+  <div><dt>Fotos</dt><dd>De {formatNumber(totals.photos)} motos. En {formatNumber(totals.unsure)} de ellas, la foto es de otra versión o generación, o puede serlo</dd></div>
+  {SOURCES.map(({ name, url, gives }) => <div><dt><a href={url} class="link">{name}</a></dt><dd>{gives}</dd></div>)}
+  <div><dt>Autor</dt><dd>@dsancalm</dd></div>
+  <div><dt>Anuncios</dt><dd>Ninguno</dd></div>
+  <div><dt>Marcas que pagan por salir antes</dt><dd>Ninguna</dd></div>
+</dl>

@@ -20,7 +20,7 @@ describe('cuando se pregunta un dato de una moto', () => {
   it.each([
     ['altura asiento tenere 700', 'Altura del asiento de la Yamaha Ténéré 700'],
     ['¿Cuánto pesa la Z900?', 'Peso en orden de marcha de la Kawasaki Z900'],
-    ['z900 consumo', 'Consumo de la Kawasaki Z900 (2017-2026): 6 l/100 km.'],
+    ['z900 consumo', 'Consumo de la Kawasaki Z900 (2017–2026): 6 l/100 km.'],
   ])('«%s» lo contesta y no lo toma por un requisito', (query, told) => {
     const { summary } = ask(query);
     expect(summary[0]).toContain(told);
@@ -31,7 +31,7 @@ describe('cuando se pregunta un dato de una moto', () => {
 
   it('si no está en el catálogo, lo dice', () => {
     expect(ask('consumo tenere 700').summary[0]).toBe(
-      'La ficha de la Yamaha Ténéré 700 (2019-2026) no incluye el dato «Consumo».',
+      'La ficha de la Yamaha Ténéré 700 (2019–2026) no incluye el dato «Consumo».',
     );
   });
 
@@ -58,7 +58,7 @@ describe('cuando se pregunta un dato de una moto', () => {
       }),
     ]);
     expect(summary[0]).toBe(
-      `Carnet mínimo de la Yamaha MT-07 (2014-2026): ${licence}`,
+      `Carnet mínimo de la Yamaha MT-07 (2014–2026): ${licence}`,
     );
   });
 
@@ -71,7 +71,7 @@ describe('cuando se pregunta un dato de una moto', () => {
       }),
     ]);
     expect(summary[0]).toBe(
-      'Carnet mínimo de la Honda PCX125 (2021-2026): A1. También vale el B con tres años de carnet.',
+      'Carnet mínimo de la Honda PCX125 (2021–2026): A1. También vale el B con tres años de carnet.',
     );
   });
 

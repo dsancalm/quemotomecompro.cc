@@ -1,4 +1,5 @@
 import { X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
   CHOICE_KEYS,
   type ChoiceKey,
@@ -51,39 +52,27 @@ export function listActive(filters: Filters): Active[] {
 }
 
 interface Props {
-  query: string;
   filters: Filters;
-  /** Filtros de partida de la página. */
+  /** Filtros de partida de la lista. */
   preset: Filters;
-  /** De quién son esos filtros. */
-  owner: 'la lista' | 'la marca';
+  /** Propuesta de filtro para quien ya ha dicho su estatura. */
+  children?: ReactNode;
   onFilter: (filters: Filters) => void;
-  onClearQuery: () => void;
 }
 
-/** Lo que se está pidiendo. Cada elemento se quita al pulsarlo. */
+/** Los filtros puestos. Cada uno se quita al pulsarlo. */
 export default function ActiveFilters({
-  query,
   filters,
   preset,
-  owner,
+  children,
   onFilter,
-  onClearQuery,
 }: Props) {
   const active = listActive(filters);
   const own = writeFilters(preset);
   const hasLeft = own && writeFilters(filters) !== own;
-  if (!query && !active.length && !hasLeft) return null;
+  if (!children && !active.length && !hasLeft) return null;
   return (
     <ul className="chips" aria-label="Filtros activos">
-      {query && (
-        <li>
-          <button type="button" onClick={onClearQuery}>
-            <span className="sr-only">Quitar </span>«{query}»
-            <X size={14} aria-hidden="true" />
-          </button>
-        </li>
-      )}
       {active.map(({ key, text, without }) => (
         <li key={key + text}>
           <button type="button" onClick={() => onFilter(without)}>
@@ -93,6 +82,7 @@ export default function ActiveFilters({
           </button>
         </li>
       ))}
+      {children && <li>{children}</li>}
       {active.length > 1 && (
         <li>
           <button type="button" className="clear" onClick={() => onFilter({})}>
@@ -107,7 +97,7 @@ export default function ActiveFilters({
             className="clear"
             onClick={() => onFilter(preset)}
           >
-            Volver a los filtros de {owner}
+            Volver a los de la lista
           </button>
         </li>
       )}

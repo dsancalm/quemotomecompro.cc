@@ -1,5 +1,4 @@
 ---
-import { ArrowRight } from 'lucide-react';
 import { figureOf } from '~/bike/figures';
 import { fullName } from '~/catalog/names';
 import { formatNumber } from '~/catalog/specs';
@@ -10,126 +9,171 @@ import { LISTS, type List } from '~/explore/lists';
 import { leadingFigure } from '~/explore/view';
 
 const FEATURED = [
-  'con-carnet-de-coche',
   'primera-moto-a2',
-  'deportivas-de-los-90',
-  'para-viajar',
+  'con-carnet-de-coche',
   'asiento-bajo',
+  'para-viajar',
   'nuevas-baratas',
+  'deportivas-de-los-90',
 ];
 
 const base = import.meta.env.BASE_URL;
-const lists = FEATURED.map((slug) => {
+const [lead, ...rest] = FEATURED.map((slug) => {
   const list = LISTS.find((one) => one.slug === slug) as List;
-  return { ...list, ...faceOf(list) };
+  const { bike, best, total } = faceOf(list);
+  return {
+    slug,
+    title: list.title,
+    about: list.about,
+    bike,
+    total,
+    best: best.map((one) => ({
+      ...one,
+      figure: figureOf(leadingFigure('mejores', list.weights) ?? 'powerKw', one),
+    })),
+  };
 });
 ---
 
-<ul class="featured">
+{/* La primera lista se enseña entera, y de las demás basta con su primera moto. */}
+<div class="featured">
   {
-    lists.map(({ slug, title, bike, best, total, weights }) => (
-      <li>
-        <div class="card">
-          <BikeShot {bike} baseUrl={base} />
-          <h3><a href={`${base}listas/${slug}/`}>{title}</a></h3>
-          <Credit {bike} />
-        </div>
+    lead && (
+      <section class="card">
+        <BikeShot bike={lead.bike} baseUrl={base} isLarge />
+        <h3><a href={`${base}listas/${lead.slug}/`}>{lead.title}</a></h3>
+        <p>{lead.about}</p>
         <ol class="links">
-          {best.map((one) => {
-            const figure = figureOf(leadingFigure('mejores', weights) ?? 'powerKw', one);
-            return (
-              <li>
-                <a href={`${base}motos/${one.id}/`}><span>{fullName(one)}</span> {figure && <small>{figure.value} {figure.unit}</small>}</a>
-              </li>
-            );
-          })}
+          {lead.best.map(({ id, brand, model, figure }, index) => (
+            <li>
+              <a href={`${base}motos/${id}/`}><i>{index + 1}</i> <span>{fullName({ brand, model })}</span> {figure && <b>{figure.value} <small>{figure.unit}</small></b>}</a>
+            </li>
+          ))}
         </ol>
-        <a href={`${base}listas/${slug}/`} class="go">Ver las {formatNumber(total)} motos <ArrowRight size={18} aria-hidden="true" /></a>
-      </li>
-    ))
+        <Credit bike={lead.bike} />
+      </section>
+    )
   }
-</ul>
+  <ul>
+    {
+      rest.map(({ slug, title, total, best: [first] }) => (
+        <li>
+          <a href={`${base}listas/${slug}/`}>
+            <h3>{title}</h3>
+            {first && <span>La primera es la {fullName(first)}{first.figure && `, con ${first.figure.value} ${first.figure.unit}`}.</span>}
+            <b>{formatNumber(total)} <small>motos</small></b>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
 
 <style>
   .featured {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-    gap: 2.75rem clamp(1rem, 2.5vw, 2.5rem);
+    gap: 3rem clamp(2rem, 6vw, 6rem);
 
     @media (min-width: 64rem) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
+  }
 
-    > li {
-      min-width: 0;
-    }
-
+  .card {
     h3 {
-      font-size: 1.375rem;
-      font-stretch: 112%;
-      letter-spacing: -0.02em;
+      margin-top: 1.25rem;
+      font-size: var(--text-subhead);
     }
 
-    /* En el móvil, tres motos por lista alargarían la portada varias pantallas. */
-    @media (max-width: 47.99rem) {
-      grid-template-columns: 1fr 1fr;
-      gap: 1.75rem 0.625rem;
-
-      > li {
-        display: flex;
-        flex-direction: column;
-      }
-
-      .card {
-        margin-bottom: 0.75rem;
-      }
-
-      h3 {
-        font-size: 1rem;
-      }
-
-      ol {
-        display: none;
-      }
-
-      .go {
-        margin-top: auto;
-      }
+    p {
+      margin-top: 0.375rem;
+      color: var(--color-muted-foreground);
     }
+  }
+
+  .card > :is(p, ol) {
+    flex-basis: 100%;
   }
 
   ol {
-    margin-top: 0.625rem;
-    counter-reset: place;
-
-    li {
-      counter-increment: place;
-      border-top: 1px solid var(--color-border);
-    }
+    margin-top: 1rem;
 
     a {
-      display: flex;
-      gap: 0.75rem;
-      padding-block: 0.625rem;
-      line-height: 1.3;
-
-      &::before {
-        flex: none;
-        width: 0.75rem;
-        color: var(--color-muted-foreground);
-        content: counter(place);
-      }
+      display: grid;
+      grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      column-gap: 0.75rem;
+      padding-block: 0.375rem;
     }
 
-    small {
-      margin-left: auto;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      white-space: nowrap;
+    i {
+      color: var(--color-muted-foreground);
+      font-style: normal;
     }
   }
 
-  .go {
-    border-top: 1px solid var(--color-border);
+  ol b,
+  ul b {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  small {
+    font-size: var(--text-note);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  ul {
+    display: grid;
+
+    a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      align-items: baseline;
+      gap: 0.375rem 1.5rem;
+      height: 100%;
+      padding-block: 1.25rem;
+    }
+
+    li + li {
+      border-top: 1px solid var(--color-border);
+    }
+
+    h3 {
+      font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2.125rem);
+      font-weight: 600;
+      font-stretch: 106%;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      text-decoration: underline 2px transparent;
+      text-underline-offset: 0.16em;
+      text-wrap: balance;
+      transition: text-decoration-color var(--fast);
+    }
+
+    span {
+      grid-row: 2;
+      color: var(--color-muted-foreground);
+    }
+
+    b {
+      grid-row: 1;
+      grid-column: 2;
+      font-size: var(--text-figure);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    @media (hover: hover) {
+      a:hover h3 {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    a:active h3 {
+      text-decoration-color: currentColor;
+    }
   }
 </style>

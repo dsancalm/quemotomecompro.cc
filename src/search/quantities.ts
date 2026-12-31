@@ -396,7 +396,7 @@ export function sizeOrYear(number: string): Criterion {
 function describeYears({ min, max }: Range): string {
   if (min === undefined) return `Hasta ${max}`;
   if (max === undefined) return `Desde ${min}`;
-  return min === max ? `Año ${min}` : `Años: ${min}-${max}`;
+  return min === max ? `Año ${min}` : `Años: ${min}–${max}`;
 }
 
 /** Periodos que lee `readYears` junto a un rechazo: "de 2010 a 2015", "hasta 2021", "de los 90". */

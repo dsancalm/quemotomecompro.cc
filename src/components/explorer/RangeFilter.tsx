@@ -98,7 +98,7 @@ export default function RangeFilter({
     index ? [written[0], value ?? undefined] : [value ?? undefined, written[1]];
 
   return (
-    <div className="range">
+    <div className="range" data-limited={written.some(Boolean) || undefined}>
       <Slider.Root
         onBlur={() => keyed && !isPressed() && commit(keyed)}
         value={drag}

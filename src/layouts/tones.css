@@ -1,0 +1,119 @@
+/*
+ * Color de cada moto, que toma de su foto `scripts/cutouts.py`. Hay un tono por cada 15 grados de
+ * matiz. `--stage` es el fondo, donde la tinta da 7:1 o más, y `--paint` son las marcas y los textos
+ * sobre blanco, con 4,5:1 o más. Se calculan en OKLCH con la luminosidad en la que cada matiz tiene
+ * más color: los amarillos son claros y los rojos y los azules, los más oscuros que admite la tinta.
+ */
+@layer base {
+  :root,
+  .tone-photo,
+  .tone-drawing {
+    --stage: #e4e7ea;
+    --paint: var(--color-foreground);
+  }
+  .tone-grey {
+    --stage: #d5d9dc;
+    --paint: #33393f;
+  }
+  /* Sobre un gris más claro, las motos blancas no se verían. */
+  .tone-steel {
+    --stage: #b4b9bd;
+    --paint: #4f565c;
+  }
+  .tone-0 {
+    --stage: #fe6380;
+    --paint: #d12b57;
+  }
+  .tone-15 {
+    --stage: #fe6756;
+    --paint: #d23025;
+  }
+  .tone-30 {
+    --stage: #fe6851;
+    --paint: #d2311c;
+  }
+  .tone-45 {
+    --stage: #f9700e;
+    --paint: #b85006;
+  }
+  .tone-60 {
+    --stage: #fc931c;
+    --paint: #a55d05;
+  }
+  .tone-75 {
+    --stage: #feaf11;
+    --paint: #966605;
+  }
+  .tone-90 {
+    --stage: #fbcb13;
+    --paint: #886c05;
+  }
+  .tone-105 {
+    --stage: #ebdc3a;
+    --paint: #7a7105;
+  }
+  .tone-120 {
+    --stage: #b7d747;
+    --paint: #637705;
+  }
+  .tone-135 {
+    --stage: #80cc56;
+    --paint: #3d7e05;
+  }
+  .tone-150 {
+    --stage: #55c26f;
+    --paint: #068036;
+  }
+  .tone-165 {
+    --stage: #4ec898;
+    --paint: #077f5a;
+  }
+  .tone-180 {
+    --stage: #46cdb7;
+    --paint: #077d6e;
+  }
+  .tone-195 {
+    --stage: #36cccd;
+    --paint: #077c7d;
+  }
+  .tone-210 {
+    --stage: #2ac5df;
+    --paint: #077a8b;
+  }
+  .tone-225 {
+    --stage: #36baeb;
+    --paint: #06789c;
+  }
+  .tone-240 {
+    --stage: #44aaf1;
+    --paint: #0674b2;
+  }
+  .tone-255 {
+    --stage: #4a9bf9;
+    --paint: #066fd0;
+  }
+  .tone-270 {
+    --stage: #5e97fb;
+    --paint: #2368e4;
+  }
+  .tone-285 {
+    --stage: #928bfa;
+    --paint: #6c59e3;
+  }
+  .tone-300 {
+    --stage: #ad83f1;
+    --paint: #8a4fd7;
+  }
+  .tone-315 {
+    --stage: #c57ae6;
+    --paint: #a146c5;
+  }
+  .tone-330 {
+    --stage: #de6fd0;
+    --paint: #b63baa;
+  }
+  .tone-345 {
+    --stage: #ef6ab0;
+    --paint: #c63187;
+  }
+}

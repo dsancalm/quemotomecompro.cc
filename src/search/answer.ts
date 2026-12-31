@@ -25,12 +25,10 @@ import {
 import { readReference } from './reference';
 import { dismissStory } from './story';
 import { tellSpec } from './tellSpec';
-import { joinList, normalize } from './text';
+import { joinList, MAX_QUERY_LENGTH, normalize } from './text';
 import { fixTypos } from './typos';
 import { explainUntold, findUnused } from './unused';
 import { TYPE } from './vocabulary';
-
-export const MAX_QUERY_LENGTH = 200;
 
 /** Nombres de uso común que no coinciden con los del catálogo. */
 const withoutNicknames = (text: string) =>

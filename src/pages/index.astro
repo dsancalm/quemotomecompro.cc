@@ -1,155 +1,167 @@
 ---
-import { ArrowRight, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { indexed } from '~/catalog';
+import { toneOf } from '~/catalog/drawings';
 import { formatNumber } from '~/catalog/specs';
-import BikeShot from '~/components/BikeShot';
-import Credit from '~/components/Credit';
-import Duels from '~/components/Duels.astro';
 import Dial from '~/components/home/Dial.astro';
+import Duel from '~/components/home/Duel.astro';
 import FeaturedLists from '~/components/home/FeaturedLists.astro';
 import Figures from '~/components/home/Figures.astro';
-import Sources from '~/components/home/Sources.astro';
+import Types from '~/components/home/Types.astro';
 import { LISTS } from '~/explore/lists';
-import { TYPE_FACES } from '~/home/picks';
+import { dialStops } from '~/home/dial';
 import Base from '~/layouts/Base.astro';
-import { brands, types } from '~/layouts/menu';
-import { MAX_QUERY_LENGTH } from '~/search/answer';
+import { brands } from '~/layouts/menu';
+import { MAX_QUERY_LENGTH } from '~/search/text';
 
 const BRANDS_SHOWN = 24;
+/** Tramo de potencia con el que se abre la portada. */
+const START = 9;
 const EXAMPLES = ['Mido 1,60 m y quiero una naked', 'Trail para el A2 que gaste poco', 'Z900 vs MT-09'];
 
 const base = import.meta.env.BASE_URL;
-const faces = new Map(
-  indexed.filter(({ id }) => TYPE_FACES.includes(id)).map((bike) => [bike.category, bike]),
-);
-const pictured = types.flatMap((one) => {
-  const bike = faces.get(one.type);
-  return bike ? { ...one, bike } : [];
-});
+const stops = dialStops(indexed);
+const opening = stops[START]?.bike;
 ---
 
 <Base
   title="¿Qué moto me compro?"
+  tone={opening && toneOf(opening)}
   description={`Buscador y comparador de ${formatNumber(indexed.length)} motos vendidas desde 1990. Fíltralas por carnet, potencia, precio o asiento, y compara hasta cuatro.`}
 >
   <script slot="head" is:inline>
-    // Antes el buscador estaba en la portada, y hay enlaces guardados que apuntan aquí.
+    // Hay enlaces guardados que apuntan aquí con una búsqueda.
     const asked = new URLSearchParams(location.search);
     if (asked.has('q') || asked.has('id'))
       location.replace((asked.has('id') ? 'comparar/' : 'catalogo/') + location.search);
   </script>
-  <div class="hero wrap">
-    <div class="pitch">
+  <div class="hero">
+    <div class="wrap">
       <h1>¿Qué moto me compro?</h1>
-      <p>Cuéntalo con tus palabras o filtra entre {formatNumber(indexed.length)} motos de {brands.length} marcas.</p>
-      <search><form action={`${base}catalogo/`}>
-        <label for="query" class="sr-only">Describe la moto que buscas</label>
-        <input id="query" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked para el A2">
-        <button type="submit" class="btn"><Search size={20} aria-hidden="true" /> Buscar</button>
-      </form></search>
-      <ul class="examples" aria-label="Ejemplos">
-        {EXAMPLES.map((example) => <li><a href={`${base}catalogo/?q=${encodeURIComponent(example)}`} class="link">{example}</a></li>)}
-      </ul>
-      <p class="all"><a href={`${base}catalogo/`} class="btn btn-quiet">Ver el catálogo con filtros <ArrowRight size={18} aria-hidden="true" /></a></p>
+      <div class="pitch">
+        <search><form action={`${base}catalogo/`} data-seek>
+          <label for="query">Cuéntalo con tus palabras y busca entre {formatNumber(indexed.length)} motos de {brands.length} marcas.</label>
+          <div class="field">
+            <input id="query" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked para el A2">
+            <button type="submit"><Search size={22} aria-hidden="true" /><span class="sr-only">Buscar</span></button>
+          </div>
+        </form></search>
+        <ul class="examples" aria-label="Ejemplos">
+          {EXAMPLES.map((example) => <li><a href={`${base}catalogo/?q=${encodeURIComponent(example)}`} class="link">{example}</a></li>)}
+        </ul>
+      </div>
+      <Dial {stops} start={START} />
     </div>
-    <Dial />
   </div>
 
-  <section class="wrap section" id="tipos">
-    <div class="heading"><h2>Empieza por el tipo</h2></div>
-    <ul class="types">
-      {
-        pictured.map(({ type, name, count, bike }) => (
-          <li class="card">
-            <BikeShot {bike} baseUrl={base} />
-            <h3><a href={`${base}catalogo/?tipo=${type}`}>{name}</a></h3>
-            <Credit {bike} />
-            <p class="years">{formatNumber(count)} motos</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <Types />
+  <Duel />
 
   <section class="wrap section" id="listas">
     <div class="heading">
       <h2>Listas ya hechas</h2>
-      <a href={`${base}listas/`} class="go">Ver las {LISTS.length} listas <ArrowRight size={18} aria-hidden="true" /></a>
+      <a href={`${base}listas/`} class="go">Ver las {LISTS.length} listas</a>
     </div>
     <FeaturedLists />
   </section>
 
   <Figures />
-  <Duels />
 
   <section class="wrap section" id="marcas">
     <div class="heading">
       <h2>Por marca</h2>
-      <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>
+      <a href={`${base}marcas/`} class="go">Ver las {brands.length} marcas</a>
     </div>
     <ul class="brands links">
       {brands.slice(0, BRANDS_SHOWN).map(({ name, slug, count }) => <li><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></li>)}
     </ul>
   </section>
-
-  <Sources bikes={indexed} />
 </Base>
 
 <style>
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+    /* La moto entra desde fuera, y sin esto el móvil ensancharía la página. */
+    overflow: clip;
+    background: var(--stage);
+    transition: background-color 0.6s var(--ease-out);
+
+    > .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0 clamp(2rem, 4vw, 4rem);
+      padding-block: 1rem 1.25rem;
+
+      /* El titular cruza la página. Debajo, el buscador va sobre la cifra y la moto ocupa el alto de los dos. */
+      @media (min-width: 64rem) {
+        grid-template: auto minmax(0, 1fr) auto auto auto / minmax(0, 5fr) minmax(0, 7fr);
+        height: clamp(40rem, calc(100svh - var(--masthead)), 64rem);
+        padding-block: 1rem 1.75rem;
+      }
+    }
+  }
+
+  /* En una línea, llega de margen a margen. */
+  h1 {
+    margin-left: -0.03em;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+
+    @media (min-width: 40rem) {
+      font-size: min(8.35vw, 8.4rem);
+      white-space: nowrap;
+    }
 
     @media (min-width: 64rem) {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-      min-height: min(44rem, calc(100svh - var(--masthead)));
+      grid-area: 1 / 1 / 2 / -1;
     }
   }
 
   .pitch {
-    align-self: center;
+    z-index: 1;
 
-    h1 {
-      font-size: clamp(2.375rem, 1.2rem + 4.1vw, 5rem);
-      line-height: 0.98;
+    @media (min-width: 64rem) {
+      grid-area: 2 / 1;
+      padding-top: clamp(0rem, 2svh, 1.5rem);
     }
 
-    > p {
-      max-width: 32rem;
-      margin-top: 1rem;
-      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    label {
+      display: block;
+      max-width: 27em;
+      margin-top: 1.25rem;
+      font-size: var(--text-lead);
+      line-height: 1.4;
       text-wrap: balance;
-    }
 
-    form {
-      display: flex;
-      max-width: 36rem;
-      margin-top: 1.5rem;
-      border: 1px solid var(--color-input);
-      transition: border-color 0.2s;
-
-      &:focus-within {
-        border-color: var(--color-primary);
-        outline: 2px solid var(--color-primary);
+      @media (max-width: 22.49rem) {
+        margin-top: 0.75rem;
+        font-size: 1rem;
       }
     }
 
+    .field {
+      max-width: 34rem;
+      height: 3.75rem;
+      margin-top: 1rem;
+    }
+
     input {
-      flex: 1;
-      min-width: 0;
-      height: 3.5rem;
-      padding-inline: 1rem;
-      font-size: 1.0625rem;
-      outline: none;
+      font-size: var(--text-lead);
     }
 
     button {
-      min-height: 3.5rem;
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 3.75rem;
+      background: var(--color-foreground);
+      color: var(--color-background);
 
-      @media (max-width: 30rem) {
-        padding-inline: 1rem;
+      svg {
+        transition: scale var(--fast) var(--ease-out);
+      }
+
+      &:active svg {
+        scale: var(--press);
       }
     }
   }
@@ -159,17 +171,29 @@ const pictured = types.flatMap((one) => {
     flex-wrap: wrap;
     gap: 0 1.25rem;
     margin-top: 0.5rem;
-    color: var(--color-muted-foreground);
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
 
     .link {
       display: block;
-      padding-block: 0.625rem;
+      padding-block: 0.375rem;
     }
-  }
 
-  .pitch .all {
-    margin-top: 1.25rem;
+    /* En una sola línea en el móvil y en las pantallas bajas, para que el mando se vea al abrir la página. */
+    @media (max-width: 40rem), (min-width: 64rem) and (max-height: 52rem) {
+      > :first-child {
+        display: none;
+      }
+    }
+
+    /* En las más estrechas sobran, para que quepa el mando. */
+    @media (max-width: 22.49rem) {
+      display: none;
+    }
+
+    /* Aquí asoman un poco sobre la columna de la moto, por encima de ella. */
+    @media (min-width: 88rem) {
+      width: max-content;
+    }
   }
 
   .section {
@@ -181,64 +205,38 @@ const pictured = types.flatMap((one) => {
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.25rem 0.5rem;
-    margin-bottom: 1.5rem;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: var(--stack);
   }
 
-  .types {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 0.75rem;
-
-    /* Son doce tipos, y con estas columnas la última fila siempre queda completa. */
-    @media (min-width: 44rem) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (min-width: 64rem) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    h3 {
-      margin-top: 0.5rem;
-    }
-  }
-
-  /* La misma lista que en `/marcas/`, por filas para que las primeras sean las que tienen más fichas. */
+  /* Los nombres corridos, como en un texto. Por orden de fichas, igual que en `/marcas/`. */
   .brands {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(1rem, 2.5vw, 2rem);
-
-    @media (min-width: 48rem) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    @media (min-width: 75rem) {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    li {
-      border-bottom: 1px solid var(--color-border);
-    }
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.1em;
+    font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
 
     a {
       display: flex;
       align-items: baseline;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding-block: 0.625rem;
+      gap: 0.3em;
+      padding-block: 0.22em;
     }
 
     small {
       color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      font-weight: 400;
+      letter-spacing: 0;
     }
   }
 
-  /* En el móvil, la portada enseña solo lo primero. El resto está en `/comparar/` y `/marcas/`. */
+  /* En el móvil, la portada enseña solo lo primero. El resto está en `/marcas/`. */
   @media (max-width: 47.99rem) {
-    .brands > :nth-child(n + 13),
-    :global(.duels li:nth-child(n + 4)) {
+    .brands > :nth-child(n + 13) {
       display: none;
     }
   }

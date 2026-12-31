@@ -1,10 +1,13 @@
 ---
+import { indexed } from '~/catalog';
 import Listing from '~/components/explorer/Listing.astro';
 import Pending from '~/components/explorer/Pending.astro';
-import type { RangeKey } from '~/explore/filters';
-import { rangeOf } from '~/explore/filters';
+import Podium from '~/components/explorer/Podium.astro';
+import { type RangeKey, rangeOf, select } from '~/explore/filters';
 import { LISTS, type List } from '~/explore/lists';
+import { rankByWeights } from '~/explore/ranking';
 import Base from '~/layouts/Base.astro';
+import { joinList } from '~/search/text';
 
 export const getStaticPaths = () =>
   LISTS.map((list) => ({ params: { slug: list.slug }, props: { list } }));
@@ -13,7 +16,11 @@ interface Props {
   list: List;
 }
 
+/** Puestos que la página enseña aparte, antes de la lista. */
+const TOP = 12;
+
 const { list } = Astro.props;
+const bikes = rankByWeights(select(indexed, list.filters).bikes, list.weights);
 const base = import.meta.env.BASE_URL;
 const others = LISTS.filter(
   ({ group, slug }) => group === list.group && slug !== list.slug,
@@ -30,13 +37,16 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
   description={`${list.about} Las 12 mejores y todas las demás, con filtros.`}
 >
   <Pending slot="head" />
-  <header class="page-head wrap">
+  <header class="wrap list-head">
     <p class="trail"><a href={`${base}listas/`} class="link">Listas</a> / {list.group}</p>
     <h1>{list.title}</h1>
     <p>{list.about}</p>
-    <p class="basis">Orden según {new Intl.ListFormat('es').format(reasons)}. Las motos sin alguno de esos datos van al final.</p>
   </header>
-  <Listing preset={list.filters} weights={list.weights} />
+  <Podium {bikes} weights={list.weights} count={TOP} />
+  <p class="basis wrap">Orden según {joinList(reasons)}. Las motos sin alguno de esos datos van al final.</p>
+  <div class="more-of-list">
+    <Listing preset={list.filters} weights={list.weights} skip={TOP} />
+  </div>
   <nav class="wrap others" aria-label="Otras listas">
     <h2>Más listas {list.group === 'Récords' ? 'de récords' : list.group.toLowerCase()}</h2>
     <ul class="jump">
@@ -46,6 +56,51 @@ const reasons = Object.entries(list.weights).map(([key, weight]) => {
 </Base>
 
 <style>
+  .list-head {
+    padding-block: 1.25rem 1.5rem;
+
+    h1 {
+      font-size: var(--text-heading);
+    }
+
+    .trail {
+      margin-bottom: 0.5rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+    }
+
+    .trail ~ p {
+      max-width: 44rem;
+      margin-top: 0.5rem;
+    }
+
+    /* El titular a un lado y lo que lo explica al otro, para que la primera moto suba. */
+    @media (min-width: 64rem) {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 0 clamp(1.25rem, 3vw, 3rem);
+
+      .trail {
+        grid-column: 1 / -1;
+      }
+
+      .trail ~ p {
+        align-self: end;
+        margin: 0;
+      }
+    }
+  }
+
+  .basis {
+    margin-top: 1rem;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+  }
+
+  .more-of-list {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
   .others {
     padding-top: var(--section);
 

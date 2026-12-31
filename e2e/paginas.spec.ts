@@ -8,12 +8,14 @@ const PAGES = [
   './catalogo/?vista=tabla&orden=peso',
   './catalogo/?q=trail para el A2 que gaste poco',
   './listas/',
+  './listas/para-curvas/',
   './listas/primera-moto-a2/',
   './comparar/',
   './comparar/?q=z900 vs cb650r',
   './estadisticas/',
   './marcas/',
   './marcas/honda/',
+  './marcas/yamaha/',
   './motos/kawasaki-z900-2017/',
   './404.html',
 ];
@@ -37,22 +39,37 @@ for (const path of PAGES) {
     expect(await violations(page)).toEqual([]);
   });
 
-  test(`${path} cabe en un móvil de 320 px`, async ({ page, isMobile }) => {
+  test(`${path} cabe en un móvil de 320 px y en uno de 390 px`, async ({
+    page,
+    isMobile,
+  }) => {
     test.skip(!isMobile, 'La anchura es la misma en los dos proyectos.');
-    // La segunda altura es la de una página ampliada al 400 %.
-    for (const height of [640, 256]) {
-      await page.setViewportSize({ width: 320, height });
+    for (const [width, height] of [
+      [320, 640],
+      // La altura es la de una página ampliada al 400 %.
+      [320, 256],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height });
       await settle(page, path);
-      // Con `innerWidth` no se detectaría, porque el móvil aleja la página para que quepa.
-      const overflow = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
-      );
-      expect(overflow).toBeLessThanOrEqual(0);
+      // Algunas listas no se ponen en marcha hasta que se llega a ellas.
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
+          scrollTo(0, y);
+          await new Promise(requestAnimationFrame);
+        }
+      });
+      await page.waitForLoadState('networkidle');
+      // Se compara con el ancho pedido, porque el móvil aleja la página para que quepa y entonces
+      // `innerWidth` también crece.
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBeLessThanOrEqual(width);
       // El menú inferior es fijo, y lo que se sale de él no cuenta como página.
-      const menu = await page.locator('.dock > button').boundingBox();
-      expect((menu?.x ?? 0) + (menu?.width ?? 0)).toBeLessThanOrEqual(320);
+      const menu = await page
+        .getByRole('button', { name: 'Menú', exact: true })
+        .boundingBox();
+      expect((menu?.x ?? 0) + (menu?.width ?? 0)).toBeLessThanOrEqual(width);
     }
   });
 }
@@ -63,7 +80,7 @@ test('los menús se abren, se recorren y se cierran con el teclado', async ({
 }) => {
   test.skip(isMobile, 'En el móvil el menú es la barra inferior.');
   await page.goto('./');
-  const lists = page.getByRole('button', { name: 'Listas' });
+  const lists = page.getByRole('button', { name: 'Menú de listas' });
   await lists.focus();
   await page.keyboard.press('Enter');
   const first = page.locator('.masthead').getByRole('link', {
@@ -89,7 +106,7 @@ test('al salir de un menú con el tabulador, se cierra', async ({
   await page.goto('./');
   const [name, menu] = isMobile
     ? (['Menú', '#menu'] as const)
-    : (['Listas', '#menu-listas'] as const);
+    : (['Menú de listas', '#menu-listas'] as const);
   await page.getByRole('button', { name, exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator(menu)).toBeVisible();
@@ -106,14 +123,24 @@ test('al salir de un menú con el tabulador, se cierra', async ({
   await expect(page.locator(':focus')).toHaveCount(1);
 });
 
-test('en el móvil, la lupa deja el cursor en el buscador', async ({
+// Quien quiere todas las motos no tiene que buscar en el panel.
+test('el rótulo de un menú lleva a su página, y el ratón abre el panel', async ({
   page,
   isMobile,
 }) => {
-  test.skip(!isMobile, 'Desde 1200 px, el buscador siempre se ve.');
-  await page.goto('./listas/');
-  await page.locator('.seek-button').click();
-  await expect(page.locator('#buscar')).toBeFocused();
+  test.skip(isMobile, 'En el móvil el menú es la barra inferior.');
+  await page.goto('./comparar/');
+  const nav = page.getByRole('navigation', { name: 'Principal' });
+  const catalog = nav.getByRole('link', { name: 'Catálogo', exact: true });
+  await catalog.hover();
+  await expect(page.locator('#menu-catalogo')).toBeVisible();
+  await nav.getByRole('link', { name: 'Marcas', exact: true }).hover();
+  await expect(page.locator('#menu-marcas')).toBeVisible();
+  await expect(page.locator('#menu-catalogo')).toBeHidden();
+  await page.mouse.move(600, 700);
+  await expect(page.locator('#menu-marcas')).toBeHidden();
+  await catalog.click();
+  await expect(page).toHaveURL(/catalogo\/$/);
 });
 
 // El fondo de un menú no recoge los toques, y al cerrarlo se podría abrir la moto que hay debajo.
@@ -123,6 +150,9 @@ test('en el móvil, tocar fuera de un menú lo cierra y no pulsa nada', async ({
 }) => {
   test.skip(!isMobile, 'Con el ratón se prueba igual que con el dedo.');
   await page.goto('./listas/');
+  const phone = page.viewportSize() ?? { width: 412, height: 839 };
+  // En una tableta, el buscador deja ver la página por debajo.
+  const tablet = { width: 820, height: 1180 };
   const pressed = page.evaluateHandle(() => {
     const names: string[] = [];
     addEventListener(
@@ -135,12 +165,13 @@ test('en el móvil, tocar fuera de un menú lo cierra y no pulsa nada', async ({
     );
     return names;
   });
-  for (const [opener, menu, below] of [
-    ['.seek-button', '#buscador', '.card .tile'],
-    ['.seek-button', '#buscador', '.card .credit summary'],
-    ['.dock button', '#menu', '.home-link'],
+  for (const [opener, menu, below, size] of [
+    ['Buscar', '#buscador', '.card .tile', tablet],
+    ['Buscar', '#buscador', '.card .credit summary', tablet],
+    ['Menú', '#menu', '.home-link', phone],
   ] as const) {
-    await page.locator(opener).first().tap();
+    await page.setViewportSize(size);
+    await page.getByRole('button', { name: opener, exact: true }).tap();
     await expect(page.locator(menu)).toBeVisible();
     const box = await page.locator(below).first().boundingBox();
     if (!box) throw new Error(`No se ve ${below}`);
@@ -150,13 +181,66 @@ test('en el móvil, tocar fuera de un menú lo cierra y no pulsa nada', async ({
   }
 });
 
+// Con la letra del navegador al doble, la barra inferior se salía de la pantalla.
+test('en el móvil, con la letra al doble la cabecera y las barras caben', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador hay sitio de sobra.');
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Page.enable');
+  await devtools.send('Page.setFontSizes', {
+    fontSizes: { standard: 32, fixed: 26 },
+  });
+  await page.goto('./listas/primera-moto-a2/');
+  for (const button of (await page.locator('.card .compare').all()).slice(0, 2))
+    await button.click();
+  await expect(page.locator('.tray')).toBeVisible();
+  const outside = await page.evaluate(() =>
+    [...document.querySelectorAll('.masthead > *, .dock > *, .tray > *')]
+      .filter((piece) => {
+        const { left, right, width } = piece.getBoundingClientRect();
+        return width > 0 && (left < 0 || right > innerWidth);
+      })
+      .map((piece) => piece.outerHTML),
+  );
+  expect(outside).toEqual([]);
+});
+
+test('en el móvil, con la letra al doble ninguna de estas páginas se ensancha', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'En el ordenador hay sitio de sobra.');
+  const devtools = await page.context().newCDPSession(page);
+  await devtools.send('Page.enable');
+  await devtools.send('Page.setFontSizes', {
+    fontSizes: { standard: 32, fixed: 26 },
+  });
+  const width = page.viewportSize()?.width ?? 0;
+  for (const path of [
+    './marcas/',
+    './marcas/yamaha/',
+    './marcas/niu/',
+    './estadisticas/',
+    './no-existe/',
+  ]) {
+    await page.goto(path);
+    await page.waitForLoadState('networkidle');
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      path,
+    ).toBeLessThanOrEqual(width);
+  }
+});
+
 test('en el móvil, el menú llega a las marcas y a cada tipo', async ({
   page,
   isMobile,
 }) => {
   test.skip(!isMobile, 'En el ordenador el menú está en la cabecera.');
   await page.goto('./');
-  await page.getByRole('button', { name: 'Menú' }).click();
+  await page.getByRole('button', { name: 'Menú', exact: true }).click();
   await expect(page.locator('#menu')).toBeVisible();
   expect(await violations(page)).toEqual([]);
   await page
@@ -198,7 +282,7 @@ for (const link of [
 ])
   test(`el enlace ${link} no llena la barra de comparar`, async ({ page }) => {
     await page.goto(link);
-    const compared = page.locator('.versus .card h3 a');
+    const compared = page.locator('.versus .lane h3 a');
     await expect(compared).toHaveCount(2);
     await page.reload();
     await expect(compared).toHaveCount(2);
@@ -213,7 +297,7 @@ test('una comparación escrita en la web sí llena la barra', async ({
   await page.goto('./');
   await page.locator('#query').fill('z900 vs cb650r');
   await page.locator('#query').press('Enter');
-  await expect(page.locator('.versus .card h3 a')).toHaveCount(2);
+  await expect(page.locator('.versus .lane h3 a')).toHaveCount(2);
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('garage')))
     .toContain('kawasaki-z900');
@@ -227,7 +311,7 @@ test('un enlace antiguo abre la misma generación que se guardó', async ({
   await page.goto(
     `./?q=Yamaha MT-09 vs Kawasaki Z900&${ids.map((id) => `id=${id}`).join('&')}`,
   );
-  const links = page.locator('.versus .card h3 a');
+  const links = page.locator('.versus .lane h3 a');
   await expect(links).toHaveCount(2);
   for (const [index, id] of ids.entries())
     await expect(links.nth(index)).toHaveAttribute(
@@ -242,7 +326,7 @@ test('los enlaces antiguos a una parte de la portada llegan a ella', async ({
   for (const [id, title] of [
     ['tipos', 'Empieza por el tipo'],
     ['listas', 'Listas ya hechas'],
-    ['frente-a-frente', 'Las dudas de siempre'],
+    ['frente-a-frente', '¿CB650F o Monster 797?'],
     ['marcas', 'Por marca'],
   ] as const) {
     await page.goto(`./#${id}`);
@@ -252,11 +336,29 @@ test('los enlaces antiguos a una parte de la portada llegan a ella', async ({
   }
 });
 
+// Con una estatura supuesta, media fila parecía rota.
+test('ningún tipo se da por alto hasta que se dice la estatura', async ({
+  page,
+}) => {
+  await page.goto('./');
+  const naked = page.locator('.types .card', { hasText: 'Naked' });
+  await expect(naked).toContainText(/Asiento a \d+ mm/);
+  await expect(page.locator('.types [data-reach]')).toHaveCount(0);
+  const stature = page.locator('#stature');
+  await stature.fill('170');
+  await stature.dispatchEvent('change');
+  await expect(naked).toContainText('Llegas justo');
+  await expect(naked.locator('.shot')).toHaveCSS('opacity', '1');
+  await stature.fill('150');
+  await expect(naked).toContainText('Te queda alto');
+  await expect(naked.locator('.shot')).toHaveCSS('opacity', '0.32');
+});
+
 test('el mando de la portada cambia de moto y lleva a su tramo', async ({
   page,
 }) => {
   await page.goto('./');
-  const dial = page.getByRole('slider');
+  const dial = page.getByRole('slider', { name: 'Potencia' });
   const shown = page.locator('.hero .go:visible');
   const before = await shown.textContent();
   await dial.focus();
@@ -266,20 +368,132 @@ test('el mando de la portada cambia de moto y lleva a su tramo', async ({
   const bike = await page.locator('.dial .who:visible').textContent();
   await expect(dial).toHaveAttribute(
     'aria-valuetext',
-    new RegExp(`CV: ${bike?.trim()}$`),
+    // En pantalla, el guion lleva detrás un carácter invisible que impide partir el nombre.
+    new RegExp(`CV: ${bike?.trim().replaceAll('\u2060', '')}$`),
   );
   await shown.click();
   await expect(page).toHaveURL(/catalogo\/\?potencia=/);
 });
 
-test('en el móvil, el dato de la gráfica se lee al levantar el dedo', async ({
+test('en el móvil, el año de las gráficas sigue elegido al levantar el dedo', async ({
   page,
   isMobile,
 }) => {
-  test.skip(!isMobile, 'Con el ratón se oculta al salir de la gráfica.');
+  test.skip(!isMobile, 'Con el ratón basta con pasar por encima.');
   await page.goto('./estadisticas/');
-  await page.locator('.line-chart .area').first().tap();
-  await expect(page.locator('.line-chart .tip').first()).toBeVisible();
+  await page
+    .locator('.evolution .area')
+    .first()
+    .tap({ position: { x: 2, y: 40 } });
+  await expect(page.locator('.evolution .control output')).toHaveText('1990');
+  await expect(page.getByLabel(/^Año/)).toHaveValue('1990');
+});
+
+test('la zona marcada en el mapa enseña las mismas motos en el catálogo', async ({
+  page,
+}) => {
+  await page.goto('./estadisticas/');
+  const map = page.locator('.bike-map');
+  await map.scrollIntoViewIfNeeded();
+  // Vacíos, los campos dicen entre qué límites se puede elegir.
+  await expect(map.getByLabel('Peso máximo, en kg')).toHaveAttribute(
+    'placeholder',
+    /^\d{3}$/,
+  );
+  await map.getByLabel('Peso máximo, en kg').fill('180');
+  await map.getByLabel('Potencia mínima, en CV').fill('90');
+  const link = map.locator('.act a');
+  await expect(link).toBeVisible();
+  const count = (await link.innerText()).match(/\d+/)?.[0];
+  await link.click();
+  await page.waitForURL('**/catalogo/?*');
+  await expect(page.locator('.found')).toContainText(`${count} motos`);
+});
+
+test('al quitar la zona del mapa con el teclado, el foco pasa al mapa', async ({
+  page,
+}) => {
+  await page.goto('./estadisticas/');
+  const map = page.locator('.bike-map');
+  await map.scrollIntoViewIfNeeded();
+  await map.getByLabel('Peso máximo, en kg').fill('180');
+  await expect(map.getByRole('status')).toContainText('en la zona');
+  await map.getByRole('button', { name: 'Quitar la zona' }).press('Enter');
+  await expect(map.getByRole('application')).toBeFocused();
+  await expect(map.getByRole('status')).toBeEmpty();
+});
+
+test('el mapa se recorre con las flechas y Intro abre la ficha', async ({
+  page,
+}) => {
+  await page.goto('./estadisticas/');
+  const dots = page.getByLabel(/^Mapa de motos/);
+  await dots.scrollIntoViewIfNeeded();
+  await expect(page.locator('.bike-map .who')).toHaveText(/./);
+  const before = await page.locator('.bike-map .who').innerText();
+  await dots.focus();
+  await page.keyboard.press('ArrowUp');
+  await expect(page.locator('.bike-map .who')).not.toHaveText(before);
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/motos/*/');
+});
+
+// Un «CV» que baja de línea se lee como si fuera de otra cosa.
+test('la unidad de cada récord va en la línea de su cifra', async ({
+  page,
+}) => {
+  for (const [path, selector] of [
+    ['./marcas/harley-davidson/', '.records dd:has(small)'],
+    ['./estadisticas/', '.records .big'],
+  ] as const) {
+    await page.goto(path);
+    const lines = await page.locator(selector).evaluateAll((figures) =>
+      figures.map((figure) => {
+        const range = document.createRange();
+        range.selectNodeContents(figure);
+        const [first, last] = [
+          range.getClientRects()[0],
+          [...range.getClientRects()].at(-1),
+        ];
+        return Number(last?.top) < Number(first?.bottom);
+      }),
+    );
+    expect(lines).toHaveLength(4);
+    expect(lines).not.toContain(false);
+  }
+});
+
+test('la moto de la cabecera de una marca llena su sitio', async ({ page }) => {
+  for (const [width, height] of [
+    [390, 844],
+    [1024, 768],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto('./marcas/yamaha/');
+    // Las reglas de las tarjetas de las listas la dejaron una vez en 58 px.
+    const shot = page.locator('.scene .tile');
+    const box = await shot.boundingBox();
+    expect(box?.width).toBeGreaterThan(width * 0.4);
+    expect(box?.height).toBeGreaterThan(width * 0.25);
+  }
+});
+
+test('un tramo de la línea de tiempo lleva a su generación', async ({
+  page,
+}) => {
+  await page.goto('./marcas/yamaha/');
+  await page.locator('.sagas a').last().click();
+  await page.waitForURL('**/motos/yamaha-*/');
+});
+
+// Quien llega de un enlace antiguo a una ficha la encuentra sin volver a escribir su nombre.
+test('una ficha que no existe propone buscar esa moto', async ({ page }) => {
+  await page.goto('./motos/yamaha-mt-07-2099/');
+  const box = page.getByLabel('Buscar en el catálogo');
+  await expect(box).toHaveValue('yamaha mt 07');
+  await box.press('Enter');
+  await expect(page.locator('.found .card').first()).toContainText('MT-07');
 });
 
 // Cada pestaña se enseña con su propia regla de CSS, y sin ella quedaría vacía.
@@ -356,7 +570,7 @@ test('en una pantalla más ancha nunca caben menos motos', async ({ page }) => {
     // A partir de aquí, los filtros ocupan su propia columna.
     if (width === 1024) before = 0;
     const columns = await page
-      .locator('.best')
+      .locator('.explorer .cards')
       .evaluate(
         (list) => getComputedStyle(list).gridTemplateColumns.split(' ').length,
       );
@@ -371,7 +585,7 @@ test('en un portátil se ve una moto entera al abrir el catálogo', async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await page.goto('./catalogo/');
-  await expect(page.locator('.best .card').first()).toBeInViewport({
+  await expect(page.locator('.explorer .card').first()).toBeInViewport({
     ratio: 1,
   });
 });
@@ -424,3 +638,28 @@ test('la web anuncia su mapa y una imagen para compartir que existe', async ({
     '630',
   ]);
 });
+
+// Sobre el listado blanco, una cabecera azul parece de otra página.
+for (const path of [
+  '',
+  'motos/yamaha-mt-07-2014/',
+  'marcas/yamaha/',
+  'marcas/niu/',
+  'estadisticas/',
+])
+  test(`al bajar en «/${path}», la cabecera deja el color de la moto`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'En el móvil, la cabecera se va con la página.');
+    await page.goto(`./${path}`);
+    const color = () =>
+      page
+        .locator('.masthead')
+        .evaluate((head) => getComputedStyle(head).backgroundColor);
+    expect(await color()).not.toBe('rgb(255, 255, 255)');
+    await page.evaluate(() =>
+      scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+    );
+    await expect.poll(color).toBe('rgb(255, 255, 255)');
+  });

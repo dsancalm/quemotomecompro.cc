@@ -144,7 +144,14 @@ it('las recuerda en la página siguiente y no se rompe con datos ajenos', () => 
 it('descarta lo guardado que no son motos y lo que pasa de cuatro', () => {
   const saved = NAMES.map((name) => ({ id: name, name }));
   // Sin el nombre, un lector de pantalla leería «Quitar undefined».
-  const others = [null, {}, { id: 'R7' }];
+  // Y con otro formato fallaría la barra entera, y con ella el buscador de la cabecera.
+  const others = [
+    null,
+    {},
+    { id: 'R7' },
+    { id: 'R7', name: { es: 'R7' } },
+    { id: 'R7', name: 'R7', photo: 7 },
+  ];
   localStorage.setItem('garage', JSON.stringify([...others, ...saved]));
   dispatchEvent(new Event('storage'));
   expect(go().textContent).toBe('Comparar 4');
@@ -177,7 +184,7 @@ it('con el teclado, «Deshacer» recibe el foco y no se va mientras lo tenga', (
   vi.advanceTimersByTime(12_000);
   expect(undo()).not.toBeNull();
   undo()?.blur();
-  vi.advanceTimersByTime(5000);
+  vi.advanceTimersByTime(10_000);
   expect(undo()).toBeNull();
   vi.useRealTimers();
 });
@@ -191,7 +198,7 @@ it('con el ratón, el aviso se va y el foco vuelve a la página', () => {
     document.querySelector('.notice') as HTMLElement,
     'querySelector',
   ).mockReturnValueOnce(null);
-  vi.advanceTimersByTime(5000);
+  vi.advanceTimersByTime(10_000);
   expect(document.querySelector('.notice button')).toBeNull();
   expect(document.activeElement).toBe(document.querySelector('main'));
   vi.useRealTimers();
@@ -200,9 +207,9 @@ it('con el ratón, el aviso se va y el foco vuelve a la página', () => {
 it('un aviso repetido no se va con el tiempo del anterior', () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   for (const name of NAMES) button(name).click();
-  vi.advanceTimersByTime(4000);
+  vi.advanceTimersByTime(6000);
   button('Trident 660').click();
-  vi.advanceTimersByTime(4000);
+  vi.advanceTimersByTime(6000);
   expect(voice()).toContain('Quita una');
   vi.useRealTimers();
 });

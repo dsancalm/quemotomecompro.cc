@@ -9,6 +9,7 @@ import {
   select,
   writeFilters,
 } from '~/explore/filters';
+import { sortBy } from '~/explore/ranking';
 
 /** Valor por debajo del cual queda esa parte de los datos, de 0 a 1. */
 export function quantile(values: number[], share: number): number | undefined {
@@ -19,12 +20,24 @@ export function quantile(values: number[], share: number): number | undefined {
 const known = (bikes: IndexedBike[], key: RangeKey) =>
   bikes.flatMap((bike) => rangeOf(key).of(bike) ?? []);
 
+/** Récords que se enseñan, por orden de interés. */
+export const RECORDS: { key: RangeKey; title: string }[] = [
+  { key: 'potencia', title: 'La más potente' },
+  { key: 'velocidad', title: 'La más rápida' },
+  { key: 'peso', title: 'La más ligera' },
+  { key: 'consumo', title: 'La que menos gasta' },
+  { key: 'asiento', title: 'El asiento más bajo' },
+];
+
 /** Con menos motos, las cifras no son representativas. */
 const MIN_COUNT = 20;
 
 interface Point {
   year: number;
   value: number;
+  /** Una de cada diez motos queda por debajo, y otra de cada diez, por encima. */
+  low: number;
+  high: number;
   /** Motos con el dato entre las que se calcula. */
   count: number;
 }
@@ -41,50 +54,27 @@ export function medianByYear(bikes: IndexedBike[], key: RangeKey): Point[] {
     { length: to - from + 1 },
     (_, index) => from + index,
   )
-    .map((year) => {
+    .map((year): Point => {
       const values = known(
         big.filter(
           ({ yearFrom, yearTo }) => yearFrom <= year && yearTo >= year,
         ),
         key,
       );
-      return { year, value: quantile(values, 0.5), count: values.length };
+      return {
+        year,
+        value: quantile(values, 0.5) as number,
+        low: quantile(values, 0.1) as number,
+        high: quantile(values, 0.9) as number,
+        count: values.length,
+      };
     })
-    .filter((point): point is Point => point.count >= MIN_COUNT);
+    .filter(({ count }) => count >= MIN_COUNT);
   // En enero solo constan las primeras matriculaciones, que son de las motos más vendidas.
   const [previous, last] = points.slice(-2);
   return previous && last && last.count < previous.count / 2
     ? points.slice(0, -1)
     : points;
-}
-
-/** Tope del carnet A2, en CV. */
-const A2_POWER = 48;
-
-/**
- * Motos del A2, en porcentaje, y potencia central de las demás en dos años. Sirve para explicar que
- * la potencia de la moto del medio no suba. Si no han crecido las dos cifras, no se devuelve nada.
- */
-export function splitByA2(bikes: IndexedBike[], from: number, to: number) {
-  const all = medianByYear(bikes, 'potencia');
-  const strong = medianByYear(
-    bikes.filter((bike) => (rangeOf('potencia').of(bike) ?? 0) > A2_POWER),
-    'potencia',
-  );
-  const [before, now] = [from, to].map((year) => {
-    const others = strong.find((point) => point.year === year);
-    const count = all.find((point) => point.year === year)?.count;
-    return (
-      others &&
-      count && {
-        small: Math.round((1 - others.count / count) * 100),
-        others: others.value,
-      }
-    );
-  });
-  return before && now && now.small > before.small && now.others > before.others
-    ? { before, now }
-    : undefined;
 }
 
 export interface Spread {
@@ -94,9 +84,31 @@ export interface Spread {
   middle: number;
   high: number;
   count: number;
+  /** Dónde se juntan sus motos: `STEPS` alturas de 0 a 1, a lo largo de la escala. */
+  shape: number[];
   /** Filtros del catálogo que muestran esas mismas motos, ordenadas por el dato. */
   search: string;
 }
+
+export const STEPS = 96;
+
+/** Perfil de los valores a lo largo de una escala. El punto más alto de cada grupo mide 1. */
+export function shapeOf(values: number[], min: number, max: number): number[] {
+  const spread = (max - min) / 40;
+  const heights = Array.from({ length: STEPS }, (_, index) => {
+    const at = min + (index / (STEPS - 1)) * (max - min);
+    return values.reduce(
+      (sum, value) => sum + Math.exp(-0.5 * ((value - at) / spread) ** 2),
+      0,
+    );
+  });
+  const top = Math.max(...heights);
+  return heights.map((height) => height / top);
+}
+
+/** Tope de la escala de un dato: solo una de cada doscientas motos queda fuera. */
+export const topOf = (bikes: IndexedBike[], key: RangeKey) =>
+  quantile(known(bikes, key), 0.995) ?? 0;
 
 /**
  * Entre qué valores está el 80 % central de cada tipo de moto o de cada carnet, de menor a mayor.
@@ -108,6 +120,8 @@ export function spreadBy(
   filters: Filters = {},
 ): Spread[] {
   const { of, name } = choiceOf(group);
+  const { min } = rangeOf(key);
+  const max = topOf(select(bikes, filters).bikes, key);
   return [...Map.groupBy(select(bikes, filters).bikes, of)]
     .flatMap(([value, own]) => {
       const values = known(own, key);
@@ -119,6 +133,7 @@ export function spreadBy(
         middle: quantile(values, 0.5) as number,
         high: quantile(values, 0.9) as number,
         count: values.length,
+        shape: shapeOf(values, min, max),
         search: `?${writeFilters({ ...filters, [group]: [value] })}&orden=${key}`,
       };
     })
@@ -127,8 +142,6 @@ export function spreadBy(
 
 interface Cell {
   count: number;
-  /** Intensidad del color, de 0 a 5. */
-  level: number;
   /** Filtros del catálogo que muestran esas mismas motos. */
   search: string;
 }
@@ -149,7 +162,7 @@ export function crossCount(
         cuts[index] === undefined ? undefined : (cuts[index] as number) - 1,
       ],
     );
-  const cells = bandsOf(row).map((rowBand) =>
+  return bandsOf(row).map((rowBand) =>
     bandsOf(column).map((columnBand) => {
       const filters: Filters = {
         [row.key]: rowBand,
@@ -161,21 +174,63 @@ export function crossCount(
       };
     }),
   );
-  const highest = Math.max(...cells.flat().map(({ count }) => count));
-  return cells.map((line) =>
-    line.map((cell) => ({
-      ...cell,
-      level: Math.ceil(Math.sqrt(cell.count / highest) * 5),
-    })),
-  );
 }
 
-/** Marcas con más motos matriculadas en los registros. */
-export const topBrands = (bikes: IndexedBike[], length: number) =>
+/** Marcas por sus matriculaciones, con el modelo del que más se han matriculado. */
+export const topBrands = (bikes: IndexedBike[], length = Infinity) =>
   [...Map.groupBy(bikes, ({ brand }) => brand)]
-    .map(([brand, own]) => ({
-      brand,
-      total: own.reduce((sum, { registrations = 0 }) => sum + registrations, 0),
-    }))
+    .map(([brand, own]) => {
+      const models = [...Map.groupBy(own, ({ model }) => model)]
+        .map(([model, versions]) => ({ model, total: totalOf(versions) }))
+        .sort((a, b) => b.total - a.total);
+      return { brand, total: totalOf(own), model: models[0]?.model ?? '' };
+    })
     .sort((a, b) => b.total - a.total)
     .slice(0, length);
+
+/** Matriculaciones de todas ellas. */
+export const totalOf = (bikes: IndexedBike[]) =>
+  bikes.reduce((sum, { registrations = 0 }) => sum + registrations, 0);
+
+/** Dos motos con hasta esta diferencia de cilindrada se pueden comparar. */
+const SIMILAR = 0.2;
+
+/**
+ * La moto que tiene un récord, si el dato es de fiar. No lo es cuando a otra le falta ese dato y lo
+ * normal en las motos como ella sería superarlo: de muchas marcas solo consta la potencia de sus 125.
+ */
+export function recordOf(
+  bikes: IndexedBike[],
+  key: RangeKey,
+  everyBike: IndexedBike[],
+): IndexedBike | undefined {
+  const { of, isDescending } = rangeOf(key);
+  const [best] = sortBy(bikes, key);
+  const value = best && of(best);
+  if (!best || !value) return;
+  const isElectric = (bike: IndexedBike) => bike.fuel === 'electric';
+  const size = ({ specs }: IndexedBike) => specs.displacementCc;
+  const measured = everyBike.filter(of);
+  const usual = (bike: IndexedBike) => {
+    const cc = size(bike);
+    const isAlike = (other: IndexedBike) =>
+      !cc || Math.abs((size(other) ?? 0) / cc - 1) <= SIMILAR;
+    const isSameType = ({ category }: IndexedBike) =>
+      category === bike.category;
+    const peers = measured.filter(
+      (other) => isElectric(other) === isElectric(bike),
+    );
+    // Si no hay ninguna de su tipo y tamaño, se compara solo por tamaño y, si tampoco, por tipo.
+    const group = [
+      peers.filter((other) => isSameType(other) && isAlike(other)),
+      peers.filter(isAlike),
+      peers.filter(isSameType),
+    ].find(({ length }) => length);
+    return quantile(known(group ?? peers, key), 0.5) ?? 0;
+  };
+  const isDoubtful = bikes.some((bike) => {
+    if (of(bike)) return false;
+    return isDescending ? usual(bike) > value : usual(bike) < value;
+  });
+  return isDoubtful ? undefined : best;
+}

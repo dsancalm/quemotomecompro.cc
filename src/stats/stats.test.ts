@@ -5,7 +5,9 @@ import {
   crossCount,
   medianByYear,
   quantile,
-  splitByA2,
+  recordOf,
+  STEPS,
+  shapeOf,
   spreadBy,
   topBrands,
 } from './stats';
@@ -40,8 +42,8 @@ it('cada año cuenta las motos que estaban a la venta, sin las de 125', () => {
   }));
   // En 2022 solo queda una moto, y con ella no se puede hablar de «la moto de 2022».
   expect(medianByYear([...big, ...small], 'potencia')).toEqual([
-    { year: 2020, value: 68, count: 20 },
-    { year: 2021, value: 68, count: 20 },
+    { year: 2020, low: 68, value: 68, high: 68, count: 20 },
+    { year: 2021, low: 68, value: 68, high: 68, count: 20 },
   ]);
 });
 
@@ -58,22 +60,23 @@ it('un año recién empezado no cuenta hasta que tiene motos suficientes', () =>
   expect(lastYear(60)).toBe(2027);
 });
 
-// La moto del medio tiene la misma potencia en los dos años, y parecería que nada ha cambiado.
-it('distingue que haya más motos del A2 de que las demás no ganen potencia', () => {
-  const make = (year: number, small: number, kw: number) =>
-    bikes(100, (index) => ({
-      yearFrom: year,
-      yearTo: year,
-      specs: { displacementCc: 600, powerKw: index < small ? 35 : kw },
-    }));
-  const all = [...make(2010, 20, 60), ...make(2020, 40, 80)];
-  expect(splitByA2(all, 2010, 2020)).toEqual({
-    before: { small: 20, others: 82 },
-    now: { small: 40, others: 109 },
+// Con las cifras más altas y más bajas se ve que las motos se separan aunque la del medio no cambie.
+it('cada año da también las cifras que solo pasa una de cada diez', () => {
+  const all = bikes(100, (index) => ({
+    specs: { displacementCc: 600, weightKg: 100 + index },
+  }));
+  expect(medianByYear(all, 'peso')[0]).toMatchObject({
+    low: 110,
+    value: 150,
+    high: 190,
   });
-  // Si las demás no fueran más potentes, la frase sería falsa.
-  const flat = [...make(2010, 20, 60), ...make(2020, 40, 60)];
-  expect(splitByA2(flat, 2010, 2020)).toBeUndefined();
+});
+
+it('el perfil de un tipo es más alto donde se juntan sus motos', () => {
+  const shape = shapeOf([50, 50, 50, 90], 0, 100);
+  expect(shape).toHaveLength(STEPS);
+  expect(shape.indexOf(1) / (STEPS - 1)).toBeCloseTo(0.5, 1);
+  expect(shape[Math.round(0.9 * (STEPS - 1))]).toBeCloseTo(1 / 3, 1);
 });
 
 it('el reparto por tipo va del menos al más, sin los tipos con pocas motos', () => {
@@ -132,17 +135,38 @@ it('cada cruce abre tantas motos como dice, y ninguna se cuenta dos veces', () =
       select(all, readFilters(new URLSearchParams(search))).bikes,
     ).toHaveLength(count);
   expect(cells.reduce((sum, { count }) => sum + count, 0)).toBe(60);
-  expect(Math.max(...cells.map(({ level }) => level))).toBe(5);
 });
 
 it('ordena las marcas por sus matriculaciones, no por sus modelos', () => {
   const all = [
     ...bikes(5, () => ({ brand: 'Muchos modelos', registrations: 1 })),
-    ...bikes(1, () => ({ brand: 'Un éxito', registrations: 900 })),
+    ...bikes(2, (index) => ({
+      brand: 'Un éxito',
+      model: index ? 'El bueno' : 'El otro',
+      registrations: index ? 890 : 10,
+    })),
     ...bikes(1, () => ({ brand: 'Sin dato' })),
   ];
   expect(topBrands(all, 2)).toEqual([
-    { brand: 'Un éxito', total: 900 },
-    { brand: 'Muchos modelos', total: 5 },
+    { brand: 'Un éxito', total: 900, model: 'El bueno' },
+    { brand: 'Muchos modelos', total: 5, model: 'M0' },
   ]);
+});
+
+// De Beta solo constaba la potencia de una 125, y salía como «la más potente» junto a sus enduros de 450.
+it('no da un récord que podría tener otra moto de la que falta el dato', () => {
+  const make = (id: string, displacementCc: number, powerKw?: number) =>
+    ({
+      ...bikes(1, () => ({}))[0],
+      id,
+      category: 'enduro',
+      specs: { displacementCc, powerKw },
+    }) as IndexedBike;
+  const others = [make('ktm450', 450, 37), make('ktm50', 50, 3)];
+  const small = make('rr125', 125, 11);
+  const winner = (own: IndexedBike[]) =>
+    recordOf(own, 'potencia', [...own, ...others])?.id;
+  expect(winner([small, make('rr450', 449)])).toBeUndefined();
+  // A una de 50 cc también le falta, pero nunca le ganaría.
+  expect(winner([small, make('rr50', 50)])).toBe('rr125');
 });

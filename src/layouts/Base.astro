@@ -1,26 +1,32 @@
 ---
 import { Font } from 'astro:assets';
-import { ArrowRight, ChevronDown, House, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
+import { ChevronDown, LayoutGrid, ListOrdered, Menu, Scale, Search, Trash2, X } from 'lucide-react';
 import { MAX_COMPARED } from '~/bike/versus';
+import { formatNumber } from '~/catalog/specs';
+import Face from '~/components/Face.astro';
 import { catalogVersion } from '~/pages/indice.json';
-import { MAX_QUERY_LENGTH } from '~/search/answer';
+import { MAX_QUERY_LENGTH } from '~/search/text';
 import cover from '../../.github/assets/compartir.jpg';
 import './global.css';
 import './base.css';
+import './seek.css';
 import { travel } from './inlined';
-import { brands, groups, shortcuts, types } from './menu';
+import { brands, groups, shortcuts, topBrands, totals, types } from './menu';
+import Sheet from './Sheet.astro';
 
 interface Props {
   title: string;
   description: string;
   /** Ruta desde la raíz del sitio. */
   image?: string | undefined;
+  /** Color de la moto protagonista, que comparten la cabecera y el primer bloque de la página. */
+  tone?: string | undefined;
 }
 
-const BRANDS_SHOWN = 30;
+const BRANDS_SHOWN = 32;
 
 const base = import.meta.env.BASE_URL;
-const { title, description, image } = Astro.props;
+const { title, description, image, tone } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
 const section = Astro.url.pathname.slice(base.length).split('/')[0] ?? '';
 const currentIn = (path: string) => (section === path ? ('true' as const) : undefined);
@@ -60,7 +66,8 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
     <script is:inline set:html={travel} />
     <slot name="head" />
   </head>
-  <body>
+  {/* La portada tiene su propio buscador, y el de la cabecera solo sale a pantalla completa. */}
+  <body class:list={[tone && `toned tone-${tone}`, { front: !section }]}>
     <a href="#contenido" class="skip">Saltar al contenido</a>
     {/* Sombra común a todas las motos. Cada una la coloca bajo sus ruedas. */}
     <svg width="0" height="0" class="absolute" aria-hidden="true">
@@ -77,52 +84,60 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         <span>quemotomecompro</span>
       </a>
       <nav aria-label="Principal" class="main-nav">
-        <button type="button" popovertarget="menu-catalogo" aria-current={currentIn('catalogo')}>Catálogo <ChevronDown size={16} aria-hidden="true" /></button>
-        <div id="menu-catalogo" popover class="panel">
-          <div class="wrap">
-            <div class="wide">
-              <h2>Por tipo</h2>
-              <ul>
-                {types.map(({ type, name, count }) => (
-                  <li><a href={`${base}catalogo/?tipo=${type}`}>{name} <small>{count}</small></a></li>
+        <div class="item">
+          <a href={`${base}catalogo/`} aria-current={currentIn('catalogo')}>Catálogo</a>
+          <button type="button" popovertarget="menu-catalogo" aria-label="Menú de catálogo"><ChevronDown size={16} aria-hidden="true" /></button>
+          <div id="menu-catalogo" popover class="panel">
+            <div class="wrap">
+              <ul class="lineup">
+                {types.map(({ type, name, count, face }) => (
+                  <li><a href={`${base}catalogo/?tipo=${type}`}><Face {face} />{name}{'\u00a0'}<small>{formatNumber(count)}<span class="sr-only"> motos</span></small></a></li>
                 ))}
               </ul>
-            </div>
-            <div>
-              <h2>Directo a</h2>
-              <ul>
-                {shortcuts.map(({ path, text }) => <li><a href={`${base}catalogo/?${path}`}>{text}</a></li>)}
-              </ul>
-            </div>
-            <a href={`${base}catalogo/`} class="btn">Ver todo el catálogo <ArrowRight size={18} aria-hidden="true" /></a>
-          </div>
-        </div>
-        <button type="button" popovertarget="menu-listas" aria-current={currentIn('listas')}>Listas <ChevronDown size={16} aria-hidden="true" /></button>
-        <div id="menu-listas" popover class="panel">
-          <div class="wrap">
-            {groups.map(({ name, lists }) => (
-              <div>
-                <h2>{name}</h2>
+              <div class="direct">
+                <h2>Directo a</h2>
                 <ul>
-                  {lists.map(({ slug, title }) => <li><a href={`${base}listas/${slug}/`}>{title}</a></li>)}
+                  {shortcuts.map(({ path, text }) => <li><a href={`${base}catalogo/?${path}`}>{text}</a></li>)}
+                  <li><a href={`${base}catalogo/`} class="link">Las {formatNumber(totals.bikes)} motos</a></li>
                 </ul>
               </div>
-            ))}
-            <a href={`${base}listas/`} class="btn">Ver todas las listas <ArrowRight size={18} aria-hidden="true" /></a>
+            </div>
           </div>
         </div>
-        <button type="button" popovertarget="menu-marcas" aria-current={currentIn('marcas')}>Marcas <ChevronDown size={16} aria-hidden="true" /></button>
-        <div id="menu-marcas" popover class="panel">
-          <div class="wrap">
-            <div class="full">
-              <h2>Las que tienen más fichas</h2>
-              <ul>
-                {brands.slice(0, BRANDS_SHOWN).map(({ name, slug, count }) => (
-                  <li><a href={`${base}marcas/${slug}/`}>{name} <small>{count}</small></a></li>
+        <div class="item">
+          <a href={`${base}listas/`} aria-current={currentIn('listas')}>Listas</a>
+          <button type="button" popovertarget="menu-listas" aria-label="Menú de listas"><ChevronDown size={16} aria-hidden="true" /></button>
+          <div id="menu-listas" popover class="panel">
+            <div class="wrap">
+              {groups.map(({ name, lists, face }) => (
+                <div>
+                  <Face {face} />
+                  <h2>{name}</h2>
+                  <ul>
+                    {lists.map(({ slug, title }) => <li><a href={`${base}listas/${slug}/`}>{title}</a></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="item">
+          <a href={`${base}marcas/`} aria-current={currentIn('marcas')}>Marcas</a>
+          <button type="button" popovertarget="menu-marcas" aria-label="Menú de marcas"><ChevronDown size={16} aria-hidden="true" /></button>
+          <div id="menu-marcas" popover class="panel">
+            <div class="wrap">
+              <ul class="lineup">
+                {topBrands.map(({ name, slug, count, face }) => (
+                  <li><a href={`${base}marcas/${slug}/`}><Face {face} />{name}{'\u00a0'}<small>{formatNumber(count)}<span class="sr-only"> motos</span></small></a></li>
                 ))}
               </ul>
+              <ul class="more">
+                {brands.slice(topBrands.length, BRANDS_SHOWN - 1).map(({ name, slug, count }) => (
+                  <li><a href={`${base}marcas/${slug}/`}>{name}{'\u00a0'}<small>{count}<span class="sr-only"> motos</span></small></a></li>
+                ))}
+                <li><a href={`${base}marcas/`} class="link">Las {brands.length} marcas</a></li>
+              </ul>
             </div>
-            <a href={`${base}marcas/`} class="btn">Ver las {brands.length} marcas <ArrowRight size={18} aria-hidden="true" /></a>
           </div>
         </div>
         <a href={`${base}comparar/`} aria-current={currentIn('comparar')}>Comparar <b class="count" data-parked-count aria-hidden="true"></b></a>
@@ -130,12 +145,13 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
       </nav>
       <button type="button" popovertarget="buscador" class="seek-button" aria-label="Buscar"><Search size={22} aria-hidden="true" /></button>
       <search id="buscador" popover class="seek">
-        <form action={`${base}catalogo/`}>
-          <label for="buscar" class="sr-only">Describe la moto que buscas</label>
+        <form action={`${base}catalogo/`} data-seek>
           <Search size={18} aria-hidden="true" />
-          <input id="buscar" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" placeholder="Naked que gaste poco">
-          <button type="submit" aria-label="Buscar"><ArrowRight size={18} aria-hidden="true" /></button>
+          <label for="buscar" class="sr-only">Escribe una moto o describe la que buscas</label>
+          <input id="buscar" name="q" type="search" required maxlength={MAX_QUERY_LENGTH} enterkeyhint="search" autocomplete="off" aria-keyshortcuts="/" placeholder="MT-07 o naked para A2">
+          <kbd aria-hidden="true">/</kbd>
         </form>
+        <button type="button" popovertarget="buscador" popovertargetaction="hide" aria-label="Cerrar el buscador"><X size={22} aria-hidden="true" /></button>
       </search>
     </header>
 
@@ -143,63 +159,125 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
       <slot />
     </main>
 
-    <footer class="foot on-night" id="pie">
+    <footer class:list={['foot on-night', { 'foot-line': section }]} id="pie">
       <div class="wrap">
-        <p>Web hecha por @dsancalm para quien va en moto, sin anuncios ni ánimo de lucro. Ninguna marca paga por salir antes.</p>
-        <ul>
-          <li><a href={`${base}catalogo/`} class="link">Catálogo</a></li>
-          <li><a href={`${base}listas/`} class="link">Listas</a></li>
-          <li><a href={`${base}marcas/`} class="link">Marcas</a></li>
-          <li><a href={`${base}comparar/`} class="link">Comparar</a></li>
-          <li><a href={`${base}estadisticas/`} class="link">Estadísticas</a></li>
-          <li><a href={`${base}#datos`} class="link">De dónde salen los datos</a></li>
-          <li><a href={`${base}avisos.txt`} class="link">Licencias de terceros</a></li>
-        </ul>
+        {section ? (
+          <p>{formatNumber(totals.bikes)} motos vendidas desde 1990, con datos de registros públicos y Wikipedia. Web de @dsancalm, sin anuncios. Ninguna marca paga por salir antes.</p>
+        ) : <Sheet />}
+        <nav aria-label="Pie">
+          <ul>
+            <li><a href={`${base}catalogo/`} class="link">Catálogo</a></li>
+            <li><a href={`${base}listas/`} class="link">Listas</a></li>
+            <li><a href={`${base}marcas/`} class="link">Marcas</a></li>
+            <li><a href={`${base}comparar/`} class="link">Comparar</a></li>
+            <li><a href={`${base}estadisticas/`} class="link">Estadísticas</a></li>
+            {section && <li><a href={`${base}#datos`} class="link">De dónde salen los datos</a></li>}
+            <li><a href={`${base}avisos.txt`} class="link">Licencias de terceros</a></li>
+          </ul>
+        </nav>
       </div>
     </footer>
 
-    <aside class="tray on-night" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
+    <aside class="tray" aria-label="Motos para comparar" data-base={base} data-catalog={`${base}indice.json?v=${catalogVersion}`}>
       <ol>{Array.from({ length: MAX_COMPARED }, () => <li />)}</ol>
       <a href={`${base}comparar/`} class="btn">Comparar</a>
-      <button type="button" data-empty><Trash2 size={20} className="sm:hidden" aria-hidden="true" /><span class="max-sm:sr-only">Vaciar</span></button>
+      <button type="button" data-empty><Trash2 size={20} className="lg:hidden" aria-hidden="true" /><span class="max-lg:sr-only">Vaciar</span></button>
     </aside>
     {/* El aviso está fuera de la barra. Si se ocultara con ella, no anunciaría la primera moto ni la última. */}
     <p role="status" class="notice"></p>
 
     <nav class="dock" aria-label="Accesos">
-      <a href={base} aria-current={currentIn('')}><House size={22} aria-hidden="true" />Inicio</a>
-      <a href={`${base}catalogo/`} aria-current={currentIn('catalogo')}><LayoutGrid size={22} aria-hidden="true" />Catálogo</a>
-      <a href={`${base}listas/`} aria-current={currentIn('listas')}><ListOrdered size={22} aria-hidden="true" />Listas</a>
-      <a href={`${base}comparar/`} aria-current={currentIn('comparar')}><Scale size={22} aria-hidden="true" /><b class="count" data-parked-count aria-hidden="true"></b>Comparar</a>
-      <button type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" />Menú</button>
+      <a href={`${base}catalogo/`} aria-current={currentIn('catalogo')}><LayoutGrid size={22} aria-hidden="true" /><span>Catálogo</span></a>
+      <a href={`${base}listas/`} aria-current={currentIn('listas')}><ListOrdered size={22} aria-hidden="true" /><span>Listas</span></a>
+      <button type="button" popovertarget="buscador"><Search size={22} aria-hidden="true" /><span>Buscar</span></button>
+      <a href={`${base}comparar/`} aria-current={currentIn('comparar')}><Scale size={22} aria-hidden="true" /><b class="count" data-parked-count aria-hidden="true"></b><span>Comparar</span></a>
+      <button type="button" popovertarget="menu"><Menu size={22} aria-hidden="true" /><span>Menú</span></button>
       <div id="menu" popover class="drawer">
         <button type="button" popovertarget="menu" popovertargetaction="hide" autofocus aria-label="Cerrar el menú"><X size={22} aria-hidden="true" /></button>
         <ul class="main">
-          <li><a href={`${base}marcas/`}>Marcas <small>{brands.length}</small></a></li>
+          <li><a href={base}>Inicio</a></li>
+          <li><a href={`${base}marcas/`}>Marcas{'\u00a0'}<small>{brands.length}</small></a></li>
           <li><a href={`${base}estadisticas/`}>Estadísticas</a></li>
           <li><a href={`${base}#datos`}>De dónde salen los datos</a></li>
         </ul>
         <h2>Por tipo</h2>
-        <ul class="pairs">
-          {types.map(({ type, name, count }) => (
-            <li><a href={`${base}catalogo/?tipo=${type}`}>{name} <small>{count}</small></a></li>
+        <ul class="lineup">
+          {types.map(({ type, name, count, face }) => (
+            <li><a href={`${base}catalogo/?tipo=${type}`}><Face {face} />{name}{'\u00a0'}<small>{formatNumber(count)}<span class="sr-only"> motos</span></small></a></li>
           ))}
         </ul>
         <h2>Directo a</h2>
-        <ul>
+        <ul class="direct">
           {shortcuts.map(({ path, text }) => <li><a href={`${base}catalogo/?${path}`}>{text}</a></li>)}
         </ul>
       </div>
     </nav>
     <script>
+      import { remember } from '~/find/seen';
       import { openGarage } from '~/garage';
+      import { openPanels } from './panels';
+
+      // La barra del navegador del móvil continúa el color de la cabecera.
+      const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      const tint = () => {
+        if (bar && document.body.matches('.toned')) bar.content = getComputedStyle(document.body).getPropertyValue('--stage');
+      };
+      tint();
+      addEventListener('tone', tint);
+
+      // Al dejar atrás el color de la moto, la cabecera pasa a ser blanca.
+      const head = document.querySelector<HTMLElement>('.masthead');
+      const stage = document.querySelector('.toned main :is(.stage, .hero, .lead, header.cover)');
+      if (head && stage)
+        new IntersectionObserver(
+          ([entry]) => head.toggleAttribute('data-past', !entry?.isIntersecting),
+          { rootMargin: `-${head.offsetHeight}px 0px 0px` },
+        ).observe(stage);
 
       const tray = document.querySelector<HTMLElement>('.tray');
       if (tray) openGarage(tray);
+      const nav = document.querySelector<HTMLElement>('.main-nav');
+      if (nav) openPanels(nav);
+      remember(location.pathname);
 
       // La búsqueda de la dirección queda escrita en el buscador, para poder retocarla.
+      const seek = document.querySelector<HTMLElement>('#buscador');
       const field = document.querySelector<HTMLInputElement>('#buscar');
       if (field) field.defaultValue = new URLSearchParams(location.search).get('q') ?? '';
+      // Al abrirse el buscador recibe el foco. En el HTML, lo recibiría al cargar la página.
+      if (field) field.autofocus = true;
+
+      // Las sugerencias y el catálogo se piden cuando se va a usar el buscador. Si no llegan, el
+      // formulario busca igual.
+      const { base = '/', catalog: catalogUrl = '' } = tray?.dataset ?? {};
+      const suggestIn = (input: HTMLInputElement | null) =>
+        input &&
+        import('~/find/seek').then(({ attach }) => attach(input, { base, catalogUrl }), () => {});
+      const SEEK = '[data-seek] input';
+      document.addEventListener('pointerover', ({ target }) => {
+        const near = (target as Element).closest('[data-seek], [popovertarget="buscador"]');
+        if (near) suggestIn(near.querySelector('input') ?? field);
+      });
+      document.addEventListener('focusin', ({ target }) => {
+        if ((target as Element).matches(SEEK)) suggestIn(target as HTMLInputElement);
+      });
+      // En el móvil, el campo de la página abre el buscador a pantalla completa.
+      document.addEventListener('click', ({ target }) => {
+        const input = (target as Element).closest<HTMLInputElement>(SEEK);
+        if (!input || !field || !seek || seek.contains(input) || !matchMedia('(max-width: 47.99rem)').matches) return;
+        field.value = input.value;
+        // Al cerrar, el foco no vuelve al campo, que abriría otra vez el teclado.
+        input.blur();
+        seek.showPopover();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+        if ((event.target as Element).closest('input, textarea, select, [contenteditable]')) return;
+        const shown = [...document.querySelectorAll<HTMLInputElement>(SEEK)].find((input) => input.checkVisibility());
+        event.preventDefault();
+        if (shown) shown.focus({ preventScroll: true });
+        else seek?.showPopover();
+      });
 
       // La «i» de una foto se cierra al pulsar fuera o con Escape, como un menú.
       const closeCredits = (except?: Element | null) => {
@@ -216,21 +294,29 @@ const currentIn = (path: string) => (section === path ? ('true' as const) : unde
         closeCredits();
       });
       // Un enlace a otra parte de la misma página no cierra el menú por sí solo.
-      for (const menu of document.querySelectorAll<HTMLElement>('[popover]'))
+      for (const menu of document.querySelectorAll<HTMLElement>('[popover]')) {
         menu.addEventListener('click', ({ target }) => {
           if ((target as Element).closest('a')) menu.hidePopover();
         });
+        menu.addEventListener('toggle', () => {
+          const open = document.querySelector('[popover]:popover-open');
+          if (open) document.body.dataset.menu = open.id;
+          else delete document.body.dataset.menu;
+        });
+      }
       // Al salir con el tabulador, el menú abierto taparía el foco. El botón que lo abre ya lo cierra.
       // Con el ratón lo cierra el navegador al soltar. Hacerlo antes enseñaría la página entre dos menús.
       document.addEventListener('focusin', ({ target }) => {
-        const menu = document.querySelector<HTMLElement>(':is(.panel, .drawer):popover-open');
+        const menu = document.querySelector<HTMLElement>(':is(.panel, .drawer, .seek):popover-open');
         const to = target as HTMLButtonElement;
         if (menu && !menu.contains(to) && to.popoverTargetElement !== menu && to.matches(':focus-visible')) menu.hidePopover();
         // El navegador no desplaza una fila si lo que recibe el foco ya asoma por el borde.
         if (to.matches(':is(.versions, .chips, .listing) :focus-visible')) to.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       });
-      document.querySelector('#buscador')?.addEventListener('toggle', (event) => {
-        if ((event as ToggleEvent).newState === 'open') field?.focus();
+      seek?.addEventListener('toggle', ({ newState }) => {
+        if (newState !== 'open') return;
+        // Lo escrito queda elegido, y se cambia por otra búsqueda sin borrarlo.
+        field?.select();
       });
     </script>
   </body>

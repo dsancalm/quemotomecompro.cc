@@ -119,10 +119,11 @@ export type Specs = Bike['specs'];
 export type Photo = NonNullable<Bike['photo']>;
 
 /**
- * Color de la carrocería y del fondo que se le asigna. `steel` corresponde a las motos blancas y
- * plateadas y `grey`, a las negras y grises.
+ * Color del fondo de la moto, que es el matiz de su carrocería en grados de OKLCH, de 15 en 15. Si
+ * casi no tiene pintura de color, `steel` corresponde a las blancas y plateadas y `grey`, a las
+ * negras y grises.
  */
-type Tone = 'red' | 'orange' | 'yellow' | 'green' | 'blue' | 'steel' | 'grey';
+type Tone = number | 'steel' | 'grey';
 
 /**
  * Foto sin fondo, con su ancho, su alto, los dos puntos (x, y) donde apoyan las ruedas y su color.
@@ -142,6 +143,10 @@ export type IndexedBike = Omit<Bike, 'sources' | 'photo'> & {
   photo?: Omit<Photo, 'sourceUrl'> & {
     /** La foto puede ser de otra generación o versión. */
     isShared?: true;
+    /** Se sabe que la foto es de otra versión o de otra generación. */
+    of?: 'version' | 'generation';
+    /** Ancho de la copia de `public/photos/grande/`, si la hay. */
+    large?: number;
     cutout?: Cutout;
   };
 };

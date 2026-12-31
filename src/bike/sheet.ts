@@ -1,6 +1,7 @@
 import type { Bike, Specs } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
+  capitalize,
   FUEL_NAMES,
   formatNumber,
   formatSpec,
@@ -67,7 +68,7 @@ export function describeBike(bike: Bike) {
   const count =
     registrations &&
     `, con ${formatNumber(registrations)} ${registrations === 1 ? 'unidad matriculada' : 'unidades matriculadas'} en ${countriesOf(bike)}`;
-  return `${kind.charAt(0).toUpperCase()}${kind.slice(1)}${count || ''}.`;
+  return `${capitalize(kind)}${count || ''}.`;
 }
 
 /**

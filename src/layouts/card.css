@@ -1,34 +1,15 @@
 /*
- * La moto se ve siempre entera, apoyada en la parte inferior y sobre un gris con un poco del color
- * de su carrocería. Al pasar el ratón, el fondo pasa a ser de ese color.
+ * La moto se ve siempre entera y apoyada en la parte inferior, sobre un tono claro de su carrocería.
+ * En una lista, el color entero aparece en la que se mira. Donde solo hay una moto, está siempre.
  */
 @layer components {
-  .tone-red {
-    --tone: #ef6a5b;
-  }
-  .tone-orange {
-    --tone: #f8a24f;
-  }
-  .tone-yellow {
-    --tone: #f2cd3d;
-  }
-  .tone-green {
-    --tone: #8ccc6e;
-  }
-  .tone-blue {
-    --tone: #7bb0ea;
-  }
-  /* Una moto blanca sobre gris muy claro no se vería. */
-  .tone-steel {
-    --tone: #9fb0bc;
-    --plate: #d9dfe4;
-  }
-  .tone-grey {
-    --tone: #c3c9cf;
-  }
-  .tone-photo,
-  .tone-drawing {
-    --tone: #e1e4e7;
+  /* Tan claro como la placa neutra, para que veinte juntas no compitan entre ellas. */
+  .tile {
+    background: color-mix(in oklab, var(--stage) 26%, white);
+
+    &:where(.tone-grey, .tone-steel, .tone-photo, .tone-drawing) {
+      background: var(--color-plate);
+    }
   }
 
   .tile {
@@ -36,20 +17,27 @@
     display: block;
     aspect-ratio: 4 / 3;
     overflow: hidden;
-    background: var(--plate, color-mix(in oklab, var(--tone) 14%, #f1f3f5));
-    transition: scale 0.35s var(--ease-spring);
+    transition: scale var(--fast) var(--ease-out);
 
+    /* El color sale de las ruedas al llegar, y se funde entero al salir. */
     &::before {
       position: absolute;
       inset: 0;
-      background: var(--tone);
+      background: var(--stage);
       clip-path: circle(0 at 50% 92%);
       opacity: 0;
-      /* Al salir, el color se funde entero en lugar de encogerse debajo de la moto. */
       transition:
-        opacity 0.2s,
-        clip-path 0s 0.2s;
+        opacity var(--fast),
+        clip-path 0s var(--fast);
       content: "";
+    }
+
+    .painted & {
+      background: var(--stage);
+
+      &::before {
+        content: none;
+      }
     }
   }
 
@@ -61,6 +49,12 @@
     container-type: size;
     pointer-events: none;
 
+    /* La sombra mide lo mismo que la moto. */
+    .fit {
+      position: relative;
+      display: grid;
+    }
+
     .shadow-cast {
       position: absolute;
       inset: 0;
@@ -70,24 +64,26 @@
       stroke: none;
     }
 
+    /* Nunca se amplía más allá de los píxeles que tiene, porque se vería borrosa. */
     img {
       position: relative;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: 50% 100%;
+      width: auto;
+      max-width: 100cqw;
+      height: auto;
+      max-height: 100cqh;
     }
 
-    /* La caja mide lo mismo que la moto, y así viaja a la ficha sin deformarse. */
+    /* Con esta medida la foto ocupa su sitio antes de llegar, y viaja a la ficha sin deformarse. */
     @supports (width: attr(width type(<number>))) {
       img[width] {
         width: min(
           100cqw,
           100cqh *
           attr(width type(<number>)) /
-          attr(height type(<number>))
+          attr(height type(<number>)),
+          attr(width type(<number>)) *
+          1px
         );
-        height: auto;
       }
     }
 
@@ -95,8 +91,8 @@
       inset: var(--row, 0) 0 0;
 
       img {
-        width: 100%;
-        height: 100%;
+        width: 100cqw;
+        height: 100cqh;
         object-fit: cover;
         object-position: 50% 60%;
       }
@@ -106,22 +102,46 @@
       inset: max(20%, var(--row, 0px)) 18% 12%;
 
       img {
+        width: 100cqw;
+        height: 100cqh;
         opacity: 0.4;
       }
     }
 
     /* Una sombra sin moto parece una mancha, por lo que se espera a que llegue la foto. */
     @media (scripting: enabled) {
-      &:not([data-loaded]) > .shadow-cast {
+      &:not([data-loaded]) .shadow-cast {
         visibility: hidden;
       }
+    }
+  }
+
+  /*
+   * Motos a la misma escala y apoyadas en la misma línea. Las clases de cada una las da `atScale`, en
+   * `bike/scale.ts`, y todas las cajas de la fila tienen que medir lo mismo.
+   */
+  .at-scale {
+    container-type: size;
+
+    .shot {
+      --span: min(100cqw, 128cqh);
+
+      inset: 0 auto 0 50%;
+      width: calc(var(--span) * var(--wide) / 100);
+      translate: -50% calc(var(--span) * var(--wide) / 100 * var(--drop) / 200);
+    }
+
+    /* Aquí manda la escala. Con una foto pequeña, la moto parecería más corta de lo que es. */
+    .shot img[width] {
+      width: 100cqw;
+      max-height: none;
     }
   }
 
   .cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem 1rem;
+    gap: 2.5rem 1.25rem;
 
     @media (max-width: 40rem) {
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
@@ -129,24 +149,26 @@
     }
   }
 
-  /* Son ocho marcas, y así llenan todas las filas. */
-  .faces {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    @media (min-width: 48rem) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
+  /*
+   * Bajo la moto van su nombre, con la cifra que manda al lado, y una sola línea con los años y las
+   * demás cifras. La unidad ya dice de qué dato es cada una.
+   */
   .card {
     position: relative;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    column-gap: 0.75rem;
     container-type: inline-size;
     min-width: 0;
 
+    > :is(.tile, h3, .reasons, .misses) {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
     /* La moto empieza por debajo de la fila del número y del botón. */
-    &:has(> .compare) {
+    &.has-compare {
       --row: 2.75rem;
     }
 
@@ -156,7 +178,13 @@
     }
 
     &:has(h3 a:active) .tile {
-      scale: 0.98;
+      scale: var(--press);
+    }
+
+    &:has(h3 a:is(:active, :focus-visible)) .tile::before {
+      clip-path: circle(125% at 50% 92%);
+      opacity: 1;
+      transition: clip-path var(--base) var(--ease-out);
     }
 
     @media (hover: hover) {
@@ -164,45 +192,47 @@
         .tile::before {
           clip-path: circle(125% at 50% 92%);
           opacity: 1;
-          transition: clip-path 0.45s var(--ease-out);
+          transition: clip-path var(--base) var(--ease-out);
         }
 
         h3 a {
-          color: var(--color-primary);
+          text-decoration-color: currentColor;
         }
       }
     }
 
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      &:has(h3 a:hover) :is(.shot img, .shadow-cast) {
-        scale: 1.05;
+      &:has(h3 a:hover) .fit {
+        scale: 1.04;
       }
     }
 
-    .shot img,
-    .shadow-cast {
+    .fit {
       transform-origin: 50% 100%;
-      transition: scale 0.55s var(--ease-out);
+      transition: scale var(--base) var(--ease-out);
     }
 
     h3 {
       margin-top: 0.75rem;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+      font-size: var(--text-name);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
       overflow-wrap: anywhere;
 
       span {
         display: block;
-        color: var(--color-muted-foreground);
-        font-size: 0.875rem;
+        margin-bottom: 0.125rem;
+        font-size: var(--text-small);
         font-weight: 400;
+        font-stretch: 100%;
         letter-spacing: 0;
       }
 
       a {
-        transition: color 0.2s;
+        text-decoration: underline 2px transparent;
+        text-underline-offset: 0.18em;
+        transition: text-decoration-color var(--fast);
       }
 
       /* Toda la foto funciona como enlace. */
@@ -215,33 +245,45 @@
 
       a:focus-visible {
         outline: none;
+        box-shadow: none;
 
         &::after {
           outline: 3px solid var(--color-ring);
           outline-offset: 2px;
+          box-shadow: var(--halo);
         }
       }
     }
 
-    .years {
-      margin-top: 0.125rem;
+    .years,
+    .reach,
+    .origin {
+      margin-top: 0.375rem;
       color: var(--color-muted-foreground);
-      font-size: 0.875rem;
+      font-size: var(--text-small);
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+
+    :is(.reach, .origin) {
+      flex-basis: 100%;
+      margin-top: 0.125rem;
+      white-space: normal;
+    }
+
+    .reach {
+      color: inherit;
     }
 
     .place {
       position: absolute;
-      top: 0;
-      left: 0;
-      display: grid;
-      place-items: center;
-      min-width: 2.25rem;
-      height: 2.25rem;
-      padding-inline: 0.5rem;
-      background: var(--color-foreground);
-      color: var(--color-background);
-      font-size: 0.9375rem;
-      font-weight: 700;
+      top: 0.75rem;
+      left: 0.875rem;
+      font-size: var(--text-subhead);
+      font-weight: 600;
+      font-stretch: 110%;
+      line-height: 1;
+      letter-spacing: -0.03em;
       pointer-events: none;
     }
 
@@ -251,7 +293,7 @@
       right: 0;
     }
 
-    /* El botón se apoya en la esquina inferior de la foto, que mide 4:3. */
+    /* El botón se apoya en la esquina inferior de la foto. */
     > .credit {
       position: absolute;
       inset: 0 0 auto;
@@ -261,8 +303,8 @@
 
     .reasons,
     .misses {
-      margin-top: 0.5rem;
-      font-size: 0.875rem;
+      margin-top: 0.375rem;
+      font-size: var(--text-small);
       line-height: 1.4;
     }
 
@@ -272,35 +314,167 @@
   }
 
   .figures {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 0.75rem;
-    margin-top: 0.625rem;
-
-    > div {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 0 0.25rem;
-      padding-block: 0.3125rem;
-      border-top: 1px solid var(--color-border);
-    }
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    margin-top: 0.375rem;
+    font-size: var(--text-small);
+    line-height: 1.4;
 
     dt {
-      color: var(--color-muted-foreground);
-      font-size: 0.8125rem;
+      @apply sr-only;
     }
 
     dd {
-      font-size: 0.9375rem;
-      font-weight: 700;
       white-space: nowrap;
     }
 
     small {
-      font-size: 0.8125rem;
-      font-weight: 400;
+      font-size: var(--text-note);
+    }
+  }
+
+  /*
+   * La foto que conserva su fondo se ve en gris y fundida con la placa, para que la fila no parezca un
+   * collage. Recupera el color al mirarla.
+   */
+  .card > .tone-photo {
+    isolation: isolate;
+
+    .shot {
+      inset: 0;
+      mix-blend-mode: multiply;
+      mask-image: linear-gradient(transparent, #000 42%);
+    }
+
+    img {
+      filter: grayscale(1) contrast(0.85) brightness(1.25);
+      transition: filter var(--base) var(--ease-out);
+    }
+  }
+
+  .card:has(h3 a:is(:active, :focus-visible)) > .tone-photo img {
+    filter: none;
+  }
+
+  img.raw {
+    filter: grayscale(1) contrast(0.85) brightness(1.25);
+  }
+
+  @media (hover: hover) {
+    .card:has(h3 a:hover) > .tone-photo img {
+      filter: none;
+    }
+  }
+
+  @container (min-width: 16.01rem) {
+    /* La cifra va a la altura del nombre, y las tarjetas de una fila la tienen en la misma línea. */
+    .card > .figures > :first-child {
+      position: absolute;
+      top: calc(var(--tall, 75cqi) + 0.8125rem);
+      right: 0;
+
+      dd {
+        font-size: var(--text-figure);
+        font-weight: 600;
+        font-stretch: 105%;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      small {
+        font-size: var(--text-small);
+        font-weight: 400;
+        font-stretch: 100%;
+        letter-spacing: 0;
+      }
+
+      /* Al lado del número, una unidad tan larga taparía el nombre. */
+      .under {
+        display: block;
+        font-size: var(--text-note);
+        text-align: right;
+      }
+    }
+
+    .card.has-figures > h3 {
+      padding-right: 6.5rem;
+    }
+
+    .card.is-plate {
+      > .tile,
+      > h3 a::after {
+        height: calc(var(--tall, 75cqi) + 3.5rem);
+      }
+
+      > .figures > :first-child {
+        right: 0.875rem;
+        pointer-events: none;
+      }
+    }
+  }
+
+  /*
+   * Sin foto no se finge una moto. La placa baja hasta la línea de los años y el nombre la llena, con la
+   * cifra en la misma línea que en las demás tarjetas. Al mirarla pasa a tinta, porque su color no se
+   * conoce.
+   */
+  .card.is-plate {
+    > .tile,
+    > h3 a::after {
+      aspect-ratio: auto;
+    }
+
+    > .tile .shot {
+      display: none;
+    }
+
+    > .tile::before {
+      background: var(--color-foreground);
+    }
+
+    > :is(.place, .compare, h3, .figures > :first-child) {
+      transition: color var(--fast);
+    }
+
+    > h3 {
+      position: absolute;
+      inset: 3.25rem 0.875rem auto;
+      margin: 0;
+      padding: 0;
+      font-size: calc(var(--name) * var(--shrink, 1) * 1cqi);
+      font-stretch: 110%;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      overflow-wrap: normal;
+      pointer-events: none;
+
+      span {
+        margin-bottom: 0.5rem;
+        line-height: 1.15;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      a::after {
+        inset: -3.25rem -0.875rem auto;
+        pointer-events: auto;
+      }
+    }
+  }
+
+  @media (hover: hover) {
+    .card.is-plate:has(h3 a:hover)
+      > :is(.place, .compare:not([data-added], :hover), h3) {
+      color: var(--color-background);
+    }
+
+    @container (min-width: 16.01rem) {
+      .card.is-plate:has(h3 a:hover) > .figures > :first-child {
+        color: var(--color-background);
+      }
     }
   }
 
@@ -315,7 +489,7 @@
       place-items: end;
       width: 2.75rem;
       height: 2.75rem;
-      padding: 0.25rem;
+      padding: 0.5rem;
       list-style: none;
       cursor: pointer;
       pointer-events: auto;
@@ -327,37 +501,35 @@
       &::before {
         display: grid;
         place-items: center;
-        width: 1.375rem;
-        height: 1.375rem;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 1px solid;
         border-radius: 50%;
-        background: rgb(255 255 255 / 0.85);
         color: var(--color-foreground);
-        font-size: 0.8125rem;
-        font-weight: 700;
+        font-size: 0.75rem;
+        font-weight: 600;
         line-height: 1;
         transition:
-          background-color 0.2s,
-          color 0.2s,
-          scale 0.3s var(--ease-spring);
+          background-color var(--fast),
+          color var(--fast);
         content: "i";
-      }
-
-      /* Sobre una foto oscura, el azul del foco no se distinguiría sin el blanco. */
-      &:focus-visible {
-        box-shadow: 0 0 0 2px var(--color-background);
       }
 
       @media (hover: hover) {
         &:hover::before {
           background: var(--color-foreground);
           color: var(--color-background);
-          scale: 1.15;
         }
       }
 
       &:active::before {
-        scale: 0.85;
+        scale: var(--press);
       }
+    }
+
+    /* La foto que conserva su fondo puede ser oscura en esa esquina. */
+    :where(.tone-photo) ~ & summary::before {
+      background: var(--color-background);
     }
 
     &[open] summary::before {
@@ -374,14 +546,13 @@
       padding: 0.625rem 0.75rem;
       background: var(--color-foreground);
       color: var(--color-background);
-      font-size: 0.8125rem;
+      font-size: var(--text-note);
       line-height: 1.4;
       overflow-wrap: anywhere;
       pointer-events: auto;
-      --color-ring: #8fb4ff;
 
       @media (prefers-reduced-motion: no-preference) {
-        animation: rise 0.25s var(--ease-out);
+        animation: rise var(--base) var(--ease-out);
       }
     }
 
@@ -396,11 +567,53 @@
    * debajo de ellos sin encoger, y la «i» sale de la foto y se pone a la derecha de la primera línea.
    */
   @container (max-width: 16rem) {
-    .card:has(> .compare) {
-      .tile,
-      h3 a::after,
+    .card.has-compare {
+      > .tile,
+      > h3 a::after,
       > .credit {
         aspect-ratio: 10 / 9;
+      }
+    }
+
+    .card.is-plate {
+      > .tile,
+      > h3 a::after {
+        /* Con alto y proporción a la vez, el ancho saldría de ellos y no de la tarjeta. */
+        aspect-ratio: auto;
+        height: calc(90cqi + 3.125rem);
+      }
+
+      > h3 {
+        inset: 2.875rem 0.625rem auto;
+
+        a::after {
+          inset: -2.875rem -0.625rem auto;
+        }
+      }
+    }
+
+    .card.is-plate > .figures > :first-child {
+      position: absolute;
+      top: calc(90cqi + 0.75rem);
+      right: 0.625rem;
+      pointer-events: none;
+
+      dd {
+        font-size: var(--text-subhead);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+
+      small {
+        letter-spacing: 0;
+      }
+
+      /* «50.283 matriculadas» no cabe en una línea. */
+      .under {
+        position: absolute;
+        right: 0;
+        bottom: calc(100% + 0.125rem);
       }
     }
 
@@ -411,10 +624,6 @@
         width: 2.25rem;
         height: 2.5rem;
         padding: 0;
-
-        &::before {
-          border: 1px solid var(--color-input);
-        }
       }
 
       p {
@@ -422,11 +631,58 @@
       }
     }
 
-    .card .figures {
-      grid-template-columns: 1fr;
+    /* Solo se ve la primera línea. Con las unidades largas, la tercera cifra no cabe en ella. */
+    .card > .figures {
+      column-gap: 0.5rem;
+      order: 1;
+      max-height: 1.4em;
+      overflow: clip;
+
+      /* La cuarta no cabe en la línea. */
+      > :nth-child(4) {
+        display: none;
+      }
+
+      > :first-child {
+        font-weight: 700;
+      }
     }
 
-    .card h3::before {
+    .card > .years {
+      order: 2;
+      flex-basis: 100%;
+      margin-top: 0.125rem;
+      font-size: var(--text-note);
+    }
+
+    .card > .reach {
+      order: 1;
+    }
+
+    .card > .origin {
+      order: 2;
+      font-size: var(--text-note);
+    }
+
+    .card > :is(.reasons, .misses, .link) {
+      order: 3;
+    }
+
+    .card > h3 {
+      font-size: var(--text-lead);
+
+      span {
+        font-size: var(--text-note);
+      }
+    }
+
+    .card > .place {
+      top: 0.625rem;
+      left: 0.625rem;
+      font-size: var(--text-name);
+    }
+
+    .card:has(> .credit) > h3::before {
       float: right;
       width: 1.75rem;
       height: 1.25rem;

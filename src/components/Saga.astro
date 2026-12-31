@@ -1,0 +1,121 @@
+---
+import { figureOf } from '~/bike/figures';
+import type { sagaOf } from '~/bike/saga';
+import { yearRange } from '~/catalog/names';
+import type { Bike } from '~/catalog/schema';
+
+interface Props {
+  saga: ReturnType<typeof sagaOf>;
+  /** Moto de la ficha en la que está. */
+  current: Bike;
+}
+
+const { saga, current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const columns = saga.keys.map((key) => figureOf(key, { specs: { [key]: 1 } }));
+---
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Años</th>
+      {columns.map((column) => <th scope="col">{column?.label} <small>{column?.unit}</small></th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      saga.rows.map(({ bike, cells }) => (
+        <tr>
+          <th scope="row"><a href={`${base}motos/${bike.id}/`} aria-current={bike === current ? 'page' : undefined}>{yearRange(bike)}</a></th>
+          {cells.map(({ value, change }) => <td>{value ?? <span class="sr-only">Sin dato</span>} {change && <b>{change}</b>}</td>)}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  table {
+    width: 100%;
+    max-width: 60rem;
+    table-layout: fixed;
+    text-align: left;
+  }
+
+  th {
+    overflow-wrap: anywhere;
+    font-weight: 400;
+    vertical-align: baseline;
+  }
+
+  thead th {
+    padding: 0 0.375rem 0.5rem 0;
+    hyphens: auto;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-note);
+  }
+
+  thead th:last-child {
+    padding-right: 0;
+  }
+
+  th:first-child {
+    width: 5.5rem;
+
+    @media (min-width: 48rem) {
+      width: 6.5rem;
+    }
+  }
+
+  small {
+    @media (max-width: 47.99rem) {
+      display: block;
+    }
+  }
+
+  a {
+    display: inline-block;
+    margin-left: -0.375rem;
+    padding: 0.5rem 0.375rem;
+    font-size: var(--text-small);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.22em;
+
+    @media (min-width: 20rem) {
+      white-space: nowrap;
+    }
+
+    &[aria-current] {
+      background: var(--color-foreground);
+      color: var(--color-background);
+      text-decoration: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    [aria-current] {
+      background: SelectedItem;
+      color: SelectedItemText;
+      forced-color-adjust: none;
+    }
+  }
+
+  td {
+    padding-block: 0.375rem;
+    font-size: clamp(1.0625rem, 0.9rem + 0.7vw, 1.5rem);
+    letter-spacing: -0.02em;
+    vertical-align: baseline;
+  }
+
+  b {
+    font-size: var(--text-small);
+    font-weight: 600;
+    letter-spacing: 0;
+
+    /* En el móvil no caben al lado. */
+    @media (max-width: 47.99rem) {
+      display: block;
+      line-height: 1.2;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
-import { LayoutGrid, Table2 } from 'lucide-react';
+import { ChartScatter, LayoutGrid, Table2 } from 'lucide-react';
 import {
+  lazy,
   type ReactNode,
+  Suspense,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -9,9 +11,15 @@ import {
   useSyncExternalStore,
 } from 'react';
 import { isFromSite } from '~/arrival';
+import {
+  describeStature,
+  readStature,
+  saveStature,
+  toldStature,
+} from '~/bike/stature';
 import type { IndexedBike } from '~/catalog/schema';
 import { formatNumber } from '~/catalog/specs';
-import BikeCard from '~/components/BikeCard';
+import BikeCard, { withOwnPhoto } from '~/components/BikeCard';
 import {
   describeUnknown,
   type Facets,
@@ -24,26 +32,40 @@ import {
   select,
 } from '~/explore/filters';
 import { loadCatalog } from '~/explore/load';
+import { isShowable, markOf } from '~/explore/podium';
 import { rankByWeights, sortBy, type Weights } from '~/explore/ranking';
-import { leadingFigure } from '~/explore/view';
+import { fixBrand, type Look, leadingFigure } from '~/explore/view';
+import { describeOrder, nameFound, wishedFigure } from '~/explore/wishes';
 import { markButtons } from '~/garage';
 import type { Recommendation } from '~/search/recommend';
+import { reachableSeat } from '~/search/rider';
 import ActiveFilters from './ActiveFilters';
+import Asked from './Asked';
 import BikeTable from './BikeTable';
-import FilterPanel from './FilterPanel';
 import FilterSheet from './FilterSheet';
 import NoMatches from './NoMatches';
+import { orNotice } from './orNotice';
 import Reasons from './Reasons';
+import { useStature } from './SeatReach';
 import { useSavedHeight, useView } from './useView';
 import './explorer.css';
 
 const BEST = 12;
 /** Sin filtros ni lista, primero van las motos que más se matriculan. */
 export const POPULAR: Weights = { ventas: 100 };
-const VIEWS = [
-  { name: 'Fotos', isTable: false, Icon: LayoutGrid },
-  { name: 'Tabla', isTable: true, Icon: Table2 },
+const VIEWS: { name: string; look: Look; Icon: typeof LayoutGrid }[] = [
+  { name: 'Fotos', look: 'fotos', Icon: LayoutGrid },
+  { name: 'Tabla', look: 'tabla', Icon: Table2 },
+  { name: 'Mapa', look: 'mapa', Icon: ChartScatter },
 ];
+// Los controles y el mapa se descargan aparte, para no retrasar las motos.
+// El programa del mapa se espera aquí, porque dentro de `BikeMap` su fallo no se vería.
+const BikeMap = lazy(() =>
+  Promise.all([import('~/components/BikeMap'), import('~/map/map')])
+    .then(([map]) => map)
+    .catch(orNotice),
+);
+const FilterPanel = lazy(() => import('./FilterPanel').catch(orNotice));
 
 /** Datos con una aclaración, y cómo se reconocen en una búsqueda escrita. */
 const EXPLAINED: [RangeKey, RegExp][] = [
@@ -54,6 +76,14 @@ const EXPLAINED: [RangeKey, RegExp][] = [
 /** Frases de la respuesta que repiten las primeras motos o el recuento, que ya se ven. */
 const REPEATED = /^(La que mejor encaja|Después,)/;
 const COUNTED = /^[\d.]+ motos? cumplen? (los requisitos|todo lo que pides)\./;
+
+/** La primera sale a lo grande si su foto lo merece o si es la única. */
+const isAnswer = ([first, second]: IndexedBike[]) =>
+  Boolean(
+    first &&
+      (isShowable(first) ||
+        (!second && first.photo?.cutout && withOwnPhoto(first).photo)),
+  );
 
 /** Ancho a partir del cual los filtros caben al lado de la lista. */
 const WIDE = '(min-width: 64rem)';
@@ -71,6 +101,14 @@ interface Props {
   /** Filtros de la lista, escritos como en la dirección. */
   presetQuery?: string;
   weights?: Weights | undefined;
+  /** Titular de la página. Al buscar, lo sustituye la frase escrita. */
+  title?: string | undefined;
+  /** Foto de cada tipo de moto, para elegirlo sin leer. */
+  faces?: Record<string, string> | undefined;
+  /** Motos que la página ya enseña antes de la lista. Al filtrar u ordenar vuelven a su sitio. */
+  skip?: number | undefined;
+  /** La lista no se ve al abrir la página, y sus fotos esperan. */
+  isBelow?: boolean;
 }
 
 type Found = Recommendation & { query: string };
@@ -81,6 +119,10 @@ export default function Explorer({
   initial,
   presetQuery = '',
   weights = POPULAR,
+  title,
+  faces,
+  skip = 0,
+  isBelow = false,
 }: Props) {
   const preset = useMemo(
     () => readFilters(new URLSearchParams(presetQuery)),
@@ -98,7 +140,8 @@ export default function Explorer({
     preset,
     top,
   );
-  const { query, filters, order, isTable } = view;
+  const { query, filters, order, look } = view;
+  const stature = useStature();
   const [catalog, setCatalog] = useState<IndexedBike[]>();
   const [found, setFound] = useState<Found>();
   const [failed, setFailed] = useState<'catalog' | 'search'>();
@@ -143,6 +186,11 @@ export default function Explorer({
   }, [catalog, query, baseUrl]);
 
   const answered = found?.query === query ? found : undefined;
+  useEffect(() => {
+    const told = answered && toldStature(answered.query, answered.criteria);
+    // Un enlace compartido lleva la estatura de otra persona, y no sustituye a la que ya se guardó.
+    if (told && (isFromSite(baseUrl) || !readStature())) saveStature(told);
+  }, [answered, baseUrl]);
   // Cuando no coinciden, el recuento de arriba incluye motos que solo se acercan a lo que se pide.
   const isExact = answered?.total === answered?.candidates.length;
   const pool = useMemo(
@@ -160,12 +208,12 @@ export default function Explorer({
   }, [selection, order, query, weights]);
 
   // Sin ninguna moto, la respuesta explica por qué en el sitio de la lista.
-  const [title = '', ...details] =
+  const [why = '', ...details] =
     answered && !answered.candidates.length
       ? answered.summary.join(' ').split(/(?<=\.) /)
       : [];
-  const reason = title
-    ? { title: title.slice(0, -1), details: details.join(' ') }
+  const reason = why
+    ? { title: why.slice(0, -1), details: details.join(' ') }
     : undefined;
   // Con filtros o con otro orden, parte de la respuesta deja de ser cierta.
   const outdated = [
@@ -176,34 +224,46 @@ export default function Explorer({
   // Hasta que llega el catálogo se enseña lo que se calculó al compilar, si es lo que se pide.
   const isInitial = !query && filters === preset && order === 'mejores';
   const list = bikes ?? (isInitial ? initial.bikes : undefined);
+  const start = isInitial && look === 'fotos' ? skip : 0;
   const total = bikes?.length ?? (isInitial ? initial.total : undefined);
   const facets = selection?.facets ?? initial.facets;
   const missing = selection?.unknown ? describeUnknown(selection) : undefined;
   const notes = new Map(
     answered?.candidates.map((candidate) => [candidate.bike, candidate]),
   );
+  const criteria = answered?.criteria ?? [];
   const first = leadingFigure(order, query ? {} : weights, applied, preset);
+  const inOrder =
+    answered?.total && order === 'mejores' && describeOrder(criteria);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: hay botones nuevos con cada lista.
-  useEffect(() => markButtons(), [list, shown, isTable]);
+  useEffect(() => markButtons(), [list, shown, look]);
 
-  const hasFailed = Boolean(failed && !list);
+  // El mapa necesita todas las motos, y no le bastan las que ya van en la página.
+  const hasFailed = Boolean(failed && (look === 'mapa' ? !catalog : !list));
   const isReady = Boolean(list) || hasFailed;
   useEffect(() => {
     if (isReady) document.documentElement.removeAttribute('data-pending');
   }, [isReady]);
   useSavedHeight(bikes);
 
-  const filter = (next: Filters) => go({ filters: next });
+  const filter = (next: Filters) => go({ filters: fixBrand(next, preset) });
+  const { marca, ...unbranded } = filters;
+  const removable = preset.marca ? unbranded : filters;
+
+  // La lista de las más vendidas no se ordena por una cifra de la ficha.
+  const hasMark = !first && !query && weights !== POPULAR;
 
   const card = (bike: IndexedBike, index: number, isRanked: boolean) => (
     <BikeCard
       key={bike.id}
       bike={bike}
       baseUrl={baseUrl}
-      isEager={index < 2}
+      isEager={!isBelow && index < 4}
       place={isRanked ? index + 1 : undefined}
-      first={first}
+      first={first ?? wishedFigure(criteria, bike)}
+      mark={hasMark ? markOf(bike, weights) : undefined}
+      stature={stature}
     >
       {answered && (
         <Reasons
@@ -211,11 +271,37 @@ export default function Explorer({
           facts={notes.get(bike)?.facts ?? []}
           misses={notes.get(bike)?.misses ?? []}
           criteria={answered.criteria}
-          first={first}
+          first={first ?? wishedFigure(criteria, bike)}
         />
       )}
     </BikeCard>
   );
+
+  const panel = {
+    filters,
+    facets,
+    faces,
+    brand: Boolean(preset.marca),
+    onChange: filter,
+  };
+  const onlyA2 = facets.choices.carnet.A2 ?? 0;
+  let offer: { text: string; filters: Filters } | undefined;
+  if (stature && !query && !filters.asiento)
+    offer = {
+      text: `Solo a las que llegas con ${describeStature(stature)}`,
+      filters: { asiento: [undefined, reachableSeat(stature)] },
+    };
+  // Con el A2 también se llevan las de 125, que son muchas más y no hace falta sacárselo para ellas.
+  else if (
+    answered?.criteria.some((one) => one.startsWith('Carnet A2')) &&
+    !filters.carnet &&
+    onlyA2 &&
+    onlyA2 < (total ?? 0)
+  )
+    offer = {
+      text: `Solo las que piden el A2 (${formatNumber(onlyA2)})`,
+      filters: { carnet: ['A2'] },
+    };
 
   let results: ReactNode;
   if (hasFailed)
@@ -252,14 +338,26 @@ export default function Explorer({
     results = (
       <NoMatches
         pool={pool ?? []}
-        filters={applied}
+        filters={preset.marca ? unbranded : applied}
         missing={missing}
         reason={reason}
         onFilter={filter}
-        onClear={() => go({ filters: {}, query: '' })}
+        onAsk={(next) => go({ query: next })}
+        onClear={() => go({ filters: fixBrand({}, preset), query: '' })}
       />
     );
-  else if (isTable)
+  else if (look === 'mapa')
+    results = catalog && (
+      <Suspense>
+        <BikeMap
+          baseUrl={baseUrl}
+          bikes={catalog}
+          lit={list.length < catalog.length ? list : undefined}
+          onZone={(zone) => filter({ ...filters, ...zone })}
+        />
+      </Suspense>
+    );
+  else if (look === 'tabla')
     results = (
       <BikeTable
         bikes={list.slice(0, shown)}
@@ -268,34 +366,37 @@ export default function Explorer({
         onSort={(next) => go({ order: next })}
       />
     );
-  else if (order === 'mejores' && list.length > BEST)
-    results = (
-      <>
-        <h2>
-          {query
-            ? 'Las 12 que mejor encajan'
-            : weights === POPULAR
-              ? 'Las 12 más matriculadas'
-              : 'Las 12 mejores'}
-        </h2>
-        <ol className="cards best">
-          {list.slice(0, BEST).map((bike, index) => card(bike, index, true))}
-        </ol>
-        <h2>El resto de la lista</h2>
-        <ol className="cards" start={BEST + 1}>
-          {list
-            .slice(BEST, shown)
-            .map((bike, index) => card(bike, index + BEST, false))}
-        </ol>
-      </>
-    );
   else
     results = (
-      <ol className="cards">
-        {list
-          .slice(0, shown)
-          .map((bike, index) => card(bike, index, order === 'mejores'))}
-      </ol>
+      <>
+        <h2 className="sr-only">
+          {order !== 'mejores'
+            ? rangeOf(order).order
+            : query
+              ? 'Las que mejor encajan'
+              : weights === POPULAR
+                ? 'Las más matriculadas'
+                : 'Las mejores'}
+        </h2>
+        <ol
+          className={
+            query && order === 'mejores' && isAnswer(list)
+              ? 'cards answer'
+              : 'cards'
+          }
+          start={start + 1}
+        >
+          {list
+            .slice(start, shown)
+            .map((bike, index) =>
+              card(
+                bike,
+                index + start,
+                order === 'mejores' && (start > 0 || index < BEST),
+              ),
+            )}
+        </ol>
+      </>
     );
 
   return (
@@ -304,109 +405,128 @@ export default function Explorer({
       ref={top}
       data-live={Boolean(catalog) || undefined}
     >
+      {query ? (
+        <Asked
+          query={query}
+          baseUrl={baseUrl}
+          isPage={Boolean(title)}
+          catalog={catalog}
+          answered={reason ? undefined : answered}
+          said={[
+            ...(answered?.summary.filter(
+              (one) =>
+                !REPEATED.test(one) &&
+                !(isExact && COUNTED.test(one)) &&
+                !outdated.includes(one),
+            ) ?? []),
+            ...(inOrder ? [inOrder] : []),
+          ]}
+          isWaiting={!answered && !hasFailed}
+          onClear={() => go({ query: '' })}
+        />
+      ) : (
+        title && <h1>{title}</h1>
+      )}
+      {skip > 0 && (
+        <h2>{start ? `Del ${start + 1} en adelante` : 'La lista entera'}</h2>
+      )}
       <aside aria-label="Filtros">
         <a className="skip" href="#motos">
           Saltar a las motos
         </a>
         {/* Con una búsqueda, las opciones y sus recuentos dependen de la respuesta. */}
-        {isWide && (!query || answered) && (
-          <FilterPanel filters={filters} facets={facets} onChange={filter} />
+        {isWide && !reason && (!query || answered) && (
+          <Suspense>
+            <FilterPanel {...panel} />
+          </Suspense>
         )}
       </aside>
       <div className="found" id="motos" tabIndex={-1}>
-        <div className="toolbar">
+        <div className={reason ? 'toolbar sr-only' : 'toolbar'}>
           {/* Con el panel de filtros abierto, solo se anuncia lo que lleva escrito `aria-live`. */}
           <p role="status" aria-live="polite" tabIndex={-1}>
             {total === undefined ? (
               !hasFailed && 'Buscando…'
             ) : (
               <>
-                <b>{formatNumber(total)}</b> {total === 1 ? 'moto' : 'motos'}
+                <b>{formatNumber(total)}</b>{' '}
+                {total === 1 ? 'moto' : nameFound(isExact ? criteria : [])}
+                {/* Ninguna cumple todo lo que se pide, y sin decirlo parecería que sí. */}
+                {answered?.total === 0 &&
+                  total > 0 &&
+                  (total === 1 ? ' parecida' : ' parecidas')}
                 {reason && <span className="sr-only">. {reason.title}.</span>}
               </>
             )}
           </p>
-          <FilterSheet
-            isOpen={isOpen}
-            onToggle={toggle}
-            filters={filters}
-            facets={facets}
-            total={total}
-            missing={missing}
-            onChange={filter}
-          />
-          <label className="order">
-            <span>Ordenar por</span>
-            <select
-              value={order}
-              onChange={({ target }) => go({ order: target.value as Order })}
-            >
-              <option value="mejores">
-                {query
-                  ? 'Mejor encaje'
-                  : weights === POPULAR
-                    ? 'Más matriculadas'
-                    : 'Las mejores'}
-              </option>
-              {RANGE_KEYS.map((key) => (
-                <option key={key} value={key}>
-                  {rangeOf(key).order}
-                </option>
-              ))}
-            </select>
-          </label>
-          <fieldset className="views">
-            <legend className="sr-only">Vista</legend>
-            {VIEWS.map(({ name, isTable: value, Icon }) => (
-              <label key={name}>
-                <input
-                  type="radio"
-                  name="view"
-                  checked={isTable === value}
-                  onChange={() => go({ isTable: value })}
-                />
-                <span>
-                  <Icon size={18} aria-hidden="true" /> <b>{name}</b>
-                </span>
-              </label>
-            ))}
-          </fieldset>
-        </div>
-        {/* La nota se mantiene mientras se filtra, para que la lista no cambie de altura. */}
-        {total !== 0 &&
-          !hasFailed &&
-          weights === POPULAR &&
-          !query &&
-          order === 'mejores' && (
-            <p className="ranking">
-              Las motos recientes cuentan más y primero va una generación de
-              cada modelo.
-            </p>
+          {!reason && (
+            <>
+              <ActiveFilters
+                filters={removable}
+                preset={preset.marca ? {} : preset}
+                onFilter={filter}
+              >
+                {offer && (
+                  <button
+                    type="button"
+                    className="offer"
+                    onClick={() => filter({ ...filters, ...offer.filters })}
+                  >
+                    {offer.text}
+                  </button>
+                )}
+              </ActiveFilters>
+              <FilterSheet
+                isReady={!isWide && Boolean(list) && Boolean(catalog)}
+                isOpen={isOpen}
+                onToggle={toggle}
+                total={total}
+                missing={missing}
+                {...panel}
+              />
+              {look !== 'mapa' && (
+                <label className="order">
+                  <span>Ordenar por</span>
+                  <select
+                    value={order}
+                    onChange={({ target }) =>
+                      go({ order: target.value as Order })
+                    }
+                  >
+                    <option value="mejores">
+                      {query
+                        ? 'Mejor encaje'
+                        : weights === POPULAR
+                          ? 'Más matriculadas'
+                          : 'Las mejores'}
+                    </option>
+                    {RANGE_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {rangeOf(key).order}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <fieldset className="views">
+                <legend className="sr-only">Vista</legend>
+                {VIEWS.map(({ name, look: value, Icon }) => (
+                  <label key={name}>
+                    <input
+                      type="radio"
+                      name="view"
+                      checked={look === value}
+                      onChange={() => go({ look: value })}
+                    />
+                    <span>
+                      <Icon size={18} aria-hidden="true" /> <b>{name}</b>
+                    </span>
+                  </label>
+                ))}
+              </fieldset>
+            </>
           )}
-        <ActiveFilters
-          query={query}
-          filters={filters}
-          preset={preset}
-          owner={weights === POPULAR ? 'la marca' : 'la lista'}
-          onFilter={filter}
-          onClearQuery={() => go({ query: '' })}
-        />
-        {query && !hasFailed && !reason && (
-          <div className="summary">
-            {/* Este texto reserva el sitio de la respuesta, para que la lista no se mueva cuando llegue. */}
-            {!answered && <p>Buscando las motos que mejor encajan…</p>}
-            {answered?.summary
-              .filter(
-                (one) =>
-                  !REPEATED.test(one) &&
-                  !(isExact && COUNTED.test(one)) &&
-                  !outdated.includes(one),
-              )
-              .map((one) => (
-                <p key={one}>{one}</p>
-              ))}
-          </div>
-        )}
+        </div>
         {!hasFailed &&
           EXPLAINED.map(
             ([key, pattern]) =>
@@ -425,7 +545,18 @@ export default function Explorer({
         {missing && list && list.length > 0 && (
           <p className="unknown">{missing}</p>
         )}
-        {list && total !== undefined && total > BEST && (
+        {list &&
+          list.length > 0 &&
+          look === 'fotos' &&
+          weights === POPULAR &&
+          !query &&
+          order === 'mejores' && (
+            <p className="unknown">
+              Las motos recientes cuentan más y primero va una generación de
+              cada modelo.
+            </p>
+          )}
+        {look !== 'mapa' && list && total !== undefined && total > BEST && (
           <div className="more">
             <p>
               Se muestran {formatNumber(Math.min(shown, list.length))} de{' '}
@@ -444,7 +575,11 @@ export default function Explorer({
               // Antes de que llegue el catálogo no hay más motos que enseñar.
               bikes &&
               total > shown && (
-                <button type="button" className="btn" onClick={showMore}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => showMore(start)}
+                >
                   Ver más motos
                 </button>
               )

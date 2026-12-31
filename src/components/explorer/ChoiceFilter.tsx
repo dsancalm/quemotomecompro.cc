@@ -7,12 +7,16 @@ import { type ChoiceKey, choiceOf } from '~/explore/filters';
 /** Con más opciones, primero se muestran unas pocas y se puede buscar entre todas. */
 const SHORT = 12;
 const SHOWN = 8;
+/** Filtros con pocas opciones que casi todos usan. Se eligen en casillas grandes, sin leer una lista. */
+const TILES: ChoiceKey[] = ['tipo', 'carnet'];
 
 interface Props {
   name: ChoiceKey;
   chosen?: string[] | undefined;
   /** Motos que quedarían al elegir cada opción. */
   counts: Record<string, number>;
+  /** Foto de cada opción. */
+  faces?: Record<string, string> | undefined;
   onChange: (values: string[] | undefined) => void;
 }
 
@@ -21,6 +25,7 @@ export default function ChoiceFilter({
   name,
   chosen = [],
   counts,
+  faces,
   onChange,
 }: Props) {
   const [text, setText] = useState('');
@@ -56,9 +61,17 @@ export default function ChoiceFilter({
           onChange={({ target }) => setText(target.value)}
         />
       )}
-      <ul className="options">
+      <ul
+        className={TILES.includes(name) ? 'options tiles' : 'options'}
+        data-name={name}
+      >
         {shown.map((value) => (
-          <li key={value}>
+          <li
+            key={value}
+            data-empty={
+              (!countOf(counts, value) && !chosen.includes(value)) || undefined
+            }
+          >
             {/* biome-ignore lint/a11y/noLabelWithoutControl: la casilla está dentro. */}
             <label>
               <Checkbox
@@ -70,6 +83,9 @@ export default function ChoiceFilter({
                   onChange(next.length ? next : undefined);
                 }}
               />
+              {faces?.[value] && (
+                <img src={faces[value]} alt="" width={240} height={180} />
+              )}
               <span>{nameOf(value)}</span>
               <small>{formatNumber(countOf(counts, value))}</small>
             </label>
@@ -82,7 +98,11 @@ export default function ChoiceFilter({
           Ver las {options.length}
         </button>
       )}
-      {note && <p>{note}</p>}
+      {options.length ? (
+        note && <p>{note}</p>
+      ) : (
+        <p>No consta en ninguna de estas motos.</p>
+      )}
     </>
   );
 }

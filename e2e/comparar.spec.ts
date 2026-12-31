@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { mmPerPixel } from '../src/bike/scale';
+import { readCatalog } from '../src/catalog/store';
 import { violations } from './axe';
 
 test('aparta dos motos de sitios distintos y las compara', async ({ page }) => {
@@ -7,7 +10,6 @@ test('aparta dos motos de sitios distintos y las compara', async ({ page }) => {
     .getByRole('button', { name: 'Comparar Kawasaki Z900, 2017' })
     .click();
   await page.goto('./listas/mas-vendidas/');
-  await page.locator('.explorer[data-live]').waitFor();
   await page.locator('.card .compare').first().click();
   const tray = page.getByRole('complementary', { name: 'Motos para comparar' });
   await expect(tray).toBeVisible();
@@ -45,6 +47,27 @@ test('añade motos escribiendo su nombre, hasta cuatro', async ({ page }) => {
   expect(await violations(page)).toEqual([]);
   await page.goBack();
   await expect(page.getByRole('columnheader')).toHaveCount(3);
+});
+
+// La foto se adelanta a la página. Si no es la misma que pide la moto, el móvil descarga dos.
+test('cada moto de un enlace descarga una sola foto', async ({ page }) => {
+  const photos: string[] = [];
+  page.on('request', (request) => {
+    if (/\/(?:photos|mediana)\/.*\.webp$/.test(request.url()))
+      photos.push(request.url().split('/').at(-1) ?? '');
+  });
+  await page.goto(
+    './comparar/?id=honda-cb650f-2014&id=ducati-monster-797-2017',
+  );
+  await expect(page.locator('.versus .shot img')).toHaveCount(2);
+  await page.waitForLoadState('networkidle');
+  const shown = await page
+    .locator('.versus .shot img')
+    .evaluateAll((images: HTMLImageElement[]) =>
+      images.map(({ currentSrc }) => currentSrc.split('/').at(-1)),
+    );
+  for (const name of shown)
+    expect(photos.filter((one) => one === name)).toHaveLength(1);
 });
 
 // Si se vieran las comparativas propuestas, la página cambiaría entera al llegar el catálogo.
@@ -123,7 +146,7 @@ test('una comparativa impresa se lee sin los fondos', async ({ page }) => {
   const verdict = page.locator('.verdict').first();
   await verdict.waitFor();
   await page.emulateMedia({ media: 'print' });
-  await expect(verdict).toHaveCSS('color', 'rgb(20, 26, 33)');
+  await expect(verdict).toHaveCSS('color', 'rgb(5, 6, 8)');
   await expect(page.locator('.foot')).toBeHidden();
   await expect(page.locator('.versus .space')).toBeHidden();
 });
@@ -203,4 +226,99 @@ test('la fila de los títulos tiene tantas celdas como las demás', async ({
         .or(row.getByRole('rowheader'))
         .or(row.getByRole('cell')),
     ).toHaveCount(3);
+});
+
+// Con cuatro motos, la cifra de una tapaba la de la moto de al lado y parecía suya. La página no se
+// desplazaba de lado, y ninguna otra prueba lo detectaba.
+for (const [width, ids] of [
+  [320, 2],
+  [320, 3],
+  [320, 4],
+  [390, 4],
+  [820, 4],
+] as const)
+  test(`con ${ids} motos a ${width} px, ningún texto se sale de su sitio`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    // Tienen los nombres, los precios y las diferencias más largos de las motos con todos los datos.
+    const bikes = [
+      'honda-crf1100l-africa-twin-2019',
+      'bmw-r-1250-gs-adventure-2018',
+      'yamaha-mt-07-2014',
+      'honda-xl750-transalp-2023',
+    ].slice(0, ids);
+    await page.goto(`./comparar/?${bikes.map((id) => `id=${id}`).join('&')}`);
+    await expect(page.locator('.versus .lane h3')).toHaveCount(ids);
+    // También los de la tabla que está plegada.
+    await page.evaluate(() => {
+      for (const one of document.querySelectorAll('.lonely'))
+        one.toggleAttribute('open', true);
+    });
+    const spilled = await page
+      .locator('.facts :is(th, td), .versus .lane')
+      .evaluateAll((boxes) =>
+        boxes.flatMap((box) => {
+          const { left, right } = box.getBoundingClientRect();
+          const text = document.createRange();
+          const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            // Lo que solo es para el lector de pantalla mide un píxel, y su texto no se ve.
+            if ((walker.currentNode.parentElement?.offsetWidth ?? 0) < 2)
+              continue;
+            text.selectNodeContents(walker.currentNode);
+            for (const rect of text.getClientRects())
+              if (rect.left < left - 1 || rect.right > right + 1)
+                return [walker.currentNode.textContent];
+          }
+          return [];
+        }),
+      );
+    expect(spilled).toEqual([]);
+  });
+
+test('la estatura dice a cuáles se llega y se recuerda en la ficha', async ({
+  page,
+}) => {
+  await page.goto(
+    './comparar/?id=honda-cb650f-2014&id=ducati-monster-797-2017',
+  );
+  const stature = page.getByRole('slider', { name: /^Tu estatura/ });
+  const reaches = page.locator('.versus .ending');
+  await stature.fill('150');
+  await expect(reaches).toHaveText([
+    'Te queda alto con 1,50 m',
+    'Te queda alto con 1,50 m',
+  ]);
+  await stature.fill('180');
+  await expect(reaches).toHaveText([
+    'Llegas bien con 1,80 m',
+    'Llegas bien con 1,80 m',
+  ]);
+  await page.getByRole('link', { name: 'Honda CB650F' }).click();
+  await expect(page.locator('#stature')).toHaveValue('180');
+});
+
+// Una moto girada junto a otra de lado parecería más corta de lo que es.
+test('a escala, la moto sin foto de lado se dibuja y se dice', async ({
+  page,
+}) => {
+  // Las fotos cambian: se busca una moto que hoy esté girada y se pueda dibujar.
+  const cutouts = JSON.parse(readFileSync('src/catalog/cutouts.json', 'utf8'));
+  const turned = readCatalog().find(({ photo, specs }) => {
+    const cutout = photo && cutouts[photo.file];
+    return (
+      cutout &&
+      specs.wheelbaseMm &&
+      specs.seatHeightMm &&
+      !mmPerPixel({ photo: { ...photo, cutout }, specs })
+    );
+  });
+  await page.goto(`./comparar/?id=${turned?.id}&id=kawasaki-z650-2017`);
+  const photos = page.locator('.versus .lane .shot img');
+  await expect(photos).toHaveCount(2);
+  await page.getByRole('radio', { name: 'A escala' }).check({ force: true });
+  await expect(photos).toHaveCount(1);
+  await expect(page.locator('.versus .lane .elevation')).toHaveCount(1);
+  await expect(page.getByText('No hay una foto de lado de la')).toBeVisible();
 });

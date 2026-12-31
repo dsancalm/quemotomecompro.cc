@@ -820,7 +820,7 @@ describe('la misma palabra no siempre dice lo mismo', () => {
       ['nc 750 x por 6000 euros', 'hasta 6000 €'],
       ['nc 750 x desde 2024', 'Desde 2024'],
       ['nc 750 x usada 2024', 'Año 2024'],
-      ['nc 750 x entre 2020 y 2024', 'Años: 2020-2024'],
+      ['nc 750 x entre 2020 y 2024', 'Años: 2020–2024'],
       ['nc 750 x con 58 cv', 'Potencia'],
       ['nc 750 x a2', 'Carnet A2'],
     ] as const) {

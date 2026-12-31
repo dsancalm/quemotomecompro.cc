@@ -26,7 +26,7 @@ const limit = (key: FigureSpec, value: number) => figureOf(key, { specs: { [key]
     standings.map(({ key, text, bars, own, low, high, hasLower, hasHigher }) => (
       <div>
         <dt>{figureOf(key, { specs })?.label}</dt>
-        <dd><b>{formatSpec(key, specs)}</b></dd>
+        <dd class="value">{formatSpec(key, specs)}</dd>
         <dd>
           <svg viewBox={`-1 0 ${bars.length + 1} ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
             <path d={barsPath(bars.with(own, 0))} />
@@ -35,9 +35,10 @@ const limit = (key: FigureSpec, value: number) => figureOf(key, { specs: { [key]
           </svg>
           <small>
             <span>{limit(key, low)?.value}{hasLower && ' o menos'}</span>
-            <span>{limit(key, high)?.value} {limit(key, high)?.unit}{hasHigher && ' o más'}</span>
+            <span>{limit(key, high)?.value}{hasHigher && ' o más'}</span>
           </small>
-          {text}
+          {/* «Más ligera que el 67 % de las 528 naked con este dato»: primero la respuesta. */}
+          <b>{text.split(/ (?=de las )/)[0]}</b> {text.split(/ (?=de las )/)[1]}
         </dd>
       </div>
     ))
@@ -47,12 +48,19 @@ const limit = (key: FigureSpec, value: number) => figureOf(key, { specs: { [key]
 <style>
   dl {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 2.5rem clamp(1.25rem, 3vw, 3rem);
+    margin-top: 2rem;
 
-    @media (min-width: 64rem) {
-      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    @media (min-width: 40rem) and (max-width: 63.99rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* En dos columnas, el que queda solo en la última fila la ocupa entera. */
+    @media (max-width: 39.99rem) {
+      > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
 
     /* Uno o dos histogramas no se estiran para llenar la fila. */
@@ -68,50 +76,62 @@ const limit = (key: FigureSpec, value: number) => figureOf(key, { specs: { [key]
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 0 1rem;
   }
 
   /* La cifra pasa debajo del nombre, porque a su lado no cabe. */
-  @media (min-width: 64rem) and (max-width: 74.99rem) {
+  @media (max-width: 74.99rem) {
     div {
       grid-row: span 3;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  dt {
-    color: var(--color-muted-foreground);
+  .value {
+    font-weight: 600;
   }
 
   dd:last-child {
     grid-column: 1 / -1;
-    font-size: 0.9375rem;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-note);
+    line-height: 1.4;
+
+    b {
+      display: block;
+      margin-bottom: 0.125rem;
+      color: var(--color-foreground);
+      font-size: var(--text-lead);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
   }
 
   svg {
     width: 100%;
-    height: 3.5rem;
-    margin-top: 0.5rem;
-    border-bottom: 1px solid var(--color-foreground);
+    height: 6rem;
+    margin-top: 0.75rem;
     overflow: visible;
   }
 
   small {
     display: flex;
     justify-content: space-between;
-    margin-block: 0.25rem 0.5rem;
+    margin-block: 0.375rem 1rem;
     color: var(--color-muted-foreground);
-    font-size: 0.8125rem;
+    font-size: var(--text-note);
   }
 
   path {
     stroke: var(--color-bar);
-    stroke-width: 0.7;
+    stroke-width: 0.82;
   }
 
   .own {
-    stroke: var(--color-primary);
+    stroke: var(--paint);
   }
 
   /* Sin esta línea, una moto entre pocas de su tipo casi no se vería. */

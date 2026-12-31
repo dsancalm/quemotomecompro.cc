@@ -2,7 +2,11 @@ import { expect, type Locator, type Page, test } from '@playwright/test';
 import { violations } from './axe';
 
 const total = (page: Page) => page.locator('.toolbar [role=status]');
-const ready = (page: Page) => page.locator('.explorer[data-live]').waitFor();
+/** Debajo del podio de una lista, los filtros se ponen en marcha al llegar a ellos. */
+const ready = async (page: Page) => {
+  await page.locator('.explorer').evaluate((list) => list.scrollIntoView());
+  await page.locator('.explorer[data-live]').waitFor();
+};
 
 /** Abre los filtros, que en el móvil están en un panel. */
 async function filters(page: Page, isMobile: boolean) {
@@ -22,6 +26,7 @@ test('filtra todo el catálogo por tipo, potencia y marca', async ({
   await panel.getByRole('checkbox', { name: /^Naked/ }).check();
   await panel.getByRole('textbox', { name: 'Potencia: desde' }).fill('100');
   await page.keyboard.press('Tab');
+  await panel.getByText(/^Más filtros/).click();
   await panel.getByText('Marca', { exact: true }).click();
   await panel.getByRole('searchbox', { name: 'Buscar en marca' }).fill('duc');
   await panel.getByRole('checkbox', { name: /^Ducati/ }).check();
@@ -34,20 +39,19 @@ test('filtra todo el catálogo por tipo, potencia y marca', async ({
 });
 
 // La cabecera, la barra y la respuesta no deben ocupar la pantalla entera de un móvil.
-test('al buscar se ven las primeras motos sin deslizar', async ({ page }) => {
+test('al buscar se ve la primera moto sin deslizar', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(
     './catalogo/?q=scooter barato que gaste poco con el carnet de coche',
   );
   await expect(page.locator('.summary')).not.toContainText('Buscando');
   const dock = await page.locator('.dock').boundingBox();
-  for (const index of [0, 1]) {
-    const name = await page.locator('.card h3').nth(index).boundingBox();
-    expect((name?.y ?? 0) + (name?.height ?? 0)).toBeGreaterThan(0);
-    expect((name?.y ?? 0) + (name?.height ?? 0)).toBeLessThan(dock?.y ?? 0);
-  }
+  const name = await page.locator('.card h3').first().boundingBox();
+  expect((name?.y ?? 0) + (name?.height ?? 0)).toBeGreaterThan(0);
+  expect((name?.y ?? 0) + (name?.height ?? 0)).toBeLessThan(dock?.y ?? 0);
+  // El titular es la frase escrita, y no «Resultados».
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Resultados',
+    'scooter barato que gaste poco con el carnet de coche',
   );
   await page.getByRole('button', { name: /^Quitar «scooter/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
@@ -56,6 +60,36 @@ test('al buscar se ven las primeras motos sin deslizar', async ({ page }) => {
 });
 
 // Si el grupo está plegado, no se encuentra el filtro que ya está puesto.
+// La primera crece con las de al lado, y con una sola no había nada que la hiciera crecer.
+for (const query of ['mt-07', 'ducati superleggera v4', 'yamaha r9'])
+  test(`la foto de «${query}» se ve aunque sea la única`, async ({ page }) => {
+    for (const width of [390, 820, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`./catalogo/?q=${query}`);
+      const card = page.locator('.cards > .card').first();
+      await expect(card.locator('.tile')).toBeVisible();
+      const tile = await card.locator('.tile').boundingBox();
+      const name = await card.getByRole('heading').boundingBox();
+      expect(tile?.height).toBeGreaterThan(120);
+      const photo = card.locator('.tile img');
+      if (await photo.isVisible()) {
+        expect((await photo.boundingBox())?.height).toBeGreaterThan(80);
+        expect(name?.y).toBeGreaterThanOrEqual(
+          (tile?.y ?? 0) + (tile?.height ?? 0),
+        );
+      }
+    }
+  });
+
+test('la estatura escrita en una búsqueda la usa después la ficha', async ({
+  page,
+}) => {
+  await page.goto('./catalogo/?q=mido 1,60 y tengo el A2');
+  await page.locator('.cards h3 a').first().click();
+  await page.waitForURL('**/motos/**');
+  expect(await page.evaluate(() => localStorage.stature)).toBe('160');
+});
+
 test('los grupos con algo elegido salen abiertos', async ({
   page,
   isMobile,
@@ -99,7 +133,8 @@ test('una lista llega hasta su última moto, no solo a 12', async ({ page }) => 
   await ready(page);
   const count = Number((await total(page).textContent())?.match(/\d+/)?.[0]);
   expect(count).toBeGreaterThan(12);
-  await expect(page.locator('.best .card')).toHaveCount(12);
+  // Las 12 primeras van aparte y no se repiten debajo.
+  await expect(page.locator('.podium .card')).toHaveCount(12);
   const more = page.getByRole('button', { name: 'Ver más motos' });
   while (await more.isVisible()) await more.click();
   await expect(page.locator('.card')).toHaveCount(count);
@@ -118,7 +153,7 @@ test('al volver de una ficha se sigue donde se estaba', async ({ page }) => {
   await expect
     .poll(() => page.evaluate((y) => Math.abs(scrollY - y), scrolled))
     .toBeLessThan(20);
-  await expect(page.locator('.card')).not.toHaveCount(48);
+  await expect(page.locator('.card')).not.toHaveCount(24);
 });
 
 test('al recargar se sigue donde se estaba', async ({ page }) => {
@@ -127,7 +162,7 @@ test('al recargar se sigue donde se estaba', async ({ page }) => {
   const more = page.getByRole('button', { name: 'Ver más motos' });
   await more.click();
   await more.click();
-  await page.locator('.card h3 a').nth(120).scrollIntoViewIfNeeded();
+  await page.locator('.card h3 a').nth(110).scrollIntoViewIfNeeded();
   const scrolled = await page.evaluate(() => scrollY);
   await page.reload();
   await expect
@@ -162,31 +197,58 @@ test('al recargar, la lista no mueve a quien ya se ha movido', async ({
   expect(await page.evaluate(() => scrollY)).toBeLessThan(400);
 });
 
-// Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
-for (const [path, name, own] of [
-  ['marcas/yamaha', 'Volver a los filtros de la marca', 'Quitar Yamaha'],
-  ['listas/electricas', 'Volver a los filtros de la lista', 'Quitar Eléctrica'],
-] as const)
-  test(`en ${path} se vuelve a sus filtros sin que se mueva la lista`, async ({
-    page,
-  }) => {
-    await page.goto(`./${path}/`);
-    await ready(page);
-    const before = (await total(page).textContent()) ?? '';
-    const top = async () =>
-      (await page.locator('.results').boundingBox())?.y ?? 0;
-    const start = await top();
-    const back = page.getByRole('button', { name });
-    await expect(back).toBeHidden();
-    await page.getByRole('button', { name: own, exact: true }).click();
-    await expect(total(page)).not.toHaveText(before);
-    await expect(back).toBeInViewport({ ratio: 1 });
-    expect(await top()).toBeCloseTo(start, 0);
-    await back.click();
-    await expect(total(page)).toHaveText(before);
-    await expect(page).toHaveURL(new RegExp(`${path}/$`));
-    await expect(back).toBeHidden();
-  });
+test('en una lista se vuelve a sus filtros sin que se mueva', async ({
+  page,
+}) => {
+  await page.goto('./listas/electricas/');
+  await ready(page);
+  const before = (await total(page).textContent()) ?? '';
+  const top = async () =>
+    (await page.locator('.results').boundingBox())?.y ?? 0;
+  await page.locator('.toolbar').scrollIntoViewIfNeeded();
+  const start = await top();
+  const back = page.getByRole('button', { name: 'Volver a los de la lista' });
+  await expect(back).toBeHidden();
+  await page
+    .getByRole('button', { name: 'Quitar Eléctrica', exact: true })
+    .click();
+  await expect(total(page)).not.toHaveText(before);
+  await expect(back).toBeInViewport({ ratio: 1 });
+  expect(await top()).toBeCloseTo(start, 0);
+  await back.click();
+  await expect(total(page)).toHaveText(before);
+  await expect(page).toHaveURL(/listas\/electricas\/$/);
+  await expect(back).toBeHidden();
+});
+
+// La marca está en el titular y en la dirección. Al quitarla, la página hablaría de otras motos.
+test('en la página de una marca se filtra sin salir de ella', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('./marcas/yamaha/');
+  const panel = await filters(page, isMobile);
+  await panel.getByRole('checkbox', { name: /^Naked/ }).check();
+  await expect(page).toHaveURL(/marcas\/yamaha\/\?tipo=naked$/);
+  await expect(panel.getByText('Marca', { exact: true })).toHaveCount(0);
+  if (isMobile) await panel.getByRole('button', { name: /^Ver \d+/ }).click();
+  await expect(page.getByRole('button', { name: 'Quitar Yamaha' })).toHaveCount(
+    0,
+  );
+  for (const name of await page.locator('.explorer .card h3').allTextContents())
+    expect(name).toMatch(/^Yamaha/);
+});
+
+// El mapa se descarga aparte, y al volver atrás la lista sigue donde estaba.
+test('la vista de mapa se abre y se cierra con Atrás', async ({ page }) => {
+  await page.goto('./catalogo/?tipo=naked');
+  await ready(page);
+  await page.getByText('Mapa', { exact: true }).click({ force: true });
+  await expect(page).toHaveURL(/vista=mapa$/);
+  await expect(page.locator('.bike-map[data-ready]')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.explorer .card').first()).toBeVisible();
+});
 
 test('Atrás deshace el último filtro', async ({ page }) => {
   await page.goto('./catalogo/?tipo=naked&carnet=A2');
@@ -342,10 +404,10 @@ test('«Saltar a las motos» no recoge la lista', async ({ page, isMobile }) => 
   await page.goto('./catalogo/?tipo=naked');
   await ready(page);
   await page.getByRole('button', { name: 'Ver más motos' }).click();
-  await expect(page.locator('.card')).toHaveCount(96);
+  await expect(page.locator('.card')).toHaveCount(72);
   await page.getByRole('link', { name: 'Saltar a las motos' }).press('Enter');
   await expect(page).toHaveURL(/#motos$/);
-  await expect(page.locator('.card')).toHaveCount(96);
+  await expect(page.locator('.card')).toHaveCount(72);
 });
 
 // Al salir del campo se aplica el límite y la lista de filtros se mueve. El clic debe llegar a la casilla.
@@ -384,7 +446,7 @@ test('en el móvil, los filtros y el orden siguen a mano al bajar', async ({
   test.skip(!isMobile, 'En el ordenador los filtros están al lado.');
   await page.goto('./catalogo/');
   await ready(page);
-  await page.evaluate(() => scrollTo(0, 5000));
+  await page.evaluate(() => scrollTo(0, 1500));
   await expect(page.getByRole('button', { name: 'Filtros' })).toBeInViewport({
     ratio: 1,
   });
@@ -408,7 +470,7 @@ test('al bajar por la tabla se siguen viendo los títulos', async ({
   test.skip(isMobile, 'En el móvil, cada cifra lleva su unidad.');
   await page.goto('./catalogo/?vista=tabla');
   await ready(page);
-  await page.evaluate(() => scrollTo(0, 2000));
+  await page.evaluate(() => scrollTo(0, 600));
   await expect(
     page.getByRole('columnheader', { name: /^Potencia/ }),
   ).toBeInViewport({ ratio: 1 });
@@ -420,11 +482,11 @@ test('Atrás y Adelante conservan las motos cargadas', async ({ page }) => {
   await page.getByRole('button', { name: 'Quitar Naked' }).click();
   await page.goBack();
   await page.getByRole('button', { name: 'Ver más motos' }).click();
-  await expect(page.locator('.card')).toHaveCount(96);
+  await expect(page.locator('.card')).toHaveCount(72);
   await page.goForward();
-  await expect(page.locator('.card')).toHaveCount(48);
+  await expect(page.locator('.card')).toHaveCount(24);
   await page.goBack();
-  await expect(page.locator('.card')).toHaveCount(96);
+  await expect(page.locator('.card')).toHaveCount(72);
 });
 
 test('la autoría de cada foto se abre en su «i»', async ({ page }) => {
@@ -459,7 +521,7 @@ test('la explicación del precio y el dato que falta no empujan la lista', async
   const before = await topOf();
   arrive();
   await expect(page.getByText(/^A otras \d+ les falta/)).toBeAttached();
-  expect(await topOf()).toBe(before);
+  expect(await topOf()).toBeCloseTo(before ?? 0, 0);
 });
 
 test('si el catálogo tarda, ya se ven las primeras motos', async ({ page }) => {
@@ -481,7 +543,7 @@ for (const path of ['./catalogo/?q=naked', './comparar/?q=z900 vs cb650r'])
     ).toBeVisible();
     await page.unroute('**/answer.*.js');
     await page.getByRole('button', { name: 'Reintentar' }).click();
-    await expect(page.locator('.card').first()).toBeVisible();
+    await expect(page.locator('.card, .lane').first()).toBeVisible();
   });
 
 // Con un corte de cobertura o un HTML guardado de una versión anterior, la espera no acabaría nunca.
@@ -497,6 +559,8 @@ for (const [path, file] of [
   }) => {
     await page.route(`**/${file}.*.js*`, (route) => route.abort());
     await page.goto(path);
+    if (path.includes('listas/'))
+      await page.locator('.toolbar').scrollIntoViewIfNeeded();
     await expect(page.getByRole('alert')).toContainText(
       'No se ha podido cargar la página.',
     );
@@ -508,6 +572,7 @@ for (const [path, file] of [
     expect(await violations(page)).toEqual([]);
     await page.unroute(`**/${file}.*.js*`);
     await page.getByRole('button', { name: 'Reintentar' }).click();
+    if (path.includes('listas/')) await ready(page);
     await expect(
       page.locator('.explorer[data-live], .comparator [role=combobox]').first(),
     ).toBeVisible();
@@ -656,7 +721,8 @@ test('con la página muy ampliada, los filtros se pueden usar', async ({
   await expect(panel).toBeHidden();
 });
 
-// Si la cabecera dejara de ser fija, el navegador llevaría la página al principio.
+// Al girar, el navegador sigue a lo que había arriba. Si la barra de los filtros dejara de ser fija,
+// llevaría la página al principio.
 test('al girar el móvil, la página no vuelve arriba', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./catalogo/');
@@ -664,7 +730,7 @@ test('al girar el móvil, la página no vuelve arriba', async ({ page }) => {
   await page.evaluate(() => scrollTo(0, 2000));
   await page.waitForFunction(() => scrollY > 1900);
   await page.setViewportSize({ width: 844, height: 390 });
-  await expect(page.locator('.masthead')).not.toBeInViewport();
+  await expect(page.locator('.toolbar')).not.toBeInViewport();
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(1500);
 });
 

@@ -39,7 +39,7 @@ function readHeight(reader: Reader): number | undefined {
  * Altura del asiento a la que se llega bien, en milímetros. Es una regla orientativa
  * propia: la entrepierna ronda el 47 % de la estatura y la bota añade unos 3 cm.
  */
-const reachableSeat = (heightCm: number) =>
+export const reachableSeat = (heightCm: number) =>
   Math.round((heightCm * 4.7 + 30) / 5) * 5;
 
 const lightweight = (weight: number) =>

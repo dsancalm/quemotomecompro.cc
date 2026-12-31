@@ -1,0 +1,388 @@
+---
+import { ChevronDown } from 'lucide-react';
+import { formatNumber } from '~/catalog/specs';
+import type { medianByYear } from '~/stats/stats';
+
+interface Props {
+  /** Las gráficas comparten los años y el mando. */
+  charts: { title: string; unit: string; every: number; points: ReturnType<typeof medianByYear> }[];
+}
+
+const { charts } = Astro.props;
+const years = charts[0]?.points.map(({ year }) => year) ?? [];
+const [from = 0] = years;
+const to = years.at(-1) ?? from;
+const x = (year: number) => Number((((year - from) / (to - from)) * 100).toFixed(2));
+const drawn = charts.map(({ points, every, ...chart }) => {
+  // El eje empieza en cero. Si se recortara, una subida pequeña parecería enorme.
+  const max = Math.ceil((Math.max(...points.map(({ high }) => high)) * 1.05) / every) * every;
+  const y = (value: number) => Number(((1 - value / max) * 100).toFixed(2));
+  const line = (key: 'low' | 'value' | 'high') => points.map((point) => `${x(point.year)} ${y(point[key])}`);
+  return {
+    ...chart,
+    points,
+    max,
+    ticks: Array.from({ length: max / every }, (_, index) => ({ value: index * every, y: y(index * every) })),
+    area: `M${line('high').join('L')}L${line('low').toReversed().join('L')}Z`,
+    middle: `M${line('value').join('L')}`,
+  };
+});
+const marks = years.filter((year) => year % 5 === 0);
+---
+
+<div class="evolution" data-from={from}>
+  {
+    drawn.map(({ title, unit, points, max, ticks, area, middle }) => (
+      <figure data-max={max} data-points={JSON.stringify(points.map(({ low, value, high, count }) => [low, value, high, count]))}>
+        <figcaption>
+          <h3>{title}</h3>
+          <dl>
+            {(['high', 'value', 'low'] as const).map((key) => (
+              <div class={key}>
+                <dt>{{ high: 'Una de cada diez pasa de', value: 'La del medio', low: 'Una de cada diez no llega a' }[key]}</dt>
+                <dd><b data-value={key}>{formatNumber(points.at(-1)?.[key] ?? 0)}</b> {unit}</dd>
+              </div>
+            ))}
+          </dl>
+        </figcaption>
+        <div class="area">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {ticks.map((tick) => <path d={`M0 ${tick.y}H100`} class="grid" />)}
+            <path d={area} class="band" />
+            <path d={middle} class="middle" />
+          </svg>
+          <svg class="figures-of" aria-hidden="true">
+            {ticks.slice(1).map((tick) => <text x="0" y={`${tick.y}%`} dy="0.35em">{tick.value} {unit}</text>)}
+          </svg>
+          <i class="cursor" aria-hidden="true"><i class="high"></i><i class="value"></i><i class="low"></i></i>
+        </div>
+      </figure>
+    ))
+  }
+  <svg class="years" aria-hidden="true">
+    {marks.map((year) => <text x={`${x(year)}%`} y="1em" text-anchor={year === from ? 'start' : 'middle'}>{year}</text>)}
+  </svg>
+  <div class="control">
+    <label for="year">Año <output for="year">{to}</output></label>
+    <input type="range" id="year" class="slider" min={from} max={to} value={to} autocomplete="off">
+  </div>
+  <details>
+    <summary>Ver los datos de cada año <ChevronDown size={18} aria-hidden="true" /></summary>
+      <table>
+        <thead>
+          <tr><th scope="col" rowspan="2">Año</th>{drawn.map(({ title, unit }) => <th scope="colgroup" colspan="3">{title}, en {unit}</th>)}<th scope="col" rowspan="2" class="count">Motos</th></tr>
+          <tr>{drawn.map(() => ['Bajo', 'Medio', 'Alto'].map((name) => <th scope="col">{name}</th>))}</tr>
+        </thead>
+        <tbody>
+          {years.map((year, index) => (
+            <tr>
+              <th scope="row">{year}</th>
+              {drawn.map(({ points }) => {
+                const point = points[index];
+                return point && [point.low, point.value, point.high].map((value) => <td>{formatNumber(value)}</td>);
+              })}
+              <td class="count">{formatNumber(drawn[0]?.points[index]?.count ?? 0)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+  </details>
+</div>
+
+<script>
+  import { formatNumber } from '~/catalog/specs';
+
+  const root = document.querySelector<HTMLElement>('.evolution');
+  const input = root?.querySelector<HTMLInputElement>('#year');
+  if (root && input) {
+    const from = Number(input.min);
+    const span = Number(input.max) - from;
+    const charts = [...root.querySelectorAll('figure')].map((figure) => ({
+      area: figure.querySelector('.area') as HTMLElement,
+      max: Number(figure.dataset.max),
+      points: JSON.parse(figure.dataset.points ?? '[]') as [number, number, number, number][],
+      figures: figure.querySelectorAll('[data-value]'),
+    }));
+    const show = () => {
+      const index = input.valueAsNumber - from;
+      root.style.setProperty('--at', String(index / span));
+      for (const output of root.querySelectorAll('output')) output.textContent = input.value;
+      const spoken: string[] = [];
+      for (const { area, max, points, figures } of charts) {
+        const [low = 0, value = 0, high = 0] = points[index] ?? [];
+        [high, value, low].forEach((figure, order) => {
+          const text = formatNumber(figure);
+          const target = figures[order];
+          if (target) target.textContent = text;
+          area.style.setProperty(`--y${order}`, `${(1 - figure / max) * 100}%`);
+        });
+        spoken.push(formatNumber(value));
+      }
+      input.ariaValueText = `${input.value}: la moto del medio, ${spoken[0]} CV y ${spoken[1]} kg`;
+    };
+    show();
+    input.addEventListener('input', show);
+    // El navegador recupera el año al volver atrás.
+    addEventListener('pageshow', show);
+    for (const { area } of charts) {
+      const point = ({ clientX }: PointerEvent) => {
+        const { left, width } = area.getBoundingClientRect();
+        input.value = String(from + Math.round(((clientX - left) / width) * span));
+        show();
+      };
+      area.addEventListener('pointermove', point);
+      area.addEventListener('pointerdown', point);
+    }
+  }
+</script>
+
+<style>
+  .evolution {
+    --at: 1;
+    /* Sitio para las cifras del eje, a la izquierda de la gráfica. */
+    --axis: 3.5rem;
+    --side: 0rem;
+
+    @media (min-width: 64rem) {
+      --side: calc(15rem + clamp(2rem, 4vw, 4rem));
+    }
+  }
+
+  figure {
+    display: grid;
+    gap: 1rem clamp(2rem, 4vw, 4rem);
+
+    & + & {
+      margin-top: 2.5rem;
+    }
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+
+      figcaption {
+        order: 2;
+      }
+    }
+  }
+
+  /* Las cifras van a la derecha, en el mismo orden que en la gráfica. */
+  figcaption {
+    h3 {
+      font-size: var(--text-subhead);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+
+      @media (min-width: 64rem) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    dl > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    dt {
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      line-height: 1.3;
+    }
+
+    dd b {
+      font-size: var(--text-subhead);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .value dt {
+      color: inherit;
+    }
+
+    .value b {
+      font-size: var(--text-figure);
+      line-height: 1;
+    }
+  }
+
+  .area {
+    position: relative;
+    margin-left: var(--axis);
+    height: clamp(12rem, 24vw, 21rem);
+    cursor: ew-resize;
+    touch-action: pan-y;
+
+    figure + figure & {
+      height: clamp(9rem, 16vw, 14rem);
+    }
+
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+  }
+
+  path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .grid {
+    stroke: var(--color-border);
+    stroke-width: 1;
+  }
+
+  .band {
+    fill: var(--color-plate);
+  }
+
+  .middle {
+    stroke: var(--color-foreground);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  .area .figures-of {
+    left: calc(var(--axis) * -1);
+  }
+
+  text {
+    fill: var(--color-muted-foreground);
+    font-size: var(--text-note);
+  }
+
+  .cursor {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--at) * 100%);
+    width: 1px;
+    background: var(--color-foreground);
+    pointer-events: none;
+
+    i {
+      position: absolute;
+      top: var(--y0, 0);
+      left: 0.5px;
+      width: 0.5625rem;
+      height: 0.5625rem;
+      border: 2px solid var(--color-foreground);
+      border-radius: 50%;
+      background: var(--color-background);
+      translate: -50% -50%;
+    }
+
+    .value {
+      top: var(--y1, 0);
+      width: 0.875rem;
+      height: 0.875rem;
+      background: var(--color-foreground);
+    }
+
+    .low {
+      top: var(--y2, 0);
+    }
+
+    @media (scripting: none) {
+      display: none;
+    }
+  }
+
+  .years,
+  .control {
+    display: block;
+    width: calc(100% - var(--axis) - var(--side));
+    margin-left: var(--axis);
+  }
+
+  .years {
+    height: 1.5rem;
+    margin-top: 0.5rem;
+    overflow: visible;
+
+    /* En un móvil solo caben los años de diez en diez. */
+    @media (max-width: 40rem) {
+      text:nth-child(even) {
+        display: none;
+      }
+    }
+  }
+
+  .control {
+    position: relative;
+
+    @media (scripting: none) {
+      display: none;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    /* El tirador va debajo de la línea del año. */
+    input {
+      width: calc(100% + 1.25rem);
+      margin-inline: -0.625rem;
+    }
+  }
+
+  details {
+    margin-top: 0.5rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    min-height: 2.75rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    svg {
+      transition: rotate var(--base) var(--ease-out);
+    }
+
+    [open] > & svg {
+      rotate: 180deg;
+    }
+  }
+
+  /* En un móvil no cabe cuántas motos cuentan cada año. */
+  .count {
+    @media (max-width: 40rem) {
+      display: none;
+    }
+  }
+
+  :is(th, td) {
+    padding: 0.25rem clamp(0.5rem, 2vw, 1.75rem) 0.25rem 0;
+    text-align: right;
+    white-space: nowrap;
+
+    &:first-child {
+      text-align: left;
+    }
+  }
+
+  thead th {
+    font-weight: 400;
+    color: var(--color-muted-foreground);
+  }
+</style>

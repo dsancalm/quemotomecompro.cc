@@ -16,6 +16,11 @@ export interface List {
   title: string;
   /** Para quién es la lista, en una frase. */
   about: string;
+  /**
+   * Lo que la distingue, para reconocerla sin leer: una cifra con su unidad o una palabra. Los
+   * récords enseñan la cifra de su primera moto.
+   */
+  mark?: [value: string, unit?: string];
   filters: Filters;
   /** Datos que deciden el orden y cuánto pesa cada uno, sobre 100. */
   weights: Weights;
@@ -27,6 +32,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para la ciudad',
     about: 'Scooters y motos ligeras para moverse a diario y aparcar fácil.',
+    mark: ['350', 'cc como máximo'],
     filters: {
       tipo: ['scooter', 'naked'],
       cilindrada: [undefined, 350],
@@ -40,6 +46,7 @@ export const LISTS: List[] = [
     title: 'Para viajar lejos',
     about:
       'Motos de viaje con potencia de sobra para ir cargado y con pasajero.',
+    mark: ['80', 'CV o más'],
     filters: {
       tipo: ['touring', 'sport-touring', 'adventure'],
       potencia: [80, undefined],
@@ -53,6 +60,7 @@ export const LISTS: List[] = [
     title: 'Para carreteras de curvas',
     about:
       'Naked, deportivas y supermoto de 65 a 130\u00a0CV que no pasan de 215\u00a0kg.',
+    mark: ['65–130', 'CV'],
     filters: {
       tipo: ['naked', 'sport', 'supermoto'],
       potencia: [65, 130],
@@ -67,6 +75,7 @@ export const LISTS: List[] = [
     title: 'Para pistas y caminos',
     about:
       'Trail de 250\u00a0cc o más y hasta 220\u00a0kg, para salir del asfalto.',
+    mark: ['220', 'kg como máximo'],
     filters: {
       tipo: ['adventure'],
       peso: [undefined, 220],
@@ -79,6 +88,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para el monte',
     about: 'Enduro, cross y trial, casi todas ligeras.',
+    mark: ['Monte'],
     filters: { tipo: ['enduro', 'cross', 'trial'] },
     weights: { peso: 50, ventas: 50 },
   },
@@ -87,6 +97,7 @@ export const LISTS: List[] = [
     group: 'Por uso',
     title: 'Para pasear sin prisa',
     about: 'Custom y clásicas para ir tranquilo.',
+    mark: ['Custom'],
     filters: {
       tipo: ['custom', 'classic'],
       cilindrada: [250, undefined],
@@ -99,6 +110,7 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Primera moto grande con el A2',
     about: 'Motos de 300\u00a0cc o más que se llevan con el A2 sin limitarlas.',
+    mark: ['A2'],
     filters: {
       carnet: ['A2'],
       tipo: ['naked', 'sport', 'adventure', 'custom', 'classic'],
@@ -113,6 +125,7 @@ export const LISTS: List[] = [
     title: 'Con el carnet de coche',
     about:
       'Gasolina de hasta 125\u00a0cc y 15\u00a0CV. En España basta el B con tres años de carnet.',
+    mark: ['B'],
     filters: { carnet: ['A1'], energia: ['gasoline'], anos: [2015, undefined] },
     weights: { ventas: 60, consumo: 40 },
   },
@@ -122,6 +135,7 @@ export const LISTS: List[] = [
     title: 'Con el asiento bajo',
     about:
       'Asiento a 790\u00a0mm o menos, 45\u00a0CV o más y hasta 230\u00a0kg, para llegar bien al suelo.',
+    mark: ['790', 'mm como máximo'],
     filters: {
       asiento: [undefined, 790],
       potencia: [45, undefined],
@@ -134,6 +148,7 @@ export const LISTS: List[] = [
     group: 'Por carnet y estatura',
     title: 'Para gente alta',
     about: 'Asiento a 850 mm o más, para no llevar las rodillas encogidas.',
+    mark: ['850', 'mm o más'],
     filters: {
       asiento: [850, undefined],
       tipo: ['adventure', 'naked', 'supermoto', 'sport-touring', 'touring'],
@@ -146,6 +161,7 @@ export const LISTS: List[] = [
     title: 'Ligeras y fáciles de mover',
     about:
       'De 250\u00a0cc o más y hasta 170\u00a0kg, para maniobrar sin esfuerzo en parado.',
+    mark: ['170', 'kg como máximo'],
     filters: {
       cilindrada: [250, undefined],
       peso: [undefined, 170],
@@ -158,6 +174,7 @@ export const LISTS: List[] = [
     group: 'Por gasto',
     title: 'Las que menos gastan',
     about: 'De 300\u00a0cc o más y hasta 4 litros a los 100.',
+    mark: ['4', 'litros a los 100'],
     filters: { cilindrada: [300, undefined], consumo: [undefined, 4] },
     weights: { consumo: 60, ventas: 40 },
   },
@@ -166,6 +183,7 @@ export const LISTS: List[] = [
     group: 'Por gasto',
     title: '400\u00a0km o más sin repostar',
     about: 'La autonomía sale del depósito y del consumo homologado.',
+    mark: ['400', 'km o más'],
     filters: {
       autonomia: [400, undefined],
       energia: ['gasoline'],
@@ -179,6 +197,7 @@ export const LISTS: List[] = [
     title: '300\u00a0cc o más por menos de 6500\u00a0€',
     about:
       'El precio es la tarifa de nueva en Países Bajos y solo sirve para comparar.',
+    mark: ['6500', '€ como máximo'],
     filters: {
       cilindrada: [300, undefined],
       precio: [undefined, 6500],
@@ -192,6 +211,7 @@ export const LISTS: List[] = [
     title: 'Mucha potencia por menos de 10.000\u00a0€',
     about:
       'Al menos 70\u00a0CV con una tarifa de nueva de hasta 10.000\u00a0€.',
+    mark: ['70', 'CV o más'],
     filters: {
       potencia: [70, undefined],
       precio: [undefined, 10_000],
@@ -205,6 +225,7 @@ export const LISTS: List[] = [
     title: 'Eléctricas',
     about:
       'Motos y scooters eléctricas, desde las de 45\u00a0km/h hasta las que valen para autopista.',
+    mark: ['0', 'litros'],
     filters: { energia: ['electric'] },
     weights: { ventas: 80, velocidad: 20 },
   },
@@ -213,6 +234,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Monocilíndricas de 350\u00a0cc o más',
     about: 'Motos de un solo cilindro, sencillas y con mucho empuje abajo.',
+    mark: ['1', 'cilindro'],
     filters: {
       cilindros: ['1'],
       // Las motos que se conocen como de 350 cc tienen 346 o 349.
@@ -227,6 +249,7 @@ export const LISTS: List[] = [
     title: 'Bicilíndricas de media cilindrada',
     about:
       'Motos de dos cilindros de 600 a 900\u00a0cc, un término medio que sirve para casi todo.',
+    mark: ['2', 'cilindros'],
     filters: {
       cilindros: ['2'],
       cilindrada: [600, 900],
@@ -238,8 +261,8 @@ export const LISTS: List[] = [
     slug: 'tricilindricas',
     group: 'Por motor',
     title: 'Tricilíndricas',
-    about:
-      'Motos de tres cilindros, con el empuje de una bicilíndrica y el estirón de una de cuatro.',
+    about: 'Motos de tres cilindros, de la Street Triple a la MT-09.',
+    mark: ['3', 'cilindros'],
     filters: { cilindros: ['3'] },
     weights: { ventas: 80, potencia: 20 },
   },
@@ -248,6 +271,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Naked de cuatro cilindros',
     about: 'Cuatro cilindros sin carenado, suaves y con mucha potencia arriba.',
+    mark: ['4', 'cilindros'],
     filters: { cilindros: ['4'], tipo: ['naked'] },
     weights: { ventas: 60, potencia: 40 },
   },
@@ -257,6 +281,7 @@ export const LISTS: List[] = [
     title: 'Con el motor en V',
     about:
       'De las SV a las Ducati, con 60\u00a0CV o más. Las custom tienen su propia lista.',
+    mark: ['V'],
     filters: {
       disposicion: ['v'],
       potencia: [60, undefined],
@@ -269,6 +294,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Con transmisión por cardán',
     about: 'Sin cadena que engrasar ni tensar.',
+    mark: ['Cardán'],
     filters: { transmision: ['shaft'] },
     weights: { ventas: 70, peso: 30 },
   },
@@ -278,6 +304,7 @@ export const LISTS: List[] = [
     title: 'Lo más nuevo',
     about:
       'De 300\u00a0cc o más. Primero, las que empezaron a matricularse más tarde.',
+    mark: ['2024', 'o después'],
     filters: { anos: [2024, undefined], cilindrada: [300, undefined] },
     weights: { anos: 90, ventas: 10 },
   },
@@ -286,6 +313,7 @@ export const LISTS: List[] = [
     group: 'Por época',
     title: 'Deportivas de los noventa',
     about: 'Deportivas a la venta entre 1990 y 1999, con 60\u00a0CV o más.',
+    mark: ['1990', 'a 1999'],
     filters: { tipo: ['sport'], anos: [1990, 1999], potencia: [60, undefined] },
     weights: { ventas: 70, potencia: 30 },
   },
@@ -295,6 +323,7 @@ export const LISTS: List[] = [
     title: 'Las naked de los 2000',
     about:
       'Naked de 60\u00a0CV o más a la venta entre 2000 y 2006, ahora de segunda mano.',
+    mark: ['2000', 'a 2006'],
     filters: { tipo: ['naked'], anos: [2000, 2006], potencia: [60, undefined] },
     weights: { ventas: 80, potencia: 20 },
   },
@@ -303,6 +332,7 @@ export const LISTS: List[] = [
     group: 'Por motor',
     title: 'Custom de 1000\u00a0cc o más',
     about: 'Custom de gran cilindrada de todas las épocas.',
+    mark: ['1000', 'cc o más'],
     filters: { tipo: ['custom'], cilindrada: [1000, undefined] },
     weights: { ventas: 60, cilindrada: 40 },
   },

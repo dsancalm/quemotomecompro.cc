@@ -1,24 +1,44 @@
 ---
+import { ChevronDown } from 'lucide-react';
+import { heftClass } from '~/bike/heft';
+import { flagshipOf, lineUp } from '~/bike/lineup';
+import { atScale } from '~/bike/scale';
 import { indexed } from '~/catalog';
-import { brandSlug, versionOf } from '~/catalog/names';
+import { toneOf } from '~/catalog/drawings';
+import { brandSlug, fullName, versionOf, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
-import { CATEGORY_PLURALS } from '~/catalog/specs';
+import { CATEGORY_PLURALS, formatNumber, formatSpec } from '~/catalog/specs';
+import BikeShot from '~/components/BikeShot';
+import Credit from '~/components/Credit';
 import Listing from '~/components/explorer/Listing.astro';
 import Pending from '~/components/explorer/Pending.astro';
+import { rangeOf } from '~/explore/filters';
 import Base from '~/layouts/Base.astro';
+import { DATA_YEAR } from '~/search/bikes';
+import { joinList } from '~/search/text';
+import { modelsByYear, type Saga, sagasOf, startOf } from '~/stats/brand';
+import { RECORDS, recordOf, topBrands } from '~/stats/stats';
 
-export const getStaticPaths = () =>
-  [...Map.groupBy(indexed, ({ brand }) => brand)].map(([brand, bikes]) => ({
-    params: { brand: brandSlug(brand) },
-    props: { brand, bikes },
-  }));
+export const getStaticPaths = () => {
+  const ranked = topBrands(indexed);
+  return [...Map.groupBy(indexed, ({ brand }) => brand)].map(([brand, bikes]) => {
+    const place = ranked.findIndex((one) => one.brand === brand);
+    return {
+      params: { brand: brandSlug(brand) },
+      props: { brand, bikes, place: place + 1, total: ranked[place]?.total ?? 0 },
+    };
+  });
+};
 
 interface Props {
   brand: string;
   bikes: IndexedBike[];
+  /** Puesto entre todas las marcas, según sus matriculaciones. */
+  place: number;
+  total: number;
 }
 
-const { brand, bikes } = Astro.props;
+const { brand, bikes, place, total } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const models = [...Map.groupBy(bikes, ({ model }) => model)].sort(([a], [b]) =>
   a.localeCompare(b, 'es', { numeric: true }),
@@ -28,25 +48,189 @@ const types = [...Map.groupBy(bikes, ({ category }) => category)]
   .flatMap(([type]) => (type ? CATEGORY_PLURALS[type] : []));
 const from = Math.min(...bikes.map(({ yearFrom }) => yearFrom));
 const to = Math.max(...bikes.map(({ yearTo }) => yearTo));
+/** Más abajo, el puesto no dice nada de una marca. */
+const MAX_PLACE = 30;
+/** Desde la undécima se leen mejor en cifras. */
+const ORDINALS = ['segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'séptima', 'octava', 'novena', 'décima'];
+const rank = place === 1 ? '' : `${ORDINALS[place - 2] ?? `${place}.ª`} `;
 const count = models.length === 1 ? 'Un modelo' : `${models.length} modelos`;
+
+/** Moto de la cabecera, que da color a la página. */
+const flagship = flagshipOf(bikes);
+/** Tamaño del nombre, en centésimas del ancho disponible, como en las fichas. */
+const longestWord = Math.max(...brand.split(/[ -]/).map((word) => word.length));
+const nameSize = Math.max(9, Math.min(27, Math.floor(138 / longestWord)));
+const lineSize = Math.max(12, Math.min(27, Math.floor(138 / brand.length)));
+
+const isElectric = bikes.every(({ fuel }) => fuel === 'electric');
+/** Con menos modelos, casi todos los récords son de la misma moto. */
+const MIN_MODELS = 4;
+const records =
+  models.length < MIN_MODELS
+    ? []
+    : [...(isElectric ? ([{ key: 'autonomia', title: 'La que más lejos llega' }] as const) : []), ...RECORDS].flatMap(({ key, title }) => {
+        const { of, unit } = rangeOf(key);
+        const bike = recordOf(bikes, key, indexed);
+        const value = bike && of(bike);
+        return value ? { title, bike, value, unit } : [];
+      }).slice(0, 4);
+
+const SHOWN = 6;
+/** Con menos, no hay nada que comparar. */
+const MIN_SHOWN = 3;
+const row = lineUp(bikes, SHOWN).toSorted(
+  (a, b) => (a.specs.wheelbaseMm ?? 0) - (b.specs.wheelbaseMm ?? 0),
+);
+const scales = atScale(row);
+const inWords = ['Tres', 'Cuatro', 'Cinco', 'Seis'][row.length - MIN_SHOWN];
+
+const years = modelsByYear(bikes);
+const peak = years.reduce((best, one) => (one.count >= best.count ? one : best));
+const latest = years.at(-1);
+const sagas = sagasOf(bikes, 6);
+const span = DATA_YEAR - startOf(bikes) + 1;
+const across = (index: number) => `${((index / span) * 100).toFixed(2)}%`;
+const marks = years.flatMap(({ year }, index) => (year % 5 ? [] : { year, index }));
+/** En un móvil, una letra ancha ocupa un 3,4 % de la línea. */
+const isLate = ({ model, generations }: Saga) =>
+  (generations[0]?.start ?? 0) + model.length * 3.4 > 100;
+const hasRange = peak.count > 3;
+const now = latest?.count ? `son ${latest.count}` : 'no queda ninguno';
+/** Alto del tramo de más potencia, en píxeles. Encima van el nombre y las cifras. */
+const BAR = 44;
+/** Los tramos de un modelo sin potencias conocidas miden todos lo mismo. */
+const FLAT_BAR = 16;
+const sagasTitle =
+  sagas.length === models.length
+    ? 'Cada modelo, con sus generaciones'
+    : sagas.some(({ generations }) => generations.length > 1)
+      ? 'Los modelos que más veces ha renovado'
+      : 'Los modelos más matriculados';
 ---
 
 <Base
   title={`Motos ${brand}: modelos y fichas técnicas`}
-  description={`Modelos de ${brand} que incluye el catálogo, con sus años, cilindrada, potencia y ficha técnica.`}
+  description={`Los modelos de ${brand} del catálogo, con sus años, cilindrada, potencia y ficha técnica.`}
+  tone={flagship ? toneOf(flagship) : 'drawing'}
 >
   <Pending slot="head" />
-  <header class="page-head wrap">
-    <p class="trail"><a href={`${base}marcas/`} class="link">Marcas</a></p>
-    <h1 class="wrap-anywhere">Motos {brand}</h1>
-    <p>
-      {count}, {from === to ? from : `de ${from} a ${to}`}{types.length > 0 && `. Sobre todo, ${new Intl.ListFormat('es').format(types.slice(0, 3))}`}.
-    </p>
-  </header>
-  <Listing preset={{ marca: [brand] }} />
+  <div class="intro">
+    <header class:list={['cover', { bare: !flagship }]}>
+      <div class="wrap">
+        <div class="name">
+          <p class="trail"><a href={`${base}marcas/`} class="link">Marcas</a></p>
+          <h1 class:list={['wrap-anywhere', `name-${nameSize}`, `line-${lineSize}`]}><span class="sr-only">Motos </span>{brand}</h1>
+        </div>
+        {
+          flagship && (
+            <div class="scene card painted">
+              <BikeShot bike={flagship} baseUrl={base} isEager isLarge sizes="(min-width: 64rem) 55vw, 75vw" />
+              <p class="shown"><a href={`${base}motos/${flagship.id}/`} class="link">{fullName(flagship)}, {yearRange(flagship)}</a></p>
+              <Credit bike={flagship} />
+            </div>
+          )
+        }
+        <div class="facts">
+          <p>
+            {count} {from === to ? `de ${from}` : `entre ${from} y ${to}`}{types.length > 1 && `, sobre todo ${joinList(types.slice(0, 3))}`}.
+            {place <= MAX_PLACE && ` Es la ${rank}marca más matriculada, con ${formatNumber(total)} motos.`}
+          </p>
+          <a href="#motos" class="go">Ver {bikes.length === 1 ? 'su moto' : `sus ${bikes.length} motos`}</a>
+        </div>
+        {
+          records.length > 0 && (
+            <dl class="records">
+              {records.map(({ title, bike, value, unit }) => (
+                <div>
+                  <dt>{title}</dt>
+                  <dd class={unit === 'CV' ? heftClass(value) : undefined}>{formatNumber(value)} <small>{unit}</small></dd>
+                  <dd class="whose"><a href={`${base}motos/${bike.id}/`} class="link">{bike.model}</a></dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+    </header>
+
+    {
+      row.length >= MIN_SHOWN && (
+        <section class="wrap line-up">
+          <h2>A la misma escala</h2>
+          <p class="note">{inWords} de las más matriculadas, de la más corta a la más larga entre ejes. Faltan las que no tienen foto de lado.</p>
+          <ul class={`of-${row.length}`}>
+            {row.map((bike, index) => (
+              <li class="card">
+                <BikeShot {bike} baseUrl={base} scale={scales[index]} />
+                <h3><a href={`${base}motos/${bike.id}/`}>{bike.model}</a></h3>
+                <Credit {bike} />
+                <p class="years">{formatSpec('wheelbaseMm', bike.specs)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+
+  <Listing preset={{ marca: [brand] }} isBelow />
+
+  {sagas.length > 1 && (
+  <section class="wrap history">
+    <h2>{hasRange ? `${peak.count} modelos a la vez en ${peak.year}` : sagasTitle}</h2>
+    {
+      hasRange && (
+        <>
+          <p class="note">Los modelos de {brand} que había a la venta cada año.{latest && latest !== peak && ` En ${latest.year} ${now}.`}</p>
+          <svg class="range" role="img" aria-label={`Modelos a la venta cada año: ${years.map(({ year, count }) => `${year}, ${count}`).join('; ')}`}>
+            {years.map(({ year, count }, index) => (
+              <rect x={across(index)} y={`${(1 - count / peak.count) * 100}%`} width={across(0.82)} height={`${(count / peak.count) * 100}%`} class:list={{ peak: year === peak.year }}><title>{`${year}: ${count}`}</title></rect>
+            ))}
+          </svg>
+        </>
+      )
+    }
+    <svg class="axis" aria-hidden="true">
+      {marks.map(({ year, index }) => <text x={across(index)} y="1em">{year}</text>)}
+    </svg>
+    {hasRange && <h3>{sagasTitle}</h3>}
+    <p class="note">{sagas.some(({ generations }) => generations.some(({ rise }) => rise)) && 'Cuanto más alto es el tramo, más potencia tiene. '}{sagas.some(({ generations }) => generations.some(({ isCurrent }) => isCurrent)) && `En color, las que se vendían en ${DATA_YEAR - 1} o ${DATA_YEAR}. `}Pulsa uno para ver su ficha.</p>
+    <ol class="sagas">
+      {
+        sagas.map((saga) => {
+          const isFlat = saga.generations.every(({ rise }) => !rise);
+          const lane = isFlat ? FLAT_BAR + 26 : BAR + 42;
+          return (
+          <li>
+            <svg height={lane}>
+              <title>{`Generaciones de ${saga.model}`}</title>
+              {/* El nombre va donde empieza su línea, salvo que en un móvil se saliera por la derecha. */}
+              <text class:list={['name', { wide: isLate(saga) }]} x={`${saga.generations[0]?.start.toFixed(2)}%`} y="1em">{saga.model}</text>
+              {isLate(saga) && <text class="name narrow" x="100%" y="1em">{saga.model}</text>}
+              {saga.generations.map(({ bike, start, length, years, power, rise, isCurrent }) => {
+                const height = isFlat ? FLAT_BAR : rise ? rise * BAR : 4;
+                const at = { x: `${start.toFixed(2)}%`, width: `${length.toFixed(2)}%` };
+                return (
+                  <a href={`${base}motos/${bike.id}/`} class:list={{ current: isCurrent, thin: years < 3 }}>
+                    <title>{`${fullName(bike)}, ${yearRange(bike)}${power ? `, ${power}` : ''}`}</title>
+                    <rect {...at} y={lane - height} {height} />
+                    {years > 1 && power && <text x={at.x} y={lane - height - 5} class:list={{ short: years < 7, tiny: years < 3 }}>{power}</text>}
+                    <rect {...at} y={22} height={lane - 22} class="press" />
+                  </a>
+                );
+              })}
+            </svg>
+          </li>
+          );
+        })
+      }
+    </ol>
+  </section>
+  )}
+
   {/* También sirve para llegar a cualquier ficha sin JavaScript y para los buscadores. */}
   <details class="wrap index">
-    <summary>Índice de modelos de {brand}</summary>
+    <summary>Índice de modelos de {brand} <ChevronDown size={20} aria-hidden="true" /></summary>
     <ul>
       {
         models.map(([model, versions]) => (
@@ -65,38 +249,423 @@ const count = models.length === 1 ? 'Un modelo' : `${models.length} modelos`;
 </Base>
 
 <style>
+  /* Al buscar o al llegar con filtros, lo que se quiere ver es la lista. */
+  :global([data-searching]) :is(.intro, .history) {
+    display: none;
+  }
+
+  .intro {
+    margin-bottom: var(--section);
+  }
+
+  .cover {
+    background: var(--stage);
+
+    > .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem clamp(2rem, 4vw, 4rem);
+      padding-block: 0.25rem 2rem;
+
+      @media (min-width: 64rem) {
+        grid-template: auto minmax(0, 1fr) auto / minmax(0, 5fr) minmax(0, 7fr);
+        row-gap: 1.25rem;
+        min-height: clamp(38rem, calc(100svh - var(--masthead)), 56rem);
+        padding-block: 1rem 2.25rem;
+      }
+    }
+
+    /* Sin foto, el nombre cruza la página. */
+    &.bare > .wrap {
+      gap: 1.5rem;
+      min-height: 0;
+      padding-bottom: clamp(2rem, 4vw, 3.5rem);
+
+      @media (min-width: 64rem) {
+        grid-template: none / minmax(0, 1fr) 24rem;
+      }
+    }
+  }
+
+  .name {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  /* La caja del nombre es más alta que sus letras, y taparía el enlace. */
+  .trail {
+    position: relative;
+    z-index: 1;
+    font-size: var(--text-small);
+
+    a {
+      display: inline-block;
+      padding-block: 0.5rem;
+    }
+  }
+
+  h1 {
+    margin: 0.5rem 0 0 -0.02em;
+    font-size: min(calc(var(--line) * 1cqi), 5.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+
+    @media (min-width: 64rem) {
+      font-size: calc(var(--name) * 1cqi);
+    }
+
+    .bare & {
+      @media (min-width: 64rem) {
+        font-size: min(calc(var(--line) * 1cqi), 18rem);
+      }
+    }
+  }
+
+  .scene {
+    min-width: 0;
+
+    /* En las listas, el nombre y la cifra van en fila. Aquí la foto llena el alto que deja su pie. */
+    @media (min-width: 64rem) {
+      display: grid;
+      grid-area: 1 / 2 / 3;
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    :global(.tile) {
+      aspect-ratio: 1.5;
+
+      @media (min-width: 64rem) {
+        aspect-ratio: auto;
+      }
+    }
+
+    :global(.shot) {
+      inset: 2% 0 5%;
+    }
+
+    > :global(.credit) {
+      inset: auto 0 0;
+      height: 2.75rem;
+      aspect-ratio: auto;
+    }
+  }
+
+  .shown {
+    padding-block: 0.75rem;
+    padding-right: 3rem;
+    font-size: var(--text-small);
+    line-height: 1.25rem;
+  }
+
+  .facts {
+    min-width: 0;
+
+    @media (min-width: 64rem) {
+      align-self: end;
+    }
+
+    p {
+      max-width: 40rem;
+      font-size: var(--text-lead);
+      text-wrap: pretty;
+    }
+  }
+
+  .records {
+    display: grid;
+    /* Dos por fila en un móvil, y una si la letra del navegador es muy grande. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: 1.5rem 1rem;
+    padding-top: 1rem;
+
+    @media (min-width: 48rem) {
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+    }
+
+    @media (min-width: 64rem) {
+      grid-column: 1 / -1;
+    }
+
+    dt,
+    .whose {
+      font-size: var(--text-small);
+      line-height: 1.3;
+    }
+
+    dd:not(.whose) {
+      margin-block: 0.25rem 0.375rem;
+      font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5rem);
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      white-space: nowrap;
+
+      &:not(.heft) {
+        font-weight: 600;
+        font-stretch: 110%;
+      }
+    }
+
+    small {
+      margin-left: -0.1em;
+      font-size: var(--text-lead);
+      font-weight: 400;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+  }
+
+  .note {
+    max-width: 44rem;
+    margin-top: 0.75rem;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+  }
+
+  .line-up {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+
+    ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem 0.5rem;
+      margin-top: 1rem;
+
+      @media (max-width: 22rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (min-width: 64rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+
+        &.of-3 {
+          grid-template-columns: repeat(3, minmax(0, 18rem));
+        }
+
+        &.of-4 {
+          grid-template-columns: repeat(4, minmax(0, 18rem));
+        }
+
+        &.of-5 {
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+      }
+    }
+
+    /* Todas se apoyan en la misma línea, sin caja, como en un aparcamiento. */
+    :global(.tile) {
+      overflow: visible;
+      background: none;
+
+      &::before {
+        content: none;
+      }
+    }
+
+    h3 {
+      margin-top: 1rem;
+      padding-right: 1.75rem;
+
+      @media (max-width: 47.99rem) {
+        padding-right: 0;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .history {
+    margin-top: var(--section);
+
+    h3 {
+      margin-top: 3rem;
+      font-size: var(--text-subhead);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  .range {
+    height: clamp(6rem, 12vw, 10rem);
+    margin-top: 1rem;
+
+    rect {
+      fill: var(--color-bar);
+    }
+
+    .peak {
+      fill: var(--paint);
+    }
+  }
+
+  .axis {
+    height: 1.375rem;
+    margin-top: 0.375rem;
+    overflow: visible;
+
+    text {
+      fill: var(--color-muted-foreground);
+      font-size: var(--text-note);
+
+      /* En un móvil solo caben los años de diez en diez. */
+      @media (max-width: 40rem) {
+        &:nth-child(even) {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .sagas {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+
+    svg {
+      overflow: visible;
+    }
+
+    rect {
+      fill: var(--color-bar);
+      stroke: var(--color-background);
+      stroke-width: 2px;
+      transition: fill var(--fast);
+    }
+
+    .current rect {
+      fill: var(--paint);
+    }
+
+    /* Toda la altura se puede pulsar, aunque el tramo sea bajo. */
+    a .press {
+      fill: transparent;
+      stroke: none;
+    }
+
+    /* En un móvil, los tramos de uno o dos años son más estrechos que un dedo. */
+    a.thin .press {
+      @media (max-width: 47.99rem) {
+        stroke: transparent;
+        stroke-width: 10px;
+        pointer-events: all;
+      }
+    }
+
+    text {
+      fill: var(--color-foreground);
+      font-size: var(--text-note);
+      pointer-events: none;
+
+      &.name {
+        font-size: min(1rem, 5vw);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      &.narrow {
+        display: none;
+        text-anchor: end;
+      }
+
+      @media (max-width: 79.99rem) {
+        &.tiny {
+          display: none;
+        }
+      }
+
+      @media (max-width: 47.99rem) {
+        &:is(.short, .wide) {
+          display: none;
+        }
+
+        &.narrow {
+          display: block;
+        }
+      }
+    }
+
+    .current text {
+      font-weight: 600;
+    }
+
+    a:is(:focus-visible, :active) rect:not(.press) {
+      fill: var(--color-foreground);
+    }
+
+    a:focus-visible {
+      outline: none;
+
+      .press,
+      &.thin .press {
+        stroke: var(--color-foreground);
+        stroke-width: 3px;
+      }
+    }
+
+    @media (hover: hover) {
+      a:hover rect:not(.press) {
+        fill: var(--color-foreground);
+      }
+    }
+  }
+
   .index {
     margin-top: var(--section);
 
     summary {
-      padding-block: 1rem;
-      border-top: 1px solid var(--color-border);
-      font-size: 1.125rem;
-      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+      min-height: 2.75rem;
+      font-size: var(--text-subhead);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      list-style: none;
       cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      svg {
+        flex: none;
+        transition: rotate var(--base) var(--ease-out);
+      }
+    }
+
+    &[open] summary svg {
+      rotate: 180deg;
     }
 
     ul {
       columns: 4 15rem;
       column-gap: 2rem;
+      margin-top: 1rem;
     }
 
     li {
       display: flex;
       flex-wrap: wrap;
       gap: 0 0.875rem;
-      padding-block: 0.5rem;
-      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 1rem;
       break-inside: avoid;
     }
 
     b {
       flex-basis: 100%;
+      font-weight: 600;
     }
 
-    a {
-      padding-block: 0.375rem;
-      font-size: 0.9375rem;
+    li a {
+      padding-block: 0.25rem;
+      font-size: var(--text-small);
     }
   }
 </style>

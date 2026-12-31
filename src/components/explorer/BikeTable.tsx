@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { figureOf } from '~/bike/figures';
-import { pictureOf } from '~/catalog/drawings';
+import { miniOf, pictureOf } from '~/catalog/drawings';
 import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import { withRange } from '~/catalog/specs';
@@ -25,7 +25,7 @@ interface Props {
 const COLUMNS = Object.keys(FIGURES) as (keyof typeof FIGURES)[];
 const SHORT: Partial<Record<RangeKey, string>> = {
   asiento: 'Asiento',
-  precio: 'De nueva',
+  precio: 'Precio de nueva',
   velocidad: 'Velocidad',
 };
 
@@ -38,11 +38,9 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
     const { current } = box;
     const active = current?.querySelector<HTMLElement>('[aria-sort]');
     const names = current?.querySelector<HTMLElement>('tbody th');
-    // Se centra en el hueco que deja la columna fija. Si quedara debajo, 2458 cc se leería como 458.
-    if (current && active && names)
-      current.scrollLeft =
-        active.offsetLeft -
-        (current.clientWidth + names.offsetWidth - active.offsetWidth) / 2;
+    // Queda al lado de los nombres. Si quedara debajo, 2458 cc se leería como 458.
+    if (current && names)
+      current.scrollLeft = active ? active.offsetLeft - names.offsetWidth : 0;
   }, [order]);
   return (
     <section
@@ -98,8 +96,11 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                 <th scope="row">
                   <a href={`${baseUrl}motos/${bike.id}/`}>
                     <img
-                      src={`${baseUrl}${pictureOf(bike)}`}
+                      src={`${baseUrl}${miniOf(pictureOf(bike))}`}
                       alt=""
+                      className={
+                        bike.photo && !bike.photo.cutout ? 'raw' : undefined
+                      }
                       loading="lazy"
                     />
                     <span>
@@ -118,7 +119,10 @@ export default function BikeTable({ bikes, baseUrl, order, onSort }: Props) {
                     <td key={key} data-active={order === key || undefined}>
                       {figure ? (
                         <>
-                          {figure.value} <small>{figure.unit}</small>
+                          {key === 'consumo' && !figure.value.includes(',')
+                            ? `${figure.value},0`
+                            : figure.value}{' '}
+                          <small>{figure.unit}</small>
                         </>
                       ) : (
                         <span className="none">

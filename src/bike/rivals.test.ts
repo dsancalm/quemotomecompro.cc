@@ -28,7 +28,7 @@ const brandsFor = (peers: Bike[]) =>
 describe('rivalsOf', () => {
   it('pone delante la que más se parece', () => {
     const big = bike('Honda', {
-      specs: { displacementCc: 800, powerKw: 70, weightKg: 210 },
+      specs: { displacementCc: 750, powerKw: 60, weightKg: 205 },
     });
     expect(brandsFor([big, bike('Suzuki')])).toEqual(['Suzuki', 'Honda']);
   });
@@ -94,13 +94,25 @@ describe('rivalsOf', () => {
       specs: { displacementCc: 50, powerKw: 50, weightKg: 190 },
     });
     expect(brandsFor([small, bike('Benelli', { specs: {} })])).toEqual([]);
-    // Una moto de 1100 tampoco compite con una de 650, pero una de 900 sí.
-    const larger = [1100, 900].map((displacementCc) =>
+    // Una moto de 900 tampoco compite con una de 650, pero una de 800 sí.
+    const larger = [900, 800].map((displacementCc) =>
       bike(`De ${displacementCc}`, {
         specs: { displacementCc, powerKw: 50, weightKg: 190 },
       }),
     );
-    expect(brandsFor(larger)).toEqual(['De 900']);
+    expect(brandsFor(larger)).toEqual(['De 800']);
+  });
+
+  // Con la Ultra Classic salía la Spyder, que tiene tres ruedas.
+  it('una de tres ruedas solo se compara con otras de tres ruedas', () => {
+    const trike = bike('Piaggio', { id: 'piaggio-mp3-500-2010' });
+    expect(brandsFor([trike])).toEqual([]);
+    expect(
+      rivalsOf(trike, [
+        own,
+        bike('Peugeot', { id: 'peugeot-metropolis-2013' }),
+      ]).map(({ brand }) => brand),
+    ).toEqual(['Peugeot']);
   });
 
   // Casi ninguna eléctrica tiene la potencia o el peso, y con esos datos no habría motos parecidas.

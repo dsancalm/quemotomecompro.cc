@@ -1,11 +1,14 @@
 ---
 import { MAX_COMPARED } from '~/bike/versus';
+import { indexed } from '~/catalog';
 import Duels from '~/components/Duels.astro';
 import Pending from '~/components/explorer/Pending.astro';
 import Comparator from '~/components/versus/Comparator';
+import { FEATURED_DUEL } from '~/home/picks';
 import Base from '~/layouts/Base.astro';
 import { catalogVersion } from '~/pages/indice.json';
 
+const featured = FEATURED_DUEL.flatMap((id) => indexed.find((bike) => bike.id === id) ?? []);
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -14,12 +17,8 @@ const base = import.meta.env.BASE_URL;
   description={`Compara hasta ${MAX_COMPARED} motos: potencia, peso, altura del asiento, consumo y precio, con un resumen de cuál elegir.`}
 >
   <Pending slot="head" />
-  <header class="page-head wrap">
-    <h1>Comparar motos</h1>
-    <p>Hasta {MAX_COMPARED} a la vez, con todos sus datos y un resumen de cuál te conviene.</p>
-  </header>
-  <noscript><p class="wrap">El comparador necesita JavaScript.</p></noscript>
-  <Comparator client:load baseUrl={base} indexUrl={`${base}indice.json?v=${catalogVersion}`}>
+  <noscript><p class="wrap mt-6">El comparador necesita JavaScript. Las motos que se ven son un ejemplo.</p></noscript>
+  <Comparator client:load baseUrl={base} indexUrl={`${base}indice.json?v=${catalogVersion}`} {featured}>
     <Duels />
   </Comparator>
 </Base>

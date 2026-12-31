@@ -39,6 +39,8 @@ export function toIndexed(
   { sources, photo, ...bike }: Bike,
   isSharedPhoto = false,
   cutout?: Cutout | null,
+  large?: number,
+  of?: 'version' | 'generation',
 ): IndexedBike {
   if (!photo) return bike;
   const { sourceUrl, ...credited } = photo;
@@ -48,6 +50,8 @@ export function toIndexed(
       ...credited,
       ...(isSharedPhoto && { isShared: true }),
       ...(cutout && { cutout }),
+      ...(large && { large }),
+      ...(of && { of }),
     },
   };
 }

@@ -1,13 +1,34 @@
 @layer theme, base, components, utilities;
 
 @layer components {
+  /*
+   * El titular comparte línea con la barra de la lista, para que la primera moto se vea cuanto antes. La
+   * frase de una búsqueda va encima de todo, a lo ancho.
+   */
   .explorer {
+    --bar: 4.25rem;
+
     display: grid;
     gap: 0 clamp(1.5rem, 3vw, 3rem);
-    scroll-margin-top: calc(var(--masthead) + 0.5rem);
+    scroll-margin-top: calc(var(--stuck) + 0.5rem);
 
     @media (min-width: 64rem) {
-      grid-template-columns: 17.5rem minmax(0, 1fr);
+      grid-template-columns: 18rem minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    > :is(h1, h2) {
+      padding-top: 1.25rem;
+      font-size: var(--text-subhead);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+
+      @media (min-width: 64rem) {
+        display: flex;
+        align-items: center;
+        min-height: var(--bar);
+        padding: 0;
+      }
     }
 
     > aside {
@@ -15,10 +36,11 @@
 
       @media (min-width: 64rem) {
         position: sticky;
-        top: var(--masthead);
+        top: var(--stuck);
         display: block;
+        grid-column: 1;
         align-self: start;
-        max-height: calc(100dvh - var(--masthead) - var(--tray));
+        max-height: calc(100dvh - var(--stuck) - var(--tray));
         margin-left: -0.5rem;
         padding: 0 0.5rem 2rem;
         overflow-y: auto;
@@ -28,9 +50,25 @@
       }
     }
 
-    h2 {
-      margin-bottom: 1rem;
-      font-size: 1.625rem;
+    > .found {
+      @media (min-width: 64rem) {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+      }
+    }
+
+    /* Si no se ha entendido la búsqueda, no hay nada que filtrar. */
+    > .asked,
+    > .found:has(> .toolbar.sr-only) {
+      grid-column: 1 / -1;
+    }
+
+    > .asked {
+      ~ .found {
+        @media (min-width: 64rem) {
+          grid-row: auto;
+        }
+      }
     }
 
     /* Tres o cuatro columnas, para que las 12 mejores llenen todas las filas. */
@@ -42,10 +80,241 @@
       }
     }
 
-    .cards + h2 {
-      margin-top: 3.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--color-border);
+    /* La que mejor encaja es la respuesta. Sale sola a lo grande y con su color. */
+    .answer {
+      > :first-child {
+        grid-column: 1 / -1;
+
+        > .tile {
+          background: var(--stage);
+        }
+
+        > .tile::before {
+          content: none;
+        }
+      }
+
+      /* Menos alta, para que el nombre quepa debajo de una respuesta de varias líneas. */
+      @media (max-width: 47.99rem) {
+        > :first-child {
+          --tall: 66.67cqi;
+
+          > :is(.tile, h3 a::after, .credit) {
+            aspect-ratio: 3 / 2;
+          }
+        }
+      }
+
+      @media (min-width: 48rem) {
+        > :first-child {
+          grid-row: span 2;
+          grid-column: span 2;
+          display: grid;
+          grid-template-rows: minmax(0, 1fr);
+          grid-template-columns: auto 1fr;
+
+          > :is(.tile, h3, .reasons, .misses) {
+            grid-column: 1 / -1;
+          }
+
+          /* Crece con las dos de al lado. Si no hay, este es su tamaño. */
+          > .tile {
+            aspect-ratio: auto;
+            min-height: 24rem;
+          }
+
+          > h3 {
+            padding-right: 9rem;
+            font-size: var(--text-figure);
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+
+            span {
+              margin-bottom: 0.25rem;
+              font-size: 1rem;
+            }
+
+            a::after {
+              inset: 0;
+              aspect-ratio: auto;
+            }
+          }
+
+          > :is(.compare, .credit) {
+            z-index: 1;
+          }
+
+          /* La «i» sigue en la esquina de la foto, que aquí crece con las tarjetas de al lado. */
+          > :is(.tile, .credit) {
+            grid-row: 1;
+          }
+
+          > .credit {
+            position: relative;
+            grid-column: 1 / -1;
+            aspect-ratio: auto;
+          }
+
+          > .place {
+            font-size: var(--text-figure);
+          }
+
+          > .figures > :first-child {
+            top: auto;
+            right: 0;
+            bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  /* Hasta que llega el programa, la frase buscada ocupa ya el sitio que va a tener en `.asked`. */
+  [data-searching] .explorer > h1 {
+    display: block;
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: clamp(1.25rem, 2vw, 1.75rem) 3.25rem 3.25rem 0;
+    font-size: 0;
+
+    &::after {
+      display: block;
+      max-width: 24ch;
+      font-size: var(--text-heading);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      overflow-wrap: anywhere;
+      content: var(--query);
+    }
+
+    ~ .found {
+      grid-row: auto;
+    }
+  }
+
+  .asked {
+    padding-block: clamp(1.25rem, 2vw, 1.75rem) 0;
+  }
+
+  .phrase {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+
+    :is(h1, h2) {
+      max-width: 24ch;
+      font-size: var(--text-heading);
+      line-height: 1.06;
+      overflow-wrap: anywhere;
+    }
+
+    &.is-long :is(h1, h2) {
+      max-width: 48ch;
+      font-size: clamp(1.25rem, 1rem + 1vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    span {
+      transition: color var(--base);
+    }
+
+    /* Las palabras que no cambian la respuesta quedan en segundo plano. */
+    [data-unused] {
+      color: var(--color-muted-foreground);
+    }
+
+    button {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin-top: calc((1.06 * var(--text-heading) - 2.75rem) / 2);
+      transition:
+        background-color var(--fast),
+        color var(--fast),
+        scale var(--fast) var(--ease-out);
+
+      &:active {
+        scale: var(--press);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-foreground);
+          color: var(--color-background);
+        }
+      }
+    }
+  }
+
+  .summary {
+    max-width: 50rem;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    min-height: 2.75rem;
+    margin-top: 0.5rem;
+
+    > :is(p, details[open]) {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    > p {
+      font-size: var(--text-lead);
+      line-height: 1.4;
+
+      @media (max-width: 47.99rem) {
+        font-size: 1rem;
+      }
+    }
+
+    > p + p {
+      margin-top: 0.25rem;
+    }
+
+    summary,
+    > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      list-style: none;
+      font-size: var(--text-small);
+      text-decoration: underline 1px;
+      text-underline-offset: 0.22em;
+      cursor: pointer;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: 2px;
+        }
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.375rem;
+      margin-bottom: 0.75rem;
+    }
+
+    li {
+      padding: 0.25rem 0.625rem;
+      background: var(--color-plate);
+      font-size: var(--text-small);
+    }
+
+    details p {
+      margin-bottom: 0.5rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      line-height: 1.45;
     }
   }
 
@@ -58,35 +327,35 @@
   }
 
   /* Filtros */
-  .group {
+  .group,
+  .rest {
     interpolate-size: allow-keywords;
-    border-bottom: 1px solid var(--color-border);
-    transition: padding-bottom 0.25s var(--ease-out);
 
     /* El contenido se recorta solo mientras se despliega. Después cortaría el contorno del foco. */
     &::details-content {
       height: 0;
       overflow-y: clip;
       transition:
-        height 0.25s var(--ease-out),
-        content-visibility 0.25s allow-discrete;
+        height var(--base) var(--ease-out),
+        content-visibility var(--base) allow-discrete;
     }
 
     &[open]::details-content {
       height: auto;
       overflow-y: visible;
       transition:
-        height 0.25s var(--ease-out),
-        content-visibility 0.25s allow-discrete,
-        overflow-y 0s 0.25s allow-discrete;
+        height var(--base) var(--ease-out),
+        content-visibility var(--base) allow-discrete,
+        overflow-y 0s var(--base) allow-discrete;
     }
 
-    summary {
+    > summary {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      min-height: 3rem;
-      font-weight: 700;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      font-weight: 600;
+      white-space: nowrap;
       list-style: none;
       cursor: pointer;
 
@@ -94,57 +363,71 @@
         display: none;
       }
 
-      i {
-        width: 0.5rem;
-        height: 0.5rem;
-        background: var(--color-primary);
+      /* Lo elegido se lee sin desplegar el filtro. */
+      > span {
+        min-width: 0;
+        margin-left: auto;
+        overflow: hidden;
+        font-size: var(--text-small);
+        font-weight: 400;
+        text-overflow: ellipsis;
       }
 
       svg {
+        flex: none;
         margin-left: auto;
-        transition:
-          rotate 0.35s var(--ease-spring),
-          scale 0.35s var(--ease-spring);
+        transition: rotate var(--base) var(--ease-out);
       }
 
-      &:active svg {
-        scale: 0.8;
+      > span + svg {
+        margin-left: 0;
       }
 
       @media (hover: hover) {
         &:hover {
-          color: var(--color-primary);
+          text-decoration: underline 1px;
+          text-underline-offset: 0.25em;
         }
       }
     }
 
-    &[open] {
-      padding-bottom: 1rem;
+    &[open] > summary svg {
+      rotate: 180deg;
+    }
+  }
 
-      summary svg {
-        rotate: 180deg;
-      }
+  .group {
+    border-bottom: 1px solid var(--color-border);
+    transition: padding-bottom var(--base) var(--ease-out);
+
+    &[open] {
+      padding-bottom: 1.125rem;
     }
 
     p {
       margin-top: 0.5rem;
       color: var(--color-muted-foreground);
-      font-size: 0.8125rem;
+      font-size: var(--text-note);
       line-height: 1.4;
     }
 
     > .link {
       min-height: 2.75rem;
-      font-size: 0.9375rem;
+      font-size: var(--text-small);
     }
   }
 
-  .options label {
+  .rest > summary {
+    min-height: 3.5rem;
+  }
+
+  .options label,
+  .rider label {
     display: flex;
     align-items: center;
     gap: 0.625rem;
     min-height: 2.25rem;
-    font-size: 0.9375rem;
+    font-size: var(--text-small);
     line-height: 1.25;
     cursor: pointer;
 
@@ -154,14 +437,108 @@
 
     @media (hover: hover) {
       &:hover {
-        color: var(--color-primary);
+        text-decoration: underline 1px;
+        text-underline-offset: 0.2em;
       }
     }
 
     small {
       margin-left: auto;
       color: var(--color-muted-foreground);
-      font-size: 0.8125rem;
+      font-size: var(--text-note);
+    }
+  }
+
+  .options [data-empty] {
+    color: var(--color-muted-foreground);
+  }
+
+  /* Tipo y carnet: casillas que se tocan enteras. La elegida se llena de tinta. */
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+
+    &[data-name="carnet"] {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    label {
+      position: relative;
+      display: grid;
+      gap: 0;
+      justify-items: start;
+      align-content: end;
+      height: 100%;
+      min-height: 3.25rem;
+      padding: 0.375rem 0.5rem;
+      background: var(--color-plate);
+      font-size: var(--text-note);
+      transition:
+        background-color var(--fast),
+        color var(--fast),
+        scale var(--fast) var(--ease-out);
+
+      &:active {
+        scale: var(--press);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: none;
+          box-shadow: inset 0 0 0 2px var(--color-foreground);
+        }
+      }
+
+      &:has([data-checked]) {
+        background: var(--color-foreground);
+        color: var(--color-background);
+
+        small {
+          color: inherit;
+        }
+      }
+
+      &:has(:focus-visible) {
+        outline: 3px solid var(--color-ring);
+        outline-offset: 2px;
+        box-shadow: var(--halo);
+      }
+    }
+
+    &[data-name="tipo"] label {
+      padding: 0.375rem 0.3125rem 0.3125rem;
+
+      > span {
+        letter-spacing: -0.025em;
+        white-space: nowrap;
+      }
+    }
+
+    img {
+      width: 100%;
+      height: 3.25rem;
+      margin-bottom: 0.25rem;
+      object-fit: contain;
+      object-position: 50% 100%;
+    }
+
+    label small {
+      margin: 0;
+    }
+
+    [data-empty] {
+      img {
+        opacity: 0.35;
+      }
+    }
+  }
+
+  .rider {
+    margin-top: 0.5rem;
+
+    label + label {
+      margin-top: 0.375rem;
     }
   }
 
@@ -182,8 +559,9 @@
       fill: var(--color-bar);
     }
 
-    .in {
-      fill: var(--color-primary);
+    /* Sin límites no se señala ninguna parte del reparto. */
+    &[data-limited] .in {
+      fill: var(--color-foreground);
     }
 
     rect {
@@ -213,16 +591,16 @@
     }
 
     .filled {
-      background: var(--color-primary);
+      background: var(--color-foreground);
     }
 
     .thumb {
       width: 1.375rem;
       height: 1.375rem;
-      border: 3px solid var(--color-primary);
+      border: 3px solid var(--color-foreground);
       border-radius: 50%;
       background: var(--color-background);
-      transition: scale 0.3s var(--ease-spring);
+      transition: scale var(--base) var(--ease-out);
 
       @media (pointer: coarse) {
         touch-action: none;
@@ -259,39 +637,33 @@
     margin-top: 0.75rem;
   }
 
-  /* Barra de la lista */
+  /*
+   * Barra de la lista. Se queda fija debajo de la cabecera, y los filtros puestos tienen en ella su sitio
+   * reservado para que la lista no se mueva al añadirlos.
+   */
   .toolbar {
+    position: sticky;
+    top: var(--stuck);
+    /* Por encima de una tarjeta con el crédito abierto. */
+    z-index: 3;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.625rem 0.75rem;
-    padding-block: 0.5rem 1rem;
+    gap: 0.75rem;
+    min-height: var(--bar);
+    background: var(--color-background);
 
-    /* Al bajar por la lista, los filtros y el orden se quedan debajo de la cabecera. */
-    @media (max-width: 63.99rem) and (min-height: 30.01rem) {
-      position: sticky;
-      top: var(--masthead);
-      /* Por encima de una tarjeta con el crédito abierto. */
-      z-index: 3;
-      margin: 0 calc(var(--gutter) * -1) 0.75rem;
-      padding: 0.5rem var(--gutter);
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-background);
-    }
-
-    /* La primera fila se esconde detrás de la cabecera. */
-    @media (max-width: 47.99rem) {
-      top: calc(var(--masthead) - 3.375rem);
-    }
-
-    p {
-      margin-right: auto;
-      font-size: 1.125rem;
+    > p {
+      flex: none;
+      margin-right: 0.5rem;
+      font-size: var(--text-lead);
+      line-height: 1;
+      white-space: nowrap;
 
       b {
-        font-size: 1.5rem;
-        font-stretch: 112%;
-        letter-spacing: -0.02em;
+        font-size: var(--text-subhead);
+        font-weight: 600;
+        font-stretch: 110%;
+        letter-spacing: -0.03em;
       }
     }
 
@@ -302,39 +674,72 @@
       @media (min-width: 64rem) {
         display: none;
       }
+
+      /* Deja sitio a «Más matriculadas» en el orden. */
+      @media (max-width: 21.99rem) {
+        gap: 0.375rem;
+        padding-inline: 0.625rem;
+      }
     }
 
     .order {
-      flex: 1 1 12rem;
-      max-width: 24rem;
+      flex: 0 1 auto;
+      margin-left: auto;
     }
 
-    /* El recuento y la vista van arriba. Los filtros y el orden, debajo. */
-    @media (max-width: 47.99rem) {
-      p {
-        flex-basis: calc(100% - 7rem);
+    /* El recuento y la vista van arriba y los filtros y el orden, debajo. Al bajar solo se quedan estos. */
+    @media (max-width: 63.99rem) {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0 calc(var(--gutter) * -1) 1rem;
+      padding: 0.5rem var(--gutter);
+      top: calc(var(--stuck) - 3.25rem);
+
+      /* «12 motos parecidas» ocupa dos líneas a 320 px para que la vista no baje a la fila de los filtros. */
+      > p {
+        flex: 1 1 calc(100% - 14rem);
+        margin-right: 0;
+        line-height: 1.1;
+        white-space: normal;
+      }
+
+      .views {
+        order: 1;
+      }
+
+      .chips {
+        order: 2;
+        flex-basis: 100%;
       }
 
       .open-filters,
       .order {
-        order: 1;
+        order: 3;
       }
 
       .order {
         flex: 1;
-        max-width: none;
+        margin: 0;
+      }
+
+      &:has(.chips) {
+        top: calc(var(--stuck) - 6.5rem);
       }
     }
-  }
 
-  /* El enlace enfocado con el teclado no queda debajo de la barra. */
-  .results :is(a, button, summary) {
-    @media (max-width: 63.99rem) and (min-height: 30.01rem) {
-      scroll-margin-top: 3.75rem;
+    /* En una pantalla tan baja taparía las motos. Con `static`, la página volvería arriba al girar el móvil. */
+    @media (max-height: 30rem) {
+      top: -12rem;
     }
   }
 
-  .order {
+  /* Lo que recibe el foco con el teclado no queda debajo de la barra. */
+  .results :is(a, button, summary) {
+    scroll-margin-top: 4.75rem;
+  }
+
+  .order,
+  .rider label:has(select) {
     display: flex;
     align-items: center;
     gap: 0.625rem;
@@ -345,7 +750,7 @@
       color: var(--color-muted-foreground);
       font-size: 0.9375rem;
 
-      @media (max-width: 79.99rem) {
+      @media (max-width: 95.99rem) {
         @apply sr-only;
       }
     }
@@ -364,7 +769,7 @@
       font-size: 1rem;
       text-overflow: ellipsis;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color var(--fast);
 
       /* Al lado de los filtros con su recuento, el nombre más largo cabe justo. */
       @media (max-width: 47.99rem) {
@@ -380,24 +785,35 @@
     }
   }
 
+  /* En el mapa no hay orden, y el selector de vista sigue en su sitio. */
+  .toolbar > .views:not(.order ~ *) {
+    margin-left: auto;
+  }
+
   .views {
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    flex: none;
 
     /* El fondo de la vista elegida se desliza de una a otra. */
     &::before {
       position: absolute;
-      inset: 0 50% 0 0;
+      inset: 0 66.67% 0 0;
       z-index: -1;
       background: var(--color-foreground);
-      transition: translate 0.3s var(--ease-out);
+      transition: translate var(--base) var(--ease-out);
       content: "";
     }
 
-    &:has(label:last-child :checked)::before {
+    &:has(label:nth-of-type(2) :checked)::before {
       translate: 100%;
+    }
+
+    &:has(label:nth-of-type(3) :checked)::before {
+      translate: 200%;
     }
 
     label {
@@ -425,18 +841,18 @@
       padding-inline: 0.75rem;
       border: 1px solid var(--color-input);
       transition:
-        color 0.2s,
-        scale 0.35s var(--ease-spring);
+        color var(--fast),
+        scale var(--fast) var(--ease-out);
     }
 
     label:active span {
-      scale: 0.96;
+      scale: var(--press);
     }
 
     b {
       font-weight: 500;
 
-      @media (max-width: 47.99rem) {
+      @media (max-width: 79.99rem) {
         @apply sr-only;
       }
     }
@@ -452,56 +868,54 @@
 
     @media (hover: hover) {
       :not(:checked) + span:hover {
-        color: var(--color-primary);
+        background: var(--color-plate);
       }
     }
   }
 
+  /* Una sola fila que se desliza. La etiqueta cortada indica que sigue. */
   .chips {
+    /* Sin esto, los textos ocultos de los filtros ensanchan la página. */
+    position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding-bottom: 1rem;
+    flex: 1 1 0;
+    gap: 0.375rem;
+    min-width: 0;
+    /* El margen deja sitio al contorno del foco, que se cortaría. */
+    margin: -0.375rem;
+    padding: 0.375rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    mask-image: linear-gradient(to left, transparent, #000 1.5rem);
 
-    li {
-      min-width: 0;
-      max-width: 100%;
+    @media (max-width: 63.99rem) {
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
     }
 
-    /* Una sola fila que llega al borde de la pantalla. La etiqueta cortada indica que sigue. */
-    @media (max-width: 47.99rem) {
-      position: relative;
-      flex-wrap: nowrap;
-      /* El margen de arriba deja sitio al contorno del foco, que se cortaría. */
-      margin: -0.375rem calc(var(--gutter) * -1) 0;
-      padding: 0.375rem var(--gutter) 1rem;
-      overflow-x: auto;
-      scroll-padding-inline: var(--gutter);
+    li {
+      flex: none;
+    }
 
-      li {
-        flex: none;
-        max-width: 90%;
-      }
+    li:last-child {
+      padding-right: 1.25rem;
     }
 
     button {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.375rem;
       min-height: 2.25rem;
-      max-width: 100%;
-      padding: 0.25rem 0.75rem;
-      background: #e3ebfc;
-      color: var(--color-primary-strong);
-      font-size: 0.9375rem;
-      font-weight: 500;
+      padding: 0.25rem 0.625rem;
+      background: var(--color-foreground);
+      color: var(--color-background);
+      font-size: var(--text-small);
       line-height: 1.3;
-      text-align: left;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
       transition:
-        background-color 0.2s,
-        color 0.2s,
-        scale 0.3s var(--ease-spring);
+        background-color var(--fast),
+        scale var(--fast) var(--ease-out);
 
       @media (pointer: coarse) {
         min-height: 2.75rem;
@@ -509,58 +923,52 @@
 
       @media (hover: hover) {
         &:hover {
-          background: var(--color-primary);
-          color: var(--color-primary-foreground);
-
-          svg {
-            rotate: 90deg;
-          }
+          background: var(--color-night-raised);
         }
       }
 
       &:active {
-        scale: 0.94;
+        scale: var(--press);
       }
 
       svg {
         flex: none;
-        transition: rotate 0.35s var(--ease-spring);
+      }
+    }
+
+    .offer {
+      background: none;
+      box-shadow: inset 0 0 0 1px var(--color-input);
+      color: inherit;
+
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-plate);
+        }
       }
     }
 
     .clear {
       background: none;
+      color: inherit;
       text-decoration-line: underline;
       text-underline-offset: 0.2em;
     }
   }
 
-  .summary {
-    /* Sin ninguna frase quedaría una franja vacía. */
-    &:not(:empty) {
-      margin-bottom: 1.25rem;
-      padding: 1rem 1.25rem;
-      background: var(--color-muted);
-    }
-
-    p {
-      max-width: 50rem;
-    }
-
-    p + p {
-      margin-top: 0.375rem;
-    }
-  }
-
-  .unknown,
-  .ranking {
+  .unknown {
     margin-bottom: 1.25rem;
     color: var(--color-muted-foreground);
     font-size: 0.9375rem;
   }
 
-  .results + .unknown {
+  .results ~ .unknown {
+    max-width: 50rem;
     margin-block: 2rem 0;
+
+    + .unknown {
+      margin-top: 0.25rem;
+    }
   }
 
   .more {
@@ -587,6 +995,8 @@
 
     h2 {
       margin: 0;
+      font-size: var(--text-subhead);
+      line-height: 1.15;
     }
 
     ul {
@@ -621,7 +1031,8 @@
   }
 
   /* La página se compiló sin los filtros de la dirección. Hasta aplicarlos no se enseña otra cosa. */
-  [data-pending] :is(.explorer .results, .toolbar p, .ranking, .more) {
+  [data-pending]
+    :is(.explorer .results, .toolbar p, .results ~ .unknown, .more) {
     visibility: hidden;
   }
 
@@ -639,6 +1050,8 @@
     overscroll-behavior-x: contain;
 
     /* La columna fija no tapa lo que recibe el foco. Es el ancho mínimo de `tbody th`. */
+    scroll-padding-left: 10.5rem;
+
     @media (min-width: 40.01rem) {
       scroll-padding-left: 13rem;
     }
@@ -666,14 +1079,14 @@
 
       thead th {
         position: sticky;
-        top: var(--masthead);
+        top: calc(var(--stuck) + var(--bar));
         z-index: 2;
         background: var(--color-background);
       }
 
       /* La moto enfocada con el teclado no queda debajo de los títulos. */
       tbody :is(a, button) {
-        scroll-margin-top: 3.75rem;
+        scroll-margin-top: calc(var(--bar) + 3.5rem);
       }
 
       /* Los títulos siguen a la vista y ya llevan la unidad. */
@@ -694,34 +1107,30 @@
       padding: 0;
       border-bottom: 2px solid var(--color-foreground);
       /* Con la letra más grande, en un portátil no caben todas las columnas. */
-      font-size: 0.8125rem;
-      font-weight: 500;
+      font-size: var(--text-note);
+      font-weight: 400;
       text-align: right;
       vertical-align: bottom;
 
       &:first-child {
-        padding-bottom: 0.625rem;
+        padding-bottom: 0.5rem;
         text-align: left;
       }
 
       &:nth-child(3) {
-        padding: 0 0.375rem 0.625rem;
+        padding: 0 0.5rem 0.5rem;
       }
 
       button {
         position: relative;
-        display: inline-flex;
+        display: flex;
         align-items: end;
-        min-height: 3.75rem;
-        padding: 0 0.375rem 0.625rem;
+        justify-content: end;
+        width: 100%;
+        min-height: 3rem;
+        padding: 0 0.5rem 0.5rem;
         line-height: 1.2;
         text-align: right;
-        white-space: nowrap;
-        transition: scale 0.35s var(--ease-spring);
-
-        &:active {
-          scale: 0.94;
-        }
 
         small {
           display: block;
@@ -729,15 +1138,16 @@
 
         svg {
           position: absolute;
-          top: 0;
-          right: 0.375rem;
+          bottom: 0.5rem;
+          left: 0.125rem;
           opacity: 0;
-          transition: opacity 0.2s;
+          transition: opacity var(--fast);
         }
 
         @media (hover: hover) {
           &:hover {
-            color: var(--color-primary);
+            text-decoration: underline 1px;
+            text-underline-offset: 0.2em;
 
             svg {
               opacity: 0.6;
@@ -746,45 +1156,54 @@
         }
       }
 
-      &[aria-sort] button {
-        color: var(--color-primary);
-        font-weight: 700;
+      /* La columna que ordena la tabla se lee de arriba abajo como una sola pieza. */
+      &[aria-sort] {
+        background: var(--color-foreground);
 
-        svg {
-          opacity: 1;
+        button {
+          color: var(--color-background);
+          font-weight: 600;
+
+          svg {
+            opacity: 1;
+          }
+        }
+
+        small {
+          color: inherit;
         }
       }
     }
 
     small {
       color: var(--color-muted-foreground);
-      font-size: 0.8125rem;
+      font-size: var(--text-note);
       font-weight: 400;
     }
 
     tbody :is(th, td) {
       border-bottom: 1px solid var(--color-border);
+      transition: background-color var(--fast);
     }
 
-    tbody tr {
-      transition: background-color 0.15s;
-
-      @media (hover: hover) {
-        &:hover,
-        &:hover th {
-          background: var(--color-muted);
-        }
+    @media (hover: hover) {
+      tbody tr:hover :is(th, td) {
+        background: var(--color-plate);
       }
     }
 
     td {
-      padding: 0.25rem 0.375rem;
+      padding: 0 0.5rem;
       text-align: right;
       white-space: nowrap;
 
+      &:nth-child(2) {
+        padding: 0;
+      }
+
       &[data-active] {
-        background: #eef3fe;
-        font-weight: 700;
+        background: var(--color-plate);
+        font-weight: 600;
       }
     }
 
@@ -798,30 +1217,29 @@
       left: 0;
       z-index: 1;
       background: var(--color-background);
-      font-weight: 700;
+      font-weight: 600;
       text-align: left;
-      transition: background-color 0.15s;
 
       a {
         display: flex;
         align-items: center;
         gap: 0.75rem;
-        min-height: 3.5rem;
-        padding-block: 0.375rem;
-        padding-right: 0.75rem;
-        line-height: 1.25;
+        min-height: 2.75rem;
+        padding: 0.25rem 0.75rem 0.25rem 0;
+        line-height: 1.2;
 
         @media (hover: hover) {
           &:hover {
-            color: var(--color-primary);
+            text-decoration: underline 1px;
+            text-underline-offset: 0.2em;
           }
         }
       }
 
       img {
         flex: none;
-        width: 4.5rem;
-        height: 3rem;
+        width: 3.5rem;
+        height: 2.25rem;
         object-fit: contain;
       }
 
@@ -829,8 +1247,12 @@
         display: block;
       }
 
+      small {
+        white-space: nowrap;
+      }
+
       @media (max-width: 40rem) {
-        min-width: 0;
+        min-width: 9.5rem;
         max-width: 10.5rem;
 
         img {
@@ -859,6 +1281,10 @@
     .range .filled {
       background: Highlight;
     }
+
+    .range .thumb:has(:focus-visible) {
+      outline-color: Highlight;
+    }
   }
 }
 
@@ -867,6 +1293,15 @@
  * la capa de utilidades, por lo que aquí se adaptan desde la misma capa.
  */
 @layer utilities {
+  /* La casilla cubre su recuadro, que es el que se llena al elegirla. */
+  .tiles [data-slot="checkbox"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
   .limits .limit {
     flex-direction: row;
     align-items: baseline;

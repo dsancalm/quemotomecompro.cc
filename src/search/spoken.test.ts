@@ -109,7 +109,7 @@ describe('frases de motero', () => {
 
   it.each([
     ['de los 2000 en adelante', 'Desde 2000'],
-    ['naked de los años 2000 a 2008', 'Años: 2000-2008'],
+    ['naked de los años 2000 a 2008', 'Años: 2000–2008'],
     ['trail 125 alta', 'Cilindrada: de 113 a 138 cc'],
     ['me he cansado de las r', 'Que no sea deportiva'],
     ['una r de litro', 'Tipo: deportiva'],
@@ -161,7 +161,7 @@ describe('frases de motero', () => {
     ],
     ['trail con buena autonomia, mas de 400 km', 'Autonomía: más de 400 km'],
     ['minimo 150 burros', 'Potencia: desde 150 CV'],
-    ['de finales de los 90 o principios de los 2000', 'Años: 1996-2003'],
+    ['de finales de los 90 o principios de los 2000', 'Años: 1996–2003'],
     ['que pase de 280 por hora', 'Velocidad máxima: más de 280 km/h'],
     ['menos de 4,5 a los 100', 'Consumo: menos de 4,5 l/100 km'],
     [
@@ -176,7 +176,7 @@ describe('frases de motero', () => {
     ['vusco moto para biajar', 'Viajes'],
     ['150 cv palante', 'Potencia: desde 150 CV'],
     ["de 2021 pa'ca", 'Desde 2021'],
-    ['entre el 98 y el 2006', 'Años: 1998-2006'],
+    ['entre el 98 y el 2006', 'Años: 1998–2006'],
     ['que no baje del 2018', 'Desde 2018'],
     ['como la mt-07 pero sin carenado', 'Tipo: naked'],
     [

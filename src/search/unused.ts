@@ -171,7 +171,7 @@ export function explainUntold(
     const isTold = (number: string) => isNumberTold(number, written);
     // "De los 90" y "los 2000" ya indican la década entera.
     const [, start = '', decade = ''] =
-      /Años: ((?:19|20)(\d0))-\d{3}9/.exec(label) ?? [];
+      /Años: ((?:19|20)(\d0))–\d{3}9/.exec(label) ?? [];
     const isDecadeTold = Boolean(start) && [start, decade].some(isTold);
     return !isDecadeTold && !numbers.every(isTold);
   });

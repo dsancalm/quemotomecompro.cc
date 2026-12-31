@@ -4,6 +4,7 @@ import {
   fireEvent,
   render,
   screen,
+  waitFor,
   within,
 } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -11,6 +12,7 @@ import { toColumns } from '~/columns';
 import { testBikes } from '~/search/testBikes';
 import type Comparator from './Comparator';
 
+const featured = testBikes.slice(0, 2);
 let View: typeof Comparator;
 beforeEach(async () => {
   // El catálogo se guarda en el módulo. Con uno nuevo, cada test parte de cero.
@@ -27,13 +29,16 @@ afterEach(() => {
 
 function open(
   search = '',
-  fetch: () => Promise<Response> = async () =>
-    Response.json(toColumns(testBikes)),
+  fetch: (url: string) => Promise<Response> = async (url) => {
+    if (url === '/c.json') return Response.json(toColumns(testBikes));
+    const bike = testBikes.find(({ id }) => url === `/motos/${id}.json`);
+    return bike ? Response.json(bike) : new Response(null, { status: 404 });
+  },
 ) {
   vi.stubGlobal('fetch', fetch);
   history.replaceState(null, '', `/comparar/${search}`);
   render(
-    <View baseUrl="/" indexUrl="/c.json">
+    <View baseUrl="/" indexUrl="/c.json" featured={featured}>
       <p>Las dudas de siempre</p>
     </View>,
   );
@@ -49,22 +54,67 @@ it('compara las motos de la dirección y destaca cuál elegir', async () => {
   open(`?id=${Z900}&id=${CB650R}&id=${Z900}&id=no-existe`);
   expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
   expect(document.title).toBe('Z900 o CB650R');
-  expect(document.querySelector('.verdict')?.textContent).toMatch(/^Elige /);
-  expect(screen.getByRole('table')).toBeTruthy();
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(
+    'Z900 o CB650R',
+  );
+  // Cada consejo va junto a su moto. Si se cruzaran, la página recomendaría la otra.
+  const lanes = screen.getAllByRole('listitem').map((lane) => lane.textContent);
+  expect(lanes[0]).toMatch(/Z900.*Elígela si buscas .*más potencia/);
+  expect(lanes[1]).toMatch(/CB650R/);
+  expect(screen.getByRole('table', { name: 'Todos los datos' })).toBeTruthy();
+});
+
+// El catálogo pesa cien veces más que dos motos, y en un móvil lento se esperaría por él.
+it('un enlace con las motos se ve sin esperar al catálogo', async () => {
+  open(`?q=z900 vs cb650r&id=${Z900}&id=${CB650R}`, async (url) => {
+    if (url === '/c.json') return new Promise(() => {});
+    return Response.json(testBikes.find(({ id }) => url.includes(id)));
+  });
+  expect(await compared()).toEqual(['Kawasaki Z900', 'Honda CB650R']);
 });
 
 // Quien pregunta espera la respuesta en grande, y una sola vez.
 it('contesta en grande a lo que se pregunta', async () => {
   open('?q=z900 2025 vs cb650r cual pesa mas');
   await compared();
-  const said = [...document.querySelectorAll('.verdict')].map(
+  const said = [...document.querySelectorAll('.versus .verdict')].map(
     ({ textContent }) => textContent,
   );
   expect(said[0]).toMatch(/^La que más pesa es la Z900/);
-  expect(said[1]).toMatch(/^Elige /);
+  expect(said[1]).toMatch(/^Elígela si buscas /);
   expect(document.querySelector('.notices')?.textContent).not.toMatch(
     /La que más pesa|Elige/,
   );
+});
+
+// Se copia para enviarlo, y quien lo recibe tiene que saber de qué motos habla y poder abrirlas.
+it('el resumen se copia con los nombres y el enlace', async () => {
+  const writeText = vi
+    .fn<(text: string) => Promise<void>>()
+    .mockResolvedValueOnce()
+    .mockRejectedValue(new Error('Sin permiso'));
+  vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } });
+  open(`?id=${Z900}&id=${CB650R}`);
+  await compared();
+  fireEvent.click(screen.getByRole('button', { name: 'Copiar resumen' }));
+  const button = await screen.findByRole('button', { name: 'Copiado' });
+  const [title, ...lines] = (writeText.mock.calls[0]?.[0] ?? '').split('\n');
+  expect(title).toBe('Z900 o CB650R');
+  expect(lines[0]).toMatch(/^La Z900 da \d+ CV más/);
+  expect(lines.at(-1)).toBe(location.href);
+
+  fireEvent.click(button);
+  expect(await screen.findByText(/^No se ha podido copiar/)).toBeTruthy();
+});
+
+// Si falta una moto de las que se han enviado, quien abre el enlace tiene que saberlo antes de comparar.
+it.each([
+  [[Z900, 'no-existe'], /ya no está en el catálogo/],
+  [testBikes.slice(0, 5).map(({ id }) => id), /lleva 5 motos/],
+])('avisa en la cabecera de lo que falta del enlace', async (ids, warning) => {
+  open(`?${ids.map((id) => `id=${id}`).join('&')}`);
+  await compared();
+  expect(document.querySelector('header')?.textContent).toMatch(warning);
 });
 
 // Un enlace antiguo o una dirección escrita a mano pueden llevar una búsqueda, y el comparador saldría
@@ -176,13 +226,13 @@ it('guarda en la barra la comparativa abierta desde la propia web', async () => 
   cleanup();
   open(versus);
   await compared();
-  expect(parked()).toEqual([Z900, CB650R]);
+  await waitFor(() => expect(parked()).toEqual([Z900, CB650R]));
   cleanup();
   // El enlace «Compararlas» también se puede pulsar en la ficha de una moto que ya está en la barra.
   localStorage.setItem('garage', JSON.stringify([{ id: Z900, name: 'x' }]));
   open(versus);
   await compared();
-  expect(parked()).toEqual([Z900, CB650R]);
+  await waitFor(() => expect(parked()).toEqual([Z900, CB650R]));
   cleanup();
   // Las motos que ya se habían elegido no se pierden.
   const own = [{ id: 'yamaha-mt-07-2021', name: 'x' }];
@@ -291,4 +341,18 @@ it('si el catálogo no carga, se puede reintentar', async () => {
   expect((await screen.findByRole('alert')).textContent).toContain('catálogo');
   fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
   expect(await compared()).toEqual(['Honda CB650R']);
+});
+
+// La comparativa se ve antes que el catálogo, que tarda más con una conexión lenta.
+it('se puede quitar una moto antes de que llegue el catálogo', async () => {
+  open(`?id=${Z900}&id=${CB650R}`, (url) => {
+    const bike = testBikes.find(({ id }) => url === `/motos/${id}.json`);
+    return bike
+      ? Promise.resolve(Response.json(bike))
+      : new Promise<Response>(() => {});
+  });
+  await compared();
+  fireEvent.click(screen.getByRole('button', { name: /^Quitar Honda CB650R/ }));
+  expect(await compared()).toEqual(['Kawasaki Z900']);
+  expect(location.search).not.toContain(CB650R);
 });

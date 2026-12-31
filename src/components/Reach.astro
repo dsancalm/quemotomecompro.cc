@@ -1,0 +1,303 @@
+---
+import { mmPerPixel } from '~/bike/scale';
+import { describeStature, INITIAL_STATURE, MAX_STATURE, MIN_STATURE } from '~/bike/stature';
+import { pictureOf } from '~/catalog/drawings';
+import type { IndexedBike } from '~/catalog/schema';
+import { isCluttered } from '~/explore/clutter';
+import { Shadow } from './BikeShot';
+
+interface Props {
+  bike: IndexedBike;
+  /** Altura del asiento, en milímetros. */
+  seat: number;
+}
+
+const { bike, seat } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const scale = mmPerPixel(bike);
+// La foto que lleva algo más que la moto ya sale entera más arriba.
+const cutout = scale && bike.photo && !isCluttered(bike.photo.file) ? bike.photo.cutout : undefined;
+/** Hueco para las cotas a cada lado de la moto, en milímetros. */
+const SIDE = 400;
+const [width = 0, height = 0, , y1 = 0, , y2 = 0] = cutout ?? [];
+const length = width * (scale ?? 0);
+// El suelo está donde apoyan las ruedas, a media altura entre las dos si la foto está algo inclinada.
+const ground = ((y1 + y2) / 2) * (scale ?? 0);
+const top = height * (scale ?? 0);
+/** Lo que se ve por encima del suelo, para que las motos bajas y las altas se comparen de una ficha a otra. */
+const sky = Math.min(0, ground - 1300);
+/** Ancho del dibujo y del bloque del asiento cuando no hay foto que valga. */
+const BLOCK = { width: 1700, seat: 820 };
+---
+
+{/* Las medidas son milímetros reales: la moto, el asiento y la estatura están a la misma escala. */}
+<section class="reach wrap" data-seat={seat}>
+  <div class="text">
+    <h2>¿Llego al suelo?</h2>
+    <p class="verdict" aria-live="polite">El asiento está a {seat} mm del suelo.</p>
+    <p class="detail">Mueve el mando hasta tu estatura para saber si llegas bien.</p>
+    <div class="control">
+      <label for="stature">Tu estatura <output for="stature">{describeStature(INITIAL_STATURE)}</output></label>
+      <input type="range" id="stature" class="slider" min={MIN_STATURE} max={MAX_STATURE} value={INITIAL_STATURE} autocomplete="off">
+    </div>
+    <p class="note">Es una estimación a partir de la estatura. También cuentan lo ancho que es el asiento y la bota que lleves.</p>
+  </div>
+  <div class="drawing">
+    {
+      cutout ? (
+        <>
+          <svg viewBox={`${-SIDE} ${sky} ${length + SIDE * 2} ${Math.max(top, ground) - sky + 40}`} role="img" aria-label={`La moto a escala, con el asiento a ${seat} mm`}>
+            <g class="seat">
+              <path d={`M${-SIDE} ${ground - seat}H${length + 60}M${-SIDE + 45} ${ground - seat}V${ground}m-45 0h90`} />
+              <text x={-SIDE + 85} y={ground - seat - 25}>{seat} mm</text>
+              <text x={-SIDE + 85} y={ground - seat} dy="1.2em">asiento</text>
+            </g>
+            <g class="own">
+              <path class="line" d={`M-60 ${ground}H${length + SIDE}`} />
+              <path class="stem" d={`M${length + SIDE - 45} ${ground}v-1`} />
+              <path d={`M${length + SIDE - 90} ${ground}h90`} />
+              <text class="limit" x={length + SIDE - 85} y={ground - 25} text-anchor="end" />
+              <text x={length + SIDE - 85} y={ground} dy="1.2em" text-anchor="end">llegas</text>
+            </g>
+            <svg width={length} height={top} viewBox={`0 0 ${width} ${height}`} overflow="visible" aria-hidden="true">
+              <Shadow {cutout} />
+              <image href={`${base}${bike.photo?.large ? `photos/grande/${bike.photo.file}` : pictureOf(bike)}`} width={width} height={height} />
+            </svg>
+          </svg>
+          <p class="legend" aria-hidden="true"><span>Asiento a {seat} mm</span><span class="own">Llegas a <span class="limit" /></span></p>
+        </>
+      ) : (
+        <svg class="block" viewBox={`0 -1100 ${BLOCK.width} 1104`} role="img" aria-label={`El asiento, a ${seat} mm del suelo`}>
+          {/* Sin una foto de lado no se finge una moto: el asiento es un bloque de su altura, y la tuya, una línea. */}
+          <path class="yours" d={`M0 0H${BLOCK.width}`} />
+          <rect class="body" width={BLOCK.seat} height={seat} y={-seat} />
+          <rect class="saddle" width={BLOCK.seat} height="22" y={-seat} />
+          <text x="44" y={-seat + 118}>Asiento</text>
+          <text class="big" x="34" y={-seat + 330}>{seat}<tspan class="unit" dx="24">mm</tspan></text>
+          <path d={`M0 0H${BLOCK.width}`} />
+          <g class="yours">
+            <text x={BLOCK.width} y="-32" text-anchor="end">Llegas bien hasta <tspan class="limit" /></text>
+            <text class="big" x={BLOCK.width} y="246" text-anchor="end"><tspan class="spare" /><tspan class="unit" dx="24">mm</tspan></text>
+            <text class="even" x={BLOCK.width} y="96" text-anchor="end">Justo</text>
+            <text x={BLOCK.width} y="346" text-anchor="end" class="which" />
+          </g>
+        </svg>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  import { describeStature, onStature, placeOf, ROOM, reachOf, readStature, saveStature } from '~/bike/stature';
+  import { reachableSeat } from '~/search/rider';
+
+  const reach = document.querySelector<HTMLElement>('.reach');
+  const input = reach?.querySelector('input');
+  if (reach && input) {
+    const seat = Number(reach.dataset.seat);
+    const write = (part: string, text: string) => {
+      for (const target of reach.querySelectorAll(part)) if (target.textContent !== text) target.textContent = text;
+    };
+    const paint = () => {
+      const stature = input.valueAsNumber;
+      const height = describeStature(stature);
+      const limit = reachableSeat(stature);
+      input.style.setProperty('--at', String(placeOf(stature)));
+      input.ariaValueText = height;
+      write('output', height);
+      write('.verdict', `${reachOf(stature, seat)} con ${height}.`);
+      const spare = Math.abs(limit - seat);
+      const which = limit < seat ? 'faltan' : 'sobran';
+      write('.detail', `Llegas bien hasta unos ${limit} mm, y este asiento está a ${seat}. ${spare < ROOM ? 'Con tan poca diferencia depende de tus piernas y de la bota.' : `Te ${which} ${spare} mm.`}`);
+      reach.toggleAttribute('data-even', spare < ROOM);
+      write('.spare', String(spare));
+      write('.which', `te ${which}`);
+      write('.limit', `${limit} mm`);
+      reach.style.setProperty('--reach', `${-limit}px`);
+      reach.style.setProperty('--limit', String(limit));
+    };
+    const show = (stature = readStature()) => {
+      if (stature) input.value = String(stature);
+      paint();
+    };
+    show();
+    input.addEventListener('input', paint);
+    input.addEventListener('change', () => saveStature(input.valueAsNumber));
+    onStature(show);
+  }
+</script>
+
+<style>
+  .reach {
+    display: grid;
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    align-items: end;
+    padding-top: var(--section);
+
+    @media (min-width: 64rem) {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .verdict {
+    margin-top: 1.25rem;
+    font-size: var(--text-subhead);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .detail {
+    max-width: 30em;
+    margin-top: 0.5rem;
+  }
+
+  .control {
+    margin-top: 1.75rem;
+
+    @media (scripting: none) {
+      display: none;
+    }
+
+    label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    output {
+      font-size: var(--text-name);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .note {
+    max-width: 34em;
+    margin-top: 0.5rem;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+  }
+
+  svg {
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* Las líneas pasan por detrás de la moto y asoman a los lados, para no taparla. */
+  path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .saddle {
+    fill: currentColor;
+  }
+
+  text {
+    fill: currentColor;
+    font-size: 80px;
+    letter-spacing: -0.02em;
+
+    @media (min-width: 64rem) {
+      font-size: 62px;
+    }
+
+    /* En el móvil no caben junto a la moto, y van debajo. */
+    @media (max-width: 39.99rem) {
+      display: none;
+    }
+  }
+
+  .block {
+    path {
+      stroke-width: 2px;
+    }
+
+    text {
+      display: block;
+      font-size: 68px;
+
+      @media (min-width: 64rem) {
+        font-size: 44px;
+      }
+    }
+
+    .big {
+      font-size: 250px;
+      font-weight: 600;
+      font-stretch: 110%;
+      letter-spacing: -0.05em;
+    }
+
+    .unit {
+      font-size: 74px;
+      font-weight: 400;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+
+    .which {
+      font-weight: 600;
+    }
+
+    .even {
+      display: none;
+      font-size: 110px;
+      font-weight: 600;
+    }
+
+    /* Una diferencia tan pequeña no se pone en grande. */
+    :global([data-even]) & .even {
+      display: block;
+    }
+
+    :global([data-even]) & :is(.yours .big, .which) {
+      display: none;
+    }
+
+    .body {
+      fill: var(--stage);
+    }
+
+    .yours {
+      transform: translateY(var(--reach, 0));
+
+      @media (scripting: none) {
+        display: none;
+      }
+    }
+  }
+
+  .legend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.75rem;
+
+    @media (min-width: 40rem) {
+      display: none;
+    }
+  }
+
+  .own {
+    color: var(--paint);
+    font-weight: 600;
+
+    path {
+      stroke-width: 2px;
+    }
+
+    .line,
+    text {
+      transform: translateY(var(--reach, 0));
+    }
+
+    .stem {
+      transform: scaleY(var(--limit, 0));
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+  }
+</style>

@@ -6,8 +6,8 @@ let giveBack = () => {};
 function lend(url) {
   if (!isSheet(url)) return;
   // La misma moto puede aparecer varias veces. Se elige la que está a la vista.
-  const photo = [...document.querySelectorAll('.card')]
-    .filter((card) => card.querySelector('h3 a')?.href === url)
+  const photo = [...document.querySelectorAll('.card, .stop, .lane')]
+    .filter((card) => card.querySelector('h3 a, .who a')?.href === url)
     .map((card) => card.querySelector('.shot img'))
     .find((img) => {
       const { top, bottom } = img?.getBoundingClientRect() ?? {};

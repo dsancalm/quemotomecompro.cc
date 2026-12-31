@@ -20,12 +20,12 @@ A website that helps you choose a motorcycle among the models sold since 1990 an
 
 Users describe the motorcycle they need in their own words and the website suggests the closest matches. It is non-profit and has no advertising or external services. The search runs in the browser.
 
-- **Search:** reads the type of motorcycle, its use, the driving licence, the rider's height and any figures in the text, and corrects typos. The answer also states any limit the user did not write.
-- **Catalogue with filters:** every motorcycle by type, make, licence, power, weight, seat height, price and ten other details, shown as photos or as a table.
+- **Search:** suggests motorcycles, makes and lists as the user types, on any page. It reads the type of motorcycle, its use, the driving licence, the rider's height and any figures in the text, and corrects typos. The answer also states any limit the user did not write.
+- **Catalogue with filters:** every motorcycle by type, make, licence, power, weight, seat height, price and ten other details, shown as photos, as a table or on a map of weight and power.
 - **Lists:** 30 selections, such as "First big bike on an A2 licence". The first 12 are the best by a stated criterion, and the rest follow.
-- **Comparison:** sets up to four motorcycles side by side in a table with a summary.
+- **Comparison:** sets up to four motorcycles side by side at their real scale, with a summary and a table.
 - **Statistics:** how motorcycles have changed since 1990 and what to expect from each type and each licence.
-- **Model pages:** gather the data of each generation with its sources, and show where its figures stand among motorcycles of the same type.
+- **Model pages:** gather the data of each generation with its sources, and show where its figures stand among motorcycles of the same type. Given the rider's height, they also tell whether the rider would reach the ground.
 
 ## Requirements and installation
 

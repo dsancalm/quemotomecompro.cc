@@ -16,14 +16,25 @@ from PIL import Image
 from scipy import ndimage
 
 RECORD = Path('src/catalog/cutouts.json')
-# Grados en los que empieza y acaba cada color en la rueda cromática.
-HUES = {
-    'red': (325, 16),
-    'orange': (16, 38),
-    'yellow': (38, 60),
-    'green': (60, 170),
-    'blue': (170, 325),
-}
+# Croma a partir del que un píxel se ve de color, y proporción de la moto que tiene que ser de un
+# mismo matiz para que sea el de la carrocería. Con menos solo son detalles, como unas llantas.
+VIVID = 0.09
+PAINTED = 0.11
+# Matrices de OKLab: https://bottosson.github.io/posts/oklab/
+TO_LMS = np.array(
+    [
+        [0.4122214708, 0.5363325363, 0.0514459929],
+        [0.2119034982, 0.6806995451, 0.1073969566],
+        [0.0883024619, 0.2817188376, 0.6299787005],
+    ]
+)
+TO_LAB = np.array(
+    [
+        [0.2104542553, 0.793617785, -0.0040720468],
+        [1.9779984951, -2.428592205, 0.4505937099],
+        [0.0259040371, 0.7827717662, -0.808675766],
+    ]
+)
 
 
 def contacts(photo):
@@ -51,40 +62,29 @@ def contacts(photo):
     return [round(value * scale) for value in (x1, y1, x2, y2)]
 
 
-def shares(hue, amount, total):
-    """Calcula qué proporción de la moto es de cada color."""
-    return {
-        name: amount[(hue - start) % 360 < (end - start) % 360].sum() / total
-        for name, (start, end) in HUES.items()
-    }
-
-
 def tone(photo):
-    """Devuelve el color de la carrocería o, en su defecto, el del detalle más visible (llantas…)."""
-    small = photo.resize((160, max(1, round(photo.height * 160 / photo.width))))
+    """Devuelve el matiz de la carrocería, en pasos de 15 grados de OKLCH, o si la moto es clara.
+
+    `steel` corresponde a las motos blancas y plateadas y `grey`, a las negras y grises.
+    """
+    small = photo.convert('RGBA').resize((160, max(1, round(photo.height * 160 / photo.width))))
     pixels = np.asarray(small, float) / 255
     pixels = pixels[pixels[..., 3] > 0.8][:, :3]
-    high = pixels.max(1)
-    chroma = high - pixels.min(1)
-    vivid = chroma > 0.15
-    red, green, blue = pixels[vivid].T
-    top, depth = high[vivid], chroma[vivid]
-    sextant = np.where(
-        top == red,
-        ((green - blue) / depth) % 6,
-        np.where(top == green, (blue - red) / depth + 2, (red - green) / depth + 4),
-    )
-    hue = sextant * 60
-    # El sol tiñe de naranja las motos grises, por lo que para este color se exige una proporción
-    # mayor.
-    warm = (hue > 16) & (hue < 60)
-    painted = np.where(warm & (depth < 0.3), 0, depth)
-    for amount, least in ((painted, 0.03), (depth > np.where(warm, 0.33, 0.25), 0.007)):
-        share = shares(hue, amount, len(pixels))
-        main = max(share, key=share.get)
-        if share[main] > least:
-            return main
-    return 'steel' if (high > 0.62).mean() > 0.27 else 'grey'
+    linear = np.where(pixels <= 0.04045, pixels / 12.92, ((pixels + 0.055) / 1.055) ** 2.4)
+    light, a, b = (np.cbrt(linear @ TO_LMS.T) @ TO_LAB.T).T
+    chroma = np.hypot(a, b)
+    hue = np.degrees(np.arctan2(b, a)) % 360
+    vivid = chroma > VIVID
+    if vivid.any():
+        # El matiz con más color a su alrededor, en una ventana de 45 grados.
+        amount = np.histogram(hue[vivid], 72, (0, 360), weights=chroma[vivid])[0]
+        peak = sum(np.roll(amount, step) for step in range(-4, 5)).argmax() * 5 + 2.5
+        offset = (hue - peak + 180) % 360 - 180
+        same = vivid & (abs(offset) <= 25)
+        if same.mean() >= PAINTED:
+            main = peak + np.average(offset[same], weights=chroma[same])
+            return round(main / 15) * 15 % 360
+    return 'steel' if (light > 0.75).mean() > 0.22 else 'grey'
 
 
 def describe(shot):

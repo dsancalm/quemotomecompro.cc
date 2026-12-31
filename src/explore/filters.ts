@@ -2,6 +2,7 @@ import type { IndexedBike, Specs } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
   CV_PER_KW,
+  capitalize,
   FUEL_NAMES,
   formatNumber,
   isInapplicable,
@@ -10,8 +11,6 @@ import {
 import { DATA_YEAR } from '~/search/bikes';
 import { LICENCES, licenceFor } from '~/search/licence';
 
-const capitalize = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1);
 const named =
   (names: Record<string, string>) =>
   (value: string): string =>

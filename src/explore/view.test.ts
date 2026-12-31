@@ -24,7 +24,7 @@ it('lo que se comparte se abre igual', () => {
     query: 'para viajar & dormir',
     filters: { potencia: [50, undefined] as [number, undefined] },
     order: 'precio' as const,
-    isTable: true,
+    look: 'tabla' as const,
   };
   expect(readView(writeView(view))).toEqual(view);
 });
@@ -39,6 +39,8 @@ it('cada tarjeta empieza por la cifra que decide el orden', () => {
     'seatHeightMm',
   );
   expect(leadingFigure('mejores', { ventas: 100 })).toBeUndefined();
+  // El año sería el mismo en casi todas las motos de la lista.
+  expect(leadingFigure('mejores', { anos: 90, ventas: 10 })).toBe('powerKw');
 });
 
 // Quien filtra por precio quiere ver el precio, que las tarjetas no enseñan si no se pide.
@@ -54,4 +56,18 @@ it('al filtrar por un dato, las tarjetas empiezan por él', () => {
   // Los años no son una cifra de la tarjeta.
   expect(lead({ anos: [2020, undefined] })).toBe('weightKg');
   expect(leadingFigure('consumo', {}, cheap)).toBe('consumptionL100Km');
+});
+
+// La marca ya está en la ruta, y el título seguiría hablando de ella con el catálogo entero debajo.
+it('en la página de una marca, la marca no se quita ni se escribe en la dirección', () => {
+  const brand = { marca: ['Honda'] };
+  const view = readView('?tipo=naked', brand);
+  expect(view.filters).toEqual({ ...brand, ...preset });
+  expect(writeView(view, brand)).toBe('?tipo=naked');
+  expect(readView('?todo', brand).filters).toEqual(brand);
+});
+
+// El campo no deja escribir más, y una frase de diez mil letras taparía toda la respuesta.
+it('una búsqueda enorme en la dirección se recorta como en el buscador', () => {
+  expect(readView(`?q=${'a'.repeat(10_000)}`).query).toHaveLength(200);
 });

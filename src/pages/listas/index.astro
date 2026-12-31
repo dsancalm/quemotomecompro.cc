@@ -1,22 +1,31 @@
 ---
+import { miniOf, pictureOf, toneOf } from '~/catalog/drawings';
+import { fullName } from '~/catalog/names';
 import { formatNumber } from '~/catalog/specs';
 import BikeShot from '~/components/BikeShot';
 import Credit from '~/components/Credit';
 import { faceOf } from '~/explore/faces';
-import { LISTS } from '~/explore/lists';
+import { type GROUPS, LISTS } from '~/explore/lists';
+import { markOf } from '~/explore/podium';
 import Base from '~/layouts/Base.astro';
 import { groups } from '~/layouts/menu';
 
 const base = import.meta.env.BASE_URL;
+
+/** Grupos que se reconocen por una moto. Los demás se reconocen por su cifra. */
+const WITH_PHOTO: (typeof GROUPS)[number][] = ['Por uso', 'Por época'];
+const RECORDS = 'Récords';
+
+/** La cifra más larga cabe en una línea, y la de un solo dígito no se come la placa. */
+const sizeOf = (value: string) => Math.min(52, Math.floor(135 / value.length));
 ---
 
 <Base
   title="Listas de motos: las mejores para cada uso"
   description={`${LISTS.length} listas de motos por uso, carnet, estatura, gasto, motor y época. Las 12 mejores de cada una y todas las demás, con filtros.`}
 >
-  <header class="page-head wrap">
+  <header class="wrap index-head">
     <h1>{LISTS.length} listas para elegir</h1>
-    <p>Cada una empieza por sus 12 mejores motos y sigue con las demás, con filtros.</p>
     <nav aria-label="Tipos de lista">
       <ul class="jump">
         {groups.map(({ name }, index) => <li><a href={`#grupo-${index + 1}`}>{name}</a></li>)}
@@ -27,71 +36,343 @@ const base = import.meta.env.BASE_URL;
     groups.map(({ name, lists }, group) => (
       <section id={`grupo-${group + 1}`} class="wrap group-of-lists">
         <h2>{name}</h2>
-        <ul class="cards">
-          {lists.map((list, index) => {
-            const { bike, total } = faceOf(list);
-            return (
-              <li class="card list-card">
-                <BikeShot {bike} baseUrl={base} isEager={!group && index < 2} />
-                <h3><a href={`${base}listas/${list.slug}/`}>{list.title}</a></h3>
-                <Credit {bike} />
-                <p>{list.about}</p>
-                <p class="years">{formatNumber(total)} motos</p>
-              </li>
-            );
-          })}
-        </ul>
+        {name === RECORDS ? (
+          <ol class="records">
+            {lists.map((list) => {
+              const { best: [best] } = faceOf(list);
+              const figure = best && markOf(best, list.weights);
+              return (
+                <li>
+                  <h3><a href={`${base}listas/${list.slug}/`}>{list.title}</a></h3>
+                  {best?.photo && <img src={`${base}${miniOf(pictureOf(best))}`} alt="" loading="lazy" width="240" height="180" />}
+                  {best && <p>{fullName(best)}</p>}
+                  {figure && <p class="mark">{figure.value} <small>{figure.unit}</small></p>}
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <ul class:list={['entries', `of-${lists.length}`]}>
+            {lists.map((list, index) => {
+              const { bike, best: [best], total } = faceOf(list);
+              const [value, unit] = list.mark ?? [list.title];
+              const hasPhoto = WITH_PHOTO.includes(name);
+              return (
+                <li class:list={['entry', hasPhoto ? 'card with-photo' : `plate tone-${toneOf(bike)}`]}>
+                  {hasPhoto && <BikeShot {bike} baseUrl={base} isEager={!group && index < 4} />}
+                  <p class:list={['mark', !hasPhoto && `mark-${sizeOf(value)}`]}>{value} {unit && <small>{unit}</small>}</p>
+                  <h3><a href={`${base}listas/${list.slug}/`}>{list.title}</a></h3>
+                  {hasPhoto && <Credit {bike} />}
+                  <p class="first-of">{formatNumber(total)} motos. {best && `La primera, ${fullName(best)}.`}{hasPhoto && best !== bike && ` En la foto, ${fullName(bike)}.`}</p>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
     ))
   }
 </Base>
 
 <style>
-  .group-of-lists {
-    padding-top: 3rem;
+  .index-head {
+    padding-block: 1.25rem 0;
 
-    h2 {
-      margin-bottom: 1.25rem;
+    h1 {
+      font-size: var(--text-heading);
     }
 
-    /* Columnas que reparten cada grupo en filas completas. */
+    @media (min-width: 64rem) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+
+      .jump {
+        margin: 0;
+      }
+    }
+  }
+
+  .group-of-lists {
+    padding-top: clamp(2.5rem, 5vw, 4.5rem);
+    scroll-margin-top: var(--masthead);
+
+    &:first-of-type {
+      padding-top: 1.75rem;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: var(--text-subhead);
+    }
+
+    h3 {
+      font-size: var(--text-name);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      text-decoration: underline 2px transparent;
+      text-underline-offset: 0.18em;
+      transition: text-decoration-color var(--fast);
+    }
+
+    @media (hover: hover) {
+      li:hover a {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .mark {
+    font-weight: 600;
+    font-stretch: 110%;
+    line-height: 0.85;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+
+    /* Con la letra del navegador muy grande, la unidad necesita dos líneas. */
+    small {
+      white-space: normal;
+      font-weight: 400;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+  }
+
+  .first-of {
+    margin-top: 0.375rem;
+    color: var(--color-muted-foreground);
+    font-size: var(--text-small);
+    line-height: 1.4;
+  }
+
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 0.625rem;
+
+    @media (min-width: 64rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem 1.25rem;
+
+      &.of-5 {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      /* Tres arriba y cuatro debajo. */
+      &.of-7 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+
+        > li {
+          grid-column: span 3;
+        }
+
+        > :nth-child(n + 5) {
+          grid-column: span 4;
+        }
+      }
+    }
+
+    /* Una lista suelta ocupa la fila entera. */
+    @media (max-width: 63.99rem) {
+      > :first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  /* La cifra de la lista va en la esquina de la foto, donde las motos llevan su puesto. */
+  .with-photo {
+    /* La moto empieza por debajo de la cifra. */
+    --row: 4.25rem;
+
+    @media (max-width: 47.99rem) {
+      --row: 3.75rem;
+
+      /* «cc como máximo» ocupa dos líneas. */
+      @media (max-width: 22.49rem) {
+        --row: 4.5rem;
+      }
+
+      > :global(.tile) {
+        aspect-ratio: 1;
+      }
+
+      > .mark small {
+        display: block;
+        margin: 0.25rem 0 0;
+        line-height: 1;
+      }
+    }
+
+    > .mark {
+      position: absolute;
+      top: 0.875rem;
+      right: 0.875rem;
+      left: 0.875rem;
+      font-size: min(clamp(1.75rem, 1rem + 2vw, 3rem), 22cqi);
+      pointer-events: none;
+
+      small {
+        margin-left: -0.1em;
+        font-size: var(--text-small);
+      }
+    }
+
+    > .first-of {
+      flex-basis: 100%;
+    }
+  }
+
+  /* Sin foto, la cifra llena la placa. */
+  .plate {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    padding: 0.875rem;
+    background: var(--color-plate);
+    transition:
+      background-color var(--fast),
+      color var(--fast),
+      scale var(--fast) var(--ease-out);
+
+    &:active {
+      scale: var(--press);
+    }
+
+    > .mark {
+      display: grid;
+      align-content: space-between;
+      min-height: 7.5rem;
+      margin-bottom: 1.25rem;
+      font-size: min(calc(var(--mark) * 1cqi), 9rem);
+
+      small {
+        margin-top: 0.625rem;
+        font-size: var(--text-small);
+        line-height: 1.2;
+      }
+    }
+
+    > .first-of {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      transition: color var(--fast);
+    }
+
+    a::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    a:focus-visible {
+      outline: none;
+      box-shadow: none;
+
+      &::after {
+        outline: 3px solid var(--color-ring);
+        outline-offset: 2px;
+        box-shadow: var(--halo);
+      }
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--stage);
+
+        .first-of {
+          color: inherit;
+        }
+      }
+
+      &:is(:global(.tone-grey, .tone-steel, .tone-photo, .tone-drawing)):hover {
+        background: var(--color-foreground);
+        color: var(--color-background);
+      }
+    }
+  }
+
+  /* Un récord es una moto y su cifra, y se lee como una clasificación. */
+  .records {
+    border-top: 2px solid;
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    img {
+      display: none;
+      width: 9rem;
+      height: 6.5rem;
+      object-fit: contain;
+    }
+
+    p:not(.mark) {
+      grid-row: 2;
+      color: var(--color-muted-foreground);
+    }
+
+    .mark {
+      grid-row: 1 / span 2;
+      grid-column: -2;
+      font-size: clamp(2.25rem, 1rem + 5vw, 5.5rem);
+
+      small {
+        font-size: var(--text-small);
+
+        @media (max-width: 63.99rem) {
+          display: block;
+          margin-top: 0.375rem;
+          line-height: 1;
+          text-align: right;
+        }
+      }
+    }
+
+    a::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
     @media (min-width: 48rem) {
-      .cards {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+      li {
+        grid-template-columns: minmax(0, 5fr) 9rem minmax(0, 4fr) minmax(0, 6fr);
+        gap: 0 clamp(1rem, 3vw, 3rem);
+        padding-block: 0.5rem;
+      }
 
-        &:has(> :nth-child(5):last-child) {
-          grid-template-columns: repeat(5, minmax(0, 1fr));
+      h3 {
+        font-size: var(--text-subhead);
+      }
 
-          /* Tres arriba y dos debajo. */
-          @media (max-width: 63.99rem) {
-            grid-template-columns: repeat(6, minmax(0, 1fr));
+      img {
+        display: block;
+      }
 
-            > li {
-              grid-column: span 2;
-            }
+      p:not(.mark) {
+        grid-row: auto;
+        grid-column: 3;
+      }
 
-            > :nth-child(n + 4) {
-              grid-column: span 3;
-            }
-          }
-        }
-
-        &:has(> :is(:nth-child(3), :nth-child(6)):last-child) {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        /* Tres arriba y cuatro debajo. */
-        &:has(> :nth-child(7):last-child) {
-          grid-template-columns: repeat(12, minmax(0, 1fr));
-
-          > li {
-            grid-column: span 3;
-          }
-
-          > :nth-child(-n + 3) {
-            grid-column: span 4;
-          }
-        }
+      .mark {
+        grid-row: auto;
+        text-align: right;
       }
     }
   }

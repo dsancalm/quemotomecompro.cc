@@ -10,4 +10,4 @@
 
 El consumo se calcula a partir del CO₂ homologado. El precio es la tarifa de nueva en Países Bajos, con el IVA y el impuesto de matriculación. El precio, el CO₂ y la velocidad de cada generación son los de sus dos últimos años con datos o, si suman menos de diez motos, también los de años anteriores. En las motos que ya no se venden, son los de sus últimos años a la venta. La velocidad solo se actualiza si esos dos años coinciden. Algunas marcas declararon ciertos años precios sin esos impuestos, y en esos casos el precio queda vacío (`pipeline/plausible.ts`). También quedan vacíos los datos que no publica ninguna fuente y los que se contradicen (`pipeline/errata.ts`).
 
-Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas, con las matrículas tapadas y muchas sin fondo, conservan la licencia de su fuente, anotada en cada ficha y junto a cada foto.
+Los datos de `catalog/`, normalizados, y las fotos de `public/photos/`, reducidas, con las matrículas tapadas, muchas sin fondo y algunas sin accesorios que no son de serie, conservan la licencia de su fuente, anotada en cada ficha y junto a cada foto.

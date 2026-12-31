@@ -16,3 +16,21 @@ it('descarga el catálogo una vez, y si falla se puede reintentar', async () => 
   await loadCatalog('/c.json');
   expect(fetch).toHaveBeenCalledTimes(2);
 });
+
+// Sin un límite, «Buscando…» no acabaría nunca y no habría forma de reintentarlo.
+it('si el servidor no contesta, se deja de esperar', async () => {
+  vi.resetModules();
+  vi.useFakeTimers();
+  const { loadCatalog: load } = await import('./load');
+  vi.stubGlobal(
+    'fetch',
+    (_: string, { signal }: RequestInit) =>
+      new Promise((_, reject) => {
+        signal?.addEventListener('abort', () => reject(signal.reason));
+      }),
+  );
+  const failure = expect(load('/c.json')).rejects.toThrow();
+  await vi.advanceTimersByTimeAsync(20_000);
+  await failure;
+  vi.useRealTimers();
+});

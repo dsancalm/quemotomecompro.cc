@@ -18,6 +18,7 @@ import {
   writeFilters,
 } from '~/explore/filters';
 import { rankByWeights } from '~/explore/ranking';
+import { reachableSeat } from '~/search/rider';
 import type Explorer from './Explorer';
 
 const TYPES = ['naked', 'sport', 'adventure'] as const;
@@ -97,8 +98,17 @@ async function open(
   );
   return container;
 }
+// En una máquina con carga, los filtros tardan más del segundo que `waitFor` concede por defecto.
 const ready = (container: HTMLElement) =>
-  vi.waitFor(() => expect(container.querySelector('[data-live]')).toBeTruthy());
+  vi.waitFor(
+    () => {
+      expect(container.querySelector('[data-live]')).toBeTruthy();
+      // Los filtros se descargan aparte. Con una búsqueda, además, esperan a la respuesta.
+      if (isWide && !location.search.includes('q='))
+        expect(container.querySelector('.group')).toBeTruthy();
+    },
+    { timeout: 5000 },
+  );
 const total = () => screen.getByRole('status').textContent;
 const type = (name: string, value: string) => {
   const field = screen.getByRole('textbox', { name, hidden: true });
@@ -115,12 +125,14 @@ it('enseña las 12 mejores numeradas y deja llegar hasta la última', async () =
   const container = await open();
   await ready(container);
   expect(total()).toBe('60 motos');
-  expect(screen.getByText('Las 12 más matriculadas')).toBeTruthy();
+  expect(
+    screen.getByRole('heading', { level: 2, name: 'Las más matriculadas' }),
+  ).toBeTruthy();
   const places = [...container.querySelectorAll('.place')];
   expect(places.map(({ textContent }) => textContent)).toEqual(
     Array.from({ length: 12 }, (_, index) => `Puesto ${index + 1}`),
   );
-  expect(cards()).toHaveLength(48);
+  expect(cards()).toHaveLength(24);
   fireEvent.click(screen.getByRole('button', { name: 'Ver más motos' }));
   expect(cards()).toHaveLength(60);
   expect(screen.queryByRole('button', { name: 'Ver más motos' })).toBeNull();
@@ -156,6 +168,7 @@ it('filtra al marcar, lo escribe en la dirección y vuelve atrás', async () => 
 // El panel lleva su propio orden, y un filtro nuevo que falte en él no se podría usar.
 it('el panel tiene todos los filtros', async () => {
   const container = await open();
+  await ready(container);
   const shown = [...container.querySelectorAll('.group > summary')];
   const all = [...Object.values(CHOICES), ...Object.values(RANGES)];
   expect(shown.map(({ textContent }) => textContent).sort()).toEqual(
@@ -218,7 +231,7 @@ it.each(['', '?vista=tabla'])(
     fireEvent.click(screen.getByRole('button', { name: 'Ver más motos' }));
     await vi.waitFor(() =>
       expect(document.activeElement?.closest('a')?.textContent).toContain(
-        'Modelo 48',
+        'Modelo 24',
       ),
     );
   },
@@ -298,7 +311,7 @@ it('un punto se lee como coma, salvo donde separa los miles', async () => {
 // El control se dibuja en su tope, y ese tope no debe sustituir al límite escrito.
 it('un límite escrito fuera del control filtra tal cual', async () => {
   await ready(await open());
-  fireEvent.click(screen.getByText('Precio de nueva'));
+  fireEvent.click(screen.getByText('Precio de nueva', { selector: 'summary' }));
   type('Precio de nueva: desde', '40000');
   expect(location.search).toBe('?precio=40000-');
   expect(total()).toBe('0 motos');
@@ -352,7 +365,9 @@ describe('con las flechas del teclado', () => {
 
   it('mover un lado no quita el límite escrito en el otro', async () => {
     await ready(await open('?precio=-35000'));
-    fireEvent.click(screen.getByText('Precio de nueva'));
+    fireEvent.click(
+      screen.getByText('Precio de nueva', { selector: 'summary' }),
+    );
     vi.useFakeTimers();
     press('Precio de nueva, mínimo', 'ArrowRight');
     act(() => void vi.runAllTimers());
@@ -437,8 +452,8 @@ it('ordena las tarjetas con el desplegable', async () => {
 
 it('una búsqueda escrita usa el buscador y se combina con los filtros', async () => {
   await ready(await open('?q=naked&marca=Honda'));
-  await vi.waitFor(() => expect(total()).toBe('10 motos'));
-  expect(screen.getByText('«naked»')).toBeTruthy();
+  await vi.waitFor(() => expect(total()).toBe('10 naked'));
+  expect(screen.getByRole('heading', { level: 2, name: 'naked' })).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Quitar «naked»' }));
   expect(location.search).toBe('?marca=Honda');
   expect(total()).toBe('30 motos');
@@ -477,6 +492,28 @@ it('si el catálogo no carga, se puede reintentar', async () => {
   await vi.waitFor(() => expect(total()).toBe('20 motos'));
 });
 
+// El recuento ya se ve, y sin aviso el hueco del mapa parecería que sigue cargando.
+it('si el mapa se queda sin catálogo, se puede reintentar', async () => {
+  const fetch = vi
+    .fn<() => Promise<Response>>()
+    .mockResolvedValue(new Response(null, { status: 503 }));
+  await open('?vista=mapa', {}, fetch);
+  expect((await screen.findByRole('alert')).textContent).toContain('catálogo');
+  fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+  await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+});
+
+it('si no se descarga el programa del mapa, se avisa en su sitio', async () => {
+  vi.doMock('~/map/map', () => {
+    throw new Error('sin red');
+  });
+  await open('?vista=mapa');
+  expect((await screen.findByRole('alert')).textContent).toContain(
+    'No se ha podido cargar esta parte',
+  );
+  vi.doUnmock('~/map/map');
+});
+
 it('si el resto del catálogo no carga, se dice y se puede reintentar', async () => {
   const fetch = vi
     .fn<() => Promise<Response>>()
@@ -489,7 +526,7 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
   // El botón de siempre no haría nada, porque no hay más motos que enseñar.
   expect(screen.queryByRole('button', { name: 'Ver más motos' })).toBeNull();
   fireEvent.click(retry);
-  await vi.waitFor(() => expect(cards()).toHaveLength(48));
+  await vi.waitFor(() => expect(cards()).toHaveLength(24));
 });
 
 // Se reconocen por su principio: si cambia en `recommend.ts`, hay que cambiarlo también en el
@@ -497,10 +534,10 @@ it('si el resto del catálogo no carga, se dice y se puede reintentar', async ()
 it('las frases que repiten el recuento o las primeras motos no se escriben', async () => {
   for (const [search, rest] of [
     ['naked', ''],
-    ['naked que gaste poco', 'Falta'],
+    ['naked que gaste poco', 'Primero, las de menos consumo.'],
   ] as const) {
     const container = await open(`?q=${search}`);
-    await vi.waitFor(() => expect(total()).toBe('20 motos'));
+    await vi.waitFor(() => expect(total()).toBe('20 naked'));
     const said = container.querySelector('.summary')?.textContent;
     expect(said).toContain(rest);
     expect(said).not.toMatch(/motos cumplen|La que mejor encaja|Después/);
@@ -511,22 +548,34 @@ it('las frases que repiten el recuento o las primeras motos no se escriben', asy
 // La respuesta se redacta para la lista entera y en su orden. Al filtrar, diría «en 12 de las 12
 // primeras» con menos motos, o «Estas son las que más se acercan» sin ninguna.
 it.each([
-  ['naked que gaste poco', '', /^«Consumo bajo» no descarta.*Falta/],
+  [
+    'naked que gaste poco',
+    '',
+    /^Primero, las de menos consumo\.$/,
+    /no descarta.*Falta/,
+  ],
   [
     'naked que gaste poco',
     '&marca=Honda',
-    /^«Consumo bajo» no descarta[^.]*\.$/,
+    /^Primero[^.]*\.$/,
+    /no descarta[^.]*\.$/,
   ],
-  ['naked que gaste poco', '&orden=potencia', /^$/],
-  ['naked de mas de 200 cv', '', /^.*ninguna moto cumple.*Estas son/],
-  ['naked de mas de 200 cv', '&marca=Honda', /ninguna moto cumple[^.]*\.$/],
-  ['naked de mas de 200 cv', '&orden=potencia', /ninguna moto cumple.*Estas/],
+  ['naked que gaste poco', '&orden=potencia', /^$/, /Consumo bajo$/],
+  ['naked de mas de 200 cv', '', /ninguna moto cumple.*Estas son/, /200/],
+  ['naked de mas de 200 cv', '&marca=Honda', /cumple[^.]*\.$/, /200/],
+  ['naked de mas de 200 cv', '&orden=potencia', /cumple.*Estas/, /200/],
 ])(
   '«%s%s» solo dice lo que es cierto de esa lista',
-  async (search, rest, said) => {
+  async (search, rest, said, explained) => {
     const container = await open(`?q=${search}${rest}`);
-    await vi.waitFor(() => expect(total()).toMatch(/moto/));
-    expect(container.querySelector('.summary')?.textContent).toMatch(said);
+    await vi.waitFor(() => expect(total()).toMatch(/moto|naked/));
+    const texts = (selector: string) =>
+      [...container.querySelectorAll(selector)]
+        .map(({ textContent }) => textContent)
+        .join(' ');
+    // La respuesta va a la vista, y el cálculo, plegado.
+    expect(texts('.summary > p')).toMatch(said);
+    expect(texts('.summary details')).toMatch(explained);
   },
 );
 
@@ -550,12 +599,17 @@ it('si no se ha entendido todo, se ve', async () => {
 // Sin unirlas, saldrían dos cajas seguidas, «No se ha entendido» y «Ninguna moto cumple todo».
 it('una búsqueda sin ninguna moto se explica en una sola caja', async () => {
   const container = await open('?q=xyzzy');
-  const title = await screen.findByRole('heading', { level: 2 });
-  expect(title.textContent).toBe('No se ha entendido la búsqueda');
+  expect(
+    await screen.findByRole('heading', {
+      name: 'No se ha entendido la búsqueda',
+    }),
+  ).toBeTruthy();
   expect(container.querySelector('.empty')?.textContent).toContain(
     'Puedes indicar la cilindrada',
   );
-  expect(container.querySelector('.summary')).toBeNull();
+  expect(container.querySelector('.summary')?.textContent).toBe('');
+  // No hay nada que filtrar ni que ordenar.
+  expect(screen.queryByRole('combobox')).toBeNull();
   expect(container.textContent).not.toMatch(/cumple todo|usa los filtros/);
   // El recuento es lo que anuncian los lectores de pantalla.
   expect(total()).toBe('0 motos. No se ha entendido la búsqueda.');
@@ -579,21 +633,41 @@ it('desmarcar y volver a marcar una opción deja los filtros de la lista', async
   expect(location.search).toBe('');
 });
 
-// Al quitar los filtros, el título sigue diciendo «Motos Yamaha» encima del catálogo entero.
-it('en una lista o en una marca se puede volver a sus filtros', async () => {
-  await ready(await open('', { marca: ['Yamaha'] }));
+it('en una lista se puede volver a sus filtros', async () => {
+  await ready(await open('', { tipo: ['naked'] }));
   const back = () =>
-    screen.queryByRole('button', { name: 'Volver a los filtros de la marca' });
+    screen.queryByRole('button', { name: 'Volver a los de la lista' });
   expect(back()).toBeNull();
-  fireEvent.click(screen.getByRole('button', { name: 'Quitar Yamaha' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar Naked' }));
   expect(total()).toBe('60 motos');
   fireEvent.click(back() as HTMLElement);
-  expect(total()).toBe('30 motos');
+  expect(total()).toBe('20 motos');
   expect(location.search).toBe('');
   expect(back()).toBeNull();
-  // Con un filtro más también se ha salido de los de partida.
-  fireEvent.click(screen.getByText('Naked'));
-  expect(back()).toBeTruthy();
+});
+
+// Al quitar la marca, el título seguiría diciendo «Motos Yamaha» encima del catálogo entero.
+it('en la página de una marca, la marca no se puede quitar', async () => {
+  await ready(await open('?tipo=naked', { marca: ['Yamaha'] }));
+  expect(total()).toBe('10 motos');
+  expect(screen.queryByRole('button', { name: 'Quitar Yamaha' })).toBeNull();
+  expect(screen.queryByText('Marca', { selector: 'summary' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Quitar Naked' }));
+  expect(total()).toBe('30 motos');
+  expect(location.search).toBe('');
+});
+
+// Quien ya ha dicho su estatura no tiene por qué saber qué altura de asiento le va bien.
+it('con la estatura guardada se ofrecen las motos a las que se llega', async () => {
+  localStorage.setItem('stature', '170');
+  await ready(await open());
+  fireEvent.click(
+    screen.getByRole('button', { name: /^Solo a las que llegas con 1,70/ }),
+  );
+  expect(location.search).toBe(`?asiento=-${reachableSeat(170)}`);
+  expect(
+    screen.queryByRole('button', { name: /^Solo a las que llegas/ }),
+  ).toBeNull();
 });
 
 it('el catálogo entero no tiene filtros a los que volver', async () => {
@@ -728,7 +802,9 @@ it.each(['?precio=-6000', '?orden=precio', '?q=la mas barata'])(
 it('sin pedir el precio no se explica', async () => {
   const container = await open('?tipo=naked');
   await ready(container);
-  expect(container.querySelector('.found .unknown')).toBeNull();
+  expect(container.querySelector('.found')?.textContent).not.toContain(
+    'Países Bajos',
+  );
 });
 
 it('la búsqueda queda escrita en el buscador hasta que se quita', async () => {

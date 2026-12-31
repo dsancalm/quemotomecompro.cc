@@ -2,6 +2,7 @@ import { fullName, yearRange } from '~/catalog/names';
 import type { IndexedBike } from '~/catalog/schema';
 import {
   CATEGORY_NAMES,
+  capitalize,
   formatSpec,
   isInapplicable,
   type NumericSpec,
@@ -115,11 +116,10 @@ const METRICS: Metric[] = [
 const textOf = ({ spec }: Figure, bike: IndexedBike | undefined) =>
   bike && formatSpec(spec, bike.specs)?.replace(/ \(.*/, '');
 
-/**
- * Por debajo de esta diferencia relativa, dos motos se consideran empatadas. Una diferencia de un
- * centímetro y medio en el asiento sí se aprecia.
- */
-const tieFor = ({ spec }: Figure) => (spec === 'seatHeightMm' ? 0.015 : 0.03);
+/** Por debajo de esta diferencia relativa, dos motos se consideran empatadas. */
+export const TIE = 0.03;
+/** Una diferencia de un centímetro y medio en el asiento sí se aprecia. */
+const tieFor = ({ spec }: Figure) => (spec === 'seatHeightMm' ? 0.015 : TIE);
 
 /**
  * Posiciones de las motos que destacan entre las que tienen el dato. La lista queda vacía si
@@ -212,7 +212,7 @@ function buildRows(bikes: IndexedBike[]): Row[] {
 }
 
 /** Nombre del modelo. Incluye los años cuando se comparan dos generaciones del mismo. */
-function shortNames(bikes: IndexedBike[]): string[] {
+export function shortNames(bikes: IndexedBike[]): string[] {
   return bikes.map((bike) => {
     const namesakes = bikes.filter(({ model }) => model === bike.model);
     if (namesakes.length < 2) return `la ${bike.model}`;
@@ -222,9 +222,6 @@ function shortNames(bikes: IndexedBike[]): string[] {
     return `la ${fullName(bike)} de ${isSamePeriod ? (formatSpec('displacementCc', bike.specs) ?? yearRange(bike)) : yearRange(bike)}`;
   });
 }
-
-const capitalize = (text: string) =>
-  text.charAt(0).toUpperCase() + text.slice(1);
 
 function describeMetric(
   metric: Metric,
@@ -261,10 +258,8 @@ function describeMetric(
 function choose(bikes: IndexedBike[], names: string[]): string[] {
   const isWeighed = bikes.every(({ specs }) => specs.weightKg !== undefined);
   const choices = new Map<string, string[]>();
-  const others = new Map<
-    string,
-    { best: string; near: string; owners: string[] }
-  >();
+  const others: string[] = [];
+  const plain: string[] = [];
   names.forEach((name, index) => {
     const won = METRICS.filter(
       (metric) =>
@@ -283,23 +278,28 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
     const text = joinList([...new Set(reasons)]);
     if (text) choices.set(text, [...(choices.get(text) ?? []), name]);
     else {
-      const namesOf = (isIn: (metric: Metric) => boolean) =>
-        joinList(METRICS.filter(isIn).map(({ name }) => name));
-      // Las cifras casi iguales no cuentan, porque el resumen dice que están a la par.
-      const isNear = (metric: Metric) => winners(metric, bikes).includes(index);
-      const isFirst = (metric: Metric) =>
-        isNear(metric) && winners(metric, bikes, 0).includes(index);
+      const listOf = (metrics: Metric[]) =>
+        joinList(metrics.map((metric) => `la ${metric.best}`));
+      const near = METRICS.filter((metric) =>
+        winners(metric, bikes).includes(index),
+      );
       // La moto puede ser la mejor en un dato que no se usa para elegir, como el precio cuando
       // alguna ya no se vende.
-      const best = namesOf(isFirst);
+      const best = near.filter(
+        (metric) => winners(metric, bikes, 0).join() === String(index),
+      );
       // La tabla también marca los empates. Si no se mencionan, el veredicto la contradice.
-      const near = namesOf((metric) => isNear(metric) && !isFirst(metric));
-      const key = `${best}|${near}`;
-      const alike = others.get(key)?.owners ?? [];
-      others.set(key, { best, near, owners: [...alike, name] });
+      const tied = near.filter((metric) => !best.includes(metric));
+      const verdict = [
+        best.length && `es ${listOf(best)}`,
+        tied.length && `está a la par de ${listOf(tied)}`,
+      ].filter(Boolean);
+      if (verdict.length)
+        others.push(`${capitalize(name)} ${verdict.join(' y ')}.`);
+      else plain.push(name);
     }
   });
-  if (others.get('|')?.owners.length === bikes.length)
+  if (plain.length === bikes.length)
     return ['Ninguna destaca en los datos que se conocen de todas.'];
   return [
     // Las motos con las mismas ventajas se nombran juntas.
@@ -308,19 +308,11 @@ function choose(bikes: IndexedBike[], names: string[]): string[] {
           `Elige ${[...choices].map(([reasons, owners]) => `${owners.join(' o ')} si buscas ${reasons}`).join('; ')}.`,
         ]
       : []),
-    ...[...others.values()].map(({ best, near, owners }) => {
-      const isMany = owners.length > 1;
-      const are = isMany ? 'son las mejores' : 'es la mejor';
-      const verdict =
-        [
-          best && `${near ? '' : 'solo '}${are} en ${best}`,
-          near && `se acerca${isMany ? 'n' : ''} a la mejor en ${near}`,
-        ]
-          .filter(Boolean)
-          .join(' y ') ||
-        `no ${are} en ninguno de los datos que se conocen de todas`;
-      return `${capitalize(joinList(owners))} ${verdict}.`;
-    }),
+    ...others,
+    ...plain.map(
+      (name) =>
+        `${capitalize(name)} no destaca en los datos que se conocen de todas.`,
+    ),
   ];
 }
 

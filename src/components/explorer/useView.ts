@@ -10,7 +10,9 @@ import {
 import type { Filters } from '~/explore/filters';
 import { readView, type View, writeView } from '~/explore/view';
 
-const PAGE = 48;
+/** Motos que se ven al abrir la lista y las que añade cada «Ver más». */
+const PAGE = 24;
+const MORE = 48;
 
 /**
  * Estado de la lista, que siempre se corresponde con la dirección. Cada cambio es un paso del
@@ -114,15 +116,16 @@ export function useView(preset: Filters, top: RefObject<HTMLElement | null>) {
     else requestAnimationFrame(showStart);
     setOpened(isOpen ? written : undefined);
   };
-  const showMore = () => {
+  /** Con `skipped` se indican las motos que la página enseña antes de la lista. */
+  const showMore = (skipped = 0) => {
     // Se guarda al momento, porque Atrás y Adelante no avisan antes de cambiar de dirección.
-    history.replaceState({ shown: shown + PAGE }, '');
-    setShown(shown + PAGE);
+    history.replaceState({ shown: shown + MORE }, '');
+    setShown(shown + MORE);
     // El botón se aleja o desaparece. El foco pasa a la primera moto nueva.
     requestAnimationFrame(() =>
       top.current
         ?.querySelectorAll<HTMLElement>('.results h3 a, .results tbody th a')
-        [shown]?.focus(),
+        [shown - skipped]?.focus(),
     );
   };
 

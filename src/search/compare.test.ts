@@ -621,7 +621,7 @@ describe('comparar', () => {
     expect(summary).toContain(
       'El catálogo no incluye la Kawasaki Z900 de 2010. En su lugar se usa la de',
     );
-    expect(summary).not.toContain('se usa la de 2025-2026');
+    expect(summary).not.toContain('se usa la de 2025–2026');
   });
 
   it('el código detrás del nombre es de la misma moto', () => {
@@ -1004,7 +1004,7 @@ describe('comparar', () => {
   it('dos años de la misma moto no son una comparativa', () => {
     expect(recommend('mt07, de 2018 o 2019').criteria).toEqual([
       'Modelo: «mt07»',
-      'Años: 2018-2019',
+      'Años: 2018–2019',
     ]);
   });
 
@@ -1249,7 +1249,7 @@ describe('comparar', () => {
       { powerKw: 70, weightKg: 210 },
     ];
     expect(verdictsOf([light, strong, neither])[1]).toBe(
-      'La Prueba 3 no es la mejor en ninguno de los datos que se conocen de todas.',
+      'La Prueba 3 no destaca en los datos que se conocen de todas.',
     );
     // El precio no se usa para elegir si alguna ya no se vende, pero la tabla marca la más barata.
     const prices = [9000, 9500, 5000];
@@ -1261,7 +1261,7 @@ describe('comparar', () => {
         })),
         2010,
       )[1],
-    ).toBe('La Prueba 3 solo es la mejor en el precio de tarifa.');
+    ).toBe('La Prueba 3 es la que menos costaba nueva en Países Bajos.');
     // La tabla marca los empates. Si no se mencionan, el veredicto la contradice.
     const nearly = [light, strong, { ...neither, weightKg: 181 }];
     expect(
@@ -1270,7 +1270,7 @@ describe('comparar', () => {
         2010,
       )[1],
     ).toBe(
-      'La Prueba 3 es la mejor en el precio de tarifa y se acerca a la mejor en el peso en orden de marcha.',
+      'La Prueba 3 es la que menos costaba nueva en Países Bajos y está a la par de la más ligera.',
     );
   });
 
@@ -1282,7 +1282,7 @@ describe('comparar', () => {
     ]);
     expect(verdict.join(' ')).not.toContain('velocidad');
     expect(verdict[1]).toBe(
-      'La Prueba 1 no es la mejor en ninguno de los datos que se conocen de todas.',
+      'La Prueba 1 no destaca en los datos que se conocen de todas.',
     );
   });
 
@@ -1295,7 +1295,7 @@ describe('comparar', () => {
     ]);
     expect(verdict).toEqual([
       'Elige la Prueba 2 si buscas menos peso; la Prueba 3 si buscas más potencia.',
-      'La Prueba 1 se acerca a la mejor en el peso en orden de marcha.',
+      'La Prueba 1 está a la par de la más ligera.',
     ]);
   });
 

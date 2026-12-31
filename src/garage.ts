@@ -1,4 +1,5 @@
 import { MAX_COMPARED, versusUrl } from './bike/versus';
+import { miniOf } from './catalog/drawings';
 
 /** Una moto elegida para comparar. Se guarda en el navegador y se conserva al cambiar de página. */
 interface Parked {
@@ -9,8 +10,8 @@ interface Parked {
 }
 
 const KEY = 'garage';
-const NOTICE_MS = 5000;
-const FLIGHT_MS = 620;
+const NOTICE_MS = 10_000;
+const FLIGHT_MS = 380;
 /** Sin permiso para guardar, la selección se conserva solo mientras la página está abierta. */
 let unsaved: Parked[] | undefined;
 
@@ -25,7 +26,13 @@ function read(): Parked[] {
     const saved = JSON.parse(localStorage.getItem(KEY) ?? 'null');
     if (!Array.isArray(saved)) return [];
     return saved
-      .filter((one) => typeof one?.id === 'string' && one.name)
+      .filter(
+        (one) =>
+          typeof one?.id === 'string' &&
+          one.name &&
+          typeof one.name === 'string' &&
+          typeof (one.photo ?? '') === 'string',
+      )
       .slice(0, MAX_COMPARED);
   } catch {
     return [];
@@ -93,7 +100,7 @@ function fly(from: HTMLImageElement, to: Element) {
   // llegado.
   from
     .closest('.shot')
-    ?.animate({ opacity: [0, 0, 1], offset: [0, 0.72, 1] }, FLIGHT_MS + 240);
+    ?.animate({ opacity: [0, 0, 1], offset: [0, 0.72, 1] }, FLIGHT_MS + 160);
   ghost.className = 'ghost';
   Object.assign(ghost.style, {
     left: `${start.left}px`,
@@ -146,10 +153,11 @@ export function openGarage(tray: HTMLElement) {
       button.type = 'button';
       button.dataset.remove = bike.id;
       button.ariaLabel = `Quitar ${bike.name}`;
+      button.dataset.name = bike.name;
       if (bike.photo) {
         const photo = new Image();
         photo.onerror = () => photo.replaceWith(bike.name);
-        photo.src = `${base}${bike.photo}`;
+        photo.src = `${base}${miniOf(bike.photo)}`;
         photo.alt = '';
         button.append(photo);
       } else button.append(bike.name);
@@ -237,7 +245,7 @@ export function openGarage(tray: HTMLElement) {
       bar?.animate(
         { translate: [`0 ${tray.offsetHeight}px`, '0'] },
         {
-          duration: 320,
+          duration: way === 'up' ? 250 : 150,
           easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
           direction: way === 'up' ? 'normal' : 'reverse',
         },

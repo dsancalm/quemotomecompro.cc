@@ -1,0 +1,188 @@
+---
+import { formatNumber } from '~/catalog/specs';
+import { type RangeKey, rangeOf } from '~/explore/filters';
+import { type Spread, STEPS } from '~/stats/stats';
+
+interface Props {
+  name: RangeKey;
+  rows: Spread[];
+  /** Tope de la escala, que comparten todas las filas. */
+  max: number;
+}
+
+const { name, rows, max } = Astro.props;
+const { unit, min } = rangeOf(name);
+const x = (value: number) => Number((((value - min) / (max - min)) * 100).toFixed(2));
+/** Las montañas suben por encima de su fila, como una sierra vista desde lejos. */
+const ridge = (shape: number[]) =>
+  `M0 100L${shape.map((height, index) => `${((index / (STEPS - 1)) * 100).toFixed(1)} ${((1 - height) * 100).toFixed(1)}`).join('L')}L100 100Z`;
+/** Cifras redondas para la escala: de 50 en 50, de 100 en 100… */
+const rough = (max - min) / 4;
+const power = 10 ** Math.floor(Math.log10(rough));
+const step = ([1, 2, 5].find((factor) => factor * power >= rough) ?? 10) * power;
+const ticks = Array.from(
+  { length: Math.floor(max / step) - Math.ceil(min / step) + 1 },
+  (_, index) => (Math.ceil(min / step) + index) * step,
+);
+---
+
+<ol class="ridges">
+  {
+    rows.map(({ name: groupName, low, middle, high, count, shape, search }) => (
+      <li>
+        <a href={`${import.meta.env.BASE_URL}catalogo/${search}`}>
+          <span class="name">{groupName} <small>{formatNumber(count)}<span class="sr-only"> motos</span></small></span>
+          <span class="hill">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d={ridge(shape)} />
+            </svg>
+            <svg class="peak" aria-hidden="true">
+              <line x1={`${x(middle)}%`} x2={`${x(middle)}%`} y1="0" y2="100%" />
+            </svg>
+          </span>
+          <span class="value"><b>{formatNumber(middle)}</b> {unit}</span>
+          <span class="sr-only">en la moto del medio. Ocho de cada diez van de {formatNumber(low)} a {formatNumber(high)} {unit}.</span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+<svg class="ticks" aria-hidden="true">
+  {ticks.map((tick) => <text x={`${x(tick)}%`} y="1em" text-anchor={tick === min ? 'start' : 'middle'}>{formatNumber(tick)} {unit}</text>)}
+</svg>
+
+<style>
+  .ridges,
+  .ticks {
+    --names: 10rem;
+    --values: 6.5rem;
+
+    @media (max-width: 40rem) {
+      --names: min(6.75rem, 36vw);
+      --values: min(5.25rem, 30vw);
+    }
+  }
+
+  .ridges {
+    /* Sitio para la primera montaña, que sube por encima de su fila. */
+    padding-top: 3rem;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: var(--names) minmax(0, 1fr) var(--values);
+    align-content: end;
+    align-items: end;
+    height: 3.25rem;
+
+    @media (hover: hover) {
+      &:hover {
+        path {
+          fill: var(--color-foreground);
+        }
+
+        line {
+          stroke: var(--color-background);
+        }
+
+        .name {
+          text-decoration: underline 2px;
+          text-underline-offset: 0.2em;
+        }
+      }
+    }
+
+    &:active path {
+      fill: var(--color-foreground);
+    }
+  }
+
+  .name,
+  .value {
+    padding-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+
+  .name {
+    font-weight: 600;
+
+    /* Con la letra del navegador al doble. */
+    @media (max-width: 17.5rem) {
+      font-size: var(--text-note);
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+      font-size: var(--text-note);
+      font-weight: 400;
+    }
+  }
+
+  .value {
+    text-align: right;
+    white-space: nowrap;
+
+    b {
+      font-size: var(--text-name);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .hill {
+    position: relative;
+    height: 5.25rem;
+    pointer-events: none;
+  }
+
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  path {
+    fill: var(--color-bar);
+    stroke: var(--color-background);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    transition: fill var(--fast);
+  }
+
+  /* Por encima de la montaña de la fila siguiente. */
+  .peak {
+    z-index: 1;
+    inset: auto 0 0;
+    height: 1.375rem;
+  }
+
+  line {
+    stroke: var(--color-foreground);
+    stroke-width: 3;
+  }
+
+  .ticks {
+    position: static;
+    display: block;
+    width: calc(100% - var(--names) - var(--values));
+    height: 1.5rem;
+    margin: 0.5rem 0 0 var(--names);
+
+    @media (max-width: 17.5rem) {
+      display: none;
+    }
+  }
+
+  text {
+    fill: var(--color-muted-foreground);
+    font-size: var(--text-note);
+
+    @media (max-width: 24rem) {
+      &:nth-child(even) {
+        display: none;
+      }
+    }
+  }
+</style>

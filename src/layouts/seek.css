@@ -1,0 +1,394 @@
+/* Buscador de la cabecera y sugerencias, que también usa el campo de la portada. */
+@layer components {
+  [data-seek] {
+    position: relative;
+  }
+
+  .seek {
+    padding: 0;
+    background: inherit;
+    color: inherit;
+
+    form {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      min-width: 0;
+      background: var(--color-background);
+      color: var(--color-foreground);
+
+      > svg {
+        flex: none;
+        margin-left: 0.75rem;
+      }
+
+      > kbd {
+        display: none;
+      }
+    }
+
+    input {
+      flex: 1;
+      min-width: 0;
+      height: 2.75rem;
+      padding-inline: 0.625rem;
+      outline: none;
+      /* El contorno lo lleva el formulario. El halo blanco taparía la lupa. */
+      box-shadow: none;
+      text-overflow: ellipsis;
+    }
+
+    > button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    @media (min-width: 75rem) {
+      position: static;
+      display: block;
+      width: clamp(14rem, 24vw, 23rem);
+      margin: 0;
+      overflow: visible;
+
+      > button {
+        display: none;
+      }
+
+      form {
+        box-shadow: inset 0 0 0 1px var(--color-input);
+        transition: box-shadow var(--fast);
+
+        &:focus-within {
+          box-shadow: inset 0 0 0 2px var(--color-foreground);
+        }
+
+        @media (hover: hover) {
+          &:hover:not(:focus-within) {
+            box-shadow: inset 0 0 0 1px var(--color-foreground);
+          }
+        }
+
+        @media (hover: hover) {
+          &:not(:focus-within) > kbd {
+            display: block;
+            margin-right: 0.625rem;
+          }
+        }
+      }
+
+      /* Las sugerencias son más anchas que el campo, y crecen hacia la izquierda. */
+      .finds-panel {
+        left: auto;
+        width: 36rem;
+      }
+
+      /* La portada ya tiene su propio campo, hasta que se deja atrás. */
+      body.front .masthead:not([data-past]) & {
+        display: none;
+      }
+    }
+
+    /* Se abre con la lupa o desde el menú inferior. */
+    @media (max-width: 74.99rem) {
+      position: fixed;
+      inset: 0 0 auto;
+      width: 100%;
+      max-width: none;
+      max-height: none;
+      overflow: visible;
+      padding: 0 var(--gutter);
+      background: var(--color-background);
+
+      &:popover-open {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 0.25rem;
+      }
+
+      &::backdrop {
+        background: rgb(5 6 8 / 0.45);
+      }
+
+      form {
+        min-height: var(--masthead);
+        position: static;
+
+        > svg {
+          margin-left: 0;
+        }
+      }
+
+      > button {
+        margin-right: -0.625rem;
+      }
+
+      input {
+        height: var(--masthead);
+        padding-inline: 0.75rem;
+        font-size: var(--text-lead);
+      }
+
+      .finds-panel {
+        inset: var(--masthead) 0 auto;
+        padding-inline: calc(var(--gutter) - 0.75rem);
+        box-shadow: 0 -1px var(--color-border);
+      }
+    }
+
+    @media (max-width: 47.99rem) {
+      height: 100dvh;
+      align-content: start;
+
+      &::backdrop {
+        background: none;
+      }
+    }
+  }
+
+  .seek-button {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    transition: scale var(--fast) var(--ease-out);
+
+    &:active {
+      scale: var(--press);
+    }
+
+    @media (min-width: 64rem) and (max-width: 74.99rem) {
+      display: grid;
+
+      body.front .masthead:not([data-past]) & {
+        display: none;
+      }
+    }
+  }
+
+  /* Asomarían por el borde de las sugerencias. Siguen ahí para el tabulador. */
+  [data-seeking] .examples {
+    opacity: 0;
+  }
+
+  /* En la portada, tan anchas como su campo. */
+  .hero .finds-panel {
+    max-width: 34rem;
+  }
+
+  .finds-panel {
+    position: absolute;
+    /* Deja sitio al contorno del campo. */
+    inset: calc(100% + 0.5rem) 0 auto;
+    z-index: 5;
+    padding: 0.5rem 0;
+    overflow-y: auto;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow:
+      0 0 0 1px var(--color-border),
+      0 1.5rem 3rem -1rem rgb(5 6 8 / 0.25);
+    font-size: 1rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    contain: content;
+
+    /* Con la letra muy grande, el dato pasa a otra línea y el nombre conserva su ancho. */
+    [role="option"]:not([hidden]) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 1rem;
+      min-height: 2.75rem;
+      padding: 0.375rem 0.75rem;
+
+      &[aria-selected="true"] {
+        background: var(--color-muted);
+      }
+
+      &:active {
+        background: var(--color-accent);
+      }
+    }
+
+    .title {
+      padding: 0.875rem 0.75rem 0.25rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-note);
+    }
+
+    .note {
+      padding: 0.75rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      text-wrap: pretty;
+    }
+
+    b {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      overflow-wrap: anywhere;
+
+      &[data-partial] {
+        color: var(--color-muted-foreground);
+      }
+    }
+
+    mark {
+      background: none;
+      color: var(--color-foreground);
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+      font-size: var(--text-note);
+    }
+
+    .ask {
+      justify-content: space-between;
+      min-height: 3rem;
+
+      b {
+        letter-spacing: 0;
+      }
+    }
+
+    .face:not([hidden]) {
+      display: grid;
+      flex: none;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      width: 4.75rem;
+      height: 3.25rem;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: 50% 100%;
+      }
+
+      &.whole img {
+        object-fit: cover;
+        object-position: 50% 60%;
+      }
+
+      &.drawn img {
+        opacity: 0.4;
+      }
+    }
+
+    .faces-of {
+      display: flex;
+      flex: none;
+
+      .face:not([hidden]) {
+        width: 3.75rem;
+        height: 2.75rem;
+      }
+    }
+
+    .what {
+      display: grid;
+    }
+
+    .what,
+    .page b {
+      flex: 1 1 7rem;
+      min-width: 0;
+    }
+
+    .figure {
+      position: relative;
+      flex: none;
+      font-size: var(--text-name);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+
+      small {
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+    }
+
+    /* El tipo de página ocupa la columna de las fotos, y así los nombres quedan alineados. */
+    .kind {
+      flex: none;
+      width: 4.75rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-note);
+    }
+
+    .page small {
+      margin-left: auto;
+      white-space: nowrap;
+    }
+  }
+
+  /* La tecla se señala en la fila que abriría. En una pantalla táctil no hay tecla que pulsar. */
+  .seek kbd,
+  .ask[aria-selected="true"]::after,
+  .find[aria-selected="true"] .figure::before {
+    flex: none;
+    min-width: 1.5rem;
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-muted-foreground);
+    font: 400 var(--text-note) / 1.3 var(--font-sans);
+    letter-spacing: 0;
+    text-align: center;
+
+    @media (hover: none) {
+      display: none;
+    }
+  }
+
+  .ask[aria-selected="true"]::after {
+    content: "Intro" / "";
+  }
+
+  /* Fuera de la línea, para que la cifra no se mueva al recorrer la lista. */
+  .find[aria-selected="true"] .figure::before {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.75rem);
+    translate: 0 -50%;
+    content: "Intro" / "";
+  }
+
+  @media (forced-colors: active) {
+    .seek form,
+    .finds-panel {
+      border: 1px solid;
+    }
+
+    .finds-panel [aria-selected="true"] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+
+  /* Se abre sin esperar, porque quien busca lo hace muchas veces. Solo se funde. */
+  @media (max-width: 74.99rem) and (prefers-reduced-motion: no-preference) {
+    .seek {
+      opacity: 0;
+      transition:
+        opacity 0.12s ease-out,
+        overlay 0.12s allow-discrete,
+        display 0.12s allow-discrete;
+
+      &:popover-open {
+        opacity: 1;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+    }
+  }
+}

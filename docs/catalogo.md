@@ -13,7 +13,7 @@ Para incorporar los datos a la web:
 
 Para que el workflow pueda abrir el PR, debe estar activada la opción **Allow GitHub Actions to create and approve pull requests**, en Settings > Actions > General.
 
-Esta actualización no añade fotos. Los modelos nuevos se muestran con un dibujo hasta que alguien ejecuta `npm run catalog` en local y revisa las que se descargan.
+Esta actualización no añade fotos. Los modelos nuevos se muestran sin foto, con su nombre en grande, hasta que alguien ejecuta `npm run catalog` en local y revisa las que se descargan.
 
 ## Actualización en local
 
@@ -35,8 +35,10 @@ Cada generación lleva una foto fechada en sus años si Commons la tiene y, si n
    python scripts/tapar_matriculas.py public/photos/<foto>.webp
    ```
 
-2. Quítele el fondo y anote el color de la moto, que la web utiliza para el fondo. El siguiente comando hace las dos cosas. Si el recorte no es correcto, se conserva la foto con su fondo, como explica el propio fichero:
+2. Quítele el fondo y anote el matiz de la carrocería, que la web utiliza de fondo, y dónde se apoyan las ruedas, que da la escala. El siguiente comando hace las dos cosas. Si el recorte no es correcto, se conserva la foto con su fondo, como explica el propio fichero:
 
    ```bash
    uv run --with 'rembg[cpu]' scripts/cutouts.py public/photos/<foto>.webp
    ```
+
+3. Si la foto original tiene 1400 px de ancho o casi, guarde también el recorte en grande en `public/photos/grande/`, con el mismo nombre y las mismas proporciones, y anote su ancho en `src/catalog/large.json`. La portada, las fichas y el primer puesto de cada lista solo se ven a gran tamaño con esa foto. Si en ella se ve un soporte, un baúl o un casco, añada el nombre a `CLUTTERED` o a `EQUIPPED`, en `src/explore/podium.ts`.

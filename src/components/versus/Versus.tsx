@@ -1,74 +1,64 @@
-import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { datedName } from '~/catalog/names';
+import { briefOf } from '~/bike/brief';
 import type { IndexedBike } from '~/catalog/schema';
-import BikeCard from '~/components/BikeCard';
+import { unbroken } from '~/catalog/specs';
 import type { Comparison } from '~/search/compare';
+import { adviceFor } from './advice';
+import Brief from './Brief';
 import ComparisonTable from './ComparisonTable';
+import Wall from './Wall';
 
 interface Props {
   result: Comparison;
+  /** Nombres de las motos, que son el título de la página. */
+  names: string;
+  /** Lo que no se ha podido abrir del enlace. */
+  warning: string | undefined;
   baseUrl: string;
   /** Buscador para añadir otra moto, si todavía cabe. */
   picker: ReactNode;
   onRemove: (bike: IndexedBike) => void;
 }
 
-export default function Versus({ result, baseUrl, picker, onRemove }: Props) {
+export default function Versus({
+  result,
+  names,
+  warning,
+  baseUrl,
+  picker,
+  onRemove,
+}: Props) {
   const { bikes, rows, summary, verdict, prose } = result;
-  const notices = summary.filter(
-    (one) => !verdict.includes(one) && one !== prose,
-  );
+  const { own, shared } = adviceFor(verdict, bikes);
+  // Las cifras de `prose` son las de la tabla, y `briefOf` cuenta las diferencias.
+  const rest = summary.filter((one) => !verdict.includes(one) && one !== prose);
+  const isLicence = (one: string) => one.startsWith('Con el ');
+  const brief = [...briefOf(bikes), ...rest.filter(isLicence)];
+  const notices = rest.filter((one) => !isLicence(one));
+  const isAlone = bikes.length < 2;
   return (
-    <section className="versus wrap">
-      <h2 className="sr-only">Las motos</h2>
-      <ol
-        aria-label="Motos comparadas"
-        className="cards"
-        data-bikes={bikes.length}
-      >
-        {bikes.map((bike) => (
-          <BikeCard
-            key={bike.id}
-            bike={bike}
-            baseUrl={baseUrl}
-            isEager
-            action={
-              <button
-                type="button"
-                className="compare"
-                aria-label={`Quitar ${datedName(bike)}`}
-                onClick={() => onRemove(bike)}
-              >
-                <X aria-hidden="true" />
-              </button>
-            }
-          />
+    <section className="versus">
+      <header className="wrap">
+        <h1>{unbroken(names)}</h1>
+        {warning && <p className="warning">{warning}</p>}
+        {shared.map((one) => (
+          <p key={one} className="verdict">
+            {unbroken(one)}
+          </p>
         ))}
-        {picker && <li className="space">{picker}</li>}
-      </ol>
-      {bikes.length > 1 && (
-        <div className="judgement on-night">
-          {/* El carácter invisible evita que «MT-07» se divida por el guion. */}
-          {verdict.map((one) => (
-            <p key={one} className="verdict">
-              {one.replaceAll('-', '-\u2060')}
-            </p>
-          ))}
-          {prose && (
-            <details>
-              <summary>Leer el resumen con todas las cifras</summary>
-              <p>{prose}</p>
-            </details>
-          )}
-        </div>
-      )}
-      {notices.length > 0 && (
-        <div className="notices">
-          {notices.map((notice) => (
-            <p key={notice}>{notice}</p>
-          ))}
-        </div>
+      </header>
+      <h2 className="sr-only">Las motos</h2>
+      <Wall
+        bikes={bikes}
+        advice={own}
+        baseUrl={baseUrl}
+        onRemove={onRemove}
+        space={isAlone && picker}
+      >
+        {!isAlone && picker}
+      </Wall>
+      {(brief.length > 0 || notices.length > 0) && (
+        <Brief title={names} lines={brief} notices={notices} />
       )}
       <ComparisonTable bikes={bikes} rows={rows} />
     </section>

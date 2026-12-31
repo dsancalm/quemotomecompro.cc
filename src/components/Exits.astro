@@ -1,0 +1,161 @@
+---
+import type { Exit } from '~/bike/exits';
+import { versusUrl } from '~/bike/versus';
+import { indexBike } from '~/catalog';
+import { fullName, named, yearRange } from '~/catalog/names';
+import type { Bike } from '~/catalog/schema';
+import BikeShot from './BikeShot';
+import Credit from './Credit';
+
+interface Props {
+  /** Moto de la ficha. */
+  bike: Bike;
+  /** Sin nombre ni ganancia, la moto solo se parece. */
+  exits: (Pick<Exit<Bike>, 'bike' | 'others'> & Partial<Exit<Bike>>)[];
+}
+
+const { bike, exits } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+{/* Con una sola, la tarjeta ocupa la fila entera, para que no quede un hueco al lado. */}
+<ol class:list={['exits', { single: exits.length === 1 }]}>
+  {
+    exits.map(({ bike: other, name, gain, others }) => (
+      <li class="card">
+        {name && <p class="gain"><b>{name}</b> {gain}</p>}
+        <BikeShot bike={indexBike(other)} baseUrl={base} isLarge={exits.length < 3} />
+        <div class="words">
+          <h3><a href={`${base}motos/${other.id}/`}><span>{other.brand}</span> {other.model}</a></h3>
+          <p>{yearRange(other)}.{others && ` ${name ? 'También tiene' : 'Tiene'} ${others}.`}</p>
+          <a href={versusUrl(base, [bike, other].map(named))} class="link">Compararlas<span class="sr-only">: {fullName(bike)} y {fullName(other)}</span></a>
+        </div>
+        <Credit bike={indexBike(other)} />
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* En el móvil, la foto a un lado y el texto al otro. Con más sitio, una columna por moto. */
+  .exits {
+    display: grid;
+    gap: 1.5rem clamp(1rem, 1.5vw, 1.5rem);
+
+    @media (min-width: 48rem) {
+      &:not(.single) {
+        grid-auto-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto 1fr;
+        grid-auto-flow: column;
+        row-gap: 0;
+      }
+    }
+  }
+
+  .card {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 9fr) minmax(0, 11fr);
+    column-gap: 1rem;
+    container-type: normal;
+
+    /* Con la letra del navegador muy grande no caben al lado. */
+    @media (max-width: 19.99rem) {
+      display: block;
+    }
+
+    @media (min-width: 48rem) {
+      .exits:not(.single) > & {
+        /* Filas comunes, para que las fotos queden a la misma altura. */
+        grid-row: span 3;
+        grid-template: subgrid / minmax(0, 1fr);
+      }
+    }
+
+    :global(.tile) {
+      grid-area: 1 / 1 / 3;
+      align-self: start;
+    }
+
+    > :global(.credit) {
+      grid-area: 1 / 1 / 3;
+      position: relative;
+      z-index: 1;
+      inset: auto;
+      align-self: start;
+      width: 100%;
+    }
+
+    @media (min-width: 48rem) {
+      .exits:not(.single) > & > :global(:is(.tile, .credit)) {
+        grid-area: 2 / 1;
+      }
+    }
+  }
+
+  .single {
+    @media (min-width: 48rem) {
+      .card {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      .card > :global(.tile),
+      .card > :global(.credit) {
+        aspect-ratio: 16 / 9;
+      }
+
+      .gain b {
+        font-size: var(--text-title);
+      }
+    }
+  }
+
+  .gain {
+    line-height: 1.3;
+
+    b {
+      display: block;
+      font-size: clamp(1.375rem, 0.9rem + 1.6vw, 2.25rem);
+      font-weight: 600;
+      font-stretch: 108%;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    @media (min-width: 48rem) {
+      margin-bottom: 0.875rem;
+    }
+  }
+
+  .words {
+    grid-column: 2;
+
+    @media (min-width: 48rem) {
+      .exits:not(.single) > .card > & {
+        grid-column: 1;
+      }
+    }
+
+    p {
+      margin-top: 0.375rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      line-height: 1.4;
+    }
+
+    .link {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      padding-block: 0.625rem;
+      font-size: var(--text-small);
+      font-weight: 600;
+    }
+  }
+
+  /* Toda la tarjeta abre la ficha, salvo la «i» y la comparación. */
+  .card h3 a::after {
+    inset: 0;
+    aspect-ratio: auto;
+  }
+</style>

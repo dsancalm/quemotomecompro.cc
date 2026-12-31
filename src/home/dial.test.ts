@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { atScale } from '~/bike/scale';
 import { indexed } from '~/catalog';
 import { readFilters, select } from '~/explore/filters';
 import { dialStops } from './dial';
@@ -14,6 +15,15 @@ it('cada parada tiene una moto distinta, con foto sin fondo y de su tramo', () =
     const { bikes } = select(indexed, readFilters(new URLSearchParams(search)));
     expect(bikes).toContain(bike);
     expect(bikes).toHaveLength(count);
+  }
+});
+
+it('todas las motos tienen medida, y dos seguidas no comparten color', () => {
+  expect(atScale(stops.map(({ bike }) => bike))).not.toContain(undefined);
+  for (const [index, { bike }] of stops.entries()) {
+    expect(bike.photo?.cutout?.[6]).not.toBe(
+      stops[index + 1]?.bike.photo?.cutout?.[6],
+    );
   }
 });
 

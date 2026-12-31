@@ -1,0 +1,13 @@
+---
+import type { topBrands } from '~/layouts/menu';
+
+/** Moto de un menú, a la misma escala que las demás y apoyada en la misma línea. */
+interface Props {
+  face: (typeof topBrands)[number]['face'];
+}
+const { face } = Astro.props;
+---
+
+<span class={`menu-face wide-${face?.wide ?? 85}`}>
+  {face && <img src={`${import.meta.env.BASE_URL}${face.src}`} alt="" width={face.width} height={face.height} loading="lazy">}
+</span>

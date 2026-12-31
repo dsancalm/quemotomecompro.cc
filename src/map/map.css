@@ -1,0 +1,317 @@
+@layer theme, base, components, utilities;
+
+@layer components {
+  .bike-map {
+    position: relative;
+  }
+
+  .field-of-dots {
+    position: relative;
+  }
+
+  .dots {
+    position: relative;
+    height: clamp(24rem, 48vw, 46rem);
+    cursor: crosshair;
+    /* El dedo desplaza la página en vertical, y en horizontal recorre las motos. */
+    touch-action: pan-y;
+    user-select: none;
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  /*
+   * La moto que se mira. En la esquina de las ligeras y potentes no hay ningún punto, y ahí cabe a lo
+   * grande sin tapar el mapa. En una pantalla estrecha va encima.
+   */
+  .seen {
+    position: relative;
+    display: grid;
+    grid-template-columns: min(10rem, 42vw) minmax(0, 1fr);
+    gap: 0 1rem;
+    /* El nombre más largo ocupa tres líneas, y así el mapa no se mueve al cambiar de moto. */
+    min-height: 8.75rem;
+    margin-bottom: 1rem;
+
+    .tile {
+      align-self: start;
+      transition: background-color var(--fast);
+    }
+
+    .shot {
+      transition: none;
+    }
+
+    img {
+      transition: opacity var(--base);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    .fit:has(img[hidden]) .shadow-cast {
+      display: none;
+    }
+
+    .bare {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      font-size: var(--text-figure);
+      font-weight: 560;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .who {
+      display: -webkit-box;
+      overflow: hidden;
+      font-size: var(--text-name);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-decoration: underline 1px;
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+
+      /* Con la letra del navegador al doble ocupa más líneas, y no se corta. */
+      @media (max-width: 17.5rem) {
+        -webkit-line-clamp: none;
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          text-decoration-thickness: 2px;
+        }
+      }
+    }
+
+    .years,
+    .numbers {
+      margin-top: 0.25rem;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+      line-height: 1.35;
+    }
+
+    .around {
+      min-width: 0;
+      min-height: 2.75rem;
+      overflow-wrap: anywhere;
+      font-size: var(--text-small);
+      font-weight: 600;
+      text-align: start;
+    }
+
+    > .credit {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: min(10rem, 42vw);
+      aspect-ratio: 4 / 3;
+      pointer-events: none;
+    }
+
+    @media (min-width: 64rem) {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      display: block;
+      width: min(27%, 24rem);
+      margin: 0;
+      background: var(--color-background);
+
+      .words {
+        margin-top: 0.875rem;
+      }
+
+      .bare {
+        font-size: 4.5rem;
+      }
+
+      > .credit {
+        width: 100%;
+      }
+    }
+  }
+
+  /*
+   * En una ficha, la moto de la página ya se ve arriba, y la tarjeta espera a que se mire otra. En una
+   * pantalla estrecha sale debajo, para que el mapa no se mueva bajo el dedo.
+   */
+  .bike-map[data-here] {
+    &[data-own] .seen {
+      display: none;
+    }
+
+    @media (max-width: 63.99rem) {
+      .field-of-dots {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .seen {
+        order: 1;
+        margin: 1rem 0 0;
+      }
+    }
+  }
+
+  .bike-map {
+    break-inside: avoid;
+  }
+
+  .bike-map:not([data-ready]) :is(.seen, .zone) {
+    visibility: hidden;
+  }
+
+  .zone {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.75rem;
+    min-height: 3rem;
+    margin-top: 1rem;
+
+    > p {
+      flex-basis: 100%;
+      color: var(--color-muted-foreground);
+      font-size: var(--text-small);
+
+      /* Con el dedo, arrastrar recorre las motos. */
+      @media (hover: none) {
+        display: none;
+      }
+    }
+
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    legend {
+      float: left;
+      min-width: 4.5rem;
+      font-weight: 600;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    input {
+      width: 4rem;
+      height: 2.75rem;
+      border: 1px solid var(--color-input);
+      font-size: 1rem;
+      text-align: center;
+      appearance: textfield;
+
+      &::-webkit-inner-spin-button {
+        display: none;
+      }
+    }
+
+    .act {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+
+      &[hidden] {
+        display: none;
+      }
+
+      .link {
+        min-height: 2.75rem;
+      }
+    }
+  }
+
+  .families {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    margin-bottom: 2rem;
+
+    @media (max-width: 79.99rem) {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    @media (max-width: 40rem) {
+      grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
+      gap: 0.75rem 0.625rem;
+    }
+
+    button {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+      text-align: left;
+      line-height: 1.25;
+      transition:
+        background-color var(--fast),
+        scale var(--fast) var(--ease-out);
+
+      &:active {
+        scale: var(--press);
+      }
+    }
+
+    canvas {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 0.375rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    b {
+      font-size: var(--text-note);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    small {
+      color: var(--color-muted-foreground);
+      font-size: var(--text-note);
+    }
+
+    [aria-pressed="true"] {
+      canvas {
+        border-color: currentColor;
+        box-shadow: 0 2px currentColor;
+      }
+
+      b {
+        text-decoration: underline 2px;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    @media (hover: hover) {
+      button:hover canvas {
+        border-bottom-color: currentColor;
+      }
+    }
+  }
+
+  @media (scripting: none) {
+    .bike-map {
+      display: none;
+    }
+  }
+}

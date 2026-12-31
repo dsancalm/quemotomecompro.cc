@@ -20,12 +20,12 @@ Web que ayuda a elegir moto entre los modelos vendidos desde 1990 y permite comp
 
 El usuario describe con sus palabras la moto que necesita y la web le propone las que mejor encajan. No tiene ánimo de lucro, publicidad ni servicios externos. La búsqueda se realiza en el navegador.
 
-- **Buscador:** interpreta el tipo de moto, el uso, el carnet, la estatura y las cifras que se escriban, y corrige las erratas. La respuesta indica también los límites que el usuario no ha escrito.
-- **Catálogo con filtros:** todas las motos por tipo, marca, carnet, potencia, peso, asiento, precio y otros diez datos, con fotos o en una tabla.
+- **Buscador:** sugiere motos, marcas y listas mientras se escribe, desde cualquier página. Interpreta el tipo de moto, el uso, el carnet, la estatura y las cifras que se escriban, y corrige las erratas. La respuesta indica también los límites que el usuario no ha escrito.
+- **Catálogo con filtros:** todas las motos por tipo, marca, carnet, potencia, peso, asiento, precio y otros diez datos, con fotos, en una tabla o en un mapa de peso y potencia.
 - **Listas:** 30 selecciones, como «Primera moto grande con el A2». Las 12 primeras son las mejores según un criterio que se indica, y detrás va el resto.
-- **Comparativa:** enfrenta hasta cuatro motos en una tabla con un resumen.
+- **Comparativa:** enfrenta hasta cuatro motos a su tamaño real, con un resumen y una tabla.
 - **Estadísticas:** cómo han cambiado las motos desde 1990 y qué se puede esperar de cada tipo y de cada carnet.
-- **Fichas:** reúnen los datos de cada generación con sus fuentes y muestran en qué lugar quedan sus cifras entre las motos de su tipo.
+- **Fichas:** reúnen los datos de cada generación con sus fuentes y muestran en qué lugar quedan sus cifras entre las motos de su tipo. Con la estatura del usuario, indican si llegaría al suelo.
 
 ## Requisitos e instalación
 

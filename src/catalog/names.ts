@@ -23,7 +23,7 @@ export const yearRange = ({
   yearFrom,
   yearTo,
 }: Pick<Bike, 'yearFrom' | 'yearTo'>) =>
-  yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}-${yearTo}`;
+  yearFrom === yearTo ? `${yearFrom}` : `${yearFrom}–${yearTo}`;
 
 /** Nombre con los años, que distinguen las generaciones de un mismo modelo. */
 export const datedName = (

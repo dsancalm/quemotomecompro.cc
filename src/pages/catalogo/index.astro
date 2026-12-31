@@ -13,18 +13,5 @@ const total = formatNumber(indexed.length);
   description={`Filtra ${total} motos a la venta desde 1990 por tipo, carnet, potencia, precio, altura del asiento, peso y consumo.`}
 >
   <Pending slot="head" />
-  <header class="page-head wrap">
-    <h1>Todas las motos</h1>
-    <p>{total} motos vendidas desde 1990. Combina filtros y ordénalas como quieras.</p>
-  </header>
-  <h1 class="answer sr-only">Resultados</h1>
-  <Listing />
+  <Listing title="Todas las motos" />
 </Base>
-
-<style>
-  /* Con una búsqueda puesta, el sitio de la cabecera es para las motos. */
-  :global(:root:not([data-searching])) .answer,
-  :global([data-searching]) .page-head {
-    display: none;
-  }
-</style>
