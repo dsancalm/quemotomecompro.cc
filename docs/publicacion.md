@@ -13,6 +13,12 @@ Si falta alguno, el trabajo `publicar` falla y tampoco se crea la versión. Una 
 
 El dominio se configura en `wrangler.jsonc`. El primer despliegue lo asocia a la web y crea su registro DNS. Si la raíz del dominio ya tiene un registro, se sustituye sin preguntar. Las direcciones de `workers.dev` están desactivadas para que los buscadores no encuentren la web duplicada.
 
+## Privacidad
+
+La página `src/pages/privacidad/index.astro` describe lo que hacen la web y la configuración actual de Cloudflare, con Web Analytics y Bot Fight Mode desactivados. Si se activa alguno, se cambia de plan o se añade un servicio externo, es necesario revisar su texto y su fecha.
+
+El correo de contacto es `privacidad@quemotomecompro.cc`. Se recibe mediante una regla de **Email Routing** en Cloudflare, que debe existir antes de publicar la página.
+
 ## Versiones
 
 Cuando la CI de `main` termina bien, `.github/workflows/release.yml` calcula la versión, compila la web con ella y publica una pre-release con su etiqueta, la lista de cambios, el catálogo y la web. No es necesario ejecutar nada a mano ni se escribe en `main`, porque la versión solo figura en la etiqueta.

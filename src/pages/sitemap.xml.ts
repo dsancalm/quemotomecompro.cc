@@ -14,6 +14,7 @@ export const GET: APIRoute = ({ site }) => {
     'comparar/',
     'estadisticas/',
     'marcas/',
+    'privacidad/',
     ...[...brands].map((brand) => `marcas/${brand}/`),
     ...catalog.map((bike) => `motos/${bike.id}/`),
   ].map((path) => `<url><loc>${new URL(path, home)}</loc></url>`);

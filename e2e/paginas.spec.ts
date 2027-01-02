@@ -15,6 +15,7 @@ const PAGES = [
   './marcas/',
   './marcas/honda/',
   './motos/kawasaki-z900-2017/',
+  './privacidad/',
   './404.html',
 ];
 const settle = async (page: Page, path: string) => {
@@ -56,6 +57,31 @@ for (const path of PAGES) {
     }
   });
 }
+
+// Lo afirma la página de privacidad. Si deja de cumplirse, también hay que cambiar su texto.
+test('la web solo guarda las motos elegidas y no llama a otros servidores', async ({
+  page,
+  context,
+}) => {
+  const hosts = new Set<string>();
+  page.on('request', (request) => hosts.add(new URL(request.url()).host));
+  await settle(page, './catalogo/?q=naked que gaste poco');
+  await page.locator('.card .compare').first().click();
+  for (const path of ['./', './motos/kawasaki-z900-2017/', './comparar/'])
+    await settle(page, path);
+  await page.getByRole('link', { name: 'Privacidad' }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Privacidad' }),
+  ).toBeVisible();
+  expect(await context.cookies()).toEqual([]);
+  expect(
+    await page.evaluate(() => [
+      ...Object.keys(localStorage),
+      ...Object.keys(sessionStorage),
+    ]),
+  ).toEqual(['garage']);
+  expect([...hosts]).toEqual([new URL(page.url()).host]);
+});
 
 test('los menús se abren, se recorren y se cierran con el teclado', async ({
   page,
