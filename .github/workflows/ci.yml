@@ -32,9 +32,6 @@ jobs:
   navegador:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    outputs:
-      # Un nombre por intento: deploy-pages falla si encuentra dos iguales.
-      artefacto: github-pages-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
@@ -44,27 +41,26 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      # Límites de Workers gratis (20.000 ficheros) y de GitHub Pages (1 GB).
-      - run: test "$(find dist -type f | wc -l)" -le 20000 && test "$(du -sm dist | cut -f1)" -le 950
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
-        if: github.ref == 'refs/heads/main'
-        with:
-          name: github-pages-${{ github.run_attempt }}
-          path: dist
+      # Límite de ficheros de Workers gratis.
+      - run: test "$(find dist -type f | wc -l)" -le 20000
+      - run: npx wrangler deploy --dry-run
 
   publicar:
     if: github.ref == 'refs/heads/main'
     needs: [calidad, navegador]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
     steps:
-      - id: pages
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
-          artifact_name: ${{ needs.navegador.outputs.artefacto }}
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Se vuelve a compilar porque cada artefacto ocuparía unos 100 MB de los 500 que
+      # GitHub incluye en los repositorios privados gratuitos.
+      - run: npm run build
+      - run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

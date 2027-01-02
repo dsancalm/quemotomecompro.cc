@@ -14,7 +14,7 @@ A website that helps you choose a motorcycle among the models sold since 1990 an
 
 [![CI](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml)
 
-**Website:** <https://dsancalm.github.io/quemotomecompro.cc/> (in Spanish)
+**Website:** <https://quemotomecompro.cc/> (in Spanish)
 
 ## What it offers
 
@@ -61,7 +61,7 @@ The documentation is written in Spanish.
 - [Data sources](docs/fuentes.md): what each one provides and under which licence.
 - [Filters and lists](docs/filtros-y-listas.md): how to add them and what each part of the address means.
 - [Search](docs/buscador.md): what each file does and where to add vocabulary.
-- [Publishing](docs/publicacion.md): GitHub Pages, versions and Cloudflare Workers.
+- [Publishing](docs/publicacion.md): Cloudflare Workers, versions and search engines.
 - [Automated decisions](docs/DECISIONES_AUTOMATIZADAS.md): what was decided during the redesign, why, and the alternatives.
 
 ## Help
