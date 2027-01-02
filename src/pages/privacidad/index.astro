@@ -1,0 +1,100 @@
+---
+import Base from '~/layouts/Base.astro';
+---
+
+<Base
+  title="Privacidad"
+  description="Qué datos se tratan al visitar quemotomecompro.cc, para qué se usan, qué se guarda en tu navegador y cómo ejercer tus derechos."
+>
+  <header class="page-head wrap">
+    <h1>Privacidad</h1>
+    <p>
+      Esta web no tiene cookies propias, registro, publicidad ni herramientas de analítica. Para enviarte cada página sí es necesario tratar tu dirección IP, que es un dato personal.
+    </p>
+  </header>
+  <div class="wrap policy">
+    <h2>Quién es el responsable</h2>
+    <p>
+      El responsable de los datos es quien administra quemotomecompro.cc. Puedes escribir a {/* Cloudflare cambia las direcciones de correo por un texto que solo se lee con JavaScript. */}<!--email_off--><a href="mailto:privacidad@quemotomecompro.cc" class="link">privacidad@quemotomecompro.cc</a><!--/email_off--> para cualquier duda sobre ellos.
+    </p>
+
+    <h2>Qué datos se tratan y para qué</h2>
+    <h3>Al visitar la web</h3>
+    <p>
+      La web está alojada en Cloudflare, que recibe tu dirección IP, la hora, la dirección de la página que pides y los datos que envía tu navegador, como su versión. La dirección de la página puede incluir lo que escribes en el buscador, los filtros y las motos que comparas. Estos datos se usan para enviarte la página y para proteger la web de ataques, y sin ellos no se puede mostrar.
+    </p>
+    <p>
+      Cloudflare también pide a tu navegador que le avise si falla la conexión con la web. Según <a href="https://developers.cloudflare.com/network-error-logging/" class="link">su documentación</a>, obtiene de ese aviso el país, la zona y el operador, y no guarda la dirección IP.
+    </p>
+    <h3>Al escribir al correo de contacto</h3>
+    <p>Tu dirección de correo y lo que cuentes en el mensaje se usan solo para responderte. Escribir es voluntario.</p>
+    <h3>Base legal</h3>
+    <p>
+      En los dos casos es el interés legítimo (artículo 6.1.f del Reglamento General de Protección de Datos) en que la web funcione de forma segura y en atender a quien escribe. Si ejerces un derecho, es la obligación legal de responderte (artículo 6.1.c).
+    </p>
+    <p>
+      Los datos no se venden ni se usan para elaborar perfiles, y no se toman decisiones automatizadas que tengan efectos legales para ti.
+    </p>
+
+    <h2>Qué se guarda en tu navegador</h2>
+    <p>
+      Las motos que eliges para comparar se guardan en el almacenamiento local de tu navegador para que sigan ahí cuando cambies de página o vuelvas otro día. Se guardan porque lo pides al elegirlas, por lo que no hace falta un aviso de consentimiento. Permanecen hasta que pulsas «Vaciar» o borras los datos de la web en tu navegador.
+    </p>
+    <p>
+      Si una visita parece de un programa automático, Cloudflare puede mostrar una comprobación y guardar <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/" class="link">cookies técnicas</a>. La que recuerda que la has superado, <code>cf_clearance</code>, caduca a los 30 minutos.
+    </p>
+
+    <h2>Quién recibe los datos</h2>
+    <p>
+      Cloudflare trata los datos de las visitas por encargo del responsable. También reenvía los mensajes del correo de contacto, que llegan al proveedor de correo de quien administra la web. No se ceden a nadie más, salvo obligación legal.
+    </p>
+    <p>
+      Cloudflare es una empresa de Estados Unidos y puede tratar los datos allí. Está adherida al Marco de Privacidad de Datos entre la Unión Europea y Estados Unidos, y <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" class="link">su acuerdo de tratamiento de datos</a> incluye las cláusulas contractuales tipo de la Comisión Europea.
+    </p>
+
+    <h2>Cuánto tiempo se conservan</h2>
+    <p>
+      Quien administra la web puede consultar datos de las visitas en el panel de Cloudflare durante <a href="https://developers.cloudflare.com/waf/analytics/security-analytics/" class="link">un máximo de 31 días</a>, y no guarda ninguna copia. Cloudflare indica que conserva sus registros <a href="https://www.cloudflare.com/trust-hub/gdpr/" class="link">durante un tiempo limitado</a>, sin concretar cuánto.
+    </p>
+    <p>
+      Los mensajes se conservan hasta que se resuelve la consulta. Si ejerces un derecho, se conservan también mientras se pueda reclamar por la respuesta.
+    </p>
+
+    <h2>Tus derechos</h2>
+    <p>
+      Puedes pedir el acceso a tus datos, su rectificación o su supresión, limitar su tratamiento, oponerte a él y, cuando corresponda, solicitar su portabilidad. Para ello, escribe al correo de contacto y recibirás una respuesta en el plazo de un mes. Las visitas no se asocian a ningún nombre, y es posible que se te pidan más datos para saber cuáles son tuyas.
+    </p>
+    <p>
+      Si crees que tus datos no se han tratado bien, puedes reclamar ante la <a href="https://www.aepd.es/" class="link">Agencia Española de Protección de Datos</a>.
+    </p>
+
+    <p class="updated">Última actualización: <time datetime="2027-01-02">2 de enero de 2027</time>.</p>
+  </div>
+</Base>
+
+<style>
+  .policy {
+    h2 {
+      margin-block: 2.5rem 0.75rem;
+    }
+
+    h3 {
+      margin-top: 1.25rem;
+      font-weight: 700;
+    }
+
+    p {
+      max-width: 44rem;
+      overflow-wrap: break-word;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+
+    .updated {
+      margin-bottom: 2.5rem;
+      color: var(--color-muted-foreground);
+    }
+  }
+</style>
