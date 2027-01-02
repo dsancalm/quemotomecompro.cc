@@ -61,7 +61,7 @@ The documentation is written in Spanish.
 - [Data sources](docs/fuentes.md): what each one provides and under which licence.
 - [Filters and lists](docs/filtros-y-listas.md): how to add them and what each part of the address means.
 - [Search](docs/buscador.md): what each file does and where to add vocabulary.
-- [Publishing](docs/publicacion.md): Cloudflare Workers, versions and search engines.
+- [Publishing](docs/publicacion.md): Cloudflare Workers, privacy, versions and search engines.
 - [Automated decisions](docs/DECISIONES_AUTOMATIZADAS.md): what was decided during the redesign, why, and the alternatives.
 
 ## Help
