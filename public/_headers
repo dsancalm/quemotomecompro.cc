@@ -3,8 +3,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
 
+# Sin «immutable» ni plazos largos: la regla también se aplica a los 404, y durante un
+# despliegue un fichero nuevo puede faltar unos segundos.
 /_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=600
 
 /motos/*
   Cache-Control: public, max-age=600
