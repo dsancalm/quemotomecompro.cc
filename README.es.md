@@ -14,7 +14,7 @@ Web que ayuda a elegir moto entre los modelos vendidos desde 1990 y permite comp
 
 [![CI](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dsancalm/quemotomecompro.cc/actions/workflows/ci.yml)
 
-**Web:** <https://dsancalm.github.io/quemotomecompro.cc/>
+**Web:** <https://quemotomecompro.cc/>
 
 ## Qué ofrece
 
@@ -59,7 +59,7 @@ A continuación se indican los comandos disponibles:
 - [Fuentes de los datos](docs/fuentes.md): qué aporta cada una y con qué licencia.
 - [Filtros y listas](docs/filtros-y-listas.md): cómo se añaden y qué significa cada parte de la dirección.
 - [Buscador](docs/buscador.md): qué hace cada fichero y dónde se añade vocabulario.
-- [Publicación](docs/publicacion.md): GitHub Pages, versiones y Cloudflare Workers.
+- [Publicación](docs/publicacion.md): Cloudflare Workers, versiones y buscadores.
 - [Decisiones automatizadas](docs/DECISIONES_AUTOMATIZADAS.md): qué se decidió durante el rediseño, por qué y qué alternativas hay.
 
 ## Ayuda

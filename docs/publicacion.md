@@ -1,8 +1,17 @@
 # Publicación
 
-## GitHub Pages
+## Cloudflare Workers
 
-Cada cambio en `main` que pasa los tests se publica en GitHub Pages desde `.github/workflows/ci.yml`.
+Cada cambio en `main` que pasa los tests se publica en <https://quemotomecompro.cc/> desde `.github/workflows/ci.yml`. El despliegue necesita dos secretos en **Settings > Secrets and variables > Actions**:
+
+| Secreto                 | Valor                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | Token creado con la plantilla **Edit Cloudflare Workers**, limitado a la cuenta y al dominio propios |
+| `CLOUDFLARE_ACCOUNT_ID` | Identificador de la cuenta de Cloudflare                                                             |
+
+Si falta alguno, el trabajo `publicar` falla y tampoco se crea la versión. Una vez añadido, se pulsa **Re-run failed jobs** en la ejecución que ha fallado.
+
+El dominio se configura en `wrangler.jsonc`. El primer despliegue lo asocia a la web y crea su registro DNS. Si la raíz del dominio ya tiene un registro, se sustituye sin preguntar. Las direcciones de `workers.dev` están desactivadas para que los buscadores no encuentren la web duplicada.
 
 ## Versiones
 
@@ -19,15 +28,6 @@ La versión depende del tipo que lleva el título de los PR fusionados desde la 
 
 Los cambios que no se publican aparecen en la lista de la siguiente versión. Para pasar una pre-release a definitiva, se edita en GitHub y se desmarca **Set as a pre-release**.
 
-## Cloudflare Workers
-
-La web se compila con su dirección definitiva y se despliega mediante los siguientes comandos:
-
-```bash
-SITE_URL=https://quemotomecompro.cc/ npm run build
-npx wrangler deploy
-```
-
 ## Buscadores
 
-La web genera `sitemap.xml` y un `robots.txt` que lo anuncia. Los buscadores solo leen `robots.txt` en la raíz de un dominio, por lo que este fichero solo es útil con un dominio propio. En GitHub Pages, la web está en una subcarpeta y el mapa del sitio se debe registrar a mano, por ejemplo en Google Search Console.
+La web genera `sitemap.xml` y un `robots.txt` que lo anuncia. El mapa del sitio también se puede enviar a mano en Google Search Console y en Bing Webmaster Tools.

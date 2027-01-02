@@ -2,9 +2,7 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
 
-const siteUrl = new URL(
-  process.env.SITE_URL ?? 'https://dsancalm.github.io/quemotomecompro.cc/',
-);
+const siteUrl = new URL(process.env.SITE_URL ?? 'https://quemotomecompro.cc/');
 
 export default defineConfig({
   site: siteUrl.origin,
